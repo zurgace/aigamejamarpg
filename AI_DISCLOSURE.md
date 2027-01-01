@@ -1451,3 +1451,132 @@ Redraw the Cradle Chamber shown in the third reference: the same vast, empty, ci
 
 ### heptarch_arena_v2_b
 Redraw the Cradle Chamber shown in the third reference: the same vast, empty, circular final-boss arena at the very bottom of a shattered future-tech megastructure, deep underground. Keep the same architecture, the ring of tall alcoves and pillars, and the same huge closed cradle at the far back centre: a tall sealed pod-shaped frame of curved steel ribs and gold filigree, with closed dark doors. Walls are grimy industrial plating mixed with stainless steel, black hexagonal heat-tile panels and gold filigree, with faint cyan conduits. The wide circular floor is completely flat, empty and open, dark steel plating with very subtle concentric inlay rings, evenly lit so combat telegraphs would read easily. Exactly FIVE identical low raised operator hologram plinths, and no more than five. Each plinth is a stepped steel pedestal projecting an empty purple holographic cylinder, violet-purple #8E5BD8, marking it as interactive. The five plinths are evenly spaced every 72 degrees around the outer rim, at the corners of a regular pentagon. All five plinths are fully inside the frame, clearly separated and easy to count; none is cropped or hidden. Remove all red lighting: the hexagonal wall panels are dark black, not red. No red anywhere. Keep the same dark, ominous atmosphere but make the whole scene a touch brighter, with soft cool ambient light lifting the shadows. High elevated wide camera looking down at an angle, showing the entire circular floor from the far rim to the near rim. No boss, no machine, no obstacles. The arrangement is a regular pentagon: two plinths on the far half of the rim, flanking the cradle at equal distance; two plinths on the left and right sides of the rim, closer to the camera; and a single fifth plinth at the centre of the nearest rim along the bottom of the image. Exactly five. Stylized 3D anime game environment concept art, matching the rendering style of the first two reference character sheets: clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, flat colours, simple clean low-poly-friendly shapes. Absolutely no characters, no people, no human figures, no silhouettes of people, no statues, no portraits of people. Readable silhouettes. No text, no letters, no numbers, no logos, no user interface.
+
+# 2027-01-01: Placeholder character expression sheets
+
+Expression sheets (neutral, determined, hurt, smirk) for the hero and the glaive warrior placeholders. Nothing was committed to Git. Nothing from zurgace/placeholder-mmo was used.
+
+## Tools
+
+- Cloud GenerateImage: Grok Bot built-in cloud image generation (bot/media generateImage). The cursor.studio / GetDynamicTools / CallDynamicTool interface was not available in this session. The tool does not expose a seed. All four generation passes used this tool.
+- ImageMagick 7.1.1-43: added expression labels and margins, and converted the selected JPEG images to PNG. No artwork was rescaled or recomposed from separate portraits in the finals. The assembly script is assemble.py (not committed).
+- A discarded trial also used ImageMagick to draw replacement ponytail tips on glaive pass 1; that trial is not part of either final.
+- Label font: DejaVu Sans Bold, locally installed system font.
+
+## Finals and passes
+
+| Character | Passes used | Cap | Final | Source |
+|---|---|---|---|---|
+| Hero | 1 | 7 | concept-art/placeholders/2027-01-01/expressions/hero_expressions.png | hero_pass1.jpg (not committed) |
+| Glaive warrior | 3 | 7 | concept-art/placeholders/2027-01-01/expressions/glaive_expressions.png | glaive_pass3.jpg (not committed) |
+
+## Notes on the finals
+
+- Hero: close match to the references. The determined expression and the smirk are relatively subtle, and small hair strands and armor lines vary slightly between portraits.
+- Glaive warrior: her eyes are a little larger and her face slightly softer than in the references, and the gold hair clasp is larger and more ornate. The smirk portrait is slightly wider than the hurt portrait, and the bottom row extends a little farther down the torso and shows slightly lower glaive tips.
+
+## Generation log
+
+### Hero — pass 1
+
+- Time: 2027-01-01, 08:46:55 AM ET
+- Aspect ratio: 4:3
+- Output: hero_pass1.jpg (not committed)
+- Result: Selected for the final.
+- References:
+  - hero_pick_seed1102.png (not committed)
+  - concept-art/placeholders/2027-01-01/turnarounds/hero_turnaround.png
+
+Prompt:
+
+```text
+The first reference image is the approved design of an original character, and the second is his turnaround sheet. Preserve his exact face, hairstyle and outfit.
+He is a clearly adult East Asian man around 30, muscular with broad shoulders. Mature angular face with a strong jaw, thick straight dark eyebrows, narrow dark brown eyes, clean-shaven. Short dark brown hair swept to the side, with one small strand falling over his forehead. Dark charcoal sci-fi combat suit: tall split high collar, dark grey chest plate with a small vertical orange stripe at the center top and thin orange accents, dark shoulder straps, rounded charcoal shoulder armor. Keep the wrapped sword hilt visible behind his shoulder on the viewer's right, matching the front view.
+
+Draw a character expression sheet containing exactly four head-and-shoulders portraits of this same character, arranged in a clean 2x2 grid. Top-left: neutral. Top-right: determined. Bottom-left: hurt. Bottom-right: smirk. Only the facial expressions change; everything else stays identical.
+- Neutral: calm, relaxed face, eyes looking straight ahead, mouth closed, as in the reference.
+- Determined: brows lowered and drawn together, intense narrowed eyes, firm closed mouth and clenched jaw.
+- Hurt: a pained wince, inner eyebrows raised and pinched, eyes squeezed partway shut, teeth clenched. No blood, no wounds, no gore.
+- Smirk: confident, with one corner of the mouth raised in an asymmetric half-smile and one eyebrow slightly raised.
+All four portraits face directly forward with the same head angle and upright posture. Every portrait must be exactly the same size: tops of the hair, eyes, chins and shoulders aligned in every quadrant, with the whole head, all hair and both shoulders visible and never touching the edges or neighboring portraits. Flat cel-shaded anime game art matching the second reference: clean thin dark outlines, crisp two-tone cel shading with one darker tone per color, no gradients, no painterly rendering, no 3D render. Plain uniform light grey background. Fully clothed, livestream-safe. Original fictional character, not resembling any real person or existing character. No text, no labels, no borders, no watermark.
+```
+
+### Glaive warrior — pass 1
+
+- Time: 2027-01-01, 08:46:55 AM ET
+- Aspect ratio: 4:3
+- Output: glaive_pass1.jpg (not committed)
+- Result: Not used directly in the final. Top ponytails clipped by the image edge; rows too close together. Used as an additional reference for passes 2 and 3. A trial repair of this image was discarded.
+- References:
+  - boss-glaive_pick_seed2201.png (not committed)
+  - concept-art/placeholders/2027-01-01/turnarounds/glaive_turnaround.png
+
+Prompt:
+
+```text
+The first reference image is the approved design of an original character, and the second is her turnaround sheet. Preserve her exact face, hairstyle and outfit.
+She is a clearly adult East Asian woman around 30. Mature slender oval face with a defined chin, narrow dark eyes with subtle dark eyeliner, thin dark eyebrows, fair skin, small muted rose lips. Jet-black hair in a high ponytail held by a small gold ornamental clasp, with swept side bangs across her forehead and two long straight locks framing her face and falling past her chest. Fully covering dark crimson-red armor with gold trim: high closed collar with gold wave patterns, upper chest plate with two horizontal gold lines and a gold diamond lattice, layered segmented shoulder guards edged in gold. Keep her more slender, narrower shoulders. Show only the upper part of the silver glaive blade on the viewer's left behind her shoulder, as in the front view, without covering her face.
+
+Draw a character expression sheet containing exactly four head-and-shoulders portraits of this same character, arranged in a clean 2x2 grid. Top-left: neutral. Top-right: determined. Bottom-left: hurt. Bottom-right: smirk. Only the facial expressions change; everything else stays identical.
+- Neutral: calm, relaxed face, eyes looking straight ahead, mouth closed, as in the reference.
+- Determined: brows lowered and drawn together, intense narrowed eyes, firm closed mouth and clenched jaw.
+- Hurt: a pained wince, inner eyebrows raised and pinched, eyes squeezed partway shut, teeth clenched. No blood, no wounds, no gore.
+- Smirk: confident, with one corner of the mouth raised in an asymmetric half-smile and one eyebrow slightly raised.
+All four portraits face directly forward with the same head angle and upright posture. Every portrait must be exactly the same size: tops of the hair, eyes, chins and shoulders aligned in every quadrant, with the whole head, all hair and both shoulders visible and never touching the edges or neighboring portraits. Flat cel-shaded anime game art matching the second reference: clean thin dark outlines, crisp two-tone cel shading with one darker tone per color, no gradients, no painterly rendering, no 3D render. Plain uniform light grey background. Fully clothed, livestream-safe. Original fictional character, not resembling any real person or existing character. No text, no labels, no borders, no watermark.
+```
+
+### Glaive warrior — pass 2
+
+- Time: 2027-01-01, 08:47:48 AM ET
+- Aspect ratio: 4:3
+- Output: glaive_pass2.jpg (not committed)
+- Result: Discarded. Top ponytails still clipped; bottom row larger than top row.
+- References:
+  - boss-glaive_pick_seed2201.png (not committed)
+  - concept-art/placeholders/2027-01-01/turnarounds/glaive_turnaround.png
+  - glaive_pass1.jpg (not committed)
+
+Prompt:
+
+```text
+The first reference image is the approved design of an original character, and the second is her turnaround sheet. Preserve her exact face, hairstyle and outfit.
+She is a clearly adult East Asian woman around 30. Mature slender oval face with a defined chin, narrow dark eyes with subtle dark eyeliner, thin dark eyebrows, fair skin, small muted rose lips. Jet-black hair in a high ponytail held by a small gold ornamental clasp, with swept side bangs across her forehead and two long straight locks framing her face and falling past her chest. Fully covering dark crimson-red armor with gold trim: high closed collar with gold wave patterns, upper chest plate with two horizontal gold lines and a gold diamond lattice, layered segmented shoulder guards edged in gold. Keep her more slender, narrower shoulders. Show only the upper part of the silver glaive blade on the viewer's left behind her shoulder, as in the front view, without covering her face.
+
+Draw a character expression sheet containing exactly four head-and-shoulders portraits of this same character, arranged in a clean 2x2 grid. Top-left: neutral. Top-right: determined. Bottom-left: hurt. Bottom-right: smirk. Only the facial expressions change; everything else stays identical.
+- Neutral: calm, relaxed face, eyes looking straight ahead, mouth closed, as in the reference.
+- Determined: brows lowered and drawn together, intense narrowed eyes, firm closed mouth and clenched jaw.
+- Hurt: a pained wince, inner eyebrows raised and pinched, eyes squeezed partway shut, teeth clenched. No blood, no wounds, no gore.
+- Smirk: confident, with one corner of the mouth raised in an asymmetric half-smile and one eyebrow slightly raised.
+All four portraits face directly forward with the same head angle and upright posture. Every portrait must be exactly the same size: tops of the hair, eyes, chins and shoulders aligned in every quadrant, with the whole head, all hair and both shoulders visible and never touching the edges or neighboring portraits. Flat cel-shaded anime game art matching the second reference: clean thin dark outlines, crisp two-tone cel shading with one darker tone per color, no gradients, no painterly rendering, no 3D render. Plain uniform light grey background. Fully clothed, livestream-safe. Original fictional character, not resembling any real person or existing character. No text, no labels, no borders, no watermark.
+
+The third reference is a previous draft of this expression sheet. Keep its good facial expressions, armor and consistency, but correct the framing: in that draft the tips of the top two portraits' ponytails are cut off, and the bottom portraits nearly touch the ones above.
+CRITICAL FRAMING: Draw every portrait smaller within its quadrant, occupying only about 80 percent of each quadrant's height. Leave a wide, clearly visible band of empty light grey background above every ponytail, especially at the top edge of the image, and a wide band of empty light grey background between the two rows. The entire pointed top of each ponytail must be fully drawn and closed by an outline. Use the same smaller scale for all four portraits. Make her eyes slightly narrower and more mature, like the first two references, and keep the gold hair clasp small like those references.
+```
+
+### Glaive warrior — pass 3
+
+- Time: 2027-01-01, 08:48:55 AM ET
+- Aspect ratio: 1:1
+- Output: glaive_pass3.jpg (not committed)
+- Result: Selected for the final.
+- References:
+  - boss-glaive_pick_seed2201.png (not committed)
+  - concept-art/placeholders/2027-01-01/turnarounds/glaive_turnaround.png
+  - glaive_pass1.jpg (not committed)
+
+Prompt:
+
+```text
+The first reference image is the approved design of an original character, and the second is her turnaround sheet. Preserve her exact face, hairstyle and outfit.
+She is a clearly adult East Asian woman around 30. Mature slender oval face with a defined chin, narrow dark eyes with subtle dark eyeliner, thin dark eyebrows, fair skin, small muted rose lips. Jet-black hair in a high ponytail held by a small gold ornamental clasp, with swept side bangs across her forehead and two long straight locks framing her face and falling past her chest. Fully covering dark crimson-red armor with gold trim: high closed collar with gold wave patterns, upper chest plate with two horizontal gold lines and a gold diamond lattice, layered segmented shoulder guards edged in gold. Keep her more slender, narrower shoulders. Show only the upper part of the silver glaive blade on the viewer's left behind her shoulder, as in the front view, without covering her face.
+
+Facial expression reference sheet of this exact character. Square canvas, four equal square panels in a 2x2 grid, separated by generous empty space.
+Top-left panel: NEUTRAL, calm face, relaxed eyes, closed mouth.
+Top-right panel: DETERMINED, brows furrowed down, intense narrowed eyes, closed firm mouth.
+Bottom-left panel: HURT, inner brows raised in pain, eyes squeezed shut, grimacing with clenched teeth. No blood or wounds.
+Bottom-right panel: SMIRK, confident asymmetric half-smile, one corner of her mouth raised.
+
+The third image is a previous draft. Reuse its consistent adult face, hair, armor and expressions, but zoom out so each bust is smaller and completely framed. In every panel, the character's bust must fit entirely inside the central portion of that panel, with a large empty margin above the ponytail and below the chest. Do not crop any hair. The entire black ponytail, including its rounded top above the gold clasp, must be visible with empty background above it.
+Each panel is a head-and-shoulders portrait, front view, identical head angle, identical scale and identical placement. In all four panels place the glaive blade behind her on the viewer's left at exactly the same height and angle, with its tip at the same level as the gold hair clasp.
+Match the flat cel-shaded anime style of the second reference: clean thin dark outlines, crisp two-tone cel shading, no gradients. Plain uniform light grey background across the whole image. Fully clothed, livestream-safe, original character. No text, no labels, no panel borders, no watermark.
+```

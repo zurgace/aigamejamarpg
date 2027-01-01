@@ -12,3 +12,5 @@ REX MODE works mainly on `main`. Elf (The Nose Knows) uses `the-nose-branch`.
 - `google-mode` is for the anti-gravity Gemini Neon account.
 - `grunt-mode` is for the local LLM, treated as the grunt worker.
 - Elf uses `the-nose-branch`. Most other work still prefers `main`, as the earlier guideline says.
+- Going forward, Grok's work uses `claude-mode` until Grok 5 is available on the account.
+- Keep exactly five branches: `the-nose-branch`, `grunt-mode`, `google-mode`, `claude-mode`, and `main`. No other branches. This is a guideline, not a hard rule.

@@ -29,7 +29,7 @@ namespace Game.Greybox
             EnsureLighting();
             EnsureArenaGeometry();
             var player = EnsurePlayer();
-            DisableTestDummy();
+            PlaceTestDummy(player.transform);
             EnsureDuelist(player.transform);
             EnsureSquads(player.transform);
             EnsureHud(player);
@@ -83,8 +83,8 @@ namespace Game.Greybox
 
             DisableNamed("WallRunWall");
             DisableNamed("Platform_A");
-            DisableNamed("Platform_B");
             DisableNamed("Platform_C");
+            PlacePlatformB();
             EnsureArenaWalls();
         }
 
@@ -116,12 +116,47 @@ namespace Game.Greybox
                 go.SetActive(false);
         }
 
-        static void DisableTestDummy()
+        void PlaceTestDummy(Transform player)
         {
-            foreach (var dummy in FindObjectsByType<TestDummyEnemy>(FindObjectsInactive.Include))
+            // Lian spawns at z = 2. Keep the dummy off that point and off the player checkpoint.
+            var spot = new Vector3(-7f, 1f, -8f);
+            TestDummyEnemy dummy = null;
+            foreach (var found in FindObjectsByType<TestDummyEnemy>(FindObjectsInactive.Include))
             {
-                dummy.gameObject.SetActive(false);
+                dummy = found;
+                break;
             }
+
+            if (dummy == null)
+            {
+                var go = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+                go.name = "TestDummy";
+                go.layer = 7;
+                ApplyMaterial(go, dummyMaterial);
+                dummy = go.AddComponent<TestDummyEnemy>();
+            }
+
+            dummy.gameObject.SetActive(true);
+            dummy.transform.position = spot;
+            dummy.Configure(combatTuning, player, dummy.GetComponentInChildren<Renderer>());
+        }
+
+        static void PlacePlatformB()
+        {
+            GameObject platform = null;
+            foreach (var candidate in FindObjectsByType<Transform>(FindObjectsInactive.Include))
+            {
+                if (candidate.name == "Platform_B")
+                {
+                    platform = candidate.gameObject;
+                    break;
+                }
+            }
+            if (platform == null)
+                return;
+            platform.SetActive(true);
+            // Pull the platform fully inside the 12 m arena radius.
+            platform.transform.position = new Vector3(-6f, 2.75f, 8f);
         }
 
         GameObject EnsurePlayer()

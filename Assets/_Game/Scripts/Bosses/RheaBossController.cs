@@ -96,6 +96,8 @@ namespace Game.Bosses
         void ResetEncounter()
         {
             _phase = 1;
+            _phaseOpenerDone = false;
+            SetFurnaceTint(false);
             _segment = 1;
             _hp = MaxHp;
             _posture = 0f;
@@ -592,6 +594,7 @@ namespace Game.Bosses
                 _segment++;
                 _phase = 2;
             _phaseOpenerDone = false;
+            SetFurnaceTint(true);
                 _hp = MaxHp;
                 _posture = 0f;
                 _state = State.Transition;
@@ -739,6 +742,16 @@ namespace Game.Bosses
             Vector3 to = Flat(_player.position) - Flat(transform.position);
             if (to.sqrMagnitude > 0.01f)
                 transform.rotation = Quaternion.LookRotation(to.normalized, Vector3.up);
+        }
+
+        void SetFurnaceTint(bool phase2)
+        {
+            var renderer = GetComponent<Renderer>();
+            if (renderer == null)
+                return;
+            Color charcoal = new Color(0.188f, 0.204f, 0.231f);
+            Color furnace = new Color(1f, 0.624f, 0.110f);
+            renderer.material.color = phase2 ? Color.Lerp(charcoal, furnace, 0.55f) : charcoal;
         }
 
         static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0f, v.z);

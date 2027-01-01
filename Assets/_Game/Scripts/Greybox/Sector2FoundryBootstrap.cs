@@ -340,7 +340,20 @@ namespace Game.Greybox
             var boss = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             boss.name = girl != null ? girl.displayName + "_Slot2" : "Iris_Slot2";
             boss.transform.position = new Vector3(0f, 0.9f, 150f);
-            GreyboxPlay.Tint(boss, girl != null ? girl.palettePrimary : new Color(0.44f, 0.72f, 0.91f));
+            bool rheaLook = girl != null && girl.id == "G2";
+            GreyboxPlay.Tint(boss, rheaLook ? new Color(0.188f, 0.204f, 0.231f) : girl != null ? girl.palettePrimary : new Color(0.44f, 0.72f, 0.91f));
+            if (rheaLook)
+            {
+                var core = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                core.name = "FurnaceCore";
+                core.transform.SetParent(boss.transform, false);
+                core.transform.localPosition = new Vector3(0f, 0.25f, 0.45f);
+                core.transform.localScale = Vector3.one * 0.35f;
+                GreyboxPlay.Tint(core, new Color(1f, 0.624f, 0.110f));
+                var coreCollider = core.GetComponent<Collider>();
+                if (coreCollider != null)
+                    coreCollider.enabled = false;
+            }
             var torso = new GameObject("Torso");
             torso.transform.SetParent(boss.transform, false);
             torso.transform.localPosition = new Vector3(0f, 0.4f, 0f);

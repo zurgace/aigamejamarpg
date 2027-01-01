@@ -3526,7 +3526,7 @@ Unity paths: `Assets/_Game/Environment/HeroProps/` and `concept-art/world/2027-0
 
 # AI disclosure entry: Hero parkour animations (2027-01-01)
 
-Placeholder hero parkour clips for the Asmongold AI Game Jam 2027 entry. Staged only; not committed.
+Placeholder hero parkour clips for the Asmongold AI Game Jam 2027 entry. Committed in 71f01fe.
 
 ## Tools and date
 - Date: 2027-01-01 (America/Detroit, ET).

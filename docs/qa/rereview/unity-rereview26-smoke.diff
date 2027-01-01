@@ -1,0 +1,18 @@
+--- /tmp/smoke-before-rr25b.md	2027-01-01 13:46:21.033192182 -0500
++++ docs/qa/smoke-test-first-open.md	2027-01-01 13:49:32.819896749 -0500
+@@ -587,3 +587,15 @@
+ 5. Sector 3 signatures: after the Sector 3 gear-tear, fire Pocket Astrolabe or Field Prism. Confirm a new run does not keep it.
+ 6. Noa debug spawn: in the Editor, F7 may spawn Noa. A release player build must not show "Spawn Noa (debug)".
+ 7. Run Tools > P0 Import Check and send p0_import_report.txt (path: the Unity project root, next to the Assets folder, unless the Editor's working directory differs). Note that this menu item currently reimports the hero animation FBXs.
++
++
++## Re-review 26 checks (45006d2), Jan 1, 2027
++
++1. Open the project and confirm the Console has no compile errors.
++2. Rhea: fight through phase 1, the phase transition and phase 2, including an uppercut or flurry finisher that holds before the hit. Pause, die and Retry during that hold, and confirm movement and attacks still work and the phase returns to 1. Break her, deathblow her, and confirm Sector 2 gear-tear.
++3. Heptarch: break the core, deathblow each phase, and confirm the ending, credits and Back to title. In the MVP build, confirm no missiles.
++4. F9: press F9 while paused, on the death card, during a deathblow and during the ending. Confirm pause, resume, Retry and the cursor still work. With keyboard and gamepad, move through every pause item, including Shake and Hide ending subtitles.
++5. Sector 1: pause during the phase-transition deathblow and confirm the transition is not cut short.
++6. Friend build: confirm the pause menu has no "Spawn Noa (debug)" item and F7 does nothing.
++7. Parkour clips: select each Hero_* FBX and confirm the Rig is Humanoid. They are not used by the controller yet.
++8. If the P0 tools are added, run Tools > P0 Import Check and send p0_import_check_report.txt (path: the Unity project root, next to Assets). The current P0 script matches clip names starting with "hero_", but the files are named "Hero_", so check that the report lists the clips.

@@ -1,0 +1,125 @@
+--- /tmp/review-before-rr25b.md	2027-01-01 13:46:21.029192205 -0500
++++ unity-skeleton-review.md	2027-01-01 13:49:35.619869464 -0500
+@@ -1718,3 +1718,122 @@
+ ### Recommendation
+ 
+ Move to 629bd34 for the first Editor open. Confirm the Console is clean, run the Edit Mode tests if they appear, then play a full run.
++
++
++## Re-review 26 (629bd34..45006d2), Jan 1, 2027 1:49 PM ET, static only
++
++Fetched origin/claude-mode. The tip is 45006d217248444d772da275bc961b5bc619c56d. Nothing is past it.
++
++Commits after 629bd34, in order: 2bd43cf trailer v2, db595cb F9 ending-subtitle toggle, e4515ea Q23 and Q24, 095ff02 audio set 22, 7592163 Rhea uppercut/slam/super armor, e13d2af Rhea phase 2 ram/flurry/vent, 71f01fe hero parkour clips, 86f60fb Rhea phase 2 vents and ram stops, b92adcc Rhea intro/retry/transition timing, 2f0a333 Rhea swing variants and stop-time hold, aafef40 Rhea furnace palette, ef1d1fa Heptarch tightening, d18d2eb Target Heptarch missile volley, 5f0fd76 integration checklist, ac82335 Target BuildProfile, 4e9f7db DebugForceNoa reset, 1b5d6f8 S1 pause during the deathblow lock, be2f3ce non-Development friend build, 45006d2 rr25 QA notes.
++
++Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs. docs/team-plan.md was not edited.
++
++**Verdict: READY** for the recorded run at 45006d2, and **READY** for the friend build at 45006d2, on static review only. No input lock, soft-lock or compile break was found in this range. Peter can move from 629bd34 to 45006d2 for the first Editor open and the friend build. Neither build has been compiled or played here.
++
++### Standing check (first), Rhea at the top
++
++| Boss | Controller | Hits, posture, parry, break | Deathblow prompt (cache) | Defeated and next scene | HUD bar |
++| --- | --- | --- | --- | --- | --- |
++| **Rhea (slot 2)** | RheaBossController (Sector2FoundryBootstrap.cs:361-364, needs Boss/RheaArchetype, which exists) | yes. Parry routes through ParryResolver (RheaBossController.cs:128-131) into NotifyParried (:547). Posture break (:530-533) and forced break at 0 HP (:533, :725) | yes. CanReceiveDeathblow is IsBroken and IsAlive (:19), and IsBroken includes ForcedBroken (:17). Registered in OnEnable, unregistered in OnDisable (:125-134) | Shutdown on the final deathblow (:578-581). Sector2Flow sees the boss not alive through Sector2BossLookup and starts the gear-tear (Sector2Flow.cs:24-38) | yes, IBossHud |
++| Iris, Noa (debug) | IrisBossController | unchanged since rr25 | yes | Sector2Flow, gear-tear | yes |
++| Lian, Mireille, Kaede (slot 1) | Duelist / Kaede | unchanged apart from the S1 pause timer fix | yes | Sector1Flow, gear-tear | yes |
++| Astra, Vela (slot 3) | ConductorBossController | unchanged | yes | Sector3Flow, gear-tear | yes |
++| Heptarch | HeptarchBossController | yes. Break exposes the core; CanReceiveDeathblow needs IsBroken, IsAlive and CoreExposed (:24) | yes | Final deathblow sets FinalDeathblowStarted (:730-731); EndingBeat starts on it (EndingBeat.cs:23) and loads Ending at 18 s | yes |
++
++**Rhea stop-time hold (2f0a333).** Despite the name, it does not change Time.timeScale and does not disable player control. It holds only Rhea's own attack timer: while _stopHoldLeft > 0 it subtracts Time.deltaTime from _timer and returns (RheaBossController.cs:389-397). The hold starts 0.20 s before the hit on an uppercut or the flurry finisher when the startup offset is at least 0.20 s (:335), and lasts 0.35 s (:391).
++- Every exit path: there is no timeScale or control change to restore. Pause, hit stop, player death, Retry, F9, a deathblow and a scene load cannot leave time stopped, because the hold never stops it.
++- Pause: Time.deltaTime is 0 while paused, so the hold freezes and resumes with the game.
++- Coroutines: Rhea starts none, so nothing can hang on scaled time.
++- Retry: ResetEncounter returns to phase 1, segment 1, full HP and posture 0 (:96-122). It does not clear _stopHoldLeft, but the state becomes Intro, and the next StartHit resets both hold fields (:335-336).
++- Phase 1 to 2: the non-final deathblow raises the segment and sets phase 2, then a 2.10 s Transition (:583-592, :196-201). Phase 2 vents run only while Rhea is alive, in phase 2 and not broken (FoundryVent.cs:39-46), so Retry and the break stop them.
++- Minor: the hold uses scaled Time.deltaTime while the attack timer advances by the same scaled dt, so hit stop stretches the hold in real time. It still ends.
++
++### Heptarch (ef1d1fa, d18d2eb)
++
++- Missiles are Target only: the missiles weight is 0 unless BuildProfile.Target and phase 2 or later (HeptarchBossController.cs:313). The MVP fight does not spawn them.
++- They are telegraphed: "missiles" is white and parryable, with a 1.0 s startup (:350, :389). Four missiles fire 0.30 s apart (:414-419).
++- Dodgeable: homing stops within 6 m (HeptarchMissile.cs:51-52), and an invulnerable or dodging player returns Dodged without being hit (:96-97). A perfect parry reflects; a normal parry or guard destroys (:98-102).
++- Not pooled: each missile is a new sphere that is destroyed on expire (HeptarchMissile.cs:121, HeptarchBossController FireMissile). At most a few are alive, so this is minor.
++- Missiles are cleared on reset, break and forced break (:151, and the EnterBreak/EnterForcedBreak additions).
++- Transition clock now starts at the deathblow press (:233-234, :728) and EndDeathblowLock no longer resets it. The sequence is skipped while paused (:203). No stall.
++- Ending: EndingBeat now begins when the final deathblow lock starts (EndingBeat.cs:23), about 0.9 s earlier than when the lock ended. The ending still runs 18 s and loads Ending. No lock.
++- Stolen abilities deal 60% damage and 50% posture to the Heptarch, capped at 90 HP per segment (:689-697). This slows the fight; it does not block the break.
++
++### Target BuildProfile (ac82335)
++
++Resources/BuildProfile.asset has target: 0, and ProjectSettings has no TARGET_BUILD define. BuildProfile.Target is therefore false, and Sector 2 MVP HP stays mvpHpPerSegment 280 (SectorData.cs:14, Sector2.asset hpPerSegment 360). The Target HP of 360 applies only if the asset or the define is turned on.
++
++### DebugForceNoa reset (4e9f7db)
++
++Cleared on BeginRun (RunState.cs:163), ClearRun (RunState.cs:197) and Title (FlowScene.cs:35-36). The field itself is not inside a development guard (Sector2FoundryBootstrap.cs:372), so the release build compiles. The F7 key and the pause item that set it remain inside UNITY_EDITOR || DEVELOPMENT_BUILD.
++
++### S1 pause during the deathblow lock (1b5d6f8)
++
++DuelistBossController now adds unscaled dt to _transitionElapsed only inside TickSequence while in Deathblow (:150-151), and TickSequence is skipped while paused (:140-141). BeginDeathblowLock resets the elapsed time (:351). A pause during the lock no longer shortens the 2.667 s transition. Fixed.
++
++### Friend build (be2f3ce)
++
++.github/workflows/build-windows.yml sets customParameters: "" and says not to pass -development (:74-76). After the build, boot.config is checked for player-connection-debug=1 or player-connection-mode=Listen, and the job fails if either is present (:95-100). A release player does not define DEVELOPMENT_BUILD, so F7 and "Spawn Noa (debug)" are compiled out. The check depends on those boot.config keys; confirm the uploaded artifact has no "Spawn Noa (debug)" pause item.
++
++### F9 ending-subtitle toggle (db595cb)
++
++F9 only flips CaptureSettings.HideEndingSubtitles (CaptureSettings.cs:16-22). PauseMenu polls it at the start of Update (PauseMenu.cs:53), before the death-card return (:54), so it works while paused, on the death card, during the ending and during a deathblow lock. It does not touch timeScale, the cursor, gameplay input or IMGUI focus. Pause and resume still save and restore timeScale and the cursor lock (:213-231).
++- Persistence: a static bool, not saved to disk. It starts off each launch and survives scene loads and Retry within a session. With domain reload disabled it can stay on between Editor play sessions. Minor, capture only.
++- Navigation: PauseButtonCount is 8 in the Editor or a development build and 7 in release (:150-160), and MenuNav.Move wraps over that count, so keyboard and gamepad reach the shake toggle, the dev-only Noa item and the new subtitle item. The indices match Activate (:187-203).
++- Clash: F9 is read only here. F7 is the only other function key.
++- Cosmetic: the last button ends 10 px below the box. In the Editor the last button is at y+338 with height 32, and the box height is 40 + 8*40 = 360. It is still clickable.
++
++### Audio set 22 and Iris keys (095ff02)
++
++Iris CurrentHitId now returns I1b while the ring is returning, otherwise I1c or I1a (IrisBossController.cs:38). The only readers are audio: the reflection lookup (PrototypeAudio.cs:954) and the white-ring telegraph (:1119), and both already listed I1a, I1b and I1c. No boss controller branches on these keys. 60 WAVs, all in LFS, 8,368,220 bytes, Decompress On Load, Vorbis. No missing metas, no duplicate GUIDs, no asmdef. All 247 clip-bank references resolve, and every bank field matches the script. 37 set 22 clips are referenced; the other 23 are imported and left unwired, as the commit says. AI_DISCLOSURE has the set 22 section and names Grok Bot.
++Minor: the Heptarch engine loop is not stopped by Retry. HandleRespawned stops the other loops but not the Heptarch loops, and TickHeptarchAudio stops the core loop only on death. After a Retry the loop can keep playing through the held intro. Audio only.
++
++### Hero parkour clips (71f01fe)
++
++Five FBXs, all in LFS, plus five .events.json sidecars. About 6.59 MB of source files. All have metas. No missing metas and no duplicate GUIDs.
++Each FBX meta has animationType 3 (Humanoid) and avatarSetup 1 (Create From This Model), with clipAnimations empty. So without any Editor script the clips import as Humanoid using their own avatar, not Generic, and not copied from the hero avatar. The sidecar events are not applied by the meta.
++Nothing references the clip GUIDs. Resources/Protagonist.controller uses one other clip (guid c44c80a3...). No T-pose or capsule-fallback risk from these files.
++The committed AI_DISCLOSURE parkour entry still says "Staged only; not committed." Update that wording.
++
++### Trailer v2 (2bd43cf)
++
++Docs only: docs/trailer/trailer-beat-sheet.md. No assets or build files.
++- Length: the beats run 0:00.00 to 0:59.50 with no gaps. Under 60 s.
++- Unedited gameplay: B01 3.00, B05 4.00, B07 4.50, B09 3.50, B10 4.00, B12 4.00, B13 2.50, B14 2.50, B16 4.00, B18 4.00 = 36.00 s. Without B16, the in-game slow motion, 32.00 s. Both are at least 30 s.
++- Counted clips list no added text. Title and credits are separate cards B20 and B21, after the B19 cinematic.
++- No QR code, download direction or playtest request in the beat sheet. The only URL is the internal FAQ citation, marked as not for the trailer.
++
++FAQ, quoted exactly from sources/faq-2027-01-01.md:
++- "Yes. Several unedited gameplay clips can add up to at least 30 seconds. For example, you can use two unedited 15-second clips. Keep the entire YouTube or Vimeo trailer, including titles and credits, at 60 seconds or less."
++- "A YouTube or Vimeo trailer can run up to 60 seconds and must include at least 30 seconds of unedited gameplay across one or more clips."
++- "Use names or artwork you have permission to show. Keep logos and credits separate from the unedited gameplay clips. Leave out URLs, QR codes, invitations to DM, store pages and instructions for finding or downloading the game. The public votes on footage alone."
++- "Keep covers, thumbnails, footage, descriptions and end cards free of QR codes, download links, offsite directions and playtest requests."
++
++The beat sheet quotes the splice answer as "For example, two unedited 15-second clips in a 59-second trailer can qualify." That is not the saved FAQ wording. The meaning is close, but the quote should be corrected.
++
++Not covered by the FAQ, so [UNCONFIRMED, ask #submission-support]: what "unedited" allows inside a counted clip (cuts between clips, overlays, speed changes, colour grading), whether in-engine slow motion counts, whether replaced music or reinforced SFX affects the count, and whether short captions over gameplay are allowed. Q23 and Q24 (e4515ea) already ask the first two.
++
++### Part B: Editor scripts
++
++Both files were readable.
++
++**ValidateHeroHumanoid.cs: not safe to commit as a validation check.**
++- Assets/Editor is an Editor folder, so it stays out of the player. It has no #if UNITY_EDITOR, which is acceptable inside an Editor folder. No asmdef.
++- Usings are present. The APIs used exist in 6000.7: ModelImporter, defaultClipAnimations, sourceAvatar, clip.isHumanMotion, EditorApplication.Exit. No missing project types. Class and menu "Tools/Animation/Validate Hero Humanoid Clips" do not clash.
++- It modifies assets. It rewrites and reimports the hero model importer (lines 62-64) and each clip importer (settings, loop, root locks, sidecar events, SaveAndReimport at :123). The menu name says Validate, and the header comment "Does" describe the changes, but the menu name does not say it reimports. The comment at :11 says it checks that the sampled left hand stays on the left; the code never samples it.
++- No report file. Results go to the Console, or to the batch -logFile.
++- Batch mode: the early returns for a missing hero model (:59) or invalid avatar (:70) do not call EditorApplication.Exit, so a batch run can exit 0 after those errors.
++- Fixes: make it read-only, or rename the menu to say it applies import settings. Write a report file in the project root. Exit non-zero on the early failures. Remove or implement the left-hand check.
++
++**ApplyAnimationEvents.cs (handoff): compiles, and it is honest about modifying assets, but do not commit it alongside the P0 copy.**
++- Intended for Assets/Editor. No #if UNITY_EDITOR. No asmdef.
++- It applies sidecar events to the selected FBX importers and calls SaveAndReimport. The menu "Tools/Animation/Apply Sidecar Animation Events" says Apply. Output is a Console log only.
++- It differs from (local notes) only by the missing #if UNITY_EDITOR / #endif and the header path comment (Assets/Editor versus Assets/_Game/Editor). Same global class name ApplyAnimationEvents. If both copies are in the project, CS0101.
++- Recommendation: commit only the P0 copy, which has the UNITY_EDITOR guard, placed in an Editor folder. Do not commit the handoff copy as well.
++- Neither copy clashes with ValidateHeroHumanoid or P0AnimationImportCheck. The repo at 45006d2 has no Editor scripts other than the tests, and no MenuItem.
++
++P0AnimationImportCheck.cs changed on disk at 1:45 PM ET, after rr25. It now has a read-only "Tools/P0 Import Check" that writes p0_import_check_report.txt, and a separate "Tools/P0 Apply Import Settings" that writes p0_import_report.txt. Both reports go to the project root. One problem: IsHeroClip matches names starting with "hero_" case-sensitively, but the committed files are named Hero_WallRun and so on, so it can skip every clip. The rr25 smoke step says P0 Import Check writes p0_import_report.txt and reimports; that note is now out of date.
++
++### Recommendation
++
++Move to 45006d2. On the first Editor open, confirm a clean Console, then play Rhea through both phases, the Heptarch ending, and F9.

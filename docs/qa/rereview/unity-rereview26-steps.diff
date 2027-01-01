@@ -1,0 +1,11 @@
+--- /tmp/steps-before-rr25b.md	2027-01-01 13:46:21.037192159 -0500
++++ first-recorded-run-steps.md	2027-01-01 13:49:32.823896710 -0500
+@@ -39,3 +39,8 @@
+ 27. **Re-review 25, 629bd34 is READY on static review.** On the first Editor open, confirm the Console is clean and the Edit Mode tests appear.
+ 28. **Bosses:** break and deathblow Mireille, Vela, and every other boss the lineup reaches.
+ 29. **Squads:** clear each locked Sector 2 and final-approach squad and confirm the barriers open.
++
++
++30. **Re-review 26, 45006d2 is READY on static review.** Confirm the Console is clean on the first Editor open.
++31. **Rhea:** finish both phases, including a held uppercut or flurry finisher, then deathblow and confirm the gear-tear. Pause and Retry during the hold.
++32. **Heptarch and F9:** finish the Heptarch and confirm the ending. Press F9 in pause, on the death card and during the ending, and confirm input still works.

@@ -1022,6 +1022,14 @@ namespace Game.Audio
             var heptarch = FindAnyObjectByType<HeptarchBossController>();
             if (heptarch == null || _bank == null)
                 return;
+            if (heptarch.FightHeld)
+            {
+                if (_heptarchCoreLoop != null && _heptarchCoreLoop.isPlaying)
+                    _heptarchCoreLoop.Stop();
+                if (_heptarchExposedLoop != null && _heptarchExposedLoop.isPlaying)
+                    _heptarchExposedLoop.Stop();
+                return;
+            }
             if (!heptarch.FightHeld && !_heptarchCoreLoop.isPlaying && _bank.heptarchEngineCoreLoop != null && heptarch.IsAlive)
             {
                 _heptarchCoreLoop.clip = _bank.heptarchEngineCoreLoop;

@@ -18,6 +18,11 @@ namespace Game.Flow
         public string CheckpointId { get; private set; } = "CP0";
         public Vector3 CheckpointPosition { get; private set; } = new Vector3(0f, 0.9f, 2f);
         public int Scrap { get; private set; }
+        public int TemperedEdge { get; private set; }
+        public int PostureBreaker { get; private set; }
+        public int ReinforcedPlating { get; private set; }
+        public int TwinThrusters { get; private set; }
+        public bool Sector1Blueprint { get; private set; }
         readonly System.Collections.Generic.HashSet<string> _creditedSlots = new System.Collections.Generic.HashSet<string>();
         readonly System.Collections.Generic.HashSet<string> _clearedSquads = new System.Collections.Generic.HashSet<string>();
         readonly System.Collections.Generic.HashSet<string> _collectedCaches = new System.Collections.Generic.HashSet<string>();
@@ -83,6 +88,11 @@ namespace Game.Flow
             ChosenName = chosen.displayName;
             InRun = true;
             Scrap = 0;
+            TemperedEdge = 0;
+            PostureBreaker = 0;
+            ReinforcedPlating = 0;
+            TwinThrusters = 0;
+            Sector1Blueprint = false;
             _creditedSlots.Clear();
             _clearedSquads.Clear();
             _collectedCaches.Clear();
@@ -97,17 +107,76 @@ namespace Game.Flow
             ChosenName = null;
             Lineup = null;
             Scrap = 0;
+            TemperedEdge = 0;
+            PostureBreaker = 0;
+            ReinforcedPlating = 0;
+            TwinThrusters = 0;
+            Sector1Blueprint = false;
             _creditedSlots.Clear();
             _clearedSquads.Clear();
             _collectedCaches.Clear();
             SetCheckpoint("CP0", GameFlow.Sector1Scene, new Vector3(0f, 0.9f, 2f));
         }
 
+        public bool TrySpend(int cost)
+        {
+            if (cost < 0 || Scrap < cost)
+                return false;
+            Scrap -= cost;
+            return true;
+        }
+
+        public int UpgradeLevel(string id)
+        {
+            switch (id)
+            {
+                case "tempered_edge": return TemperedEdge;
+                case "posture_breaker": return PostureBreaker;
+                case "reinforced_plating": return ReinforcedPlating;
+                case "twin_thrusters": return TwinThrusters;
+                default: return 0;
+            }
+        }
+
+        public void SetUpgradeLevel(string id, int level)
+        {
+            switch (id)
+            {
+                case "tempered_edge": TemperedEdge = level; break;
+                case "posture_breaker": PostureBreaker = level; break;
+                case "reinforced_plating": ReinforcedPlating = level; break;
+                case "twin_thrusters": TwinThrusters = level; break;
+            }
+        }
+
+        public void UnlockSector1Blueprint()
+        {
+            Sector1Blueprint = true;
+        }
+
+        readonly System.Collections.Generic.Dictionary<string, Vector3> _sceneCheckpoints = new System.Collections.Generic.Dictionary<string, Vector3>();
+        readonly System.Collections.Generic.Dictionary<string, string> _sceneCheckpointIds = new System.Collections.Generic.Dictionary<string, string>();
+
         public void SetCheckpoint(string id, string scene, Vector3 position)
         {
             CheckpointId = id;
             CheckpointScene = scene;
             CheckpointPosition = position;
+            _sceneCheckpoints[scene] = position;
+            _sceneCheckpointIds[scene] = id;
+        }
+
+        public void UseCheckpointForScene(string scene)
+        {
+            CheckpointScene = scene;
+            if (_sceneCheckpoints.TryGetValue(scene, out var position))
+                CheckpointPosition = position;
+            else if (scene == GameFlow.BossScene)
+                CheckpointPosition = new Vector3(0f, 0.9f, -6f);
+            else if (scene == GameFlow.Sector1Scene)
+                CheckpointPosition = new Vector3(0f, 0.9f, 2f);
+            if (_sceneCheckpointIds.TryGetValue(scene, out var id))
+                CheckpointId = id;
         }
 
         public bool CreditScrap(string slotId, int amount)

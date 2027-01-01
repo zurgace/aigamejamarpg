@@ -67,7 +67,7 @@ namespace Game.Player
 
             if (_input.ParryPressed)
                 _parryPressedLatched = true;
-            if (_input.DeathblowPressed)
+            if (_input.DeathblowPressed && !Game.Flow.PrinterStation.BlocksCombatInput)
                 _deathblowPressedLatched = true;
             if (_input.LightPressed)
                 _lightPressedLatched = true;

@@ -3,32 +3,68 @@ using UnityEngine.SceneManagement;
 
 namespace Game.Flow
 {
-    public static class FlowBootstrap
+    /// <summary>
+    /// Builds each flow scene after it loads. RuntimeInitializeOnLoad only covers
+    /// the first scene, so later loads use SceneManager.sceneLoaded.
+    /// </summary>
+    public class FlowBootstrap : MonoBehaviour
     {
+        static FlowBootstrap _instance;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        static void AfterSceneLoad()
+        static void AfterFirstScene()
+        {
+            Ensure();
+            _instance.Build(SceneManager.GetActiveScene());
+        }
+
+        static void Ensure()
+        {
+            if (_instance != null)
+                return;
+            var go = new GameObject("FlowBootstrap");
+            DontDestroyOnLoad(go);
+            _instance = go.AddComponent<FlowBootstrap>();
+        }
+
+        void OnEnable()
+        {
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+
+        void OnDisable()
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+        }
+
+        void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            Build(scene);
+        }
+
+        void Build(Scene scene)
         {
             RunState.Ensure();
             PauseMenu.Ensure();
             Game.Audio.PrototypeAudio.Ensure();
             Game.Audio.FlowAudio.Ensure();
 
-            string scene = SceneManager.GetActiveScene().name;
-            if (scene == GameFlow.BossScene)
+            string name = scene.name;
+            if (name == GameFlow.BossScene)
             {
-                if (UnityEngine.Object.FindAnyObjectByType<Sector1Flow>() == null)
+                if (FindAnyObjectByType<Sector1Flow>() == null)
                     new GameObject("Sector1Flow").AddComponent<Sector1Flow>();
                 return;
             }
 
-            if (scene == GameFlow.Sector1Scene)
+            if (name == GameFlow.Sector1Scene)
             {
-                if (UnityEngine.Object.FindAnyObjectByType<Game.Greybox.Sector1SkybridgeBootstrap>() == null)
+                if (FindAnyObjectByType<Game.Greybox.Sector1SkybridgeBootstrap>() == null)
                     new GameObject("Sector1SkybridgeBootstrap").AddComponent<Game.Greybox.Sector1SkybridgeBootstrap>();
                 return;
             }
 
-            FlowScreen? screen = scene switch
+            FlowScreen? screen = name switch
             {
                 GameFlow.TitleScene => FlowScreen.Title,
                 GameFlow.OpeningScene => FlowScreen.Opening,
@@ -40,11 +76,13 @@ namespace Game.Flow
             if (screen == null)
                 return;
 
-            if (UnityEngine.Object.FindAnyObjectByType<FlowScene>() == null)
+            var existing = FindAnyObjectByType<FlowScene>();
+            if (existing == null)
             {
                 var go = new GameObject("FlowScene");
-                go.AddComponent<FlowScene>().screen = screen.Value;
+                existing = go.AddComponent<FlowScene>();
             }
+            existing.screen = screen.Value;
 
             if (Camera.main == null)
             {

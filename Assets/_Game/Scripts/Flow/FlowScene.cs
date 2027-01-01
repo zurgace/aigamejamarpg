@@ -23,6 +23,8 @@ namespace Game.Flow
         GirlData _picked;
         bool _kidnapping;
         string _lastHoverId;
+        int _focus;
+        bool _confirmLatch;
 
         void Awake()
         {
@@ -50,6 +52,8 @@ namespace Game.Flow
                         DrawPick();
                     break;
                 case FlowScreen.Sector3:
+                    if (MenuNav.Confirm())
+                        GameFlow.Load(GameFlow.FinalScene);
                     DrawCard(
                         "Sector 3 — coming soon",
                         SectorBody("Crown Spire"),
@@ -57,6 +61,8 @@ namespace Game.Flow
                         () => GameFlow.Load(GameFlow.FinalScene));
                     break;
                 case FlowScreen.Final:
+                    if (MenuNav.Confirm())
+                        GameFlow.Load(GameFlow.EndingScene);
                     DrawCard(
                         "Final confrontation — coming soon",
                         "The remaining rivals and the chosen girl wait at the bottom.",
@@ -71,11 +77,23 @@ namespace Game.Flow
 
         void DrawTitle()
         {
+            _focus = MenuNav.Move(_focus, 2);
+            if (MenuNav.Confirm())
+            {
+                if (_focus == 0)
+                {
+                    RunState.Ensure().ClearRun();
+                    GameFlow.Load(GameFlow.OpeningScene);
+                }
+                else
+                    GameFlow.QuitGame();
+            }
+
             DrawCard("Pairing Lounge", "Greybox flow skeleton. Start a run, or quit.", "Start", () =>
             {
                 RunState.Ensure().ClearRun();
                 GameFlow.Load(GameFlow.OpeningScene);
-            }, "Quit", GameFlow.QuitGame);
+            }, "Quit", GameFlow.QuitGame, _focus);
         }
 
         void DrawPick()
@@ -86,6 +104,28 @@ namespace Game.Flow
 
             var girls = run.Girls();
             System.Array.Sort(girls, (a, b) => a.order.CompareTo(b.order));
+            _focus = MenuNav.Move(_focus, girls.Length + 1);
+            if (_focus < girls.Length && girls[_focus] != null)
+            {
+                _hover = girls[_focus];
+                if (_hover.id != _lastHoverId)
+                {
+                    _lastHoverId = _hover.id;
+                    FlowEvents.RaiseSelectionHover(_hover.id);
+                }
+            }
+            if (MenuNav.Confirm())
+            {
+                if (_focus < girls.Length)
+                    _picked = girls[_focus];
+                else if (_picked != null)
+                {
+                    run.BeginRun(_picked);
+                    _kidnapping = true;
+                    _focus = 0;
+                }
+            }
+
             GirlData hovered = null;
             for (int i = 0; i < girls.Length; i++)
             {
@@ -96,8 +136,15 @@ namespace Game.Flow
                 if (rect.Contains(Event.current.mousePosition))
                     hovered = girl;
                 string label = girl.displayName + "  ·  " + girl.style;
+                var old = GUI.color;
+                if (_focus == i)
+                    GUI.color = new Color(0.75f, 0.9f, 1f);
                 if (GUI.Button(rect, label))
+                {
                     _picked = girl;
+                    _focus = i;
+                }
+                GUI.color = old;
             }
 
             if (hovered != null && hovered.id != _lastHoverId)
@@ -113,11 +160,16 @@ namespace Game.Flow
                 GUI.Label(new Rect(470, 180, 420, 40), "Selected: " + _picked.displayName);
 
             GUI.enabled = _picked != null;
+            var confirmColor = GUI.color;
+            if (_focus == girls.Length)
+                GUI.color = new Color(0.75f, 0.9f, 1f);
             if (GUI.Button(new Rect(470, 240, 200, 40), "Confirm"))
             {
                 run.BeginRun(_picked);
                 _kidnapping = true;
+                _focus = 0;
             }
+            GUI.color = confirmColor;
             GUI.enabled = true;
         }
 
@@ -125,15 +177,20 @@ namespace Game.Flow
         {
             var run = RunState.Ensure();
             string chosen = string.IsNullOrEmpty(run.ChosenName) ? "her" : run.ChosenName;
-            string sector1 = run.BossNameForSector("sector1");
             string sector3 = run.BossNameForSector("sector3");
+            string pickNote = run.ChosenId == "G1"
+                ? "You picked Lian. The Sector 1 fight is still Lian, the only built Duelist.\n"
+                : "";
             string body =
                 "The other seven surround " + chosen + ".\n" +
-                "Sector 1: " + sector1 + "\n" +
+                pickNote +
+                "Sector 1 fight: Lian\n" +
                 "Sector 3: " + sector3 + "\n" +
-                KidnappingLine(run, sector1) + "\n" +
+                KidnappingLine(run, "Lian") + "\n" +
                 Banter.Format("We'll take {chosen} down to the cradle. The rest of you, hold your sectors.") + "\n" +
                 "Run seed: " + (run.Lineup != null ? run.Lineup.seed : "");
+            if (MenuNav.Confirm())
+                GameFlow.Load(GameFlow.Sector1Scene);
             DrawCard("Kidnapping", body, "Continue", () => GameFlow.Load(GameFlow.Sector1Scene));
         }
 
@@ -146,6 +203,11 @@ namespace Game.Flow
                 chosen + ": \"You came all the way down for me.\"\n" +
                 "The lights shift. \"Now nobody else gets to choose. Not them. Not you.\"\n\n" +
                 "Credits\nGreybox flow skeleton\nRun seed: " + seed;
+            if (MenuNav.Confirm())
+            {
+                run.ClearRun();
+                GameFlow.Load(GameFlow.TitleScene);
+            }
             DrawCard("Ending", body, "Back to title", () =>
             {
                 run.ClearRun();
@@ -155,12 +217,10 @@ namespace Game.Flow
 
         static string KidnappingLine(RunState run, string sector1Name)
         {
-            if (run.Lineup == null || run.Lineup.bossIds.Count == 0)
-                return "";
-            var girl = run.FindGirl(run.Lineup.bossIds[0]);
+            var girl = run.FindGirl("G1");
             if (girl == null || string.IsNullOrEmpty(girl.kidnapping))
                 return sector1Name;
-            return girl.displayName + ": " + Banter.Format(girl.kidnapping);
+            return "Lian: " + Banter.Format(girl.kidnapping);
         }
 
         string SectorBody(string place)
@@ -171,7 +231,7 @@ namespace Game.Flow
             return place + " is not built yet.\nDrawn guardian: " + boss + "\nChosen girl: " + chosen;
         }
 
-        static void DrawCard(string title, string body, string primary, System.Action onPrimary, string secondary = null, System.Action onSecondary = null)
+        static void DrawCard(string title, string body, string primary, System.Action onPrimary, string secondary = null, System.Action onSecondary = null, int focus = 0)
         {
             float w = 640f;
             float h = 320f;
@@ -179,10 +239,20 @@ namespace Game.Flow
             float y = Screen.height * 0.5f - h * 0.5f;
             GUI.Box(new Rect(x, y, w, h), title);
             GUI.Label(new Rect(x + 24f, y + 40f, w - 48f, 180f), body);
+            var old = GUI.color;
+            if (focus == 0)
+                GUI.color = new Color(0.75f, 0.9f, 1f);
             if (GUI.Button(new Rect(x + 24f, y + h - 64f, 180f, 36f), primary))
                 onPrimary?.Invoke();
-            if (!string.IsNullOrEmpty(secondary) && GUI.Button(new Rect(x + 220f, y + h - 64f, 180f, 36f), secondary))
-                onSecondary?.Invoke();
+            GUI.color = old;
+            if (!string.IsNullOrEmpty(secondary))
+            {
+                if (focus == 1)
+                    GUI.color = new Color(0.75f, 0.9f, 1f);
+                if (GUI.Button(new Rect(x + 220f, y + h - 64f, 180f, 36f), secondary))
+                    onSecondary?.Invoke();
+                GUI.color = old;
+            }
         }
     }
 }

@@ -54,6 +54,7 @@ namespace Game.Audio
         public AudioClip printerPurchase;
         public AudioClip printerPrint;
         public AudioClip printerComplete;
+        public AudioClip uiError;
         public AudioClip endingCeramicCrack;
         public AudioClip endingRedShift;
         public AudioClip[] infiltratorWalk;

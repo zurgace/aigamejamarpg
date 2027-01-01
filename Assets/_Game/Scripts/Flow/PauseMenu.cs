@@ -10,9 +10,11 @@ namespace Game.Flow
     public class PauseMenu : MonoBehaviour
     {
         public static bool IsPaused { get; private set; }
+        public static bool ConsumeResumeClick { get; private set; }
 
         float _savedScale = 1f;
         bool _savedCursorLocked;
+        int _focus;
 
         public static void Ensure()
         {
@@ -33,6 +35,18 @@ namespace Game.Flow
 
         void Update()
         {
+            if (ConsumeResumeClick && MouseReleased())
+                ConsumeResumeClick = false;
+
+            if (IsPaused)
+            {
+                _focus = MenuNav.Move(_focus, 4);
+                if (MenuNav.Confirm())
+                    Activate(_focus);
+            }
+
+            if (PrinterStation.IsOpen && !IsPaused)
+                return;
             if (!PausePressed())
                 return;
             if (IsPaused)
@@ -55,43 +69,66 @@ namespace Game.Flow
             if (run != null && run.Lineup != null)
                 GUI.Label(new Rect(x + 16f, y + 28f, width - 32f, 22f), "Run seed: " + run.Lineup.seed);
 
-            if (GUI.Button(new Rect(x + 40f, y + 58f, 200f, 32f), "Resume"))
-                Resume();
-            if (GUI.Button(new Rect(x + 40f, y + 98f, 200f, 32f), "Restart checkpoint"))
-                RestartCheckpoint();
-            if (GUI.Button(new Rect(x + 40f, y + 138f, 200f, 32f), "Quit to title"))
-                QuitToTitle();
-            if (GUI.Button(new Rect(x + 40f, y + 178f, 200f, 32f), "Quit game"))
-                GameFlow.QuitGame();
+            DrawPauseButton(x, y + 58f, 0, "Resume");
+            DrawPauseButton(x, y + 98f, 1, "Restart checkpoint");
+            DrawPauseButton(x, y + 138f, 2, "Quit to title");
+            DrawPauseButton(x, y + 178f, 3, "Quit game");
+        }
+
+        void DrawPauseButton(float x, float y, int index, string label)
+        {
+            var old = GUI.color;
+            if (_focus == index)
+                GUI.color = new Color(0.75f, 0.9f, 1f);
+            if (GUI.Button(new Rect(x + 40f, y, 200f, 32f), label))
+                Activate(index);
+            GUI.color = old;
+        }
+
+        void Activate(int index)
+        {
+            switch (index)
+            {
+                case 0: Resume(); break;
+                case 1: RestartCheckpoint(); break;
+                case 2: QuitToTitle(); break;
+                case 3: GameFlow.QuitGame(); break;
+            }
         }
 
         void Pause()
         {
             IsPaused = true;
+            _focus = 0;
             _savedScale = Time.timeScale > 0f ? Time.timeScale : 1f;
             _savedCursorLocked = Cursor.lockState == CursorLockMode.Locked;
             Time.timeScale = 0f;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+            SetGameplayEnabled(false);
             FlowEvents.RaisePauseChanged(true);
         }
 
         void Resume()
         {
             IsPaused = false;
+            ConsumeResumeClick = true;
             Time.timeScale = _savedScale > 0f ? _savedScale : 1f;
             if (_savedCursorLocked)
             {
                 Cursor.lockState = CursorLockMode.Locked;
                 Cursor.visible = false;
             }
+            SetGameplayEnabled(true);
             FlowEvents.RaisePauseChanged(false);
         }
 
         void RestartCheckpoint()
         {
             var run = RunState.Ensure();
-            string scene = run.InRun ? run.CheckpointScene : SceneManager.GetActiveScene().name;
+            string scene = SceneManager.GetActiveScene().name;
+            if (run.InRun)
+                run.UseCheckpointForScene(scene);
             GameFlow.Load(scene);
         }
 
@@ -101,11 +138,22 @@ namespace Game.Flow
             GameFlow.Load(GameFlow.TitleScene);
         }
 
+        static void SetGameplayEnabled(bool enabled)
+        {
+            foreach (var reader in FindObjectsByType<Game.Input.GameInputReader>())
+                reader.SetGameplayEnabled(enabled);
+        }
+
         static bool PausePressed()
         {
             bool keyboard = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
             bool pad = Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame;
             return keyboard || pad;
+        }
+
+        static bool MouseReleased()
+        {
+            return Mouse.current == null || !Mouse.current.leftButton.isPressed;
         }
     }
 }

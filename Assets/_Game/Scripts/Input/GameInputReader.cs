@@ -55,8 +55,42 @@ namespace Game.Input
             DisposeAll();
         }
 
+        public void SetGameplayEnabled(bool enabled)
+        {
+            if (enabled)
+                EnableAll();
+            else
+                DisableAll();
+            if (!enabled)
+                ClearFrame();
+        }
+
+        void ClearFrame()
+        {
+            Move = Vector2.zero;
+            Look = Vector2.zero;
+            JumpPressed = false;
+            JumpHeld = false;
+            DashPressed = false;
+            DashHeld = false;
+            SprintHeld = false;
+            LightPressed = false;
+            HeavyPressed = false;
+            HeavyHeld = false;
+            ParryPressed = false;
+            ParryHeld = false;
+            DeathblowPressed = false;
+            LockOnPressed = false;
+        }
+
         void Update()
         {
+            if (Game.Flow.PauseMenu.IsPaused || Game.Flow.PauseMenu.ConsumeResumeClick)
+            {
+                ClearFrame();
+                return;
+            }
+
             Move = _move.ReadValue<Vector2>();
             Look = _look.ReadValue<Vector2>();
             JumpPressed = _jump.WasPressedThisFrame();

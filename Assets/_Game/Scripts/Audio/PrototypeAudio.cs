@@ -71,6 +71,9 @@ namespace Game.Audio
 
         void Start()
         {
+            string scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            if (scene == Game.Flow.GameFlow.TitleScene || scene == Game.Flow.GameFlow.OpeningScene)
+                return;
             Play(_bank != null ? _bank.checkpoint : null, 1f, 1f);
         }
 

@@ -30,6 +30,15 @@ namespace Game.Greybox
             EnsureLighting();
             EnsureArenaGeometry();
             var player = EnsurePlayer();
+            var started = Game.Flow.RunState.Instance;
+            if (started != null && started.InRun)
+            {
+                started.UseCheckpointForScene(Game.Flow.GameFlow.BossScene);
+                if (started.CheckpointId != "Arena")
+                    started.SetCheckpoint("Arena", Game.Flow.GameFlow.BossScene, new Vector3(0f, 0.9f, -6f));
+                player.transform.position = started.CheckpointPosition;
+                player.GetComponent<Game.Player.ThirdPersonPlayerController>()?.SetCheckpoint(started.CheckpointPosition);
+            }
             if (movementTestMode)
                 PlaceTestDummy(player.transform);
             else
@@ -223,8 +232,9 @@ namespace Game.Greybox
 
         void WirePlayer(GameObject player)
         {
-            player.GetComponent<PlayerVitals>()?.Configure(combatTuning);
-            player.GetComponent<KatanaCombatController>()?.Configure(combatTuning);
+            var combat = combatTuning != null ? Instantiate(combatTuning) : ScriptableObject.CreateInstance<CombatTuning>();
+            var movement = movementTuning != null ? Instantiate(movementTuning) : ScriptableObject.CreateInstance<MovementTuning>();
+            Game.Flow.UpgradeApplier.Apply(player, combat, movement);
         }
 
         void EnsureDummy(Transform player)
@@ -347,8 +357,12 @@ namespace Game.Greybox
                 rig = rigGo.AddComponent<ThirdPersonCameraRig>();
             }
             rig.Configure(player.transform, player.GetComponent<GameInputReader>());
+            var movement = movementTuning != null ? Instantiate(movementTuning) : ScriptableObject.CreateInstance<MovementTuning>();
+            var run = Game.Flow.RunState.Instance;
+            if (run != null && run.InRun)
+                movement.airDashCharges = 1 + run.TwinThrusters;
             player.GetComponent<ThirdPersonPlayerController>()
-                ?.Configure(movementTuning, rig.Pivot);
+                ?.Configure(movement, rig.Pivot);
         }
 
         static GameObject CreateBox(string name, Vector3 position, Vector3 scale, Material material, bool wallRunSurface)

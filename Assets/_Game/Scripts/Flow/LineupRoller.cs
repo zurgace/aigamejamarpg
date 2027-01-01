@@ -48,6 +48,9 @@ namespace Game.Flow
                     throw new InvalidOperationException("No candidates for " + sector.id);
 
                 string chosen = pool[rng.NextIndex(pool.Count)].id;
+                // Only Lian is built for Sector 1. Keep the draw call, then fight Lian.
+                if (sector.id == "sector1")
+                    chosen = "G1";
                 if (result.bossIds.Contains(chosen))
                     throw new InvalidOperationException("Duplicate boss: " + chosen);
 

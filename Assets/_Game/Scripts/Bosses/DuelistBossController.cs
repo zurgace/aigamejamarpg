@@ -80,6 +80,7 @@ namespace Game.Bosses
         bool _pendingShutdown;
         bool _pendingTransition;
         float _sequenceStartUnscaled;
+        float _transitionElapsed;
         float _introElapsed;
         PlayerVitals _playerVitals;
 
@@ -160,7 +161,8 @@ namespace Game.Bosses
             if (_state == BossState.PhaseTransition)
             {
                 SetPlayerIntroLock(true);
-                if (Time.unscaledTime - _sequenceStartUnscaled >= 8f / 3f)
+                _transitionElapsed += unscaledDt;
+                if (_transitionElapsed >= 8f / 3f)
                 {
                     _phase = 2;
                     _armorTimer = archetype != null ? archetype.armorSeconds : 1f;
@@ -172,8 +174,15 @@ namespace Game.Bosses
 
         static bool SkipPressed()
         {
+            if (Game.Flow.PauseMenu.IsPaused)
+                return false;
             var keyboard = UnityEngine.InputSystem.Keyboard.current;
-            return keyboard != null && keyboard.anyKey.wasPressedThisFrame;
+            if (keyboard != null && keyboard.anyKey.wasPressedThisFrame && !keyboard.escapeKey.wasPressedThisFrame)
+                return true;
+            var pad = UnityEngine.InputSystem.Gamepad.current;
+            return pad != null && pad.startButton.wasPressedThisFrame == false && (
+                pad.buttonSouth.wasPressedThisFrame || pad.buttonEast.wasPressedThisFrame ||
+                pad.buttonWest.wasPressedThisFrame || pad.buttonNorth.wasPressedThisFrame);
         }
 
         void FinishIntro()
@@ -378,6 +387,7 @@ namespace Game.Bosses
                 _posture = 0f;
                 _perfectCount = 0;
                 _state = BossState.PhaseTransition;
+                _transitionElapsed = 0f;
                 SetPlayerIntroLock(true);
                 SetTint(girl != null ? girl.paletteAccent : Color.gray);
                 RaisePosture();

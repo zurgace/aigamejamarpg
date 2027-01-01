@@ -23,7 +23,11 @@ namespace Game.Flow
                 _sawBoss = true;
 
             if (_sawBoss && (boss == null || !boss.IsAlive) && _advanceAt < 0f)
+            {
+                run.UnlockSector1Blueprint();
+                run.CreditScrap("sector1_boss", 80);
                 _advanceAt = Time.unscaledTime + 1.5f;
+            }
 
             if (_advanceAt > 0f && Time.unscaledTime >= _advanceAt)
                 GameFlow.Load(GameFlow.Sector3Scene);

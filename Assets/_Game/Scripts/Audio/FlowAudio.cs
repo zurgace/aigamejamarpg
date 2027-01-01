@@ -4,12 +4,13 @@ using UnityEngine;
 namespace Game.Audio
 {
     /// <summary>
-    /// Plays set 6 selection and pause clips. Other set 6 events stay unwired.
+    /// Plays set 6 selection, pause, and printer clips. Capture, ending, and footstep events stay unwired.
     /// </summary>
     public class FlowAudio : MonoBehaviour
     {
         AudioClipBank _bank;
         AudioSource _source;
+        AudioSource _printSource;
         float _lastHoverTime = -1f;
 
         public static void Ensure()
@@ -28,6 +29,10 @@ namespace Game.Audio
             _source.playOnAwake = false;
             _source.spatialBlend = 0f;
             _source.ignoreListenerPause = true;
+            _printSource = gameObject.AddComponent<AudioSource>();
+            _printSource.playOnAwake = false;
+            _printSource.spatialBlend = 0f;
+            _printSource.ignoreListenerPause = true;
         }
 
         void OnEnable()
@@ -35,6 +40,12 @@ namespace Game.Audio
             FlowEvents.OnSelectionHover += HandleHover;
             FlowEvents.OnGirlSelected += HandleSelected;
             FlowEvents.OnPauseChanged += HandlePause;
+            FlowEvents.OnPrinterOpened += HandlePrinterOpened;
+            FlowEvents.OnPrinterClosed += HandlePrinterClosed;
+            FlowEvents.OnPrinterPurchaseAccepted += HandlePrinterAccepted;
+            FlowEvents.OnPrinterPurchaseDenied += HandlePrinterDenied;
+            FlowEvents.OnPrinterStarted += HandlePrinterStarted;
+            FlowEvents.OnPrinterCompleted += HandlePrinterCompleted;
         }
 
         void OnDisable()
@@ -42,6 +53,12 @@ namespace Game.Audio
             FlowEvents.OnSelectionHover -= HandleHover;
             FlowEvents.OnGirlSelected -= HandleSelected;
             FlowEvents.OnPauseChanged -= HandlePause;
+            FlowEvents.OnPrinterOpened -= HandlePrinterOpened;
+            FlowEvents.OnPrinterClosed -= HandlePrinterClosed;
+            FlowEvents.OnPrinterPurchaseAccepted -= HandlePrinterAccepted;
+            FlowEvents.OnPrinterPurchaseDenied -= HandlePrinterDenied;
+            FlowEvents.OnPrinterStarted -= HandlePrinterStarted;
+            FlowEvents.OnPrinterCompleted -= HandlePrinterCompleted;
         }
 
         void HandleHover(string girlId)
@@ -65,6 +82,26 @@ namespace Game.Audio
             if (_bank == null)
                 return;
             Play(paused ? _bank.pauseIn : _bank.pauseOut);
+        }
+
+        void HandlePrinterOpened(string printerId) => Play(_bank != null ? _bank.printerUiOpen : null);
+        void HandlePrinterClosed(string printerId) => Play(_bank != null ? _bank.printerUiClose : null);
+        void HandlePrinterAccepted(string upgradeId) => Play(_bank != null ? _bank.printerPurchase : null);
+        void HandlePrinterDenied(string upgradeId) => Play(_bank != null ? _bank.uiError : null);
+
+        void HandlePrinterStarted(string upgradeId)
+        {
+            if (_bank == null || _bank.printerPrint == null || _printSource == null)
+                return;
+            _printSource.clip = _bank.printerPrint;
+            _printSource.Play();
+        }
+
+        void HandlePrinterCompleted(string upgradeId)
+        {
+            if (_printSource != null && _printSource.isPlaying)
+                _printSource.Stop();
+            Play(_bank != null ? _bank.printerComplete : null);
         }
 
         void Play(AudioClip clip)

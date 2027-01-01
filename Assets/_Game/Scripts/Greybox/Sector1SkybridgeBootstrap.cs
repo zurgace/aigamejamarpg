@@ -98,7 +98,8 @@ namespace Game.Greybox
 
             Checkpoint("CP0", new Vector3(0f, 0.9f, 2f), new Vector3(0f, 1f, 2f));
             Checkpoint("CP1", new Vector3(0f, -25.1f, 626f), new Vector3(0f, -25f, 624f));
-            Marker("Printer", new Vector3(-4f, -25.2f, 630f), new Vector3(2f, 1.6f, 2f), new Color(0.56f, 0.36f, 0.85f));
+            RecolorRoom();
+            Game.Flow.PrinterStation.Create("sector1_k1", new Vector3(-4f, -26f, 630f), new Vector3(-1f, -25.1f, 630f), 1);
             Gate();
             BackWall();
         }
@@ -137,7 +138,10 @@ namespace Game.Greybox
             var vitals = player.AddComponent<PlayerVitals>();
             vitals.Configure(ScriptableObject.CreateInstance<CombatTuning>());
             var motor = player.AddComponent<ThirdPersonPlayerController>();
-            player.AddComponent<Game.Player.KatanaCombatController>().Configure(ScriptableObject.CreateInstance<CombatTuning>());
+            var combat = ScriptableObject.CreateInstance<CombatTuning>();
+            var movement = ScriptableObject.CreateInstance<MovementTuning>();
+            player.AddComponent<Game.Player.KatanaCombatController>().Configure(combat);
+            Game.Flow.UpgradeApplier.Apply(player, combat, movement);
             motor.SetCheckpoint(spawn);
             motor.SetFallRespawnY(FallY(spawn.z));
             return player;
@@ -172,7 +176,28 @@ namespace Game.Greybox
             var rig = rigGo.AddComponent<ThirdPersonCameraRig>();
             var motor = player.GetComponent<ThirdPersonPlayerController>();
             rig.Configure(player.transform, player.GetComponent<Game.Input.GameInputReader>());
-            motor.Configure(ScriptableObject.CreateInstance<MovementTuning>(), rig.Pivot);
+            var movement = player.GetComponent<ThirdPersonPlayerController>();
+            var tuned = ScriptableObject.CreateInstance<MovementTuning>();
+            var run = RunState.Ensure();
+            if (run.InRun)
+                tuned.airDashCharges = 1 + run.TwinThrusters;
+            movement.Configure(tuned, rig.Pivot);
+        }
+
+        static void RecolorRoom()
+        {
+            Tint("K1", new Color(0.49f, 0.50f, 0.53f));
+            Tint("K2", new Color(0.49f, 0.50f, 0.53f));
+        }
+
+        static void Tint(string name, Color color)
+        {
+            var go = GameObject.Find(name);
+            if (go == null)
+                return;
+            var renderer = go.GetComponent<Renderer>();
+            if (renderer != null)
+                renderer.material.color = color;
         }
 
         static void EnsureLight()

@@ -28,6 +28,7 @@ namespace Game.Bosses
         public float Posture => _posture;
         public float MaxPosture => 100f;
         public string DisplayName => _girl != null ? _girl.displayName : "Kaede";
+        public string CurrentHitId => _move == Move.Circle ? "K4" : _move == Move.Rear ? "K3" : _move == Move.Draw ? "K1" : null;
 
         enum State { Intro, Idle, Telegraph, Attack, Recovery, Broken, ForcedBroken, Deathblow, Transition, Shutdown }
         enum Move { Draw, Circle, Rear }
@@ -148,7 +149,8 @@ namespace Game.Bosses
             CurrentTelegraph = telegraph;
             if (move == Move.Circle)
                 ShowCircle();
-            CombatEvents.RaiseEnemyAttackStarted(gameObject, 1, telegraph);
+            CombatEvents.RaiseKaedeAudio(gameObject, "Sheath");
+            CombatEvents.RaiseEnemyAttackStarted(gameObject, CombatEvents.NextAttackId(), telegraph);
         }
 
         void BeginRear()
@@ -158,6 +160,8 @@ namespace Game.Bosses
             _timer = 0f;
             CurrentTelegraph = TelegraphKind.None;
             ShowRearCue();
+            CombatEvents.RaiseKaedeAudio(gameObject, "TeleportCue");
+            CombatEvents.RaiseKaedeAudio(gameObject, "TeleportOut");
         }
 
         void Arrive()
@@ -174,11 +178,14 @@ namespace Game.Bosses
             }
             transform.position = new Vector3(behind.x, 0.9f, behind.z);
             Face();
+            CombatEvents.RaiseKaedeAudio(gameObject, "TeleportIn");
             Begin(Move.Rear, 0.9f, TelegraphKind.WhiteParryable);
         }
 
         void Strike()
         {
+            CombatEvents.RaiseEnemyAttackActive(gameObject, 1);
+            CombatEvents.RaiseKaedeAudio(gameObject, _move == Move.Circle ? "DelayedSlash" : "Draw");
             if (_move == Move.Circle)
             {
                 if (Vector3.Distance(Flat(transform.position), Flat(_player.position)) <= 3.5f)

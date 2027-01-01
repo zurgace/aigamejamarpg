@@ -46,6 +46,12 @@ namespace Game.Combat
         public static event System.Action<string, bool> OnBossGearTearEnded;
         public static event System.Action<string, int> OnBossRewardsGranted;
         public static event System.Action<string, string, int> OnAbilityAcquired;
+        public static event System.Action<GameObject, string> OnIrisStateChanged;
+        public static event System.Action Anim_WallRunStep;
+        public static event System.Action OnCliffDiveStarted;
+        public static event System.Action OnSelfCatch;
+        public static event System.Action OnSelfCatchLanded;
+        public static event System.Action<GameObject, string> OnKaedeAudio;
 
         public static int NextAttackId()
         {
@@ -110,5 +116,13 @@ namespace Game.Combat
             OnBossRewardsGranted?.Invoke(bossId, scrap);
         public static void RaiseAbilityAcquired(string abilityId, string girlId, int slot) =>
             OnAbilityAcquired?.Invoke(abilityId, girlId, slot);
+        public static void RaiseIrisStateChanged(GameObject boss, string state) =>
+            OnIrisStateChanged?.Invoke(boss, state);
+        public static void RaiseWallRunStep() => Anim_WallRunStep?.Invoke();
+        public static void RaiseCliffDiveStarted() => OnCliffDiveStarted?.Invoke();
+        public static void RaiseSelfCatch() => OnSelfCatch?.Invoke();
+        public static void RaiseSelfCatchLanded() => OnSelfCatchLanded?.Invoke();
+        public static void RaiseKaedeAudio(GameObject boss, string cue) =>
+            OnKaedeAudio?.Invoke(boss, cue);
     }
 }

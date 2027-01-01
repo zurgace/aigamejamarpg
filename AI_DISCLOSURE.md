@@ -2191,3 +2191,32 @@ Placeholder enemy for the Asmongold AI Game Jam 2027 entry (Unity URP). Committe
 - 2027-01-01: SFX set 5 (2027-01-01): 5 original procedural WAVs (`enemy_block_01`–`03`, `enemy_armored_hit_01`–`02`) from a Python script by the Jam Audio & Trailer Producer Grok Bot; no third-party samples. Set 4 `player_blocked_hit_01`–`03` were renamed to `player_guard_01`–`03`; the WAV contents and `.meta` GUIDs are unchanged.
 - 2027-01-01: GDD v0.5.4 (Lancer reveal timing) by the Jam Game & Boss Designer Grok Bot (text drafted with AI).
 
+
+## World concepts v0.5.3 v2 and Sector 1 blockout, 2027-01-01
+
+New files under `concept-art/world/2027-01-01/`:
+- `sector3/01_establishing_crown_spire_v2.jpg`
+- `sector3/02_traversal_vertical_climb_v2.jpg`
+- `sector3/03_boss_arena_titan_core_v2.jpg`
+- `sector3/04_hazard_energy_rings_v3.jpg`
+- `sector2/04_evolved_tunnel_hop_steam_vents_v2.jpg`
+- `skyboxes/skybox_sector1_skybridge_v2.jpg`
+- `skyboxes/skybox_sector2_foundry_v2.jpg`
+- `skyboxes/skybox_sector3_crown_spire_v2.jpg`
+- `skyboxes/skybox_strip_v2.png`
+- `skybox_prompts_v2.md`
+- `MODELER_NOTES_sectors2-3_skyboxes.md` (overwrite)
+- `key-locations/MODELER_NOTES.md` (overwrite)
+- `contact_sheet_v053_v2.png`
+- `AI_LOG_v053_v2.md`
+- `sector1-skybridge/blockout/make_blockout.py`
+- `sector1-skybridge/blockout/LEGEND.md`
+- `sector1-skybridge/blockout/AI_LOG_blockout.md`
+- `sector1-skybridge/blockout/sector1_blockout_plan.png`
+- `sector1-skybridge/blockout/sector1_blockout_plan_preview.png`
+
+The Sector 3, Sector 2 and skybox v2 images used the cloud image tool (Grok Bot built-in GenerateImage). Same terms flag as the existing world section: **FLAG: commercial use of these images needs check**. The contact sheet and skybox strip were made with Python/Pillow and NumPy.
+
+The Sector 1 blockout plan was drawn by a Python script (`make_blockout.py`) with no image AI.
+
+Logs: `concept-art/world/2027-01-01/AI_LOG_v053_v2.md` and `concept-art/world/2027-01-01/sector1-skybridge/blockout/AI_LOG_blockout.md`.

@@ -26,7 +26,7 @@ ModelImporter:
     clipAnimations:
     - serializedVersion: 16
       name: hero_light_1
-      takeName: Armature|Scene
+      takeName: Scene
       firstFrame: 1
       lastFrame: 13
       wrapMode: 0

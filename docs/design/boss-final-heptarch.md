@@ -328,21 +328,26 @@ The brief's arena values match GDD v0.5.7 §8.4 exactly; no conflict found.
 
 | Group | Clips | MVP | Target |
 |---|---|---|---|
-| Locomotion | Idle, walk, turn left/right, step to center | 5 | 5 |
-| Intro | Power up, arms spread | 2 | 2 |
-| Twin blade combo | Ready, 4 strikes, recover | 6 | 6 |
-| Laser sweep | Aim, sweep, recover | 3 | 3 |
-| Charge | Crouch, charge, skid recover | 3 | 3 |
-| Core overdrive punch | Wind-up, approach, knocked aside, impact, recover | 5 | 5 |
+| Locomotion | Idle, walk, turn left/right, step to center. Clip ids: `heptarch_idle`, `heptarch_walk`, `heptarch_turn_l`, `heptarch_turn_r`, `heptarch_step_center` | 5 | 5 |
+| Intro | Power up, arms spread. Clip ids: `heptarch_intro_powerup`, `heptarch_intro_arms_spread` | 2 | 2 |
+| Twin blade combo | Ready, 4 strikes, recover. Clip ids: `heptarch_blades_ready`, `heptarch_blade_1`, `heptarch_blade_2`, `heptarch_blade_3`, `heptarch_blade_4`, `heptarch_blades_recover` | 6 | 6 |
+| Laser sweep | Aim, sweep, recover. Clip ids: `heptarch_laser_aim`, `heptarch_laser_sweep`, `heptarch_laser_recover` | 3 | 3 |
+| Charge | Crouch, charge, skid recover. Clip ids: `heptarch_charge_crouch`, `heptarch_charge`, `heptarch_charge_skid` | 3 | 3 |
+| Core overdrive punch | Wind-up, approach, knocked aside, impact, recover. Clip ids: `heptarch_punch_windup`, `heptarch_punch_approach`, `heptarch_punch_parried`, `heptarch_punch_impact`, `heptarch_punch_recover` | 5 | 5 |
 | Double punch link | Reuses punch clips | — | 0 |
-| Missile volley | Pods open, launch, close | — | 3 |
-| Summon | Back hatch open/close | — | 1 |
-| Reactions | Flinch, 3-perfect stagger | 2 | 2 |
-| Core-down break | Kneel core down (0.50 s), hold loop, stand (0.60 s) | 3 | 3 |
-| Deathblow victim | Non-final core hit, final core open (0.90 s) | 2 | 2 |
-| Shutdown | Collapse, lights dim | 1 | 1 |
-| Operator hologram | Idle loop, speak gesture, assist cast (target), flicker out | 2 | 4 |
-| Hero | Core deathblow, spectacle success, spectacle miss | 3 | 3 |
+| Missile volley | Pods open, launch, close. Clip ids: `heptarch_missile_open`, `heptarch_missile_launch`, `heptarch_missile_close` | — | 3 |
+| Summon | Back hatch open/close. Clip ids: `heptarch_summon_hatch` | — | 1 |
+| Reactions | Flinch, 3-perfect stagger. Clip ids: `heptarch_hitreact`, `heptarch_stagger` | 2 | 2 |
+| Core-down break | Kneel core down (0.50 s), hold loop, stand (0.60 s). Clip ids: `heptarch_kneel_core_down`, `heptarch_kneel_loop`, `heptarch_stand` | 3 | 3 |
+| Deathblow victim | Non-final core hit, final core open (0.90 s). Clip ids: `heptarch_deathblow_victim`, `heptarch_deathblow_victim_final` | 2 | 2 |
+| Phase transition | Rise and re-arm after a non-final deathblow (§6.3). Clip ids: `heptarch_phase_transition`; can stretch `heptarch_stand` instead | 1 | 1 |
+| Shutdown | Collapse, lights dim. Clip ids: `heptarch_shutdown` | 1 | 1 |
+| Operator hologram | Idle loop, speak gesture, assist cast (target), flicker out. Clip ids: `girl_shared_operator_idle`, `girl_shared_speak`, `girl_shared_operator_assist`, counted under shared girl clips | 2 | 4 |
+| Hero | Core deathblow, spectacle success, spectacle miss. Clip ids: `hero_deathblow_titan`, `hero_spectacle_parry`, `hero_spectacle_knockback`, counted under Hero | 3 | 3 |
+
+Engine clips: **33 MVP** and **37 Target** (33 MVP plus 4 Target). Operator and hero clips are counted separately.
+
+Clip list synced to animation-clip-list.md (ff1656e), Jan 1 2027
 
 ## 10. Unity implementation notes
 

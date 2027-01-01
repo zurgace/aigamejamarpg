@@ -6,6 +6,104 @@
 > **Values:** Unmarked numbers come from GDD v0.5.5. Values marked **proposed** are new implementation defaults. Whole tables or bullets marked **proposed** contain proposed values except where a value is identified as GDD. Energy-ring values are reused exactly from GDD §8.6, where that section marks them proposed.
 > **Scope:** One shared Conductor moveset plus the shared Titan growth module. **Astra is the default Sector 3 boss** (GDD v0.6.1; §12). Vela replaces her if Astra is picked and is covered in §1.2. Iris has moved to Sector 2 and has no Titan phase. Sector 3 is in both the target build and MVP (GDD §7.2, §12). Pacing budget: 6.5 min for the Sector 3 boss, including learning and retries (GDD §11).
 
+## Build readiness
+
+**BUILD-DONE** means the gameplay exists in code at `9490059`; final art may still be pending. **BUILD-READY** means the rules are settled enough to code and test now; it does not mean the code already exists. **NEEDS ART** means the logic can be built, but its finished look needs new or adapted art or animation; use the listed fallback meanwhile. **OPEN** means a decision or unresolved question remains. Fairness floor for every attack: white warnings at least **0.33 s (20f)**, red warnings at least **0.80 s (48f)**.
+
+Astra is the default slot 3 boss; Vela replaces her when the player picks Astra (GDD §7.2). She has no separate stub: `ConductorBossController` already runs all three phases in greybox. Unity checked read-only on `claude-mode` at `9490059`.
+
+| Part | Status | Current build at `9490059` and what to do |
+|---|---|---|
+| Stats | **BUILD-DONE** | `Resources/Boss/Sector3.asset`: 3 × 320 HP, posture 100 / 140 / 160, 120 XP/scrap. Regen 6/s, or 3/s below 30% HP, is in code |
+| Energy bolt volley | **BUILD-DONE** | White, 0.80 s then 0.45 s per bolt. Three homing bolts, 12 damage each; perfect parry reflects. Replace the white spheres with gold and midnight-blue VFX |
+| Energy lance | **BUILD-DONE** | White, 0.90 s, 24 m/s, 18 damage; the aim locks 0.20 s before firing. Add the floor line |
+| Pull wave | **BUILD-DONE** | Red, 0.90 s, radius 6 m, 15 damage, with the pull during the last 0.30 s. Limit the pull to players inside the ring (§4), and add the floor decal |
+| Giant palm sweep | **BUILD-DONE** | Red, 1.10 s, 140°, 10 m / 16 m, jumpable below 1.6 m. Add the floor decal |
+| Giant stomp | **BUILD-DONE** | Red, 1.20 s, local circle of 4 m / 5 m that locks 0.40 s before impact. Add the floor decal |
+| Giant punch and slow-mo | **BUILD-DONE** | 1.20 s wind-up, 0.20× slow-mo, 0.60 s unscaled prompt and 0.90 s assist. Success gives 40 posture; a miss deals 35 damage and 50 posture. Fix breaks and staggers that the end of the punch overwrites |
+| Finger flick shockwave | **BUILD-DONE** | Red, 1.00 s, 14 m/s ring for up to 1.50 s; the player can jump over it. Add a visible ring |
+| Double giant punch | **BUILD-DONE** | Phase 3 only; each strike has its own 1.20 s wind-up and prompt, with a 0.60 s gap |
+| Armor and three-perfect stagger | **BUILD-DONE** | 1.0 s armor after transitions and break timeouts; three perfect parries stagger for 1.5 s. A reflected projectile hitting Astra currently resets the player's perfect-parry count; remove that reset |
+| Phase transitions and Titan growth | **BUILD-DONE** | Grows to 8 m and 15 m over 2.40 s and fires the Titan events. The transition clock starts after the deathblow ends instead of when it starts; `OnTitanCoreAbsorbed` fires at the start of growth instead of 1.72 s |
+| Break, deathblow and retry | **BUILD-DONE** | `KatanaCombatController` finds the Conductor. Titan gauntlet lands at 0.50 s with the core 1.5 m high. Measure the core range horizontally, and restore the gauntlet and CR8 on retry |
+| AI | **BUILD-READY** | Opening attacks, weights, ranges, cooldowns and repeat limits exist. Still to add: anti-turtle (§5.4) and giant-phase repositioning (§2) |
+| Arena use | **BUILD-DONE** | `Sector3ArenaBootstrap` builds the 48 m floor, CR8 at Z = 26 and the growth marker at (0, 0, 12); lock-on 52 m. `TitanCameraFraming` uses 6 m and 8 m. None of the code found draws Astra's floor decals: add them |
+| Gear-tear | **NEEDS ART** | `Sector3Flow` starts the shared `GearTearSequence` after the 1.2 s shrink and grants `astrolabe_disc` and 120 XP/scrap. Needs the detachable astrolabe and a full-coverage stripped state. Pocket Astrolabe is Target tier and not granted or coded |
+| Character model and Titan gauntlet | **NEEDS ART** | Tinted capsule with a cylinder disc and cube gauntlet. Needs Astra's adult model, astrolabe and the shared right Titan gauntlet with its core |
+| Banter | **BUILD-READY** | Main lines match `Resources/Girls/Astra.asset`, and `CombatHud` shows `LastBanter`. The intro line is replaced by the sector context line when combat starts; show both as subtitles in order |
+| Audio events | **BUILD-DONE** | `PrototypeAudio` plays white and red warnings and Astra and Titan sounds from `Audio/sfx/2027-01-01-set7/`, including growth, core absorb and slow-mo. Add the missing events under Mismatches |
+| Music | **OPEN** | Peter and Elf still need to decide who owns music production. Keep the same timers without music; 150 BPM is only a timing target |
+
+### Stub-replacement order for Unity
+
+After every step, run a fight from start through all three deathblows, the shrink, the gear-tear and the exit, and test one retry. Astra stays on `ConductorBossController`. Vela uses the same controller, so retest her after any shared change.
+
+1. **Keep the existing greybox fight.** Continue spawning Astra's `ConductorBossController` from `Sector3ArenaBootstrap.ResolveGirl()`. Do not replace or disable it.
+2. **Fix breaks during the giant punch.** Make `EndSpectacle()` return without changing state when the parry caused a break or a three-perfect stagger. Also stop reflected hits from resetting the perfect-parry count.
+3. **Fix transition timing.** Start the 6.40 s transition at the beginning of the non-final deathblow. Fire growth at 0.90 s, core absorb at 1.72 s and growth end at 3.30 s.
+4. **Add floor telegraphs.** Draw every red attack area and the lance line from the first warning frame, using simple primitives.
+5. **Fix retry, deathblow range and projectiles.** Clear shots on break, stagger and transition; clear cooldowns on phase change; restore the detached gauntlet and CR8 on retry; use horizontal distance to the Titan core.
+6. **Finish the AI.** Add anti-turtle and giant-phase movement.
+7. **Finish the camera and exit.** Add the spectacle and deathblow camera shots and the Cinemachine blend. Restore the post-boss route before the final fight, as GDD §13.1 item 36 describes; until then keep the current route to the Cradle Chamber so the run can end.
+8. **Swap in final presentation.** Attach Astra's model, astrolabe, Titan gauntlet, final animations and stripped state.
+9. **Add Pocket Astrolabe.** Grant and implement the Target-tier hero ability. The existing 120 XP/scrap and stored gear already let the player continue.
+
+### Animation clip list — details in §9
+
+Reuse the shared adult humanoid rig through an Animator Override Controller. Clip ids below are from `animation-clip-list.md`; at `9490059` no standalone boss `.anim` files were found, and the Sector 3 boss is a capsule. Until a source clip exists, use the capsule and floor telegraphs.
+
+| Astra clip | Source | New clips |
+|---|---|---:|
+| P1 combat idle/hover, glide forward, back, left, right, quick backstep | New Conductor locomotion; temporary: Lian's locomotion and Iris's hover loop. Clip ids: `conductor_idle`, `conductor_glide_f`, `conductor_glide_b`, `conductor_glide_l`, `conductor_glide_r`, `conductor_backstep` | 6 |
+| Intro: turn from core, disc raise | New. Clip ids: `conductor_intro_turn`, `conductor_overhead_cast`; `conductor_overhead_cast` is delivered in P1 for Iris | 2 |
+| Intro override: disc spin and look up at the core | New, Astra only. Clip ids: `astra_intro` | 1 |
+| Energy bolt volley: charge, launch, recover | New. Clip ids: `conductor_bolt_charge`, `conductor_bolt_launch`, `conductor_bolt_recover` | 3 |
+| Energy lance: aim, fire + recover | New. Clip ids: `conductor_lance_aim`, `conductor_lance_fire` | 2 |
+| Pull wave | New. Clip ids: `conductor_pull_wave` | 1 |
+| P1 hit flinch, projectile-reflect flinch, 3-perfect stagger | Lian's shared hit flinch (use the same clip for the reflect flinch), recoil and 3-perfect stagger. Clip ids: `girl_shared_parry_recoil`, `girl_shared_hitreact_light`, `girl_shared_stagger` | 0 |
+| P1 break enter, broken loop, recover | Lian's shared breaks, also used by Iris. Clip ids: `girl_shared_break_enter`, `girl_shared_break_loop`, `girl_shared_break_recover` | 0 |
+| P1 deathblow victim | Lian's non-final deathblow victim clip. Clip ids: `girl_shared_deathblow_victim` | 0 |
+| Titan growth: absorb and grow, rise and grow | New. Clip ids: `titan_shared_growth_absorb`, `titan_shared_growth_rise` | 2 |
+| Titan idle, walk, turn left/right | New; temporary: Lian's locomotion, slowed and scaled. Clip ids: `titan_shared_idle`, `titan_shared_walk`, `titan_shared_turn_l`, `titan_shared_turn_r` | 4 |
+| Giant palm sweep | New. Clip ids: `titan_shared_palm_sweep` | 1 |
+| Giant stomp | New. Clip ids: `titan_shared_stomp` | 1 |
+| Giant punch: wind-up, approach, knocked aside, impact, recover; double punch reuses all | New. Clip ids: `titan_shared_punch_windup`, `titan_shared_punch_approach`, `titan_shared_punch_parried`, `titan_shared_punch_impact`, `titan_shared_punch_recover` | 5 |
+| Finger flick shockwave | New. Clip ids: `titan_shared_finger_flick` | 1 |
+| Titan hit flinch, Titan 3-perfect stagger | New. Clip ids: `titan_shared_hitreact`, `titan_shared_stagger` | 2 |
+| `titan_shared_kneel_gauntlet_down`, hold loop `titan_shared_kneel_loop`, `titan_shared_stand` | New | 3 |
+| Titan deathblow victim: non-final core hit, final core crack | New. Clip ids: `titan_shared_deathblow_victim`, `titan_shared_deathblow_victim_final` | 2 |
+| Titan shrink, kneel shutdown loop | New. Clip ids: `titan_shared_shrink`, `titan_shared_defeat_loop` | 2 |
+| Hero P1 deathblow | Shared hero deathblow from Lian. Clip ids: `hero_deathblow` | 0 |
+| Hero Titan core deathblow, spectacle parry success, spectacle parry miss | New. Clip ids: `hero_deathblow_titan`, `hero_spectacle_parry`, `hero_spectacle_knockback` | 3 |
+| Gear-tear reaction | Reuse Astra's kneel shutdown loop. Clip ids: `titan_shared_defeat_loop` or shared `girl_shared_gear_tear_victim`, counted separately | 0 |
+| Facial poses: cool/composed, defeated | Shared facial blend shapes, as for Iris | 0 |
+| **Total** | | **41** |
+
+Clip list synced to animation-clip-list.md (ff1656e), Jan 1 2027
+
+§9 budgets 51 clips if every P1 reaction, break, deathblow and facial pose is authored separately. This list reuses Lian's shared clips and shared blend shapes for ten of them. Vela reuses all shared Conductor and Titan clips.
+
+### Mismatches between code and this doc at `9490059`
+
+| Type | Mismatch |
+|---|---|
+| **Unity fix** | `EndDeathblowLock()` starts the transition after the 0.90 s deathblow, then `TickGrowth()` adds another 0.90 s. Each transition takes **7.30 s** instead of **6.40 s**. `OnTitanCoreAbsorbed` fires together with `OnTitanGrowthStarted`, at 1.80 s from the deathblow start, instead of at 1.72 s. `OnTitanGrowthEnded` fires in `FinishTransition()` instead of when growth ends at 3.30 s |
+| **Unity fix** | If a successful spectacle parry fills posture or triggers the three-perfect stagger, `EndSpectacle()` immediately changes the state back to Recovery. Preserve the break or stagger |
+| **Unity fix** | Assist slow-mo stays at 0.20× for the full 0.90 s. The spec ramps back during 0.60–0.75 s and leaves 0.75–0.90 s as grace at normal speed |
+| **Unity fix** | The missed giant punch goes through `PlayerVitals.ReceiveAttack()`, so dodge i-frames can avoid it. §4 proposes that a dodge during slow-mo does not avoid it |
+| **Unity fix** | Breaking, staggering and transitions do not clear Astra's remaining projectiles, although §3.1 says to clear telegraphs. Cooldowns are not cleared at the next phase |
+| **Unity fix** | `NotifyReflectedHit()` resets the perfect-parry count when a reflected projectile hits Astra. Only the player's normal parry, guard or received hit should reset it |
+| **Unity fix** | `PullPlayer()` pulls the player during the last 0.30 s without checking the 6 m radius |
+| **Unity fix** | `ConsiderDeathblow()` measures 3D distance to the core instead of horizontal distance. During growth the boss root stays at Y = 1 until the transition ends, so the growing model sinks into the floor |
+| **Unity fix** | Retry does not restore CR8's color or reattach a gauntlet that `ExposeCore()` detached. Nothing in `ConductorBossController` ends slow-mo when the player dies; it ends only when the fight resets |
+| **Unity fix** | Anti-turtle and giant-phase walking are missing. `GearTearSequence` stores the Sector 3 gear and gives 120 XP/scrap but does not grant Pocket Astrolabe (Target tier) |
+| **Unity fix** | `OnGiantPunchPromptShown`, `OnGiantPunchEnded`, `OnTitanShrinkStarted` and `OnTelegraphFlash` do not exist in `CombatEvents`. `Sector3Flow` loads the Cradle Chamber directly, skipping the bridge, post-boss printer and final approach |
+| **Doc fix (applied)** | §10.3 now records the Titan and gear-tear events that already exist, with the payloads the code uses. The shared `GameObject` and numeric attack ID payloads are already wired to audio, so keeping them is better than changing every subscriber |
+| **Doc fix (applied)** | §3.1 and §10.1 still gave the old red minimum of 30f (0.50 s). Both now use **48f (0.80 s)**, matching GDD §4.2. Astra's stricter 0.90 s and 1.00 s build minimums and all attack timings are unchanged |
+| **Doc fix (applied)** | §1.2 still described Vela's older partial override and pointed Iris to the wrong document. It now points to the dedicated Vela and Iris docs |
+
+**Fairness:** every Astra attack in the doc and in `ConductorBossController.Startup()` meets the floor. Shortest white: 0.45 s (bolts 2 and 3). Shortest red: 0.90 s (pull wave). The only doc violation was the outdated 0.50 s red minimum, now corrected. Outside these three fights, `Resources/Boss/DuelistArchetype.asset` still has **42f (0.70 s)** for Lian's red sweep.
+
 ## 1. Modular framework
 
 | Layer | Data | Shared by all Conductors? |
@@ -47,7 +145,7 @@
 
 **v0.6.6:** Vela's dedicated fight spec is [`boss-slot3-vela.md`](boss-slot3-vela.md). Use it for her own attacks, gravity well and gadget escalation across all three Titan phases; this document remains the source for the shared Titan module and giant punch.
 
-**v0.6.1:** Vela keeps the Sector 3 slot, stats, Titan growth and giant punch when she replaces Astra, and uses her own Phase 1 kit (GDD §6.4): white prism beams; red gravity well and slam; turrets and drones; misfire openings. The shared table in §4 is Astra's kit. Giant phases stay shared by Astra and Vela. Iris's Sector 2 fight is in `boss-sector2-rhea.md` §1.2.
+**v0.6.1, updated:** Vela keeps the Sector 3 slot, stats, Titan growth and giant punch when she replaces Astra, and uses the kit in `boss-slot3-vela.md` (GDD §6.4): white prism beams; red gravity well and slam; turrets and drones; misfire openings. The shared table in §4 is Astra's kit. The giant palm sweep, giant stomp, finger flick and both giant punches stay shared by Astra and Vela; Vela adds her own prism beams and gravity well in the giant phases. Iris's Sector 2 fight is in `boss-sector2-iris.md`.
 
 
 When the player picks Astra, Vela gets the same Sector 3 presentation framework and Titan module, with her own kit and the following presentation overrides.
@@ -129,7 +227,7 @@ Upgrades apply on top. The Sector 3 girl's stolen ability is acquired after this
 
 - **Start:** on startup frame 0 of every hit, including each bolt, fire `OnEnemyAttackStarted(bossId, attackId, telegraphColor)`. Show the colored overlay on the focus (P1) or on the attacking hand, foot or finger (P2–P3), the matching floor decal, and an icon. Play the primary warning audio on the same frame.
 - **White:** `#FFFFFF`, diamond icon, bright chime (`telegraph_white`). Each bolt or lance gets its own white flash 12f (0.20 s) before it reaches the player (`OnTelegraphFlash`).
-- **Red:** `#E0402F`, triangular icon, low two-note alarm (`telegraph_red`). The hard minimum is **30f (0.50 s)** of visible and audible warning before impact. Build minimum for this boss is **54f (0.90 s)** in P1 and **60f (1.00 s)** for giant red attacks in P2–P3, because giant limbs travel farther and the camera is pulled back.
+- **Red:** `#E0402F`, triangular icon, low two-note alarm (`telegraph_red`). The hard minimum is **48f (0.80 s)** of visible and audible warning before impact. Build minimum for this boss is **54f (0.90 s)** in P1 and **60f (1.00 s)** for giant red attacks in P2–P3, because giant limbs travel farther and the camera is pulled back.
 - **Giant and overhead attacks:** every giant red attack also draws a red floor decal of its exact hit area (circle for the stomp, band for the palm sweep, expanding ring outline for the finger flick), visible from frame 0. The decal is the main cue when the limb itself is above the frame.
 - **Audio lead:** giant attacks add a deep rumble or whoosh under the alarm from frame 0. Warning audio for giant attacks plays in 2D. The primary audio lead equals the startup.
 - **Off-screen:** if the attacking limb or the boss is off-screen, add an edge-of-screen indicator with the same color and icon, and a directional arrow toward the decal.
@@ -423,7 +521,7 @@ Growth transitions use **4 bars instead of Boss #1's 2**, because the deathblow 
 5. Auto-collect rewards when the defeat sequence ends (**proposed**, as Boss #1).
 6. Open the exit arch and create the post-boss checkpoint. The exit leads across a short bridge to the post-boss printer, then the 8 m × 8 m drop shaft to the Bottom (GDD §6.2). Show the operator comm "That's the last sector. You'll find us at the bottom." and the chosen girl's foreshadowing message.
 
-**v0.6.0 events (PROPOSED):** `OnBossGearTearStarted(bossId, gearId)`, `OnBossGearTear(bossId, gearId)` at the tear frame, `OnBossStrippedState(bossId, stripped)`, `OnBossGearAcquired(bossId, gearId)` and `OnBossGearTearEnded(bossId, skipped)`. Timings, skipping and framing follow GDD §2.2. The gear-tear beat never runs after a non-final deathblow.
+**v0.6.0 events:** all five exist in `CombatEvents` at `9490059` with the following signatures: `OnBossGearTearStarted(bossId, gearId)`, `OnBossGearTear(bossId, gearId)` at the tear frame, `OnBossStrippedState(bossId, stripped)`, `OnBossGearAcquired(bossId, gearId)` and `OnBossGearTearEnded(bossId, skipped)`. Timings, skipping and framing follow GDD §2.2. The gear-tear beat never runs after a non-final deathblow.
 
 ### 7.4 Player death and retry
 
@@ -517,7 +615,7 @@ Reused exactly from GDD §8.6 (proposed there); this spec does not change them.
 
 - Derive telegraph color from `parryable`; spectacle moves are parryable (white flash).
 - Keep telegraph materials separate from girl tints and the core tint.
-- **Validation (Editor):** every red startup ≥ 30f, ≥ 54f in P1 and ≥ 60f for giant red attacks; every phase has at least one white and one red attack (P2–P3 white = giant punch); only the segment 3 deathblow can shut down the boss; no hazards in the arena.
+- **Validation (Editor):** every red startup ≥ 48f (0.80 s), ≥ 54f in P1 and ≥ 60f for giant red attacks; every phase has at least one white and one red attack (P2–P3 white = giant punch); only the segment 3 deathblow can shut down the boss; no hazards in the arena.
 
 ### 10.2 State machine
 
@@ -544,6 +642,8 @@ Reused exactly from GDD §8.6 (proposed there); this spec does not change them.
 
 ### 10.3 Events for audio, VFX, UI and camera
 
+**Doc fix for `9490059`:** the Titan events below now use the payloads already implemented in `CombatEvents`, which `PrototypeAudio` already subscribes to.
+
 | Event | Status | Payload | Hook up |
 |---|---|---|---|
 | `OnBossIntroStarted` | Existing | girl id, isRetry | Intro music, intro lines; retry nameplate at start |
@@ -568,14 +668,14 @@ Reused exactly from GDD §8.6 (proposed there); this spec does not change them.
 | `OnBossShutdown` | Existing | girl id | Shrink and shutdown audio |
 | `OnBossRewardsGranted` | Existing | Titan Core fragment, scrap | Pickup VFX/UI |
 | `OnEncounterReset` | Existing | reason | Stop audio/VFX, restore time |
-| `OnTitanGrowthStarted` | **New (proposed)** | from phase, to phase | Growth VFX, rumble, scale lerp start |
-| `OnTitanCoreAbsorbed` | **New (proposed)** | girl id | Core leaves CR8, CR8 dims, gauntlet appears |
-| `OnTitanGrowthEnded` | **New (proposed)** | phase | Growth settle; camera blend done |
-| `OnGiantPunchWindupStarted` | **New (proposed)** | `bossId`, strike index | Rumble, fist glow in Astra's gold |
-| `OnGiantPunchSlowMoStarted` | **New (proposed)** | strike index, window seconds | Slow-mo, music muffle, spectacle camera |
+| `OnTitanGrowthStarted` | Existing | GameObject boss, int fromPhase, int toPhase | Growth VFX, rumble, scale lerp start |
+| `OnTitanCoreAbsorbed` | Existing | GameObject boss; read the girl from its ConductorBossController | Core leaves CR8, CR8 dims, gauntlet appears |
+| `OnTitanGrowthEnded` | Existing | GameObject boss, int phase | Growth settle; camera blend done |
+| `OnGiantPunchWindupStarted` | Existing | GameObject boss, int attackId | Rumble, fist glow in Astra's gold |
+| `OnGiantPunchSlowMoStarted` | Existing | GameObject boss, int attackId | Slow-mo, music muffle, spectacle camera |
 | `OnGiantPunchPromptShown` | **New (proposed)** | window seconds, assist | Unscaled UI prompt |
 | `OnGiantPunchEnded` | **New (proposed)** | strike index, success | Outcome shot, ramp back, unmuffle |
-| `OnTitanGauntletLanded` | **New (proposed)** | normal or forced | 0.50 s slam; show core prompt; deathblow camera |
+| `OnTitanGauntletLanded` | Existing | GameObject boss, bool forced | 0.50 s slam; show core prompt; deathblow camera |
 | `OnTitanShrinkStarted` | **New (proposed)** | girl id | Shrink VFX over 1.2 s |
 
 - Single contact authority: `ParryResolver` and `OnParryResolved`, as Boss #1. Spectacle success fires `Perfect`; a miss fires `Hit`.

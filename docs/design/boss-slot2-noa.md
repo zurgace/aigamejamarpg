@@ -5,6 +5,99 @@
 > **Scope:** complete fight for the interim fallback and for **Target**, with a reduced core kit for early MVP/debug builds. This document supersedes Noa's cosmetic override and short gun-kata subsection in `boss-sector2-rhea.md` §1.3 and §12.2. **Noa has no super armor and no Titan phase.** Boss budget: **5.5 min Target / 4.0 min MVP (PROPOSED)**, including learning and retries.
 > **XP/scrap:** 1 scrap = 1 XP, decided by Peter. Her defeat grants **100 XP/scrap**. Printer refinements are free.
 
+## Build readiness
+
+**BUILD-DONE** means the gameplay exists in code at `9490059`; final art may still be pending. **BUILD-READY** means the rules are settled enough to code and test now; it does not mean the code already exists. **NEEDS ART** means the logic can be built, but its finished look needs new or adapted art or animation; use the listed fallback meanwhile. **OPEN** means a decision or unresolved question remains. Fairness floor for every attack: white warnings at least **0.33 s (20f)**, red warnings at least **0.80 s (48f)**.
+
+Slot 2 is **Iris → Rhea → Noa** (GDD §7.2). At `9490059`, `Sector2FoundryBootstrap.ResolveGirl()` reads the saved lineup, and otherwise calls `BossSlotResolver.Resolve()`, whose slot 2 chain is `{ "G6", "G2", "G4" }`. Picking Rhea now gives **Iris**; the old spawn bug is fixed in code. `SpawnBoss()` still adds `IrisBossController` to every Sector 2 boss, so Noa fights with Iris's moves.
+
+| Part | Status | Current build at `9490059` and what to do |
+|---|---|---|
+| Stats | **BUILD-DONE** | `Resources/Boss/Sector2.asset`: 2 × 280 HP, posture 120, Phase 2 ×1.2 posture damage, 100 XP/scrap. **Still needed:** Target 2 × 360 HP and posture regeneration, which the stub does not have |
+| N1 Quick-draw shot | **BUILD-READY** | Not implemented; the stub throws Iris's boomerang. White, 0.70 s. Adapt `ConductorProjectile` into a straight, non-homing green round |
+| N2 Gun-kata | **BUILD-READY** | Pistol-whip and kick reuse Lian's and Iris's clips; the point-blank shot needs a new clip. White, 0.60 / 0.50 / 0.50 s, each hit separately telegraphed |
+| N3 Fan-the-hammer spray | **NEEDS ART** | New red 1.00 s spray, then reload. Temporary: hold an idle firing pose and show the red floor cone |
+| N4 Lasso yank and follow-up shot | **NEEDS ART** | Red, 1.10 s, then white 0.70 s follow-up. Logic is ready; use a LineRenderer and temporary poses until the lasso clips exist |
+| N5 Twin quick-draw | **BUILD-READY** | Phase 2. White, 0.60 s and 0.50 s. Reuse N1, mirrored |
+| N6 Wall-off boot kick | **BUILD-READY** | Target tier. White, 1.00 s. Reuse Iris's wall-kick clips |
+| N7 Close-quarters string | **BUILD-READY** | Target tier, Phase 2. White, shortest hit 0.40 s. Reuses N2 and Iris's kick clips; only the front kick is new |
+| N8 Sliding heel kick | **NEEDS ART** | Target tier. White, 0.70 s. Temporary: use Lian's low sweep pose, keeping the white telegraph |
+| Returned shots | **BUILD-READY** | The stub returns rings after any parry and applies extra damage immediately. Implement Noa's own rule: only a perfect parry returns a shot, dealing 5 HP + 6 posture on arrival |
+| Ammo and reload | **BUILD-READY** | Six white shots; 1.50 s reload after a spray or six shots. Does not exist in the stub |
+| Armor, heavy interrupt and three-perfect stagger | **BUILD-READY** | The stub has only the shared 1.0 s post-break armor. Add heavy interrupts and the 1.5 s three-perfect stagger. Noa has **no super armor** |
+| Phase transition | **NEEDS ART** | Two phases, no Titan growth. The stub waits 1.2 s after the deathblow; Noa's transition is 3.00 s total from the start of the deathblow. Temporary: Lian's backstep |
+| Break, deathblow and retry | **BUILD-READY** | The stub enters Broken and ForcedBroken, but `KatanaCombatController.UpdateDeathblowPrompt()` does not scan `IrisBossController`. Fix this first; the Sector 2 fight cannot be finished through the normal deathblow until then |
+| Arena use | **BUILD-READY** | Shared 28 m Foundry arena from `Sector2FoundryBootstrap.BuildArena()`, with walls, platforms and vent sockets. The stub does not move toward the player. Add approach movement, platform routing and active Phase 2 steam vents |
+| Gear-tear | **NEEDS ART** | `GearTearSequence` already grants acrobatics, `CatchlineDraw`, `gun_rig` and 100 XP/scrap for `G4`. Needs the detachable gun rig, twin revolvers, lasso spool and full-coverage stripped state. The usable Catchline Draw attack is not coded |
+| Character model | **OPEN** | The stub is a tinted capsule. Elf still needs to choose between tied-back hair and the current short bob and cowboy hat, and to change or mute the red bandana so it does not read as a red telegraph (§14) |
+| Banter | **BUILD-READY** | Main lines and gear-tear reaction match `Resources/Girls/Noa.asset`. The gear-tear lines display; intro and phase-change lines need subtitles in `CombatHud` |
+| Audio events | **BUILD-READY** | `PrototypeAudio` plays generic white and red warnings for the stub. Add Noa's events in §13.2; use existing gunner shots until revolver sounds exist |
+| Music | **OPEN** | Peter and Elf still need to decide who owns music production. Noa's timings are fixed and independent of music |
+
+### Stub-replacement order for Unity
+
+After every step, use a debug override to spawn Noa and run a fight from start through both deathblows, the gear-tear and the exit, and test one retry. Only `G4` changes controller; leave Iris and Rhea as they are.
+
+1. **Make the existing Sector 2 fight finishable and readable.** Add `IrisBossController` to the deathblow scan in `KatanaCombatController`, with 2.2 m normal and 6.0 m forced ranges, and include it in the deathblow feedback. Route parries through `ParryResolver.OnParryResolved`. Show the Sector 2 boss's HP, posture and white or red telegraphs in `CombatHud`. Use the same **`ISector2Boss` (PROPOSED)** interface as Rhea for `Sector2Flow`, `ThirdPersonPlayerController`, `ThirdPersonCameraRig`, `CombatHud` and `DeathScreen`; build it once for all Sector 2 bosses.
+2. **Add a debug-only way to reach Noa.** Keep `ResolveGirl()` as it is for normal runs. Add a debug override, allowed only when Noa was not picked, and save the overridden lineup so retry keeps it. Later, add Rhea's availability to the resolver when a new run is created, recalculate operators and save the result.
+3. **Create Noa's data and controller, unspawned.** Add `Resources/Boss/NoaArchetype.asset` and `NoaBossController`, implementing `ISector2Boss` and `IDeathblowTarget`, and add that controller to the deathblow scan. Copy the stub's intro, break, deathblow, transition, shutdown and retry behavior. Confirm MVP and Target HP.
+4. **Switch `G4` to a minimal Noa kit.** In `Sector2FoundryBootstrap.SpawnBoss()`, spawn `NoaBossController` only when `ResolveGirl(run).id == "G4"`. Start with **N1 Quick-draw shot** and **N3 Fan-the-hammer spray** in **both phases**, and reload after every spray. Keep the existing gear-tear rewards. Put the switch behind a debug flag and spawn the old stub if the new asset is missing. Never attach both controllers to one object.
+5. **Verify and finish the rewards.** Confirm acrobatics, 100 XP/scrap and `CatchlineDraw`, including skip and reload. Implement the usable **Catchline Draw**. Until then, the acrobatics pack still lets the player continue.
+6. **Add the remaining core attacks.** Add **N2 Gun-kata**, **N4 Lasso yank** and Phase 2 **N5 Twin quick-draw**. Give every hit and every projectile its own contact.
+7. **Add ammo, interrupts and stagger.** Enable the six-shot counter and reload rules, Noa's returned-shot rules, heavy interrupts and three-perfect stagger. Then enable §9 weights and anti-turtle.
+8. **Add arena behavior.** Add platform routing and Phase 2 steam vents. The fight remains playable on the main floor before this step.
+9. **Set Noa's intro and transition timing.** Change the stub's timings to 6.00 s / 3.00 s / 3.00 s and add her intro and phase subtitles.
+10. **Add Target attacks.** Add **N6**, **N7** and **N8**.
+11. **Swap in final presentation.** After Elf settles her look, attach Noa's model, gun rig, final animations, stripped state, VFX and audio. Remove the controller fallback only after the full run passes.
+
+### Animation clip list — details in §12.1
+
+Reuse the shared adult humanoid rig through an Animator Override Controller. At `9490059` no standalone boss `.anim` files were found, and the Sector 2 stub is a capsule. Until a source clip exists, use the capsule and floor telegraphs.
+
+| Noa clip | Source | New clips |
+|---|---|---:|
+| Combat idle, run, strafe, backstep | Lian's shared locomotion, also used by Iris. Clip ids: `girl_shared_idle_combat`, `girl_shared_run`, `girl_shared_strafe_l`, `girl_shared_strafe_r`, `girl_shared_backstep` | 0 |
+| Intro: hat tip and draw revolvers | New; temporary: Lian's walk-in and idle. Clip ids: `noa_intro` | 1 |
+| N1 Quick-draw shot | New single-handed draw and fire; temporary: Astra's energy lance aim and fire. Clip ids: `noa_quickdraw_shot` | 1 |
+| N2a Right pistol-whip | Lian's blade combo 1, retimed as a one-handed swing. Clip ids: `lian_glaive_combo_1` | 0 |
+| N2b Roundhouse kick | Iris's Cobalt Cartwheel rising heel, retimed as a grounded kick. Clip ids: `iris_cartwheel_rising_heel` | 0 |
+| N2c, N4b and N7 point-blank shots | New short thrust and fire; mirror for the other hand. Clip ids: `noa_pointblank_shot`, mirrored in Unity for the other revolver | 1 |
+| N3 Fan-the-hammer spray | New. Clip ids: `noa_spray` | 1 |
+| N4 Lasso: spin and throw; pull and release | New. Clip ids: `noa_lasso`, `noa_lasso_pull` | 2 |
+| N5 Twin quick-draw | N1, then N1 mirrored. Clip ids: `noa_quickdraw_shot`, `noa_twin_shot_left` (`noa_twin_shot_left` is adapted and can be a Unity mirror state) | 1 |
+| N0 Reload | New 1.50 s cylinder reload. Clip ids: `noa_reload` | 1 |
+| N6 Wall-off boot kick (Target) | Iris's wall-kick rebound. Clip ids: `iris_wall_plant`, `iris_cartwheel_palm_spin`; additional P4 clip outside this total: `noa_wall_kick` | 0 |
+| N7 Close-quarters string (Target) | N2a mirrored, N2c mirrored and unmirrored; new front kick. Clip ids: `noa_pistol_whip_left`, `noa_front_kick`; adapted `noa_pistol_whip_left` can be a Unity mirror state; shots reuse `noa_pointblank_shot` | 2 |
+| N8 Sliding heel kick (Target) | New; temporary: Lian's low spinning sweep. Clip ids: `noa_slide_heel` | 1 |
+| Platform hop | Shared girl jump and landing. Clip ids: `lian_leap_rise`, `lian_leap_air`, `lian_leap_land` | 0 |
+| Hit flinch, heavy interrupt, 3-perfect stagger | Lian's flinch, perfect-parry recoil and 3-perfect stagger. Clip ids: `girl_shared_parry_recoil`, `girl_shared_hitreact_light`, `girl_shared_stagger` | 0 |
+| Knockdown, down loop, get up, deathblow victim | Lian's breaks and deathblow victim clips, also used by Iris. Clip ids: `girl_shared_break_enter`, `girl_shared_break_loop`, `girl_shared_break_recover`, `girl_shared_deathblow_victim`, `girl_shared_deathblow_victim_final` | 0 |
+| Phase transition: spring back and spin revolvers | New; temporary: Lian's backstep. Clip ids: `noa_phase_transition` | 1 |
+| Defeat and gear-tear reaction | Lian's kneel and shutdown loop. Clip ids: `girl_shared_gear_tear_victim`, `girl_shared_defeat_kneel`, `girl_shared_defeat_loop` | 0 |
+| Hero deathblow | Shared hero deathblow from Lian. Clip ids: `hero_deathblow` | 0 |
+| Hero pulled by lasso | New for Target; temporary: hero hit reaction. Clip ids: `hero_lasso_pulled`; temporary: `hero_hit_light` | 1 |
+| Facial poses: grin, defeated expression | Shared facial blend shapes, as for Iris | 0 |
+| **Total** | | **13** |
+
+The combined list also has two P4 Target taunts from §12.1, `noa_taunt_revolver` and `noa_taunt_hat`, outside this total.
+
+Clip list synced to animation-clip-list.md (ff1656e), Jan 1 2027
+
+### Mismatches between code and this doc at `9490059`
+
+| Type | Mismatch |
+|---|---|
+| **Unity fix** | `KatanaCombatController.UpdateDeathblowPrompt()` does not include `IrisBossController`, and its deathblow feedback only recognizes Lian, the Conductor and the Heptarch. Include every Sector 2 controller |
+| **Unity fix** | The stub's `NotifyParried()` is never called: `PlayerVitals.ReceiveAttack()` only emits through `ParryResolver`, and `IrisBossController` does not subscribe to it. Parrying the stub therefore gives it no boss posture |
+| **Unity fix** | Noa still uses Iris's boomerang, cartwheel, dive, wall kick and ring trap. She has none of N1–N8, no ammo, no reload, no interrupts and no three-perfect stagger |
+| **Unity fix** | `BossSlotResolver.Resolve()` always returns Rhea when Iris is picked. There is no availability check and no debug override, so Noa is not reachable in a normal run at this commit |
+| **Unity fix** | `CombatHud` does not display `IrisBossController`, and that controller does not tint the boss during attacks. See Fairness below |
+| **Unity fix** | The stub has 2.67 s intro, 1.2 s transition after the deathblow, no posture regeneration and no movement toward the player. `Sector2.asset` has only 280 HP; add the Target value of 360 HP |
+| **Unity fix** | Vent sockets exist, but no Sector 2 code found fires steam vents. Noa-specific events in §13.2 do not exist. `GearTearSequence` records `CatchlineDraw`, but the hero cannot use it yet |
+| **Doc fix (applied)** | §1.1 and §12 still told Unity to fix the old resolver. Both now record that `ResolveGirl()` reads the saved lineup. The current code is better because it keeps saved retries and reloads on the same girl and rejects a saved boss who is the picked girl |
+
+**Fairness:** every Noa attack in this doc meets the floor. Shortest white: 0.40 s (N7b and N7c). Shortest red: 1.00 s (spray). The current stub's attack timers also meet it: shortest white 0.60 s, shortest red 1.00 s. **Code violation:** `IrisBossController` shows no visual white or red telegraph, because neither the controller nor `CombatHud` displays one, so the visible warning is **0 s**. Its cartwheel also raises only one warning event, at 0 s, for hits at 0.60, 1.10 and 1.60 s. Add visible telegraphs and a fresh warning for each combo hit in step 1.
+
 ## 1. Role and assignment
 
 Noa closes distance and fights at arm's length with twin-revolver gun-kata: pistol-whips, kicks and point-blank shots. Her longer shots are visible projectiles the player can send back. The player learns to parry white hits, dodge the red spray and lasso, and punish her 1.5 s reload. She is faster and more direct than Rhea and stays mostly on the ground, unlike Iris.
@@ -27,7 +120,7 @@ Slot 2 chain: **Iris (G6) → Rhea (G2) → Noa (G4)**. Read the saved `RunLineu
 | Option A, fight all remaining girls | Unpicked slot 2 girls in chain order; Noa follows Rhea |
 | Debug override to Noa | Allowed only if Noa was not picked |
 
-- **Known build bug:** at `132d539`, `Sector2FoundryBootstrap.ResolveGirl()` spawns Noa when the player picks Rhea. The required boss is **Iris**. Fix `SpawnBoss` and `Slot2Id` to use the saved lineup.
+- **Resolver fixed in code:** at `9490059`, `Sector2FoundryBootstrap.ResolveGirl()` reads the saved lineup, and `SpawnBoss` and `Slot2Id` both use it. Picking Rhea gives **Iris**. This still needs a playtest.
 - Decide availability once, when a new run resolves its lineup (§12). If Noa replaces Rhea, recalculate operators: all girls except the picked girl and the actual bosses. Save the result; retries and reloads keep the same girl.
 - The picked girl never appears as a boss. No Titan growth, turrets or adds.
 
@@ -375,7 +468,7 @@ The hero's starter **Reversed Tide** on **V / D-pad Right** remains unchanged an
 GDD §12 lists Noa as a Target reserve, available in MVP through debug overrides. The full-scope decision keeps all of this content; the split below only sets build order. The current stub at `132d539` adds `IrisBossController` to Noa in `Sector2FoundryBootstrap.SpawnBoss`.
 
 **Replace first, in this order:**
-1. **Selection:** replace `ResolveGirl()` with the saved lineup, fixing the Rhea pick that currently spawns Noa.
+1. **Selection — done in code at `9490059`:** `ResolveGirl()` uses the saved lineup, so picking Rhea gives Iris. Add availability checks so Noa appears when Rhea is unavailable.
 2. **Controller split:** spawn a separate **`NoaBossController` (PROPOSED)** for G4, keeping shared health, posture, deathblow, transition and gear-tear behavior. Remove Iris's rings, cartwheel, dive kick, wall kicks and ring trap from Noa only.
 3. **Core attacks:** N1, N2, N3 and N4, each with its own telegraph for every hit. Then N5 for Phase 2.
 4. **Projectile resolution:** give every projectile its own contact. The stub's `NotifyParried()` treats any parry while a ring exists as a ring parry, and grants inward damage immediately; replace this so Noa's normal parries and guards destroy shots and only perfect parries return them.

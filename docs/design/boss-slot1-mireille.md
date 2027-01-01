@@ -49,18 +49,20 @@ After every step, start a debug run with Mireille, finish both phases, check her
 
 | Mireille clip | Source | New clips |
 |---|---|---:|
-| Locomotion | Lian's idle, walk, run, strafe and backstep, with a right-arm guard layer | 0 |
-| M1 thrusts and M5c | Lian's thrust-flurry startup and repeated thrust, retimed | 0 |
-| M2 pirouettes | New pirouette, split for M2a and M2b; reuse for M2c with the rapier kept in the right hand | 1 |
-| M3 Rising Curtain | Lian's leaping-overhead crouch, air and landing, with a thrust upper-body layer | 0 |
-| M4 Encore Volley | Lian's shared intro salute, rapier upright | 0 |
-| M5 En Garde | New low stance with entry and recovery | 1 |
-| Intro and phase transition | Shared clips plus the new pirouette | 0 |
-| Reactions, break, deathblow, defeat | Shared Duelist clips | 0 |
+| Locomotion | Lian's idle, walk, run, strafe and backstep, with a right-arm guard layer. Clip ids: `girl_shared_idle_combat`, `girl_shared_walk`, `girl_shared_walk_back`, `girl_shared_strafe_l`, `girl_shared_strafe_r`, `girl_shared_run`, `girl_shared_backstep`; right-arm guard layer `mireille_arm_guard`, adapted | 1 |
+| M1 thrusts and M5c | Lian's thrust-flurry startup and repeated thrust, retimed. Clip ids: `lian_thrust_start`, `lian_thrust_repeat` | 0 |
+| M2 pirouettes | New pirouette, split for M2a and M2b; reuse for M2c with the rapier kept in the right hand. Clip ids: `mireille_pirouette` | 1 |
+| M3 Rising Curtain | Lian's leaping-overhead crouch, air and landing, with a thrust upper-body layer. Clip ids: `lian_leap_rise`, `lian_leap_air`, `lian_leap_land` | 0 |
+| M4 Encore Volley | Lian's shared intro salute, rapier upright. Clip ids: `girl_shared_intro_salute` | 0 |
+| M5 En Garde | New low stance with entry and recovery. Clip ids: `mireille_en_garde` | 1 |
+| Intro and phase transition | Shared clips plus the new pirouette. Clip ids: `girl_shared_intro_salute`, `girl_shared_phase_transition`, `mireille_pirouette` | 0 |
+| Reactions, break, deathblow, defeat | Shared Duelist clips. Clip ids: `girl_shared_parry_recoil`, `girl_shared_hitreact_light`, `girl_shared_stagger`, `girl_shared_break_enter`, `girl_shared_break_loop`, `girl_shared_break_recover`, `girl_shared_deathblow_victim`, `girl_shared_deathblow_victim_final`, `girl_shared_defeat_kneel`, `girl_shared_defeat_loop` | 0 |
 | Echoes and volley projections | Pooled phantom weapon mesh; no animation clip | 0 |
-| Hero Second Step | Hero's existing katana animation | 0 |
-| **MVP total** | | **2** |
-| Target additions | Ballet idle, M1c turning thrust, leaping lunge, intro/transition salute; optional gliding dance walk | 4 |
+| Hero Second Step | Hero's existing katana animation. Clip ids: `hero_ability_second_step`, counted under Hero | 0 |
+| **MVP total** | | **3** |
+| Target additions | Ballet idle, M1c turning thrust, leaping lunge, intro/transition salute; optional gliding dance walk. Clip ids: `mireille_idle_ballet`, `mireille_turning_thrust`, `mireille_leap_lunge`, `mireille_salute`, plus optional `mireille_dance_walk` (5 including the optional clip) | 4 |
+
+Clip list synced to animation-clip-list.md (ff1656e), Jan 1 2027
 
 ### Code mismatches
 
@@ -256,7 +258,7 @@ No two damaging impacts are less than **0.40 s** apart. The longer gap before M1
 
 - At the original impact, a **hollow phantom rapier with a short translucent forearm** appears at the recorded origin. Its body is translucent plum, with a **dashed white outline** and a thin dark outer stroke. It sits **0.35 m above** the real blade's path so the two blades do not merge. The offset is visual only.
 - It shows the **exact floor hitbox as a dashed white outline**. Mireille's own attacks use a **solid white outline**. The echo's inner fill grows from the origin to the far end over 0.40 s, reaching the end at impact. For arcs, the fill sweeps across the arc.
-- Show the same white diamond icon on the phantom, drawn as a **double diamond** to distinguish an echo. At **0.20 s** before impact, the phantom flashes and plays a short shimmer; the flash is an additional timing cue and does not replace the initial warning.
+- Show the same white diamond icon on the phantom, drawn as a **double diamond** to distinguish an echo. `mireille_echo_shimmer` plays when the echo is created (canonical: audio section). At **0.20 s** before impact, the phantom flashes with the shared flash tick; the flash is an additional timing cue and does not replace the initial warning.
 - During active frames the phantom performs the same thrust or cut, then dissolves within **0.10 s**. If parried, it dissolves immediately.
 - The next physical hit may begin its warning while the previous echo is waiting. Keep floor fill opacity at or below **30%** and draw the upcoming echo's outline above the next hit's marker. Never hide Mireille's body or blade behind an echo.
 - The echo is fully visible on its creation frame; no fade-in delay consumes warning time.
@@ -506,7 +508,7 @@ Reuse **Lian's shared adult humanoid rig**, with an **Animator Override Controll
 
 | Group | Mireille MVP implementation | New clips |
 |---|---|---:|
-| Locomotion | Reuse Lian's idle, walk, run, strafe and backstep; mirror strafes if needed. Add a right-arm guard layer so the glaive's two-handed grip does not remain | 0 |
+| Locomotion | Reuse Lian's idle, walk, run, strafe and backstep; mirror strafes if needed. Add a right-arm guard layer `mireille_arm_guard` so the glaive's two-handed grip does not remain | 1 |
 | Thrusts | Reuse Lian's thrust-flurry startup and repeated thrust, retimed, for M1a–M1c and M5c | 0 |
 | Pirouette cuts | One new pirouette: single turn with the rapier extended, ending in a thrust. Split into two parts for M2a and M2b; mirror only the lower body and torso for M2c, keeping the rapier in the right hand | 1 |
 | M3 leaping lunge | Reuse Lian's leaping-overhead crouch, air and landing clips, with the thrust upper-body layer | 0 |
@@ -515,7 +517,7 @@ Reuse **Lian's shared adult humanoid rig**, with an **Animator Override Controll
 | Reactions, break, deathblow, defeat | Reuse shared Duelist recoil, flinch, stagger, break, deathblow, kneel and shutdown clips | 0 |
 | Intro and phase transition | Reuse shared clips plus the new pirouette | 0 |
 | Hero | Reuse the hero's existing katana animation with a straight thrust for Second Step | 0 |
-| **MVP total** | | **2** |
+| **MVP total** | | **3** |
 
 - **Interim MVP fallback animation:** before those clips exist, turn Mireille's root through 360° while playing Lian's spinning-combo clip for M2, and use Lian's idle low guard for M5 together with the stance chime. Keep the stance free of telegraph colours. Do not change hit timings.
 - **Target additions:** **4 additional clips**: a ballet locomotion idle, a dedicated turning thrust for M1c, a leaping lunge, and an intro/transition salute. Optionally add a gliding dance walk.
@@ -530,7 +532,7 @@ Peter's schedule decision is **full scope, no cuts**. MVP here means the first c
 |---|---|---|
 | Fight | Both phases; all of M1–M5, including Phase 2 third hits and the full volley | Same fight |
 | Echoes and stance | All gameplay rules, dashed markers, phantom rapiers and timing cues | Add the translucent forearm and refined dissolve effects |
-| Art and animation | Lian's rig and locomotion; 2 new clips; placeholder model allowed | Final Mireille model and the additional clips in §9 |
+| Art and animation | Lian's rig and locomotion; 3 new clips; placeholder model allowed | Final Mireille model and the additional clips in §9 |
 | Telegraphs, stats, rewards | Full fairness rules, 2 × 300 HP, double jump and Second Step | Identical |
 | Banter | Existing lines as subtitles | Optional extra subtitles |
 | Audio | Shared telegraph sounds plus the core tap, swish, shimmer, stance and riposte cues | Additional audio variation |

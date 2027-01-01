@@ -44,17 +44,19 @@ Keep `KaedeBossController` and keep K1 and K4 available throughout. After every 
 
 | Kaede clip | Source | New clips |
 |---|---|---:|
-| Locomotion | Lian's idle, walk, run, strafe and backstep | 0 |
-| Single draw: K1, K2a, K2c, K3, K5, K6 | New draw clip; use a longer hold for K2c, K5 and K6 | 1 |
-| Resheath | New resheath clip | 1 |
-| K2b returning draw | Mirror the new draw or reuse it with the blade kept in the right hand | 0 |
-| Teleport | Lian's Dash charge crouch, then combat idle | 0 |
-| K4 red area slash | Lian's low spinning sweep, retimed to Kaede's 1.0 s warning | 0 |
-| Intro and phase transition | Shared clips plus the resheath clip | 0 |
-| Reactions, break, deathblow, defeat | Shared Duelist clips | 0 |
-| Hero Foldstep Draw | Hero's existing draw animation | 0 |
+| Locomotion | Lian's idle, walk, run, strafe and backstep. Clip ids: `girl_shared_idle_combat`, `girl_shared_walk`, `girl_shared_walk_back`, `girl_shared_strafe_l`, `girl_shared_strafe_r`, `girl_shared_run`, `girl_shared_backstep` | 0 |
+| Single draw: K1, K2a, K2c, K3, K5, K6 | New draw clip; use a longer hold for K2c, K5 and K6. Clip ids: `kaede_draw` | 1 |
+| Resheath | New resheath clip. Clip ids: `kaede_resheath` | 1 |
+| K2b returning draw | Prefer `kaede_draw`, retimed, with the blade kept in the right hand | 0 |
+| Teleport | Lian's Dash charge crouch, then combat idle. Clip ids: `lian_charge_start`, `girl_shared_idle_combat` | 0 |
+| K4 red area slash | Lian's low spinning sweep, retimed to Kaede's 1.0 s warning. Clip ids: `lian_glaive_low_sweep` | 0 |
+| Intro and phase transition | Shared clips plus the resheath clip. Clip ids: `girl_shared_intro_salute`, `girl_shared_phase_transition`, `kaede_resheath` | 0 |
+| Reactions, break, deathblow, defeat | Shared Duelist clips. Clip ids: `girl_shared_parry_recoil`, `girl_shared_hitreact_light`, `girl_shared_stagger`, `girl_shared_break_enter`, `girl_shared_break_loop`, `girl_shared_break_recover`, `girl_shared_deathblow_victim`, `girl_shared_deathblow_victim_final`, `girl_shared_defeat_kneel`, `girl_shared_defeat_loop` | 0 |
+| Hero Foldstep Draw | Hero's existing draw animation. Clip ids: `hero_ability_foldstep`, counted under Hero | 0 |
 | **MVP total** | | **2** |
-| Target additions | Reverse draw, spinning area slash, rear-arrival pose, bow/sheathing pose | 4 |
+| Target additions | Reverse draw, spinning area slash, rear-arrival pose, bow/sheathing pose. Clip ids: `kaede_reverse_draw`, `kaede_spin_slash`, `kaede_rear_arrival`, `kaede_bow` | 4 |
+
+Clip list synced to animation-clip-list.md (ff1656e), Jan 1 2027
 
 ### Differences between the current code and this spec
 

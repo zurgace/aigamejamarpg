@@ -5,6 +5,87 @@
 > **Scope:** **MVP and Target.** Vela replaces Astra in slot 3 when the player picks Astra. **Vela keeps the shared Titan phases**, because GDD §6.1, §6.4, §7.1 and §8.3 explicitly give the Titan Core to Astra or Vela. Only Iris lost her Titan phase when she moved to Sector 2. Vela's gadgets escalate within those same phases. Boss budget: **6.5 min**, including learning and retries.
 > **XP/scrap:** 1 scrap = 1 XP. Her defeat grants **120 XP/scrap**. Printer refinements are free.
 
+## Build readiness
+
+**BUILD-DONE** means the gameplay exists in code at `9490059`; final art may still be pending. **BUILD-READY** means the rules are settled enough to code and test now; it does not mean the code already exists. **NEEDS ART** means the logic can be built, but its finished look needs new or adapted art or animation; use the listed fallback meanwhile. **OPEN** means a decision or unresolved question remains. Fairness floor for every attack: white warnings at least **0.33 s (20f)**, red warnings at least **0.80 s (48f)**.
+
+Slot 3 is **Astra → Vela** (GDD §7.2). `BossSlotResolver.Slot3` is `{ "G3", "G7" }`, and `Sector3ArenaBootstrap.ResolveGirl()` correctly spawns Vela when Astra is picked. She runs Astra's entire `ConductorBossController` fight with her own name, palette, banter and gear. There is no separate Vela controller, move asset or gadget module at `9490059`.
+
+| Part | Status | Current build at `9490059` and what to do |
+|---|---|---|
+| Stats | **BUILD-DONE** | Shared `Resources/Boss/Sector3.asset`: 3 × 320 HP, posture 100 / 140 / 160, 120 XP/scrap |
+| V1 Prism beam | **BUILD-READY** | Vela currently fires Astra's energy bolts and lance. Add the white 0.90 s beam; temporary: Astra's lance cast, recoloured to Vela's lantern |
+| V2 Paired prism | **BUILD-READY** | White, 0.90 s then 0.60 s, each with its own aim lock and parry. Reuse Astra's lance clips, mirrored |
+| V3 Forked prism | **BUILD-READY** | Target tier. White, 1.10 s, three beams counted as one hit |
+| V4 Gravity well and slam | **BUILD-READY** | Red, 0.80 s warning, 1.00 s pull, slam at 1.80 s. Needs the external horizontal pull input on the player controller (GDD §13.1 item 28) and a cleanup on every exit |
+| V5 Wrench strike | **BUILD-READY** | White, 0.60 s, 120°, 3.0 m reach. Reuse Lian's leaping overhead cut, retimed, on the ground |
+| T1 Turret bolt and turrets | **BUILD-READY** | Modular late-cuttable piece: separate `VelaGadgetModule` with `enableTurrets`, default off until tested. Up to 2 turrets, 20 HP each; white 0.80 s bolt. Does not exist yet. Use primitive greybox turrets first |
+| T2 Drone bolt and drones | **BUILD-READY** | Target tier, same module, separate `enableDrones` flag. White, 0.70 s |
+| Shared Titan attacks and giant punches | **BUILD-DONE** | Palm sweep, stomp, finger flick, giant punch and double giant punch run for Vela through the shared controller. Her fist tint should be indigo; she currently shares Astra's sounds |
+| Armor, three-perfect stagger | **BUILD-DONE** | Shared 1.0 s armor and 1.5 s stagger. No super armor. Include gadget parries in the count once gadgets exist |
+| Misfire opening | **BUILD-READY** | Every 12 s, 2.0 s repair. Lantern misfire works without gadgets; build that first |
+| Beam reflections | **BUILD-READY** | `ConductorProjectile` reflects into `ConductorBossController` only. Add the optional gadget hop in §4.1; with no gadgets, reflect straight to Vela |
+| Phase transitions and Titan growth | **BUILD-DONE** | Shared growth to 8 m and 15 m. Shares Astra's transition timing errors; fix once for both |
+| Arena use | **BUILD-DONE** | Same 48 m Crown Spire arena, lock-on 52 m and Titan camera. Add floor decals; add no new geometry |
+| Gear-tear | **NEEDS ART** | Shared gear-tear grants `prism_lantern` and 120 XP/scrap. Needs one detachable prism lantern and hip turret rig and a full-coverage stripped state. Field Prism is Target tier and not coded |
+| Character model | **NEEDS ART** | Indigo capsule that still builds Astra's `AstrolabeDisc` cylinder. Use a primitive lantern until Vela's adult model exists |
+| Banter | **BUILD-READY** | Main lines and gear-tear reaction match `Resources/Girls/Vela.asset`, and `CombatHud` shows them. Extra lines in §10.4 are optional; subtitles are sufficient |
+| Audio events | **BUILD-READY** | Shared Titan and warning audio works, but Vela currently uses Astra's sounds. None of the six Vela event groups in §10.3 exist yet |
+| Music | **OPEN** | Peter and Elf still need to decide who owns music production. Use the same Sector 3 music as Astra, or silence |
+
+### Stub-replacement order for Unity
+
+After every step, pick Astra, run Vela's fight from start through all three deathblows, the shrink, the gear-tear and the exit, and test one retry. Also run one Astra fight to confirm she is unchanged.
+
+1. **Keep the current fallback.** `G7` stays on the shared `ConductorBossController` with Astra's moves until Vela's core kit works.
+2. **Fix the shared Titan controller.** Apply the transition and giant-punch fixes from [boss-sector3-astra.md](boss-sector3-astra.md). This benefits both girls.
+3. **Make `ConductorBossController` data-driven for Vela.** Create `Resources/Boss/VelaArchetype.asset`. Replace or extend the hardcoded switches in `WeightFor()`, `InRange()`, `Startup()`, `ActiveSeconds()`, `RecoverySeconds()`, `Cooldown()` and `IsWhite()`, keeping Astra's results identical. Do not attach a second controller: `Sector3Flow`, the camera, HUD, audio and retry all look for `ConductorBossController`.
+4. **Switch `G7` to a minimal Vela kit.** In `Sector3ArenaBootstrap`, load Vela's asset only for `G7`, behind a debug flag. Start with **V1 Prism beam** and **V4 Gravity well and slam**, enabled in all three phases during this interim stage, and keep all shared Titan attacks. If the asset is missing, spawn the current fallback.
+5. **Add the rest of the core kit and lantern misfire.** Add **V2 Paired prism** and **V5 Wrench strike**, then the misfire using the lantern. Enable §6.1 weights and deferral rules.
+6. **Add turrets as a separate module.** Build `VelaGadgetModule`, test it, then set `enableTurrets = true`. Verify that the fight still completes with the flag off and with the module missing.
+7. **Add Target content.** Add **V3 Forked prism**, drones and **Field Prism** behind its own flag. Until Field Prism exists, the gear-tear still stores the gear and gives 120 XP/scrap.
+8. **Add extra banter and Vela audio.** Replace Astra's cosmetic sounds for `G7` and keep the shared warning sounds.
+9. **Swap in final presentation.** Attach Vela's model, lantern, turret rig, animations, stripped state and VFX. Remove the debug fallback only after the full run passes.
+
+If time runs short, the **only** late cut is to turn off turrets (and drones) after Peter approves it (§11). The full-scope plan still includes them. Vela keeps her beams, gravity well, lantern misfire, Titan phases and rewards, with no HP or damage increase. The hero's Field Prism flag is independent.
+
+### Animation clip list — details in §9
+
+Reuse the shared adult humanoid rig through an Animator Override Controller. At `9490059` no standalone boss `.anim` files were found. Until a source clip exists, use the capsule and floor telegraphs.
+
+| Vela clip | Source | New clips |
+|---|---|---:|
+| Combat idle, glide, backstep | Astra's shared Conductor locomotion. Clip ids: `conductor_idle`, `conductor_glide_f`, `conductor_glide_b`, `conductor_glide_l`, `conductor_glide_r`, `conductor_backstep` | 0 |
+| Intro | Astra's shared intro; glasses gesture is an optional Target extra. Clip ids: `conductor_intro_turn`, `conductor_overhead_cast`; Target: `vela_glasses` | 0 |
+| V1 Prism beam | Astra's energy lance aim and fire, with the lantern in the left hand. Clip ids: `conductor_lance_aim`, `conductor_lance_fire` with `vela_lantern_raise` | 1 |
+| V2 Paired prism | Astra's energy lance fire, mirrored for the second beam. Clip ids: `conductor_lance_fire` | 0 |
+| V3 Forked prism | Astra's energy lance aim and fire, slowed to 1.10 s. Clip ids: `conductor_lance_aim`, `conductor_lance_fire` | 0 |
+| V4 Gravity well and slam | New puck toss; slam reuses Astra's bolt charge pose. Clip ids: `vela_puck_toss`; slam `conductor_bolt_charge` | 1 |
+| V5 Wrench strike | Lian's leaping overhead cut landing, retimed as a grounded overhead strike. Clip ids: `lian_leap_land` | 0 |
+| Gadget deployment | Vela's puck toss; not needed if turrets are cut. Clip ids: `vela_puck_toss` | 0 |
+| Misfire repair | New 2.0 s wrench repair loop; in Titan phases, layer it over Astra's gauntlet-down hold. Clip ids: `vela_repair`, in Titan phases over `titan_shared_kneel_loop` | 1 |
+| Turrets and drones | Procedural deploy, fold and hover on the props themselves | 0 |
+| Titan growth, locomotion, all giant attacks, giant gauntlet breaks and shrink | Astra's 23 shared Titan clips. Clip ids: `titan_shared_growth_absorb`, `titan_shared_growth_rise`, `titan_shared_idle`, `titan_shared_walk`, `titan_shared_turn_l`, `titan_shared_turn_r`, `titan_shared_palm_sweep`, `titan_shared_stomp`, `titan_shared_punch_windup`, `titan_shared_punch_approach`, `titan_shared_punch_parried`, `titan_shared_punch_impact`, `titan_shared_punch_recover`, `titan_shared_finger_flick`, `titan_shared_hitreact`, `titan_shared_stagger`, `titan_shared_kneel_gauntlet_down`, `titan_shared_kneel_loop`, `titan_shared_stand`, `titan_shared_deathblow_victim`, `titan_shared_deathblow_victim_final`, `titan_shared_shrink`, `titan_shared_defeat_loop` | 0 |
+| P1 reactions, breaks, deathblow victim, defeat, gear-tear reaction | Lian's shared clips, as for Astra. Clip ids: `girl_shared_parry_recoil`, `girl_shared_hitreact_light`, `girl_shared_stagger`, `girl_shared_break_enter`, `girl_shared_break_loop`, `girl_shared_break_recover`, `girl_shared_deathblow_victim`, `girl_shared_gear_tear_victim`, `titan_shared_defeat_loop` | 0 |
+| Hero deathblows and spectacle parry success and miss | Hero clips shared with Astra. Clip ids: `hero_deathblow`, `hero_deathblow_titan`, `hero_spectacle_parry`, `hero_spectacle_knockback` | 0 |
+| Facial poses: eager, startled, annoyed | Shared facial blend shapes | 0 |
+| **Total** | | **3** |
+
+Clip list synced to animation-clip-list.md (ff1656e), Jan 1 2027
+
+### Mismatches between code and this doc at `9490059`
+
+| Type | Mismatch |
+|---|---|
+| **Unity fix** | Vela uses Astra's bolt volley, lance and pull wave. `ConductorBossController` hardcodes Astra's move IDs, and `WeightFor()` returns 0 for any unknown ID, so a new Vela move would never be selected until that code changes |
+| **Unity fix** | Vela has no prism beams, gravity well, wrench strike, misfire, turrets or drones. The player controller has no external gravity pull input |
+| **Unity fix** | `BuildBody()` gives Vela the same `AstrolabeDisc`, and `PrototypeAudio` plays Astra's sounds for every Conductor. The Titan core has no indigo accent |
+| **Unity fix** | The shared Titan bugs listed in [boss-sector3-astra.md](boss-sector3-astra.md) affect Vela too: 7.30 s transitions, early `OnTitanCoreAbsorbed`, overwritten giant-punch breaks, and incomplete retry reset |
+| **Unity fix** | The Vela-specific events in §10.3 do not exist. Field Prism is not granted or implemented; the gear-tear stores `prism_lantern` and gives 120 XP/scrap, which is the allowed MVP behavior |
+| **Doc fix** | None in this file. Vela inherits the corrected Titan event list in Astra §10.3 |
+
+**Fairness:** every Vela attack in this doc meets the floor. Shortest white: 0.60 s (V2 second beam and V5). Shortest red warning: 0.80 s (gravity well); the slam lands at 1.80 s. Her current fallback uses Astra's attacks, which also meet it.
+
 ## 1. Modular framework
 
 | Layer | Data | What it holds for Vela |
@@ -351,14 +432,14 @@ Reuse the shared adult humanoid rig, the Conductor clips and all 23 Titan clips 
 | Group | Vela implementation | New clips |
 |---|---|---:|
 | Locomotion | Reuse shared Conductor idle, glide and backstep | 0 |
-| Prism beams | Reuse Conductor lance aim and fire; upper-body lantern raise | 0 |
+| Prism beams | Reuse Conductor lance aim and fire; upper-body lantern raise `vela_lantern_raise` | 1 |
 | Gravity well and slam | New puck toss; reuse existing cast for the slam | 1 |
 | Wrench strike | Reuse a shared overhead strike, retimed | 0 |
 | Gadget deployment | Reuse the puck toss or a shared throw | 0 |
 | Misfire repair | New 2.0 s wrench repair loop; in Titan phases reuse gauntlet-down pose with an upper-body repair layer | 1 |
 | Intro | Reuse shared intro and add a glasses gesture as an optional Target clip | 0 in MVP |
 | Reactions, break, deathblow, growth, shrink, defeat, gear-tear | Reuse shared framework clips | 0 |
-| **MVP total** | | **2** |
+| **MVP total** | | **3** |
 
 Target extras: an intro with the glasses gesture and a short talking gesture during neutral intervals. Gestures never hide a telegraph. Facial poses: eager explanation, startled misfire and annoyed defeat, using shared blend shapes.
 

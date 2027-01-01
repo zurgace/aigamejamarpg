@@ -50,18 +50,20 @@ Iris already has her own controller, so complete it in place. Keep at least I1 o
 
 | Iris clip | Source | New clips |
 |---|---|---:|
-| Locomotion | Shared idle, walk, run, strafe and backstep | 0 |
-| Intro ring toss | Shared intro plus a new upper-body toss | 1 |
-| I1 boomerang | New throw; mirror for the second ring | 1 |
-| I2 Cobalt Cartwheel | New low sweep, palm-supported spin and rising heel | 3 |
-| I3 dive kick | Shared jump rise plus new downward kick and landing | 1 |
-| I4 wall-kick rebound | Shared jump plus new wall-plant pose; reuse spinning kick for launch | 1 |
-| Hover and perch | New hover loop | 1 |
-| I5 ring trap | Conductor overhead cast, retimed | 0 |
-| Landings, reactions, break, deathblow, transition, defeat | Shared landing, break and Duelist reaction clips | 0 |
-| Hero Wheelstep Rhythm | Iris's palm-supported spin and rising heel, retimed | 0 |
-| **MVP total** | | **8** |
-| Target additions | Perch pose, taunt pose, unique intro or phase pose | 3 |
+| Locomotion | Shared idle, walk, run, strafe and backstep. Clip ids: `girl_shared_idle_combat`, `girl_shared_walk`, `girl_shared_walk_back`, `girl_shared_strafe_l`, `girl_shared_strafe_r`, `girl_shared_run`, `girl_shared_backstep` | 0 |
+| Intro ring toss | Shared intro plus a new upper-body toss. Clip ids: `iris_intro_ring_toss` over `girl_shared_intro_salute` | 1 |
+| I1 boomerang | New throw; mirror for the second ring. Clip ids: `iris_ring_throw`, `iris_ring_throw_left` (`iris_ring_throw_left` can be a Unity mirror state) | 2 |
+| I2 Cobalt Cartwheel | New low sweep, palm-supported spin and rising heel. Clip ids: `iris_cartwheel_low_sweep`, `iris_cartwheel_palm_spin`, `iris_cartwheel_rising_heel` | 3 |
+| I3 dive kick | Shared jump rise plus new downward kick and landing. Clip ids: `iris_dive_kick`, after `lian_leap_rise` | 1 |
+| I4 wall-kick rebound | Shared jump plus new wall-plant pose; reuse spinning kick for launch. Clip ids: `iris_wall_plant`, with `lian_leap_rise` and launch `iris_cartwheel_palm_spin` | 1 |
+| Hover and perch | New hover loop. Clip ids: `iris_hover` | 1 |
+| I5 ring trap | Conductor overhead cast, retimed. Clip ids: `conductor_overhead_cast`, counted under Astra | 0 |
+| Landings, reactions, break, deathblow, transition, defeat | Shared landing, break and Duelist reaction clips. Clip ids: `lian_leap_land`, `girl_shared_parry_recoil`, `girl_shared_hitreact_light`, `girl_shared_stagger`, `girl_shared_break_enter`, `girl_shared_break_loop`, `girl_shared_break_recover`, `girl_shared_deathblow_victim`, `girl_shared_deathblow_victim_final`, `girl_shared_phase_transition`, `girl_shared_defeat_kneel`, `girl_shared_defeat_loop` | 0 |
+| Hero Wheelstep Rhythm | Iris's palm-supported spin and rising heel, retimed. Clip ids: `hero_ability_wheelstep_1`, `hero_ability_wheelstep_2`, counted under Hero | 0 |
+| **MVP total** | | **9** |
+| Target additions | Perch pose, taunt pose, unique intro or phase pose. Clip ids: `iris_perch`, `iris_taunt`, `iris_pose_unique` | 3 |
+
+Clip list synced to animation-clip-list.md (ff1656e), Jan 1 2027
 
 ### Code mismatches
 
@@ -432,7 +434,7 @@ Reuse the shared adult humanoid rig and an Animator Override Controller. Counts 
 |---|---|---:|
 | Locomotion | Reuse shared idle, walk, run, strafe and backstep; mirror strafes if needed | 0 |
 | Intro | Reuse shared intro and add a ring toss through a small upper-body clip | 1 |
-| Boomerang | One throw; mirror it for the second ring. Same clip in air and on platforms | 1 |
+| Boomerang | One throw `iris_ring_throw`; mirror it for the second ring `iris_ring_throw_left`. Same clip in air and on platforms | 2 |
 | Cobalt Cartwheel | Low sweep, palm-supported spin, rising heel | 3 |
 | Dive kick | Reuse shared jump rise; new downward kick and landing recovery | 1 |
 | Wall-kick rebound | Reuse shared jump; new wall-plant pose; reuse spinning kick for the launch | 1 |
@@ -441,7 +443,7 @@ Reuse the shared adult humanoid rig and an Animator Override Controller. Counts 
 | Ring trap | Reuse Conductor overhead cast, retimed | 0 |
 | Reactions, break, deathblow, transition, defeat | Reuse shared framework clips. Reuse shared break clip for knockdown | 0 |
 | Hero | Reuse Iris's palm-supported spin and rising-heel clips, retimed for Wheelstep Rhythm | 0 |
-| **MVP total** | | **8** |
+| **MVP total** | | **9** |
 
 - **Target extras:** a separate perch pose, a taunt pose and a unique intro or phase pose. Cut these first.
 - **MVP cut order:** use the shared idle for hover, reuse the shared intro without a new ring-toss clip, and reuse the shared jump landing for the dive kick if additional cuts are needed.

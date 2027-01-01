@@ -46,30 +46,32 @@ After every step, run a fight from start through both deathblows, the gear-tear 
 
 ### Animation clip list — details in §9
 
-Reuse the shared adult humanoid rig through an Animator Override Controller. The clip names below describe clips in the Lian and Iris specs; at `9490059` no standalone boss `.anim` files were found, only the protagonist controllers, and the Sector 2 stub is a capsule. Until a source clip exists, use the capsule and floor telegraphs.
+Reuse the shared adult humanoid rig through an Animator Override Controller. Clip ids below are from `animation-clip-list.md`; at `9490059` no standalone boss `.anim` files were found, only the protagonist controllers, and the Sector 2 stub is a capsule. Until a source clip exists, use the capsule and floor telegraphs.
 
 | Rhea clip | Source | New clips |
 |---|---|---:|
-| Combat idle, forward walk, backward walk, strafe left/right, run, backstep | Shared locomotion used by Lian and Iris; lower the stance slightly | 0 |
-| Intro: walk-in, ignite furnace, knock gauntlets together | Walk-in reused; new furnace ignition and gauntlet clash | 1 |
-| Piston jab | New; temporary: Lian's repeated thrust | 1 |
-| Hook | New; temporary: Lian's blade combo 2 reverse slash | 1 |
-| Piston uppercut | New; reuse its cocked pose for the stop-time hold | 1 |
-| Ground slam | New | 1 |
-| Grab and toss: startup and miss recovery; successful lift and toss | New | 2 |
-| Charging shoulder ram: startup, charge loop, recovery | Lian's dash charge, retimed, with both fists held to her chest | 0 |
-| Overdrive flurry: first punch, repeated punch, final delayed punch | Reuse Rhea's jab, mirrored for alternating hits; final punch new, and its cocked pose serves as the stop-time hold | 1 |
-| Vent burst | New | 1 |
-| Perfect-parry recoil, additive hit flinch, 3-perfect stagger | Lian's shared reactions | 0 |
-| Break enter, broken loop, recover from break | Lian's shared breaks, also used by Iris | 0 |
-| Non-final and final deathblow victim | Lian's two victim clips, also used by Iris | 0 |
-| Phase transition | New: hop back, open furnace core, vent and raise fists; temporary: Lian's transition, retimed | 1 |
-| Kneel and power down, shutdown loop | Lian's defeat clips, also used by Iris | 0 |
-| Hero deathblow | Shared hero deathblow | 0 |
-| Hero grabbed and tossed | New | 1 |
-| Gear-tear reaction | Reuse Rhea's broken loop or final deathblow pose, then kneel; no new clip required | 0 |
+| Combat idle, forward walk, backward walk, strafe left/right, run, backstep | Shared locomotion used by Lian and Iris; lower the stance slightly. Clip ids: `girl_shared_idle_combat`, `girl_shared_walk`, `girl_shared_walk_back`, `girl_shared_strafe_l`, `girl_shared_strafe_r`, `girl_shared_run`, `girl_shared_backstep` | 0 |
+| Intro: walk-in, ignite furnace, knock gauntlets together | Walk-in reused; new furnace ignition and gauntlet clash. Clip ids: `rhea_intro`, with walk-in `girl_shared_walk` | 1 |
+| Piston jab | New; temporary: Lian's repeated thrust. Clip ids: `rhea_piston_jab` | 1 |
+| Hook | New; temporary: Lian's blade combo 2 reverse slash. Clip ids: `rhea_hook` | 1 |
+| Piston uppercut | New; reuse its cocked pose for the stop-time hold. Clip ids: `rhea_uppercut` | 1 |
+| Ground slam | New. Clip ids: `rhea_ground_slam` | 1 |
+| Grab and toss: startup and miss recovery; successful lift and toss | New. Clip ids: `rhea_grab_start`, `rhea_grab_toss` | 2 |
+| Charging shoulder ram: startup, charge loop, recovery | Lian's dash charge, retimed, with both fists held to her chest. Clip ids: `lian_charge_start`, `lian_charge_loop`, `lian_charge_recover` | 0 |
+| Overdrive flurry: first punch, repeated punch, final delayed punch | Reuse Rhea's jab, mirrored for alternating hits; final punch new, and its cocked pose serves as the stop-time hold. Clip ids: `rhea_piston_jab` mirrored in Unity for alternating hits; final punch `rhea_overdrive_final` | 1 |
+| Vent burst | New. Clip ids: `rhea_vent_burst` | 1 |
+| Perfect-parry recoil, additive hit flinch, 3-perfect stagger | Lian's shared reactions. Clip ids: `girl_shared_parry_recoil`, `girl_shared_hitreact_light`, `girl_shared_stagger` | 0 |
+| Break enter, broken loop, recover from break | Lian's shared breaks, also used by Iris. Clip ids: `girl_shared_break_enter`, `girl_shared_break_loop`, `girl_shared_break_recover` | 0 |
+| Non-final and final deathblow victim | Lian's two victim clips, also used by Iris. Clip ids: `girl_shared_deathblow_victim`, `girl_shared_deathblow_victim_final` | 0 |
+| Phase transition | New: hop back, open furnace core, vent and raise fists; temporary: Lian's transition, retimed. Clip ids: `rhea_phase_transition` | 1 |
+| Kneel and power down, shutdown loop | Lian's defeat clips, also used by Iris. Clip ids: `girl_shared_defeat_kneel`, `girl_shared_defeat_loop` | 0 |
+| Hero deathblow | Shared hero deathblow. Clip ids: `hero_deathblow` | 0 |
+| Hero grabbed and tossed | New. Clip ids: `hero_rhea_grabbed` | 1 |
+| Gear-tear reaction | Reuse Rhea's broken loop or final deathblow pose, then kneel; no new clip required. Clip ids: `girl_shared_gear_tear_victim`, a shared clip counted separately; the reuse described here is its fallback | 0 |
 | Facial poses: confident grin, defeated expression | Shared facial blend shapes, as for Iris | 0 |
-| **Total** | | **12** |
+| **Total** | | **11** |
+
+Clip list synced to animation-clip-list.md (ff1656e), Jan 1 2027
 
 ## 1. Rhea framework
 
@@ -552,7 +554,7 @@ Values in this table are reused exactly from GDD §8.6.
 
 ## 9. Animation list (**proposed**)
 
-The **Build readiness** animation table at the top is Rhea's clip list: **12 new clips (PROPOSED)**, plus reused Lian, Iris and hero clips. The full scope remains; only temporary playback uses fallback clips while final ones are made.
+The **Build readiness** animation table at the top is Rhea's clip list: **11 new clips (PROPOSED)**, plus reused Lian, Iris and hero clips. The full scope remains; only temporary playback uses fallback clips while final ones are made.
 
 - All clips use the shared adult humanoid rig. Author attacks with separate timing segments or let the runtime warp each segment to move data. Reused clips must land on the active frames in §4 and §13.
 - Give each stop-time clip a hold pose. Swing variants use the existing body tells in §13.1 through additive offsets.

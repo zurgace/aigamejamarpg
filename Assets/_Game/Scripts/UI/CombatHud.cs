@@ -74,6 +74,22 @@ namespace Game.UI
                     GUI.Label(new Rect(Screen.width * 0.5f - 120, 80, 240, 28), "RED  —  DODGE / JUMP");
             }
 
+            var boss = FindAnyObjectByType<Game.Bosses.DuelistBossController>();
+            if (boss != null && boss.IsAlive)
+            {
+                float x = Screen.width - 296;
+                GUI.Box(new Rect(x, 116, 280, 118), $"{boss.DisplayName}  P{boss.Phase}  seg {boss.Segment}");
+                DrawBar(x + 12, 144, 256, 16, boss.Hp / Mathf.Max(1f, boss.MaxHp), new Color(0.75f, 0.2f, 0.22f), $"HP {boss.Hp:0}/{boss.MaxHp:0}");
+                DrawBar(x + 12, 168, 256, 16, boss.Posture / Mathf.Max(1f, boss.MaxPosture), new Color(0.85f, 0.7f, 0.2f), $"Posture {boss.Posture:0}/{boss.MaxPosture:0}");
+                GUI.Label(new Rect(x + 12, 190, 256, 20), $"Perfect streak {boss.PerfectParryCount}/3");
+                if (!string.IsNullOrEmpty(boss.LastBanter))
+                    GUI.Label(new Rect(x + 12, 208, 256, 20), boss.LastBanter);
+                if (boss.CurrentTelegraph == TelegraphKind.WhiteParryable)
+                    GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "WHITE  —  PARRY");
+                else if (boss.CurrentTelegraph == TelegraphKind.RedUnparryable)
+                    GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "RED  —  DODGE / JUMP");
+            }
+
             GUI.Label(new Rect(16, Screen.height - 72, 720, 56),
                 "WASD move  Mouse/RS look  Space jump  Shift dash  Ctrl sprint\nLMB light  RMB heavy  Q/LB parry  E/RB deathblow  MMB/R3 lock-on");
         }

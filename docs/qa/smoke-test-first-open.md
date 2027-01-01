@@ -1,96 +1,131 @@
 # Unity URP first-open smoke test
 
-> Written Jan 1, 2027. Use this on a fresh checkout of `claude-mode` (or later the release commit) once the Unity URP skeleton lands.
+> Written Jan 1, 2027. Updated for the Unity skeleton on `claude-mode` at commit `1a23b885bdae24da9eebe5d4075642cccc211af7` (Jan 1, 2027, 8:36 AM EST). The local copy and the `claude-mode` copy were identical before this update.
 
 - Tester:
 - Test date (actual):
-- Branch and commit:
-- Unity version pinned in `docs/unity-setup.md`:
+- Branch and commit: `claude-mode` @ `1a23b88` or later
+- Unity version: **6000.7.1f1** (Unity 6.7 LTS, changeset `d6f3d73be958`), from `ProjectSettings/ProjectVersion.txt` and `docs/unity-setup.md`
 - Result / bugs:
 
-Run from a fresh cloud or test checkout that has never generated a `Library/` folder. Unless noted, paths below are relative to the Unity project root: the folder containing `Assets/`, `Packages/`, and `ProjectSettings/`. Mark an item **N/A** only if the feature does not exist in the game, and write down why.
+Run from a fresh checkout that has never generated a `Library/` folder. The Unity project root is the repository root: the folder containing `Assets/`, `Packages/`, and `ProjectSettings/`. Mark an item **N/A** only if the feature does not exist, and write down why.
+
+The skeleton was hand-authored and was never opened in the Editor. Play Mode has not been run. Record what actually happens.
+
+## Before opening
+
+- [ ] Install Git LFS, then clone or pull `claude-mode`. Run `git lfs pull`. Confirm no working-tree file still starts with `version https://git-lfs.github.com/spec/v1`. `ProjectSettings/NavMeshAreas.asset` is stored in LFS.
+- [ ] In Unity Hub, install **Unity 6000.7.1f1** and include the **Windows Build Support** module (Mono). Do not open the project with a different editor version.
+- [ ] In Unity Hub, use **Add** and select the repository root. Do not create a nested Unity project.
+- [ ] Read `ProjectSettings/ProjectVersion.txt`. `m_EditorVersion` is `6000.7.1f1`.
 
 ## Version and git contents
 
-- [ ] Read `m_EditorVersion` (and `m_EditorVersionWithRevision`, if present) from `ProjectSettings/ProjectVersion.txt`. It exactly matches the Unity version pinned in `docs/unity-setup.md` and the editor version shown in Help > About Unity.
-- [ ] Unity opens the project without offering to upgrade it. After opening and closing, `ProjectVersion.txt` is unchanged.
-- [ ] The checkout follows `docs/unity-setup.md` from start to finish without undocumented manual steps. Note any step that differs.
-- [ ] Git LFS files, if any, have downloaded as real files. No pointer text starting with `version https://git-lfs.github.com/spec/v1` remains in a working-tree asset.
+- [ ] `m_EditorVersion` is `6000.7.1f1`, and Help > About Unity shows the same version. Unity does not offer to upgrade the project. After opening and closing, `ProjectVersion.txt` is unchanged.
+- [ ] The checkout follows `docs/unity-setup.md` without undocumented manual steps. Note any step that differs.
 - [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file has a corresponding asset.
-- [ ] `.gitignore` covers `Library/`, `Temp/`, `Logs/`, and `UserSettings/` at the Unity project root. Run `git check-ignore -v` on a sample path inside each folder and confirm all four are ignored.
+- [ ] `.gitignore` covers `Library/`, `Temp/`, `Logs/`, and `UserSettings/` at the repository root. `git check-ignore -v Library Temp Logs UserSettings` confirms they are ignored.
 - [ ] `git ls-files` lists no tracked files inside `Library/`, `Temp/`, `Logs/`, or `UserSettings/`.
-- [ ] `Assets/`, `Packages/`, and `ProjectSettings/` are tracked, including the main scene and the URP assets. `git status` after the first import shows no unexplained changes or untracked generated files.
+- [ ] After the first import, `git status` shows no unexplained changes. If `Packages/packages-lock.json` changes, check whether `com.unity.splines` was added. Cinemachine 6.7.0 depends on splines 2.8.4, and that package is missing from the committed lock file.
 
 ## Import and packages
 
-- [ ] Start the editor with the console clear. Wait until importing and compiling finish. The Console shows zero red errors and zero compiler errors. If the console was cleared during startup, check the Editor log instead.
-- [ ] Review warnings. Record any warning about a missing reference, missing shader, failed import, or failed package, and fix or explain it.
-- [ ] Open Window > Package Manager. Every package listed in `Packages/manifest.json` is installed and resolved, with no package errors.
-- [ ] `com.unity.render-pipelines.universal` is listed and installed. Note its resolved version.
-- [ ] `Packages/packages-lock.json` exists and agrees with `manifest.json`. Opening the project does not rewrite either file unexpectedly.
-- [ ] No package in `manifest.json` points to an absolute local path that exists only on the machine that created the project.
+- [ ] Open the project and wait until importing and compiling finish. The expected import time has not been measured. Record the actual time from project open until the Console and progress bar are idle: ______.
+- [ ] The Console shows zero red errors and zero compiler errors. If the Console was cleared during startup, check the Editor log instead.
+- [ ] Review warnings. Record missing-script, missing-shader, failed-import, or package warnings. The default volume profile `Assets/_Game/Settings/URP/DefaultVolumeProfile.asset` contains entries with `m_Script: {fileID: 0}`, including `CopyPasteTestComponent2`, `CopyPasteTestComponent3`, and `TestVolume`. Note whether Unity warns about them.
+- [ ] If Unity asks to upgrade or reserialize assets, record which files change before accepting.
+- [ ] Window > Package Manager: packages in `Packages/manifest.json` resolve with no errors. Record the resolved versions.
+  - Universal RP `17.7.0`
+  - Input System `6.7.0`
+  - Cinemachine `6.7.0`
+  - uGUI `2.7.0`
+- [ ] Confirm **Edit > Project Settings > Editor > Asset Serialization** is **Force Text**, and **Version Control** is **Visible Meta Files**.
 
 ## URP settings
 
-- [ ] Edit > Project Settings > Graphics: **Default Render Pipeline** is the project's Universal Render Pipeline asset, not None.
-- [ ] Edit > Project Settings > Quality: inspect every quality level, including Low and Medium. Each level either assigns a URP asset or intentionally inherits the default URP asset. No level falls back to the Built-in Render Pipeline.
-- [ ] Select each URP asset used above. Its **Renderer List** contains at least one renderer, and the default renderer is a valid Universal Renderer asset, not None or Missing.
-- [ ] In Play mode, run `Debug.Log(GraphicsSettings.currentRenderPipeline)` (namespace `UnityEngine.Rendering`) from a temporary editor command or existing debug tool, or check the active pipeline in the Graphics settings. The active pipeline is URP on each quality level.
+- [ ] Edit > Project Settings > Graphics: the default render pipeline is `Assets/_Game/Settings/URP/Medium_RPAsset.asset`, not None.
+- [ ] Edit > Project Settings > Quality has three levels: **Low**, **Medium**, and **High**. Standalone defaults to **Medium**.
+  - Low uses `Low_RPAsset` and `Low_Renderer`: render scale 0.85, no MSAA, 1024 shadow map, 2 cascades, SSAO off.
+  - Medium uses `Medium_RPAsset` and `Medium_Renderer`: render scale 1, 2x MSAA, 2048 shadow map, 3 cascades, SSAO on and downsampled.
+  - High uses `High_RPAsset` and `High_Renderer`: render scale 1, 4x MSAA, 4096 shadow map, 4 cascades, SSAO on at full resolution.
+- [ ] Each pipeline asset's renderer list contains its renderer, not None or Missing.
+- [ ] Toggle Low, Medium, and High in Play Mode. The scene stays lit and textured, and no material turns magenta. Record frame rate only if you measure it. The 60 FPS target on an RTX 2070 has not been measured.
+- [ ] `PC_RPAsset` is present but is not assigned to a quality level. Confirm it is unused.
 
 ## Scene setup
 
-- [ ] Open File > Build Settings (Unity 6: File > Build Profiles > Scene List). The main scene is included and enabled.
-- [ ] The first enabled scene in that list is the intended startup scene: the greybox arena, or a start scene that loads the greybox arena.
-- [ ] Every enabled scene in the list exists. There are no missing or disabled-by-mistake entries, and every scene loaded by script is in the list.
+- [ ] File > Build Profiles, Scene List (or Build Settings): `Assets/_Game/Scenes/Greybox_Arena.unity` is included and enabled, and it is the only scene.
+- [ ] Open `Assets/_Game/Scenes/Greybox_Arena.unity`. The Hierarchy contains Main Camera, Directional Light, Global Volume, ArenaFloor, WallRunWall, Platform_A, Platform_B, Platform_C, Player, TestDummy, CameraRig, CombatHud, and GreyboxArenaBootstrap.
 
 ## Missing scripts and materials
 
-- [ ] Open every enabled scene and inspect all GameObjects, including inactive ones and the player camera. No component shows "The referenced script on this Behaviour is missing!" or "Missing Prefab".
-- [ ] Inspect the player controller, parry component, camera, and enemy or test attacker. Every required Inspector reference (transforms, input actions, colliders, effects, audio) is assigned.
-- [ ] Check prefabs under `Assets/` for missing scripts, especially any prefab spawned at runtime.
-- [ ] Walk through the greybox arena in Scene view and Play mode. No object, effect, or material is bright pink or magenta.
-- [ ] Every material in the project uses a URP-compatible shader (for example Universal Render Pipeline/Lit or Unlit) or another shader that renders correctly in URP. The Console has no shader errors.
+- [ ] No GameObject shows "The referenced script on this Behaviour is missing!" or "Missing Prefab".
+- [ ] Player has CharacterController, GameInputReader, PlayerVitals, ThirdPersonPlayerController, and KatanaCombatController. Tuning references are assigned: MovementTuning on the player controller, CombatTuning on vitals, combat, and the dummy.
+- [ ] `Assets/_Game/Prefabs/` has no prefabs yet, only `.gitkeep`.
+- [ ] Greybox materials use Universal Render Pipeline/Lit. No object is magenta.
 
 ## Play mode: arena, movement, and camera
 
-- [ ] With the startup scene open, enter Play mode. The greybox arena appears, the player spawns on the floor, and there is no duplicate player or camera.
-- [ ] Leave the player idle for 10 seconds. The player stays on the floor without falling through it, drifting, or jittering.
-- [ ] Move forward, back, left, and right with the documented keys (record them: ______). Each direction moves the player as expected, and releasing the keys stops horizontal movement.
-- [ ] Move diagonally. The player does not move noticeably faster than when moving straight, assuming normalized diagonal movement is intended.
-- [ ] If the prototype implements jump, dash, or other traversal, trigger each one once and confirm it matches `docs/unity-setup.md`. Otherwise mark N/A.
-- [ ] Walk into a wall, a greybox obstacle, and the arena boundary. The player is blocked and does not pass through or get stuck.
-- [ ] If the player can leave the arena or fall off an edge, confirm the documented recovery behavior (reset, death, or boundary). Record which one occurs.
-- [ ] The camera renders the scene, keeps the player in view, and follows smoothly while the player moves and turns. Camera-relative movement, if used, matches the camera direction.
-- [ ] Move the camera with the documented controls. It does not flip, clip persistently through the floor, or lose the player. The cursor locks, hides, and releases as documented.
-- [ ] Exit Play mode and enter it again. The arena starts from the same initial state.
-- [ ] The Console shows no errors or exceptions during the whole Play session, including on exit.
+- [ ] Press Play. The arena appears, the player is on the floor, and there is no duplicate player or camera. The bootstrap should not spawn a second copy of objects that are already in the scene.
+- [ ] Leave the player idle for 10 seconds. The player stays on the floor.
+- [ ] Move with **WASD**. Diagonal movement is not faster than straight movement. Releasing the keys stops horizontal movement.
+- [ ] **Space** jumps. Releasing Space early shortens the jump. **Left Shift** dashes. **Left Ctrl** sprints.
+- [ ] Jump toward **WallRunWall** on the +X side and check whether a wall-run starts. Also jump near a platform or the dummy and note whether wall-run starts on a surface that is not the wall. The code uses an all-layers mask and does not check the `WallRun` tag.
+- [ ] Walk into the wall and platforms. The player is blocked and does not pass through.
+- [ ] Fall below Y -20. The player returns to the spawn position. Record whether HP changes.
+- [ ] The camera follows the player. **Mouse** or the right stick orbits. The cursor locks and hides. There is no camera collision, so note clipping through walls or the floor.
+- [ ] **Middle mouse** or **R3** toggles lock-on to the dummy.
+- [ ] Exit Play Mode and enter it again. The arena starts from the same state.
+- [ ] The Console shows no errors during Play Mode, including on exit.
 
 ## Input System
 
-- [ ] Edit > Project Settings > Player > Other Settings > **Active Input Handling** matches `docs/unity-setup.md`: Input System Package (New), Input Manager (Old), or Both. Record the value: ______.
-- [ ] If the new Input System is enabled or used, `com.unity.inputsystem` is in `Packages/manifest.json`, and the Input Actions asset referenced by the player is assigned and enabled at runtime.
-- [ ] Gameplay scripts read input through the enabled backend. Trigger every action and confirm there is no `InvalidOperationException` saying the old or new input system is disabled.
-- [ ] The scene's EventSystem uses the input module that matches the active setting (Input System UI Input Module for the new system, Standalone Input Module for legacy). Any UI buttons respond to clicks.
-- [ ] One key press produces exactly one action. Holding an action does not repeat it unless the action is meant to repeat.
+- [ ] Edit > Project Settings > Player > Other Settings > **Active Input Handling** is **Input System Package (New)**.
+- [ ] `com.unity.inputsystem` is installed. There is no `.inputactions` asset. `GameInputReader` creates the actions in code.
+- [ ] Trigger every action below. There is no exception saying the Input System is disabled.
+- [ ] There is no EventSystem or menu UI. Mark UI input N/A unless one was added.
+- [ ] One key press produces one action.
 
-## Parry prototype
+| Action | Keyboard/Mouse | Gamepad |
+|---|---|---|
+| Move | WASD | Left stick |
+| Camera | Mouse | Right stick |
+| Jump | Space | A / Cross |
+| Dash | Left Shift | B / Circle |
+| Sprint | Left Ctrl | Left stick click |
+| Light attack | Left mouse | X / Square |
+| Heavy attack | Right mouse | Y / Triangle |
+| Parry / Guard | Q or mouse back button | LB / L1 |
+| Deathblow | E | RB / R1 |
+| Lock-on | Middle mouse | R3 |
 
-Record the parry controls and timing from `docs/unity-setup.md` or the parry component before testing:
+## Combat and parry prototype
 
-- Parry input:
-- Parry window duration:
-- Expected feedback on success and failure:
+Values from `Assets/_Game/Settings/CombatTuning.asset`:
 
-- [ ] Press the parry input once. The player starts a parry, and the start is visible through an animation, pose, effect, or debug indicator.
-- [ ] Trigger an attack when the player does not parry. The player takes the expected hit or damage, which confirms the test attack actually connects.
-- [ ] Start a parry just before a parryable attack lands, inside the timing window. The parry succeeds exactly once.
-- [ ] Start a parry earlier than the window allows, then let it end before the attack lands. The attack is not parried.
-- [ ] If the design distinguishes attack types, confirm that an unblockable attack (red telegraph in the current design) is not parried, while a parryable attack (white telegraph) can be.
-- [ ] Start another parry immediately after one ends. If a cooldown or recovery exists, the input is blocked until it ends, and parrying works again afterward.
-- [ ] Spam the parry input through several attacks. The player cannot parry continuously unless the design says so, and a single attack never registers multiple parries.
-- [ ] A successful parry shows all documented feedback: visual effect, sound, animation, hit-stop or slow motion, and any effect on the attacker. A failed or late parry shows distinct feedback or the normal hit response.
-- [ ] After a parry that changes `Time.timeScale`, time returns to normal. Repeat the parry test at two different frame rates (for example capped at 30 and 60 FPS); the window length in seconds stays the same.
-- [ ] Pause the game during a parry window, if pause exists. Time spent paused does not count against the parry window.
+- Parry input: **Q**, mouse back button, or **LB / L1**
+- Perfect parry: 0 to 0.10 s after the press
+- Normal parry: after 0.10 s, through 0.20 s
+- Guard: hold Parry after 0.20 s
+- Parry arc: 140° in front of the player
+- Spam: another press within 0.30 s shrinks the window by 30%, down to 0.08 s. The full window returns after 0.60 s without a press
+- Dummy telegraph: 0.55 s, then a 0.12 s active swing. Swings alternate white (parryable) and red (unparryable). The dummy waits 2.4 s between swings
+- Deathblow: **E** or **RB**, range 2.2 m, duration 0.90 s, after the dummy posture breaks. The dummy stays broken for 3.0 s
+
+Expected feedback is text on the IMGUI HUD (`LastCombatEvent`: "Perfect parry", "Parry", "Guard", "Hit", "Hit by red attack") and the dummy tint: white or red during the telegraph, yellow when broken. There is no hit-stop, animation, or sound yet.
+
+- [ ] Stand within about 2.3 m of the dummy and do not parry. A white swing deals 12 HP and posture damage. Confirm the hit connects.
+- [ ] Press Parry just before a white swing lands, within 0.10 s. The HUD shows "Perfect parry". The dummy recoils and gains posture.
+- [ ] Press Parry so the hit lands between 0.10 s and 0.20 s after the press. The HUD shows "Parry".
+- [ ] Hold Parry past 0.20 s, then let a white swing land. The HUD shows "Guard".
+- [ ] Tap and release Parry, then let a white swing land later but still within 0.20 s of the press. The specs say the tap should keep the window. The current code ends the window on release. Record which happens.
+- [ ] Let a red swing land while parrying or guarding. It should still hit.
+- [ ] Press Parry during light-attack startup and keep holding it. Record whether the attack freezes.
+- [ ] Break the dummy's posture, then press Deathblow while the prompt is visible. Record whether the dummy shuts down, and whether the player can be hit during the 0.90 s deathblow.
+- [ ] Also reduce the dummy to 0 HP with attacks before a deathblow. Record whether it shuts down. Boss #1 is not in this scene.
+- [ ] Let the player reach 0 HP. Record whether anything respawns the player.
+- [ ] Repeat a successful parry with the frame rate capped near 30 FPS and near 60 FPS. The window length in seconds should stay the same.
+- [ ] There is no pause menu. Mark the pause check N/A.
 
 ## Sign-off
 

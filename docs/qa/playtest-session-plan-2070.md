@@ -1,10 +1,18 @@
 # Playtest session plan for the RTX 2070 PC
 
+Sourcing, Jan 1, 2027: FAQ quotes come from https://joinaigamejam.com/#/faq. Items marked [UNCONFIRMED, ask #submission-support] are not confirmed by the FAQ. Team targets and internal testing, build, and record-keeping procedures are team choices, not jam rules.
+
 > **Drafted Jan 1, 2027.** Internal team plan for the Windows x86_64 Unity URP build.
+>
+> FAQ: "Target a Windows PC or web browser."
+>
+> Team choice: Windows x86_64 only.
 
 Related documents: [Windows build checklist](docs/qa/windows-build-checklist.md), [jam compliance checklist](docs/qa/jam-compliance-checklist.md), [first-open smoke test](docs/qa/smoke-test-first-open.md), [trailer compliance checklist](trailer-compliance-checklist.md), [itch.io submission checklist](itch-submission-checklist.md), and [development records checklist](dev-records-checklist.md).
 
 **Peter's test PC runs CachyOS (Arch Linux), not Windows.** It has an RTX 2070, a Ryzen 7 2700X, and 32 GB of RAM. Run the Windows x86_64 build extracted from the itch.io ZIP through **Steam Proton**, or through **Wine** or **umu-launcher**. Measurements under Proton or Wine are a proxy for native Windows performance. If any Windows machine is available, run a native Windows pass before the **Jan 26, 2027** internal freeze. Record which runtime and exact version each session used.
+
+> Team target: complete a native Windows pass before the Jan 26, 2027 internal freeze if a Windows machine is available. Using Proton or Wine for this test is a team procedure.
 
 During a sprint that excludes Peter's PCs, prepare builds in the cloud and schedule this session for later. Until then, mark the hardware result as unverified.
 
@@ -14,6 +22,7 @@ During a sprint that excludes Peter's PCs, prepare builds in the cloud and sched
 - [ ] Install any missing tools on CachyOS with `sudo pacman -S mangohud obs-studio unzip umu-launcher`. Add `wine` only if using Wine directly.
 - [ ] Check the ZIP's SHA-256 against the value recorded when the build was packaged. Stop if they differ.
 - [ ] Extract the ZIP into a new, empty folder. Do not extract over an earlier build.
+  - FAQ: "For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page."
 - [ ] Use one dedicated Proton or Wine prefix for this game. For a first-run or final release-candidate test, start with a fresh prefix so there are no old saves or PlayerPrefs. Back up any existing saves first.
 - [ ] Close other GPU-heavy applications. Leave the PC on its normal power settings, and record any change between sessions.
 - [ ] Test a short OBS recording and a short MangoHud capture before starting the full session.
@@ -82,6 +91,8 @@ Change the logging key if it conflicts with a game control. Quote the Steam valu
 ## 2. What to capture
 
 - [ ] **OBS recording of the full session.** Start OBS before launching the game and stop it after the final quit. Record game video and game audio, with notifications off and the microphone muted unless needed. Use MKV and the NVIDIA hardware encoder if available, and remux a copy only if needed. The uninterrupted full-run recording is the timed-run proof for the [jam compliance checklist](docs/qa/jam-compliance-checklist.md). Keep the original file. If any clip is later used in the trailer, check it against the [trailer compliance checklist](trailer-compliance-checklist.md), including hiding the MangoHud overlay.
+  - FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files. Organizers may ask privately for evidence."
+  - Recording every session in full for the timed run is a team procedure.
 - [ ] **Session notes log.** Write each event as it happens, with the actual clock time, time zone, and OBS video offset. Take the clock time from `date`. Don't fill in estimated times afterward without marking them as estimates.
 - [ ] **Screenshots.** Take a screenshot of each bug and name it with the session ID and bug ID, for example `2027-01-01-2070-01_BUG-001_01.png`.
 - [ ] **Unity logs.** After quitting, and **before relaunching**, copy `Player.log`. Unity replaces it on the next launch and keeps only the previous one as `Player-prev.log`. Save each launch's log as `launch-01-Player.log`, `launch-02-Player.log`, and so on. After a crash, also copy any crash folders and the Proton log if one was enabled.
@@ -113,6 +124,8 @@ ls -l ~/.local/share/Steam/steamapps/compatdata/*/pfx/drive_c/users/steamuser/Ap
 
 Save files are often in the same folder or elsewhere in the prefix. Back them up along with the logs when a save bug occurs. Never add these session captures to the shipped itch.io ZIP.
 
+> Team procedure.
+
 ### Session notes log
 
 | Actual time (time zone) | OBS offset | Launch # | Preset | Area or scene | Event or observation | Related file or bug ID |
@@ -124,7 +137,7 @@ Save files are often in the same folder or elsewhere in the prefix. Back them up
 
 ### MangoHud on CachyOS
 
-Use the `MANGOHUD_CONFIG` shown in section 1. It displays FPS and frame time and writes CSV files to `output_folder`. Press **Shift_L+F2** to start logging; press it again to stop early. The example stops automatically after 65 seconds (`log_duration=65`), which leaves a margin above the required 60 seconds. `log_interval=0` records every frame.
+Use the `MANGOHUD_CONFIG` shown in section 1. It displays FPS and frame time and writes CSV files to `output_folder`. Press **Shift_L+F2** to start logging; press it again to stop early. The example stops automatically after 65 seconds (`log_duration=65`), which leaves a margin above the team target of 60 seconds. `log_interval=0` records every frame.
 
 The official MangoHud documentation uses `output_folder` for the log location and does not document a `MANGOHUD_LOG` variable. Some third-party guides mention `MANGOHUD_LOG=1`, but don't rely on it. Use the toggle key, or add `autostart_log=<seconds>` to start logging automatically after launch. Check MangoHud with a short test capture and confirm that a CSV appears in the session folder. If MangoHud itself won't log, `MANGOHUD_USE_LOGFILE=1` writes a MangoHud diagnostic log under its configuration folder; that diagnostic file is separate from the performance CSV.
 
@@ -147,11 +160,14 @@ Use **PresentMon** or **CapFrameX** on the same ZIP. Record the tool and version
   - the moment with the heaviest VFX, such as a full squad fight with several attacks and effects;
   - the largest area, traveling across it so the camera sees as much of the area as possible.
 - [ ] Each capture lasts **at least 60 seconds** of active gameplay. If a fight ends sooner, repeat it or choose a comparable extended section, and record what was done.
+  - Team target: at least 60 seconds of active gameplay per performance capture.
 - [ ] Use the same resolution for both presets. Record the headroom pass with V-Sync off and no frame cap, then confirm normal behavior with the default settings, as described in the [Windows build checklist](docs/qa/windows-build-checklist.md). A 60 FPS cap or V-Sync can push the measured average slightly below 60; don't combine capped and uncapped results.
 - [ ] Note first-run shader and loading hitches separately. Then warm up and take the measured capture.
 - [ ] Recording and the overlay add some load. Keep the pass/fail captures consistent, and record whether OBS was running. If a capture is close to failing, repeat it with OBS stopped and save both results separately.
 
 A scene passes on a preset only when all of the following are true:
+
+> The following pass criteria are team targets for 60 FPS on Low and Medium on the RTX 2070 PC, not jam rules.
 
 - **Average FPS is 60 or higher.** Calculate it as the number of frames divided by the total captured time in seconds.
 - **1% low FPS meets the team threshold.** **The exact threshold is a team decision.** Suggested threshold: **50+ FPS**. Agreed threshold: ______. Calculate the 1% low by averaging the slowest 1% of frame times and converting that average to FPS. Use the same definition for every capture.
@@ -192,6 +208,8 @@ Do the functional checks and performance captures first. Then make a separate co
 
 Time the full run from the start of the new game to the ending screen. Subtract idle, paused, and away-from-game time, and list those intervals. Play normally. Stop OBS only after the ending has clearly finished.
 
+> Team procedure for timing the run.
+
 | Full-run record | Value |
 |---|---|
 | Session ID, build, commit, and ZIP SHA-256 | |
@@ -206,9 +224,17 @@ Time the full run from the start of the new game to the ending screen. Subtract 
 | Team target, 30+ minutes | Pass / fail |
 | Clear beginning and ending | Yes / no |
 
+> FAQ: "Provide at least 15 minutes of gameplay with a clear start and finish." FAQ: "The same 15 minutes of gameplay and clear beginning and ending apply to single-player and multiplayer games, including MMOs."
+
+> The 30+ minute run in the table above is a team target.
+
 If later changes affect levels, combat, or pacing, repeat the full run. Finish a native Windows pass before the Jan 26, 2027 freeze if a Windows machine is available. If none is available, record that and keep the result labeled as measured under Proton or Wine.
 
+> Team target: finish a native Windows pass before the Jan 26, 2027 internal freeze if possible.
+
 After each session, file the bugs below, add the session to that day's work log, and store the files as described in the [development records checklist](dev-records-checklist.md).
+
+> FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files. Organizers may ask privately for evidence."
 
 ## 5. Bug report template
 

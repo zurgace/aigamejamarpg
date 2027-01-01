@@ -111,10 +111,9 @@ namespace Game.Player
                 return;
             }
 
-            var targets = FindObjectsByType<Game.Enemies.TestDummyEnemy>();
             float best = lockOnRange;
             Transform chosen = null;
-            foreach (var dummy in targets)
+            foreach (var dummy in FindObjectsByType<Game.Enemies.TestDummyEnemy>())
             {
                 if (dummy == null || !dummy.IsAlive)
                     continue;
@@ -123,6 +122,17 @@ namespace Game.Player
                 {
                     best = dist;
                     chosen = dummy.transform;
+                }
+            }
+            foreach (var boss in FindObjectsByType<Game.Bosses.DuelistBossController>())
+            {
+                if (boss == null || !boss.IsAlive)
+                    continue;
+                float dist = Vector3.Distance(followTarget.position, boss.transform.position);
+                if (dist < best)
+                {
+                    best = dist;
+                    chosen = boss.transform;
                 }
             }
             _lockTarget = chosen;

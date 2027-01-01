@@ -16,7 +16,7 @@ namespace Game.Enemies
         [SerializeField] Transform player;
 
         public Transform Transform => transform;
-        public bool IsAlive => _hp > 0f && !_shutdown;
+        public bool IsAlive => !_shutdown;
         public bool IsBroken => _broken;
         public bool IsInvulnerable => _broken || _shutdown || _recoilTimer > 0f;
         public bool CanReceiveDeathblow => _broken && !_shutdown;
@@ -90,19 +90,18 @@ namespace Game.Enemies
             if (!IsAlive || _shutdown)
                 return;
 
+            // Hits can empty HP, but only a deathblow finishes this target.
+            _hp = Mathf.Max(0f, _hp - attack.Damage);
             if (_broken)
             {
-                _hp = Mathf.Max(0f, _hp - attack.Damage);
-                if (_hp <= 0f)
-                    Shutdown();
+                Flash(Color.white);
                 return;
             }
 
-            _hp = Mathf.Max(0f, _hp - attack.Damage);
             ApplyPostureDamage(attack.PostureDamage, attack.Attacker);
             Flash(Color.white);
-            if (_hp <= 0f)
-                Shutdown();
+            if (_hp <= 0f && !_broken)
+                EnterBreak();
         }
 
         public void ApplyPostureDamage(float amount, GameObject source)

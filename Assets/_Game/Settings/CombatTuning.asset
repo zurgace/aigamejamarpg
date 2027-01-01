@@ -53,9 +53,9 @@ MonoBehaviour:
   heavyRecovery: 0.45
   heavyDamage: 25
   heavyPosture: 30
-  heavyHoldThreshold: 0.22
-  lightRange: 2.1
-  heavyRange: 2.4
+  heavyHoldThreshold: 0.25
+  lightRange: 2.2
+  heavyRange: 2.5
   attackRadius: 0.7
   deathblowRange: 2.2
   deathblowDuration: 0.9

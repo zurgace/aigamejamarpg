@@ -113,7 +113,9 @@ Tuning lives in ScriptableObjects under `Assets/_Game/Settings/`. Change those a
 
 Sprint is on Ctrl / left-stick click so Left Shift can stay the dash button from the GDD. Hold Parry after the parry window to Guard.
 
-The dummy alternates a **white** swing (parry) and a **red** swing (dodge or jump). Break its posture, then press Deathblow when the prompt appears.
+The dummy alternates a **white** swing (parry) and a **red** swing (dodge or jump). Break its posture, then press Deathblow when the prompt appears. Hits can empty the dummy's HP, but only a deathblow shuts it down.
+
+A tap on Parry keeps the parry window open for its full duration. Guard starts only if Parry is still held after that window. Dash i-frames run from 0.05 s to 0.22 s after dash start, including 0.04 s after the 0.18 s dash movement ends. Deathblow invulnerability is a separate flag, so movement does not clear it.
 
 ## Greybox arena
 
@@ -126,7 +128,7 @@ The dummy alternates a **white** swing (parry) and a **red** swing (dodge or jum
 - A capsule test dummy
 - Camera, directional light, and a global URP volume
 
-`GreyboxArenaBootstrap` rebuilds any missing greybox piece at Play start and wires the tuning assets. The scene file is still the source of truth for layout.
+`GreyboxArenaBootstrap` rebuilds any missing greybox piece at Play start and wires the tuning assets. On Play it also spawns **Lian**, the Sector 1 Duelist, as a capsule at `(0, 0.9, 6)` if she is not already in the scene. The scene file is still the source of truth for the greybox layout.
 
 ## Quality targets
 
@@ -145,13 +147,16 @@ These are starting points. They have not been profiled on the target PC.
 Working as prototype code, pending the first Editor Play Mode check:
 
 - Third-person run, sprint, jump, coyote time, jump buffer, variable jump height
-- Ground dash and one air dash, with a short i-frame window
-- Wall-run detection, timed wall-run, wall jump, and start/end events
+- Ground dash and one air dash. Dash i-frames last from 0.05 s to 0.22 s and are independent of deathblow invulnerability
+- Wall-run only on the WallRun layer and a `WallRunnable` or `WallRun` tag
 - Light 3-hit combo, heavy attack, combo buffer
-- Parry window, perfect/normal/guard outcomes, parry-spam shrink, 140° arc
-- White vs red telegraphs on the dummy
+- Parry window that survives a tap, perfect/normal/guard outcomes, parry-spam shrink, 140° arc
+- Parry during attack startup or active frames is buffered; the attack timer keeps running
+- White vs red telegraphs on the dummy and on Lian
 - Player and dummy posture, player stagger, dummy break
-- Deathblow prompt and dummy shutdown
+- Deathblow prompt; dummy and boss shutdown only by deathblow
+- Boss #1 Duelist prototype: shared moveset ScriptableObjects, Lian's palette and banter overrides, 2×300 HP segments, phase 2 only after a deathblow, posture matrix values, 3-perfect-parry stagger, forced break at 0 HP
+- Proposed Duelist AI weights, ranges, and cooldowns from the Boss #1 spec
 - Keyboard/mouse and gamepad bindings through the Input System
 - ScriptableObject tuning
 - Cinemachine third-person follow rig created at runtime
@@ -161,18 +166,20 @@ Stubbed or not built yet:
 - Double jump, grind rails, ledge mantle, slide
 - Aerial attacks, dash strike, projectile parry, Focus spend / Iaido
 - Lock-on camera framing beyond a yaw snap
-- Hitstop, hit VFX, animation, audio
-- Squad AI, bosses, printer, story, save data
+- Hitstop, hit VFX, authored animation, audio
+- Duelist intro/deathblow Timelines, rewards, printer, story, save data, Kaede/Mireille presentation swap
+- Squad AI
 - uGUI/TMP HUD (the prototype HUD is IMGUI)
 - Rebinding UI
 - Windows build and performance pass
+- Play Mode verification of the QA fixes and the Duelist fight
 
 ## Compile check used here
 
 ```text
 Unity 6000.7.1f1 Roslyn
 references: editor UnityEngine modules + Input System 6.7.0 + Cinemachine 6.7.0
-result: Assets/_Game/Scripts compiled with no errors
+result: Assets/_Game/Scripts compiled with no errors after the QA fixes and again after the Duelist prototype
 ```
 
 That check does not replace opening the project in the Editor.

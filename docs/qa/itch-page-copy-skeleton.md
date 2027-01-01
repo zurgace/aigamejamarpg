@@ -1,8 +1,14 @@
 # itch.io page copy skeleton
 
+Sourcing, Jan 1, 2027: FAQ quotes come from https://joinaigamejam.com/#/faq. Items marked [UNCONFIRMED, ask #submission-support] are not confirmed by the FAQ. Team targets and internal testing, build, and record-keeping procedures are team choices, not jam rules.
+
 > **Drafted Jan 1, 2027.** Internal draft based on `docs/GDD.md` v0.3, `docs/overview.md`, on `claude-mode` at commit `fd6fa51`. The design is a revised draft. Check every statement against the final build.
 
-> **Banned content:** no links of any kind, no URLs, no QR codes, no download links or directions to download elsewhere, and no playtest requests or feedback requests. This applies to the title, tagline, pitch, every section below, and any image captions. Repository, store, and Steam links and the AI disclosure go only in the private My entry form. Do not paste this drafting note onto the page.
+> **Banned content:** no QR codes, no download links, no offsite directions, and no playtest requests. Keep game and store pages in the private entry form. **Team policy:** also omit every link and URL and all feedback requests from all sections below and any image captions, and keep repository links and the AI disclosure only in the private My entry form. Do not paste this drafting note onto the page.
+>
+> FAQ: "Keep covers, thumbnails, footage, descriptions and end cards free of QR codes, download links, offsite directions and playtest requests." FAQ: "Keep game and store pages in the private entry form." FAQ: "You may add matching Steam, Epic Games Store and GOG product pages to either entry. Keep these links in the private entry form."
+>
+> [UNCONFIRMED, ask #submission-support] Are feedback requests and all URLs and links prohibited in the public page copy, including its title and image captions? Must repository links and the AI disclosure be kept only in the private My entry form?
 
 Publish only the text between the start and end markers. Before publishing, replace or remove every placeholder and italic drafting note. Use the submission checklist saved alongside this file for the rest of the page.
 
@@ -55,36 +61,51 @@ All characters are adults. The game uses stylized, non-gory violence, with robot
 
 [TODO: confirm whether controls can be rebound, and describe it if so.]
 
+> *Drafting note, remove before publishing:* FAQ: "Include minimum specs, controls and setup instructions."
+
 ## How to start
 
 1. Extract the entire ZIP file into a folder.
 2. Run **[TODO: game executable name]**.
 
+> *Drafting note, remove before publishing:* FAQ: "For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page." FAQ: "Include minimum specs, controls and setup instructions."
+
 ## Minimum specs and performance
 
 - **Operating system:** Windows 10 or Windows 11, 64-bit
-- **Performance target:** 60 FPS on Low/Medium settings with an NVIDIA GeForce RTX 2070, an AMD Ryzen 7 2700X, and 32 GB of RAM
+- **Performance target (team target):** 60 FPS on Low/Medium settings with an NVIDIA GeForce RTX 2070, an AMD Ryzen 7 2700X, and 32 GB of RAM
 - **Minimum CPU, GPU, and RAM:** [TODO: confirmed minimum requirements, if different from the performance target hardware]
 - **Storage:** [TODO: extracted size]
 - **Graphics API:** [TODO: graphics API used by the final build]
 
 *Drafting note: verify the performance target using the Windows build checklist before publishing. If it has not been measured, keep the word "target" and decide whether to mention it.*
 
+> *Drafting note, remove before publishing:* FAQ: "Include minimum specs, controls and setup instructions."
+
+> *Drafting note, remove before publishing:* listing only Windows 10 and Windows 11 64-bit reflects the team’s choice of platform.
+
 ## Run length and ending
 
 A full run takes **about 30 minutes or more** and leads to a clear ending.
 
+> *Drafting note, remove before publishing:* FAQ: "Provide at least 15 minutes of gameplay with a clear start and finish."
+
 [TODO: replace with the typical run length measured on the final build.]
 
 *Drafting note: a 30+ minute run with a clear beginning and ending is the team's internal target, above the jam minimum of 15 minutes. Remove this note before publishing.*
+
+> *Drafting note, remove before publishing:* FAQ: "Provide at least 15 minutes of gameplay with a clear start and finish."
 
 ## Credits
 
 - **REX MODE (Peter):** [TODO: roles to publish]
 - **Elf (The Nose Knows):** [TODO: roles to publish]
 - **Additional credits:** [TODO: any attribution required for third-party assets, without links; otherwise remove this line]
+  - *Drafting note, remove before publishing:* FAQ: "Credit third-party assets and disclose substantial reuse of earlier code or assets."
 
 An entry for the Asmongold AI Game Jam 2027.
+
+> *Drafting note, remove before publishing:* [UNCONFIRMED, ask #submission-support] May the public description use “Asmongold AI Game Jam 2027” to name the event? The FAQ restricts the name and likeness in the context of creating an inspired character: "Create an original character inspired by Asmongold without using his name, likeness, voice or trademarks."
 
 ## Known issues
 
@@ -93,3 +114,7 @@ An entry for the Asmongold AI Game Jam 2027.
 <!-- END PAGE COPY -->
 
 After submission, add the jam verification code to the published description as My entry instructs. Never publish private team codes.
+
+> FAQ: "For itch.io, link the publishing account and put the verification code from My entry in the public itch.io game description." FAQ: "Never post sign-in codes or team codes."
+
+> [UNCONFIRMED, ask #submission-support] Must the itch.io verification code be added after submission? Separate official page, Competition rules (https://joinaigamejam.com/#/rules): "After submitting, put the verification code in your public itch.io game description or complete the Spawn proof check above." **Coordinator decision needed:** this is not an FAQ quote.

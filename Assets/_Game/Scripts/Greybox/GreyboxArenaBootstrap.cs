@@ -28,6 +28,7 @@ namespace Game.Greybox
             EnsureArenaGeometry();
             var player = EnsurePlayer();
             EnsureDummy(player.transform);
+            EnsureDuelist(player.transform);
             EnsureHud(player);
             EnsureCamera(player);
         }
@@ -85,8 +86,9 @@ namespace Game.Greybox
             ApplyMaterial(player, playerMaterial);
 
             var controller = player.AddComponent<CharacterController>();
-            controller.height = 2f;
-            controller.radius = 0.4f;
+            controller.height = movementTuning != null ? movementTuning.capsuleHeight : 1.8f;
+            controller.radius = movementTuning != null ? movementTuning.capsuleRadius : 0.35f;
+            controller.stepOffset = movementTuning != null ? movementTuning.stepOffset : 0.35f;
             controller.center = Vector3.zero;
 
             player.AddComponent<GameInputReader>();
@@ -118,6 +120,36 @@ namespace Game.Greybox
             ApplyMaterial(dummy, dummyMaterial);
             var enemy = dummy.AddComponent<TestDummyEnemy>();
             enemy.Configure(combatTuning, player, dummy.GetComponent<Renderer>());
+        }
+
+        void EnsureDuelist(Transform player)
+        {
+            var existing = FindAnyObjectByType<Game.Bosses.DuelistBossController>();
+            if (existing != null)
+            {
+                existing.Configure(
+                    Game.Bosses.DuelistContentFactory.CreateDuelistArchetype(),
+                    Game.Bosses.DuelistContentFactory.CreateSector1(),
+                    Game.Bosses.DuelistContentFactory.CreateLian(),
+                    combatTuning,
+                    player,
+                    existing.GetComponentInChildren<Renderer>());
+                return;
+            }
+
+            var boss = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            boss.name = "Lian_Duelist";
+            boss.transform.position = new Vector3(0f, 0.9f, 6f);
+            boss.layer = 7;
+            ApplyMaterial(boss, dummyMaterial);
+            var controller = boss.AddComponent<Game.Bosses.DuelistBossController>();
+            controller.Configure(
+                Game.Bosses.DuelistContentFactory.CreateDuelistArchetype(),
+                Game.Bosses.DuelistContentFactory.CreateSector1(),
+                Game.Bosses.DuelistContentFactory.CreateLian(),
+                combatTuning,
+                player,
+                boss.GetComponent<Renderer>());
         }
 
         void EnsureHud(GameObject player)

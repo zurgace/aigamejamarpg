@@ -15,8 +15,9 @@ namespace Game.Player
         public bool IsGrounded { get; private set; }
         public bool IsDashing { get; private set; }
         public bool IsWallRunning { get; private set; }
-        public bool IsInvulnerable => IsDashing && _dashTimer >= (tuning != null ? tuning.dashIFrameStart : 0.05f)
-            && _dashTimer <= (tuning != null ? tuning.dashIFrameEnd : 0.22f);
+        public bool IsInvulnerable => _dashIFrameTimer >= 0f
+            && _dashIFrameTimer >= (tuning != null ? tuning.dashIFrameStart : 0.05f)
+            && _dashIFrameTimer <= (tuning != null ? tuning.dashIFrameEnd : 0.22f);
         public Vector3 PlanarVelocity => new Vector3(_velocity.x, 0f, _velocity.z);
         public int AirDashChargesRemaining => _airDashCharges;
 
@@ -31,6 +32,9 @@ namespace Game.Player
         float _jumpBufferTimer;
         float _dashCooldownTimer;
         float _dashTimer;
+        float _dashIFrameTimer = -1f;
+        float _preDashVerticalVelocity;
+        Vector3 _preDashPlanarVelocity;
         Vector3 _dashDirection;
         int _airDashCharges;
         float _wallRunTimer;
@@ -64,6 +68,8 @@ namespace Game.Player
             float dt = Time.deltaTime;
             UpdateGrounded();
             UpdateTimers(dt);
+            TickDashIFrames(dt);
+            ApplyCapsuleFromTuning();
 
             if (_vitals != null && (!_vitals.IsAlive || _vitals.IsStaggered))
             {
@@ -156,8 +162,7 @@ namespace Game.Player
 
             if (_coyoteTimer > 0f)
             {
-                float jumpSpeed = Mathf.Sqrt(2f * tuning.gravityUp * tuning.jumpHeight);
-                _velocity.y = jumpSpeed;
+                _velocity.y = tuning.JumpLaunchVelocity;
                 _coyoteTimer = 0f;
                 _jumpBufferTimer = 0f;
                 _jumpCutApplied = false;
@@ -176,7 +181,7 @@ namespace Game.Player
                 _jumpCutApplied = true;
             }
 
-            float gravity = _velocity.y > 0f ? tuning.gravityUp : tuning.gravityDown;
+            float gravity = _velocity.y > 0f ? tuning.RisingGravity : tuning.gravityDown;
             _velocity.y -= gravity * dt;
         }
 
@@ -195,8 +200,11 @@ namespace Game.Player
 
             IsDashing = true;
             _dashTimer = 0f;
+            _dashIFrameTimer = 0f;
             _dashDirection = dir;
             _dashCooldownTimer = tuning.dashCooldown;
+            _preDashVerticalVelocity = _velocity.y;
+            _preDashPlanarVelocity = PlanarVelocity;
             if (!IsGrounded)
                 _airDashCharges--;
             _velocity = dir * (tuning.dashDistance / Mathf.Max(0.01f, tuning.dashDuration));
@@ -212,9 +220,49 @@ namespace Game.Player
             if (_dashTimer >= tuning.dashDuration)
             {
                 IsDashing = false;
-                _velocity.x *= 0.35f;
-                _velocity.z *= 0.35f;
+                bool holdingMove = _input.Move.sqrMagnitude > 0.01f;
+                if (holdingMove)
+                {
+                    float resume = Mathf.Max(_preDashPlanarVelocity.magnitude, tuning.runSpeed);
+                    _velocity.x = _dashDirection.x * resume;
+                    _velocity.z = _dashDirection.z * resume;
+                }
+                else
+                {
+                    _velocity.x = 0f;
+                    _velocity.z = 0f;
+                }
+                if (!IsGrounded)
+                    _velocity.y = _preDashVerticalVelocity;
             }
+        }
+
+        void TickDashIFrames(float dt)
+        {
+            if (_dashIFrameTimer < 0f)
+            {
+                SyncInvulnerability();
+                return;
+            }
+
+            _dashIFrameTimer += dt;
+            if (_dashIFrameTimer > tuning.dashIFrameEnd)
+                _dashIFrameTimer = -1f;
+            SyncInvulnerability();
+        }
+
+        void SyncInvulnerability()
+        {
+            _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Dash, IsInvulnerable);
+        }
+
+        void ApplyCapsuleFromTuning()
+        {
+            if (_controller == null || tuning == null)
+                return;
+            _controller.height = tuning.capsuleHeight;
+            _controller.radius = tuning.capsuleRadius;
+            _controller.stepOffset = tuning.stepOffset;
         }
 
         void TryStartWallRun()
@@ -224,18 +272,35 @@ namespace Game.Player
             if (_input.Move.sqrMagnitude < 0.04f)
                 return;
 
+            float radius = _controller != null ? _controller.radius : 0.35f;
             Vector3 origin = transform.position + Vector3.up * 1.0f;
             Vector3 right = visualRoot.right;
-            if (TryFindWall(origin, right, out RaycastHit hit) || TryFindWall(origin, -right, out hit))
+            if (TryFindWall(origin, right, radius, out RaycastHit hit) || TryFindWall(origin, -right, radius, out hit))
             {
                 BeginWallRun(hit);
             }
         }
 
-        bool TryFindWall(Vector3 origin, Vector3 direction, out RaycastHit hit)
+        bool TryFindWall(Vector3 origin, Vector3 direction, float radius, out RaycastHit hit)
         {
-            return Physics.Raycast(origin, direction, out hit, tuning.wallRunDetectDistance, tuning.wallRunMask, QueryTriggerInteraction.Ignore)
-                && Mathf.Abs(hit.normal.y) < 0.35f;
+            hit = default;
+            Vector3 start = origin + direction.normalized * (radius + 0.02f);
+            float distance = tuning.wallRunDetectDistance;
+            if (!Physics.Raycast(start, direction, out hit, distance, tuning.wallRunMask, QueryTriggerInteraction.Ignore))
+                return false;
+            if (hit.collider == null || hit.collider.transform == transform || hit.collider.transform.IsChildOf(transform))
+                return false;
+            if (!IsWallRunSurface(hit.collider))
+                return false;
+            return Mathf.Abs(hit.normal.y) < 0.35f;
+        }
+
+        bool IsWallRunSurface(Collider collider)
+        {
+            if (((1 << collider.gameObject.layer) & tuning.wallRunMask) == 0)
+                return false;
+            string tag = collider.gameObject.tag;
+            return tag == tuning.wallRunTag || tag == tuning.wallRunTagFallback;
         }
 
         void BeginWallRun(RaycastHit hit)
@@ -257,8 +322,9 @@ namespace Game.Player
             _velocity = _wallRunDirection * tuning.wallRunSpeed;
             _velocity.y = -tuning.wallRunDownDrift;
 
+            float radius = _controller != null ? _controller.radius : 0.35f;
             Vector3 origin = transform.position + Vector3.up * 1.0f;
-            bool stillOnWall = Physics.Raycast(origin, -_wallNormal, tuning.wallRunDetectDistance + 0.15f, tuning.wallRunMask, QueryTriggerInteraction.Ignore);
+            bool stillOnWall = TryFindWall(origin, -_wallNormal, radius, out _);
             if (!stillOnWall || _wallRunTimer >= tuning.wallRunMaxTime || IsGrounded)
                 EndWallRun();
 
@@ -268,8 +334,7 @@ namespace Game.Player
 
         void WallJump()
         {
-            float jumpSpeed = Mathf.Sqrt(2f * tuning.gravityUp * tuning.wallJumpHeight);
-            _velocity = _wallNormal * tuning.wallJumpAwaySpeed + Vector3.up * jumpSpeed;
+            _velocity = _wallNormal * tuning.wallJumpAwaySpeed + Vector3.up * tuning.JumpLaunchVelocity;
             _jumpBufferTimer = 0f;
             EndWallRun();
         }
@@ -290,8 +355,7 @@ namespace Game.Player
         void MoveController(float dt)
         {
             _controller.Move(_velocity * dt);
-            if (_vitals != null)
-                _vitals.IsInvulnerable = IsInvulnerable;
+            SyncInvulnerability();
         }
 
         Vector3 CameraRelative(Vector2 stick)
@@ -323,7 +387,13 @@ namespace Game.Player
             transform.position = _spawnPosition;
             _controller.enabled = true;
             _velocity = Vector3.zero;
-            _vitals?.ResetVitals();
+            _dashIFrameTimer = -1f;
+            if (_vitals != null)
+            {
+                _vitals.ApplyFallDamage(tuning.fallRespawnHpFraction);
+                if (!_vitals.IsAlive)
+                    _vitals.ResetVitals();
+            }
         }
     }
 }

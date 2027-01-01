@@ -53,11 +53,11 @@ namespace Game.Data
         public float heavyRecovery = 0.45f;
         public float heavyDamage = 25f;
         public float heavyPosture = 30f;
-        public float heavyHoldThreshold = 0.22f;
+        public float heavyHoldThreshold = 0.25f;
 
         [Header("Hit volumes")]
-        public float lightRange = 2.1f;
-        public float heavyRange = 2.4f;
+        public float lightRange = 2.2f;
+        public float heavyRange = 2.5f;
         public float attackRadius = 0.7f;
 
         [Header("Deathblow")]

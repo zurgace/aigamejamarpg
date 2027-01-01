@@ -33,6 +33,11 @@ namespace Game.Bosses
         public string LastBanter { get; private set; } = "";
         public bool NameplateVisible { get; private set; }
         bool _introSeen;
+        bool _phaseOpenerDone;
+        float _startupOffset;
+        float _neutralNeed;
+        bool _stopHold;
+        float _stopHoldLeft;
 
         enum State { Intro, Idle, Attack, Recovery, Broken, ForcedBroken, Deathblow, Transition, Shutdown }
         enum Move { None, JabHook, Grab, Uppercut, Slam, Ram, Flurry, Vent }
@@ -160,8 +165,13 @@ namespace Game.Bosses
                     break;
                 case State.Idle:
                     FacePlayer();
-                    if (_timer >= (_phase == 1 ? 0.90f : 0.60f))
+                    if (_neutralNeed <= 0f)
+                        _neutralNeed = RollNeutral();
+                    if (_timer >= _neutralNeed)
+                    {
+                        _neutralNeed = 0f;
                         ChooseMove();
+                    }
                     break;
                 case State.Attack:
                     TickAttack();
@@ -319,6 +329,9 @@ namespace Game.Bosses
             _struck = false;
             _timer = 0f;
             _attackId = CombatEvents.NextAttackId();
+            _startupOffset = RollStartupOffset();
+            _stopHold = _startupOffset >= 0.20f && (_move == Move.Uppercut || (_move == Move.Flurry && _hitIndex >= 3));
+            _stopHoldLeft = 0f;
             _slamHit = false;
             if (_move == Move.Grab)
             {
@@ -370,7 +383,17 @@ namespace Game.Bosses
         void TickAttack()
         {
             FacePlayer();
-            float startup = Startup();
+            float startup = Startup() + _startupOffset;
+            if (_stopHold && _timer >= startup - 0.20f && _stopHoldLeft <= 0f && _timer < startup)
+            {
+                _stopHoldLeft = 0.35f;
+            }
+            if (_stopHoldLeft > 0f)
+            {
+                _stopHoldLeft -= Time.deltaTime;
+                _timer -= Time.deltaTime;
+                return;
+            }
             if (_timer < startup)
                 return;
             if (!_struck)
@@ -568,6 +591,7 @@ namespace Game.Bosses
             {
                 _segment++;
                 _phase = 2;
+            _phaseOpenerDone = false;
                 _hp = MaxHp;
                 _posture = 0f;
                 _state = State.Transition;
@@ -577,6 +601,52 @@ namespace Game.Bosses
         }
 
         bool SuperArmored => _state == State.Attack && (_move == Move.Uppercut || _move == Move.Slam || _move == Move.Grab || _move == Move.Ram || _move == Move.Flurry);
+
+        float RollNeutral()
+        {
+            float baseNeed = _phase == 1 ? 0.90f : 0.60f;
+            float span = _phase == 1 ? 0.30f : 0.20f;
+            int steps = Mathf.RoundToInt(span / 0.10f);
+            int pick = _rng.Next(-steps, steps + 1);
+            return baseNeed + pick * 0.10f;
+        }
+
+        float RollStartupOffset()
+        {
+            if (!_phaseOpenerDone)
+            {
+                if (_move == Move.JabHook && _hitIndex > 0)
+                    return 0f;
+                if (_move != Move.JabHook || _hitIndex > 0)
+                    _phaseOpenerDone = true;
+                return 0f;
+            }
+            double roll = _rng.NextDouble();
+            float straight = _phase == 1 ? 0.50f : 0.30f;
+            float swung = straight + (_phase == 1 ? 0.25f : 0.30f);
+            float delayed = swung + (_phase == 1 ? 0.20f : 0.25f);
+            if (roll < straight)
+                return 0f;
+            if (roll < swung)
+            {
+                float[] longHits = { 0.05f, 0.10f, 0.15f };
+                float[] shortHits = { -0.05f, -0.10f };
+                return _rng.Next(2) == 0 ? longHits[_rng.Next(longHits.Length)] : shortHits[_rng.Next(shortHits.Length)];
+            }
+            if (roll < delayed)
+            {
+                if (_move == Move.Flurry && _hitIndex < 3)
+                    return 0f;
+                int step = _rng.Next(0, 7);
+                return 0.20f + step * 0.05f;
+            }
+            if (_move == Move.Uppercut || _move == Move.Slam || _move == Move.Ram || _move == Move.Grab || _move == Move.Vent || (_move == Move.Flurry && _hitIndex >= 3))
+                return 0f;
+            int rush = _rng.Next(0, 3);
+            float offset = -0.15f - rush * 0.05f;
+            float floor = CurrentTelegraph == TelegraphKind.RedUnparryable ? 0.80f : 0.333f;
+            return Mathf.Max(offset, floor - Startup());
+        }
 
         float Cooldown(Move move)
         {

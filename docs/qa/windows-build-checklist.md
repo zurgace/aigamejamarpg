@@ -23,7 +23,7 @@ Mark optional or unimplemented optional features **N/A** and write down why. Any
 
 ## Package the itch.io ZIP
 
-The game ships as one free standalone ZIP.
+The game ships on one platform only: Windows PC, as one free standalone ZIP. That ZIP is the only upload on the itch.io page.
 
 - [ ] The ZIP contains the game `.exe`, its matching `*_Data` folder, and every runtime file Unity produced beside it, such as `UnityPlayer.dll`, `MonoBleedingEdge/`, or `GameAssembly.dll` and `*_Data/il2cpp_data` where applicable.
 - [ ] The `.exe` is at the root of the ZIP or in a single top-level folder. Record its relative path: ______.
@@ -59,7 +59,7 @@ PY
 - [ ] Extract the final ZIP into a new, empty folder. Launch the game by running its `.exe` from that folder, without Unity installed and without copying any extra files into it.
 - [ ] Do a first launch on a clean Windows 10 or Windows 11 x64 machine or VM: no previous saves, registry PlayerPrefs, or game data for this game, and no Unity editor. Record the Windows version.
 - [ ] First launch reaches the start screen. Record any Windows SmartScreen prompt, missing DLL error, or request to install a runtime, and the exact steps needed to get past it.
-- [ ] If the first launch needs an extra runtime, record that dependency. Confirm the player can still run the game, and fix the build if it cannot start without undocumented files.
+- [ ] The extracted game runs **without installing extra software or runtimes**, as the jam requires. If the first launch needs an extra runtime, record that dependency and fix the build before submission.
 - [ ] With networking fully disabled, launch the game, start a new game, play through a scene transition, save or reach a checkpoint, quit, and relaunch. No screen hangs waiting for a network connection.
 - [ ] Relaunch the game a second time on the same machine. It starts normally and keeps its settings.
 - [ ] Launch from a folder path containing spaces. The game starts and loads its data.
@@ -131,12 +131,6 @@ Before testing, record the hardware, driver, resolution, V-Sync and frame-cap se
 - [ ] Reload or quit immediately after reaching a checkpoint. The checkpoint is still present on the next launch.
 - [ ] Start a new game after finishing or saving another run. If the action would overwrite progress, the player sees a confirmation. The new run does not inherit unintended old progress.
 - [ ] If saved data is unreadable, test with a copied, deliberately damaged local save. The game shows an understandable message or starts safely instead of crashing.
-
-## Optional browser build
-
-- [ ] Optional: decide whether to provide a browser build. If not, mark this section N/A. The Windows build is still required.
-- [ ] Optional: if provided, upload the web build to an itch.io draft page and play it in current Chrome and Firefox. It loads, accepts keyboard and mouse input, starts audio after user interaction, and saves or retries correctly.
-- [ ] Optional: the browser build meets any itch.io limits shown on the upload page. Keep the browser files separate from the Windows ZIP.
 
 ## Sign-off
 

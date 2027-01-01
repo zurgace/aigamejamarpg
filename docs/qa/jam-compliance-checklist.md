@@ -1,6 +1,6 @@
 # Jam compliance checklist
 
-> Written Jan 1, 2027. Use this throughout development and again on the final submission.
+> Written Jan 1, 2027, and updated the same day against the official joinaigamejam.com FAQ and rules. Use this throughout development and again on the final submission.
 
 - Tester:
 - Review date (actual):
@@ -31,6 +31,7 @@ Before submitting, read the current rules on joinaigamejam.com and record any re
 - [ ] Open the source and license for each licensed asset. The license allows inclusion in a free downloadable game, and any required attribution is included where the license requires it.
 - [ ] No license field is left blank, "unknown", or "TBD".
 - [ ] Do a final disclosure update on the release commit so tools and assets added near the deadline are included.
+- [ ] Paste the final `AI_DISCLOSURE.md` content into the private **My entry** form on joinaigamejam.com. Repository, store, and Steam links, and the AI disclosure, go only in that private form.
 
 ## Dated work records
 
@@ -75,14 +76,23 @@ Check the trailer (including spoken and on-screen text), the cover image, and th
 - [ ] The trailer contains no request to playtest.
 - [ ] The cover contains no QR code, download link, or playtest request.
 - [ ] The description contains no QR code, download link, or playtest request.
+> **Incorrect team-plan note:** `docs/team-plan.md` describes the trailer as 60 seconds or longer. That is wrong: the official maximum is **60 seconds** in total, including titles and credits.
+
+- [ ] The full trailer, hosted on YouTube or Vimeo, is **60 seconds or less**, including titles and credits.
+- [ ] The trailer contains **at least 30 seconds of unedited gameplay**, in one clip or several unedited clips, for example two 15-second clips. Logos and credits are separate from those clips.
+- [ ] The public description, trailer, cover, thumbnails, and end cards contain no URLs, download directions, or playtest asks.
 - [ ] Watch and listen to the final exported trailer from beginning to end, including the end card, to catch anything added during editing.
 
 ## Full playthrough
 
+The jam minimum is **15 minutes** of gameplay with a clear beginning and ending. The team's internal target is a **30+ minute** run with a clear beginning and ending, above the 15-minute jam minimum.
+
+
 - [ ] Play the final release candidate from its beginning to its ending and record the entire run.
 - [ ] The recording shows a clear beginning, where a new player starts the game and learns what to do.
 - [ ] The recording shows a clear ending, where the game presents a recognizable conclusion.
-- [ ] The recording lasts **at least 30 minutes** of gameplay. Record the start and end timestamps and the total duration below. Do not count time spent idle, paused, or away from the game.
+- [ ] The recording shows at least the jam minimum of **15 minutes** of gameplay.
+- [ ] The recording meets the team's internal target of **30+ minutes** of gameplay. Record the start and end timestamps and the total duration below. Do not count time spent idle, paused, or away from the game.
 - [ ] The run reaches the ending without using debug commands, skipping required content, or encountering a blocking bug.
 - [ ] Save the recording with the date, build commit, and ZIP SHA-256. If later changes alter levels, combat, or pacing, repeat the timed run on the new build.
 
@@ -94,10 +104,11 @@ Check the trailer (including spoken and on-screen text), the cover image, and th
 
 ## itch.io page
 
+- [ ] The itch.io page is **Public**.
 - [ ] The game is on itch.io as a free download. No price or minimum payment is required.
 - [ ] The Windows x86_64 ZIP uploaded to itch.io is the exact tested ZIP. Compare its identity or download it again and compare its SHA-256.
 - [ ] The upload is marked as a Windows download, and it can be downloaded from the public page.
-- [ ] If an optional browser build is also provided, the Windows download is still available.
+- [ ] The Windows ZIP is the only upload on the itch.io page, and Windows PC is the only platform selected for this entry.
 - [ ] Publish the page and open it while signed out or in a private window. The page is accessible and the game downloads at no cost.
 - [ ] Required credits and license attributions appear on the page or in the game, as those licenses require.
 
@@ -106,7 +117,9 @@ Check the trailer (including spoken and on-screen text), the cover image, and th
 - [ ] The suggested internal freeze has been observed, or any change after the freeze is recorded and retested.
 - [ ] The final Windows build checklist and this compliance checklist are complete for the submitted build.
 - [ ] Submit the entry through **My entry** on **joinaigamejam.com** by **Jan 28, 2027, 11:59 PM Central** (**Jan 29, 2027, 12:59 AM Eastern**).
+- [ ] After submitting, add the jam verification code to the **public** itch.io description and check it in My entry.
 - [ ] After submitting, reopen My entry and confirm the submission is saved, with the correct itch.io page, trailer, cover, and description.
+- [ ] Optional: Twitch is not required unless the team enters the gifted-sub award. Only if entering that award, register an eligible channel in My entry when submitting. Otherwise mark N/A.
 - [ ] Save a dated screenshot or other confirmation of the successful submission in the work record.
 
 - Submitted at (actual time and zone):

@@ -111,6 +111,7 @@ namespace Game.Enemies
         int _brokenFrames;
         bool _hitThisSwing;
         bool _lastAttackWasRed;
+        bool _deathblowLocked;
         bool _opened;
         EnemyMoveData _move;
         GunnerProjectile _liveShot;
@@ -251,8 +252,10 @@ namespace Game.Enemies
                         State = RobotState.WaitingForToken;
                     break;
                 case RobotState.Broken:
-                    _brokenFrames--;
-                    SetTint(new Color(1f, 0.85f, 0.2f));
+                    if (!_deathblowLocked)
+                        _brokenFrames--;
+                    if (_fodder == null)
+                        SetTint(new Color(1f, 0.85f, 0.2f));
                     if (_brokenFrames <= 0)
                     {
                         _posture = 0f;
@@ -265,7 +268,7 @@ namespace Game.Enemies
 
         public void ReceiveAttack(in AttackInfo attack)
         {
-            if (!IsAlive || State == RobotState.Spawning)
+            if (!IsAlive || State == RobotState.Spawning || _deathblowLocked)
                 return;
             if (LessonInvulnerable)
                 return;
@@ -293,7 +296,7 @@ namespace Game.Enemies
 
         public void ReceiveReflectedShot(float damage)
         {
-            if (!IsAlive)
+            if (!IsAlive || _deathblowLocked)
                 return;
             if (State == RobotState.Cloaked || State == RobotState.Reveal)
                 RevealFromHit();
@@ -358,7 +361,19 @@ namespace Game.Enemies
         {
             if (!CanReceiveDeathblow)
                 return;
-            Shutdown();
+            Shutdown(true);
+        }
+
+        public void BeginDeathblowLock(GameObject attacker)
+        {
+            if (State != RobotState.Broken)
+                return;
+            _deathblowLocked = true;
+        }
+
+        public void EndDeathblowLock()
+        {
+            _deathblowLocked = false;
         }
 
         static bool FodderTravel(string moveId)
@@ -897,25 +912,70 @@ namespace Game.Enemies
             CurrentTelegraph = TelegraphKind.None;
             State = RobotState.Broken;
             _brokenFrames = Mathf.RoundToInt(Data.brokenDuration * 60f);
+            _deathblowLocked = false;
+            _director?.NoteBreak();
             _fodder?.OnBroken();
             if (_fodder == null)
                 SetTint(new Color(1f, 0.85f, 0.2f));
             SetBladeColor(StrikerBladeIdle);
         }
 
-        void Shutdown()
+        void Shutdown(bool deathblow = false)
         {
+            if (State == RobotState.Shutdown)
+                return;
             ReleaseToken();
             ExpireShots();
             HideSight();
             State = RobotState.Shutdown;
             CurrentTelegraph = TelegraphKind.None;
+            _deathblowLocked = false;
             SetColliders(false);
             _fodder?.OnShutdown();
             if (_fodder == null)
                 SetTint(new Color(0.15f, 0.15f, 0.16f));
             SetBladeColor(StrikerBladeIdle);
+            BreakApart(deathblow);
             _director?.NotifyShutdown(this);
+        }
+
+        void BreakApart(bool deathblow)
+        {
+            int chips = deathblow ? 10 : 6;
+            float reach = deathblow ? 2.4f : 1.3f;
+            Vector3 origin = transform.position + Vector3.up * 0.6f;
+            for (int i = 0; i < chips; i++)
+            {
+                var chip = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                chip.name = "BreakChip";
+                chip.transform.position = origin;
+                chip.transform.localScale = Vector3.one * (deathblow ? 0.16f : 0.1f);
+                var chipCollider = chip.GetComponent<Collider>();
+                if (chipCollider != null)
+                    chipCollider.enabled = false;
+                var chipRenderer = chip.GetComponent<Renderer>();
+                if (chipRenderer != null)
+                    chipRenderer.material.color = new Color(0.333f, 0.345f, 0.361f);
+                var flyer = chip.AddComponent<Game.Combat.SparkFlyer>();
+                flyer.Begin(origin, reach);
+            }
+
+            int sparks = deathblow ? 8 : 4;
+            for (int i = 0; i < sparks; i++)
+            {
+                var spark = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                spark.name = "BreakSpark";
+                spark.transform.position = origin;
+                spark.transform.localScale = Vector3.one * 0.05f;
+                var sparkCollider = spark.GetComponent<Collider>();
+                if (sparkCollider != null)
+                    sparkCollider.enabled = false;
+                var sparkRenderer = spark.GetComponent<Renderer>();
+                if (sparkRenderer != null)
+                    sparkRenderer.material.color = new Color(1f, 0.945f, 0.839f);
+                var flyer = spark.AddComponent<Game.Combat.SparkFlyer>();
+                flyer.Begin(origin, deathblow ? 2.8f : 1.6f);
+            }
         }
 
         void RegenPosture()

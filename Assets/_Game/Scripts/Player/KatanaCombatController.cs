@@ -1217,11 +1217,17 @@ namespace Game.Player
             var heptarch = CurrentDeathblowTarget as Game.Bosses.HeptarchBossController;
             var sector2 = CurrentDeathblowTarget as Game.Combat.ISector2Boss;
             int segment = boss != null ? boss.Segment : conductor != null ? conductor.Segment : heptarch != null ? heptarch.Segment : sector2 != null ? sector2.Segment : 0;
+            var robot = CurrentDeathblowTarget as Game.Enemies.SquadRobot;
+            bool robotWasAlive = robot != null && robot.IsAlive && robot.IsBroken;
             CurrentDeathblowTarget?.ReceiveDeathblow(gameObject);
             bool isFinal = (boss != null && boss.LastDeathblowWasFinal) || (conductor != null && conductor.LastDeathblowWasFinal) || (heptarch != null && heptarch.LastDeathblowWasFinal) || (sector2 != null && sector2.LastDeathblowWasFinal);
             DeathblowFeedback.Fire(segment, isFinal);
-            var deathResources = GetComponent<Game.Player.PlayerResources>();
-            deathResources?.GainMana((deathResources.Tuning()).deathblowMana);
+            bool robotKilled = robotWasAlive && robot != null && !robot.IsAlive;
+            if (robot == null || robotKilled)
+            {
+                var deathResources = GetComponent<Game.Player.PlayerResources>();
+                deathResources?.GainMana((deathResources.Tuning()).deathblowMana);
+            }
             LastCombatEvent = "Deathblow impact";
         }
 

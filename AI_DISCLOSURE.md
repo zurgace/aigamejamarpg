@@ -4249,3 +4249,8 @@ Previews in (local)
 ## Fodder roster implementation
 
 - Grok Bot, Jan 1, 2027: Implemented R-7 Dog, R-8 Bear, R-9 Spider and R-10 Knight from the fodder roster brief, using the committed placeholder FBXs and procedural leans where clips are missing. Coordinator override: these fodder robots die at 0 HP; a deathblow remains available while posture-broken. Jump-quest Spider stays disabled.
+
+## Fodder roster docs v0.7.5 and shared fodder deaths
+
+- Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: Game Design Document v0.7.5 and refreshed fodder roster, Unity brief, robot arsenal, resources, sector structure and home-base specs. Fodder robots R-1 through R-10 die at 0 HP. A deathblow on a broken robot is an optional bonus.
+- Grok Bot, Jan 1, 2027: Shared mechanical break-apart on squad-robot shutdown, optional deathblow hint, deathblow lock that pauses the 3.0 s break timer, and +15 deathblow mana only when the cut kills a broken robot.

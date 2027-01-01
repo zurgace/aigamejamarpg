@@ -199,6 +199,7 @@ Legend:
 - **L** = chakram Lancer; **LM** = magic Lancer.
 - **G0** = plasma-rifle Gunner using only the existing white Plasma bolt and shove; **L0** = chakram Lancer using only the existing close Lancer moves.
 - **B** = Bulwark; **C** = Captain.
+- **D** = R-7 Dog; **BR** = R-8 Bear; **WS** = R-9 Spider; **K** = R-10 Knight ([fodder-roster-spec.md](fodder-roster-spec.md)).
 - **/** separates wave 1 and wave 2. **Bold** marks the first appearance of a new threat.
 
 | Squad | MVP | Target | New threat and first-time hint |
@@ -207,17 +208,17 @@ Legend:
 | Sector 1, squad 1 (`S1`) | 1 S / 2 S | 1 S / 2 S | Existing white parry lesson |
 | Sector 1, squad 2 (`S2`) | 1 S / 1 S + 1 G0 | 1 S / 1 S + 1 G0 | Existing red dodge and projectile reflection lessons |
 | Sector 1, squad 3 (`S3`) | 1 L0 + 1 S / 1 L0 (cloaking) + 1 S | 1 L0 + 1 S / 1 L0 (cloaking) | Existing Lancer and cloak lessons |
-| Sector 2, squad 1 | 2 S + **1 G** / 2 S + 1 G | 1 L0 + **1 G** / 1 L0 | **Rifle beam:** "Red beam: leave the marked lane." |
-| Sector 2, squad 2 | 2 S + 1 G / **1 SP** + 2 S + 1 G | 1 B / **1 SP** + 1 S | **Sidearm:** "White shots: parry each one. Perfect parries send them back." Target wave 1 keeps the existing Bulwark introduction |
-| Sector 2, squad 3 | Removed in MVP | 1 S + **1 GT** / 1 SP + 1 G | **Twin pistols** (Target) |
-| Sector 3, squad 1 | **1 SH** + 1 S / 1 SP + 1 G + 1 S | 1 B + **1 L** / **1 LM** | MVP: **Heavy Striker.** Target: **Chakram** in wave 1, **magic** in wave 2 |
-| Sector 3, squad 2 | 1 S + 1 G + **1 GT** / 1 SP + 2 S + 1 G | 1 C / **1 SH** + 2 S | MVP: **Twin pistols:** "Four white shots: parry each or step out of line." Target wave 1 keeps the existing Captain introduction; **Heavy Striker** enters in wave 2 |
-| Sector 3, squad 3 | 1 SP + 1 S + 1 G / 1 SH + 1 SP + 1 S | 1 B + 1 G / 1 SP + 1 GT | None; combine known threats |
-| Sector 4, squad 1 | 1 SP + 1 S + 1 GT / 1 S + 1 SP + 1 G | 1 L + 1 LM + 1 G + 1 GT | None |
-| Sector 4, squad 2 | 1 SH + 1 G / 1 SP + 1 S + 1 GT | 1 B + 1 SH + 1 SP + 1 G | None |
-| Sector 4, squad 3 | 1 SP + 1 S + 1 G / 1 SH + 1 SP + 1 S + 1 GT | 1 C + 1 SH + 1 SP + 1 GT | None |
-| Final approach, squad 1 | 1 SH + 1 SP + 1 S + 1 G + 1 GT / 1 S | 1 SH + 1 SP + 1 S + 1 L + 1 GT | None |
-| Final approach, squad 2 | 1 SP + 1 SH + 1 G + 1 GT + 1 G / 1 S | 1 SH + 1 SP + 1 B + 1 GT + 1 G | None |
+| Sector 2, squad 1 | 2 S + **1 G** / 1 S + **1 D** + 1 G | 1 L0 + **1 G** / **1 D** | **Rifle beam:** "Red beam: leave the marked lane." Both: **Dog**, wave 2 |
+| Sector 2, squad 2 | 1 S + **1 BR** + 1 G / **1 SP** + 2 S + 1 G | 1 B / **1 SP** + 1 S | **Sidearm:** "White shots: parry each one. Perfect parries send them back." Target wave 1 keeps the existing Bulwark introduction. MVP: **Bear**, wave 1 |
+| Sector 2, squad 3 | Removed in MVP | 1 S + **1 GT** / **1 BR** + 1 G | **Twin pistols** (Target). Target: **Bear**, wave 2 |
+| Sector 3, squad 1 | **1 SH** + 1 S / 1 SP + **1 WS** + 1 S | 1 B + **1 L** / **1 LM** | MVP: **Heavy Striker.** Target: **Chakram** in wave 1, **magic** in wave 2. MVP: **Spider**, wave 2 |
+| Sector 3, squad 2 | 1 S + 1 G + **1 GT** / 1 SP + 1 S + **1 K** + 1 G | 1 C / **1 SH** + 1 S + 1 D | MVP: **Twin pistols:** "Four white shots: parry each or step out of line." Target wave 1 keeps the existing Captain introduction; **Heavy Striker** enters in wave 2. MVP: **Knight**, wave 2 |
+| Sector 3, squad 3 | 1 SP + 1 D + 1 G / 1 SH + 1 SP + 1 K | 1 B + **1 WS** / **1 K** + 1 GT | Target: **Spider**, wave 1; Target: **Knight**, wave 2; all other threats are known |
+| Sector 4, squad 1 | 1 SP + 1 D + 1 GT / 1 S + 1 SP + 1 WS | 1 WS + 1 LM + 1 G + 1 GT | None |
+| Sector 4, squad 2 | 1 SH + 1 G / 1 SP + 1 K + 1 GT | 1 B + 1 SH + 1 BR + 1 G | None |
+| Sector 4, squad 3 | 1 SP + 1 BR + 1 G / 1 SH + 1 SP + 1 S + 1 WS | 1 C + 1 SH + 1 K + 1 GT | None |
+| Final approach, squad 1 | 1 SH + 1 SP + 1 BR + 1 G + 1 GT / 1 S | 1 SH + 1 SP + 1 D + 1 WS + 1 GT | None |
+| Final approach, squad 2 | 1 SP + 1 SH + 1 WS + 1 GT + 1 G / 1 D | 1 SH + 1 K + 1 B + 1 GT + 1 G | None |
 
 Target Sector 4 and final-approach rows list totals because their source docs do not split those squads into waves. Every weapon type is introduced **by the end of Sector 3**, because picking Miyako skips Sector 4.
 
@@ -232,6 +233,7 @@ Rules for introductions:
 - Keep the existing Sector 1 Gunner and Lancers in their existing teaching fights. They receive the new weapon props but keep their old moves in Sector 1. The first Sector 1 fight is Strikers only.
 - Only **one previously unseen threat enters in a given wave**. Target has eight new threats to introduce across six squads before Sector 4 when the existing Bulwark and Captain are counted. Where a Target squad has two introductions, they are in different waves. The second starts only after current attacks finish, and its first attack is exclusive (§5, rule 10).
 - Within a wave, replace the **first slot of the matching archetype** unless the row makes another assignment necessary. Keep existing `SquadSlot.slotId` values, spawn positions, wave triggers and cloaking flags, because slot IDs store kills and scrap.
+- Apply the fodder substitutions **after** assigning arsenal loadouts. Exact MVP slots are in [fodder-roster-spec.md](fodder-roster-spec.md) §6.2. Dog, Bear and Knight drop 8 scrap; Spider drops 10. Only Target Sector 2 squad 1 changes its clear bonus, from **10 to 12**.
 - At most one Heavy Striker per squad.
 - MVP remains Strikers and Gunners after Sector 1, following GDD §12. Chakrams and magic are Target features with the Lancer. The existing Sector 1 Lancers in Unity remain.
 - Loadouts are fixed per slot, never random.
@@ -336,6 +338,21 @@ Both routes still clear the jam's 15-minute minimum. A skilled run when Miyako i
 
 Known existing Unity issue, separate from this arsenal: the current Sector 4 route gives **1,139** XP/scrap because a clear bonus of 0 falls back to 10 (`Enemies/SquadDirector.cs:151`; GDD §13.1). Sector 4 robots also spawn below the level. Fix those existing issues before integrating arsenal loadouts there; this arsenal neither causes nor changes them.
 
+### Fodder roster addition (v0.7.4; deaths and run time updated in v0.7.5, PROPOSED tuning)
+
+The Dog, Bear, Spider and Knight are separate robot types, not weapon loadouts. Stats, movesets, tokens, counters, deathblows and clips are in [fodder-roster-spec.md](fodder-roster-spec.md); the Unity build is in [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md). §6 above includes their substitutions. All four are in MVP (**DECIDED (coordinator), open to change if Peter objects**). The Spider stays hallway-only and the jump-quest Spider remains documented but disabled (**DECIDED (coordinator), open to change if Peter objects**). The dimmer accent colours go to Elf as proposals (**DECIDED (coordinator), open to change if Peter objects**).
+
+**Fodder deaths — DECIDED (Peter, 4:48 PM ET, and the coordinator):** every fodder robot, including Striker, Gunner, Lancer and all arsenal variants, dies immediately at **0 HP** and breaks apart mechanically, with no gore. A deathblow during a 3.0 s posture break is an optional bonus. Its cut remains at **0.40 s** and its total remains **0.90 s**. Both kills give the robot's normal scrap. Only the deathblow gives **+15 mana** ([resources-spec.md](resources-spec.md) §1.3); there is no extra scrap. Only bosses are deathblow-only. XP/scrap remains **1,129 / 842**.
+
+| Build and route | Hallway robots | v0.7.4, min | Time saved, skilled / first-timer | **v0.7.5, min** |
+|---|---:|---:|---:|---:|
+| MVP, Miyako fought | 71 | 38.0 / 61.6 | −36.2 / −54.0 s | **37.4 / 60.7** |
+| MVP, Miyako picked | 53 | 31.7 / 51.7 | −27.0 / −40.3 s | **31.2 / 51.0** |
+| Target, Miyako fought | 52 | 37.9 / 61.4 | −26.5 / −39.5 s | **37.5 / 60.7** |
+| Target, Miyako picked | 40 | 31.6 / 51.5 | −20.4 / −30.4 s | **31.3 / 51.0** |
+
+The time estimates above include the arsenal and sector-structure changes and subtract the estimated savings from optional fodder deathblows; see [fodder-roster-spec.md](fodder-roster-spec.md) §6.5. Added run time is fine (**DECIDED (coordinator), open to change if Peter objects**). First-time hints are in [fodder-roster-spec.md](fodder-roster-spec.md) §6.3.
+
 ## 10. Unity build order
 
 Add an optional loadout field to `SquadSlot` (`Enemies/SquadDirector.cs:231-239`), defaulting to the base weapon, and clone or load separate variant data rather than editing shared `EnemyData` instances (`SquadDirector.cs:172`). Select MVP or Target through `BuildProfile.Target` (`Flow/BuildProfile.cs:14`). All weapon props are placeholders until Elf approves final art.
@@ -384,3 +401,5 @@ Add an optional loadout field to `SquadSlot` (`Enemies/SquadDirector.cs:231-239`
 ## AI tools used
 
 - Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: robot arsenal design and documentation. Add to `AI_DISCLOSURE.md` when committed.
+- Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: folded in the Dog, Bear, Spider and Knight fodder roster. Add to `AI_DISCLOSURE.md` when committed.
+- Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: updated fodder deaths and run-time estimates for GDD v0.7.5. Add to `AI_DISCLOSURE.md` when committed.

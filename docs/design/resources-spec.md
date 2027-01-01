@@ -62,7 +62,8 @@
 |---|---:|
 | Perfect parry | **+6** |
 | Normal parry | 0 |
-| Deathblow (robot or boss segment) | **+15** |
+| Deathblow (any fodder robot R-1–R-10, optional; or boss segment) | **+15** |
+| Fodder robot dies at 0 HP | 0 direct mana |
 | Rest checkpoint | full |
 | Any printer, including the home base | full |
 | Respawn after death or Retry | full |
@@ -73,7 +74,7 @@
 
 ### 1.4 Combat flow check
 
-A typical squad fight: 3–5 perfect parries (+18 to +30) and 3 deathblows (+45) give about **+63 to +75** mana, so a player who parries well can keep using specials. A player who never parries relies on deathblows and rest stops. Mana never blocks basic attacks, parry or dodge, so an empty bar never stops the core combat loop.
+A typical squad fight: 3–5 perfect parries (+18 to +30) and 3 optional deathblows (+45) give about **+63 to +75** mana, so a player who parries well can keep using specials. Every fodder robot also dies at 0 HP (**DECIDED**, Peter, 4:48 PM ET), giving the same scrap and no direct mana. With 3–5 perfect parries and only 1 deathblow, the player gains **+33 to +45**. A player who never parries relies on optional deathblows and rest stops. Mana never blocks basic attacks, parry or dodge, so an empty bar never stops the core combat loop.
 
 ## 2. Stamina
 
@@ -209,3 +210,5 @@ Closed in v0.7.4, each **DECIDED (coordinator), open to change if Peter objects*
 - Printer P1 +10 max mana; P3 posture reset per visit plus +5% posture damage from signature moves (§4).
 
 No resource questions for Peter remain open here.
+
+- Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: clarified mana gains for fodder deaths at 0 HP and optional deathblows for GDD v0.7.5. Add to `AI_DISCLOSURE.md` when committed.

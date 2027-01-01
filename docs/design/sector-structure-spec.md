@@ -217,6 +217,8 @@ Calculation check, MVP fought skilled: 35.7 + 0.75 + 0.40 + 0.50 + 0.10 + 0.10 =
 - First-timer runs with Miyako fought land at about **60–61 min**, at the top of our 45–60 target. If a timed playtest goes over 60, shorten the S4 Lantern Span or the S2 course first; never cut the ending.
 - The picked skilled estimate still assumes the four counted base visits.
 
+**Current estimates, GDD v0.7.5 (PROPOSED):** after adding the Dog, Bear, Spider and Knight and making fodder deathblows optional, skilled / first-timer estimates are MVP **37.4 / 60.7** min with Miyako fought and **31.2 / 51.0** with Miyako picked; Target **37.5 / 60.7** and **31.3 / 51.0**. The table above is the earlier sector-structure baseline. Calculation: [fodder-roster-spec.md](fodder-roster-spec.md) §6.5. The added run time is fine (**DECIDED (coordinator), open to change if Peter objects**).
+
 ## 8. World coordination (summary; full list in the world brief)
 
 | Kit | Reused | Moved | Cut | New |
@@ -236,3 +238,5 @@ Closed by the coordinator at 4:36 PM, each **DECIDED (coordinator), open to chan
 - Lengths: keep the current lengths (§7).
 
 No sector-structure questions remain open here.
+
+- Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: added the GDD v0.7.5 run-time estimates. Add to AI_DISCLOSURE.md when committed.

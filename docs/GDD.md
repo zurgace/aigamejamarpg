@@ -1,13 +1,20 @@
-# [TITLE] — Game Design Document v0.7.4 (revised draft)
+# [TITLE] — Game Design Document v0.7.5 (revised draft)
 
 > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
 
+## Changelog v0.7.5 (Jan 1, 2027)
+
+- **Fodder deaths — DECIDED (Peter, 4:48 PM ET, and the coordinator):** every fodder robot, R-1–R-10 and all arsenal variants, dies at **0 HP** and breaks apart mechanically, with no gore. Peter: they are mobs, and requiring a deathblow on each one would be annoying. A deathblow on a broken robot is an optional bonus, with the cut unchanged at **0.40 s**; it gives the same scrap and **+15 mana**. Only bosses remain deathblow-only (§0, §2, §4.3, §6.2, §9.1; [fodder-roster-spec.md](fodder-roster-spec.md) §5).
+- **Coordinator calls, v0.7.5:** each of the following is **DECIDED (coordinator), open to change if Peter objects**. The Spider stays hallway-only and the jump-quest Spider is kept as a documented but disabled option; all four new robots are in MVP; the added run time is fine; the dimmer accent colours go to Elf as proposals (§9.1, §11). Related questions are closed in §15.
+- **Run time:** revised estimates, skilled / first-timer: MVP **37.4 / 60.7** min with Miyako fought and **31.2 / 51.0** with Miyako picked; Target **37.5 / 60.7** and **31.3 / 51.0** (§11). XP/scrap remains **1,129 / 842**. The previous version is backed up in `backup-v074/GDD.md`.
+- AI tools: **Grok Bot**.
+
 ## Changelog v0.7.4 (Jan 1, 2027)
 
-- **Fodder robots (requested by Peter; tuning PROPOSED):** added R-7 Dog, R-8 Bear, R-9 Spider and R-10 Knight in [fodder-roster-spec.md](fodder-roster-spec.md) and [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md), folded into §9.1, §9.2, §10.1 and [robot-arsenal-spec.md](robot-arsenal-spec.md). They replace existing hallway robots. These four die only to a deathblow (§4.3). XP/scrap remains **1,129 / 842**. Estimated run times increase slightly (§11).
+- **Fodder robots (requested by Peter; tuning PROPOSED):** added R-7 Dog, R-8 Bear, R-9 Spider and R-10 Knight in [fodder-roster-spec.md](fodder-roster-spec.md) and [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md), folded into §9.1, §9.2, §10.1 and [robot-arsenal-spec.md](robot-arsenal-spec.md). They replace existing hallway robots. These four die only to a deathblow (§4.3; superseded by v0.7.5). XP/scrap remains **1,129 / 842**. Estimated run times increase slightly (§11).
 - **Coordinator calls, v0.7.4, each **DECIDED (coordinator), open to change if Peter objects**:** printer P1 gives **+10 max mana**; printer P3 resets **posture to 0 per visit** and gives **+5% posture damage from signature moves** (§10.6); from level 7, a Reversed Tide that hits at least one enemy refunds **5 mana**, replacing the level-7 cooldown reduction (§4.4.1, §10.5); HUD colours are mana **#4F7CFF** and stamina **#FF9F1C** (§4.9). Their questions are closed in §15.
 - AI tools: **Grok Bot**.
 
@@ -222,6 +229,7 @@
 | 8-girl problem | **Modular boss framework with fixed slots.** Default Lian → Iris → Astra; the next girl in the picked girl's slot replaces her (§7). Estimated boss and main-cast cost before v0.6.1 additions: 25 person-days (MVP 18, previously). The shared final boss is the rivals' war engine, the Heptarch Engine. |
 | Giant-punch spectacle | **Owned by the Sector 3 slot (Crown Spire).** Whoever guards Sector 3 draws power from the spire's Titan Core, grows and throws the slow-mo giant punch. It happens for every pick, and the final boss repeats it. The core sits in her right gauntlet/bracer. |
 | Campaign direction | **Continuous descent:** Pairing Lounge → T0 tutorial lane → home-base printer room → Skybridge Causeway → Foundry Stacks (shortened in MVP) → inverted Crown Spire → the Bottom (Cradle Chamber). See §6.2. |
+| Fodder death | **0 HP.** Every fodder robot dies at 0 HP. A deathblow on a broken robot is an optional bonus. Only bosses are deathblow-only. |
 | Boss death | **Deathblow only.** A boss reaching 0 HP is forced into a posture break with a deathblow prompt that does not expire. |
 | Powerhouse boss | Rebuilt as an original **industrial forge-brawler** archetype. No resemblance to any real person or existing character, and no borrowed quotes. |
 | Pacing | **~54.5 min** first-run target (range 45–60). Fast, skilled run ≈ 35 min, still above the 30-min floor. |
@@ -247,7 +255,7 @@ You wake up in a matchmaking lounge at the top of a shattered future-tech megast
 ```
 EXPLORE (traversal lane: starter jump and dash; later stolen traversal)
    ↓
-FIGHT robot-girl squads (parry → posture break → deathblow)
+FIGHT robot-girl squads (parry → reduce HP to 0; optional deathblow on a broken robot)
    ↓
 COLLECT scrap + HP/Focus refills (astral left hand pulls scrap from defeated robots)
    ↓
@@ -262,7 +270,7 @@ NEXT SECTOR ... → FINAL BOSS → RESCUE → MASK-SLIP ENDING
 
 **Moment-to-moment goals**
 - Traversal: keep momentum, reach the next platform, grab optional scrap caches off the main line.
-- Combat: read telegraphs, parry instead of dodging when safe, break posture, deathblow.
+- Combat: read telegraphs, parry instead of dodging when safe, reduce fodder robots to 0 HP, and use deathblows to kill bosses.
 - Progression: gain levels from collected scrap and refine stolen abilities before the next boss.
 
 **Session structure:** linear sectors connected by traversal lanes. **v0.7.2 — DECIDED (Peter, 4:19 PM):** each sector runs **hallway map → rest checkpoint → hallway map → jump-quest map → printer + boss**; robots fight only in the hallways. Each sector ends at a boss gate with a printer checkpoint just before it. Death respawns at the last checkpoint (printer, rest checkpoint, jump-quest start or sector start) with scrap kept; deaths during a boss fight respawn at the boss gate checkpoint (§4.3).
@@ -433,7 +441,7 @@ Rebinding in settings (target tier).
 | Aerial plunge — Drop Anchor | Heavy in air, on press | 0.20 | until land | 0.30 | 22 | 25 | Small shockwave on landing |
 | Backcurrent riposte | Light within 0.60 s after a perfect parry | 0.08 | 0.08 | 0.24 | 18 | 22 | Level 6; additional to the parry posture damage |
 | Dash strike | Dash + Light | 0.06 | 0.10 | 0.25 | 12 | 10 | Gap closer, 4 m |
-| Deathblow | Interact near broken enemy | Impact at 0.40 s | — | 0.9 total | Kills squad robots; removes the boss's current health segment | — | Invulnerable during animation; the only way to kill a boss |
+| Deathblow | Interact near broken enemy | Impact at 0.40 s | — | 0.9 total | Optional bonus kill on a broken squad robot; removes the boss's current health segment | — | Invulnerable during animation; the only way to kill a boss |
 
 - **Unlock gating (v0.6.1):** only Light 1–3 and the uncharged Heavy in the table above are starter attacks; deathblow remains available. Dash strike unlocks at level 2, Closing Current at level 3, Anvil Rise at level 4, aerial light and aerial plunge at level 5 after double jump, and Backcurrent at level 6 (§10.5). See §4.7 for the complete starter kit.
 - Combo input buffer: **0.20 s**. Attacks can be cancelled into dash or parry after the active frames.
@@ -473,7 +481,7 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 | Max posture | 100 | 30–90 by type | Per sector (see §8) |
 | Gain posture from | Being hit, guarding, normal parry | Being hit, being parried, being deflected | Same |
 | Recovery | 15/s after 1.5 s without gaining posture; ×2 while not in combat | 8/s after 2 s | 6/s after 3 s; ×0.5 while current segment HP is below 30%; no recovery while broken |
-| Break result | **Staggered** 1.2 s, cannot act; next hit that deals HP damage gets +25% damage | **Broken** 3.0 s, open to deathblow | **Broken**, open to deathblow (see below) |
+| Break result | **Staggered** 1.2 s, cannot act; next hit that deals HP damage gets +25% damage | **Broken** 3.0 s, open to optional deathblow or further damage | **Broken**, open to deathblow (see below) |
 | After break | Posture resets to 0 at the end of the 1.2 s stagger | — | See below |
 
 **Player posture break:** the hit that causes the break deals its own HP damage normally (0 if guarded or parried). The +25% applies to the following hit that deals HP damage and is consumed by that hit. A perfect or normal parry does not consume it. If unused, vulnerability expires **2.0 s after the stagger ends**. During stagger, ignore further posture gain and clear buffered actions. At the end of the 1.2 s stagger, posture resets to **0**. These timers use scaled gameplay time.
@@ -494,7 +502,9 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 - **Prompt and range:** normal deathblows require the player to be within 2.2 m (in Titan Phases 2–3, measured to the gauntlet core; §8.3). For a forced break, pressing Deathblow within 6.0 m dashes the hero to the boss in **0.12 s**, reading `deathblowApproachTime` from [`player-controller-tuning.md`](design/player-controller-tuning.md) §7.4, which owns player movement values; beyond that, an on-screen marker points to her. Only a fresh Deathblow press triggers it.
 - Every deathblow is stylized: a flash, a cut through armor or a core lock, sparks and a shutdown. No gore.
 
-**Robots:** existing squad robots R-1–R-6 can be shut down either by HP reaching 0 or by a deathblow while broken. **R-7 Dog, R-8 Bear, R-9 Spider and R-10 Knight die only to a deathblow:** at 0 HP they enter a forced break that never times out ([fodder-roster-spec.md](fodder-roster-spec.md) §5).
+**Robots — DECIDED (Peter, 4:48 PM ET, and the coordinator):** **every fodder robot dies immediately at 0 HP**, including R-1–R-6 Striker, Lancer, Gunner, Bulwark, Drone and Captain, all arsenal variants, and R-7–R-10 Dog, Bear, Spider and Knight. It breaks apart into mechanical plates, grey metal chips and warm-white sparks, with no gore. Fodder robots never enter a forced break.
+
+A **bonus deathblow** is optional while a fodder robot is in its 3.0 s posture break. The cut remains at **0.40 s** and the whole deathblow at **0.90 s**; it has the existing hit-stop and camera shake plus a larger spark burst. Both kills give the same scrap. A fodder deathblow gives **+15 mana**; death at 0 HP gives no direct mana. There is no bonus scrap ([fodder-roster-spec.md](fodder-roster-spec.md) §5; [resources-spec.md](resources-spec.md) §1.3). **Only bosses are deathblow-only.**
 
 **Player death:** HP 0. Show the death screen in §4.8. Respawn at last checkpoint. Boss retries restart at the boss gate; the boss resets fully (every segment at full HP, posture 0) and keeps the same girl assignment.
 
@@ -509,7 +519,7 @@ Mana replaces Focus as the resource for special moves. Full spec: [resources-spe
 
 - **Max mana:** **100** at level 1, **+5 per level**, **145** at level 10.
 - **Costs:** Reversed Tide **15**, with a **2.0 s** cooldown at every level (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM; was 4.0 s, 3.0 s from level 7). Mana is the main gate. The level-7 reduction is removed; replacement (**DECIDED (coordinator), open to change if Peter objects**): a Reversed Tide that hits at least one enemy refunds **5 mana**. Signature moves use bands: **light 15**, **medium 25**, **heavy 35**; per-move costs live in [signature-moves-spec.md](signature-moves-spec.md) §4: Command Sweep 25, Wheelstep Rhythm 25, Pocket Astrolabe 25, Foldstep Draw 25, Second Step 25, Foundry Piston 35, Catchline Draw 15, Field Prism 35, Lantern Exchange 35 (PROPOSED). Level-up moves cost no mana.
-- **Gains:** **+6** per perfect parry, **+15** per deathblow. Full at rest checkpoints, printers, respawn and Retry.
+- **Gains:** **+6** per perfect parry, **+15** per deathblow (fodder robot or boss segment). A fodder robot killed at 0 HP gives no direct mana. Full at rest checkpoints, printers, respawn and Retry.
 - Not enough mana: the move does not start and no cooldown starts.
 - Focus stays in saves for compatibility but is hidden and not spent.
 
@@ -986,7 +996,7 @@ An **80 m** greybox lane on the 2 m module. Local origin is the entrance centre;
 | 60–72 | 12 m gap with a **4 m** stepping platform at Z 64–68 | Two **4 m** single jumps. The former wall is decorative; wall run is locked | |
 | 72–80 | 8 × 8 m landing deck, **4 m** wide exit at (0, 0, 80) | Walk into the exit to load the home-base printer room | 45 s for Z 48–80 |
 
-- **Training Striker:** reuse R-1, which avoids building the stretch R-5 Drone. It first repeats its basic white `#FFFFFF` slash until the player parries once. Then it repeats the red `#E0402F` low sweep (§9.1) until the player dodges once; the tutorial is the only exception to that move's "S2 onward" rule. During these two lessons it loses no HP or posture. Afterward it fights normally, and the player finishes it with a posture break and deathblow. Prompts: "White: parry" and "Red: dodge".
+- **Training Striker:** reuse R-1, which avoids building the stretch R-5 Drone. It first repeats its basic white `#FFFFFF` slash until the player parries once. Then it repeats the red `#E0402F` low sweep (§9.1) until the player dodges once; the tutorial is the only exception to that move's "S2 onward" rule. During these two lessons it loses no HP or posture. Afterward it fights normally and dies at 0 HP. If the player breaks its posture, show the optional deathblow prompt and explain that a deathblow is required to kill bosses. If the training Striker dies without one, show the same short explanation at the home base before the first boss (**PROPOSED**). Prompts: "White: parry" and "Red: dodge".
 - The training Striker drops no scrap; the home-base cache gives the first 30 XP/scrap (§10.1). Show the light string, heavy, Reversed Tide and dodge prompts during or after this lesson.
 - Checkpoint at the start and at **(0, 0, 34)** before combat. Use normal fall recovery.
 - **v0.6.1:** no wall run or double jump is available in T0, the home base or Sector 1, in any build. Use the stepping platform in every build.
@@ -1092,7 +1102,7 @@ Source: Peter's roster list, relayed Jan 1, 2027. The styles are locked. **Every
 ### 6.5 Miyako (G9), stretch Sector 4 boss and ninth pick — resolved (v0.6.9)
 
 - **Status — decided by Peter, relayed by coordinator, Jan 1, 2027, 1:37 PM ET:** Miyako is **added** and **pickable**. She is the boss of **stretch Sector 4, the Lantern Ward**, placed after the Sector 3 post-boss printer and before the drop shaft to the Bottom (§7.2, §8.5). She stays **out of MVP** and is built after Target. Full spec: [sector4-miyako-stretch-spec.md](sector4-miyako-stretch-spec.md) (APPROVED).
-- **Stats:** **3 × 340 HP**, posture **120 / 150 / 160**. Deathblow-only kill. Reward **120 XP/scrap** and **Lantern Exchange**.
+- **Stats:** **3 × 340 HP**, posture **120 / 150 / 160**. Boss death: deathblow only. Reward **120 XP/scrap** and **Lantern Exchange**.
 - **Kit (PROPOSED numbers):**
   - **Red curse bolts:** unparryable projectiles, 8 HP damage. Each hit applies **1 curse stack**. Maximum **3 stacks**. Stacks last **10 s**, refreshed by each new stack.
   - **Curse effect:** while the player has at least 1 stack, each of her **completed heals** damages the player for **6 HP per stack** (up to 18). A heal she does not complete deals nothing.
@@ -1670,7 +1680,7 @@ Requested by Peter on Jan 1, 2027. Full frame data, squad placements, VFX/SFX, a
 
 #### Fodder robots (v0.7.4, PROPOSED tuning)
 
-Peter requested four new non-human fodder robots. Full movesets, timings, counters, deathblows, camera framing, colours and animation clips: [fodder-roster-spec.md](fodder-roster-spec.md). Build order and tests: [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md). They use the existing attack tokens and white **#FFFFFF** (≥0.33 s) and red **#E0402F** (≥0.80 s) telegraphs. All four are introduced in hallway squads before the end of Sector 3. The Spider also stays in hallways by default. Placeholder models are in `Assets/_Game/Art/Characters/Placeholders/Fodder/`; the Bear and Spider rigs need cleanup before animation. Dim the Knight's visor and chest core and the Bear's and Dog's eyes, which are currently too close to astral cyan #00F0FF. Elf owns final art.
+Peter requested four new non-human fodder robots. Full movesets, timings, counters, deathblows, camera framing, colours and animation clips: [fodder-roster-spec.md](fodder-roster-spec.md). Build order and tests: [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md). They use the existing attack tokens and white **#FFFFFF** (≥0.33 s) and red **#E0402F** (≥0.80 s) telegraphs. All four are introduced in hallway squads before the end of Sector 3. All four are in MVP (**DECIDED (coordinator), open to change if Peter objects**). The Spider stays in hallways, and the jump-quest Spider is a documented but disabled option (**DECIDED (coordinator), open to change if Peter objects**). All four die at 0 HP like other fodder robots (§4.3). Placeholder models are in `Assets/_Game/Art/Characters/Placeholders/Fodder/`; the Bear and Spider rigs need cleanup before animation. Dimmer accent colours for the Knight's visor and chest core and the Bear's and Dog's eyes go to Elf as proposals, because the current colours are too close to astral cyan #00F0FF (**DECIDED (coordinator), open to change if Peter objects**). Elf owns final art.
 
 **Robot visor base colors (proposed)**
 
@@ -2039,7 +2049,7 @@ Full spec: [home-base-spec.md](home-base-spec.md). Structure **decided by Peter,
 - Added time when Miyako is fought: rest stops 5 × 0.15 / 0.25 = +0.75 / +1.25; S2 jump quest +0.40 / +0.70; S4 Lantern Span +0.50 / +0.80; S1 reorder +0.10 / +0.15; S3 halls +0.10 / +0.15; resources +0.00 / +0.10. Total **+1.85 / +3.15**. When Miyako is picked: 4 rest stops +0.60 / +1.00, no S4, total **+1.20 / +2.10**. PROPOSED estimates.
 - Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** All four estimates clear it. The 30+ minute floor and 45–60 minute target are our own. First-timer runs with Miyako fought sit at about 60–61 min, at the top of our target.
 - XP/scrap unchanged: **1,129** fought, **842** picked.
-- **Fodder robots (v0.7.4, PROPOSED estimates):** after the substitutions in [fodder-roster-spec.md](fodder-roster-spec.md) §6.5, skilled / first-timer estimates are MVP **38.0 / 61.6** min with Miyako fought and **31.7 / 51.7** with Miyako picked; Target **37.9 / 61.4** and **31.6 / 51.5**. First-timer runs with Miyako fought are slightly above our own 45–60 target.
+- **Fodder robots (v0.7.5, PROPOSED estimates):** with the substitutions and savings from making fodder deathblows optional ([fodder-roster-spec.md](fodder-roster-spec.md) §6.5), skilled / first-timer estimates are MVP **37.4 / 60.7** min with Miyako fought and **31.2 / 51.0** with Miyako picked; Target **37.5 / 60.7** and **31.3 / 51.0**. First-timer runs with Miyako fought remain slightly above our own 45–60 target. The added run time is fine (**DECIDED (coordinator), open to change if Peter objects**).
 
 **Full flow for MVP and Target:** Title → Pairing Lounge (pick 1 of 9) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway → Sector 2 Foundry Stacks (shortened in MVP) → Sector 3 Crown Spire → final approach → Heptarch Engine → ending. **With stretch Sector 4 (v0.6.9):** Sector 3 Crown Spire → Sector 3 post-boss printer → **Sector 4 Lantern Ward** → drop shaft to the Bottom → final approach. Sector 4 is skipped when Miyako is picked. Segments 1, 2 and 2a are the **intro segment, 7 min** in total (§6.2.1).
 
@@ -2048,7 +2058,7 @@ First-run estimates include learning, deaths and retries. **Every pick and its f
 | # | Segment | Content | Minutes |
 |---|---|---|---|
 | 1 | Pairing Lounge intro | Title, hero setup, arrival (4 s), pick 1 of 9, sweet scene (5 s), kidnapping by the other seven, or by all eight when Miyako is picked (26 s in both builds) | 3 |
-| 2 | T0 tutorial lane | Run, single jump, air dash, 1 training Striker (white parry, red dodge, posture, deathblow), quick draw | 3 |
+| 2 | T0 tutorial lane | Run, single jump, air dash, 1 training Striker (white parry, red dodge, posture, optional deathblow), quick draw | 3 |
 | 2a | Home-base printer room | Collect 30 XP/scrap, inspect printer and resin caster, lift down to Sector 1 | 1 |
 | 3 | Sector 1 traversal | Skybridge lane, single jumps and air dashes, 1 optional cache | 2.5 |
 | 4 | Sector 1 squads | 2–3 squads | 2.5 |
@@ -2225,7 +2235,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 - **Per-girl boss implementation (PROPOSED, v0.6.6):**
   - **Kaede:** add **`KaedeArchetype.asset`** by copying `DuelistArchetype.asset` without changing Lian's data. Update both `GreyboxArenaBootstrap.LoadBossArchetype()` and the main spawner, and make `DuelistContentFactory` produce the same data. Add a **Teleport** state: 0.30–0.40 s warning → 0.25 s transit → attack startup. Events: **`OnKaedeTeleport(bossId, state, isRear, from, to)`**, **`OnKaedeSheathed(bossId, moveId, hitIndex)`** and **`OnKaedeBanter(girlId, hookId, subtitle)`**.
   - **Mireille:** add **`Assets/_Game/Resources/Boss/MireilleArchetype.asset`** and `MireilleEchoController`. Add states **EchoWait** (after the final original hit, wait for its last echo, then Recovery) and **CounterStance** (player hit → 0.40 s white counter M5c; 1.20 s expiry → 0.80 s Recovery). `echoDelayFrames = 24`, `stanceFrames = 72`, `counterStartupFrames = 24`. Events: **`OnMireilleEcho(bossId, sourceAttackId, echoAttackId, state)`** with Created, Active, Ended, Cancelled; **`OnMireilleStance(bossId, state)`** with Started, Triggered, Expired, Cancelled; and **`OnMireilleBanter(girlId, hookId, subtitle)`** ([`boss-slot1-mireille.md`](boss-slot1-mireille.md) §10).
-- **State and animation:** a C# state machine per fighter (Intro, Idle, Approach, Telegraph, Attack, Recovery, Broken, ForcedBroken, Deathblow, PhaseTransition, Shutdown) drives **Animator** states. Use Animator Controller sub-state machines for attack combos, and open/close hitboxes through Animation Events or the move data. Only the final-segment deathblow state may transition a boss to Shutdown. Store the saved run lineup separately from checkpoint combat state.
+- **State and animation:** a C# state machine per fighter (Intro, Idle, Approach, Telegraph, Attack, Recovery, Broken, ForcedBroken, Deathblow, PhaseTransition, Shutdown) drives **Animator** states. Use Animator Controller sub-state machines for attack combos, and open/close hitboxes through Animation Events or the move data. Only the final-segment deathblow state may transition a boss to Shutdown. Fodder robots transition to Shutdown at 0 HP or through an optional deathblow. Store the saved run lineup separately from checkpoint combat state.
 - **Contact resolution:** the player-side `ParryResolver` emits the single `OnParryResolved` event defined in §4.2. Bosses and enemies subscribe for recoil and posture; audio and VFX subscribe only to that event for defensive contacts.
 - **Player attacks (v0.5.3):** `OnPlayerAttackResolved(result: Hit|Blocked|Armored, target, attackId)` fires once per player hit that connects with a boss or enemy. Audio plays the clean hit for `Hit`, `enemy_block` for `Blocked`, and the armor clank for `Armored`.
 - **Enemy attack timing (v0.5.3):** `OnEnemyAttackStarted(enemyId, attackId, telegraphColor)` fires on startup frame 0, the same frame the enemy enters its Attack state, for the tell sound and the white or red telegraph. `OnEnemyAttackActive(enemyId, attackId)` fires on the first active frame, for the swing whoosh. Bosses use the same pair with `bossId`.
@@ -2464,6 +2474,13 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 6. Reversed Tide: cooldown 2.0 s, mana 15; level-7 reduction removed.
 7. Printers refill HP too, along with mana and stamina.
 
+**v0.7.4 fodder questions — closed in v0.7.5:**
+1. **Closed:** every fodder robot dies at 0 HP; fodder deathblows are optional bonuses. Only bosses are deathblow-only (§4.3). **DECIDED (Peter, 4:48 PM ET, and the coordinator).**
+2. **Closed:** the Spider stays hallway-only; the jump-quest Spider remains documented but disabled. **DECIDED (coordinator), open to change if Peter objects.**
+3. **Closed:** all four new robots are in MVP. **DECIDED (coordinator), open to change if Peter objects.**
+4. **Closed:** the added run time is fine (§11). **DECIDED (coordinator), open to change if Peter objects.**
+5. **Closed as a routing question:** the dimmer accent colours go to Elf as proposals (§9.1); Elf owns the final art. **DECIDED (coordinator), open to change if Peter objects.**
+
 **v0.7.3 questions — closed by the coordinator in v0.7.4, each **DECIDED (coordinator), open to change if Peter objects**:**
 1. **Closed:** level 7 replacement is a 5 mana refund when a Reversed Tide hits at least one enemy (§10.5).
 2. **Closed:** printer P1 gives +10 max mana; P3 resets posture per visit and gives +5% posture damage from signature moves (§10.6).
@@ -2527,3 +2544,4 @@ Add these entries to `AI_DISCLOSURE.md` when the doc is committed.
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.7.0 gameplay camera section, camera spec and Synthwave world-style note, based on a read-only check of commit 556f613 and the style choice in d78093a | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | Hero home base spec and GDD patch: scrap wallet, base link, growth and trophies, printer and resin caster tiers, based on a read-only check of commit 71fb5d9 | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.7.4 fodder robot roster, Unity brief and coordinator decision updates, based on a read-only check of commit f716ecc | Jan 1, 2027 (America/New_York) |
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.7.5 fodder deaths at 0 HP, optional deathblows, coordinator decisions and revised run times, based on a read-only check of commit 86fc257 | Jan 1, 2027 (America/New_York) |

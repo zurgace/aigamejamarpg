@@ -1,7 +1,7 @@
 # Fodder robot roster — Dog, Bear, Spider and Knight — PROPOSED tuning
 
-> **Status:** Peter requested four new non-human fodder robots for the hallways. **All new tuning, behaviour, squad placements, colours and animation priorities are PROPOSED.** Deathblow-only killing follows this roster's requirements.
-> **Baseline:** `zurgace/aigamejamarpg`, `claude-mode` at **`f716ecc`**, read only. Code paths are relative to `Assets/_Game/Scripts/`.
+> **Status:** Peter requested four new non-human fodder robots for the hallways. **All new tuning, behaviour, squad placements, colours and animation priorities are PROPOSED** unless marked decided. **DECIDED (Peter, 4:48 PM ET, and the coordinator):** every fodder robot dies at 0 HP; its deathblow is an optional bonus. Only bosses are deathblow-only.
+> **Baseline:** `zurgace/aigamejamarpg`, `claude-mode` at **`f716ecc`**, read only. Death-handling code was rechecked at **`86fc257`**. Code paths are relative to `Assets/_Game/Scripts/`.
 > **Assets:** all four placeholders are already present in `Assets/_Game/Art/Characters/Placeholders/Fodder/`. Each folder's README ends with "Not wired into any scene." The GLB copies contain no animation clips.
 > **Content:** original archetypes, livestream-safe, no gore. The Knight is a fully armoured adult male robot with a closed helmet. Nothing comes from `zurgace/placeholder-mmo`. Elf owns final art.
 > **Companions:** [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md), [robot-arsenal-spec.md](robot-arsenal-spec.md).
@@ -42,7 +42,7 @@ Keep every rule in [robot-arsenal-spec.md](robot-arsenal-spec.md) §5.
 2. Classify by move. Every melee attack here uses one normal token. The Spider's **Filament bolt** atomically takes a normal token **and the single scene-wide ranged token**.
 3. Every red attack atomically takes a normal token and the **single red slot**, which is already scene-wide (`Enemies/SquadDirector.cs:21-31`). If either is unavailable, choose another valid move or wait. Never fire a red move on a plain token.
 4. Choose a valid move by distance, cooldown, line of sight and token availability **before** acquiring tokens. Prefer the eligible robot that waited longest. At most one token holder may be outside the camera view; use `camera-spec.md` §2.4 to show or delay the attack.
-5. Hold tokens through startup, active frames, chained hits and recovery, and for the Filament bolt until its hostile projectile ends. Release immediately on interruption, break, deathblow or reset. Release is idempotent.
+5. Hold tokens through startup, active frames, chained hits and recovery, and for the Filament bolt until its hostile projectile ends. Release immediately on interruption, break, death at 0 HP, deathblow or reset. Release is idempotent.
 6. **First appearance:** the new robot gets the next token and makes its opening white attack alone. Other robots may finish attacks already in progress; then hold further tokens until the new robot's opening attack and its effects end. Show a non-blocking hint. Only one previously unseen threat enters per wave.
 7. No robot uses two red moves in a row. A move that is not valid does not acquire a token. Dog flanking and Spider climbing or harmless descent are token-free because they cannot damage the player.
 8. Player death, squad reset, squad clear and boss intro clear all tokens and hostile effects.
@@ -93,7 +93,7 @@ The current director counts total attackers per squad (`Enemies/SquadDirector.cs
 
 ### 3.3 Spider — wall and ceiling harasser
 
-Default placement is **hallway walls and ceilings**, because Peter decided that robots fight only in the hallways ([sector-structure-spec.md](sector-structure-spec.md) §1, rule 2). See §4 for the disabled jump-quest option.
+Placement is **hallway walls and ceilings**, because Peter decided that robots fight only in the hallways ([sector-structure-spec.md](sector-structure-spec.md) §1, rule 2). See §4 for the disabled jump-quest option.
 
 - Spawn at an authored hallway anchor: a wall point **2.4–3.2 m** above the floor, or a ceiling point no higher than **3.6 m**. World adds two anchors per Spider deck, both visible from the entrance. If there is no valid anchor, the Spider fights entirely on the floor.
 - **Cycle:** one Filament bolt from the perch → either **Drop** or a harmless descent → stay on the floor for at least **120f (2.0 s)** and until it has completed one **Foreleg stab**, or until **240f (4.0 s)** have passed → climb back over **45f**, harmless throughout. Repeat.
@@ -136,11 +136,11 @@ Default placement is **hallway walls and ceilings**, because Peter decided that 
 
 **Counter:** parry the cuts or Shield bash to open the guard, use Heavy to break the guard, or dash to its side. A perfect parry of the second cut adds 27 posture. Mashing light attacks into the raised shield is slow but still adds a little posture.
 
-## 4. Spider and jump-quest safety (PROPOSED)
+## 4. Spider and jump-quest safety
 
-**Default: no Spider, or any other new robot, spawns in jump quests, rest rooms, printer rooms or post-boss routes.** This preserves Peter's hallway-only combat rule.
+**DECIDED (coordinator), open to change if Peter objects:** the Spider stays **hallway-only**. No Spider, or any other new robot, spawns in jump quests, rest rooms, printer rooms or post-boss routes. This preserves Peter's hallway-only combat rule.
 
-An optional variant is specified below but **disabled by default**. Enable it only if Peter approves an exception:
+The following **disabled** option is kept as documentation only. **Do not build or enable it** unless Peter changes this decision.
 
 - Place at most **one** Spider in the whole run on an optional side branch: the **S3-D** optional cache branch in the Sector 3 spiral descent, or **S4-O1** beside L1 in Sector 4. Use only one of these two sites. It replaces no required enemy and drops **0 scrap**, so neither total changes.
 - It fights only while the player is standing inside the clearly bounded optional zone. The zone must be at least **6 m** from every required takeoff, landing pad and wall-run lane.
@@ -153,34 +153,56 @@ An optional variant is specified below but **disabled by default**. Enable it on
 
 **Stamina soft-lock guard** ([resources-spec.md](resources-spec.md) §3): entering a jump quest, standing on a landing pad for 0.25 s, fall recovery, death and Retry all refill stamina as already specified. A required traversal move is never refused for low stamina. No Spider attack drains or blocks any of these. Avoiding a Spider never requires an air dash, double jump or wall run; the free ground dodge is sufficient. Each required chain still costs at most 60 stamina.
 
-## 5. Breaks and deathblows (PROPOSED)
+## 5. Breaks and deaths
 
-**Every kill of these four robots requires a deathblow.** Direct damage, reflected projectiles, signature moves, hazards and falls reduce HP only.
+**DECIDED (Peter, 4:48 PM ET, and the coordinator):** every fodder robot dies at **0 HP**. This covers R-1–R-6, including Striker, Gunner, Lancer and all their arsenal variants, and R-7–R-10 Dog, Bear, Spider and Knight. A deathblow on a broken fodder robot is an **optional bonus** that kills it faster and looks flashier. Only **bosses** are deathblow-only: a boss at 0 HP still enters a forced break that never times out. Presentation details and the Bear's range below are **PROPOSED**.
 
 | State | Behaviour |
 |---|---|
-| Posture break | Fill posture → cancel attack and telegraph, release all tokens, destroy its hostile projectiles. Broken for **3.0 s**. Prompt appears. If unused, it recovers, resets posture to 0 and returns to waiting |
-| HP reaches 0 | Clamp HP at 0 and enter a **forced break** immediately. Cancel everything as above. The forced break **never times out**. Further damage is ignored. If HP reaches 0 during a normal break, upgrade it to a forced break |
-| Deathblow | Fresh **E / RB** press. Player and target are invulnerable and locked for **0.90 s**. Kill exactly once at **0.40 s**, on `OnDeathblowImpact`, and credit scrap once through the existing slot ID. Pause the break timer while the deathblow plays |
+| Posture break | Fill posture while HP remains above 0 → cancel attack and telegraph, release all tokens, destroy its hostile projectiles. Broken for **3.0 s**. Optional prompt: **"E / RB: optional deathblow (+15 mana)"**. The player may keep attacking normally. If the robot survives the window, it recovers, resets posture to 0 and returns to waiting |
+| HP reaches 0 | Die immediately on the same frame, including during a posture break. Any source of HP damage counts: basic attacks, signature moves, reflected projectiles or hazards. No forced break and no deathblow prompt. Cancel attacks and telegraphs, release tokens, destroy its hostile projectiles, disable combat colliders and count it as defeated at once |
+| Bonus deathblow | Fresh **E / RB** press while the robot is broken. Player and target are invulnerable and locked for **0.90 s**. The existing cut kills it at **0.40 s (frame 24)**, on `OnDeathblowImpact`. Pause the break timer while the deathblow plays. The rest of the 0.90 s is follow-through and recovery |
 
-| Robot | Normal / forced range | Hero stand distance | Broken pose and deathblow |
+### 5.1 0-HP death (PROPOSED presentation)
+The robot's lights go dark, its outer armour plates pop apart, and its joints fold as the body collapses. Use a small burst of grey metal chips **#55585C** and brief warm-white sparks **#FFF1D6**, with a short mechanical clatter. The player keeps control; there is no camera cut or extra hit-stop beyond the normal hit. A reflected shot that kills a perched Spider also kills it immediately: its visual parts fall harmlessly and cannot damage anyone.
+
+- **Striker, Gunner, Lancer, Bulwark and Captain:** chest and shoulder plates separate, the weapon powers down, and the robot kneels or folds onto the floor.
+- **Drone:** rotor housings separate and it drops to the floor.
+- **Dog:** head plate and back plates pop off; leg servos fold.
+- **Bear:** back plates separate and the body settles flat.
+- **Spider:** dorsal shell splits and its legs fold inward.
+- **Knight:** shield and sword drop, chest plate separates, and the armoured body kneels and powers down. He remains a closed mechanical suit.
+
+Debris has no blocking collision and fades out **2.0 s** after death. No blood, fluids, organic parts or dismemberment of flesh. Waves and barriers proceed as soon as the squad is defeated.
+
+### 5.2 Bonus deathblow
+| Robot | Deathblow range | Hero stand distance | Broken pose and deathblow |
 |---|---|---|---|
-| **Dog** | 2.2 m / 6.0 m | 1.1 m | Front legs buckle; it lowers onto its chest. Hero makes a low downward cut through the neck latch. Head plate and back plates pop apart; leg servos fold. Small grey metal pieces |
-| **Bear** | 2.8 m / 6.0 m | 1.6 m | Collapses forward; back plates hinge open to expose a central latch. Hero cuts the back latch. Back plates separate and slide off; the body settles flat |
-| **Spider** | 2.2 m / 6.0 m | 1.2 m | On a wall or ceiling, fall harmlessly within **20f** to a safe floor point below or the nearest safe floor point. No damage on landing. Start the normal 3.0 s break window when it lands; the prompt appears only then. Legs fold inward; hero cuts the dorsal shell latch. The shell splits and the legs fold completely |
-| **Knight** | 2.2 m / 6.0 m | 1.2 m | Drops to one knee; shield arm hangs down. Reuse the standard hero deathblow through the chest armour latch. Shield drops flat, chest plate separates, and the Knight shuts down kneeling |
+| **R-1–R-6** | 2.2 m | Existing | Existing broken pose and standard hero deathblow |
+| **Dog** | 2.2 m | 1.1 m | Front legs buckle; it lowers onto its chest. Hero makes a low downward cut through the neck latch. Head plate and back plates pop apart; leg servos fold |
+| **Bear** | 2.8 m | 1.6 m | Collapses forward; back plates hinge open to expose a central latch. Hero cuts the back latch. Back plates separate and slide off; the body settles flat |
+| **Spider** | 2.2 m | 1.2 m | On a wall or ceiling, fall harmlessly within **20f** to a safe floor point below or the nearest safe floor point. No damage on landing. Start the normal 3.0 s break window when it lands; the prompt appears only then. Legs fold inward; hero cuts the dorsal shell latch. The shell splits and the legs fold completely |
+| **Knight** | 2.2 m | 1.2 m | Drops to one knee; shield arm hangs down. Reuse the standard hero deathblow through the chest armour latch. Shield drops flat, chest plate separates, and the Knight shuts down kneeling |
 
-- Measure range horizontally to a floor-level anchor under the body centre, with maximum vertical difference 2.0 m. The Bear's wider range and stand distance account for its body. Forced breaks within 6.0 m use the existing 0.12 s approach; beyond 6.0 m, show the marker.
+- Measure range horizontally to a floor-level anchor under the body centre, with maximum vertical difference 2.0 m. Use the existing 0.12 s approach. Fodder robots do not get the bosses' 6.0 m forced-break range.
 - For the Bear, the hero approaches from the **side or rear** if possible; otherwise use the nearest safe side. The hero stays outside walls and edges.
-- Other squad robots may continue their existing attacks; the player is invulnerable during the deathblow. A broken robot does not count as defeated until the deathblow, so waves and barriers wait for it.
-- Use the existing grey metal chips and brief warm-white sparks for break debris. Remove or fade debris after **2.0 s**. No fluids, organic parts or dismemberment of flesh. Collect scrap with the existing astral-hand intake; do not use the boss gear-tear.
-- Keep the existing mana gains: **+6** per perfect parry and **+15** per deathblow (`resources-spec.md` §1.3). These robots do not drain mana or stamina.
+- At the 0.40 s cut, use the existing **0.12 s hit-stop**, camera shake and deathblow sting, with a **larger** burst of warm-white sparks and metal plates flying farther than in a normal death. No gore.
+- Other squad robots may continue their existing attacks; the player is invulnerable during the deathblow. A broken robot that is still alive does not count as defeated.
 
-**Existing discrepancy:** GDD v0.7.3 §4.3 says regular squad robots also shut down when HP reaches 0, and `Enemies/SquadRobot.cs:232-265` does that now. This spec applies deathblow-only kills to R-7–R-10. Existing R-1–R-6 behaviour is unchanged until Peter decides whether to migrate them (§11).
+### 5.3 Rewards
+| Kill | XP / scrap | Mana |
+|---|---:|---:|
+| Fodder robot reaches 0 HP | Its normal drop | **0** directly |
+| Bonus deathblow on any fodder robot (R-1–R-10) | Its normal drop; **no extra scrap** | **+15**, as in [resources-spec.md](resources-spec.md) §1.3 |
+| Boss segment deathblow | Existing boss rewards | **+15**, unchanged |
+
+**Yes, a fodder deathblow grants +15 mana**, once, at the 0.40 s cut, capped at max mana. Perfect parries still give **+6**. Both fodder kills roll the existing ~25% refill drop once. There is no bonus scrap, so XP/scrap remains **1,129 / 842**. Collect scrap with the existing astral-hand intake; do not use the boss gear-tear. These robots do not drain mana or stamina.
+
+Each robot dies and pays out exactly once through its existing slot ID. If normal damage kills a broken robot before a deathblow starts, remove the prompt. Once a deathblow starts, ignore other damage to that target until the deathblow ends. If a deathblow is interrupted before its cut, it grants no deathblow mana. Resetting or unloading a squad destroys remaining robots without awarding scrap.
 
 ## 6. Placement, XP and time (PROPOSED)
 
-Keep T0 and all of Sector 1 unchanged, preserving the white, red and Lancer teaching fights. Introduce every new robot **before the end of Sector 3**, so a player who picks Miyako and skips Sector 4 still meets all four. All new robots are proposed for both MVP and Target; if production must cut them, each slot falls back to its original robot.
+Keep T0 and all of Sector 1 unchanged, preserving the white, red and Lancer teaching fights. Introduce every new robot **before the end of Sector 3**, so a player who picks Miyako and skips Sector 4 still meets all four. All four new robots are **in MVP**, and in Target: **DECIDED (coordinator), open to change if Peter objects**. If one is unavailable, each slot falls back to its original robot.
 
 Each substitution keeps the existing squad ID, `slotId`, wave trigger, spawn position and wave sizes in both builds. The squad count and robot count do not change. At most one Bear, one Spider and one Knight appear in any squad.
 ### 6.1 Squad compositions
@@ -246,22 +268,25 @@ Show each hint only once per run, as a non-blocking message.
 - All other clear bonuses stay unchanged. Every squad therefore gives the same XP/scrap as before.
 - **Totals remain 1,129 when Miyako is fought and 842 when she is picked**, in MVP and Target. Level 10 (840) still arrives before the Heptarch.
 - If Target `S2-S1` reverts to its original Lancer, restore its clear bonus to 10 at the same time.
+- Both death types give the same scrap; a bonus deathblow gives only the existing +15 mana (§5.3).
 - Preserve existing Sector 4 fixes separately; this roster does not change Sector 4 spawn heights for existing robots or fix its clear-bonus issue.
 
 ### 6.5 Run-time impact
 
-Static estimates, not timed runs. Baseline: [sector-structure-spec.md](sector-structure-spec.md) §7, using its unrounded values. As in [robot-arsenal-spec.md](robot-arsenal-spec.md) §9, count **6.0 s skilled / 9.6 s first-timer per 40 HP** and **2 / 5 s** of learning per new threat. Add **1 / 2 s** for each Bear, Spider and Knight to cover armour, perching and shielding. This does not add a separate deathblow for every robot, because players already use deathblows; the extra forced-break deathblows should be checked in playtests.
+Static estimates, not timed runs. All time values are skilled / first-timer. The v0.7.4 estimates started from [sector-structure-spec.md](sector-structure-spec.md) §7 and added the robot substitutions: **6.0 s skilled / 9.6 s first-timer per 40 HP**, **2 / 5 s** of learning per new threat, and **1 / 2 s** for each Bear, Spider and Knight. Those additions were +28.5 / +56.8 s for MVP with Miyako fought, +20.0 / +41.6 s for MVP with Miyako picked, +16.8 / +37.2 s for Target with Miyako fought, and +11.5 / +27.6 s for Target with Miyako picked. They did not add separate time for forced deathblows.
 
-| Build and route | Substitutions | Net HP | Added time, skilled / first-timer | Before, min | After, min |
-|---|---|---|---|---|---|
-| MVP, Miyako fought | 14 | +70 | +28.5 / +56.8 s | 37.5 / 60.6 | **38.0 / 61.6** |
-| MVP, Miyako picked | 9 | +40 | +20.0 / +41.6 s | 31.3 / 51.0 | **31.7 / 51.7** |
-| Target, Miyako fought | 11 | +5 | +16.8 / +37.2 s | 37.6 / 60.8 | **37.9 / 61.4** |
-| Target, Miyako picked | 8 | -10 | +11.5 / +27.6 s | 31.4 / 51.0 | **31.6 / 51.5** |
+**v0.7.5 saving (PROPOSED):** the baseline combat time already included the earlier parry → posture break → deathblow loop. Assume players previously finished about three quarters of hallway fodder with deathblows and now use the optional bonus on about one quarter. Thus **half of all hallway robots**, old and new, avoid a deathblow. A deathblow takes **0.90 s + 0.12 s hit-stop = 1.02 s**; a first-timer adds **0.50 s** to react and approach, giving **1.52 s**. Saved seconds = hallway robots × 0.5 × 1.02, or × 1.52. Counts come from [robot-arsenal-spec.md](robot-arsenal-spec.md) §6 and exclude T0, boss adds and bosses. The actual saving may be smaller if players spend extra attacks on a broken robot instead.
 
-**Flag:** the first-timer run with Miyako fought was already about 60–61 min and becomes about **61.4–61.6 min**. The skilled picked-Miyako run still clears our own 30-minute floor. Our own targets, not jam rules, are **30+ minutes** and **45–60 minutes**. If timed playtests run long, restore the original robots in MVP `S4-S3` Bear slot and `FINAL_S1` Bear slot, and in Target `S4-S2` Bear slot; these are repeat appearances, so every robot is still introduced before Sector 4.
+| Build and route | Hallway robots | v0.7.4, min | Time saved, skilled / first-timer | **v0.7.5, min** |
+|---|---:|---:|---:|---:|
+| MVP, Miyako fought | 71 | 38.0 / 61.6 | −36.2 / −54.0 s | **37.4 / 60.7** |
+| MVP, Miyako picked | 53 | 31.7 / 51.7 | −27.0 / −40.3 s | **31.2 / 51.0** |
+| Target, Miyako fought | 52 | 37.9 / 61.4 | −26.5 / −39.5 s | **37.5 / 60.7** |
+| Target, Miyako picked | 40 | 31.6 / 51.5 | −20.4 / −30.4 s | **31.3 / 51.0** |
 
-Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** The estimates above remain above that duration.
+**Added run time: DECIDED (coordinator), open to change if Peter objects.** The added run time of the four new robots is fine. A first-timer who fights Miyako remains slightly above our own 45–60 target; the skilled picked-Miyako run still clears our own 30-minute floor. Our own targets, not jam rules, are **30+ minutes** and **45–60 minutes**. If timed playtests run too long, restore the original robots in MVP `S4-S3` Bear slot and `FINAL_S1` Bear slot, and in Target `S4-S2` Bear slot; these are repeat appearances, so every robot is still introduced before Sector 4.
+
+Check, MVP fought: 71 × 0.5 × 1.02 = 36.2 s skilled; 71 × 0.5 × 1.52 = 54.0 s first-timer. The columns are calculated from unrounded v0.7.4 values.
 
 ## 7. Lock-on and camera (PROPOSED)
 
@@ -287,6 +312,8 @@ Keep the existing 25 m squad lock-on range and the acquisition and switching rul
 ## 8. Colours and effects (PROPOSED)
 
 Never use these reserved colours on enemy bodies, idle lights, weapons, projectiles, debris or other enemy VFX: astral hand **#00F0FF**, chosen magenta **#E83BD0**, printer purple **#8E5BD8**, curse chartreuse **#B6FF3B**, heal jade **#7FE0B0**, mana HUD **#4F7CFF**, stamina HUD **#FF9F1C**.
+
+**Dimmer accent colours: proposals for Elf.** **DECIDED (coordinator), open to change if Peter objects:** the dimmer colours below go to Elf as proposals; Elf decides the final art.
 
 **Flag: some placeholder accents are too close to astral cyan #00F0FF.** The dark graphite bodies are distinct, and the matte teal and blue plates are darker than #00F0FF, but the glowing accents are not. In the committed turnaround images, the **Knight's visor and hexagonal chest core are the closest**, followed by the **Bear's glowing eyes**. The Dog's teal eyes are less bright but share a similar hue. Sampled bright pixels reach a minimum CIE76 colour difference of about **7.7** for the Knight, **11.5** for the Bear and **19.2** for the Dog. These are samples from the 2D turnarounds, not a lighting test in Unity.
 
@@ -405,6 +432,7 @@ Use the naming and P0–P4 tiers in [animation-clip-list.md](animation-clip-list
 - The three animal rigs are Generic. Humanoid clips cannot drive them. The Bear adaptations require baking the Dog clips onto the cleaned Bear rig in Blender and correcting foot contact.
 - The Knight's shared and adapted clips use Humanoid retargeting. Keep the sword in his right hand and the shield in his left.
 - Spawning reuses each robot's idle with the existing spawn effect. Break recovery and deathblow clips are separate because the existing shared set separates those states.
+- **0-HP death:** use the procedural mechanical break-apart in §5.1 for all four robots. No new animation clip is required, so the clip counts above are unchanged. The deathblow clips are used only for the optional bonus deathblow.
 - If a planned source clip is missing when integration starts, use the procedural fallback in the Unity brief.
 
 ## 10. Unity notes
@@ -414,15 +442,16 @@ See [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md) for build order
 ## 11. Open questions
 
 ### For Peter
-1. Is hallway-only Spider placement correct, or should one optional Spider appear on an optional jump-quest branch under §4?
-2. Should existing Strikers, Gunners, Lancers and other squad robots also become deathblow-only? Current GDD §4.3 and Unity code let those robots shut down at 0 HP.
-3. Are all four new robots required for the MVP build, or should the Spider and Knight be Target-only? This spec proposes all four in both builds, with original robots as fallbacks.
-4. Is the added run time, especially about 61.5 min for a first-timer who fights Miyako, acceptable?
+1. **Closed:** the Spider stays hallway-only, and the jump-quest Spider remains a documented but disabled option (§4). **DECIDED (coordinator), open to change if Peter objects.**
+2. **Closed:** every fodder robot, R-1–R-10, dies at 0 HP. A deathblow on a broken robot is an optional bonus. Only bosses are deathblow-only (§5). **DECIDED (Peter, 4:48 PM ET, and the coordinator).**
+3. **Closed:** all four new robots are in MVP. **DECIDED (coordinator), open to change if Peter objects.**
+4. **Closed:** the added run time is fine (§6.5). **DECIDED (coordinator), open to change if Peter objects.**
 
 ### For Elf
-1. Can the Knight's visor and chest core, the Bear's eyes and the Dog's eyes be dimmed to the proposed colours?
+1. **Proposal for Elf:** dim the Knight's visor and chest core and the Bear's and Dog's eyes to the colours in §8. **DECIDED (coordinator), open to change if Peter objects:** these go to Elf as proposals.
 2. Do the proposed silhouettes and mechanical break-apart pieces work with the final art?
 
 ## AI tools used
 
 - Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: fodder roster design, balance calculations and documentation. Add to `AI_DISCLOSURE.md` when these documents are committed. The placeholder models are already disclosed in the repository's `AI_DISCLOSURE.md` at `f716ecc`.
+- Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: updated fodder deaths to 0 HP, optional deathblows, coordinator decisions and run-time estimates for GDD v0.7.5. Add to `AI_DISCLOSURE.md` when committed.

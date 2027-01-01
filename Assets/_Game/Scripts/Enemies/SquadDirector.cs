@@ -161,7 +161,12 @@ namespace Game.Enemies
             ScrapAwarded += scrap;
             if (scrap > 0 && Game.Flow.RunState.Ensure().CreditScrap(robot.SlotId, scrap))
                 Game.Greybox.ScrapIntake.Play(robot.SlotId, scrap, Game.Greybox.ScrapIntakeKind.Enemy, robot.transform.position);
-            Hint = "Press Deathblow.";
+            Hint = "Optional: E / RB for a deathblow on a broken robot.";
+        }
+
+        public void NoteBreak()
+        {
+            Hint = "Optional: E / RB for a deathblow on a broken robot.";
         }
 
         void MaybeAdvanceWaves()

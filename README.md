@@ -4,7 +4,7 @@ Concept art and project files for the AI game jam ARPG.
 
 ## Project docs
 
-- [`docs/branch-guideline.md`](docs/branch-guideline.md) — guideline for committing most work straight to `main`.
+- [`docs/branch-guideline.md`](docs/branch-guideline.md) — guideline for `main`, the mode branches, and Elf's `the-nose-branch`.
 
 ## Concept art
 

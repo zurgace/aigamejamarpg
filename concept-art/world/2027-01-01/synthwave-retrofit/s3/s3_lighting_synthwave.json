@@ -1,0 +1,75 @@
+{
+  "sector": "Sector 3 — Crown Spire (Synthwave Retrofit)",
+  "pipeline": "Unity URP 6000.7.1f1 — Baked Lighting (60 FPS Low/Medium on RTX 2070)",
+  "skybox_material": "Assets/_Game/Environment/Shared/Synthwave/M_Synthwave_Skybox.mat",
+  "skybox_rotation_deg": 180,
+  "palette_rules": {
+    "forbidden_light_colours": [
+      "pure white #FFFFFF (white telegraph)",
+      "telegraph red #E0402F (red telegraph)",
+      "purple #8E5BD8 (interactables only)"
+    ],
+    "base_mood": "High-altitude twilight-indigo Crown Spire under the retro sunset; matte dark-indigo combat decks & 48 m Astra arena with cyan grid dimmed 75% in combat."
+  },
+  "directional_key": {
+    "mode": "Baked",
+    "color_hex": "#948AF2",
+    "intensity": 1.22,
+    "rotation_euler_deg": [
+      26,
+      25,
+      0
+    ],
+    "shadow_strength": 0.7,
+    "note": "Cool twilight-indigo key keeps the 48 m arena floor dark and matte."
+  },
+  "sunset_rim_accent": {
+    "mode": "Baked (low-angle horizon rim)",
+    "color_hex": "#D68A52",
+    "intensity": 0.42,
+    "rotation_euler_deg": [
+      10,
+      0,
+      0
+    ],
+    "note": "Shallow 10-deg horizon rim silhouettes the Titan Core Housing and spire segments without hitting combat floors."
+  },
+  "ambient_environment": {
+    "mode": "Trilight",
+    "sky_color_hex": "#26184A",
+    "equator_color_hex": "#341F58",
+    "ground_color_hex": "#0C0E20",
+    "intensity_multiplier": 0.82
+  },
+  "fog": {
+    "enabled": true,
+    "mode": "Linear",
+    "color_hex": "#181236",
+    "start_m": 60,
+    "end_m": 230
+  },
+  "post_processing_bloom": {
+    "high": {
+      "enabled": true,
+      "threshold": 1.05,
+      "intensity": 0.26,
+      "scatter": 0.55
+    },
+    "medium": {
+      "enabled": true,
+      "threshold": 1.08,
+      "intensity": 0.18,
+      "scatter": 0.5
+    },
+    "low": {
+      "enabled": false,
+      "threshold": 1,
+      "intensity": 0,
+      "note": "Bloom OFF fallback retains 15.64:1 white and 3.90:1 red telegraph contrast across the 48 m arena."
+    }
+  },
+  "floor_grid_wiring": {
+    "spiral_lanes_and_connectors": "M_Synthwave_FloorGrid_Lit or Decal Opacity 0.70",
+    "astra_arena_48m_and_squad_deck": "M_Synthwave_FloorGrid_CombatDim + T_Synthwave_Grid_CombatMask radial attenuation (0.25 center -> 1.0 rim)"
+  }
+}

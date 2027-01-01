@@ -1,0 +1,75 @@
+{
+  "sector": "Sector 2 — Foundry (Synthwave Retrofit)",
+  "pipeline": "Unity URP 6000.7.1f1 — Baked Lighting (60 FPS Low/Medium on RTX 2070)",
+  "skybox_material": "Assets/_Game/Environment/Shared/Synthwave/M_Synthwave_Skybox.mat",
+  "skybox_rotation_deg": 180,
+  "palette_rules": {
+    "forbidden_light_colours": [
+      "pure white #FFFFFF (white telegraph)",
+      "telegraph red #E0402F (red telegraph)",
+      "purple #8E5BD8 (interactables only)"
+    ],
+    "base_mood": "Heavy industrial dark indigo-slate Foundry under a retro sunset sky; cyan-dominant floor grid dimmed 75% across the 28 m boss arena; muted amber slag strictly below decks."
+  },
+  "directional_key": {
+    "mode": "Baked",
+    "color_hex": "#998FF0",
+    "intensity": 1.2,
+    "rotation_euler_deg": [
+      26,
+      25,
+      0
+    ],
+    "shadow_strength": 0.72,
+    "note": "Cool indigo directional key keeps the 28 m combat arena floor dark so white/red boss telegraphs pop."
+  },
+  "sunset_rim_accent": {
+    "mode": "Baked (low-angle horizon rim)",
+    "color_hex": "#D48448",
+    "intensity": 0.4,
+    "rotation_euler_deg": [
+      10,
+      0,
+      0
+    ],
+    "note": "Low amber rim grazes upper arena wall panels and gantries without illuminating horizontal combat floor."
+  },
+  "ambient_environment": {
+    "mode": "Trilight",
+    "sky_color_hex": "#281948",
+    "equator_color_hex": "#362056",
+    "ground_color_hex": "#0C0F20",
+    "intensity_multiplier": 0.8
+  },
+  "fog": {
+    "enabled": true,
+    "mode": "Linear",
+    "color_hex": "#191334",
+    "start_m": 48,
+    "end_m": 195
+  },
+  "post_processing_bloom": {
+    "high": {
+      "enabled": true,
+      "threshold": 1.05,
+      "intensity": 0.26,
+      "scatter": 0.55
+    },
+    "medium": {
+      "enabled": true,
+      "threshold": 1.08,
+      "intensity": 0.18,
+      "scatter": 0.5
+    },
+    "low": {
+      "enabled": false,
+      "threshold": 1,
+      "intensity": 0,
+      "note": "Bloom OFF fallback retains 15.98:1 white and 3.88:1 red telegraph contrast on the 28 m arena."
+    }
+  },
+  "floor_grid_wiring": {
+    "traversal_decks": "M_Synthwave_FloorGrid_Lit or Decal Opacity 0.70",
+    "boss_arena_28m": "M_Synthwave_FloorGrid_CombatDim + T_Synthwave_Grid_CombatMask radial attenuation (0.25 center -> 1.0 rim)"
+  }
+}

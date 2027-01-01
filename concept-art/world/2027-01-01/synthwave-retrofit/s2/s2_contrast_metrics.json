@@ -1,0 +1,122 @@
+{
+  "v1_arena_before": {
+    "floor_median_rgb": [
+      87,
+      82,
+      78
+    ],
+    "floor_median_hex": "#57524E",
+    "red_mean_rgb": [
+      223.6,
+      64.4,
+      47.5
+    ],
+    "white_mean_rgb": [
+      252.2,
+      251.4,
+      251.4
+    ],
+    "red_px_count": 17822,
+    "white_px_count": 6370,
+    "white_vs_floor_wcag": 7.49,
+    "red_vs_floor_wcag": 1.82,
+    "red_vs_floor_delta_e": 74.8,
+    "floor_magenta_pct": 0.0
+  },
+  "v1_arena_after": {
+    "floor_median_rgb": [
+      32,
+      30,
+      48
+    ],
+    "floor_median_hex": "#201E30",
+    "red_mean_rgb": [
+      244.1,
+      71.1,
+      54.2
+    ],
+    "white_mean_rgb": [
+      254.8,
+      253.2,
+      253.0
+    ],
+    "red_px_count": 17796,
+    "white_px_count": 6452,
+    "white_vs_floor_wcag": 16.08,
+    "red_vs_floor_wcag": 4.5,
+    "red_vs_floor_delta_e": 94.4,
+    "floor_magenta_pct": 0.036
+  },
+  "v1_arena_after_low_nobloom": {
+    "floor_median_rgb": [
+      31,
+      29,
+      46
+    ],
+    "floor_median_hex": "#1F1D2E",
+    "red_mean_rgb": [
+      223.7,
+      64.4,
+      47.4
+    ],
+    "white_mean_rgb": [
+      251.8,
+      251.2,
+      251.4
+    ],
+    "red_px_count": 17828,
+    "white_px_count": 6356,
+    "white_vs_floor_wcag": 15.98,
+    "red_vs_floor_wcag": 3.88,
+    "red_vs_floor_delta_e": 88.3,
+    "floor_magenta_pct": 0.032
+  },
+  "v2_approach_before": {
+    "floor_median_rgb": [
+      96,
+      86,
+      82
+    ],
+    "floor_median_hex": "#605652",
+    "red_mean_rgb": [
+      223.7,
+      65.0,
+      48.3
+    ],
+    "white_mean_rgb": [
+      253.9,
+      253.3,
+      253.1
+    ],
+    "red_px_count": 16207,
+    "white_px_count": 7729,
+    "white_vs_floor_wcag": 7.02,
+    "red_vs_floor_wcag": 1.68,
+    "red_vs_floor_delta_e": 72.0,
+    "floor_magenta_pct": 0.0
+  },
+  "v2_approach_after": {
+    "floor_median_rgb": [
+      15,
+      15,
+      41
+    ],
+    "floor_median_hex": "#0F0F29",
+    "red_mean_rgb": [
+      252.1,
+      75.2,
+      58.4
+    ],
+    "white_mean_rgb": [
+      254.8,
+      254.0,
+      254.0
+    ],
+    "red_px_count": 16170,
+    "white_px_count": 7913,
+    "white_vs_floor_wcag": 18.61,
+    "red_vs_floor_wcag": 5.55,
+    "red_vs_floor_delta_e": 102.2,
+    "floor_magenta_pct": 0.0
+  }
+}

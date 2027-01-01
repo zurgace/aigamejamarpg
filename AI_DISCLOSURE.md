@@ -2834,6 +2834,19 @@ Keep everything else exactly as the first reference: clearly adult woman in her 
 | python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
 | FFmpeg / ffprobe | 7.1.6-0+deb13u1 | Verified formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |
 
+## Added 2027-01-01: SFX set 13 for layered katana hits, telegraphs, gear-tear and scrap intake
+
+54 original procedural sounds in Assets/_Game/Audio/2027-01-01-set13/: 7 katana hit layers, 6 pre-varied full katana hits, 19 white telegraphs, 12 red telegraphs, and 10 gear-tear, refit, scrap-intake and printer-intake sounds. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. No music was made.
+
+| Tool | Version / model | What it produced | Date | License / terms link |
+| --- | --- | --- | --- | --- |
+| Grok Bot (AI) | Not shown | make_sfx_2027-01-01_set13.py, 54 procedural SFX, the set README, and unity-audio-integration.md mappings for set 13 | 2027-01-01 (ET) | [Verify official terms before submission](https://x.ai/legal/terms-of-service) |
+| Python | 3.13.5 | Ran synthesis and verification scripts | 2027-01-01 (ET) | [PSF License](https://docs.python.org/3/license.html) |
+| NumPy | 2.6.0 | Procedural synthesis | 2027-01-01 (ET) | [BSD-3-Clause](https://numpy.org/doc/stable/license.html) |
+| SciPy | 1.18.1 | Procedural synthesis and verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
+| python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
+| FFmpeg / ffprobe | 7.1.6-0+deb13u1 | Verified formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |
+
 ## Sector 3 descent and Titan arena blockout, 2027-01-01
 
 The plan was drawn by a Python script (`make_sector3_blockout.py`) with no AI imagery, written with Grok Bot (Jam World & Level Artist). See `concept-art/world/2027-01-01/sector3/blockout/AI_LOG_sector3_blockout.md`.

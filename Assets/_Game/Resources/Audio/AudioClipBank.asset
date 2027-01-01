@@ -192,3 +192,52 @@ MonoBehaviour:
   kaedeTeleportOut: {fileID: 8300000, guid: 52e554be700b48a98945cd3e160be2b9, type: 3}
   kaedeTeleportIn: {fileID: 8300000, guid: 791f98d1c89947dfa8396c31dff40bc5, type: 3}
   kaedeDelayedSlash: {fileID: 8300000, guid: c7162443973943cbb7150d7aef84a615, type: 3}
+  katanaLayerTransient:
+  - {fileID: 8300000, guid: 05003075b8ea46d19501ac50e128d2bd, type: 3}
+  - {fileID: 8300000, guid: 8bd082d457de45e692950e86d8221228, type: 3}
+  katanaLayerClang:
+  - {fileID: 8300000, guid: 531a63613ce943deb01260dbaef2cf43, type: 3}
+  - {fileID: 8300000, guid: 2aff80d43d964cc6879a59efc1580c2b, type: 3}
+  katanaLayerCrunch:
+  - {fileID: 8300000, guid: bf13210e170c4db897ede2d425f24d2d, type: 3}
+  - {fileID: 8300000, guid: 5e2ad863699c47e8b4b738a0c62e1b9a, type: 3}
+  katanaLayerSub: {fileID: 8300000, guid: 73ad189bc6054fdc98288b16218ef5f1, type: 3}
+  katanaLayeredHit:
+  - {fileID: 8300000, guid: 2ce861687cb94862aec5eaadc6698252, type: 3}
+  - {fileID: 8300000, guid: 408b5422b913463a8d131205f9112e9b, type: 3}
+  - {fileID: 8300000, guid: ca11bc8b9cde492ba60f96ec678a3df3, type: 3}
+  - {fileID: 8300000, guid: c457c8eb3427446fa3fd62020ceceba0, type: 3}
+  - {fileID: 8300000, guid: c192181fae6541f2968c27858beca980, type: 3}
+  - {fileID: 8300000, guid: e45a8ef4e5bf4cd5bc137455341be6e2, type: 3}
+  telegraphWhiteBlade: {fileID: 8300000, guid: 888d9072f1d44bf1a1ee339dc016af93, type: 3}
+  telegraphWhiteRobotSlash: {fileID: 8300000, guid: 8fb6c3e9b1ba4f56ab3ac55b636808c7, type: 3}
+  telegraphWhiteThrust: {fileID: 8300000, guid: 1fc2d2a184aa4467af8c19e797ae7a32, type: 3}
+  telegraphWhiteDelayed: {fileID: 8300000, guid: 4e977757b18f49a286110c916bd53aec, type: 3}
+  telegraphWhiteQuickDraw: {fileID: 8300000, guid: ba4135008d0744dea7c9d42524a754c5, type: 3}
+  telegraphWhiteTeleport: {fileID: 8300000, guid: 54053a11a54943898281ad8c339409a8, type: 3}
+  telegraphWhiteRing: {fileID: 8300000, guid: 3028dffce9564345a839270430b1bd2b, type: 3}
+  telegraphWhiteAcrobat: {fileID: 8300000, guid: b3bbd118a6e44d778219bcee46d9df2a, type: 3}
+  telegraphWhiteBrawler: {fileID: 8300000, guid: 4f2c66a0f1dc42a49fa8322353af305c, type: 3}
+  telegraphWhiteProjectile: {fileID: 8300000, guid: ecdf41d00be54422958a01f22ab58544, type: 3}
+  telegraphWhiteLance: {fileID: 8300000, guid: bf5586fe16e444f8bef4c4371e83ea6e, type: 3}
+  telegraphWhiteGiantPunch: {fileID: 8300000, guid: b6078238387b43168db0eae677ab82ef, type: 3}
+  telegraphRedCharge: {fileID: 8300000, guid: 9d9df719c58f4cff8487217b5bf3aa78, type: 3}
+  telegraphRedSweep: {fileID: 8300000, guid: f42bfc63a57249cc84e100f974a0d99f, type: 3}
+  telegraphRedLeap: {fileID: 8300000, guid: 486c8a36fd0740dab464ce293be3afd5, type: 3}
+  telegraphRedSlam: {fileID: 8300000, guid: 82e08892a1304b32a3e29d6ef9762144, type: 3}
+  telegraphRedTrap: {fileID: 8300000, guid: 695f237a0bd0417087b86223fe4b325d, type: 3}
+  telegraphRedGravity: {fileID: 8300000, guid: 5734a05757074c74bd5eab755e7ec82d, type: 3}
+  telegraphRedShockwave: {fileID: 8300000, guid: 136ad8fe655e45839c28c8244a867dda, type: 3}
+  telegraphRedAreaSlash: {fileID: 8300000, guid: 2fe61b02d3024deb882a403fbbf9bdf3, type: 3}
+  telegraphRedLaser: {fileID: 8300000, guid: 6b6c688dd14f4fc2a040556cc0eee2f7, type: 3}
+  gearTearTension: {fileID: 8300000, guid: 73c2a09412544cc3bdc1bb843468972a, type: 3}
+  gearTear: {fileID: 8300000, guid: 8826100bffc542d9bda4387fa3ac5c33, type: 3}
+  gearTearHeavy: {fileID: 8300000, guid: d0519617e92045c7838d8bf150e721f8, type: 3}
+  gearRefit: {fileID: 8300000, guid: 1f70df941c684945b7e1708667191268, type: 3}
+  scrapIntake:
+  - {fileID: 8300000, guid: e2381a79aed9439c978229a5bc542fdf, type: 3}
+  - {fileID: 8300000, guid: 3887714227eb49dbb1a49a85546bcf13, type: 3}
+  - {fileID: 8300000, guid: 1695cab71c784e6fb8a5e79135bed1aa, type: 3}
+  scrapIntakeCache: {fileID: 8300000, guid: 2d333ace3f57413186584b5ce243ee17, type: 3}
+  gearIntake: {fileID: 8300000, guid: 834f2b157aef4b749e1da6d453721151, type: 3}
+  printerIntake: {fileID: 8300000, guid: 19305df72b9941659c7cb972c2bab5ca, type: 3}

@@ -41,6 +41,17 @@ namespace Game.Audio
         int _wallStepIndex;
         int _kaedeDrawIndex;
         int _kaedeSheathIndex;
+        readonly AudioSource[] _katanaLayers = new AudioSource[4];
+        int _katanaCombo;
+        float _katanaComboUntil;
+        int _lastTransient = -1;
+        int _lastClang = -1;
+        int _lastCrunch = -1;
+        int _scrapIndex;
+        int _scrapStep;
+        float _scrapUntil;
+        float _playerHp = -1f;
+        bool _gearTearSkipped;
 
         public static void Ensure()
         {
@@ -62,6 +73,8 @@ namespace Game.Audio
             _ringLoop = CreateSource(true);
             _irisRingLoop = CreateSource(true);
             _diveWhoosh = CreateSource(false);
+            for (int i = 0; i < _katanaLayers.Length; i++)
+                _katanaLayers[i] = CreateSource(false);
             for (int i = 0; i < _pool.Length; i++)
                 _pool[i] = CreateSource(false);
         }
@@ -102,6 +115,12 @@ namespace Game.Audio
             CombatEvents.OnCliffDiveStarted += HandleCliffDive;
             CombatEvents.OnSelfCatch += HandleSelfCatch;
             CombatEvents.OnSelfCatchLanded += HandleSelfCatchLanded;
+            CombatEvents.OnBossGearTearStarted += HandleGearTearStarted;
+            CombatEvents.OnBossGearTear += HandleGearTear;
+            CombatEvents.OnBossGearAcquired += HandleGearAcquired;
+            CombatEvents.OnBossGearTearEnded += HandleGearTearEnded;
+            CombatEvents.OnScrapIntake += HandleScrapIntake;
+            KatanaCombatController.AttackWhiffed += HandleAttackWhiffed;
         }
 
         void Start()
@@ -138,6 +157,12 @@ namespace Game.Audio
             CombatEvents.OnCliffDiveStarted -= HandleCliffDive;
             CombatEvents.OnSelfCatch -= HandleSelfCatch;
             CombatEvents.OnSelfCatchLanded -= HandleSelfCatchLanded;
+            CombatEvents.OnBossGearTearStarted -= HandleGearTearStarted;
+            CombatEvents.OnBossGearTear -= HandleGearTear;
+            CombatEvents.OnBossGearAcquired -= HandleGearAcquired;
+            CombatEvents.OnBossGearTearEnded -= HandleGearTearEnded;
+            CombatEvents.OnScrapIntake -= HandleScrapIntake;
+            KatanaCombatController.AttackWhiffed -= HandleAttackWhiffed;
             StopSet7Loops();
             StopTraversalLoops();
         }
@@ -159,6 +184,14 @@ namespace Game.Audio
             if (broken && !_playerWasBroken)
                 Play(_bank != null ? _bank.playerPostureBreak : null, 1f, 1f);
             _playerWasBroken = broken;
+            if (vitals != null)
+            {
+                if (_playerHp >= 0f && vitals.Hp < _playerHp - 0.01f)
+                    ResetKatanaCombo();
+                _playerHp = vitals.Hp;
+            }
+            if (_katanaCombo > 0 && Time.unscaledTime > _katanaComboUntil)
+                ResetKatanaCombo();
         }
 
         void HandleParry(ContactResult result, GameObject attacker, GameObject defender, int attackId)
@@ -226,18 +259,26 @@ namespace Game.Audio
 
             if (result == PlayerAttackResult.Blocked)
             {
+                ResetKatanaCombo();
                 Play(Pick(_bank.enemyBlock), 1f, 0.95f);
                 return;
             }
 
             if (result == PlayerAttackResult.Armored)
             {
+                ResetKatanaCombo();
                 Play(Pick(_bank.enemyArmoredHit), 1f, 0.95f);
                 return;
             }
 
             bool robot = target != null && (target.GetComponentInParent<SquadRobot>() != null || target.GetComponentInParent<TestDummyEnemy>() != null);
-            Play(Pick(robot ? _bank.robotEnemyHit : _bank.katanaHit), 1f, 0.96f);
+            if (robot)
+            {
+                Play(Pick(_bank.robotEnemyHit), 1f, 0.96f);
+                return;
+            }
+
+            PlayKatanaHit();
         }
 
         void HandleCloakChanged(GameObject enemy, CloakChange change)
@@ -264,7 +305,16 @@ namespace Game.Audio
             var boss = enemy.GetComponent<DuelistBossController>();
             var conductor = enemy.GetComponent<ConductorBossController>();
             var robot = enemy.GetComponent<SquadRobot>();
-            string hitId = boss != null ? boss.CurrentHitId : robot != null ? robot.CurrentHitId : conductor != null ? conductor.CurrentMoveId : null;
+            var heptarch = enemy.GetComponent<HeptarchBossController>();
+            var iris = enemy.GetComponent<IrisBossController>();
+            var kaede = enemy.GetComponent<KaedeBossController>();
+            string hitId = boss != null ? boss.CurrentHitId
+                : robot != null ? robot.CurrentHitId
+                : conductor != null ? conductor.CurrentMoveId
+                : heptarch != null ? heptarch.CurrentMoveId
+                : iris != null ? iris.CurrentHitId
+                : kaede != null ? kaede.CurrentHitId
+                : null;
 
             if (conductor != null)
             {
@@ -286,17 +336,14 @@ namespace Game.Audio
             if (robot != null && robot.Data != null && robot.Data.kind == RobotKind.Gunner)
                 PlayCharge(robot.CurrentHitId);
 
-            if (telegraphColor == TelegraphKind.RedUnparryable)
-            {
-                Play(Next(_bank.telegraphRed, ref _redIndex), 1f, 1f);
-                return;
-            }
-
-            if (conductor != null && (hitId == "punch" || hitId == "double"))
+            if (telegraphColor == TelegraphKind.None)
                 return;
 
-            bool delayed = hitId == "blade_3" || hitId == "thrust_5" || hitId == "delayed_cut" || hitId == "lance";
-            Play(delayed ? _bank.telegraphWhiteLong : Next(_bank.telegraphWhite, ref _whiteIndex), 1f, 1f);
+            // Giant punch warnings play on OnGiantPunchSlowMoStarted, not at wind-up.
+            if ((conductor != null || heptarch != null) && (hitId == "punch" || hitId == "double"))
+                return;
+
+            Play(LookupTelegraph(enemy, hitId, telegraphColor), 1f, 1f);
         }
 
         void HandleEnemyAttackActive(GameObject enemy, int attackId)
@@ -354,6 +401,7 @@ namespace Game.Audio
         void HandleRespawned()
         {
             StopTraversalLoops();
+            ResetKatanaCombo();
             Play(_bank != null ? _bank.respawn : null, 1f, 1f);
             StopSet7Loops();
         }
@@ -425,7 +473,7 @@ namespace Game.Audio
         {
             if (_bank == null)
                 return;
-            Play(Next(_bank.telegraphWhite, ref _whiteIndex), 1f, 1f);
+            Play(_bank.telegraphWhiteGiantPunch != null ? _bank.telegraphWhiteGiantPunch : Next(_bank.telegraphWhite, ref _whiteIndex), 1f, 1f);
             if (_bank.titanPunchSlowMo != null)
             {
                 _slowMoSource.clip = _bank.titanPunchSlowMo;
@@ -441,7 +489,10 @@ namespace Game.Audio
 
         void HandleRingWarning(string ringId)
         {
-            Play(_bank != null ? _bank.energyRingWarning : null, 1f, 0.85f);
+            if (_bank != null && _bank.telegraphRedShockwave != null)
+                Play(_bank.telegraphRedShockwave, 1f, 1f);
+            else
+                Play(_bank != null ? _bank.energyRingWarning : null, 1f, 0.85f);
         }
 
         void HandleRingActivated(string ringId)
@@ -696,6 +747,218 @@ namespace Game.Audio
             source.clip = clip;
             source.volume = volume;
             source.Play();
+        }
+
+        void PlayKatanaHit()
+        {
+            var katana = FindAnyObjectByType<KatanaCombatController>();
+            bool heavy = katana != null && katana.CurrentIsHeavy;
+            int combo = katana != null ? Mathf.Clamp(katana.ComboIndex, 0, 2) : 0;
+            if (!heavy)
+            {
+                _katanaCombo = combo;
+                _katanaComboUntil = Time.unscaledTime + 1.2f;
+            }
+
+            float[] transientCombo = { 1f, 1.025f, 1.05f };
+            float[] crunchCombo = { 1f, 1.015f, 1.03f };
+            float[] subCombo = { 1f, 1.005f, 1.01f };
+            float transientMul = heavy ? 0.98f : transientCombo[combo];
+            float clangMul = heavy ? 0.94f : transientCombo[combo];
+            float crunchMul = heavy ? 0.96f : crunchCombo[combo];
+            float subMul = heavy ? 0.94f : subCombo[combo];
+
+            bool layersReady = HasClips(_bank.katanaLayerTransient) && HasClips(_bank.katanaLayerClang)
+                && HasClips(_bank.katanaLayerCrunch) && _bank.katanaLayerSub != null
+                && _katanaLayers[0] != null;
+            if (!layersReady)
+            {
+                float fallback = heavy ? 0.96f : transientCombo[combo];
+                Play(Pick(_bank.katanaLayeredHit), fallback, Db(Random.Range(-1.5f, 0f)));
+                return;
+            }
+
+            double start = AudioSettings.dspTime + 0.01;
+            PlayLayer(_katanaLayers[0], PickNoRepeat(_bank.katanaLayerTransient, ref _lastTransient),
+                Random.Range(0.96f, 1.04f) * transientMul, Db(Random.Range(-1f, 0f)), start);
+            PlayLayer(_katanaLayers[1], PickNoRepeat(_bank.katanaLayerClang, ref _lastClang),
+                Random.Range(0.96f, 1.04f) * clangMul, Db(Random.Range(-1.5f, 0f)), start);
+            PlayLayer(_katanaLayers[2], PickNoRepeat(_bank.katanaLayerCrunch, ref _lastCrunch),
+                Random.Range(0.97f, 1.03f) * crunchMul, Db(Random.Range(-1.5f, 0f)), start + 0.001);
+            PlayLayer(_katanaLayers[3], _bank.katanaLayerSub,
+                Random.Range(0.985f, 1.015f) * subMul, Db(Random.Range(-0.5f, 0f)), start);
+        }
+
+        static void PlayLayer(AudioSource source, AudioClip clip, float pitch, float volume, double when)
+        {
+            if (source == null || clip == null)
+                return;
+            source.clip = clip;
+            source.pitch = pitch;
+            source.volume = volume;
+            source.PlayScheduled(when);
+        }
+
+        static AudioClip PickNoRepeat(AudioClip[] clips, ref int last)
+        {
+            if (!HasClips(clips))
+                return null;
+            int index = Random.Range(0, clips.Length);
+            if (clips.Length > 1 && index == last)
+                index = (index + 1) % clips.Length;
+            last = index;
+            return clips[index];
+        }
+
+        static float Db(float db)
+        {
+            return Mathf.Pow(10f, db / 20f);
+        }
+
+        void ResetKatanaCombo()
+        {
+            _katanaCombo = 0;
+            _katanaComboUntil = 0f;
+        }
+
+        void HandleAttackWhiffed()
+        {
+            ResetKatanaCombo();
+        }
+
+        AudioClip LookupTelegraph(GameObject enemy, string hitId, TelegraphKind color)
+        {
+            AudioClip mapped = MappedTelegraph(enemy, hitId);
+            if (mapped != null)
+                return mapped;
+            if (color == TelegraphKind.RedUnparryable)
+                return Next(_bank.telegraphRed, ref _redIndex);
+            bool delayed = hitId == "blade_3" || hitId == "thrust_5" || hitId == "delayed_cut" || hitId == "lance";
+            return delayed && _bank.telegraphWhiteLong != null ? _bank.telegraphWhiteLong : Next(_bank.telegraphWhite, ref _whiteIndex);
+        }
+
+        AudioClip MappedTelegraph(GameObject enemy, string hitId)
+        {
+            if (string.IsNullOrEmpty(hitId) || _bank == null)
+                return null;
+
+            if (enemy.GetComponent<DuelistBossController>() != null)
+            {
+                if (hitId == "blade_1" || hitId == "blade_2") return _bank.telegraphWhiteBlade;
+                if (hitId == "blade_3" || hitId == "thrust_5") return _bank.telegraphWhiteDelayed;
+                if (hitId == "thrust_1" || hitId == "thrust_2" || hitId == "thrust_3" || hitId == "thrust_4") return _bank.telegraphWhiteThrust;
+                if (hitId == "charge") return _bank.telegraphRedCharge;
+                if (hitId == "sweep") return _bank.telegraphRedSweep;
+                if (hitId == "leap") return _bank.telegraphRedLeap;
+            }
+            else if (enemy.GetComponent<KaedeBossController>() != null)
+            {
+                if (hitId == "K1") return _bank.telegraphWhiteQuickDraw;
+                if (hitId == "K3") return _bank.telegraphWhiteTeleport;
+                if (hitId == "K4") return _bank.telegraphRedAreaSlash;
+            }
+            else if (enemy.GetComponent<IrisBossController>() != null)
+            {
+                if (hitId == "I1a" || hitId == "I1b" || hitId == "I1c") return _bank.telegraphWhiteRing;
+                if (hitId == "I2a" || hitId == "I2b" || hitId == "I2c" || hitId == "I4") return _bank.telegraphWhiteAcrobat;
+                if (hitId == "I3") return _bank.telegraphRedLeap;
+                if (hitId == "I5") return _bank.telegraphRedTrap;
+            }
+            else if (enemy.GetComponent<ConductorBossController>() != null)
+            {
+                if (hitId == "bolts") return _bank.telegraphWhiteProjectile;
+                if (hitId == "lance") return _bank.telegraphWhiteLance;
+                if (hitId == "punch" || hitId == "double") return _bank.telegraphWhiteGiantPunch;
+                if (hitId == "sweep") return _bank.telegraphRedSweep;
+                if (hitId == "stomp") return _bank.telegraphRedSlam;
+                if (hitId == "pull") return _bank.telegraphRedGravity;
+                if (hitId == "flick") return _bank.telegraphRedShockwave;
+            }
+            else if (enemy.GetComponent<HeptarchBossController>() != null)
+            {
+                // Follow-up blade warnings currently fire at impact; timing is unchanged.
+                if (hitId == "blades") return _bank.telegraphWhiteBlade;
+                if (hitId == "punch" || hitId == "double") return _bank.telegraphWhiteGiantPunch;
+                if (hitId == "charge") return _bank.telegraphRedCharge;
+                if (hitId == "laser") return _bank.telegraphRedLaser;
+            }
+            else
+            {
+                var robot = enemy.GetComponent<SquadRobot>();
+                if (robot != null && robot.Data != null)
+                {
+                    if (robot.Data.kind == RobotKind.Striker)
+                    {
+                        if (hitId == "slash_1" || hitId == "slash_2") return _bank.telegraphWhiteRobotSlash;
+                        if (hitId == "delayed_cut") return _bank.telegraphWhiteDelayed;
+                        if (hitId == "low_sweep") return _bank.telegraphRedSweep;
+                    }
+                    else if (robot.Data.kind == RobotKind.Lancer)
+                    {
+                        if (hitId == "long_thrust") return _bank.telegraphWhiteThrust;
+                        if (hitId == "lunging_stab") return _bank.telegraphRedCharge;
+                        if (hitId == "spear_sweep") return _bank.telegraphRedSweep;
+                    }
+                    else if (robot.Data.kind == RobotKind.Gunner)
+                    {
+                        if (hitId == "aimed_shot" || hitId == "twin_1" || hitId == "twin_2") return _bank.telegraphWhiteProjectile;
+                        if (hitId == "carbine_shove") return _bank.telegraphWhiteBrawler;
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        void HandleGearTearStarted(string bossId, string gearId)
+        {
+            _gearTearSkipped = false;
+            Play(_bank != null ? _bank.gearTearTension : null, 1f, 1f);
+        }
+
+        void HandleGearTear(string bossId, string gearId)
+        {
+            if (_gearTearSkipped || _bank == null)
+                return;
+            bool heavy = bossId == "G2" || bossId == "G3" || bossId == "G7";
+            Play(heavy && _bank.gearTearHeavy != null ? _bank.gearTearHeavy : _bank.gearTear, 1f, 1f);
+        }
+
+        void HandleGearAcquired(string bossId, string gearId)
+        {
+            if (_gearTearSkipped)
+                return;
+            Play(_bank != null ? _bank.gearRefit : null, 1f, 1f);
+        }
+
+        void HandleGearTearEnded(string bossId, bool skipped)
+        {
+            _gearTearSkipped = skipped;
+        }
+
+        void HandleScrapIntake(string sourceId, int amount, string kind)
+        {
+            if (_bank == null || amount <= 0)
+                return;
+            if (Time.unscaledTime > _scrapUntil)
+                _scrapStep = 0;
+            float pitch = Mathf.Pow(2f, Mathf.Min(_scrapStep, 6) / 12f);
+            _scrapStep++;
+            _scrapUntil = Time.unscaledTime + 1f;
+
+            if (kind == "BossGear")
+            {
+                Play(_bank.gearIntake, 1f, 1f);
+                return;
+            }
+
+            if (kind == "Cache" || kind == "SquadClear" || kind == "ProgressionBonus")
+            {
+                Play(_bank.scrapIntakeCache, pitch, 0.95f);
+                return;
+            }
+
+            Play(Next(_bank.scrapIntake, ref _scrapIndex), pitch, 0.95f);
         }
     }
 }

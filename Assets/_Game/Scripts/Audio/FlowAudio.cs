@@ -91,9 +91,14 @@ namespace Game.Audio
 
         void HandlePrinterStarted(string upgradeId)
         {
-            if (_bank == null || _bank.printerPrint == null || _printSource == null)
+            if (_bank == null || _printSource == null)
+                return;
+            if (_bank.printerIntake != null)
+                Play(_bank.printerIntake, 0.8f);
+            if (_bank.printerPrint == null)
                 return;
             _printSource.clip = _bank.printerPrint;
+            _printSource.volume = 0.7f;
             _printSource.Play();
         }
 
@@ -106,9 +111,14 @@ namespace Game.Audio
 
         void Play(AudioClip clip)
         {
+            Play(clip, 1f);
+        }
+
+        void Play(AudioClip clip, float volume)
+        {
             if (clip == null || _source == null)
                 return;
-            _source.PlayOneShot(clip);
+            _source.PlayOneShot(clip, volume);
         }
 
         static int HoverIndex(string girlId)

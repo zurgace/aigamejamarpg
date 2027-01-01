@@ -17,7 +17,10 @@ namespace Game.Player
         public bool DeathblowPromptVisible { get; private set; }
         public IDeathblowTarget CurrentDeathblowTarget { get; private set; }
         public string LastCombatEvent { get; private set; } = "";
+        public int ComboIndex => _comboIndex;
+        public bool CurrentIsHeavy => _currentIsHeavy;
         public static event System.Action<IDeathblowTarget> DeathblowStarted;
+        public static event System.Action AttackWhiffed;
 
         enum AttackPhase { Idle, Startup, Active, Recovery }
 
@@ -397,6 +400,8 @@ namespace Game.Player
                     TryHit(damage, posture, range);
                 if (_phaseTimer >= active)
                 {
+                    if (!_hitThisSwing)
+                        AttackWhiffed?.Invoke();
                     _phase = AttackPhase.Recovery;
                     _phaseTimer = 0f;
                 }

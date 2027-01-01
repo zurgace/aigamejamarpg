@@ -564,3 +564,252 @@ Written from GDD v0.3; values marked 'proposed' are not final.
 | `docs/design/boss1-duelist-spec.md` | Grok Bot (AI; Jam Game & Boss Designer) | not shown | 2027-01-01 (ET) | https://x.ai/legal/terms-of-service |
 | `docs/design/player-controller-tuning.md` | Grok Bot (AI; Jam Game & Boss Designer) | not shown | 2027-01-01 (ET) | https://x.ai/legal/terms-of-service |
 | `docs/design/sector1-greybox-spec.md` | Grok Bot (AI; Jam Game & Boss Designer) | not shown | 2027-01-01 (ET) | https://x.ai/legal/terms-of-service |
+
+## 2027-01-01: Feminine robot placeholder concepts, round 2
+
+Second round of placeholder concepts for three original feminine robot enemies.
+
+### Tool and settings
+
+- Tool: Grok Bot built-in image generation, GenerateImage
+- Aspect ratio: 9:16
+- Output: JPEG, 720x1280. Original generated files are saved unchanged.
+- The tool did not expose or return seed or model-version information.
+- Generations: 13 total. Six used the initial round-2 proportions and were superseded when the proportions were corrected. Six were regenerated with the corrected proportions, and one additional combat android was generated to get a distinctly new helmet in a front-facing pose.
+- Contact sheet: ImageMagick 7.1.1.43 (not an AI tool), using `make_contact_sheet.sh`. The contact sheet shows the seven corrected-proportion images.
+- No licensed external assets were used.
+
+### Picks
+
+- **combat-android**: `attempts/combat-android_r2_v3.jpg`, saved as `picks/combat-android_r2_pick_v3.jpg`. New bob-shaped helmet distinct from the stand-in robot, in a readable mostly front-facing pose, with waist and chest close to round 1.
+- **assault-robot**: `attempts/assault-robot_r2_v2.jpg`, saved as `picks/assault-robot_r2_pick_v2.jpg`. The ponytail cable is much more visible than in v1, while keeping the crimson and grey design and moderate shoulders.
+- **infiltrator**: `attempts/infiltrator_r2_v1.jpg`, saved as `picks/infiltrator_r2_pick_v1.jpg`. Clearly wider hips and a readable front-facing pose, with black-and-gold heel feet. V2 has a larger-looking chest and more exaggerated hips.
+
+Contact sheet: `robot-girls_round2_contact_sheet.png`.
+
+### Corrected proportions: prompts and references
+
+#### attempts/combat-android_r2_v1.jpg
+
+References:
+
+1. `concept-art/placeholders/2027-01-01/robot-girls/combat-android_pick_v1.jpg`
+2. `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png`
+
+Prompt:
+
+An original white-and-black combat android with a glossy curved shell. Give her a NEW sleek, elegant, more feminine helmet, different from the round-domed helmet in the first reference: a narrow tapered white helmet with a dark glossy wraparound visor, one glowing cyan line, and swept-back panels suggesting a short sculpted bob made of armour. Confident fashion pose: weight on one hip, one hand on her hip, the other arm slightly out. Keep the first reference image's design identity and colour scheme except for the changes described. A clearly adult feminine mechanical robot with mature proportions, approximately 7.5 heads tall. Change the silhouette relative to the first reference: make the hips slightly wider, with rounded curved hip plating, and make the shoulders narrower than in the first reference, so the hips are wider than the shoulders. Keep the waist the same width as the first reference; do not make it thinner. Keep the chest the same size and shape as the first reference; do not enlarge it. Long shapely legs. Form-fitting curvy shell panels with curved panel seams following the body's shape. High-heel-shaped mechanical feet. Completely covered from neck to feet in opaque segmented robotic armour, with no human skin and no anatomical surface detail. Tasteful, non-explicit fashion concept art suitable for a livestream. Stylized anime character design with the clean thin dark outlines and crisp two-tone cel shading of the second reference image. One character, full body, mostly front-facing view, standing upright in a stable stance. Clean silhouette, both hands empty with clearly separated fingers. Entire character visible from head to feet with margins around her. Plain light grey background, character-sheet framing. No weapons, no text, no logos, no symbols.
+
+#### attempts/combat-android_r2_v2.jpg
+
+References:
+
+1. `concept-art/placeholders/2027-01-01/robot-girls/combat-android_pick_v1.jpg`
+2. `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png`
+
+Prompt:
+
+An original white-and-black combat android with a glossy curved shell. Give her a NEW sleek, elegant, more feminine helmet, different from the round-domed helmet in the first reference: a slender white helmet tapering to a pointed chin, a glossy black visor with a single cyan glowing line, and long swept-back white panels forming a futuristic crest. Confident dynamic contrapposto, body turned slightly, with a slight look back over her shoulder toward the viewer and one hand on her hip. Keep the first reference image's design identity and colour scheme except for the changes described. A clearly adult feminine mechanical robot with mature proportions, approximately 7.5 heads tall. Change the silhouette relative to the first reference: make the hips slightly wider, with rounded curved hip plating, and make the shoulders narrower than in the first reference, so the hips are wider than the shoulders. Keep the waist the same width as the first reference; do not make it thinner. Keep the chest the same size and shape as the first reference; do not enlarge it. Long shapely legs. Form-fitting curvy shell panels with curved panel seams following the body's shape. High-heel-shaped mechanical feet. Completely covered from neck to feet in opaque segmented robotic armour, with no human skin and no anatomical surface detail. Tasteful, non-explicit fashion concept art suitable for a livestream. Stylized anime character design with the clean thin dark outlines and crisp two-tone cel shading of the second reference image. One character, full body, mostly front-facing view, standing upright in a stable stance. Clean silhouette, both hands empty with clearly separated fingers. Entire character visible from head to feet with margins around her. Plain light grey background, character-sheet framing. No weapons, no text, no logos, no symbols.
+
+#### attempts/assault-robot_r2_v1.jpg
+
+References:
+
+1. `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_pick_v2.jpg`
+2. `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png`
+
+Prompt:
+
+An original faceless assault robot in dark gunmetal and crimson, with glossy curved shell panels. Darken the light silver of the first reference to dark gunmetal grey. Give her moderate, compact shoulder armour that does not widen her silhouette. Add a big, thick, clearly visible mechanical ponytail made of segmented cables, sweeping up from the back of her crimson masked head and curving out to the side. Confident fashion pose: weight on one hip, one hand on her hip, chin raised. Keep the first reference image's design identity and colour scheme except for the changes described. A clearly adult feminine mechanical robot with mature proportions, approximately 7.5 heads tall. Change the silhouette relative to the first reference: make the hips slightly wider, with rounded curved hip plating, and make the shoulders narrower than in the first reference, so the hips are wider than the shoulders. Keep the waist the same width as the first reference; do not make it thinner. Keep the chest the same size and shape as the first reference; do not enlarge it. Long shapely legs. Form-fitting curvy shell panels with curved panel seams following the body's shape. High-heel-shaped mechanical feet. Completely covered from neck to feet in opaque segmented robotic armour, with no human skin and no anatomical surface detail. Tasteful, non-explicit fashion concept art suitable for a livestream. Stylized anime character design with the clean thin dark outlines and crisp two-tone cel shading of the second reference image. One character, full body, mostly front-facing view, standing upright in a stable stance. Clean silhouette, both hands empty with clearly separated fingers. Entire character visible from head to feet with margins around her. Plain light grey background, character-sheet framing. No weapons, no text, no logos, no symbols.
+
+#### attempts/assault-robot_r2_v2.jpg
+
+References:
+
+1. `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_pick_v2.jpg`
+2. `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png`
+
+Prompt:
+
+An original faceless assault robot in dark gunmetal and crimson, with glossy curved shell panels. Darken the light silver of the first reference to dark gunmetal grey. Give her moderate, sleek crimson shoulder armour that does not widen her silhouette. Add a big, thick, highly visible mechanical ponytail of bundled crimson and gunmetal cables that arcs high from her masked head and falls in a long curve beside her body. Confident dynamic contrapposto, weight shifted onto one hip, one hand on her hip and the other arm slightly out. Keep the first reference image's design identity and colour scheme except for the changes described. A clearly adult feminine mechanical robot with mature proportions, approximately 7.5 heads tall. Change the silhouette relative to the first reference: make the hips slightly wider, with rounded curved hip plating, and make the shoulders narrower than in the first reference, so the hips are wider than the shoulders. Keep the waist the same width as the first reference; do not make it thinner. Keep the chest the same size and shape as the first reference; do not enlarge it. Long shapely legs. Form-fitting curvy shell panels with curved panel seams following the body's shape. High-heel-shaped mechanical feet. Completely covered from neck to feet in opaque segmented robotic armour, with no human skin and no anatomical surface detail. Tasteful, non-explicit fashion concept art suitable for a livestream. Stylized anime character design with the clean thin dark outlines and crisp two-tone cel shading of the second reference image. One character, full body, mostly front-facing view, standing upright in a stable stance. Clean silhouette, both hands empty with clearly separated fingers. Entire character visible from head to feet with margins around her. Plain light grey background, character-sheet framing. No weapons, no text, no logos, no symbols.
+
+#### attempts/infiltrator_r2_v1.jpg
+
+References:
+
+1. `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_pick_v2.jpg`
+2. `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png`
+
+Prompt:
+
+An original curvy infiltrator android in matte black with gold trim, with form-fitting curved shell panels that have subtle glossy sheen on their edges. Her face is an elegant mask-like black face plate with gold edging. Her high-heel-shaped mechanical feet are black with gold trim, replacing the grey feet of the first reference. Confident fashion pose: weight on one hip, one hand on her hip, the other arm slightly out. Keep the first reference image's design identity and colour scheme except for the changes described. A clearly adult feminine mechanical robot with mature proportions, approximately 7.5 heads tall. Change the silhouette relative to the first reference: make the hips slightly wider, with rounded curved hip plating, and make the shoulders narrower than in the first reference, so the hips are wider than the shoulders. Keep the waist the same width as the first reference; do not make it thinner. Keep the chest the same size and shape as the first reference; do not enlarge it. Long shapely legs. Form-fitting curvy shell panels with curved panel seams following the body's shape. High-heel-shaped mechanical feet. Completely covered from neck to feet in opaque segmented robotic armour, with no human skin and no anatomical surface detail. Tasteful, non-explicit fashion concept art suitable for a livestream. Stylized anime character design with the clean thin dark outlines and crisp two-tone cel shading of the second reference image. One character, full body, mostly front-facing view, standing upright in a stable stance. Clean silhouette, both hands empty with clearly separated fingers. Entire character visible from head to feet with margins around her. Plain light grey background, character-sheet framing. No weapons, no text, no logos, no symbols.
+
+#### attempts/infiltrator_r2_v2.jpg
+
+References:
+
+1. `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_pick_v2.jpg`
+2. `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png`
+
+Prompt:
+
+An original curvy infiltrator android in matte black with gold trim, with glossy-accented curved matte black shell panels. Her face is an elegant mask-like black face plate with gold edges and two small swept-back black head fins. Her high-heel-shaped mechanical feet are black with gold trim, replacing the grey feet of the first reference. Confident dynamic contrapposto with weight on one hip, torso turned slightly and a slight over-the-shoulder look toward the viewer, one hand on her hip. Keep the first reference image's design identity and colour scheme except for the changes described. A clearly adult feminine mechanical robot with mature proportions, approximately 7.5 heads tall. Change the silhouette relative to the first reference: make the hips slightly wider, with rounded curved hip plating, and make the shoulders narrower than in the first reference, so the hips are wider than the shoulders. Keep the waist the same width as the first reference; do not make it thinner. Keep the chest the same size and shape as the first reference; do not enlarge it. Long shapely legs. Form-fitting curvy shell panels with curved panel seams following the body's shape. High-heel-shaped mechanical feet. Completely covered from neck to feet in opaque segmented robotic armour, with no human skin and no anatomical surface detail. Tasteful, non-explicit fashion concept art suitable for a livestream. Stylized anime character design with the clean thin dark outlines and crisp two-tone cel shading of the second reference image. One character, full body, mostly front-facing view, standing upright in a stable stance. Clean silhouette, both hands empty with clearly separated fingers. Entire character visible from head to feet with margins around her. Plain light grey background, character-sheet framing. No weapons, no text, no logos, no symbols.
+
+#### attempts/combat-android_r2_v3.jpg
+
+References:
+
+1. `concept-art/placeholders/2027-01-01/robot-girls/combat-android_pick_v1.jpg`
+2. `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png`
+
+Prompt:
+
+Redesign the head completely: this combat android must have a distinctly different helmet from the first reference image. Draw a sleek, elegant, feminine helmet shaped like a long sculpted white bob, with smooth white armour panels sweeping down along both sides to the jawline, a pointed lower edge, and a glossy black face visor covering the entire face from forehead to chin. The visor has one thin glowing cyan horizontal line. No round dome and no outward-sticking ear fins. The rest of the body is a white-and-black combat android with glossy curved shell panels. Confident fashion pose: mostly facing the viewer, weight on one hip, one hand on her hip, the other arm slightly out. Keep the first reference image's design identity and colour scheme except for the changes described. A clearly adult feminine mechanical robot with mature proportions, approximately 7.5 heads tall. Change the silhouette relative to the first reference: make the hips slightly wider, with rounded curved hip plating, and make the shoulders narrower than in the first reference, so the hips are wider than the shoulders. Keep the waist the same width as the first reference; do not make it thinner. Keep the chest the same size and shape as the first reference; do not enlarge it. Long shapely legs. Form-fitting curvy shell panels with curved panel seams following the body's shape. High-heel-shaped mechanical feet. Completely covered from neck to feet in opaque segmented robotic armour, with no human skin and no anatomical surface detail. Tasteful, non-explicit fashion concept art suitable for a livestream. Stylized anime character design with the clean thin dark outlines and crisp two-tone cel shading of the second reference image. One character, full body, mostly front-facing view, standing upright in a stable stance. Clean silhouette, both hands empty with clearly separated fingers. Entire character visible from head to feet with margins around her. Plain light grey background, character-sheet framing. No weapons, no text, no logos, no symbols.
+
+### Superseded initial round-2 attempts
+
+These six images were generated before the proportion correction. They remain in `attempts/` and were not eligible as picks.
+
+#### attempts/combat-android_r2_v1_superseded.jpg
+
+References:
+
+1. `concept-art/placeholders/2027-01-01/robot-girls/combat-android_pick_v1.jpg`
+2. `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png`
+
+Prompt:
+
+An original white-and-black combat android. Give her a NEW sleek, elegant, more feminine helmet, different from the round-domed helmet in the first reference: a narrow tapered white helmet with a dark glossy wraparound visor, one glowing cyan line, and swept-back fin-like panels that suggest a short sculpted bob hairstyle made of armour. She stands in confident dynamic contrapposto with one hand on her hip and the other arm held slightly out, proud upright posture. Keep the first reference image's design identity and colour scheme except for the changes described.  A clearly adult feminine mechanical robot with mature proportions, approximately 7.5 heads tall. Extreme stylized hourglass figure: a very narrow cinched mechanical waist made of segmented joints, wide rounded hip plating, prominent sculpted chest armour plates, and long shapely legs. Form-fitting, glossy, curvy shell panels follow the body's curves, with curved panel seams that emphasise those curves. High-heel-shaped mechanical feet. Completely covered from neck to feet in opaque segmented robotic armour, with no human skin and no anatomical surface detail; the chest and pelvis are smooth sculpted armour plates. Tasteful, non-explicit fashion concept art suitable for a livestream. Stylized anime character design with the clean thin dark outlines and crisp two-tone cel shading of the second reference image. One character, full body, mostly front-facing view, standing upright with feet close together in a stable stance. Clean silhouette, both hands empty with clearly separated fingers. Entire character visible from head to feet with margins around her. Plain light grey background, character-sheet framing. No weapons, no text, no logos, no symbols.
+
+#### attempts/combat-android_r2_v2_superseded.jpg
+
+References:
+
+1. `concept-art/placeholders/2027-01-01/robot-girls/combat-android_pick_v1.jpg`
+2. `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png`
+
+Prompt:
+
+An original white-and-black combat android. Give her a NEW sleek, elegant, more feminine helmet, different from the round-domed helmet in the first reference: a slender white helmet tapering to a pointed chin, a glossy black visor with a single cyan glowing line, and long swept-back white side panels resembling a sculpted futuristic crest. She stands with her weight on one hip, one hand resting on that hip, body turned slightly and looking back over her shoulder toward the viewer, with an assertive stance. Keep the first reference image's design identity and colour scheme except for the changes described.  A clearly adult feminine mechanical robot with mature proportions, approximately 7.5 heads tall. Extreme stylized hourglass figure: a very narrow cinched mechanical waist made of segmented joints, wide rounded hip plating, prominent sculpted chest armour plates, and long shapely legs. Form-fitting, glossy, curvy shell panels follow the body's curves, with curved panel seams that emphasise those curves. High-heel-shaped mechanical feet. Completely covered from neck to feet in opaque segmented robotic armour, with no human skin and no anatomical surface detail; the chest and pelvis are smooth sculpted armour plates. Tasteful, non-explicit fashion concept art suitable for a livestream. Stylized anime character design with the clean thin dark outlines and crisp two-tone cel shading of the second reference image. One character, full body, mostly front-facing view, standing upright with feet close together in a stable stance. Clean silhouette, both hands empty with clearly separated fingers. Entire character visible from head to feet with margins around her. Plain light grey background, character-sheet framing. No weapons, no text, no logos, no symbols.
+
+#### attempts/assault-robot_r2_v1_superseded.jpg
+
+References:
+
+1. `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_pick_v2.jpg`
+2. `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png`
+
+Prompt:
+
+An original faceless assault robot in dark gunmetal and crimson. Darken the light silver of the first reference to dark gunmetal grey. Give her much bulkier, large layered armoured shoulders and a big, thick, clearly visible mechanical ponytail made of segmented cables, sweeping up from the back of her crimson masked head and curving out to the side. She stands with her weight on one hip and one hand on her hip, the other arm slightly away from her body, chin raised confidently. Keep the first reference image's design identity and colour scheme except for the changes described.  A clearly adult feminine mechanical robot with mature proportions, approximately 7.5 heads tall. Extreme stylized hourglass figure: a very narrow cinched mechanical waist made of segmented joints, wide rounded hip plating, prominent sculpted chest armour plates, and long shapely legs. Form-fitting, glossy, curvy shell panels follow the body's curves, with curved panel seams that emphasise those curves. High-heel-shaped mechanical feet. Completely covered from neck to feet in opaque segmented robotic armour, with no human skin and no anatomical surface detail; the chest and pelvis are smooth sculpted armour plates. Tasteful, non-explicit fashion concept art suitable for a livestream. Stylized anime character design with the clean thin dark outlines and crisp two-tone cel shading of the second reference image. One character, full body, mostly front-facing view, standing upright with feet close together in a stable stance. Clean silhouette, both hands empty with clearly separated fingers. Entire character visible from head to feet with margins around her. Plain light grey background, character-sheet framing. No weapons, no text, no logos, no symbols.
+
+#### attempts/assault-robot_r2_v2_superseded.jpg
+
+References:
+
+1. `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_pick_v2.jpg`
+2. `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png`
+
+Prompt:
+
+An original faceless assault robot in dark gunmetal and crimson. Darken the light silver of the first reference to dark gunmetal grey. Give her much bulkier, oversized angular armoured shoulder pauldrons and a big, thick, highly visible mechanical ponytail of bundled crimson and gunmetal cables that arcs high above her masked head and falls in a long loop beside her body. She stands in a bold dynamic contrapposto, shoulders squared, one hand on her hip and the other arm relaxed outward. Keep the first reference image's design identity and colour scheme except for the changes described.  A clearly adult feminine mechanical robot with mature proportions, approximately 7.5 heads tall. Extreme stylized hourglass figure: a very narrow cinched mechanical waist made of segmented joints, wide rounded hip plating, prominent sculpted chest armour plates, and long shapely legs. Form-fitting, glossy, curvy shell panels follow the body's curves, with curved panel seams that emphasise those curves. High-heel-shaped mechanical feet. Completely covered from neck to feet in opaque segmented robotic armour, with no human skin and no anatomical surface detail; the chest and pelvis are smooth sculpted armour plates. Tasteful, non-explicit fashion concept art suitable for a livestream. Stylized anime character design with the clean thin dark outlines and crisp two-tone cel shading of the second reference image. One character, full body, mostly front-facing view, standing upright with feet close together in a stable stance. Clean silhouette, both hands empty with clearly separated fingers. Entire character visible from head to feet with margins around her. Plain light grey background, character-sheet framing. No weapons, no text, no logos, no symbols.
+
+#### attempts/infiltrator_r2_v1_superseded.jpg
+
+References:
+
+1. `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_pick_v2.jpg`
+2. `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png`
+
+Prompt:
+
+An original slender curvy infiltrator android in matte black with gold trim. Keep the shell matte black, retaining curved form-fitting panels with seams emphasising her curves. Her face is an elegant mask-like black face plate with gold edging. Her high-heel-shaped mechanical feet are black with gold trim, replacing the grey feet of the first reference. She stands in a confident fashion contrapposto with weight on one hip, one hand on her hip and the other arm slightly out. Keep the first reference image's design identity and colour scheme except for the changes described.  A clearly adult feminine mechanical robot with mature proportions, approximately 7.5 heads tall. Extreme stylized hourglass figure: a very narrow cinched mechanical waist made of segmented joints, wide rounded hip plating, prominent sculpted chest armour plates, and long shapely legs. Form-fitting, matte black, curvy shell panels follow the body's curves, with curved panel seams that emphasise those curves. High-heel-shaped mechanical feet. Completely covered from neck to feet in opaque segmented robotic armour, with no human skin and no anatomical surface detail; the chest and pelvis are smooth sculpted armour plates. Tasteful, non-explicit fashion concept art suitable for a livestream. Stylized anime character design with the clean thin dark outlines and crisp two-tone cel shading of the second reference image. One character, full body, mostly front-facing view, standing upright with feet close together in a stable stance. Clean silhouette, both hands empty with clearly separated fingers. Entire character visible from head to feet with margins around her. Plain light grey background, character-sheet framing. No weapons, no text, no logos, no symbols.
+
+#### attempts/infiltrator_r2_v2_superseded.jpg
+
+References:
+
+1. `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_pick_v2.jpg`
+2. `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png`
+
+Prompt:
+
+An original slender curvy infiltrator android in matte black with gold trim. Keep the shell matte black, retaining curved form-fitting panels with gold seams emphasising her curves. Her face is an elegant mask-like black face plate with gold edges and two small swept-back black head fins. Her high-heel-shaped mechanical feet are black with gold trim, replacing the grey feet of the first reference. She stands upright with her torso turned slightly and a slight over-the-shoulder look toward the viewer, weight on one hip, one hand on her hip. Keep the first reference image's design identity and colour scheme except for the changes described.  A clearly adult feminine mechanical robot with mature proportions, approximately 7.5 heads tall. Extreme stylized hourglass figure: a very narrow cinched mechanical waist made of segmented joints, wide rounded hip plating, prominent sculpted chest armour plates, and long shapely legs. Form-fitting, matte black, curvy shell panels follow the body's curves, with curved panel seams that emphasise those curves. High-heel-shaped mechanical feet. Completely covered from neck to feet in opaque segmented robotic armour, with no human skin and no anatomical surface detail; the chest and pelvis are smooth sculpted armour plates. Tasteful, non-explicit fashion concept art suitable for a livestream. Stylized anime character design with the clean thin dark outlines and crisp two-tone cel shading of the second reference image. One character, full body, mostly front-facing view, standing upright with feet close together in a stable stance. Clean silhouette, both hands empty with clearly separated fingers. Entire character visible from head to feet with margins around her. Plain light grey background, character-sheet framing. No weapons, no text, no logos, no symbols.
+
+## 2027-01-01: Feminine robot placeholder concepts, round 3
+
+### Tool and settings
+
+- Tool: Grok Bot built-in image generation, GenerateImage
+- Aspect ratio: 9:16
+- Output: JPEG, 720x1280. Original generated files are saved unchanged.
+- The tool did not expose or return seed or model-version information.
+- Round-3 generations recovered: five images, two combat android, two assault robot and one infiltrator. Six requests were started, but the batch was interrupted. A second infiltrator image was not found.
+- Contact sheet: ImageMagick 7.1.1.43 (not an AI tool), using `make_contact_sheet.sh`.
+- No licensed external assets were used.
+
+### Final images
+
+- **Combat android**: `attempts/combat-android_r3_b.jpg`, copied to `concept-art/placeholders/2027-01-01/robot-girls/combat-android_r3_pick.jpg`. Noticeably thicker thighs and fuller hips; shoulders, chest and waist remain very close to round 2.
+- **Assault robot**: `attempts/assault-robot_r3_a.jpg`, copied to `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_r3_pick.jpg`. Noticeably thicker thighs and fuller hips; shoulders, chest and waist remain very close to round 2.
+- **Infiltrator**: the infiltrator's final is **round 2 v2**, approved by Peter. It was copied unchanged from `round2/attempts/infiltrator_r2_v2.jpg` to `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_final_r2v2.jpg`, and the original was kept. Its prompt and references are in the round-2 section of `AI_DISCLOSURE.md`, under `attempts/infiltrator_r2_v2.jpg`.
+
+Contact sheet: `robot-girls_round3_contact_sheet.png`. No extra generations were needed.
+
+The round-3 infiltrator attempt is excluded from consideration and from the contact sheet. It is stored in `attempts/discarded-infiltrator/infiltrator_r3_a.jpg`.
+
+### Prompts and references
+
+Because the batch was interrupted before the results were recorded, the exact pairing between each saved image and its two candidate prompts could not be recovered. Both prompts submitted for each design are listed below.
+
+#### combat-android
+
+Reference for both prompts: `round2/picks/combat-android_r2_pick_v3.jpg`
+
+Saved images:
+
+- `attempts/combat-android_r3_a.jpg`
+- `attempts/combat-android_r3_b.jpg`
+
+Submitted prompt 1:
+
+Edit the reference image of this original adult feminine white-and-black combat android with the bob-shaped white helmet and cyan visor line. Make both thighs noticeably thicker, about 30 percent wider along their upper and middle sections. Make the hips and the rear hip plating noticeably fuller and thicker, with wider rounded hip shells. Keep the same mostly front-facing camera angle as the reference. Keep the shoulders, chest and waist exactly as they are in the reference image: same shoulder width, same chest size and shape, same waist width. Change only the hips, rear hip area and thighs. Preserve the same helmet, colours, panel style, heel-shaped mechanical feet, confident hand-on-hip pose, and clean thin dark outlines with crisp two-tone cel shading. Clearly adult mature proportions. The entire character remains fully covered in opaque segmented robotic armour, with no human skin and no anatomical detail. Tasteful, non-explicit, livestream-safe character concept art. One character, full body, stable upright stance, feet close together, empty hands, entire character visible from head to feet. Plain light grey background, character-sheet framing. No weapons, no text, no logos, no symbols.
+
+Submitted prompt 2:
+
+Edit the reference image of this original adult feminine white-and-black combat android with the bob-shaped white helmet and cyan visor line. Redesign the lower-body armour to have substantially thicker, fuller thighs and substantially fuller, wider, rounded hip plating. The rear portion of the hip armour should also be fuller. Make this a clearly visible change from the reference. Use a slight three-quarter-front camera angle so the fuller hips and the fuller rear hip plating are both visible while the front of the character remains clearly shown. Keep the shoulders, chest and waist exactly as they are in the reference image: same shoulder width, same chest size and shape, same waist width. Change only the hips, rear hip area and thighs. Preserve the same helmet, colours, panel style, heel-shaped mechanical feet, confident hand-on-hip pose, and clean thin dark outlines with crisp two-tone cel shading. Clearly adult mature proportions. The entire character remains fully covered in opaque segmented robotic armour, with no human skin and no anatomical detail. Tasteful, non-explicit, livestream-safe character concept art. One character, full body, stable upright stance, feet close together, empty hands, entire character visible from head to feet. Plain light grey background, character-sheet framing. No weapons, no text, no logos, no symbols.
+
+#### assault-robot
+
+Reference for both prompts: `round2/picks/assault-robot_r2_pick_v2.jpg`
+
+Saved images:
+
+- `attempts/assault-robot_r3_a.jpg`
+- `attempts/assault-robot_r3_b.jpg`
+
+Submitted prompt 1:
+
+Edit the reference image of this original adult feminine gunmetal-and-crimson assault robot with the crimson mask, moderate shoulder armour and long mechanical cable ponytail. Make both thighs noticeably thicker, about 30 percent wider along their upper and middle sections. Make the hips and the rear hip plating noticeably fuller and thicker, with wider rounded hip shells. Keep the same mostly front-facing camera angle as the reference. Keep the shoulders, chest and waist exactly as they are in the reference image: same shoulder width, same chest size and shape, same waist width. Change only the hips, rear hip area and thighs. Preserve the same helmet, colours, panel style, heel-shaped mechanical feet, confident hand-on-hip pose, and clean thin dark outlines with crisp two-tone cel shading. Clearly adult mature proportions. The entire character remains fully covered in opaque segmented robotic armour, with no human skin and no anatomical detail. Tasteful, non-explicit, livestream-safe character concept art. One character, full body, stable upright stance, feet close together, empty hands, entire character visible from head to feet. Plain light grey background, character-sheet framing. No weapons, no text, no logos, no symbols.
+
+Submitted prompt 2:
+
+Edit the reference image of this original adult feminine gunmetal-and-crimson assault robot with the crimson mask, moderate shoulder armour and long mechanical cable ponytail. Redesign the lower-body armour to have substantially thicker, fuller thighs and substantially fuller, wider, rounded hip plating. The rear portion of the hip armour should also be fuller. Make this a clearly visible change from the reference. Use a slight three-quarter-front camera angle so the fuller hips and the fuller rear hip plating are both visible while the front of the character remains clearly shown. Keep the shoulders, chest and waist exactly as they are in the reference image: same shoulder width, same chest size and shape, same waist width. Change only the hips, rear hip area and thighs. Preserve the same helmet, colours, panel style, heel-shaped mechanical feet, confident hand-on-hip pose, and clean thin dark outlines with crisp two-tone cel shading. Clearly adult mature proportions. The entire character remains fully covered in opaque segmented robotic armour, with no human skin and no anatomical detail. Tasteful, non-explicit, livestream-safe character concept art. One character, full body, stable upright stance, feet close together, empty hands, entire character visible from head to feet. Plain light grey background, character-sheet framing. No weapons, no text, no logos, no symbols.
+
+#### infiltrator
+
+Reference for both prompts: `round2/picks/infiltrator_r2_pick_v1.jpg`
+
+Saved images:
+
+- `attempts/discarded-infiltrator/infiltrator_r3_a.jpg` (excluded; only one of the two infiltrator outputs was recovered)
+
+Submitted prompt 1:
+
+Edit the reference image of this original adult feminine matte black-and-gold infiltrator android with the mask face plate and black-and-gold heel feet. Make both thighs noticeably thicker, about 30 percent wider along their upper and middle sections. Make the hips and the rear hip plating noticeably fuller and thicker, with wider rounded hip shells. Keep the same mostly front-facing camera angle as the reference. Keep the shoulders, chest and waist exactly as they are in the reference image: same shoulder width, same chest size and shape, same waist width. Change only the hips, rear hip area and thighs. Preserve the same helmet, colours, panel style, heel-shaped mechanical feet, confident hand-on-hip pose, and clean thin dark outlines with crisp two-tone cel shading. Clearly adult mature proportions. The entire character remains fully covered in opaque segmented robotic armour, with no human skin and no anatomical detail. Tasteful, non-explicit, livestream-safe character concept art. One character, full body, stable upright stance, feet close together, empty hands, entire character visible from head to feet. Plain light grey background, character-sheet framing. No weapons, no text, no logos, no symbols.
+
+Submitted prompt 2:
+
+Edit the reference image of this original adult feminine matte black-and-gold infiltrator android with the mask face plate and black-and-gold heel feet. Redesign the lower-body armour to have substantially thicker, fuller thighs and substantially fuller, wider, rounded hip plating. The rear portion of the hip armour should also be fuller. Make this a clearly visible change from the reference. Use a slight three-quarter-front camera angle so the fuller hips and the fuller rear hip plating are both visible while the front of the character remains clearly shown. Keep the shoulders, chest and waist exactly as they are in the reference image: same shoulder width, same chest size and shape, same waist width. Change only the hips, rear hip area and thighs. Preserve the same helmet, colours, panel style, heel-shaped mechanical feet, confident hand-on-hip pose, and clean thin dark outlines with crisp two-tone cel shading. Clearly adult mature proportions. The entire character remains fully covered in opaque segmented robotic armour, with no human skin and no anatomical detail. Tasteful, non-explicit, livestream-safe character concept art. One character, full body, stable upright stance, feet close together, empty hands, entire character visible from head to feet. Plain light grey background, character-sheet framing. No weapons, no text, no logos, no symbols.
+
+- 2027-01-01: The round-1 robot-girl picks were replaced by these revised picks; the round-1 files remain in git history.

@@ -30,6 +30,7 @@ namespace Game.Greybox
             var player = EnsurePlayer();
             DisableTestDummy();
             EnsureDuelist(player.transform);
+            EnsureSquads(player.transform);
             EnsureHud(player);
             EnsureCamera(player);
         }
@@ -200,9 +201,24 @@ namespace Game.Greybox
             if (FindAnyObjectByType<SquadTrigger>() != null)
                 return;
 
-            PlaceSquad("SquadTrigger_S1", 1, player, new Vector3(-12f, 1f, -14f), SquadTrigger.BuildS1(new Vector3(-12f, 0f, -16f)));
-            PlaceSquad("SquadTrigger_S2", 2, player, new Vector3(0f, 1f, -14f), SquadTrigger.BuildS2(new Vector3(0f, 0f, -16f)));
-            PlaceSquad("SquadTrigger_S3", 3, player, new Vector3(12f, 1f, -14f), SquadTrigger.BuildS3(new Vector3(12f, 0f, -16f)));
+            // Keep the 24 m boss platform clear. Squad pads sit south of the boss gate.
+            PlaceSquadPad("SquadPad_S1", new Vector3(-22f, -0.5f, -32f));
+            PlaceSquadPad("SquadPad_S2", new Vector3(0f, -0.5f, -32f));
+            PlaceSquadPad("SquadPad_S3", new Vector3(22f, -0.5f, -32f));
+            PlaceSquad("SquadTrigger_S1", 1, player, new Vector3(-22f, 1f, -40f), SquadTrigger.BuildS1(new Vector3(-22f, 0f, -42f)));
+            PlaceSquad("SquadTrigger_S2", 2, player, new Vector3(0f, 1f, -40f), SquadTrigger.BuildS2(new Vector3(0f, 0f, -42f)));
+            PlaceSquad("SquadTrigger_S3", 3, player, new Vector3(22f, 1f, -40f), SquadTrigger.BuildS3(new Vector3(22f, 0f, -42f)));
+        }
+
+        void PlaceSquadPad(string name, Vector3 position)
+        {
+            if (GameObject.Find(name) != null)
+                return;
+            var pad = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            pad.name = name;
+            pad.transform.position = position;
+            pad.transform.localScale = new Vector3(20f, 1f, 22f);
+            ApplyMaterial(pad, floorMaterial);
         }
 
         static void PlaceSquad(string name, int fight, Transform player, Vector3 triggerCenter, SquadWave[] waves)

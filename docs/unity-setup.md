@@ -130,7 +130,7 @@ The test dummy, wall-run wall, and greybox platforms stay in the scene file but 
 
 `GreyboxArenaBootstrap` wires the tuning assets. On Play it spawns **Lian** at `(0, 0.9, 2)` if she is not already in the scene. Lian loads `Assets/_Game/Resources/Boss/DuelistArchetype.asset`, `Sector1.asset` and `Lian.asset`, and falls back to `DuelistContentFactory` only if those assets are missing. At 0 HP the player respawns at the checkpoint and Lian resets to Phase 1 with the 2.67 s retry intro.
 
-Squad trigger code remains in the project, but this boss scene does not spawn the Sector 1 squads. Hitboxes, parry windows and boss attacks advance on a fixed 60 Hz combat clock.
+South of the boss platform, Play start places three squad pads: S1 at x -22, S2 at x 0, and S3 at x 22, each around z -32. Walk into a trigger to start that squad. S1 teaches parry. S2 opens with the Striker red low sweep and adds the delayed white cut. S3 is the mixed test, and Lancer B can cloak. Capsules stand in for R-1 Striker, R-2 Lancer and R-3 Gunner. Hitboxes, parry windows and attacks advance on a fixed 60 Hz combat clock.
 
 Runtime WAV files, generator scripts, and READMEs live in `Assets/_Game/Audio/`.
 

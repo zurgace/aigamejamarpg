@@ -2414,3 +2414,239 @@ Keep everything else exactly as the first reference: clearly adult woman in her 
 ## Pairing Lounge and printer checkpoint blockouts, 2027-01-01
 
 Script-drawn plans (`make_blockouts.py`, Python) with no AI imagery, written with Grok Bot (Jam World & Level Artist). See `concept-art/world/2027-01-01/key-locations/blockout/AI_LOG_blockouts.md`.
+
+## Boss-girl turnaround updates: Noa, Rhea v3, Astra v3, Kaede v2, 2027-01-01
+
+Placeholder turnaround updates for Noa (gunner), Rhea v3 with pigtails, Astra v3, and Kaede v2 in the hakama outfit. Rhea v3 pigtails, Astra v3, and Kaede v2 replace the earlier committed sheets at the same paths:
+
+- `concept-art/placeholders/2027-01-01/turnarounds/rhea_turnaround.png` (Rhea v3 pigtails; the ponytail option was not committed)
+- `concept-art/placeholders/2027-01-01/turnarounds/astra_turnaround.png` (Astra v3)
+- `concept-art/placeholders/2027-01-01/turnarounds/kaede_turnaround.png` (Kaede v2)
+
+Noa is a new sheet at `concept-art/placeholders/2027-01-01/turnarounds/noa_turnaround.png`. The earlier brawler Noa was never committed and is mentioned only as discarded attempts. Elf owns the final looks. No files from zurgace/placeholder-mmo were used. No jobs ran on Peter's PCs.
+
+### Pair 2 and glam reworks: Noa, Rhea v2, Astra v2 (2027-01-01)
+
+Cloud generation only, with Grok Bot's GenerateImage tool. No local Anima or Klein run, and nothing from zurgace/placeholder-mmo. Assembly used the same Pillow cut-out script as the first pair (attempts/compose_v2.py, based on attempts/compose2.py). Assembly is not a generation pass.
+
+Direction applied: glamorous, knockout-attractive adult heroines, sexy through silhouette rather than exposure; narrower shoulders, wider hips, hourglass waist, fuller thighs, long legs, moderate chest; form-fitting but fully covered. Later personality direction: Noa a westernized, American-style outgoing tomboy with a confident grin and sporty glam; Rhea v2 super brash with a cocky grin; Astra v2 super cold, icy and aloof, a stunning mid-20s woman in a full tailored coat-dress.
+
+The turnaround spec stayed a neutral A-pose, so Rhea's swagger is carried by the cocky grin rather than a changed stance.
+
+#### Passes
+
+| Character | Passes this stage | Cap | Final |
+|---|---|---|---|
+| Noa | 4 | 7 | Discarded brawler attempts; never committed |
+| Rhea v2 | 3 (passes 5-7; 4 used earlier) | 7 total | Pass 6 front, back and three-quarter, plus the pass 7 side view |
+| Astra v2 | 2 (passes 6-7; 5 used earlier) | 7 total | Pass 7, all four views |
+
+#### Noa
+
+Earlier brawler Noa attempts (passes 1-4) used shield-fists and a high ponytail. Those attempts were discarded and never committed.
+
+#### Rhea v2
+
+- Pass 5, full sheet, attempts/rhea_v2_pass5.jpg. Cocky grin, but shoulders stay broad and the side-view arm hangs down. Not used.
+- Pass 6, full sheet, attempts/rhea_v2_pass6.jpg. Brash cocky grin, big gauntlets, fully covered. Shoulders are only slightly narrower. Side-view arm is steep and close to the thigh. Front, back and three-quarter used.
+- Pass 7, side view, attempts/rhea_v2_pass7_side.jpg. Gauntlet angled forward and down in A-pose, cocky grin. Used. Cap reached.
+
+#### Astra v2
+
+- Pass 6, full sheet, attempts/astra_v2_pass6.jpg. Mid-20s elegant face, fitted full coat-dress, long hair in the back view, fully covered. Expression is a slight smile rather than icy, and the side-view arm hangs down. Not used.
+- Pass 7, full sheet, attempts/astra_v2_pass7.jpg. Cooler, unsmiling face, fitted coat, long waist-length hair in the back view, fully covered. Side-view arm still hangs straight down beside the coat. Used for all four views because the cap was reached. Known defect: the side view is not in A-pose.
+
+Rhea v2 and Astra v2 were intermediate sheets and were not committed. The accepted first-pair files `concept-art/placeholders/2027-01-01/turnarounds/rhea_turnaround.png` and `concept-art/placeholders/2027-01-01/turnarounds/astra_turnaround.png` were left unchanged at that stage.
+
+### Prompts for pair 2 and the reworks
+
+### Rhea v2 pass 5 (references: concept-art/placeholders/2027-01-01/turnarounds/rhea_turnaround.png, glaive_turnaround.png; 16:9)
+
+Character turnaround model sheet of the same adult forge-brawler woman shown in the first reference image, redrawn to be more glamorous, in the same clean flat cel-shaded anime style as the reference images. One wide image with four full-body orthographic views side by side, evenly spaced with clear gaps, left to right: 1) front view facing the viewer, 2) left-facing side view in true profile, 3) back view, 4) three-quarter front view turned about 45 degrees. Same neutral A-pose in every view: standing upright, BOTH arms straight and angled about 35 degrees down from horizontal, out and away from the body, elbows straight, feet apart. In the side view, both arms overlap in the same A-pose, angled forward and down, out and away from the hip, with the gauntlet held out in front of the thigh and clear background between the arm and the body; neither arm hangs straight down. All four figures are the same height on one shared sole baseline. Orthographic, no floor shadow.
+Keep her identity: clearly adult woman in her early thirties, powerful and strong with visible muscle tone and the same body size, short cropped copper-orange spiky hair, heavy plated charcoal-grey exosuit with saturated furnace-orange panels and orange power lines, round glowing furnace-orange core in the centre of her chest, wide belt, charcoal plated trousers, heavy charcoal armoured boots with flat soles and orange trim. Her oversized hydraulic pile-driver gauntlets stay big and bulky, charcoal metal with furnace-orange piston vents, worn on both forearms and hands.
+Changes: make her shoulders a bit narrower and less bulky, her hips wider, her waist more cinched and her thighs fuller, for a strong hourglass silhouette; give her long legs. Make her face glamorous: beautiful, confident, mature adult face with large expressive eyes, defined lashes and a slight flirty, bold smile. Make the armour more glamorous and tailored: sleeker, more form-fitting plates that follow her waist and hips, elegant orange trim lines, while staying fully covered opaque armour. In the back view her hair is the same short cropped length.
+Clean thin dark outlines, crisp two-tone cel shading, no gradients. Saturated colours. Plain light grey background. No text, no labels, no logos. Fully covered, livestream-safe.
+
+### Rhea v2 pass 6 (references: glaive_turnaround.png, rhea_v2_pass5.jpg; 16:9)
+
+Character turnaround model sheet of one original adult woman, drawn in the same clean flat cel-shaded anime style as the style reference. One wide image with four full-body orthographic views side by side, evenly spaced with clear gaps, left to right: 1) front view facing the viewer, 2) left-facing side view in true profile, 3) back view, 4) three-quarter front view turned about 45 degrees. Same neutral A-pose in every view: standing upright, BOTH arms straight and angled about 35 degrees down from horizontal, out and away from the body, elbows straight, feet apart, head facing the same direction as the body. In the side view, both arms overlap in the same A-pose, angled forward and down, out and away from the hip, so the hand is held out in front of the thigh with clear background between the arm and the body; neither arm hangs straight down beside the body. All four figures are the same height, standing on one shared sole baseline. Orthographic, no perspective, no floor shadow.
+Redraw the same forge-brawler woman from the second reference image, more glamorous. She is a clearly adult woman in her early thirties, powerful and strong with visible muscle tone and the same body size, but with shoulders a bit narrower and less bulky than the reference, wider hips, a more cinched waist, fuller thighs and long legs, for a strong hourglass silhouette. Moderate chest.
+Personality must read in her face: super brash. A big cocky, loud, challenging grin, raised eyebrow, bold confident eyes, chin slightly lifted. Beautiful glamorous mature adult face. Keep the neutral A-pose; the swagger is in the expression, not a changed stance.
+Hair: short cropped copper-orange spiky hair; the back view shows the same short crop.
+Outfit identical in every view: heavy plated charcoal-grey exosuit with saturated furnace-orange panels and orange power lines, round glowing furnace-orange core in the centre of her chest, wide belt, charcoal plated trousers, heavy charcoal armoured boots with flat soles and orange trim. Make the armour sleeker and more tailored, form-fitting plates that follow her waist and hips, elegant orange trim, fully covered opaque armour with a closed high collar. Her oversized hydraulic pile-driver gauntlets stay big and bulky, charcoal metal with furnace-orange piston vents, worn on both forearms and hands, same in every view.
+Clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, no gradients, no painterly texture. Saturated colours. Plain light grey background. No text, no labels, no logos, no extra objects. Livestream-safe.
+
+### Rhea v2 pass 7, side (references: rhea_v2_pass6.jpg, rhea_pass4_side.jpg; 3:4)
+
+Redraw the first reference image as ONE full-body figure only: the same forge-brawler woman in true left-facing side profile, facing left, on a plain light grey background. Correct her arms: in the first reference her gauntlet arm angles steeply down close to her thigh. Both arms must be in the same A-pose. In a true side profile both arms overlap, so only ONE arm and ONE gauntlet are visible: a straight arm angled forward and downward about 35 degrees below horizontal, with the oversized gauntlet held out in front of the thigh, and clear grey background between that arm and the body. Behind the body at the hip there is only the charcoal trouser, no second arm and no second gauntlet. Use the second reference image only as the arm-pose guide: its side-view arm reaches forward and down in A-pose.
+Keep the design of the first reference: clearly adult powerful woman in her early thirties, strong hourglass with narrower shoulders, wider hips and fuller thighs, short cropped copper-orange spiky hair, plated charcoal-grey exosuit with saturated furnace-orange panels and orange power lines, glowing furnace-orange chest core, wide belt, charcoal plated trousers, heavy charcoal armoured boots with flat soles and orange trim, oversized bulky hydraulic pile-driver gauntlet of charcoal metal with furnace-orange piston vents. Her face is super brash: a big cocky grin. Fully covered opaque armour. Same clean flat cel-shaded anime style, clean thin dark outlines, two-tone cel shading. No text.
+
+### Astra v2 pass 6 (references: concept-art/placeholders/2027-01-01/turnarounds/astra_turnaround.png, glaive_turnaround.png; 16:9)
+
+Character turnaround model sheet of the same adult star-navigator woman shown in the first reference image, redrawn to be more alluring, in the same clean flat cel-shaded anime style as the reference images. One wide image with four full-body orthographic views side by side, evenly spaced with clear gaps, left to right: 1) front view facing the viewer, 2) left-facing side view in true profile, 3) back view, 4) three-quarter front view turned about 45 degrees. Same neutral A-pose in every view: standing upright, BOTH arms straight and angled about 35 degrees down from horizontal, out and away from the body, elbows straight, hands open and empty, feet apart. In the side view, both arms overlap in the same A-pose, angled forward and down, out and away from the hip, with the hand held out in front of the coat and clear background between the arm and the body; neither arm hangs straight down. All four figures are the same height on one shared sole baseline. Orthographic, no floor shadow.
+She is a stunning, elegant woman in her mid-twenties, with a head-turning, glamorous beauty: beautiful youthful-adult face, large expressive eyes with elegant lashes, refined features, a confident slight smile. Narrower shoulders, pronounced hourglass figure with a slim cinched waist, wide hips, fuller thighs, long legs, moderate chest.
+Keep her identity: long straight silver-blue hair falling to her waist, in clear locks; in the back view the hair is the same long length, reaching her waist, not a bob. She keeps her full-length midnight-blue coat-dress with the tall stiff standing collar, gold piping and gold star-chart lines, long sleeves, and midnight-blue knee-high heeled boots with gold trim and one slim heel, the same heel in every view. Palette: deep saturated midnight blue and rich gold.
+Changes: the coat-dress is tailored and fitted, cinched at the waist and following her hips, showing her hourglass waist, hips and long legs through the silhouette; the long skirt is fitted over the hips and falls to her calves with the front slit. Fully covered, opaque fabric, high collar, no skimpy clothing, no exposure.
+Exactly one floating astrolabe disc, a flat circular gold-and-midnight-blue astronomical instrument with concentric rings and a star motif, hovering upright beside her left shoulder, the same size in every view. Hands empty.
+Clean thin dark outlines, crisp two-tone cel shading, no gradients. Saturated colours. Plain light grey background. No text, no labels, no logos. Livestream-safe.
+
+### Astra v2 pass 7 (references: glaive_turnaround.png, astra_v2_pass6.jpg; 16:9)
+
+Character turnaround model sheet of one original adult woman, drawn in the same clean flat cel-shaded anime style as the style reference. One wide image with four full-body orthographic views side by side, evenly spaced with clear gaps, left to right: 1) front view facing the viewer, 2) left-facing side view in true profile, 3) back view, 4) three-quarter front view turned about 45 degrees. Same neutral A-pose in every view: standing upright, BOTH arms straight and angled about 35 degrees down from horizontal, out and away from the body, elbows straight, feet apart, head facing the same direction as the body. In the side view, both arms overlap in the same A-pose, angled forward and down, out and away from the hip, so the hand is held out in front of the thigh with clear background between the arm and the body; neither arm hangs straight down beside the body. All four figures are the same height, standing on one shared sole baseline. Orthographic, no perspective, no floor shadow.
+Redraw the same star-navigator woman from the second reference image. She is a stunning, elegant woman in her mid-twenties with head-turning beauty: narrower shoulders, pronounced hourglass with a slim cinched waist, wide hips, fuller thighs, long legs, moderate chest.
+Personality must read in her face: super cold. An icy, aloof, beautiful expression: cool half-lidded eyes, level brows, a composed unsmiling mouth, distant and elegant, looking down on the viewer. Not smiling, not warm.
+Hair: long straight silver-blue hair falling to her waist; the back view shows the same long hair to the waist, not a bob.
+Outfit identical in every view: her full-length midnight-blue coat-dress with a tall stiff standing collar, gold piping and gold star-chart lines, long sleeves, tailored and fitted, cinched at the waist and following her hips, long fitted skirt to the calves with a front slit, midnight-blue knee-high heeled boots with gold trim and one slim heel. Fully covered opaque fabric, no skimpy clothing. Palette: deep saturated midnight blue and rich gold.
+Exactly one floating astrolabe disc, a flat circular gold-and-midnight-blue astronomical instrument, hovering upright beside her left shoulder, same size in every view. Hands empty.
+Clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, no gradients, no painterly texture. Saturated colours. Plain light grey background. No text, no labels, no logos, no extra objects. Livestream-safe.
+
+### Noa gunner, Rhea v3 hair options, Astra v3, Kaede v2 (2027-01-01)
+
+Cloud generation only, with Grok Bot's GenerateImage tool. No local Anima or Klein run, and nothing from zurgace/placeholder-mmo. Assembly and baseline alignment used Pillow cut-outs, the same method as attempts/compose2.py. Assembly is not a generation pass.
+
+Peter approved extra passes at 9:46 AM Central: Rhea, Astra and Kaede each received 3 extra passes, raising those caps from 7 to 10. Noa's cap stayed 7.
+
+Later direction in this stage: Noa is a tomboy gunner with a cowboy-inspired frontier look, forest green and ivory, and her high ponytail is replaced by a stylish feminine short cut. Rhea v3 keeps the ponytail change away from the earlier short spiky hair, and is delivered as two hairstyle options that differ only in the hair. The pigtails version was picked for this commit. The ponytail option was not committed. Astra v3 fixes the side-view arm and makes the expression icy and aloof. Kaede v2 replaces the long white coat with a Japanese-inspired silhouette so she no longer reads like Astra.
+
+#### Passes
+
+A pass is one GenerateImage call for that character. Both Rhea hairstyles share Rhea's 10-pass budget.
+
+| Character | Passes used | Cap | Final |
+|---|---|---|---|
+| Noa gunner | 6 of 7 (4 earlier as the brawler, plus passes 5 and 6) | 7 | Pass 5 front, back and three-quarter, plus the pass 6 side view |
+| Rhea v3 | 10 of 10 (7 earlier, plus passes 8, 9 and 10) | 10 | Pigtails picked: pass 10, edited from the ponytail sheet. Ponytail option not committed |
+| Astra v3 | 9 of 10 (7 earlier, plus passes 8 and 9) | 10 | Pass 9, all four views |
+| Kaede v2 | 8 of 10 (3 earlier, plus passes 4 through 8) | 10 | Pass 4 front, back and three-quarter, plus the pass 6 side view |
+
+#### Noa
+
+- Pass 5, full sheet, attempts/noa_gunner_pass5.jpg. Cowboy hat, short tousled dark bob, confident grin, cropped forest-green jacket with ivory panels, high closed collar, two holstered revolvers, cowboy boots. The side-view arm reaches forward almost horizontally. Front, back and three-quarter used.
+- Pass 6, side view, attempts/noa_gunner_pass6_side.jpg. Arm angled forward and down in A-pose, same short bob, hat and holster. Used.
+- The previous brawler sheet was discarded and never committed. The gunner sheet is the Noa turnaround in this commit.
+
+#### Rhea v3
+
+- Pass 8, full sheet, attempts/rhea_v3_pass8.jpg. Long copper ponytail, cocky grin, smaller shoulder caps, narrower shoulders, tapered waist and wider hips than v2, sleeker charcoal and orange suit, big pile-driver gauntlets, furnace core. The side-view gauntlet hangs beside the thigh. Front, back and three-quarter used for the ponytail sheet.
+- Pass 9, side view, attempts/rhea_v3_pass9_side.jpg. Gauntlet angled forward and down in A-pose, ponytail kept. Used in the ponytail sheet.
+- Pass 10, pigtails edit of the assembled ponytail sheet, attempts/rhea_v3_pass10_pigtails.jpg. Two high copper pigtails. Body, suit, gauntlets, bust and face stay very close to the ponytail sheet. Silhouette overlap of the body below the hair is about 0.94 to 0.97 per view. Used for the pigtails sheet after the four figures were placed on the shared baseline.
+- The pigtails version was picked. The ponytail option was not committed.
+
+#### Astra v3
+
+- Pass 8, full sheet, attempts/astra_v3_pass8.jpg. Side-view arm is in A-pose, angled forward and down. Expression is cooler than v2 but still mild. Not used as the final.
+- Pass 9, expression edit, attempts/astra_v3_pass9_icy.jpg. Half-lidded cool eyes and an unsmiling mouth, icy and aloof. Side-view A-pose kept. Outfit, long silver-blue hair and astrolabe match v2. Used for all four views, then aligned to the shared baseline.
+
+#### Kaede v2
+
+- Pass 4, full sheet, attempts/kaede_v2_pass4.jpg. Japanese-inspired silhouette: white kimono wrap, wide sleeves, indigo shoulder plates, indigo sash, wide pleated indigo hakama, sword at the hip, serene face, high collar. Side-view arm hangs down. Front, back and three-quarter used.
+- Pass 5, side view, attempts/kaede_v2_pass5_side.jpg. Near arm is in A-pose, but a second arm hangs down beside the sword. Not used.
+- Pass 6, side view, attempts/kaede_v2_pass6_side.jpg. One arm angled forward and down, open hand held clear of the sheathed sword. Used.
+- Pass 7, side view, attempts/kaede_v2_pass7_side.jpg. A second hand hangs beside the hip. Not used.
+- Pass 8, side view, attempts/kaede_v2_pass8_side.jpg. A second arm hangs down beside the sword again. Not used.
+
+#### Final sheets
+
+- `concept-art/placeholders/2027-01-01/turnarounds/noa_turnaround.png`
+- `concept-art/placeholders/2027-01-01/turnarounds/rhea_turnaround.png` (Rhea v3 pigtails; replaces the earlier committed sheet at this path)
+- `concept-art/placeholders/2027-01-01/turnarounds/astra_turnaround.png` (Astra v3; replaces the earlier committed sheet at this path)
+- `concept-art/placeholders/2027-01-01/turnarounds/kaede_turnaround.png` (Kaede v2; replaces the earlier committed sheet at this path)
+
+The Rhea v3 ponytail option was not committed.
+
+#### Leftover issues
+
+- Rhea v3 shoulders are narrower and the hips are wider than v2, but the hourglass change is moderate rather than dramatic, especially in the front view. The side view shows the wider hip more clearly.
+- In the pigtail side view, the two tails overlap, so the profile reads mostly as one tail behind the head. Front, back and three-quarter show both pigtails clearly.
+- Noa's revolvers are stylized frontier revolvers with ivory grips. They are original and unbranded, but they read more as western revolvers than as strongly sci-fi weapons.
+- Kaede's wide kimono sleeves make the A-pose arms look a little lower than the other sheets, but the hands are open and away from the body.
+
+### Prompts for this stage
+
+### Noa gunner pass 5, full sheet (16:9)
+
+Character turnaround model sheet of one original adult woman, drawn in the same clean flat cel-shaded anime style as the style reference. One wide image with four full-body orthographic views side by side, evenly spaced with clear gaps, left to right: 1) front view facing the viewer, 2) left-facing side view in true profile, 3) back view, 4) three-quarter front view turned about 45 degrees. Same neutral A-pose in every view: standing upright, BOTH arms straight and angled about 35 degrees down from horizontal, out and away from the body, elbows straight, feet apart, head facing the same direction as the body. In the side view, both arms overlap in the same A-pose, angled forward and down, out and away from the hip, so the hand is held out in front of the thigh with clear background between the arm and the body; neither arm hangs straight down beside the body. All four figures are the same height, standing on one shared sole baseline. Orthographic, no perspective, no floor shadow.
+She is a glamorous, knockout-attractive adult tomboy gunner in her late twenties, westernized and American-style, outgoing, with a big confident open grin and bright lively eyes. Athletic but curvy, with narrower shoulders, a pronounced hourglass waist, wide hips, fuller thighs, long legs, moderate chest. Beautiful mature adult face.
+Hair: a stylish, feminine short haircut, a tousled chin-length bob in dark brown, soft and girly-glam, with wispy pieces framing her face. No ponytail. She wears a cowboy-style hat with a curved brim and creased crown, forest green with an ivory band, sitting on the short bob. In the back view the hat and the short bob are visible, with the hair ending at the nape.
+Outfit identical in every view, a cowboy-inspired frontier look over armored gear: a fitted cropped duster jacket in forest green with ivory trim and leather-brown collar and cuffs, ending at the hips, worn open over a fitted forest-green armored top with a high closed collar that covers the chest completely; long fitted sleeves; a leather-brown gun belt with two hip holsters; fitted forest-green armored trousers with ivory side stripes; leather-brown and forest-green cowboy boots with a low heel, the same boot in every view. Palette: rich saturated forest green and warm ivory, with leather-brown accents.
+Weapons: a pair of original stylized sci-fi revolvers, sleek fictional energy revolvers with forest-green frames, ivory grips and a small glowing ivory cylinder, each sitting in a leather-brown hip holster, one on each hip. They are holstered, never held, never floating. Her hands are empty. No shields, no gauntlets.
+Clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, no gradients, no painterly texture. Saturated colours. Plain light grey background. No text, no labels, no logos, no brand marks, no extra objects. Fully clothed, opaque fabric and armour, high closed coverage, no cleavage, no sheer fabric, nothing explicit. Livestream-safe.
+
+### Noa gunner pass 6, side (references: noa_gunner_pass5.jpg, kaede_pass3_side.jpg; 3:4)
+
+Redraw the first reference image as ONE full-body figure only: the same tomboy gunner in true left-facing side profile, facing left, on a plain light grey background. Correct her arm: in the first reference the side-view arm reaches straight forward, almost horizontal, like pointing. Both arms must be in the same A-pose. In a true side profile both arms overlap, so only ONE arm is visible: a straight arm angled forward and DOWNWARD about 35 degrees below horizontal, elbow straight, with the open empty hand held out in front of the thigh at about mid-thigh height, and clear grey background between that arm and the body. The arm is not horizontal and does not hang straight down. Use the second reference only as the arm-pose guide: its side-view arm angles forward and down in A-pose.
+Keep everything else exactly as the first reference: clearly adult woman in her late twenties, athletic curvy hourglass, stylish feminine short tousled dark brown bob, forest-green cowboy hat with ivory band, fitted cropped forest-green duster jacket with ivory panels and leather-brown collar and cuffs over a fitted forest-green top with a high closed collar, leather-brown gun belt with a holstered original sci-fi revolver on the hip, fitted forest-green trousers with an ivory side stripe, forest-green and leather-brown cowboy boots. Big confident grin. Fully covered. Same clean flat cel-shaded anime style, clean thin dark outlines, two-tone cel shading. No text.
+
+### Rhea v3 pass 8, full sheet (16:9)
+
+Character turnaround model sheet of the same adult forge-brawler woman shown in the second reference image, strongly redesigned to be glamorous, in the same clean flat cel-shaded anime style. One wide image with four full-body orthographic views side by side, evenly spaced with clear gaps, left to right: 1) front view facing the viewer, 2) left-facing side view in true profile, 3) back view, 4) three-quarter front view turned about 45 degrees. Same neutral A-pose in every view: standing upright, BOTH arms straight and angled about 35 degrees down from horizontal, out and away from the body, elbows straight. In the side view, both arms overlap in the same A-pose, angled forward and down, out and away from the hip, with the gauntlet held out in front of the thigh and clear background between the arm and the body; neither arm hangs straight down. All four figures are the same height on one shared sole baseline. Orthographic, no floor shadow.
+Make the silhouette change obvious compared with the reference: clearly narrower shoulders, with SMALL shoulder pauldrons and a slimmer upper torso; a clearly tapered hourglass waist; clearly wider hips and fuller thighs; long legs. She stays strong and toned, a powerful adult woman in her early thirties, but her shape is a glamorous hourglass, not a broad bulky block.
+Hair change: replace her short cropped spiky hair with a copper-orange PONYTAIL, tied high at the back of the head, the tail reaching her shoulder blades, with a few loose copper bangs at the forehead. In the back view the ponytail is clearly visible, the same length, hanging down her back.
+Face: original, glamorous and brash, a big cocky grin, bold confident eyes, beautiful mature adult face. Not a likeness of any existing character.
+Outfit identical in every view: a more fitted, sleeker charcoal-grey armoured suit with saturated furnace-orange panel lines and orange power lines, tailored to follow her narrow waist and wide hips; small sleek shoulder caps instead of heavy pauldrons; a round glowing furnace-orange core in the centre of her chest; a fitted belt; sleek charcoal armoured trousers; fitted charcoal armoured boots with flat soles and orange trim. Fully covered opaque armour with a closed collar.
+Her oversized hydraulic pile-driver gauntlets stay big and bulky, charcoal metal with furnace-orange piston vents, worn on both forearms and hands, same in every view.
+Clean thin dark outlines, crisp two-tone cel shading, no gradients. Saturated charcoal and furnace orange. Plain light grey background. No text, no labels, no logos. Livestream-safe.
+
+### Rhea v3 pass 9, side (references: rhea_v3_pass8.jpg, rhea_pass4_side.jpg; 3:4)
+
+Redraw the first reference image as ONE full-body figure only: the same forge-brawler woman in true left-facing side profile, facing left, on a plain light grey background. Correct her arm: in the first reference the side-view gauntlet hangs down beside her thigh. Both arms must be in the same A-pose. In a true side profile both arms overlap, so only ONE arm and ONE gauntlet are visible: a straight arm angled forward and downward about 35 degrees below horizontal, with the oversized gauntlet held out in front of the thigh, and clear grey background between that arm and the body. Behind the body at the hip there is only the charcoal trouser, no second arm and no second gauntlet. Use the second reference only as the arm-pose guide: its side-view arm reaches forward and down in A-pose.
+Keep the design of the first reference exactly: clearly adult strong toned woman in her early thirties, narrower shoulders with small shoulder caps, tapered waist, wider hips and fuller thighs, long copper-orange ponytail tied high, glamorous brash face with a cocky grin, fitted sleek charcoal-grey armoured suit with saturated furnace-orange panel lines, glowing furnace-orange chest core, fitted belt, charcoal armoured boots with flat soles and orange trim, oversized bulky hydraulic pile-driver gauntlet of charcoal metal with furnace-orange piston vents. Fully covered opaque armour. Same clean flat cel-shaded anime style, clean thin dark outlines, two-tone cel shading. No text.
+
+### Rhea v3 pass 10, pigtails edit (reference: rhea_v3_ponytail_composite.png; 16:9)
+
+Edit the reference turnaround sheet. Keep the exact same four figures, the exact same body, proportions, bust, pose, suit, gauntlets, furnace core, boots, faces, expressions, colours, lighting, scale, spacing and light grey background. Change ONLY the hairstyle.
+Replace the single long copper-orange ponytail with copper-orange pigtails: two high twin tails, one on each side of the head, tied with dark bands, each tail long and full, falling to about the shoulder blades. The contrast with the ponytail must be bold and obvious in every view.
+Front view: two copper pigtails, one on the left and one on the right of her head.
+Left profile view: the two pigtails are visible behind and beside her head, both copper.
+Back view: two copper pigtails hanging from the back of her head, left and right, with no single central ponytail.
+Three-quarter view: two copper pigtails.
+Do not change her face, her cocky grin, her shoulders, her hips, her waist, her chest, her suit or her gauntlets. Same clean flat cel-shaded anime style. No text.
+
+### Astra v3 pass 8, full sheet (16:9)
+
+Character turnaround model sheet of the same adult star-navigator woman shown in the first reference image, kept the same except for two corrections, in the same clean flat cel-shaded anime style. One wide image with four full-body orthographic views side by side, evenly spaced with clear gaps, left to right: 1) front view facing the viewer, 2) left-facing side view in true profile, 3) back view, 4) three-quarter front view turned about 45 degrees. Same neutral A-pose in every view. All four figures the same height on one shared sole baseline. Orthographic, no floor shadow.
+Correction 1, side view: in the first reference the side-view arm hangs straight down beside the coat. In this sheet the side-view arm must be in A-pose: both arms overlap in profile, so only ONE arm is visible, a straight arm angled forward and downward about 35 degrees below horizontal, with the open empty hand held out in front of the coat and clear grey background between that arm and the body. No arm hangs beside the coat. The second reference shows this correct side-view A-pose; copy that arm angle.
+Correction 2, expression: make her face clearly icy and aloof in the front, side and three-quarter views: cool half-lidded eyes, slightly lowered brows, a composed unsmiling mouth, distant and elegant, looking down on the viewer. No smile.
+Keep everything else exactly as the first reference: stunning elegant woman in her mid-twenties, hourglass figure, long straight silver-blue hair to the waist, and the back view shows the same long hair to the waist; full-length fitted midnight-blue coat-dress with a tall stiff standing collar, gold piping and gold star-chart lines, long sleeves, fitted waist and hips, long skirt to the calves, midnight-blue knee-high heeled boots with gold trim and one slim heel. Fully covered, opaque fabric. Exactly one floating astrolabe disc, a flat circular gold-and-midnight-blue astronomical instrument, hovering upright beside her left shoulder, same size in every view. Hands empty.
+Clean thin dark outlines, crisp two-tone cel shading, no gradients. Deep saturated midnight blue and rich gold. Plain light grey background. No text, no labels, no logos. Livestream-safe.
+
+### Astra v3 pass 9, icy expression edit (reference: astra_v3_pass8.jpg; 16:9)
+
+Edit the reference image, keeping the same four-view turnaround, same layout, same body, same outfit, same hair, same astrolabe, same poses and the same light grey background. Change ONLY her facial expression in the front view, the side view and the three-quarter view. Make her clearly icy and aloof: cool half-lidded eyes with a cold stare, slightly lowered elegant brows, a composed unsmiling mouth with the corners level or slightly down, distant and proud, looking down on the viewer. No smile at all.
+Do not change the side-view arm: it is already in A-pose, angled forward and down with the hand held out in front of the coat, and it must stay that way. Keep her a stunning elegant woman in her mid-twenties, long silver-blue hair to the waist, fitted midnight-blue coat-dress with tall collar and gold trim, fully covered. Same clean flat cel-shaded anime style. No text.
+
+### Kaede v2 pass 4, full sheet (16:9)
+
+Character turnaround model sheet of one original adult woman, drawn in the same clean flat cel-shaded anime style as the style reference. One wide image with four full-body orthographic views side by side, evenly spaced with clear gaps, left to right: 1) front view facing the viewer, 2) left-facing side view in true profile, 3) back view, 4) three-quarter front view turned about 45 degrees. Same neutral A-pose in every view: standing upright, BOTH arms straight and angled about 35 degrees down from horizontal, out and away from the body, elbows straight, feet apart, head facing the same direction as the body. In the side view, both arms overlap in the same A-pose, angled forward and down, out and away from the hip, so the hand is held out in front of the thigh with clear background between the arm and the body; neither arm hangs straight down beside the body. All four figures are the same height, standing on one shared sole baseline. Orthographic, no perspective, no floor shadow.
+She is a glamorous, knockout-attractive adult swordswoman in her late twenties, pure and modest, with a serene, gentle, elegant face: soft calm eyes and a quiet gentle closed-mouth smile. Narrower shoulders, pronounced hourglass with a slim cinched waist, wide hips, fuller thighs, long legs, moderate chest.
+Hair: long straight dark hair with a deep indigo sheen, falling straight to her waist, straight-cut bangs; the back view shows the same long hair to the waist.
+Outfit identical in every view, a distinctly Japanese-inspired silhouette, modest and fully covered: a kimono-cut wrap jacket in crisp white with saturated deep indigo trim and indigo collar, crossed closed over the chest, with a HIGH CLOSED collar covering the neck, and wide kimono sleeves; light indigo armour plates over the shoulders and a fitted indigo chest plate under the wrap, all covered by the jacket; a wide indigo sash at the waist; below the sash, hakama-style pleated wide trousers in deep indigo, split and flowing to the ankles, clearly wide and pleated, not a long coat; white tabi-style boots with indigo trim and a low heel, the same boot in every view. No long western coat, no coat tails. Palette: crisp white and rich saturated indigo.
+Weapon: exactly one long curved single-edged sword in a white-and-indigo scabbard, worn at her left hip through the sash, the same sword in every view, hands empty.
+Clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, no gradients, no painterly texture. Saturated colours. Plain light grey background. No text, no labels, no logos, no brand marks, no extra objects. Fully clothed, opaque fabric and armour, high closed coverage, no cleavage, no sheer fabric, nothing explicit. Livestream-safe.
+
+### Kaede v2 pass 5, side (references: kaede_v2_pass4.jpg, kaede_pass3_side.jpg; 3:4)
+
+Redraw the first reference image as ONE full-body figure only: the same swordswoman in true left-facing side profile, facing left, on a plain light grey background. Correct her arm: in the first reference the side-view arm hangs straight down beside the hakama. Both arms must be in the same A-pose. In a true side profile both arms overlap, so only ONE arm is visible: a straight arm angled forward and downward about 35 degrees below horizontal, elbow straight, with the open empty hand held out in front of the thigh, and clear grey background between that arm and the body. The wide sleeve follows that angled arm. No arm hangs straight down. Use the second reference only as the arm-pose guide: its side-view arm angles forward and down in A-pose.
+Keep everything else exactly as the first reference: clearly adult woman in her late twenties, serene gentle elegant face, long straight dark hair to the waist, Japanese-inspired outfit: white kimono-cut wrap jacket with deep indigo trim, high closed collar, wide kimono sleeves, indigo shoulder armour plates, wide indigo sash, hakama-style pleated wide indigo trousers, white tabi-style boots with indigo straps and a low heel, one long curved sword in a white-and-indigo scabbard at her left hip. Modest and fully covered. Same clean flat cel-shaded anime style, clean thin dark outlines, two-tone cel shading. No text.
+
+### Kaede v2 pass 6, side (references: kaede_v2_pass4.jpg, kaede_pass3_side.jpg; 3:4)
+
+Draw ONE full-body figure only: the swordswoman from the first reference, in true left-facing side profile, facing left, on a plain light grey background.
+Arms: both arms are in the same A-pose. In a true side profile the far arm is completely hidden behind the torso and the near arm. Draw only ONE arm. That one near arm is straight and angled forward and downward about 35 degrees below horizontal, with the open empty hand held out in front of the thigh, and clear grey background between that arm and the body. There is NO second hand and NO second arm anywhere: nothing hangs down beside the hakama, and no hand touches the sword. The curved sword stays sheathed at her hip, hanging from the sash, untouched.
+Keep the design of the first reference exactly: clearly adult woman in her late twenties, serene gentle elegant face in profile, long straight dark hair to the waist, white kimono-cut wrap jacket with deep indigo trim, high closed collar, wide white kimono sleeve on the angled arm, indigo shoulder armour plate, wide indigo sash, hakama-style pleated wide indigo trousers, white tabi-style boots with indigo straps and a low heel, one long curved sword in a white-and-indigo scabbard at the hip. Modest and fully covered. Use the second reference only as the arm-pose guide. Same clean flat cel-shaded anime style, clean thin dark outlines, two-tone cel shading. No text.
+
+### Kaede v2 pass 7, side (references: kaede_v2_pass4.jpg, kaede_pass3_side.jpg; 3:4)
+
+Draw ONE full-body figure only: the swordswoman from the first reference, in true left-facing side profile, facing left, standing in a neutral A-pose, on a plain light grey background.
+Her hands are empty and open, fingers relaxed. She is NOT holding, touching or drawing the sword. The curved sword stays sheathed in its scabbard, hanging from the sash at her hip, separate from her hands.
+Only ONE arm is visible, because in true side profile the far arm is hidden behind the torso. That visible arm is straight and angled forward and downward about 35 degrees below horizontal, the open hand held out in front of the upper thigh, with clear grey background between the arm and the body. No arm hangs straight down. No second hand appears.
+Match the second reference's arm angle and empty open hand.
+Keep the design of the first reference: clearly adult woman in her late twenties, serene gentle face in profile, long straight dark hair to the waist, white kimono-cut wrap jacket with deep indigo trim, high closed collar, wide white kimono sleeve, indigo shoulder armour plate, wide indigo sash, hakama-style pleated wide indigo trousers, white tabi-style boots with indigo straps and a low heel, sheathed curved sword at the hip. Modest and fully covered. Same clean flat cel-shaded anime style, clean thin dark outlines, two-tone cel shading. No text.
+
+### Kaede v2 pass 8, side (references: kaede_pass3_side.jpg, kaede_v2_pass4.jpg; 3:4)
+
+Character turnaround side view, ONE figure only, plain light grey background.
+The first reference is a finished side-profile turnaround of a different woman. Copy ONLY its pose and its arm placement: true left profile facing left, neutral A-pose, exactly one visible arm, straight, angled forward and down about 35 degrees below horizontal, open empty hand held out in front of the thigh, clear grey background between the arm and the body, no second arm and no second hand anywhere.
+The second reference is the character to draw. Draw HER design in that pose: clearly adult woman in her late twenties, serene gentle face in profile, long straight dark hair falling to the waist down her back, white kimono-cut wrap jacket with deep indigo trim, high closed collar, wide white kimono sleeve, indigo shoulder armour plate, wide indigo sash, hakama-style pleated wide indigo trousers, white tabi-style boots with indigo straps and a low heel. A sheathed curved sword hangs from the sash at her hip, behind the hanging sleeve line, and her hands do not touch it. Both hands are empty.
+Modest and fully covered. Clean flat cel-shaded anime style, clean thin dark outlines, two-tone cel shading. No text.
+

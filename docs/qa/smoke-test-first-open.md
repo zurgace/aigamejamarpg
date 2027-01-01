@@ -1,10 +1,10 @@
 # Unity URP first-open smoke test
 
-> For Peter on CachyOS (Arch Linux). Local corrected copy matching the game at `fb7053a` or later. This copy is not committed.
+> For Peter on CachyOS (Arch Linux). Local corrected copy matching the game at `62a3be4` or later. This copy is not committed.
 
 - Tester:
 - Test date (actual):
-- Branch and commit: `claude-mode` @ `fb7053a` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
+- Branch and commit: `claude-mode` @ `62a3be4` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
 - Unity version: **6000.7.1f1** (Unity 6.7 LTS, changeset `d6f3d73be958`), from `ProjectSettings/ProjectVersion.txt`
 - Machine: CachyOS (Arch Linux). No Windows PC is confirmed for this test.
 - Result / bugs:
@@ -69,7 +69,7 @@ chmod +x UnityHub-x86_64.AppImage
 
 - [ ] `m_EditorVersion` is `6000.7.1f1`, and Help > About Unity shows the same version. Unity does not offer to upgrade the project. After opening and closing, `ProjectVersion.txt` is unchanged.
 - [ ] The checkout follows `docs/unity-setup.md` without undocumented manual steps. Note any step that differs. That setup doc still says only "Windows Build Support" and does not say Mono, and it does not mention Arch.
-- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file under `Assets/` has a corresponding asset. At `fb7053a`, all 454 `.meta` files under `Assets/` have unique GUIDs, including the Sector 1 kit (26 FBX, 4 textures, and 5 folders). After import, check that the Console shows no import error for the kit and that Unity did not rewrite or add `.meta` files (`git status --short`). If a kit piece appears, check whether its atlas texture is applied; the FBX metas have no material remaps.
+- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file under `Assets/` has a corresponding asset. At `62a3be4`, all 457 `.meta` files under `Assets/` have unique GUIDs, including the Sector 1 kit (26 FBX, 5 textures, 2 materials, and 5 folders). After import, check that the Console shows no import error for the kit and that Unity did not rewrite or add `.meta` files (`git status --short`). Outside Play Mode, inspect a Sector 1 kit FBX in `Assets/_Game/Environment/Sector1/Skybridge/Meshes/`: its material should be the URP Lit `M_S1_KitAtlas`, with the atlas texture applied and no pink shader. `s1_boss_banner_frame.fbx` should also use `M_S1_GirlAccent_Swappable`. In `s1_kit_atlas_metallic_smoothness.png`, **sRGB (Color Texture)** should be off.
 - [ ] `.gitignore` covers `Library/`, `Temp/`, `Logs/`, and `UserSettings/` at the repository root. `git check-ignore -v Library Temp Logs UserSettings` confirms they are ignored.
 - [ ] `git ls-files` lists no tracked files inside `Library/`, `Temp/`, `Logs/`, or `UserSettings/`.
 - [ ] After the first import, `git status` shows no unexplained changes. `Packages/packages-lock.json` now lists `com.unity.splines` 2.9.2, plus `com.unity.mathematics` 1.4.0 and `com.unity.settings-manager` 2.1.2. Cinemachine 6.7.0's lock entry specifies splines 2.8.4, and the resolved splines version is 2.9.2. If the lock file still changes, record the package and version Unity added or changed. Do not commit that change during this read-only check; just record it.
@@ -131,7 +131,7 @@ Do this pass before the separate arena tests. Open **`Assets/_Game/Scenes/Title.
 
 Expected route: **Title → Hair colour → pick → Opening (Pairing Lounge cutscene and kidnapping) → Tutorial (T0) → HomeBase_Printer → Sector1_Skybridge (CP0, S1, S2, S3, CP1, printer, purple gate, CP2) → Greybox_Arena (Lian, gear-tear beat) → Sector3_Approach (Crown Spire: three tiers, S3_S1 to S3_S4, C1 to C3, printer, S3_GATE) → Sector3_Arena (Astra Titan, gear-tear beat) → Cradle_Chamber (Heptarch Engine) → 18 s ending beat → Ending and credits → Title**. The Sector 3 and Final placeholder cards are no longer in the route.
 
-> This checklist was written from a static review of `fb7053a`. Unity was not run. That review found no blocker from Title to credits. The fixes for the free printer, scrap reuse, Retry, and the shake toggle still need the in-Editor checks below. If a blocker happens anyway, record it with the commit, and use the Editor shortcut below only to continue a diagnostic pass. A run that needed a shortcut is not a passing run.
+> This checklist was written from a static review of `62a3be4`. Unity was not run. That review found no blocker from Title to credits. The printer refinement charges, shared scrap material, death-card input changes, and kit materials still need the in-Editor checks below. If a blocker happens anyway, record it with the commit, and use the Editor shortcut below only to continue a diagnostic pass. A run that needed a shortcut is not a passing run.
 
 > **Moving the player for a shortcut:** in Play Mode, press Unity's **Pause** button (the Editor toolbar pause, not Esc), select **Player**, and set Transform Position in the Inspector. Place the player 2–3 m before a trigger and walk forward into it. Only use shortcuts for the separate diagnostic tests; the timed run must be played without them.
 
@@ -164,7 +164,7 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] **Avatar valid or capsule appears.** Select the imported protagonist in the Hierarchy during Play Mode. Its Animator should show a valid Humanoid avatar and play the idle. If the avatar is missing or invalid, only the capsule should appear, and the run should continue normally.
 - [ ] **Swatches change only the hair, in Title and in Pause.** On Title, choose each of the six swatches and confirm. In the tutorial, only the hair should change colour; the face, clothes, katana, and cyan left hand should keep their colours. Pause, open **Settings**, choose another swatch, and confirm: again only the hair changes. Cancel with Esc: the hair keeps its previous colour.
 - [ ] **No dark seam at the nape.** Look at the back of the head where the hair meets the neck and collar, from behind and from both sides. There should be no dark line or shading break along that edge. Try a light swatch such as Blonde or Silver-white and a dark one such as Black.
-- [ ] The capsule fallback has hair in the colour chosen at Title and a glowing cyan astral left hand with a cuff. Neither part is magenta. The same colour remains through every later scene, death, and restart. At fb7053a the imported model tints only its Hair_Tint material, so this earlier known issue should be fixed; record it if the hair does not change.
+- [ ] The capsule fallback has hair in the colour chosen at Title and a glowing cyan astral left hand with a cuff. Neither part is magenta. The same colour remains through every later scene, death, and restart. At 62a3be4 the imported model tints only its Hair_Tint material, so this earlier known issue should be fixed; record it if the hair does not change.
 - [ ] Jump the 4 m gap at Z 12–16 and cross the 8 m gap at Z 24–32 with a jump and air dash.
 - [ ] Fight the training Striker at Z 42 through the white-parry and red-dodge lessons. **Dodge a red sweep:** dash as the red sweep lands. Dodge i-frames now cover 0.00–0.20 s from the start of the dash, so an early dash should still avoid the hit. The Striker drops no scrap and plays no scrap intake effect.
 - [ ] Die or fall in the tutorial. The player respawns at the last tutorial checkpoint (T0 or T0_Combat at Z 34). Record whether the training Striker resets.
@@ -175,14 +175,14 @@ Do this before starting the main run, or afterward as a separate run.
 
 - [ ] The player stands at (0, 0.9, 4). The HUD shows **Scrap 0**. The gold starter cache is at (−4, 0.5, 3).
 - [ ] Walk onto the lift at Z 19 before collecting the starter cache. It stays closed and Sector 1 does not load.
-- [ ] Open the printer with **E** or gamepad **RB** before collecting scrap, check that the level-0 upgrades show **Free**, and start printing Tempered Edge 0/3. The print starts even with Scrap 0 and raises it to 1/3 once. Skip it with Space or gamepad A: the printer stays open and input returns. Close it with Esc; the pause menu should not open on the same press.
+- [ ] **The printer shows 0 charges at home.** Open the printer with **E** or gamepad **RB** before collecting scrap. The top line shows **Refinement charges 0**. Try to print Tempered Edge 0/3: it is refused with "No refinement charges. Defeat a sector boss to earn one." and stays at 0/3. The tutorial and home room should not tell you to print an upgrade. Close it with Esc; the pause menu should not open on the same press.
 - [ ] Collect the starter cache: Scrap 30, added once. Muted cyan scrap fragments fly along constellation threads (expected to look dark grey, like the floor material) toward the hero's left hand (model or capsule) and disappear after about 0.40 s. Record whether a suction sound or metallic clink plays.
-- [ ] Try to print one level-1 upgrade. It should complete without spending scrap, and Scrap should stay 30. Click Print repeatedly while it is printing: the upgrade increases by only one level.
-- [ ] Print Tempered Edge twice more, to 3/3. The printer shows **Maxed**. Try to print it again: it shows "That upgrade is already maxed." and stays at 3/3. Twin Thrusters is also available from the start of a normal run; it maxes at 1/1. Record which upgrades were printed, because every upgrade can now be maxed for free at home.
+- [ ] After collecting the starter cache, open the printer again. Scrap stays 30, the printer still shows **Refinement charges 0**, and printing is still refused.
+- [ ] Note whether it is clear that collecting the gold cache opens the lift; the home room shows no objective text.
 - [ ] While the printer is open, press movement, attack, dash, and jump. The player does not move or attack. Press Esc or gamepad Start: the printer closes and the game does not pause. Walk out of range while it is open: it closes.
 - [ ] Stand next to the closed printer and try a deathblow on a target. The deathblow should not be blocked while the printer is closed.
-- [ ] Start a print, then leave the room or reload before it finishes. The upgrade is still granted.
-- [ ] **Confirm the lift opens without a print.** After collecting the starter cache, without printing, the lift turns cyan. Walk onto it at Z 19. Sector1_Skybridge loads at CP0, (0, 0.9, 2), with the same scrap and upgrades.
+- [ ] Later, after earning a charge from Lian, start a print and reload the scene before it finishes, in a separate diagnostic pass. The upgrade is granted once and only one charge is spent.
+- [ ] **Confirm the lift opens without a print.** With 0 refinement charges, after collecting the starter cache and without printing, the lift turns cyan. Walk onto it at Z 19. Sector1_Skybridge loads at CP0, (0, 0.9, 2), with the same scrap and upgrades.
 
 ### Skybridge: spawn, camera, and traversal
 
@@ -203,7 +203,7 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] Lock on to a robot with the lock-on button. The camera targets it.
 - [ ] Clear each squad and collect its scrap. Barriers close the squad deck while the squad is active and open when it is cleared. Record whether a squad can be passed without fighting, for example by jumping or dashing around a barrier.
 - [ ] Each robot kill plays the same 0.40 s scrap intake, and the wallet increases only once by that robot's scrap. The HUD shows **Lv**, **XP**, and **Scrap**. XP rises by the scrap collected, plus 10 when a squad is cleared. Record the level after each squad.
-- [ ] Watch later scrap intakes, after several earlier ones. The fragments and threads should still fly to the left hand for about 0.40 s. Defeat enough robots to reuse the 16 pooled fragments. Each active ScrapBit should have only one LineRenderer, and no fragment should stay frozen mid-flight. Pause during the effect: the fragments freeze and continue after resume. No fragments remain in the Hierarchy afterward. Movement and attacks are not blocked by the effect.
+- [ ] Watch later scrap intakes, after several earlier ones. The fragments and threads should still fly to the left hand for about 0.40 s. Defeat enough robots to reuse the 16 pooled fragments. Each active ScrapBit should have only one LineRenderer, and no fragment should stay frozen mid-flight. The fragments should remain cyan, not pink or untextured grey, including after changing scenes. Select a fragment: its Mesh Renderer should use a shared material whose name does not end in **(Instance)**. The floor should keep its own colour. Pause during the effect: the fragments freeze and continue after resume. No fragments remain in the Hierarchy afterward. Movement and attacks are not blocked by the effect.
 - [ ] After a death during a squad, robots that were already defeated and credited do not award scrap again when killed again.
 - [ ] Die during a squad. After respawn the squad is back at its first wave, and scrap already credited is not given twice.
 - [ ] Fall off the bridge during a squad. The player respawns at the last checkpoint, loses 10% HP, and the squad resets.
@@ -218,7 +218,7 @@ Do this before starting the main run, or afterward as a separate run.
 
 ### Skybridge: printer at K1
 
-- [ ] Open the printer. Twin Thrusters is available. All upgrades are free and keep the levels printed at home.
+- [ ] Open the printer. Before defeating Lian it still shows **Refinement charges 0**, and printing is refused.
 - [ ] While open, gameplay input is blocked. Pause while it is open closes it instead of pausing.
 - [ ] A denied purchase shows the reason: locked, maxed, or not enough scrap.
 
@@ -231,7 +231,8 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] During Lian's phase transition, pause for at least 3 s and resume. Record whether the transition continues or jumps ahead.
 - [ ] **Die to Lian and Retry.** A **Defeated** card appears after about 0.5 s, showing Lian's phase and remaining HP. Press **Retry**, or Enter, Space, or gamepad A. The player returns in the arena at (0, 0.9, −6) with full HP and 0 posture, and Lian restarts at Phase 1. The player is no longer sent back to Sector1_Skybridge.
 - [ ] Use Reversed Tide, then die before its 4 s cooldown ends, preferably during the move itself. Retry: the interrupted move does not resume by itself, and pressing V starts a fresh quick draw.
-- [ ] Die again. When the Defeated card appears, press Esc or gamepad Start, then click **Retry** with the mouse. The pause menu should close, time should return to normal, and the player and boss should move. If using Enter, Space, or gamepad A instead, note whether the focused pause item also activates.
+- [ ] Die again. When the Defeated card appears, press Esc and then gamepad Start. The pause menu should not open. Press Enter, Space, or gamepad A: only Retry happens, time returns to normal, and the player and boss move. Pause again after Retry: the pause menu opens normally.
+- [ ] If you manually pause and the player dies in the same moment, Retry should still close the pause state and restore normal time. Also check that Esc still closes the printer when the death card is not showing.
 
 ### Gear-tear beat after Lian and Astra
 
@@ -243,6 +244,8 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] In a separate diagnostic run, note Scrap before the final deathblow. During the beat, before the scrap is awarded (within the first 1.3 s), pause and choose **Restart checkpoint**. The arena should grant the missing boss scrap and gear once and load the next scene. The next scene should load only once.
 - [ ] Repeat the reload check after the scrap has been awarded (after about 1.3 s). The next scene should load once, and the reward must not be added a second time.
 - [ ] In a separate diagnostic run, pause during the beat and choose **Quit to title**. Title appears. Start a new run: Scrap is 0, no pending gear-tear beat occurs, and the player can take damage.
+- [ ] After Lian's gear-tear, open the printer at the Sector 3 approach: it shows **Refinement charges 1**. Print Tempered Edge once. Click Print repeatedly during printing: Tempered Edge becomes 1/3 only, charges become 0, and Scrap is not deducted. A further print is refused for lack of charges.
+- [ ] Die and Retry, or restart the checkpoint, in the next sector: the printed upgrade remains and no extra charge appears. Start a new run from Title: the home printer again shows **Refinement charges 0**.
 - [ ] When the Titan shuts down, its remaining projectiles disappear. No projectile hits the player during the beat. If the player falls to their death during the beat, re-enter the arena: the missing reward should be granted once and the next scene should load.
 - [ ] Repeat viewing: once a boss girl's beat has finished, later runs remember it. In a separate run against the same girl, pressing a key before 0.50 s must not skip it; after 0.50 s, one press should grant any missing reward once and load the next scene once. Controls and damage should be normal in the next scene.
 - [ ] The Heptarch Engine has no gear-tear beat and goes directly to the 18 s ending beat.
@@ -258,7 +261,7 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] Take the ramps and the 4 m and 8 m jumps on each tier. Each landing is 2 m lower.
 - [ ] Fight squads S3_S1, S3_S2, S3_S3, and S3_S4. Robots stand on the deck. Barriers close the deck during the fight. Record whether a squad can be bypassed.
 - [ ] Touch C1, C2, C3, and S3_CP1. Walk back to an earlier checkpoint and fall; respawn should stay at the later one.
-- [ ] At the tip, use the printer on K1. It shares the run wallet.
+- [ ] At the tip, use the printer on K1. It shares the run's refinement charges.
 - [ ] Enter the gate at Z 52–53. Sector3_Arena loads.
 
 ### Astra Titan (Sector3_Arena)
@@ -276,7 +279,7 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] Lock on to the engine. Fight three segments of 360 HP. The core is exposed after each break; deathblows remove segments. Hits on the exposed core should damage the boss.
 - [ ] Die to the engine. The player should respawn at (0, 0.9, −17.5), on the floor. The engine should reset to Phase 1 with full HP and normal time.
 - [ ] Walk off the floor edge. Record where the player respawns.
-- [ ] Win with the final deathblow. No gear-tear beat plays. The 18 s ending beat starts: the cradle opens at 2.5 s, the chosen girl appears at 4.5 s, the light shifts red at 12 s, and the screen fades to black in the last 0.4 s. Then **Ending** loads.
+- [ ] Win with the final deathblow. No gear-tear beat plays and no refinement charge is added. The 18 s ending beat starts: the cradle opens at 2.5 s, the chosen girl appears at 4.5 s, the light shifts red at 12 s, and the screen fades to black in the last 0.4 s. Then **Ending** loads.
 - [ ] Pause during the ending beat. It stops, and continues after resume.
 
 ### Ending, credits, and new game

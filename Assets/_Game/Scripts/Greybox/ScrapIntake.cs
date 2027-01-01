@@ -27,9 +27,10 @@ namespace Game.Greybox
             if (_scrapMaterial != null)
                 return _scrapMaterial;
             var shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Sprites/Default");
-            _scrapMaterial = shader != null ? new Material(shader) : Game.Data.GameAssets.Floor();
-            if (_scrapMaterial != null)
-                _scrapMaterial.color = new Color(0f, 0.941f, 1f);
+            if (shader == null)
+                return null;
+            _scrapMaterial = new Material(shader);
+            _scrapMaterial.color = new Color(0f, 0.941f, 1f);
             return _scrapMaterial;
         }
 

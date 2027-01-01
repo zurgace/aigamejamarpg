@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Game.Greybox
 {
     /// <summary>
-    /// Home-base K1 printer room. The lift opens after the first print.
+    /// Home-base K1 printer room. The lift opens after the starter cache.
     /// </summary>
     public class HomeBasePrinterBootstrap : MonoBehaviour
     {
@@ -40,11 +40,23 @@ namespace Game.Greybox
                 lift.GetComponent<Renderer>().material.color = printed ? new Color(0.24f, 0.78f, 0.85f) : new Color(0.25f, 0.25f, 0.28f);
 
             var player = FindAnyObjectByType<ThirdPersonPlayerController>();
+            _showCacheHint = !run.CacheCollected("home_starter") && player != null
+                && Vector3.Distance(player.transform.position, new Vector3(-4f, 0.5f, 3f)) <= 3.5f;
+
             if (printed && player != null && player.transform.position.z >= 17f)
             {
                 run.SetCheckpoint("CP0", GameFlow.Sector1Scene, new Vector3(0f, 0.9f, 2f));
                 GameFlow.Load(GameFlow.Sector1Scene);
             }
+        }
+
+        bool _showCacheHint;
+
+        void OnGUI()
+        {
+            if (!_showCacheHint)
+                return;
+            GUI.Label(new Rect(Screen.width * 0.5f - 220f, Screen.height * 0.72f, 440f, 28f), "Collect the gold cache to open the lift.");
         }
 
         void BuildRoom()

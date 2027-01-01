@@ -164,7 +164,8 @@ namespace Game.Flow
 
             GUI.Label(new Rect(60, 250, 460, 40), Details[_selected]);
             int shownLevel = run.UpgradeLevel(Ids[_selected]);
-            GUI.Label(new Rect(60, 290, 300, 22), shownLevel >= MaxLevels[_selected] ? "Maxed" : "Free");
+            string costLabel = shownLevel >= MaxLevels[_selected] ? "Maxed" : run.RefinementCharges > 0 ? "Free" : "Needs a charge";
+            GUI.Label(new Rect(60, 290, 300, 22), costLabel);
             if (_printLeft > 0f)
                 GUI.Label(new Rect(60, 320, 300, 22), "Printing...");
             if (!string.IsNullOrEmpty(_denyMessage))

@@ -1152,3 +1152,75 @@ About 20.5 minutes skilled and about 33 minutes on a first clear, if upgrades ar
 ### Documents
 
 Updated docs/qa/smoke-test-first-open.md and docs/qa/first-recorded-run-steps.md. Diffs against fb7053a: the re-review 18 smoke-test diff and the re-review 18 recorded-run diff; both apply cleanly.
+
+## Re-review 19 12:01 PM EST, fb7053a..62a3be4
+
+Static review only. Unity was not run. Nothing was committed or pushed. Tip: 62a3be4f23ced8faa0ec18335d86b739e575364b; nothing is on top of it. Paths are under Assets/_Game/Scripts unless stated otherwise.
+
+### Verdict
+
+- Peter's recorded run at 62a3be4: **READY**.
+- Friend playtest build at 62a3be4: **READY** on static review. Build and launch the Windows build before sending it.
+- Blockers: none. No functional regression found.
+
+### 1. Printer charges
+
+- Starts at 0. BeginRun and ClearRun reset the count and the set of bosses that granted charges (Flow/RunState.cs:118-119, 151-152). The default property value is also 0 (line 31).
+- **Home lift:** unchanged. With 0 charges and no print, collecting home_starter opens the lift, and walking to Z 17 or beyond loads Sector 1 (Greybox/HomeBasePrinterBootstrap.cs:37-47). The cache is collected by walking within 1 m or touching it (Greybox/ScrapPickup.cs:19-46). The cache is now the only way to open the home lift in a normal run.
+- T0 prompts cover only movement, white parry, red dodge and posture break (Greybox/TutorialBootstrap.cs:17, 65, 71, 77, 89). The home room has no objective text at all. The printer itself only says "E / RB — Printer". No in-game instruction requires a print. The comment at HomeBasePrinterBootstrap.cs:8 still says the lift opens after the first print; players do not see it.
+- Lian grants through Sector1Flow.cs:36-43 and Astra through Sector3Flow.cs:35-42. The lineup rejects duplicate bosses (Flow/LineupRoller.cs:45-46). Heptarch has no gear-tear and grants no charge; its defeat goes to the ending (Flow/EndingBeat.cs:20-40).
+- Acquire grants the charge at 1.30 s (Flow/GearTearSequence.cs:88-89, 118-123). Skip and recovery also call Acquire (146-147, 197). GrantRefinementCharge records the boss id, so the same boss cannot grant twice (Flow/RunState.cs:378-383). Retry reloads or resets the encounter without clearing these fields; RunState is DontDestroyOnLoad across scenes (Flow/RunState.cs:61, 74). Charges are not saved to disk, but neither is the rest of RunState apart from settings such as seen gear-tears.
+- Spending is checked after the lock and max-level checks, so those refusals do not spend a charge (Flow/PrinterStation.cs:228-251). A charge is spent once when the print starts, and the pending upgrade completes on scene load (Flow/GameFlow.cs:23).
+- UI shows "Lv ... XP ... Refinement charges N" (Flow/PrinterStation.cs:151). With zero charges: "No refinement charges. Defeat a sector boss to earn one." (lines 246-250). Both are correct.
+
+### 2. Scrap material
+
+- All scrap bits share one URP Lit material through sharedMaterial (Greybox/ScrapIntake.cs:25-34, 59-61). No renderer.material call remains in this path, so there is no per-bit material leak.
+- The cyan tint was kept: the shared material's colour is set to (0, 0.941, 1) at line 32. No MaterialPropertyBlock is needed because every bit has the same colour.
+- The new material uses default URP Lit smoothness, whereas the old one copied Greybox_Floor (smoothness 0.35), so fragments may look slightly shinier. URP Lit is included in builds through Resources/GameAssets.asset floorMaterial.
+
+### 3. Death card and pause
+
+- While the death card is open, PauseMenu.Update returns before handling navigation or Esc/Start, and OnGUI hides the pause menu (Flow/PauseMenu.cs:53-54, 106). This starts as soon as death is detected, including the 0.5 s before the card is visible (Flow/DeathScreen.cs:17).
+- If the game was already paused, time is stopped, so the player should not die then. If the two states overlap, the pause menu disappears and Esc cannot resume it, but Retry still calls PauseMenu.ForceResume and sets timeScale to 1 (Flow/DeathScreen.cs:62-71). Pause works again after Retry because DeathScreen clears _motor first.
+- The early return also pauses ConsumeResumeClick handling while dead. The next pause-menu update after Retry clears it once the mouse is released (Flow/PauseMenu.cs:56-57).
+
+### 4. Kit materials
+
+- All 26 FBX metas remap M_S1_KitAtlas and M_S1_GirlAccent_Swappable to the two new materials. Those names match the Blender source (concept-art/world/2027-01-01/sector1-kit3d/source/build_sector1_kit.py:39, 61) and a local banner FBX. Existing FBX GUIDs are unchanged.
+- 458 meta files in the repo, 457 under Assets/; all GUIDs unique. No missing metas. The pre-existing orphan root Assets.meta remains.
+- Both .mat metas are valid NativeFormatImporter files with mainObjectFileID 2100000. The PNG meta is a valid TextureImporter. Both materials use URP Lit shader guid 933532a4fcc9baf4fa0491de14d08ed7, the same as existing materials.
+- M_S1_KitAtlas.mat:14-16 enables _EMISSION and _METALLICSPECGLOSSMAP. _MetallicGlossMap points to the packed PNG (line 43). _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A is absent, so URP uses metallic-map alpha for smoothness and red for metallic.
+- Packed PNG meta: sRGBTexture 0 (line 10), alphaUsage 1 (line 54, input texture alpha), alphaIsTransparency 0 (line 55). Correct import settings. The PNG is otherwise identical in settings to the existing linear metallic texture.
+- materialImportMode changed from 2 (material description) to 1 (standard); the remaps still apply by name.
+- LFS: the packed PNG is a valid pointer, 8,530 bytes, and .gitattributes sends PNGs and FBX to LFS. Materials and metas are plain text. The packed PNG binary is not in the local clone, so its actual alpha contents were not inspected.
+
+### Minors
+
+- No hint in the home room tells the player that the gold cache opens the lift. Previously, printing could also open it. A player who goes straight to the printer or lift may not know what to do. Not a soft-lock; the gold cache is beside the spawn point.
+- The selected upgrade still displays **Free** when the player has 0 charges (Flow/PrinterStation.cs:167), which conflicts with the charge count above it.
+- Only if neither URP Lit nor Sprites/Default can be found, scrap falls back to the shared floor material and recolours that asset cyan (Greybox/ScrapIntake.cs:29-33). Very unlikely.
+- The kit is still not referenced by any scene. The packed PNG is an unused 8.5 KB addition for now. It is derived from the disclosed procedural kit, and no new AI tool is indicated; a small note in AI_DISCLOSURE.md would keep the kit record complete.
+- Carried over: unused old protagonist FBX files, Tripo license/terms disclosure gap, and the possible nape seam.
+
+### Difficulty for friends
+
+The intended limit is now enforced. The first friend playtest, through Sector 1, gives no printer upgrades: the player fights Lian with the starter kit only. One charge arrives after Lian and one after Astra. This matches the GDD rule of one refinement charge per defeated sector boss (docs/GDD.md:1511). The printer still applies these charges to the older generic upgrades rather than the GDD's stolen-ability refinements, and Twin Thrusters can still be chosen first because BeginRun unlocks its blueprint (Flow/RunState.cs:117). The current route skips Sector 2, so it has two available charges; a full MVP would add the Sector 2 boss. Printers exist at home, in Sector 1, and in the Sector 3 approach, so the charge from Lian is usable in the Sector 3 approach. The charge from Astra arrives after the last printer and is unlikely to be usable.
+
+### QA documents
+
+Four docs were committed. At 62a3be4:
+- docs/qa/smoke-test-first-open.md: identical to local, before this update.
+- docs/qa/first-recorded-run-steps.md: identical to local, before this update.
+- docs/qa/friend-playtest-build-plan.md: identical to local; newly committed.
+- docs/qa/unity-skeleton-review.md: includes Re-review 18; 22 lines differ only because local file paths were rewritten as repository paths.
+
+dev-records-checklist.md and trailer-compliance-checklist.md still have the same path-only differences noted in Re-review 18.
+
+### Run estimate
+
+About 20.5 minutes skilled and about 33 minutes on a first clear, consistent with the earlier estimate of limited upgrades.
+
+### Documents
+
+Updated docs/qa/smoke-test-first-open.md and docs/qa/first-recorded-run-steps.md. Diffs against 62a3be4: the re-review 19 smoke-test diff and the re-review 19 recorded-run diff; both apply cleanly.

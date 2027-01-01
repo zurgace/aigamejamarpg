@@ -1,10 +1,10 @@
 # Unity URP first-open smoke test
 
-> For Peter on CachyOS (Arch Linux). Local corrected copy matching the game at `ade8255` or later. This copy is not committed.
+> For Peter on CachyOS (Arch Linux). Local corrected copy matching the game at `5f3e9b1` or later. This copy is not committed.
 
 - Tester:
 - Test date (actual):
-- Branch and commit: `claude-mode` @ `ade8255` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
+- Branch and commit: `claude-mode` @ `5f3e9b1` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
 - Unity version: **6000.7.1f1** (Unity 6.7 LTS, changeset `d6f3d73be958`), from `ProjectSettings/ProjectVersion.txt`
 - Machine: CachyOS (Arch Linux). No Windows PC is confirmed for this test.
 - Result / bugs:
@@ -69,7 +69,7 @@ chmod +x UnityHub-x86_64.AppImage
 
 - [ ] `m_EditorVersion` is `6000.7.1f1`, and Help > About Unity shows the same version. Unity does not offer to upgrade the project. After opening and closing, `ProjectVersion.txt` is unchanged.
 - [ ] The checkout follows `docs/unity-setup.md` without undocumented manual steps. Note any step that differs. That setup doc still says only "Windows Build Support" and does not say Mono, and it does not mention Arch.
-- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file under `Assets/` has a corresponding asset. At `ade8255`, all 396 `.meta` files under `Assets/` have unique GUIDs, with no missing or orphaned `.meta` files there.
+- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file under `Assets/` has a corresponding asset. At `5f3e9b1`, all 396 `.meta` files under `Assets/` have unique GUIDs, with no missing or orphaned `.meta` files there.
 - [ ] `.gitignore` covers `Library/`, `Temp/`, `Logs/`, and `UserSettings/` at the repository root. `git check-ignore -v Library Temp Logs UserSettings` confirms they are ignored.
 - [ ] `git ls-files` lists no tracked files inside `Library/`, `Temp/`, `Logs/`, or `UserSettings/`.
 - [ ] After the first import, `git status` shows no unexplained changes. `Packages/packages-lock.json` now lists `com.unity.splines` 2.9.2, plus `com.unity.mathematics` 1.4.0 and `com.unity.settings-manager` 2.1.2. Cinemachine 6.7.0's lock entry specifies splines 2.8.4, and the resolved splines version is 2.9.2. If the lock file still changes, record the package and version Unity added or changed. Do not commit that change during this read-only check; just record it.
@@ -131,7 +131,7 @@ Do this pass before the separate arena tests. Open **`Assets/_Game/Scenes/Title.
 
 Expected route: **Title → Hair colour → pick → Opening (Pairing Lounge cutscene and kidnapping) → Tutorial (T0) → HomeBase_Printer → Sector1_Skybridge (CP0, S1, S2, S3, CP1, printer, purple gate, CP2) → Greybox_Arena (Lian, gear-tear beat) → Sector3_Approach (Crown Spire: three tiers, S3_S1 to S3_S4, C1 to C3, printer, S3_GATE) → Sector3_Arena (Astra Titan, gear-tear beat) → Cradle_Chamber (Heptarch Engine) → 18 s ending beat → Ending and credits → Title**. The Sector 3 and Final placeholder cards are no longer in the route.
 
-> This checklist was written from a static review of `ade8255`. Unity was not run. That review found that reloading the arena during the post-boss gear-tear beat neither grants missing rewards nor advances to the next scene. Do not restart the checkpoint during that beat in the recorded run. If a blocker happens anyway, record it with the commit, and use the Editor shortcut below only to continue a diagnostic pass. A run that needed a shortcut is not a passing run.
+> This checklist was written from a static review of `5f3e9b1`. Unity was not run. That review found no blocker from Title to credits. If a blocker happens anyway, record it with the commit, and use the Editor shortcut below only to continue a diagnostic pass. A run that needed a shortcut is not a passing run.
 
 > **Moving the player for a shortcut:** in Play Mode, press Unity's **Pause** button (the Editor toolbar pause, not Esc), select **Player**, and set Transform Position in the Inspector. Place the player 2–3 m before a trigger and walk forward into it. Only use shortcuts for the separate diagnostic tests; the timed run must be played without them.
 
@@ -171,7 +171,7 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] The player stands at (0, 0.9, 4). The HUD shows **Scrap 0**. The gold starter cache is at (−4, 0.5, 3).
 - [ ] Walk onto the lift at Z 19 before printing. It stays closed and Sector 1 does not load.
 - [ ] Open the printer with **E** or gamepad **RB** before collecting scrap, and try to buy the cheapest upgrade (30 scrap). **Not enough scrap.** appears. Close it with Esc; the pause menu should not open on the same press.
-- [ ] Collect the starter cache: Scrap 30, added once. Muted cyan scrap fragments fly along cyan constellation threads toward the hero's left hand and disappear after about 0.40 s. Record whether a suction sound or metallic clink plays.
+- [ ] Collect the starter cache: Scrap 30, added once. Muted cyan scrap fragments fly along constellation threads (expected to look dark grey, like the floor material) toward the hero's left hand and disappear after about 0.40 s. Record whether a suction sound or metallic clink plays.
 - [ ] Buy one level-1 upgrade for 30. The print completes and Scrap is 0.
 - [ ] While the printer is open, press movement, attack, dash, and jump. The player does not move or attack. Press Esc or gamepad Start: the printer closes and the game does not pause. Walk out of range while it is open: it closes.
 - [ ] Stand next to the closed printer and try a deathblow on a target. The deathblow should not be blocked while the printer is closed.
@@ -219,7 +219,7 @@ Do this before starting the main run, or afterward as a separate run.
 
 - [ ] Enter the purple gate. Greybox_Arena loads with Lian. The player stands at (0, 0.9, −6).
 
-- [ ] Defeat Lian with two deathblows. The first deathblow goes to Phase 2 without a gear-tear beat. After the final deathblow ends (about 0.90 s), a **2.5 s gear-tear beat** plays. At 2.5 s, **Sector3_Approach** loads once. No Sector 3 placeholder card appears.
+- [ ] Defeat Lian with two deathblows. The first deathblow goes to Phase 2 without a gear-tear beat. After the final deathblow ends (about 0.90 s), a **2.5 s gear-tear beat** plays. At 2.5 s the camera moves back over 0.5 s, and then **Sector3_Approach** loads once. No Sector 3 placeholder card appears.
 
 - [ ] During Lian's phase transition, pause for at least 3 s and resume. Record whether the transition continues or jumps ahead.
 - [ ] Die to Lian. The player returns to Sector1_Skybridge at CP2, (0, −25.1, 642).
@@ -227,15 +227,15 @@ Do this before starting the main run, or afterward as a separate run.
 ### Gear-tear beat after Lian and Astra
 
 - [ ] During the beat, the camera cuts to the hero's cyan astral left hand and the boss's signature gear. At about 0.90 s the gear disappears and the boss changes colour; at about 1.30 s the scrap is awarded. Subtitles show the boss's reaction and defeat line.
-- [ ] Try to move, jump, dash, and attack during the beat. The player does not act. On the next scene, the player can move and the camera follows normally.
+- [ ] Try to move, jump, dash, and attack during the beat. The player does not act and takes no damage from attacks. On the next scene, the player can move, can take damage again, and the camera follows normally.
 - [ ] Write down Scrap before the final deathblow. After Lian, Scrap has increased by **80**; after Astra, by **120**. Each reward is added only once.
-- [ ] On the first viewing, repeatedly press Enter, Space, other keys, and gamepad A. The beat does not skip and plays the full 2.5 s.
-- [ ] In a separate diagnostic run, pause during the beat for at least 3 s. The camera, subtitles, and timing freeze. Open **Settings**, change or cancel a hair colour, and return to the pause menu: the beat stays frozen. Resume: the beat continues from where it stopped, and gameplay input should remain locked until it ends. **Known issue at ade8255:** resuming re-enables gameplay input.
-- [ ] In a separate diagnostic run, note Scrap before the final deathblow. During the beat, before the scrap is awarded (within the first 1.3 s), pause and choose **Restart checkpoint**. The arena should grant the missing boss scrap and gear once and load the next scene. **Known issue at ade8255:** the reloaded arena starts the boss fight again and may lose the reward. If the player still has to fight, defeat the boss again and check that the reward is not doubled.
-- [ ] Repeat the reload check after the scrap has been awarded (after about 1.3 s). The reward must not be added a second time.
-- [ ] In a separate diagnostic run, pause during the beat and choose **Quit to title**. Title appears. Start a new run: Scrap is 0 and no pending gear-tear beat occurs.
-- [ ] After the Titan, check that no remaining Titan projectile hits the player during the beat. If the player dies or falls during the beat, record where the run continues and whether the reward is kept.
-- [ ] Repeat viewing: the code treats a beat as seen only within the same run, so a new game normally plays every beat in full. If a repeat viewing does occur, pressing a key before 0.50 s must not skip it; after 0.50 s, one press should grant any missing reward once and load the next scene once.
+- [ ] On the first viewing (before this girl's beat has ever finished on this machine), repeatedly press Enter, Space, other keys, and gamepad A. The beat does not skip and plays the full 2.5 s plus the 0.5 s return.
+- [ ] In a separate diagnostic run, pause during the beat for at least 3 s. The camera, subtitles, and timing freeze. Open **Settings**, change or cancel a hair colour, and return to the pause menu: the beat stays frozen. Resume: the beat continues from where it stopped, and gameplay input should remain locked until it ends. Try to move and attack after resuming: the player should still not act.
+- [ ] In a separate diagnostic run, note Scrap before the final deathblow. During the beat, before the scrap is awarded (within the first 1.3 s), pause and choose **Restart checkpoint**. The arena should grant the missing boss scrap and gear once and load the next scene. The next scene should load only once.
+- [ ] Repeat the reload check after the scrap has been awarded (after about 1.3 s). The next scene should load once, and the reward must not be added a second time.
+- [ ] In a separate diagnostic run, pause during the beat and choose **Quit to title**. Title appears. Start a new run: Scrap is 0, no pending gear-tear beat occurs, and the player can take damage.
+- [ ] When the Titan shuts down, its remaining projectiles disappear. No projectile hits the player during the beat. If the player falls to their death during the beat, re-enter the arena: the missing reward should be granted once and the next scene should load.
+- [ ] Repeat viewing: once a boss girl's beat has finished, later runs remember it. In a separate run against the same girl, pressing a key before 0.50 s must not skip it; after 0.50 s, one press should grant any missing reward once and load the next scene once. Controls and damage should be normal in the next scene.
 - [ ] The Heptarch Engine has no gear-tear beat and goes directly to the 18 s ending beat.
 
 ### Crown Spire descent (Sector3_Approach)
@@ -259,7 +259,7 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] In Phase 3, the giant punch slows time to 0.2 for the parry window. Pause during the slow motion and resume: the slow motion returns, and afterward time returns to normal speed.
 - [ ] Hit the exposed core and gauntlet. Hits on the exposed core and gauntlet should damage the boss.
 - [ ] Die to the Titan. The player returns to Sector3_Approach at S3_GATE, (23.81, −47.1, 50), on the K2 deck. Re-enter the gate: the Titan is back at Phase 1, full HP, normal size, and normal time.
-- [ ] After the final deathblow, the Titan shrinks back to human size. When the shrink ends (about 2.10 s after the deathblow began), the same **2.5 s gear-tear beat** plays and awards **120** scrap once. Then **Cradle_Chamber** loads once. Run the checks under **Gear-tear beat after Lian and Astra**.
+- [ ] After the final deathblow, the Titan shrinks back to human size. When the shrink ends (about 2.10 s after the deathblow began), the same **2.5 s gear-tear beat** plays and awards **120** scrap once. At 2.5 s the camera moves back over 0.5 s, and then **Cradle_Chamber** loads once. Run the checks under **Gear-tear beat after Lian and Astra**.
 
 ### Heptarch Engine (Cradle_Chamber)
 

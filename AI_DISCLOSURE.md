@@ -3172,3 +3172,36 @@ All are 1280x720 PNG, front, left-facing side, back and three-quarter views in A
 ## Prompts
 
 The prompt text for every pass is in prompts/: <name>_p1.txt for all nine, rhea_p2.txt, mireille_p2.txt, miyako_p2.txt, kaede_p2.txt, miyako_p3.txt and kaede_p3.txt.
+
+## 2027-01-01: Protagonist turnaround v3, katana placement and cleanup
+
+- Date: 2027-01-01 (America/Detroit, ET).
+- Grok Bot built-in cloud image generation, GenerateImage. Four additional passes, all 16:9, returned as 1280x720 JPEG files. No seed was exposed.
+- No local image models and none of Peter's PCs were used.
+- Pillow on the agent box was used for inspection crops, rough placement guides, canvas extension, moving the three-quarter figure to increase spacing, reusing the approved close-up inset and PNG conversion. These edits are not counted as generation passes.
+- No files from zurgace/placeholder-mmo were used. No third-party licensed assets were added.
+- Nothing was committed or sent by this task.
+
+### Final and references
+
+- Final: final/protagonist_turnaround_v3.png (1504x720), from v3 pass 4. The three-quarter figure was moved 70 pixels to the right, and the original open and grasping close-up inset was copied from v2, using attempts/assemble_v3.py.
+- Previous approved final retained: final/protagonist_turnaround_v2.png.
+- Primary reference for every pass: final/protagonist_turnaround_v2.png. Passes 2 and 4 also used earlier v3 attempts. Prompts and exact references: prompts/turnaround_v3_p1.txt through prompts/turnaround_v3_p4.txt.
+
+### Pass log
+
+| v3 pass | Result |
+|---|---|
+| 1 | Katana on his left hip in all four views; removed most leather holders. Katana was not clearly tucked through the belt, the astral hand remained beside it, and the back and three-quarter views were too close. |
+| 2 | Improved spacing and retained the katana on his left hip. Hand position and belt overlap remained largely unchanged. |
+| 3 | Raised the astral hand beside the hilt in the front, back and three-quarter views. Side view retained the old hand position and regained a leather strap. |
+| 4 | Selected. Katana on his left hip in all four views; removed the side-view leather strap; hands near the hilt without overlapping in the front, back and three-quarter views. |
+
+Total for this revision: 4 of 4 passes.
+
+### Remaining issues
+
+- The scabbard is not clearly shown passing behind the waist belt; in several views the round guard sits directly over the belt.
+- In the side view, the astral forearm still crosses and partly hides the junction between the hilt and scabbard, and that hand remains below the hilt.
+- The katana's angle and apparent length still vary slightly between views.
+- In the front, back and three-quarter views, the left elbow is bent so the hand can hover beside the hilt, which departs from a straight A-pose.

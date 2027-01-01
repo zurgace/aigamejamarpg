@@ -24,9 +24,9 @@ This mapping keeps the GDD and greybox compositions. R-4 Bulwark, R-5 Drone and 
 
 | Type | Role | Silhouette and readability |
 |---|---|---|
-| **R-1 Striker** | Slow basic melee; teaches parrying | From art prompts: white-and-black armor, bob-shaped white helmet, cyan visor. **(proposed)** One short, wide arm-blade, held low; upright, squared stance. Neutral armor means the weapon flash carries the telegraph. |
-| **R-3 Gunner** | Ranged support; uses raised pads and forces cover use | From art prompts: gunmetal-and-crimson armor, crimson mask, shoulder armor, long mechanical cable ponytail. **(proposed)** Long horizontal carbine; stays upright on pads. Crimson plating is cosmetic and matte: never let it pulse or glow like a red telegraph. If playtesters confuse it, mute the crimson. |
-| **R-2 Lancer** | Flanker; red attacks and cloaking | From art prompts: matte black-and-gold armor, mask face plate. **(proposed)** Spear about 2.6 m long, held diagonally, so the reach reads from across the arena. Add a subtle cyan rim so the dark body stays visible on dark tunnel and city backgrounds; the rim is not a telegraph. |
+| **R-1 Striker** | Slow basic melee; teaches parrying | From art prompts: white-and-black armor, bob-shaped white helmet, teal-cyan `#1FC79A` visor (§1.9). **(proposed)** One short, wide arm-blade, held low; upright, squared stance. Neutral armor means the weapon flash carries the telegraph. |
+| **R-3 Gunner** | Ranged support; uses raised pads and forces cover use | From art prompts: gunmetal-and-crimson armor, crimson mask, split cyan-blue `#25AEF5` visor (§1.9), shoulder armor, long mechanical cable ponytail. **(proposed)** Long horizontal carbine; stays upright on pads. Crimson plating is cosmetic and matte: never let it pulse or glow like a red telegraph. If playtesters confuse it, mute the crimson. |
+| **R-2 Lancer** | Flanker; red attacks and cloaking | From art prompts: matte black-and-gold armor, mask face plate, gold `#E8C35A` visor (§1.9). **(proposed)** Spear about 2.6 m long, held diagonally, so the reach reads from across the arena. Add a subtle cyan rim so the dark body stays visible on dark tunnel and city backgrounds; the rim is not a telegraph. |
 
 ### 1.3 Stats
 
@@ -110,6 +110,22 @@ Player hits give the player 0 posture **(proposed, same as the boss matrix)**.
 - **(proposed)** Entering Broken cancels the attack, telegraphs and token immediately, reveals a cloaked Lancer, and removes hostile projectiles already fired by that robot. Damage during Broken still applies and can kill it. If the 3.0 s expires, posture resets to 0 and the robot returns to circling with no armor.
 - **(proposed)** Deathblow adds 0 posture. Both death methods give the same scrap. Play the GDD's stylized flash, cut and shutdown; no gore.
 
+### 1.9 Robot visor base colors **(proposed)**
+
+Based on the Character Artist's visor-state sheets. The sheets specify color names but no hex values, so the hexes and the Gunner's split-visor adjustment below are **(proposed)**.
+
+| Robot | Base visor color (sRGB) | Visor shape and silhouette |
+|---|---|---|
+| **R-1 Striker** | **Teal-cyan `#1FC79A`** (hue 164°) | One continuous, wide, smoothly curved arc on a large black face plate, framed by the rounded white bob helmet |
+| **R-2 Lancer** | **Gold `#E8C35A`** (hue 44°) | Angular shallow V below the non-emissive gold brow trim, on the narrow tapered black helmet with swept-back fins |
+| **R-3 Gunner** | **Cyan-blue `#25AEF5`** (hue 201°) | Two separate horizontal cyan-blue bars with a clear dark gap in the center, on the narrow pointed crimson mask with the cable ponytail. This splits the single line shown on the current Gunner visor sheet |
+
+- Striker and Gunner are **37°** apart in hue (minimum 30°), and their visor shapes differ as well.
+- **Idle and alert:** idle visors are dim; alert visors are brighter and slightly narrower. Both keep the same base hue. These base lights are identification only.
+- **Telegraph override:** during a telegraph, the whole visor switches immediately to **white `#FFFFFF`** for a parryable attack or **red `#E0402F`** for an attack to dodge, and the weapon or attack shows the same telegraph. The override lasts until the attack's active frames end or the attack is interrupted; then the visor returns to its base color for the current state. Each following hit in a combo uses its own telegraph color. Do not blend a telegraph color with the base color.
+- **Hurt / stunned:** broken, flickering segments in the base color. Entering Broken clears any telegraph. The Gunner's crimson plating stays matte and never glows.
+- **Cloaked Lancer:** a faint gold `#E8C35A` visor glint, in addition to the existing shimmer, dotted cyan outline and looping electronic warble. The glint is faint and never white or red. A cloaked Lancer still reveals fully for 0.40 s before any telegraph.
+
 ## 2. Squad AI
 
 ### 2.1 Attack tokens
@@ -139,7 +155,7 @@ Player hits give the player 0 posture **(proposed, same as the boss matrix)**.
 The GDD Lancer does not cloak; this adds cloaking only to the second Lancer in S3. The first Lancer remains visible throughout so the player can learn its attacks.
 
 1. After at least **3.0 s** visible and without a token, the Lancer may cloak while moving to a flank.
-2. Cloaking lasts up to **3.0 s**. The body becomes a distorted shimmer but retains a dotted cyan outline and a soft looping electronic warble. It is never fully invisible.
+2. Cloaking lasts up to **3.0 s**. The tell is a **faint gold `#E8C35A` visor glint** plus the existing distorted shimmer, dotted cyan outline and soft looping electronic warble. It is never fully invisible.
 3. A cloaked Lancer cannot attack or hold a token. Any player hit reveals it immediately.
 4. To attack, it first spends **24f (0.40 s)** becoming fully visible, with a rising synthetic chime. Only then may it request a token and begin a full white or red telegraph.
 5. Cooldown between cloaks: **6.0 s**. Only one robot may be cloaked at a time. Show the same off-screen cue if it reveals behind the camera.
@@ -327,10 +343,13 @@ HP 0 and posture break override every active state. Regular robots do not use th
 | `OnEnemyTelegraphStarted` | enemy ID, move ID, hit index, white/red, duration | Colored weapon/overlay, floor decal, chime or alarm, off-screen indicator |
 | `OnEnemyTelegraphFlash` | enemy ID, hit index | White pre-impact flash |
 | `OnParryResolved` | `result: Perfect, Normal, Guard or Hit`, attacker, defender, attackId | Emitted only by the player-side `ParryResolver`. Sole contact audio and VFX source: parry sound and ring, guard spark, player hit feedback, hit-stop |
+| `OnEnemyAttackStarted` | enemy ID, attackId, telegraphColor | Fires on startup frame 0, the same frame the robot enters its Attack state. Tell sound plus the white or red telegraph VFX (v0.5.3) |
+| `OnEnemyAttackActive` | enemy ID, attackId | Fires on the first active frame. Swing whoosh (v0.5.3) |
+| `OnPlayerAttackResolved` | `result: Hit, Blocked or Armored`, target, attackId | Player hits that connect with a robot. No Sector 1 robot blocks, so `Blocked` / `enemy_block` is unused here (v0.5.3) |
 | `OnEnemyParried` | enemy ID, attackId | Optional internal, non-audio reaction hook derived only from a Perfect or Normal result. No audio or VFX; enemies listen directly to `OnParryResolved` by default |
 | `OnProjectileFired` / `OnProjectileEnded` | projectile ID, shooter ID, result | Shot sound and trail; stop the trail when the projectile ends. Contact sounds, parry and reflection VFX come only from `OnParryResolved` |
 | `OnEnemyDamaged` | enemy ID, HP, posture | `robot_enemy_hit_01..03`, sparks, HUD |
-| `OnEnemyCloakChanged` | enemy ID, cloaking/revealing/visible | Distortion material, dotted outline, warble loop, reveal chime |
+| `OnEnemyCloakChanged` | enemy ID, cloaking/revealing/visible | Distortion material, dotted outline, faint gold `#E8C35A` visor glint, warble loop, reveal chime |
 | `OnEnemyBroken` | enemy ID | `posture_break_01..02`, deathblow prompt |
 | `OnDeathblowImpact` | segment, isFinal; target enemy | Hero animation event at **0.40 s (frame 24)**: kill once, hit-stop, camera shake, `deathblow_finisher_01..02`, flash and sparks |
 | `OnEnemyShutdown` | enemy ID, slot ID | `robot_enemy_destroy_01..02`, parts and dimming lights |
@@ -349,7 +368,8 @@ Subscribe and unsubscribe with the encounter lifetime. Emit each event once. Exi
 - [ ] S1 testers can parry both hits of a Slash string and perform a deathblow on a broken Striker.
 - [ ] S2 testers identify the red sweep and avoid it by dashing or jumping; parrying it fails.
 - [ ] Gunner shots are blocked by cover; perfect parries reflect them; normal parries and guards destroy them.
-- [ ] Testers hear and see the Lancer shimmer, and every cloak ends with a full reveal before the attack telegraph.
+- [ ] Testers hear and see the Lancer shimmer and the faint gold visor glint, and every cloak ends with a full reveal before the attack telegraph.
+- [ ] Testers distinguish Striker, Lancer and Gunner by visor color and shape, and each visor turns white or red during its telegraphs before returning to its base color.
 - [ ] Every off-screen attack shows an indicator and audio cue before impact; repeat with audio muted.
 - [ ] Active attackers never exceed the per-wave cap or the hard limit of 2, including projectile flight and wave overlap.
 - [ ] All enemies spawn on valid NavMesh, clear of cover and the player; fallback points work when the player camps a spawn point.

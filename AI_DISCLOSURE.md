@@ -2186,3 +2186,5 @@ Placeholder enemy for the Asmongold AI Game Jam 2027 entry (Unity URP). Committe
 - `meshy_thumbnail_unrigged.png` (not committed): Meshy's own thumbnail
 - Mesh: 14,471 vertices, 20,000 triangles, one 2048x2048 base-color texture (no PBR maps). Height about 1.90 units.
 - Import notes: `Assets/_Game/Art/Characters/Placeholders/RobotInfiltrator/README.md`
+- 2027-01-01: GDD v0.5.2–v0.5.3 and Sector 1 encounters spec revised by the Jam Game & Boss Designer Grok Bot (text drafted with AI).
+

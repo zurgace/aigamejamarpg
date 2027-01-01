@@ -1,9 +1,26 @@
-# [TITLE] — Game Design Document v0.5.1 (revised draft)
+# [TITLE] — Game Design Document v0.5.3 (revised draft)
 
 > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
+
+## Changelog v0.5.3 (Jan 1, 2027)
+
+- **Audio naming and events:** "blocked player hit" means a boss or enemy blocking the player's attack (`enemy_block`, from the new `OnPlayerAttackResolved`). The player guarding is `player_guard` (the `Guard` result of `OnParryResolved`). New `OnEnemyAttackStarted` (startup frame 0, equal to entering the Attack state) and `OnEnemyAttackActive` (first active frame) (§13).
+- **Final arena lock-on:** the Heptarch Engine's `lockOnReleaseDistance` is 44 m so lock-on never drops inside the 40 m Cradle Chamber (§8).
+
+- **Sectors 2–3 arenas and camera:** confirmed the 28 m Brawler arena and 48 m Titan arena; added per-boss `lockOnReleaseDistance` (default 25 m, Titan 52 m) and giant-scale camera framing (§4.5, §5, §8, §13).
+- **Titan deathblow:** the Titan Core sits in her right gauntlet/bracer, which she slams to the floor on a break; the deathblow strikes that core (§8.3).
+- **Hazards:** kept and cut environmental hazards for Sectors 2 and 3, with proposed values (§8.6).
+- **Inverted Crown Spire:** Sector 3 now descends from the underside of the megastructure to the spire's tip, keeping the whole campaign a descent (§6.2).
+- **Cradle plinths:** confirmed plinth collision (§8.4).
+- **Robot visors:** adopted the Character Artist's base colors with proposed hexes and distinct shapes: Striker teal-cyan `#1FC79A`, Lancer gold `#E8C35A`, Gunner cyan-blue `#25AEF5`. White and red telegraphs override them; the cloaked Lancer shows a faint gold glint (§9.1).
+- **Vela's color:** changed from deep violet to indigo `#2F55D4`, including her Sector 3 accents and Titan Core tint when she holds Sector 3 (§6.1, §8.3, §14).
+
+## Changelog v0.5.2 (Jan 1, 2027)
+
+- **Audio confirmations:** the phase-transition music section starts at the **start** of the non-final deathblow (the impact sting still fires at 0.40 s); on retries the nameplate shows at the **start** of the 2.67 s retry intro; new tuning value `player_low_hp_heartbeat_threshold` = player HP ≤ 30%.
 
 ## Changelog v0.5.1 (Jan 1, 2027)
 
@@ -35,7 +52,8 @@
 | Core loop | Traverse a shattered megastructure → fight small robot-girl squads → boss duel → collect scrap + boss gear → print upgrades at a 3D printer → next sector. |
 | Boss count | **3 sector bosses + 1 shared final boss** per run (target). MVP ships 2 sector bosses + final. Stretch adds a 4th sector slot. |
 | 8-girl problem | **Modular boss framework.** Three fighting-style archetypes are shared by all eight girls, each of whom has her own appearance, weapon, palette and banter. Each run randomly draws one boss per sector from the seven girls who were not picked, using a saved seed. Estimated boss and main-cast cost: 25 person-days (MVP 18). The shared final boss is the rivals' war engine. |
-| Giant-punch spectacle | **Owned by the Sector 3 slot (Crown Spire).** Whoever guards Sector 3 draws power from the spire's Titan Core, grows and throws the slow-mo giant punch. It happens for every pick, and the final boss repeats it. |
+| Giant-punch spectacle | **Owned by the Sector 3 slot (Crown Spire).** Whoever guards Sector 3 draws power from the spire's Titan Core, grows and throws the slow-mo giant punch. It happens for every pick, and the final boss repeats it. The core sits in her right gauntlet/bracer. |
+| Campaign direction | **Continuous descent:** Pairing Lounge → Skybridge Causeway → Foundry Stacks (Target only) → inverted Crown Spire → the Bottom (Cradle Chamber). See §6.2. |
 | Boss death | **Deathblow only.** A boss reaching 0 HP is forced into a posture break with a deathblow prompt that does not expire. |
 | Powerhouse boss | Rebuilt as an original **industrial forge-brawler** archetype. No resemblance to any real person or existing character, and no borrowed quotes. |
 | Pacing | **~53.5 min** first-run target (range 45–60). Fast, skilled run ≈ 35 min, still above the 30-min floor. |
@@ -170,7 +188,7 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 - If segments remain: play a short phase transition (§8.1), reset posture to 0, fill the next segment's HP, and give the boss 1.0 s of armor after the transition.
 - If it was the **final segment**: the boss shuts down. **No boss, including the final boss, can die any other way.** Direct damage, reflected projectiles, Focus moves, hazards and falls only reduce HP and never kill a boss.
 - During a forced break, summoned adds stop attacking until the deathblow resolves. On the final deathblow they shut down too.
-- **Prompt and range:** normal deathblows require the player to be within 2.2 m. For a forced break, pressing Deathblow within 6.0 m dashes the hero to the boss in **0.12 s**, reading `deathblowApproachTime` from [`player-controller-tuning.md`](design/player-controller-tuning.md) §7.4, which owns player movement values; beyond that, an on-screen marker points to her. Only a fresh Deathblow press triggers it.
+- **Prompt and range:** normal deathblows require the player to be within 2.2 m (in Titan Phases 2–3, measured to the gauntlet core; §8.3). For a forced break, pressing Deathblow within 6.0 m dashes the hero to the boss in **0.12 s**, reading `deathblowApproachTime` from [`player-controller-tuning.md`](design/player-controller-tuning.md) §7.4, which owns player movement values; beyond that, an on-screen marker points to her. Only a fresh Deathblow press triggers it.
 - Every deathblow is stylized: a flash, a cut through armor or a core lock, sparks and a shutdown. No gore.
 
 **Robots:** squad robots can be shut down either by HP reaching 0 or by a deathblow while broken. The deathblow-only rule applies to bosses only.
@@ -213,6 +231,7 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 | `boss_posture_recover_per_s` | 6 |
 | `boss_posture_recover_delay` | 3.0 s |
 | `boss_low_hp_recover_threshold` | 30% of current segment HP |
+| `player_low_hp_heartbeat_threshold` | Player HP ≤ 30% of max (≤ 30 of 100 base). Audio-only cue; stops when HP rises above 30% (v0.5.2) |
 | `boss_low_hp_recover_mult` | 0.5 |
 | `boss_post_break_armor` | 1.0 s |
 | `boss_nonfinal_deathblow` | Remove current segment; advance one phase |
@@ -229,6 +248,16 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 | `spectacle_success_posture` | 40 |
 | `spectacle_fail_damage` | 35 |
 | `spectacle_assist_window` | 0.90 s (real time), after 2 consecutive misses |
+| `lockOnReleaseDistance` | Per boss in `SectorData`: default **25 m**; Sector 3 Titan **52 m** in all phases; Heptarch Engine **44 m**. Release only beyond this distance (§5) |
+| `titanCameraDistance` | Sector 3 lock-on camera: P1 default 5.0 m; P2 **6 m**; P3 **8 m** **(proposed)** |
+| `titanCameraTargetHeight` | Sector 3 boss framing point above her feet: P1 default human target; P2 **5 m**; P3 **10 m** (upper body) **(proposed)** |
+| `titanCameraAimHeight` | Sector 3 camera aim height above the player's floor: P1 default; P2 **3 m**; P3 **4.5 m** **(proposed)** |
+| `titanCameraBlend` | **0.8 s** between phase framings; **0.3 s** to the gauntlet-down framing or deathblow camera; **0.4 s** back **(proposed)** |
+| `titanGauntletDownTime` | **0.50 s** (30 frames), from break to gauntlet hitting the floor **(proposed)** |
+| `titanCoreExposedHeight` | **1.5 m** above the floor |
+| `titanCoreExposedTime` | **2.5 s** normal break (`boss_broken_time`); no timeout for a forced break |
+| `titanShrinkTime` | **1.2 s** after the final deathblow animation, back to human scale **(proposed)** |
+| `deathblowAnchor` | Per boss: default boss center; Titan P2–P3 the Titan Core anchor on the right gauntlet/bracer |
 | `combo_buffer` | 0.20 s |
 | `spectacle_slowmo_scale` | 0.20 |
 | `spectacle_prompt_window` | 0.60 s (unscaled real time); fresh press succeeds, overrides normal parry and ignores spam penalty |
@@ -309,7 +338,7 @@ For other bosses, use the same base multipliers on that attack's posture value: 
 
 **Trailer timing (calculated, assuming the next attack is scripted as Blade combo):** in Phase 1, perfect-parry the whole first blade combo (0 s, 0.50 s, 1.40 s; hit 3 is the delayed cut with 0.80 s startup), then the first hit of the next blade combo after 1.5 s stagger + 0.80 s neutral + 0.60 s startup. That is **4 perfect parries, 4.30 s of gameplay time** from first parry to break. In Phase 2, the first three are at 0 s, 0.45 s and 1.30 s (hit 3 startup 0.75 s), followed by 1.5 s stagger + 0.50 s neutral + 0.60 s startup = **3.90 s**. Add 0.30 s real time for the three earlier perfect-parry hit-stops if none overlap. The gap before the fourth parry is 2.90 s in Phase 1 and 2.60 s in Phase 2, both under the 3.0 s regeneration delay. Random AI or player positioning can make a normal playthrough longer; script the fourth attack for a trailer.
 
-**Audio and Unity (proposed):** emit `OnBossPostureChanged` with the resulting posture and maximum after every nonzero change. Use distinct sounds for a clean player hit, a blocked player hit, a normal parry, a perfect parry, a player guard, a hit on the player, and a posture break. Enemy attacks contacting the player play their parry, guard and hit audio and VFX only from `OnParryResolved` (§4.2). If the boss blocks, play only the boss-block sound; if an attack is avoided, play no posture-impact sound. Store these values as per-move and per-hit data shared by all Duelist girls.
+**Audio and Unity (proposed):** emit `OnBossPostureChanged` with the resulting posture and maximum after every nonzero change. Use distinct sounds for a clean player hit, a blocked player hit, a normal parry, a perfect parry, a player guard, a hit on the player, and a posture break. **Naming (v0.5.3):** "blocked player hit" means **the player's attack is blocked by a boss or enemy**. It's not the player guarding. Audio names: `player_guard` for the `Guard` result of `OnParryResolved` (the player blocks an enemy attack), and `enemy_block` for a player attack that a boss or enemy blocks, fired from `OnPlayerAttackResolved` (§13). No Sector 1 enemy or Boss #1 blocks yet, so `enemy_block` is only needed once a blocking AI ships. Enemy attacks contacting the player play their parry, guard and hit audio and VFX only from `OnParryResolved` (§4.2). If the boss blocks, play only the boss-block sound; if an attack is avoided, play no posture-impact sound. Store these values as per-move and per-hit data shared by all Duelist girls.
 
 <!-- posture-matrix:end -->
 
@@ -335,7 +364,9 @@ Target feel: fast, momentum-friendly, forgiving landings, readable arcs. Referen
 | Slide (stretch) | Dash while sprinting | — | Stretch only |
 | Fall respawn | Fall into void | Respawn at last safe platform, lose 10% HP | No long runbacks |
 
-Camera: third-person orbit, 4.5 m behind, collision pull-in, lock-on for combat. Lock-on auto-releases beyond 25 m.
+Camera: third-person orbit, 4.5 m behind, collision pull-in, lock-on for combat. Lock-on auto-releases beyond the target's `lockOnReleaseDistance`: **25 m by default**, squad robots included, and **52 m for the Sector 3 Titan** in every phase. The 52 m value exceeds the 48 m Titan arena diameter. **(proposed)** Measure this as horizontal distance between the player and the boss root, so the raised giant camera target does not shorten the range. Titan reacquisition also uses 52 m, instead of the normal 15 m, so the player can lock on again anywhere in that arena. Manual release, target death and other release rules are unchanged.
+
+**Titan camera (proposed):** Phase 1 uses the normal camera. In Phase 2 the lock-on camera pulls back to **6 m** and targets a point 5 m above her feet; in Phase 3 it pulls back to **8 m** and targets her upper body, **10 m** above her feet. The camera's aim point rises to **3 m** in Phase 2 and **4.5 m** in Phase 3, between the hero and that target, so the hero and floor telegraphs remain visible while her upper body stays readable. These override the earlier 7 m Titan framing proposed in the controller tuning. Blend over **0.8 s** during growth transitions. The giant-punch spectacle camera keeps priority; the deathblow camera is in §8.3.
 
 **Traversal lanes:** each sector has a main lane (2–3 min) with 1–2 optional side caches holding scrap. Lanes alternate open leaps, wall-runs and rails so each sector teaches one new traversal idea.
 
@@ -356,7 +387,7 @@ Camera: third-person orbit, 4.5 m behind, collision pull-in, lock-on for combat.
 | G4 | **Noa** | Amazon tomboy; blunt, athletic, friendly trash talk | Brawler (Sector 2) | Heavy round shield-fists | Forest green and ivory; tied-back hair, armored athletic gear |
 | G5 | **Kaede** | Calm swordswoman; polite and precise | Duelist (Sector 1) | Long curved blade | White and indigo; straight dark hair, split-tail coat |
 | G6 | **Iris** | Sky acrobat; playful and showy | Conductor (Sector 3) | Twin hovering rings, used as one projected focus | Sky blue and silver; short swept hair, small thruster fins |
-| G7 | **Vela** | Eccentric inventor and gravity caster | Conductor (Sector 3) | Prism lantern | Deep violet and lime; round glasses, work apron over armor |
+| G7 | **Vela** | Eccentric inventor and gravity caster | Conductor (Sector 3) | Prism lantern | Indigo `#2F55D4` and lime; round glasses, work apron over armor. When Vela holds Sector 3, her Sector 3 accents and the Titan Core tint are indigo `#2F55D4` |
 | G8 | **Mireille** | Charming court fencer with a teasing streak | Duelist (Sector 1) | Long slender court blade | Plum and rose; wavy hair, tailored armored jacket |
 
 Names are placeholders for Peter and Elf to replace. G5–G8 fill the remaining roster slots from the team plan. Weapons within one fighting style share the same grip and animation set: Duelists hold a long blade, Brawlers fight with both fists, and Conductors project energy from one floating focus.
@@ -366,7 +397,7 @@ Names are placeholders for Peter and Elf to replace. G5–G8 fill the remaining 
 1. **Setup (0:00–0:02).** Title → quick hero setup (hair color, optional name). The hero arrives at the "Pairing Lounge" atop the megastructure.
 2. **Pick 1 of 8 (0:02–0:04).** Eight portraits on a circular display. Hovering shows her name, fighting style and a one-line intro. Confirming plays a short sweet scene: she smiles and says something warm. The run's bosses are randomly drawn and locked in at confirmation.
 3. **Kidnapping (0:04–0:05).** The other seven surround the chosen girl. The **bosses drawn for this run** (three in the target build, two in MVP) step forward one at a time, in sector order, say their kidnapping line, and claim their sector with a shared sector-title card. The **remaining rivals** (four, or five in MVP) close the capture drone around the chosen girl and take her to the bottom. The first of them, in roster order, says the shared operator line: "We'll take {chosen} down to the cradle. The rest of you, hold your sectors." The hero's katana drops from a wall rack. Smash cut.
-4. **Descent.** Each sector is guarded by the rival drawn for it this run. She speaks through sector loudspeakers and during her boss intro (**boss banter**), always naming or referring to the chosen girl. Between sectors, one operator may send a single comm line; the game picks operators by cycling through the saved operator list.
+4. **Descent.** The hero goes steadily downward: **Pairing Lounge (top) → Sector 1, Skybridge Causeway → Sector 2, Foundry Stacks (Target only) → Sector 3, inverted Crown Spire → the Bottom (final approach and Cradle Chamber)**. The MVP skips Sector 2. Each sector is guarded by the rival drawn for it this run. She speaks through sector loudspeakers and during her boss intro (**boss banter**), always naming or referring to the chosen girl. Between sectors, one operator may send a single comm line; the game picks operators by cycling through the saved operator list.
 5. **Foreshadowing (subtle).** Between sectors, short comm messages from the kidnapped girl: sweet, but with one odd phrase each time ("I'm keeping track of how long you've been gone." / "Don't talk to them too much."). Optional: one sour note in the music-box motif.
 6. **Final confrontation.** The rivals who were not drawn as sector bosses this run, four in the target build, operate their shared war engine at the bottom. After the final deathblow, the chosen girl is freed.
 7. **Reunion.** She runs to the hero, gentle smile, warm line: "You came all the way down for me."
@@ -408,6 +439,15 @@ Each girl has **four personal lines**, used whenever she is one of the drawn bos
 | Mireille | "So close to {chosen}. And yet so far." |
 
 - **Dialogue budget:** 8 girls × 4 boss lines = 32, plus 8 final-operator lines = **40 personal lines**. Shared extras: 1 kidnapping operator line, 2 between-sector comm lines, 1 sector line and 2 final-fight lines (intro and chosen girl's defeat reaction). The chosen girl's intro, comm and ending lines are shared text shown with her portrait. MVP uses the same data; it can ship with the shared intro and one shared mid-fight line ("She's watching, you know.") if the personal operator lines are not wired yet.
+
+**Campaign connections (v0.5.3).** Sector-to-sector transfer details below are **(proposed)**.
+
+- **Skybridge Causeway → Foundry Stacks:** after the Sector 1 boss and post-boss printer, the hero takes a downward drop shaft to the Foundry Stacks.
+- **Entering the Crown Spire:** the Crown Spire hangs downward from the underside of the megastructure. Its **base is its top**, where it attaches to that underside. From the previous sector's post-boss printer (**Foundry Stacks** in the Target build, **Skybridge Causeway** in the MVP), the hero rides a downward transfer lift through the megastructure's lower hull. It stops at the **Crown Anchor**, a deck inside the attachment point. The hero walks horizontally through the Anchor's 6 m × 6 m gate onto the first outer deck of the spire.
+- **Descending the Crown Spire:** three tiers spiral around the hanging spire, each descending **16 m**, for **48 m** in total. Use downward CR2 lifts (8 m in 2.0 s, the same lift running in reverse), descending 4 m lanes and jumps down to lower platforms. The MVP route needs only jumps, air dashes and lifts; wall-runs are Target tier. Keep gravity normal and keep every walkable deck, printer and character upright. Only the outer silhouette tapers downward: rebuild or reorient the decorative shaft and outer spires, and place the tower segments from wide at the Anchor to narrow at the tip. Reuse the CR1–CR4 pieces rather than rotating whole rooms upside down. No extra traversal time is needed; §11 keeps 2.5 min.
+- **The tip:** the Titan arena is the 48 m platform at the lowest tip of the spire, after the pre-boss printer and boss gate (§8.3). Keep the arena open above it for at least 30 m; the underside of the megastructure is visible far above.
+- **Exiting to the Bottom:** after the Titan's final deathblow, shrink and defeat banter, the player collects the boss gear and leaves through the exit arch onto a short bridge attached to the tip. This bridge reaches the **post-boss printer** platform for final upgrades (§11, segment 14). Beyond the printer is an **8 m × 8 m** controlled drop shaft with a cyan edge. The hero steps in and drops straight down; a fade covers the scene load, and the braking field lands the hero without damage at the start of **the Bottom's final approach** (§11, segment 15). After the final approach, the hero enters the **Cradle Chamber** through its 180° vestibule and doorway (§8.4). This drop never triggers fall damage.
+- **Art update:** World's concept images and skybox prompts show an upright Crown Spire, and the skybox prompts place Sector 1 lowest and Sector 3 highest. Only concept images and proposed modular pieces exist, so the change is cheap. For final backdrops, show the hanging spire and make each later sector visibly deeper than the one before it.
 
 ---
 
@@ -648,6 +688,15 @@ General boss rules:
 - Defeat: stylized shutdown (sparks, lights dimming, kneeling), no gore. Drop **boss gear** + scrap.
 - Arenas are wide and open, with clear space for dashes. Weapons within an archetype share the same hitbox dimensions.
 
+- **Arena sizes and lock-on:** diameters are snapped to the 2 m module.
+
+| Boss arena | Diameter | `lockOnReleaseDistance` | Environmental hazards (§8.6) |
+|---|---|---|---|
+| Sector 1 — Duelist | 24 m | 25 m | None specified |
+| Sector 2 — Brawler | **28 m** (radius 14 m) | 25 m | Steam vents, Phase 2 only |
+| Sector 3 — Titan | **48 m** (radius 24 m) | **52 m** | None in any phase |
+| Final — Heptarch Engine | 40 m (radius 20 m) | **44 m** | None |
+
 ### 8.1 Sector 1 — Duelist (Skybridge Causeway)
 
 - **Girls:** Lian (crescent glaive), Kaede (long curved blade), Mireille (long court blade).
@@ -695,12 +744,16 @@ General boss rules:
 | Vent burst | 2 | Kneels, core opens | Stay beyond 3 m; punishes greed | 20 | 25 |
 
 - **Phase 2:** overdrive; she takes +20% posture damage while in overdrive. Move damage remains as listed above; overdrive also enables the three phase-2 moves.
+- **Arena:** **28 m** flat circular floor (radius 14 m), kept close-quarters for a melee brawler. Entry at 180° and exit at 0° **(proposed)**; ceiling at least 12 m or open. The only environmental hazard is the Phase 2 steam vents in §8.6.
 - **Gear drop:** **Sector 2 armor core** → blueprint: **Core Plate** (+25 max posture, guard costs less posture).
 
 ### 8.3 Sector 3 — Conductor + Titan growth (Crown Spire) — spectacle set-piece
 
 - **Girls:** Astra (astrolabe disc), Iris (hovering rings), Vela (prism lantern).
+- **Arena:** **48 m** flat circular floor (radius 24 m), with no cover, pits or environmental hazards, used for all three phases at the tip of the inverted Crown Spire. A 15 m giant needs this space. Entry at 180°; the CR8 Titan Core housing stands behind the back rim at 0° **(proposed)**. Lock-on release is **52 m**.
 - **Fighting style:** mid-range energy caster who launches parryable projectiles. Phase 1 is at human scale. At the start of Phase 2 she absorbs the Crown Spire's **Titan Core** and grows to ~8 m; Phase 3 grows to ~15 m, towering over the arena.
+- **Titan Core location:** on absorption, the core transfers from the CR8 housing into her **right gauntlet/bracer**, and CR8 dims. The shared Titan module equips this gauntlet on all three Conductors. It is the same fist that throws every giant punch, including both strikes of the double giant punch. The core, mounted on the outer back of the gauntlet/bracer, glows and is readable at hero scale. **Elf decides its appearance.** Keep its glow distinct from white and red attack telegraphs.
+- **Sector 3 personal tint:** a small accent on the neutral Titan Core and the Sector 3 boss-specific accents take the color of whichever Conductor holds Sector 3. For Vela this is indigo `#2F55D4`; Astra and Iris use their own palettes (§6.1). This never changes white or red telegraphs or purple interactions.
 - **Ownership of the set-piece:** the Crown Spire sector owns the giant-growth module and the giant punch. It is a shared add-on, tinted and voiced by the girl assigned to Sector 3. Only the three Conductor girls need to be checked against it in the target build, but its animation clips are authored on the shared humanoid rig.
 - **Health:** 3 segments × 320 HP. **Posture:** 100 (P1), 140 (P2), 160 (P3).
 - **Signature:** **giant punch** → in-game slow-mo → parry prompt.
@@ -710,11 +763,11 @@ General boss rules:
 | Energy bolt volley (3) | 1 | Focus glows, bolts form in a row | Parry or reflect | 12 ×3 | 18 ×3 |
 | Energy lance | 1 | Focus aims a straight line | Parry or sidestep | 18 | 25 |
 | Pull wave | 1 | Red ring around her feet | Dodge out of the ring | 15 | 20 |
-| Growth burst | 1→2 transition | Kneels, Titan Core light erupts | Move away; no damage during transition | — | — |
+| Growth burst | 1→2 transition | Kneels, Titan Core light erupts and flows into her right gauntlet/bracer | Move away; no damage during transition | — | — |
 | Giant palm sweep | 2+ | Arm draws across body | Jump or dash through | 22 | 30 |
-| **Giant punch** | 2, 3 | Fist pulls back behind her, energy gathers 1.2 s, deep rumble, fist glows | **Slow-mo parry** (below) | 35 if missed | 50 |
+| **Giant punch** | 2, 3 | Right fist pulls back behind her, energy gathers 1.2 s, deep rumble, fist glows | **Slow-mo parry** (below) | 35 if missed | 50 |
 | Finger flick shockwave | 3 | Flicks finger, ring expands | Jump | 18 | 25 |
-| Double giant punch | 3 | Two wind-ups in a row | Two slow-mo parries | 35 each | 50 |
+| Double giant punch | 3 | Two right-fist wind-ups in a row | Two slow-mo parries | 35 each | 50 |
 
 **Giant-punch slow-mo parry sequence**
 1. Telegraph: 1.2 s wind-up, audio rumble, fist glow in the girl's color with a white parry flash at the end.
@@ -725,6 +778,22 @@ General boss rules:
 6. If the boss reaches 0 HP during the wind-up, cancel the giant punch and enter the forced break immediately. The giant punch never replaces or triggers the final kill by itself. Every Sector 3 fight still ends with the player's deathblow.
 7. Assist option (settings): if the player misses the spectacle parry twice in a row, slow-mo and the prompt last **0.90 s unscaled real time**.
 8. On player death, scene change or interruption, restore normal time scale and gameplay camera.
+
+**Titan gauntlet-down deathblow (Phases 2–3).** This applies to both a normal posture break and the forced break at 0 HP. Phase 1, at human scale before she absorbs the core, uses the standard boss deathblow. New timings are **(proposed)**.
+
+| Time | Action |
+|---|---|
+| 0.00 s from break | Cancel her current attack and all hitboxes. Start `Titan_KneelGauntletDown`: she turns toward the player, collapses onto one knee and brings her right gauntlet down |
+| 0.50 s (frame 30) | The gauntlet slams into the floor and the core rests **1.5 m** above the floor, the same hero-height rule as the Heptarch Engine (§8.4). The core is now exposed, and the deathblow prompt appears at the core |
+| Exposure | The core stays exposed for **2.5 s** from the slam on a normal break, the same usable window as other bosses, or **indefinitely** on a forced break. If a normal break becomes a forced break because HP reaches 0, she stays down; if this happens during the collapse, finish the collapse and then hold |
+| Normal break expires | Prompt hides. She lifts the gauntlet and stands over **0.60 s** (`Titan_StandFromKneel`), within her normal 1.0 s post-break armor |
+
+- **Placement (proposed):** pick the landing point on the player's side of her body during the turn. In Phase 3 the core lands up to 10 m from her center; in Phase 2, up to 6 m. If the player is within that reach, land the core about 1.5 m short of the player, but outside her body collider. If the player is farther away, land at maximum reach toward the player. Keep the whole gauntlet inside the arena and at least 2 m from the rim. The slam deals no damage; before it lands, gently move the player out of the gauntlet's footprint.
+- **Prompt and range:** measure horizontal distance from the player to the floor projection of the core's `deathblowAnchor`, **not** to her body's center. Normal break: **2.2 m**. Forced break: **6.0 m**, with the 0.12 s approach dash ending 1.0 m from the core; beyond that, an on-screen marker points to the core. No deathblow can start before the core is exposed at 0.50 s.
+- **Deathblow animation:** the hero strikes **only the gauntlet core** with a diagonal cut, using the existing impact at **0.40 s** and total **0.90 s**. She holds the gauntlet down throughout. On a non-final deathblow in Phase 2, the core flashes and holds; she then rises and grows to ~15 m during the normal phase transition.
+- **Final deathblow:** at 0.40 s the core cracks with a burst of sparks and light. After the hero's animation ends at 0.90 s, she **shrinks back to human scale over 1.2 s**, still kneeling, while remaining fully clothed. Then hand off to her **defeat banter**, award boss gear (Titan Core fragment) and scrap, and open the exit.
+- **Camera:** when the gauntlet lands, blend in **0.3 s** to a framing that shows the hero and the core, with the camera at **6 m** and the aim height lowered to about **2 m**. If the break expires, blend back to that phase's giant framing in **0.4 s**. During the deathblow, use a three-quarter side shot **4 m** from the core and **1.8 m** high, framing the hero, the katana and the gauntlet core. After a non-final deathblow, blend over 0.8 s to the next phase's framing. On the final deathblow, keep the side shot through the shrink, adjusting to keep both characters in frame, then return to the normal gameplay camera in 0.4 s.
+- **Livestream-safe:** every Titan deathblow targets the mechanical gauntlet core. No strike targets her body. Use a neutral, balanced kneeling pose.
 
 - **Gear drop:** **Titan Core fragment** → blueprint: **Titan Knuckle Servo** (heavy attacks deal +50% posture damage).
 
@@ -774,6 +843,8 @@ Plinth centers (origin at arena center; +Z toward the cradle, +X to the right wh
 
 Other anchors: engine start (0, 12); cradle front face at Z = 20, recessed beyond it; doorway centered at (0, −20); vestibule from Z = −20 to −24. Clearances: rear plinth bases to the docked engine's ~8 m footprint ≈ 2.2 m; every plinth base to the rim wall ≥ 4 m; adjacent plinth centers are 16.5 m apart.
 
+**Plinth collision (v0.5.3):** the 1 m octagon base colliders match their visible height and are jumpable and standable with the 2.2 m jump, as intended cover and vantage points; the 2 m hologram cylinders remain non-colliding, and standing on a plinth gives no protection or advantage, because the engine's sweeps and missiles still hit a player there.
+
 Top view (sketch, not to scale):
 
 ```text
@@ -797,6 +868,31 @@ E = engine start; + = center; 1–5 = operator plinths.
 
 - Insert an optional sector before the Crown Spire. Use the extra boss's existing archetype; draw her uniformly from the run's final-engine operator list (§7.2), and leave the remaining three rivals as final-engine operators. This needs no new moveset and still draws only from the unpicked girls.
 
+### 8.6 Sector 2–3 environmental hazards (proposed)
+
+**Every value in this section is (proposed).** At most **one** environmental hazard type exists in any boss arena. The Titan arena has none in any phase, including Phase 3, where the giant herself is the hazard. Traversal hazards appear only in the named beats below.
+
+| Hazard | Where and when | HP damage / posture damage | Telegraph | Period and timing | Safe window |
+|---|---|---|---|---|---|
+| **Steam vents (FD2)** | **Brawler arena only, Phase 2.** Two grates at **(10, 0, 0)** and **(−10, 0, 0)**, firing together as one hazard. Each damage area is **4 × 4 m**, from the floor to 3 m high | **10 HP / 15 posture**, once per cycle | Unparryable red `#E0402F`: exact floor outline with triangular marks, filling inward, plus a rising hiss. Active steam is translucent grey-beige; the red outline remains | **5.2 s**: 1.2 s warning → 1.0 s active → **3.0 s idle**. First warning starts 3.0 s after Phase 2 combat begins | **3.0 s idle**, plus the 1.2 s warning before damage (4.2 s total without damage). Spatially, the entire arena outside the two 4 × 4 m squares is safe, including the center, entry and exit |
+| **Molten pits (FD3)** | **Sector 2 traversal only**, in the deeper **tunnel-hop** beat below the gaps. Surface is 4 m below the walkable floor. Never in a boss arena | **10% of max HP / 0 posture**; respawn at the last safe platform (§5). 0.30 s transition and 0.50 s protection | Permanent fall hazard, so no timed red telegraph. Always visible as amber `#D98A2B` with dark crust, below decks with cyan route edges or raised lips | Permanent; no cycle | No timed safe window. Every deck, platform and C8 walkable pipe above it is safe. Hops use the standard 4 m jumps or 8 m jump + air dash, with at least 3 m of safe landing run-up |
+| **Energy rings (CR4)** | **Sector 3 traversal only:** one teaching ring on **tier 1** and one on **tier 3**, each on a 12 × 12 m deck. Damage radius **4 m**, floor to 3 m high. Not placed with squads or on required landing run-ups | **10 HP / 15 posture**, once per cycle | Unparryable red `#E0402F`: circular outline at 4 m radius, triangular marks, filling outward, plus a rising hum. Active ring rises within the same circle | **4.0 s**: 1.2 s warning → 0.8 s active → **2.0 s idle**. Starts idle | **2.0 s idle**, plus the 1.2 s warning (3.2 s total without damage). Spatially, there is a **2 m** margin from the circle to each side midpoint and a separate **4 m** bypass lane beside both rings |
+
+- Idle timed hazards show dark black-hex housings with no red. Neither timed hazard can be parried or guarded; leave the area or use dash i-frames. Jumping alone does not clear their 3 m height. They do not push the player off a platform.
+- Brawler steam vents never start a warning while the Brawler is telegraphing or performing a red attack; delay the warning until that attack ends. If the Brawler breaks or enters a transition, cancel any warning or active burst immediately and turn the vents safe. After a normal break, restart their cycle with 3.0 s idle. Disable them on the final deathblow and reset them on retry.
+- Never place hazards in printer rooms, checkpoints or boss-gate corridors.
+
+**Cut hazards (World: remove from models or gameplay):**
+- **Sector 2 steam vents on traversal paths:** cut from the open foundry platforms, grind rails, tunnel hop and landing areas. The only gameplay vents are the two in the Brawler arena.
+- **Forward-firing steam vents:** cut World's 2 × 4 m directional variant; keep only the vertical 4 × 4 m variant.
+- **Molten pits in boss arenas and outside the Sector 2 tunnel hop:** cut. **Timed molten eruptions:** cut.
+- **Brawler arena glowing orange boundary channel:** cut; use a physical gold and charcoal curb.
+- **Sector 3 sweeping energy beams:** cut.
+- **Sector 3 tilting or drifting hazard platforms:** cut; keep those decks static.
+- **Sector 3 energy rings in the Titan arena:** cut in **all phases**. Cut any additional traversal rings beyond the two listed above.
+- **CR5 hazard control consoles and vent shutoff switches:** cut as hazard controls. Optional caches use the existing cache routes.
+- Background FD1 furnaces, ambient steam and similar scenery may remain **outside walkable areas only**, with no damage and no red markings. They are not hazards.
+
 ---
 
 ## 9. Robot-girl squad encounters
@@ -813,6 +909,22 @@ Faceless combat-doll robots, clearly adult-proportioned, fully armored plating, 
 | **R-4 Bulwark** | Shield | 80 | 80 | Frontal shield blocks light attacks; shield bash (parry to break guard); heavy attack breaks shield | 15 |
 | **R-5 Drone** (stretch) | Flying harasser | 20 | 20 | Dives, drops small bombs | 6 |
 | **R-6 Captain** (target) | Elite leader | 120 | 90 | Striker moveset + 3-hit string + buffs nearby robots' posture recovery | 30 |
+
+**Robot visor base colors (proposed)**
+
+Based on the Character Artist's visor-state sheets. The sheets specify color names but no hex values, so the hexes and the Gunner's split-visor adjustment below are **(proposed)**.
+
+| Robot | Base visor color (sRGB) | Visor shape and silhouette |
+|---|---|---|
+| **R-1 Striker** | **Teal-cyan `#1FC79A`** (hue 164°) | One continuous, wide, smoothly curved arc on a large black face plate, framed by the rounded white bob helmet |
+| **R-2 Lancer** | **Gold `#E8C35A`** (hue 44°) | Angular shallow V below the non-emissive gold brow trim, on the narrow tapered black helmet with swept-back fins |
+| **R-3 Gunner** | **Cyan-blue `#25AEF5`** (hue 201°) | Two separate horizontal cyan-blue bars with a clear dark gap in the center, on the narrow pointed crimson mask with the cable ponytail. This splits the single line shown on the current Gunner visor sheet |
+
+- Striker and Gunner are **37°** apart in hue (minimum 30°), and their visor shapes differ as well.
+- **Idle and alert:** idle visors are dim; alert visors are brighter and slightly narrower. Both keep the same base hue. These base lights are identification only.
+- **Telegraph override:** during a telegraph, the whole visor switches immediately to **white `#FFFFFF`** for a parryable attack or **red `#E0402F`** for an attack to dodge, and the weapon or attack shows the same telegraph. The override lasts until the attack's active frames end or the attack is interrupted; then the visor returns to its base color for the current state. Each following hit in a combo uses its own telegraph color. Do not blend a telegraph color with the base color.
+- **Hurt / stunned:** broken, flickering segments in the base color. Entering Broken clears any telegraph. The Gunner's crimson plating stays matte and never glows.
+- **Cloaked Lancer:** a faint gold `#E8C35A` visor glint, in addition to the existing shimmer, dotted cyan outline and looping electronic warble. The glint is faint and never white or red. A cloaked Lancer still reveals fully for 0.40 s before any telegraph.
 
 **Art-name mapping for Sector 1 (proposed)**
 
@@ -838,7 +950,7 @@ S1 Strikers use only the two-hit Slash string. From S2 onward, Strikers add thes
 **Lancer cloaking (proposed):** only the second Lancer in S3, Lancer B in wave 2, cloaks. Lancer A never cloaks and opens with Long thrust, followed by Lunging stab. Lancer B starts visible and cloaks after its first 3.0 s.
 
 1. After at least **3.0 s** visible and without a token, the Lancer may cloak while moving to a flank.
-2. Cloaking lasts up to **3.0 s**. The body becomes a distorted shimmer but retains a dotted cyan outline and a soft looping electronic warble. It is never fully invisible.
+2. Cloaking lasts up to **3.0 s**. The tell is a **faint gold `#E8C35A` visor glint** plus the existing distorted shimmer, dotted cyan outline and soft looping electronic warble. It is never fully invisible.
 3. A cloaked Lancer cannot attack or hold a token. Any player hit reveals it immediately.
 4. To attack, it first spends **24f (0.40 s)** becoming fully visible, with a rising synthetic chime. Only then may it request a token and begin a full white or red telegraph.
 5. Cooldown between cloaks: **6.0 s**. Only one robot may be cloaked at a time. Show the same off-screen cue if it reveals behind the camera.
@@ -920,11 +1032,11 @@ First-run estimates include learning, deaths and retries. **Every pick and every
 | 8 | Sector 2 squads | 3 squads incl. Bulwark | 3 |
 | 9 | Sector 2 boss | Drawn Brawler (Rhea or Noa) | 5.5 |
 | 10 | Printer + story beat | Second odd comm message | 1 |
-| 11 | Sector 3 traversal | Crown Spire vertical climb | 2.5 |
+| 11 | Sector 3 traversal | Inverted Crown Spire descent, from the Anchor to the tip | 2.5 |
 | 12 | Sector 3 squads | 3 squads incl. Captain | 3 |
 | 13 | Sector 3 boss | Drawn Conductor (Astra, Iris or Vela), Titan growth, giant-punch slow-mo parry | 6.5 |
-| 14 | Printer + descent | Final upgrades, foreshadowing beat | 1 |
-| 15 | Final approach | 2 elite squads, traversal | 2.5 |
+| 14 | Printer + descent | Final upgrades at the spire's tip, foreshadowing beat, drop shaft to the Bottom | 1 |
+| 15 | Final approach | The Bottom: 2 elite squads, traversal to the Cradle Chamber | 2.5 |
 | 16 | Final boss | Heptarch Engine | 6 |
 | 17 | Ending | Reunion with chosen girl, mask slip, credits | 2.5 |
 | | **Total** | | **53.5** |
@@ -987,15 +1099,18 @@ Target range after playtest tuning: **48–56 min**. If early playtests run long
   - `CombatTuning` and `MovementTuning` hold the tuning tables (§4.5, §5).
   - `GirlData` (8 assets): ID, roster order, name, fighting style, character prefab, weapon prefab, palette, portraits, four banter lines and one final-operator line.
   - `BossArchetypeData` (3 assets): Animator Controller and a list of `BossMoveData` (telegraph time, parryable flag, damage, posture, hitbox timing, VFX).
-  - `SectorData`: arena scene, archetype, health segments and HP, posture per phase, scrap and blueprint.
+  - `SectorData`: arena scene, archetype, arena diameter, health segments and HP, posture per phase, scrap, blueprint, and per-boss fields `lockOnReleaseDistance` (float, default 25), `deathblowAnchor` (socket name; default boss center, Titan P2–P3 right-gauntlet core), and per-phase camera settings (`titanCameraDistance`, `titanCameraTargetHeight`, `titanCameraAimHeight`, Titan P2–P3 only).
+  - `HazardData`: damage, area, phase and cycle timings for the hazards in §8.6.
   - `BossRoster`: the eight girls and the active sectors, read by `LineupRoller` (§7.2).
   - `UpgradeData`: costs and effects.
   - Treat these assets as configuration. Keep current HP, posture and inventory in runtime objects, because editing ScriptableObject values during Editor play mode can persist after play mode ends.
 - **Spawning a boss:** instantiate the girl's prefab, attach her weapon to a named hand or focus socket, assign the archetype's Animator Controller, apply palette tints with a MaterialPropertyBlock or material variants, and initialize stats from SectorData. Enable the shared Titan module only in Sector 3.
 - **State and animation:** a C# state machine per fighter (Intro, Idle, Approach, Telegraph, Attack, Recovery, Broken, ForcedBroken, Deathblow, PhaseTransition, Shutdown) drives **Animator** states. Use Animator Controller sub-state machines for attack combos, and open/close hitboxes through Animation Events or the move data. Only the final-segment deathblow state may transition a boss to Shutdown. Store the saved run lineup separately from checkpoint combat state.
 - **Contact resolution:** the player-side `ParryResolver` emits the single `OnParryResolved` event defined in §4.2. Bosses and enemies subscribe for recoil and posture; audio and VFX subscribe only to that event for defensive contacts.
+- **Player attacks (v0.5.3):** `OnPlayerAttackResolved(result: Hit|Blocked|Armored, target, attackId)` fires once per player hit that connects with a boss or enemy. Audio plays the clean hit for `Hit`, `enemy_block` for `Blocked`, and the armor clank for `Armored`.
+- **Enemy attack timing (v0.5.3):** `OnEnemyAttackStarted(enemyId, attackId, telegraphColor)` fires on startup frame 0, the same frame the enemy enters its Attack state, for the tell sound and the white or red telegraph. `OnEnemyAttackActive(enemyId, attackId)` fires on the first active frame, for the swing whoosh. Bosses use the same pair with `bossId`.
 - **Character and camera:** use Unity's Input System for keyboard and gamepad, CharacterController for the player, NavMeshAgent or direct steering for enemies, and Cinemachine for gameplay, lock-on and cutscene cameras. Use URP materials and Shader Graph for the toon look.
-- **Giant punch (Timeline + Cinemachine):** use one reusable set-piece controller. Bind the current girl, her fist target and the hero at runtime.
+- **Giant punch (Timeline + Cinemachine):** use one reusable set-piece controller. Bind the current girl, her fist target (the right fist for the Sector 3 Titan) and the hero at runtime.
   1. The boss state machine starts the 1.2 s wind-up through the Animator.
   2. An **approach Timeline** on a PlayableDirector drives the Cinemachine track to the punch camera and fires signals for VFX and the start of slow-mo.
   3. At the slow-mo signal, set `Time.timeScale = 0.20` and show the prompt. The controller waits in unscaled time for a parry press or the end of the 0.60 s window (0.90 s with assist), then stops the approach Timeline.
@@ -1015,12 +1130,15 @@ Target range after playtest tuning: **48–56 min**. If early playtests run long
 ## 14. Art direction notes (for Elf and art bots)
 
 - Style: stylized 3D anime, clean silhouettes, not chibi, not photoreal. Unity URP toon materials.
-- Palette: cool cyan/steel city, magenta/crimson accents for the chosen girl, white-gold parry sparks, red for danger telegraphs and the ending.
+- Palette: cool cyan/steel city, magenta/crimson accents for the chosen girl (magenta is reserved for her), white-gold parry sparks, red for danger telegraphs and the ending.
+- **Reserved accent colors:** interaction purple `#8E5BD8` marks checkpoints, printers, boss gates and other interactables. Vela uses indigo `#2F55D4` and lime, **38°** of hue away from interaction purple; magenta remains reserved for the chosen girl. The Titan Core's accent tint and the Sector 3 boss accents follow whichever Conductor holds Sector 3 (§8.3).
+- The Gunner's cyan-blue visor `#25AEF5` (**201°**) and Vela's indigo `#2F55D4` (**226°**) are **26°** of hue apart. Vela's indigo is also darker and deeper. This is acceptable because the Gunner and Vela never share the spotlight.
 - All characters clearly adult, fully clothed combat outfits, no school settings or uniforms.
 - Original designs only: no real people, no recognizable characters, no lookalikes. Neither Brawler should resemble any existing character.
 - All eight girls share one adult humanoid rig and use matching weapon sockets. Distinguish them by hairstyle, outfit silhouette and weapon, not only by color. Weapons within one fighting style must fit the same animations and hitboxes.
 - Boss readability at gameplay camera distance: long blades (Duelist), heavy fist weapons (Brawler), floating focus (Conductor) → giant.
 - Astra, Iris and Vela must look good and animate cleanly when scaled to giant size. Their models need enough texture and mesh detail for close-up giant shots.
+- The shared Titan module needs a right gauntlet/bracer holding the Titan Core for all three Conductors, plus kneel-and-slam, hold, stand-up, core-crack and shrink animations (§8.3).
 - Each girl needs a sweet and a possessive facial expression for the ending.
 - Nothing reused from `zurgace/placeholder-mmo`.
 
@@ -1039,7 +1157,7 @@ Target range after playtest tuning: **48–56 min**. If early playtests run long
 ### For Elf (The Nose Knows) — boss art and spectacle direction
 1. Can one shared adult humanoid rig support eight distinct girls, and is roughly 0.75 person-day per girl realistic for the level of detail you want?
 2. Are the eight looks in §6.1 distinct enough, especially the weapons within each fighting style?
-3. Titan transformation: is ~8 m → ~15 m right, and what should the Crown Spire's Titan Core look like when any of the three Conductors absorbs it?
+3. Titan transformation: is ~8 m → ~15 m right, and what should the Titan Core look like in the right gauntlet/bracer shared by all three Conductors? Its location is fixed in §8.3; the appearance is Elf's decision.
 4. Giant-punch staging: is a low, three-quarter side angle right for the slow-mo camera, or would you prefer over-shoulder or straight low angle?
 5. Heptarch Engine: four arms, and should it visually include motifs from the rivals?
 6. Robot-girl designs: how many variants can be modeled/rigged in time, and can they share the same humanoid rig as the eight girls?
@@ -1058,5 +1176,7 @@ Target range after playtest tuning: **48–56 min**. If early playtests run long
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.4 and Boss #1 posture damage matrix, including proposed blocked-hit values and trailer timing calculations | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | Sector 1 enemy encounter spec, including proposed enemy moves, squad placements, scrap drops and the art-name mapping for robot-girl placeholders | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.5 revision and alignment of the Boss #1, player controller and Sector 1 encounter specs: deathblow and approach-dash timing, single parry event authority, music-synced intros and transitions, folded-in enemy updates, and the proposed Cradle Chamber arena | Jan 1, 2027 (America/Detroit) |
+
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.5.3 revision: Sector 2–3 arenas, Titan lock-on, camera and deathblow, environmental hazards, inverted Crown Spire, Cradle plinth collision, robot visor colors and Vela's indigo | Jan 1, 2027 (America/Detroit) |
 
 Add these entries to `AI_DISCLOSURE.md` when the doc is committed.

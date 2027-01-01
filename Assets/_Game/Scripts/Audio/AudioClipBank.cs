@@ -83,5 +83,27 @@ namespace Game.Audio
         public AudioClip energyRingSpawn;
         public AudioClip energyRingActiveLoop;
         public AudioClip[] energyRingPassBy;
+        public AudioClip[] irisRingThrow;
+        public AudioClip irisRingWhirLoop;
+        public AudioClip irisRingReturnFlutter;
+        public AudioClip[] irisRingCatch;
+        public AudioClip irisRingTrapArm;
+        public AudioClip irisRingTrapTrigger;
+        public AudioClip irisThrusterDive;
+        public AudioClip irisThrusterDiveLand;
+        public AudioClip irisWallKick;
+        public AudioClip[] irisCartwheelSwing;
+        public AudioClip[] irisCartwheelHit;
+        public AudioClip irisKnockdown;
+        public AudioClip[] wallRunStep;
+        public AudioClip cliffDiveWhoosh;
+        public AudioClip selfCatch;
+        public AudioClip selfCatchLanding;
+        public AudioClip[] kaedeDraw;
+        public AudioClip[] kaedeSheathClick;
+        public AudioClip kaedeSheathDoubleClick;
+        public AudioClip kaedeTeleportOut;
+        public AudioClip kaedeTeleportIn;
+        public AudioClip kaedeDelayedSlash;
     }
 }

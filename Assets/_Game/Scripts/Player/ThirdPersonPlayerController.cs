@@ -186,8 +186,10 @@ namespace Game.Player
         bool _diving;
         bool _caught;
         bool _diveArmed;
+        bool _diveWhoosh;
         float _diveAge;
         float _diveStartY;
+        float _wallRunStepTimer;
 
         void TickDive(float dt)
         {
@@ -195,11 +197,14 @@ namespace Game.Player
             bool unlocked = run != null && run.AcrobaticsUnlocked;
             if (IsGrounded)
             {
+                if (_caught)
+                    Game.Combat.CombatEvents.RaiseSelfCatchLanded();
                 if (_diving && !_caught && _diveStartY - transform.position.y >= 6f)
                     _vitals?.ApplyFallDamage(0.25f);
                 _diving = false;
                 _caught = false;
                 _diveArmed = false;
+                _diveWhoosh = false;
                 return;
             }
 
@@ -207,6 +212,7 @@ namespace Game.Player
             {
                 _diving = true;
                 _diveAge = 0f;
+                _diveWhoosh = false;
                 _diveStartY = transform.position.y;
             }
             if (!_diving)
@@ -215,6 +221,11 @@ namespace Game.Player
             _diveAge += dt;
             if (_diveAge < 0.10f)
                 return;
+            if (!_diveWhoosh)
+            {
+                _diveWhoosh = true;
+                Game.Combat.CombatEvents.RaiseCliffDiveStarted();
+            }
             _velocity.y = _caught ? Mathf.Max(_velocity.y, -6f) : -10f;
             Vector3 forward = visualRoot != null ? visualRoot.forward : transform.forward;
             forward.y = 0f;
@@ -244,6 +255,7 @@ namespace Game.Player
                 _caught = true;
                 _velocity.y = 0f;
                 _jumpBufferTimer = 0f;
+                Game.Combat.CombatEvents.RaiseSelfCatch();
                 return;
             }
 
@@ -415,6 +427,8 @@ namespace Game.Player
         {
             IsWallRunning = true;
             _wallRunTimer = 0f;
+            _wallRunStepTimer = 0f;
+            Game.Combat.CombatEvents.RaiseWallRunStep();
             _wallNormal = hit.normal;
             Vector3 along = Vector3.Cross(Vector3.up, _wallNormal).normalized;
             if (Vector3.Dot(along, visualRoot.forward) < 0f)
@@ -427,6 +441,12 @@ namespace Game.Player
         void TickWallRun(float dt)
         {
             _wallRunTimer += dt;
+            _wallRunStepTimer += dt;
+            if (_wallRunStepTimer >= 0.28f)
+            {
+                _wallRunStepTimer = 0f;
+                Game.Combat.CombatEvents.RaiseWallRunStep();
+            }
             _velocity = _wallRunDirection * tuning.wallRunSpeed;
             _velocity.y = -tuning.wallRunDownDrift;
 

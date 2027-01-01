@@ -29,6 +29,23 @@ namespace Game.Bosses
         public float Posture => _posture;
         public float MaxPosture => 120f;
         public string DisplayName => _girl != null ? _girl.displayName : "Iris";
+        public string CurrentHitId
+        {
+            get
+            {
+                if (_move == Move.Boomerang)
+                    return _phase >= 2 && _firstRingParried ? "I1c" : "I1a";
+                if (_move == Move.Cartwheel)
+                    return _cartwheelHit <= 0 ? "I2a" : _cartwheelHit == 1 ? "I2b" : "I2c";
+                if (_move == Move.Dive)
+                    return "I3";
+                if (_move == Move.WallKick)
+                    return "I4";
+                if (_move == Move.RingTrap)
+                    return "I5";
+                return null;
+            }
+        }
         public System.Action<float, float> OnBossPostureChanged;
 
         enum State { Intro, Idle, Attack, Recovery, Broken, ForcedBroken, Deathblow, Transition, Shutdown }
@@ -166,8 +183,15 @@ namespace Game.Bosses
             if (move == Move.Dive)
                 _divePoint = Flat(_player.position);
             if (move == Move.WallKick)
+            {
                 LeapToWall();
-            CombatEvents.RaiseEnemyAttackStarted(gameObject, 1, telegraph);
+                CombatEvents.RaiseIrisStateChanged(gameObject, "WallContact");
+            }
+            if (move == Move.Dive)
+                CombatEvents.RaiseIrisStateChanged(gameObject, "Dive");
+            if (move == Move.RingTrap)
+                CombatEvents.RaiseIrisStateChanged(gameObject, "TrapArm");
+            CombatEvents.RaiseEnemyAttackStarted(gameObject, CombatEvents.NextAttackId(), telegraph);
         }
 
         void TickAttack()
@@ -185,11 +209,23 @@ namespace Game.Bosses
             if (_move == Move.Boomerang)
                 ThrowRing();
             else if (_move == Move.Dive)
+            {
+                CombatEvents.RaiseEnemyAttackActive(gameObject, 1);
+                CombatEvents.RaiseIrisStateChanged(gameObject, "Grounded");
                 HitCircle(_divePoint, 3f, 26f, 35f, false);
+            }
             else if (_move == Move.RingTrap)
+            {
+                CombatEvents.RaiseEnemyAttackActive(gameObject, 1);
+                CombatEvents.RaiseIrisStateChanged(gameObject, "TrapTrigger");
                 HitCircle(Flat(_player.position), 2.5f, 22f, 30f, false);
+            }
             else if (_move == Move.WallKick)
+            {
+                CombatEvents.RaiseEnemyAttackActive(gameObject, 1);
+                CombatEvents.RaiseIrisStateChanged(gameObject, "WallKick");
                 HitLane(18f, 26f);
+            }
 
             CurrentTelegraph = TelegraphKind.None;
             _state = State.Recovery;
@@ -205,6 +241,10 @@ namespace Game.Bosses
             {
                 float damage = _cartwheelHit == 0 ? 10f : _cartwheelHit == 1 ? 12f : 16f;
                 float posture = _cartwheelHit == 0 ? 16f : _cartwheelHit == 1 ? 18f : 24f;
+                CombatEvents.RaiseEnemyAttackActive(gameObject, _cartwheelHit + 1);
+                CombatEvents.RaiseIrisStateChanged(gameObject, "CartwheelSwing" + (_cartwheelHit + 1));
+                if (HitLaneConnects())
+                    CombatEvents.RaiseIrisStateChanged(gameObject, "CartwheelHit" + (_cartwheelHit + 1));
                 HitLane(damage, posture);
                 _cartwheelHit++;
             }
@@ -230,6 +270,8 @@ namespace Game.Bosses
             _ringParried = false;
             _ringTarget = Flat(_player.position) + Vector3.up * 1.1f;
             _firstRingParried = false;
+            CombatEvents.RaiseEnemyAttackActive(gameObject, 1);
+            CombatEvents.RaiseIrisStateChanged(gameObject, "RingThrow");
         }
 
         void TickRing(float dt)
@@ -245,7 +287,10 @@ namespace Game.Bosses
                 _ringReturning = true;
             }
             if (!_ringReturning && !_ringParried && Vector3.Distance(_ring.transform.position, dest) < 0.15f)
+            {
                 _ringReturning = true;
+                CombatEvents.RaiseIrisStateChanged(gameObject, "RingReturn");
+            }
             if ((_ringReturning || _ringParried) && Vector3.Distance(_ring.transform.position, dest) < 0.2f)
             {
                 if (_ringParried)
@@ -266,6 +311,7 @@ namespace Game.Bosses
                     ThrowRing();
                     return;
                 }
+                CombatEvents.RaiseIrisStateChanged(gameObject, "RingCatch");
                 ClearRing();
             }
         }
@@ -294,9 +340,14 @@ namespace Game.Bosses
 
         void HitLane(float damage, float posture)
         {
-            Vector3 to = Flat(_player.position) - Flat(transform.position);
-            if (to.magnitude <= 2.8f && Vector3.Dot(transform.forward, to.normalized) > 0.2f)
+            if (HitLaneConnects())
                 ResolvePlayerHit(damage, posture, TelegraphKind.WhiteParryable, false);
+        }
+
+        bool HitLaneConnects()
+        {
+            Vector3 to = Flat(_player.position) - Flat(transform.position);
+            return to.magnitude <= 2.8f && Vector3.Dot(transform.forward, to.normalized) > 0.2f;
         }
 
         void ResolvePlayerHit(float damage, float posture, TelegraphKind telegraph, bool ring)
@@ -409,6 +460,7 @@ namespace Game.Bosses
             _timer = 0f;
             CurrentTelegraph = TelegraphKind.None;
             ClearRing();
+            CombatEvents.RaiseIrisStateChanged(gameObject, "Knockdown");
         }
 
         void EnterForcedBreak()
@@ -418,6 +470,7 @@ namespace Game.Bosses
             _timer = 0f;
             CurrentTelegraph = TelegraphKind.None;
             ClearRing();
+            CombatEvents.RaiseIrisStateChanged(gameObject, "Knockdown");
         }
 
         void AddPosture(float amount)
@@ -437,6 +490,8 @@ namespace Game.Bosses
 
         void ClearRing()
         {
+            if (_ringOut)
+                CombatEvents.RaiseIrisStateChanged(gameObject, "RingStop");
             _ringOut = false;
             if (_ring != null)
                 Destroy(_ring);

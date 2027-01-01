@@ -152,3 +152,43 @@ MonoBehaviour:
   energyRingPassBy:
   - {fileID: 8300000, guid: ec8a341646344b5f8bbd452e3a479b25, type: 3}
   - {fileID: 8300000, guid: 50252d398e824c6d8cc946d5ecece92c, type: 3}
+  irisRingThrow:
+  - {fileID: 8300000, guid: ce1d0f9bb5e3404f9b8524295708807b, type: 3}
+  - {fileID: 8300000, guid: a4e9c02e2ac348b2a9ff27b0af3ac29f, type: 3}
+  irisRingWhirLoop: {fileID: 8300000, guid: d24eaacbe0fd4eafbb6b68b23c81ba75, type: 3}
+  irisRingReturnFlutter: {fileID: 8300000, guid: 65bed3830a99492294c10345af560ecf, type: 3}
+  irisRingCatch:
+  - {fileID: 8300000, guid: 2ba1f8537ae94ec8985f0d8b277e273b, type: 3}
+  - {fileID: 8300000, guid: bbd86f009f974701a487c4601d015584, type: 3}
+  irisRingTrapArm: {fileID: 8300000, guid: 4ca3e6da0ac2487fab5f39c387de917d, type: 3}
+  irisRingTrapTrigger: {fileID: 8300000, guid: 42209c4ebf694d51bbeef8f911c1eddb, type: 3}
+  irisThrusterDive: {fileID: 8300000, guid: 6dbe7b09ed184534bb4f943c8870b286, type: 3}
+  irisThrusterDiveLand: {fileID: 8300000, guid: e1d5af0599d8434c828b4b01ebd472a2, type: 3}
+  irisWallKick: {fileID: 8300000, guid: 45d88fd59d7e4d359d6775ac67a1d7eb, type: 3}
+  irisCartwheelSwing:
+  - {fileID: 8300000, guid: 8313cdcaea5e4caea59d20e997b618e1, type: 3}
+  - {fileID: 8300000, guid: a9669e9ea70d42d48275d738edc356ab, type: 3}
+  - {fileID: 8300000, guid: 1b2c21fdcd6e4de2a485b93f80fd5780, type: 3}
+  irisCartwheelHit:
+  - {fileID: 8300000, guid: 669b264842494bdaab4d238f77ac387d, type: 3}
+  - {fileID: 8300000, guid: 066a19862f7f43fa903de2be517e6f82, type: 3}
+  - {fileID: 8300000, guid: b9dc927d05814485a0a42b1749d2d858, type: 3}
+  irisKnockdown: {fileID: 8300000, guid: 0b7871aab162413e8085b4b24736980e, type: 3}
+  wallRunStep:
+  - {fileID: 8300000, guid: e19b065e1c7545d3b4966a3595a70f04, type: 3}
+  - {fileID: 8300000, guid: 95e85efe9ae4496b8bbd649533fc6409, type: 3}
+  - {fileID: 8300000, guid: d4f4eb10e91b4496b1c54bdedc15e5df, type: 3}
+  - {fileID: 8300000, guid: 381ba81d19e74e3299a3240126d242d6, type: 3}
+  cliffDiveWhoosh: {fileID: 8300000, guid: 16fed5a3dbaa4707a63848af8105a083, type: 3}
+  selfCatch: {fileID: 8300000, guid: 640c2997f6cc4fee91c968153fe9bf50, type: 3}
+  selfCatchLanding: {fileID: 8300000, guid: 5c185c83697746bd85dc06a6a27a9563, type: 3}
+  kaedeDraw:
+  - {fileID: 8300000, guid: f6246a71068e45c1a04396eefd344545, type: 3}
+  - {fileID: 8300000, guid: 229a8cd3897545ea8acdfdfa414ba1ed, type: 3}
+  kaedeSheathClick:
+  - {fileID: 8300000, guid: 6e75307e212a45ea99272dfdac2e2ba4, type: 3}
+  - {fileID: 8300000, guid: 2d9522cdc6a6475c9762845136feb143, type: 3}
+  kaedeSheathDoubleClick: {fileID: 8300000, guid: aee82fed8d4b4c80a5318eb9a46818ab, type: 3}
+  kaedeTeleportOut: {fileID: 8300000, guid: 52e554be700b48a98945cd3e160be2b9, type: 3}
+  kaedeTeleportIn: {fileID: 8300000, guid: 791f98d1c89947dfa8396c31dff40bc5, type: 3}
+  kaedeDelayedSlash: {fileID: 8300000, guid: c7162443973943cbb7150d7aef84a615, type: 3}

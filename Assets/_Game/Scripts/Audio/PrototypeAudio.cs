@@ -34,6 +34,13 @@ namespace Game.Audio
         AudioSource _ringLoop;
         int _passIndex;
         int _boltLaunchIndex;
+        AudioSource _irisRingLoop;
+        AudioSource _diveWhoosh;
+        int _irisThrowIndex;
+        int _irisCatchIndex;
+        int _wallStepIndex;
+        int _kaedeDrawIndex;
+        int _kaedeSheathIndex;
 
         public static void Ensure()
         {
@@ -53,6 +60,8 @@ namespace Game.Audio
             _slowMoSource = CreateSource(false);
             _shockwaveLoop = CreateSource(true);
             _ringLoop = CreateSource(true);
+            _irisRingLoop = CreateSource(true);
+            _diveWhoosh = CreateSource(false);
             for (int i = 0; i < _pool.Length; i++)
                 _pool[i] = CreateSource(false);
         }
@@ -87,6 +96,12 @@ namespace Game.Audio
             CombatEvents.OnEnergyRingActivated += HandleRingActivated;
             CombatEvents.OnEnergyRingDeactivated += HandleRingDeactivated;
             CombatEvents.OnEnergyRingPassBy += HandleRingPassBy;
+            CombatEvents.OnIrisStateChanged += HandleIrisState;
+            CombatEvents.OnKaedeAudio += HandleKaedeAudio;
+            CombatEvents.Anim_WallRunStep += HandleWallRunStep;
+            CombatEvents.OnCliffDiveStarted += HandleCliffDive;
+            CombatEvents.OnSelfCatch += HandleSelfCatch;
+            CombatEvents.OnSelfCatchLanded += HandleSelfCatchLanded;
         }
 
         void Start()
@@ -117,7 +132,14 @@ namespace Game.Audio
             CombatEvents.OnEnergyRingActivated -= HandleRingActivated;
             CombatEvents.OnEnergyRingDeactivated -= HandleRingDeactivated;
             CombatEvents.OnEnergyRingPassBy -= HandleRingPassBy;
+            CombatEvents.OnIrisStateChanged -= HandleIrisState;
+            CombatEvents.OnKaedeAudio -= HandleKaedeAudio;
+            CombatEvents.Anim_WallRunStep -= HandleWallRunStep;
+            CombatEvents.OnCliffDiveStarted -= HandleCliffDive;
+            CombatEvents.OnSelfCatch -= HandleSelfCatch;
+            CombatEvents.OnSelfCatchLanded -= HandleSelfCatchLanded;
             StopSet7Loops();
+            StopTraversalLoops();
         }
 
         void Update()
@@ -331,6 +353,7 @@ namespace Game.Audio
 
         void HandleRespawned()
         {
+            StopTraversalLoops();
             Play(_bank != null ? _bank.respawn : null, 1f, 1f);
             StopSet7Loops();
         }
@@ -451,6 +474,113 @@ namespace Game.Audio
             if (_slowMoSource != null) _slowMoSource.Stop();
             if (_shockwaveLoop != null) _shockwaveLoop.Stop();
             if (_ringLoop != null) _ringLoop.Stop();
+        }
+
+        void StopTraversalLoops()
+        {
+            if (_irisRingLoop != null) _irisRingLoop.Stop();
+            if (_diveWhoosh != null) _diveWhoosh.Stop();
+        }
+
+        void HandleIrisState(GameObject boss, string state)
+        {
+            if (_bank == null || string.IsNullOrEmpty(state))
+                return;
+            if (state == "RingThrow")
+            {
+                Play(Next(_bank.irisRingThrow, ref _irisThrowIndex), 1f, 0.9f);
+                if (_bank.irisRingWhirLoop != null && _irisRingLoop != null)
+                {
+                    _irisRingLoop.clip = _bank.irisRingWhirLoop;
+                    _irisRingLoop.volume = 0.7f;
+                    _irisRingLoop.pitch = 1f;
+                    _irisRingLoop.Play();
+                }
+            }
+            else if (state == "RingReturn")
+                Play(_bank.irisRingReturnFlutter, 1f, 0.8f);
+            else if (state == "RingCatch")
+            {
+                Play(Next(_bank.irisRingCatch, ref _irisCatchIndex), 1f, 0.8f);
+                if (_irisRingLoop != null) _irisRingLoop.Stop();
+            }
+            else if (state == "RingStop")
+            {
+                if (_irisRingLoop != null) _irisRingLoop.Stop();
+            }
+            else if (state == "TrapArm")
+                Play(_bank.irisRingTrapArm, 1f, 0.7f);
+            else if (state == "TrapTrigger")
+                Play(_bank.irisRingTrapTrigger, 1f, 0.95f);
+            else if (state == "Dive")
+                Play(_bank.irisThrusterDive, 1f, 0.85f);
+            else if (state == "Grounded")
+                Play(_bank.irisThrusterDiveLand, 1f, 1f);
+            else if (state == "WallContact")
+                Play(_bank.irisWallKick, 1f, 0.4f);
+            else if (state == "WallKick")
+                Play(_bank.irisWallKick, 1f, 0.9f);
+            else if (state.StartsWith("CartwheelSwing") && _bank.irisCartwheelSwing != null)
+            {
+                int index = state[state.Length - 1] - '1';
+                if (index >= 0 && index < _bank.irisCartwheelSwing.Length)
+                    Play(_bank.irisCartwheelSwing[index], 1f, 0.85f);
+            }
+            else if (state.StartsWith("CartwheelHit") && _bank.irisCartwheelHit != null)
+            {
+                int index = state[state.Length - 1] - '1';
+                if (index >= 0 && index < _bank.irisCartwheelHit.Length)
+                    Play(_bank.irisCartwheelHit[index], 1f, 0.95f);
+            }
+            else if (state == "Knockdown")
+            {
+                if (_irisRingLoop != null) _irisRingLoop.Stop();
+                Play(_bank.irisKnockdown, 1f, 1f);
+            }
+        }
+
+        void HandleKaedeAudio(GameObject boss, string cue)
+        {
+            if (_bank == null)
+                return;
+            if (cue == "Sheath")
+                Play(Next(_bank.kaedeSheathClick, ref _kaedeSheathIndex), 1f, 0.6f);
+            else if (cue == "TeleportCue")
+                Play(_bank.kaedeSheathDoubleClick, 1f, 0.85f);
+            else if (cue == "TeleportOut")
+                Play(_bank.kaedeTeleportOut, 1f, 0.8f);
+            else if (cue == "TeleportIn")
+                Play(_bank.kaedeTeleportIn, 1f, 0.85f);
+            else if (cue == "Draw")
+                Play(Next(_bank.kaedeDraw, ref _kaedeDrawIndex), 1f, 0.9f);
+            else if (cue == "DelayedSlash")
+                Play(_bank.kaedeDelayedSlash, 1f, 0.95f);
+        }
+
+        void HandleWallRunStep()
+        {
+            Play(Next(_bank != null ? _bank.wallRunStep : null, ref _wallStepIndex), 1f, 0.62f);
+        }
+
+        void HandleCliffDive()
+        {
+            if (_bank == null || _bank.cliffDiveWhoosh == null || _diveWhoosh == null)
+                return;
+            _diveWhoosh.clip = _bank.cliffDiveWhoosh;
+            _diveWhoosh.volume = 0.85f;
+            _diveWhoosh.pitch = 1f;
+            _diveWhoosh.Play();
+        }
+
+        void HandleSelfCatch()
+        {
+            if (_diveWhoosh != null) _diveWhoosh.Stop();
+            Play(_bank != null ? _bank.selfCatch : null, 1f, 0.9f);
+        }
+
+        void HandleSelfCatchLanded()
+        {
+            Play(_bank != null ? _bank.selfCatchLanding : null, 1f, 0.85f);
         }
 
         void WatchTelegraph(Transform id, TelegraphKind telegraph, string hitId)

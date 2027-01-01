@@ -379,7 +379,11 @@ namespace Game.Player
             float best = float.MaxValue;
             IDeathblowTarget chosen = null;
             foreach (var dummy in FindObjectsByType<TestDummyEnemy>())
+            {
+                if (dummy == null || !dummy.isActiveAndEnabled || !dummy.IsAlive)
+                    continue;
                 ConsiderDeathblow(dummy, tuning.deathblowRange, ref best, ref chosen);
+            }
             foreach (var boss in FindObjectsByType<Game.Bosses.DuelistBossController>())
             {
                 float range = boss != null && boss.ForcedBreak ? 6.0f : tuning.deathblowRange;

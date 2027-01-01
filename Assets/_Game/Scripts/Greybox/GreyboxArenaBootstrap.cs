@@ -28,9 +28,8 @@ namespace Game.Greybox
             EnsureLighting();
             EnsureArenaGeometry();
             var player = EnsurePlayer();
-            EnsureDummy(player.transform);
+            DisableTestDummy();
             EnsureDuelist(player.transform);
-            EnsureSquads(player.transform);
             EnsureHud(player);
             EnsureCamera(player);
         }
@@ -57,18 +56,60 @@ namespace Game.Greybox
 
         void EnsureArenaGeometry()
         {
-            if (GameObject.Find("ArenaFloor") == null)
-                CreateBox("ArenaFloor", new Vector3(0f, -0.5f, 0f), new Vector3(40f, 1f, 40f), floorMaterial, true);
+            var floor = GameObject.Find("ArenaFloor");
+            if (floor != null)
+                floor.SetActive(false);
 
-            if (GameObject.Find("WallRunWall") == null)
-                CreateBox("WallRunWall", new Vector3(8f, 3f, 0f), new Vector3(0.6f, 6f, 12f), wallMaterial, true);
+            if (GameObject.Find("BossPlatform") == null)
+            {
+                var platform = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                platform.name = "BossPlatform";
+                platform.transform.position = new Vector3(0f, -0.5f, 0f);
+                platform.transform.localScale = new Vector3(24f, 0.5f, 24f);
+                ApplyMaterial(platform, floorMaterial);
+            }
 
-            if (GameObject.Find("Platform_A") == null)
-                CreateBox("Platform_A", new Vector3(-6f, 1.25f, 6f), new Vector3(4f, 0.5f, 4f), platformMaterial, true);
-            if (GameObject.Find("Platform_B") == null)
-                CreateBox("Platform_B", new Vector3(-6f, 2.75f, 11f), new Vector3(3.5f, 0.5f, 3.5f), platformMaterial, true);
-            if (GameObject.Find("Platform_C") == null)
-                CreateBox("Platform_C", new Vector3(0f, 1.5f, -8f), new Vector3(5f, 0.5f, 3f), platformMaterial, true);
+            DisableNamed("WallRunWall");
+            DisableNamed("Platform_A");
+            DisableNamed("Platform_B");
+            DisableNamed("Platform_C");
+            EnsureArenaWalls();
+        }
+
+        void EnsureArenaWalls()
+        {
+            if (GameObject.Find("BossArenaWall_N") != null)
+                return;
+
+            const float radius = 12f;
+            const int segments = 16;
+            for (int i = 0; i < segments; i++)
+            {
+                float angle = i * Mathf.PI * 2f / segments;
+                var wall = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                wall.name = i == 0 ? "BossArenaWall_N" : "BossArenaWall_" + i;
+                wall.transform.position = new Vector3(Mathf.Sin(angle) * radius, 2f, Mathf.Cos(angle) * radius);
+                wall.transform.rotation = Quaternion.Euler(0f, angle * Mathf.Rad2Deg, 0f);
+                wall.transform.localScale = new Vector3(5.2f, 4f, 0.4f);
+                var renderer = wall.GetComponent<Renderer>();
+                if (renderer != null)
+                    renderer.enabled = false;
+            }
+        }
+
+        static void DisableNamed(string name)
+        {
+            var go = GameObject.Find(name);
+            if (go != null)
+                go.SetActive(false);
+        }
+
+        static void DisableTestDummy()
+        {
+            foreach (var dummy in FindObjectsByType<TestDummyEnemy>(FindObjectsInactive.Include))
+            {
+                dummy.gameObject.SetActive(false);
+            }
         }
 
         GameObject EnsurePlayer()
@@ -83,7 +124,7 @@ namespace Game.Greybox
             var player = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             player.name = "Player";
             player.tag = "Player";
-            player.transform.position = new Vector3(0f, 1f, -4f);
+            player.transform.position = new Vector3(0f, 0.9f, -6f);
             Destroy(player.GetComponent<CapsuleCollider>());
             ApplyMaterial(player, playerMaterial);
 
@@ -141,7 +182,7 @@ namespace Game.Greybox
 
             var boss = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             boss.name = "Lian_Duelist";
-            boss.transform.position = new Vector3(0f, 0.9f, 6f);
+            boss.transform.position = new Vector3(0f, 0.9f, 2f);
             boss.layer = 7;
             ApplyMaterial(boss, dummyMaterial);
             var controller = boss.AddComponent<Game.Bosses.DuelistBossController>();

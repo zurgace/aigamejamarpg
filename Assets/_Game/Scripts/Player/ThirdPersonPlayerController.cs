@@ -71,7 +71,13 @@ namespace Game.Player
             TickDashIFrames(dt);
             ApplyCapsuleFromTuning();
 
-            if (_vitals != null && (!_vitals.IsAlive || _vitals.IsStaggered))
+            if (_vitals != null && !_vitals.IsAlive)
+            {
+                RetryAfterDeath();
+                return;
+            }
+
+            if (_vitals != null && _vitals.IsStaggered)
             {
                 ApplyGravity(dt);
                 MoveController(dt);
@@ -383,17 +389,37 @@ namespace Game.Player
 
         void Respawn()
         {
+            if (_vitals != null)
+                _vitals.ApplyFallDamage(tuning.fallRespawnHpFraction);
+            if (_vitals != null && !_vitals.IsAlive)
+            {
+                RetryAfterDeath();
+                return;
+            }
+
+            MoveToCheckpoint();
+        }
+
+        void RetryAfterDeath()
+        {
+            MoveToCheckpoint();
+            _vitals?.ResetVitals();
+            _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Respawn, true);
+
+            var boss = FindAnyObjectByType<Game.Bosses.DuelistBossController>();
+            boss?.RetryEncounter();
+
+            _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Respawn, false);
+        }
+
+        void MoveToCheckpoint()
+        {
             _controller.enabled = false;
             transform.position = _spawnPosition;
             _controller.enabled = true;
             _velocity = Vector3.zero;
             _dashIFrameTimer = -1f;
-            if (_vitals != null)
-            {
-                _vitals.ApplyFallDamage(tuning.fallRespawnHpFraction);
-                if (!_vitals.IsAlive)
-                    _vitals.ResetVitals();
-            }
+            IsDashing = false;
         }
     }
 }

@@ -130,7 +130,7 @@ namespace Game.Player
             Transform chosen = null;
             foreach (var dummy in FindObjectsByType<Game.Enemies.TestDummyEnemy>())
             {
-                if (dummy == null || !dummy.IsAlive)
+                if (dummy == null || !dummy.isActiveAndEnabled || !dummy.IsAlive)
                     continue;
                 float dist = Vector3.Distance(followTarget.position, dummy.transform.position);
                 if (dist < best)

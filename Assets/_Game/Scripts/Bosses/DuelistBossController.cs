@@ -368,9 +368,20 @@ namespace Game.Bosses
                 _posture = 0f;
                 _perfectCount = 0;
                 _state = BossState.PhaseTransition;
+                SetPlayerIntroLock(true);
                 SetTint(girl != null ? girl.paletteAccent : Color.gray);
                 RaisePosture();
             }
+        }
+
+        public void RetryEncounter()
+        {
+            _introSeen = true;
+            SetPlayerIntroLock(false);
+            if (_playerVitals != null)
+                _playerVitals.SetInvulnerable(PlayerVitals.InvulnerabilitySource.PhaseTransition, false);
+            ResetEncounter();
+            transform.position = new Vector3(0f, 0.9f, 2f);
         }
 
         public void ResetEncounter()
@@ -382,6 +393,14 @@ namespace Game.Bosses
             _perfectCount = 0;
             _armorTimer = 0f;
             _state = BossState.Intro;
+            _move = null;
+            _hitIndex = 0;
+            _deathblowApplied = false;
+            _pendingShutdown = false;
+            _pendingTransition = false;
+            _cooldowns.Clear();
+            _lastMoveId = null;
+            _sameMoveCount = 0;
             IntroIsRetry = _introSeen;
             _introElapsed = 0f;
             NameplateVisible = IntroIsRetry;
@@ -593,11 +612,20 @@ namespace Game.Bosses
             }
             else if (hit.shape == BossHitShape.Charge)
             {
-                if (player.position.y > 1.0f)
+                // Spec: a player whose feet are at or above 1.0 m clears the charge.
+                // The capsule transform is the center, so feet are half the height below it.
+                if (FeetHeight(player) >= 1.0f)
                     return;
+
                 Vector3 flat = toPlayer;
                 flat.y = 0f;
-                if (flat.magnitude > 1.6f)
+                Vector3 lane = _chargeDir.sqrMagnitude > 0.001f ? _chargeDir : transform.forward;
+                lane.y = 0f;
+                lane.Normalize();
+                float along = Vector3.Dot(flat, lane);
+                float lateral = Vector3.Cross(lane, flat).magnitude;
+                float halfWidth = (hit.width > 0.01f ? hit.width : 1.8f) * 0.5f;
+                if (along < -0.4f || along > hit.range || lateral > halfWidth)
                     return;
             }
             else
@@ -736,6 +764,14 @@ namespace Game.Bosses
                 return;
             Quaternion target = Quaternion.LookRotation(to.normalized, Vector3.up);
             transform.rotation = Quaternion.RotateTowards(transform.rotation, target, archetype.turnRate * dt);
+        }
+
+        static float FeetHeight(Transform actor)
+        {
+            var controller = actor.GetComponent<CharacterController>();
+            if (controller != null)
+                return actor.position.y + controller.center.y - controller.height * 0.5f;
+            return actor.position.y;
         }
 
         float HorizontalDistance()

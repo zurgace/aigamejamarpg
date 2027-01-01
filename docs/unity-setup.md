@@ -119,18 +119,18 @@ A tap on Parry keeps the parry window open for its full duration. Guard starts o
 
 ## Greybox arena
 
-`Assets/_Game/Scenes/Greybox_Arena` contains:
+`Assets/_Game/Scenes/Greybox_Arena` is the Boss #1 test scene:
 
-- A 40 m floor
-- A tall wall-run wall on the +X side
-- Three platforms
-- A capsule player
-- A capsule test dummy
+- A 24 m diameter platform, built at Play start
+- Invisible 4 m perimeter walls
+- A capsule player at the boss-gate checkpoint `(0, 0.9, -6)`
 - Camera, directional light, and a global URP volume
 
-`GreyboxArenaBootstrap` rebuilds any missing greybox piece at Play start and wires the tuning assets. On Play it also spawns **Lian**, the Sector 1 Duelist, as a capsule at `(0, 0.9, 6)` if she is not already in the scene. Lian loads `Assets/_Game/Resources/Boss/DuelistArchetype.asset`, `Sector1.asset` and `Lian.asset`, and falls back to `DuelistContentFactory` only if those assets are missing.
+The test dummy, wall-run wall, and greybox platforms stay in the scene file but start disabled, so lock-on and deathblow cannot target the dummy.
 
-The same bootstrap places three Sector 1 squad triggers on the greybox floor: S1 at x -12, S2 at x 0, and S3 at x 12, each toward -Z. Walk into a trigger to start that squad. Capsules stand in for R-1 Striker, R-2 Lancer and R-3 Gunner. Hitboxes, parry windows and squad attacks advance on a fixed 60 Hz combat clock.
+`GreyboxArenaBootstrap` wires the tuning assets. On Play it spawns **Lian** at `(0, 0.9, 2)` if she is not already in the scene. Lian loads `Assets/_Game/Resources/Boss/DuelistArchetype.asset`, `Sector1.asset` and `Lian.asset`, and falls back to `DuelistContentFactory` only if those assets are missing. At 0 HP the player respawns at the checkpoint and Lian resets to Phase 1 with the 2.67 s retry intro.
+
+Squad trigger code remains in the project, but this boss scene does not spawn the Sector 1 squads. Hitboxes, parry windows and boss attacks advance on a fixed 60 Hz combat clock.
 
 Runtime WAV files live in `Assets/_Game/Audio/`. Generator scripts and READMEs stay in the root `audio/` archive.
 

@@ -321,6 +321,8 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
 
 ### 6.3 Growth transitions and music sync
 
+**v0.5.9:** Music production is on hold while Peter and Elf decide who owns it, so tempos are timing targets, not final tracks. Sector 1 remains at 180 BPM.
+
 **v0.5.8 (Audio):** Sector 3 boss music is confirmed at **150 BPM**; the Titan phases play in half time (75 BPM feel) on the same grid, so the bar values below stand. Earlier text: The pre-kickoff cue sheet uses 150 BPM for the soundtrack, and Boss #1 uses 180 BPM. **Proposed:** Sector 3 boss music (cue M09, giant-form) is **150 BPM, 4/4**, heavy downtuned metal with large drums. One beat = **2/5 s = 0.40 s (24f)**, and **one bar = 4 × 60 / 150 = 8/5 s = 1.60 s (96f)**. **3.20 s is two bars** (exactly 16/5 s) and **6.40 s is four bars** (exactly 32/5 s). Store the exact fractions. At 48 kHz, one bar is 76,800 sample frames.
 
 | Sequence (**proposed**) | Bars | Duration | Timing |

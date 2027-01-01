@@ -2,6 +2,7 @@
 
 > **Engine:** Unity URP. **Source:** GDD v0.5.5, especially §4, §6, §7, §8.2, §8.6 and §13. If this spec and GDD v0.5.5 disagree, the GDD wins.
 > **Values:** Unmarked numbers come from GDD v0.5.5. Values marked **proposed** are new implementation defaults. Whole tables or bullets marked **proposed** contain proposed values except where a value is identified as GDD. Steam-vent values are reused exactly from GDD §8.6, where that section marks them proposed.
+> **Updated for GDD v0.5.9:** §13 defines Rhea's jazz timing. Fixed-second intro and transition timings are in §6.3 and §7.1.
 > **Scope:** Sector 2 Brawler fight with **Rhea as the fixed Sector 2 boss**. This fixed assignment is a draft direction and **not final** (§1.2). Sector 2 is part of the target build; MVP skips it (GDD §7.2, §12). Pacing budget: 5.5 min for the Sector 2 boss, including learning and retries (GDD §11).
 
 ## 1. Modular framework
@@ -130,7 +131,7 @@ Upgrades apply on top, and Phase 2 overdrive multiplies the resulting posture da
 ### 3.1 Attack warnings (**proposed** presentation, except the GDD minimums and colors above)
 
 - **Start:** on startup frame 0 of every hit, including each follow-up hit, fire `OnEnemyAttackStarted(bossId, attackId, telegraphColor)`. Show the colored overlay on the boss's fists and core, the matching floor decal, and an icon above the boss. Play the primary warning audio on the same frame.
-- **White:** `#FFFFFF`, diamond icon, bright chime (`telegraph_white`). Delayed white attacks (Piston uppercut and Overdrive flurry 4) use the rising `telegraph_white_long`. The primary audio lead equals the startup: shortest is 26f (0.43 s) for Overdrive flurry 2–3, and the longest white startup is 54f (0.90 s).
+- **White:** `#FFFFFF`, diamond icon, bright chime (`telegraph_white`). Delayed white attacks (Piston uppercut and Overdrive flurry 4) use the rising `telegraph_white_long`. The primary audio lead equals the chosen startup. Base values: shortest is 26f (0.43 s) for Overdrive flurry 2–3, and the longest white startup is 54f (0.90 s). With Rhea's §13 variants, white startups range from 20f (0.33 s) to 90f (1.50 s); adjust the warning audio to the chosen startup without delaying its start.
 - **Red:** `#E0402F`, triangular icon, low two-note alarm (`telegraph_red`). The hard minimum is **30f (0.50 s)** of visible and audible warning before impact. Build minimum for this Brawler is **48f (0.80 s)**; linked and anti-turtle red attacks use the same full startup. Grabs are always red.
 - **Pre-impact flash:** on every white hit, `OnTelegraphFlash` fires **12f (0.20 s)** before impact with a sharp white flash. An optional quieter white chime may play here. Red attacks may flash their triangle at the same lead, but do not play a white chime.
 - **Cosmetic layers:** girl-colored trails and the hydraulic hiss are quieter layers on the same event and never replace the primary cue. The telegraph overrides the core color without blending (GDD §9.1). Rhea's orange glow must not appear as a floor outline.
@@ -140,6 +141,8 @@ Upgrades apply on top, and Phase 2 overdrive multiplies the resulting posture da
 - **Steam vents:** separate red floor outlines with inward-filling triangles and a rising hiss, **72f (1.20 s)** before the steam becomes active (§8.1).
 
 ## 4. Shared attack table
+
+The startup values below are **base values**. For Rhea, apply the §13 variants at startup frame 0. Active and recovery times do not change.
 
 HP damage, player posture and base tells come from GDD §8.2, except for the **proposed** Piston uppercut. Ground slam startup is also GDD (0.9 s), and Vent burst requires the player to stay beyond 3 m. Parry windows are GDD. **All other timing, audio cues, ranges, shapes and follow-ups in this table are proposed.** Boss posture is calculated from the GDD attack posture values. The GDD colors only Grab and toss and Charging shoulder ram explicitly as red; **proposed:** Piston jab → hook, Piston uppercut and Overdrive flurry are white, and Ground slam and Vent burst are red, matching their listed responses.
 
@@ -169,7 +172,7 @@ Overdrive boss values below include ×1.2. Keep fractional values; do not round.
 - If the boss is broken during the toss, or either fighter dies, release the player immediately on the floor without further damage.
 - **Charging shoulder ram:** lane follows the player for the first 36f, then locks for the final **18f (0.30 s)**. She travels along that lane during the 24 active frames, stopping at the arena boundary. The ram is 2.6 m high, above the 2.2 m basic jump, so the player must dodge sideways.
 - **Vent burst:** centered on the boss and fixed in place. The player at exactly 3.0 m is hit; beyond 3.0 m is safe. Jumping does not clear its 3.0 m height.
-- **Gap between combo impacts:** Piston jab → hook is 42f (0.70 s) in Phase 1 and 39f (0.65 s) in Phase 2. Overdrive hits 1→2 and 2→3 are 30f (0.50 s) apart; hit 3→4 is 58f (≈0.97 s). These exceed the 0.30 s spam threshold when the player parries close to each impact.
+- **Gap between combo impacts (base values; see §13.2 for variants):** Piston jab → hook is 42f (0.70 s) in Phase 1 and 39f (0.65 s) in Phase 2. Overdrive hits 1→2 and 2→3 are 30f (0.50 s) apart; hit 3→4 is 58f (≈0.97 s). These exceed the 0.30 s spam threshold when the player parries close to each impact.
 - Dodge (GDD): 5.0 m in 0.18 s, cooldown 0.45 s starting at dash start, i-frames 0.05–0.22 s (protection continues for 0.04 s after dash movement ends at 0.18 s).
 
 ### Perfect-parry recoil inside combos (**proposed resolution**)
@@ -316,7 +319,7 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
 | Posture break | 150f / 2.50 s (GDD) | Deathblow available |
 | Forced break | Until deathblow (GDD) | Deathblow available |
 
-- Player attacks do **not** interrupt an active boss move or its recovery, except when they cause a posture break or HP 0. Show a small additive flinch and play hit feedback only. The Brawler has no other hyper-armor windows beyond the 1.0 s armor after a phase transition or a normal break timeout.
+- Player attacks do **not** interrupt an active boss move or its recovery, except when they cause a posture break or HP 0. Show a small additive flinch and play hit feedback only. Rhea also has super armor on the moves in §12.1, separate from the 1.0 s armor after a phase transition or a normal break timeout; Noa has no super armor.
 - Ground slam, Grab and toss and Charging shoulder ram leave her exposed; do not let her cancel recovery into another attack.
 
 ### 5.5 Anti-turtle
@@ -356,25 +359,25 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
 
 ### 6.3 Phase transition event
 
-No Sector 2 boss tempo is defined in the GDD or the audio plans. **Proposed:** Brawler music is **160 BPM, 4/4**, industrial percussion and heavy guitars with a half-time drum feel (felt as 80 BPM), authored for Rhea. One beat = 60/160 = **3/8 s = 0.375 s (22.5f)**, and **one bar = 4 × 60 / 160 = 3/2 s = 1.50 s (90f)**. **3.00 s is two bars** and **6.00 s is four bars**. Store the exact fractions; do not accumulate rounded values. At 60 FPS these are exactly 180 and 360 frames; at 48 kHz, one bar is 72,000 sample frames.
+**v0.5.9:** the intro, retry and phase transition use **fixed seconds** and no longer depend on 160 BPM bars. The music may keep a **160 BPM swing groove** (4/4, loose long-short swing percussion) as ambience (**PROPOSED**). This replaces the earlier industrial percussion and heavy-guitar direction. Music production is on hold while Peter and Elf decide who owns it, so 160 BPM is a timing target, not a final track.
 
-| Sequence (**proposed**) | Bars | Duration | Timing |
-|---|---|---|---|
-| First intro | 4 | **6 s** (exactly 6/1 s, 360f) | Nameplate at **3 s**, downbeat of bar 3 |
-| Retry intro | 2 | **3 s** (exactly 3/1 s, 180f) | Nameplate at start |
-| Non-final deathblow + phase transition | 2 | **3 s** (exactly 3/1 s, 180f) | From the start of the deathblow |
+| Sequence | Duration (**fixed seconds**, v0.5.9) | Timing |
+|---|---|---|
+| First intro | **6.00 s** (360f) | Nameplate at **3.00 s** |
+| Retry intro | **3.00 s** (180f) | Nameplate at start |
+| Non-final deathblow + phase transition | **3.00 s** (180f) | From the start of the deathblow |
 
 | Item | Behavior |
 |---|---|
-| Duration (**proposed**) | **3.00 s total (180f, 2 bars)**, measured from the **start of the non-final deathblow** to the start of Phase 2. The deathblow and its lock take 0–0.90 s (plus its 0.12 s hit-stop); the **PhaseTransition Timeline is the remaining portion, ending at 3.00 s** |
-| Clock (**proposed**, as Boss #1) | Drive intro and non-final deathblow/phase-transition sequences from a start time on the music clock, paused only by the pause menu. The 0.12 s deathblow hit-stop still freezes the characters at impact; keep the deathblow animation and lock at its own 0.90 s of animation time, then absorb that 0.12 s into the following phase-transition animation so Phase 2 still starts on the scheduled downbeat. The phase-transition animation therefore lasts **49/25 s = 1.98 s** with the standard hit-stop (21/10 s = 2.10 s if no hit-stop occurs). Music stays at pitch 1 during hit-stop |
+| Duration (**proposed**) | **3.00 s total (180f, fixed seconds)**, measured from the **start of the non-final deathblow** to the start of Phase 2. The deathblow and its lock take 0–0.90 s (plus its 0.12 s hit-stop); the **PhaseTransition Timeline is the remaining portion, ending at 3.00 s** |
+| Clock (v0.5.9) | Drive intro and non-final deathblow/phase-transition sequences from a **fixed-seconds timer**, paused only by the pause menu. The timer does not depend on the music being present. The 0.12 s deathblow hit-stop still freezes the characters at impact; keep the deathblow animation and lock at its own 0.90 s of animation time, then absorb that 0.12 s into the following phase-transition animation so Phase 2 still starts at 3.00 s. The phase-transition animation therefore lasts **49/25 s = 1.98 s** with the standard hit-stop (21/10 s = 2.10 s if no hit-stop occurs). Music stays at pitch 1 during hit-stop |
 | Invulnerability | **Invulnerable for the whole 3.00 s**, covering the deathblow and the transition, for both fighters. No boss hitboxes. Ends when Phase 2 starts |
 | Action (**proposed**) | Boss hops back 2.0 m toward the arena center, opens her core or vents and raises both fists. Both fighters' damage is disabled; the player can move but cannot attack |
 | Banter slot | `phaseChange`. Rhea: **"Still standing? Good. I hate short fights."** Subtitle and portrait from Rhea's `GirlData` |
 | Arena change | Steam vents are safe throughout the transition and remain disabled until `OnPhaseChanged`. No geometry change. Boss cosmetic VFX intensify. No Titan growth in Sector 2 |
 | Reset | Posture 0; segment 2 filled to 360 HP; perfect-parry counter 0; cooldowns cleared (**proposed** for counters and cooldowns) |
-| Music (**proposed**) | At the **start** of the non-final deathblow, not on impact, begin a new two-bar transition section and fade out Phase 1 over one beat. The deathblow sting still plays immediately on `OnDeathblowImpact` at 0.40 s. At 3.00 s, start Phase 2 music at its bar 1. Cancel the scheduled start on encounter reset |
-| End | At **3.00 s**, on the next two-bar downbeat: enable Phase 2, fire `OnPhaseChanged`, and start **1.0 s armor** (GDD), ending at **4.00 s**. Then neutral spacing and the Phase 2 opener |
+| Music (**proposed**) | At the **start** of the non-final deathblow, not on impact, begin a new 3.00 s transition section and fade out Phase 1 over 0.375 s. The deathblow sting still plays immediately on `OnDeathblowImpact` at 0.40 s. At 3.00 s, start Phase 2 music. Cancel the scheduled start on encounter reset |
+| End | At **3.00 s**: enable Phase 2, fire `OnPhaseChanged`, and start **1.0 s armor** (GDD), ending at **4.00 s**. Then neutral spacing and the Phase 2 opener |
 
 ## 7. Intro, deathblow and defeat
 
@@ -382,16 +385,16 @@ No Sector 2 boss tempo is defined in the GDD or the audio plans. **Proposed:** B
 
 1. Player crosses the boss gate after the printer checkpoint. The gate closes, squad combat is disabled in the arena, and the encounter initializes with Rhea.
 2. Place the player at the entrance marker **(0, 0, −6)** and Rhea at the boss marker **(0, 0, 2)**, **8 m apart**.
-3. On the first encounter, fade Sector 2 music out until its next downbeat if that music has a defined tempo, or over 0.50 s otherwise (outside the intro Timeline). Then start the Brawler intro music and the shared intro Timeline together, bound to Rhea. **First-encounter Timeline: 6.00 s (360f, 4 bars at 160 BPM).** Fire `OnBossIntroStarted` at the start.
-   - **0–3.00 s (bars 1–2):** Rhea walks forward and her furnace core builds to a glow.
-   - **3.00 s (180f, downbeat of bar 3):** fire `OnBossNameplate` and slam the nameplate onto the screen: **Rhea — Sector 2**.
-   - **3.00–6.00 s (bars 3–4):** Rhea knocks her gauntlets together and takes her fighting stance.
+3. On the first encounter, fade Sector 2 music out over **fixed 0.50 s** (outside the intro Timeline). Then start the Brawler intro music and the shared intro Timeline together, bound to Rhea. **First-encounter Timeline: fixed 6.00 s (360f).** Fire `OnBossIntroStarted` at the start.
+   - **0–3.00 s:** Rhea walks forward and her furnace core builds to a glow.
+   - **3.00 s (180f):** fire `OnBossNameplate` and slam the nameplate onto the screen: **Rhea — Sector 2**.
+   - **3.00–6.00 s:** Rhea knocks her gauntlets together and takes her fighting stance.
 4. Play `bossIntro`: **"Built anything for {chosen}? Let's test it."** If the subtitle is still displayed when control returns, let it continue over gameplay.
-5. Blend to the lock-on Cinemachine camera over the last **0.4 s** of the Timeline (first intro: 5.60–6.00 s; retry: 2.60–3.00 s). At the end, on the downbeat, enable combat, start Phase 1 music and face both fighters toward each other.
-6. The first intro is skippable only after the first viewing. On **retry**, play a shortened **3.00 s (180f, 2 bars)** Timeline with the 2-bar intro sting, without repeating the line. Show the nameplate at the start of this short version. It becomes **skippable after the first 0.5 s**. Skipping places both fighters in their final poses and starts Phase 1 music and combat immediately, once, with a direct cut to the lock-on camera.
+5. Blend to the lock-on Cinemachine camera over the last **0.4 s** of the Timeline (first intro: 5.60–6.00 s; retry: 2.60–3.00 s). At the end of the fixed duration, enable combat, start Phase 1 music and face both fighters toward each other.
+6. The first intro is skippable only after the first viewing. On **retry**, play a shortened **fixed 3.00 s (180f)** Timeline with the 3.00 s retry intro sting, without repeating the line. Show the nameplate at the start of this short version. It becomes **skippable after the first 0.5 s**. Skipping places both fighters in their final poses and starts Phase 1 music and combat immediately, once, with a direct cut to the lock-on camera.
 7. Both fighters take no damage during the intro: **6.00 s** for the first encounter and **3.00 s** for a retry. A permitted skip ends this protection when combat starts.
-8. Intro Timelines use the pause-aware music clock, unaffected by hit-stop. Pause the music and Timeline together.
-9. **Audio follow-up:** create a 160 BPM track for Rhea, a **4-bar (6.00 s)** first-intro sting with an accent on the nameplate slam at 3.00 s and a drum fill into Phase 1 at 6.00 s, a **2-bar (3.00 s)** retry intro, and a **2-bar (3.00 s)** phase transition. If Audio later chooses another tempo, recalculate all three sequences to whole bars.
+8. Intro Timelines use the pause-aware fixed-seconds timer, unaffected by hit-stop. Pause the music and Timeline together.
+9. **Audio follow-up (v0.5.9):** music production is on hold while Peter and Elf decide who owns it. Later, create a loose swing track for Rhea with a 160 BPM timing target (**PROPOSED**), a **6.00 s** first-intro sting with an accent on the nameplate slam at 3.00 s and a drum fill into Phase 1 at 6.00 s, a **3.00 s** retry intro, and a **3.00 s** phase transition. If Audio chooses another tempo, fit the music to these fixed gameplay seconds.
 
 ### 7.2 Break and deathblow
 
@@ -526,7 +529,7 @@ All clips use the shared adult humanoid rig and one two-fist grip. Author attack
 - Store base posture values in `BossHitData`; apply the phase multiplier once when posture is dealt.
 - Runtime boss instance stores current HP, posture, segment, phase, state, counters and cooldowns. Never write runtime state into ScriptableObjects.
 - On spawn, attach both weapons, apply the palette with a MaterialPropertyBlock, and keep telegraph materials on a separate renderer or shader channel so girl tints cannot recolor them.
-- **Validation (Editor):** every red startup ≥ 30f, and ≥ 48f for this Brawler; every phase has at least one white and one red attack; Rhea's presentation does not alter move data; only final deathblow can shut down the boss; exactly two steam vents, active only in Phase 2.
+- **Validation (Editor):** every red startup ≥ 30f, and ≥ 48f for this Brawler; every phase has at least one white and one red attack; Rhea's presentation does not alter move data; every resolved Rhea white startup ≥ 20f after §13 variants; only final deathblow can shut down the boss; exactly two steam vents, active only in Phase 2.
 
 ### 10.2 State machine
 
@@ -558,7 +561,7 @@ All clips use the shared adult humanoid rig and one two-fist grip. Author attack
 | Event | Status | Payload | Hook up |
 |---|---|---|---|
 | `OnBossIntroStarted` | Existing | girl id, isRetry | Music start, intro subtitle on first encounter; retry nameplate at start |
-| `OnBossNameplate` | Existing | girl id | First-intro nameplate slam at 3.00 s, downbeat of bar 3 |
+| `OnBossNameplate` | Existing | girl id | First-intro nameplate slam at 3.00 s |
 | `OnBossCombatStarted` | Existing | phase | Lock-on, HUD health and posture |
 | `OnEnemyAttackStarted` | Existing, v0.5.3 | `bossId`, `attackId`, `telegraphColor` | Startup frame 0, once per hit: white or red overlay, floor decal, primary chime or alarm, cosmetic hiss, off-screen indicator. Do not also play these from `OnTelegraphStarted` |
 | `OnTelegraphStarted` | Existing, legacy visual hook | move id, hit index, white/red, duration | Compatibility only if Boss #1's controller still emits it. Do not subscribe Brawler audio or a second telegraph display to it |
@@ -577,7 +580,10 @@ All clips use the shared adult humanoid rig and one two-fist grip. Author attack
 | `OnDeathblowStarted` | Existing | segment, forced | Timeline, hide prompt, approach-dash sound; **starts the phase-transition music section immediately for a non-final deathblow** |
 | `OnDeathblowImpact` | Existing | segment, isFinal | Hero animation event at **0.40 s (frame 24)**. Remove segment once; hit-stop, flash, sparks, deathblow audio sting, Cinemachine Impulse |
 | `OnPhaseTransitionStarted` | Existing | upcoming phase | Fires when PhaseTransition begins after the deathblow lock: transition subtitle, intensified girl VFX. Does not restart transition music |
-| `OnPhaseChanged` | Existing | new phase | Fires at the **end** of the transition, 3.00 s after the non-final deathblow started: Phase 2 HUD, 1.0 s armor, enable overdrive, start vent delay timer; music already scheduled for this downbeat |
+| `OnPhaseChanged` | Existing | new phase | Fires at the **end** of the transition, 3.00 s after the non-final deathblow started: Phase 2 HUD, 1.0 s armor, enable overdrive, start vent delay timer; music scheduled to start at this fixed time |
+| `OnBossStopTimeStart` | **New (PROPOSED)** | `bossId`, `attackId`, `holdSeconds`, `telegraphColor` | §13.3: hold pose, telegraph pulse, drop music |
+| `OnBossStopTimeRelease` | **New (PROPOSED)** | `bossId`, `attackId`, `cancelled`, `secondsToImpact` | §13.3: white glow peak and audio tick, restore music; if cancelled, restore music and clear VFX only |
+| `OnBossTimingVariant` | **New (PROPOSED), optional** | `bossId`, `attackId`, `variant`, `startupSeconds` | §13.1: select body animation. Does not replace `OnEnemyAttackStarted` |
 | `OnBossShutdown` | Existing | girl id | Dimming lights, shutdown audio, defeat subtitle; disable vents |
 | `OnBossRewardsGranted` | Existing | armor core, scrap | Same event as Boss #1, passing the Sector 2 armor core. Pickup VFX and UI |
 | `OnEncounterReset` | Existing | reason | Stop all boss audio/VFX and cinematics; clear vents and grabs |
@@ -610,12 +616,12 @@ All clips use the shared adult humanoid rig and one two-fist grip. Author attack
 - [ ] Wait 30+ seconds in a forced break: prompt remains. Test deathblow ranges at 2.2 m and 6.0 m, and confirm held input does not trigger it.
 - [ ] Confirm each deathblow removes one segment and fires hit-stop, camera shake and audio at 0.40 s, with no second application at 0.90 s; both fighters unlock at 0.90 s.
 - [ ] Confirm the forced-break approach dash takes 0.12 s, and each parry plays exactly one sound.
-- [ ] Check music sync at the proposed 160 BPM: first intro 6.00 s with nameplate at 3.00 s; retry intro 3.00 s with nameplate at start, skippable only after 0.5 s; non-final deathblow plus transition 3.00 s including hit-stop, starting its music at the deathblow start, followed by 1.0 s armor.
+- [ ] Check fixed-second sequences (v0.5.9), with and without music: first intro 6.00 s with nameplate at 3.00 s; retry intro 3.00 s with nameplate at start, skippable only after 0.5 s; non-final deathblow plus transition 3.00 s including hit-stop, starting its music at the deathblow start, followed by 1.0 s armor.
 - [ ] Die during an attack and during a forced break; retry starts at the boss gate checkpoint and restores full boss state for Rhea with disabled vents.
 - [ ] Confirm rewards are granted once, pause works during every cinematic, and time scale returns to 1.
 - [ ] Target (**proposed**): a completed active fight takes about 2.5–4.5 min for a first-time player. Tune HP and posture per sector only, never per girl.
 
-*Written with Grok Bot, Jan 1, 2027.*
+
 
 ## 12. Locked fighting styles (GDD v0.5.8)
 
@@ -646,3 +652,74 @@ Noa stays force-paired with Rhea in the Sector 2 slot and keeps the slot stats, 
 | Lasso yank | Red | Dodge sideways or dash with i-frames | Pulls the player 4 m, then a point-blank shot |
 | Reload | None | Hit her | 1.5 s opening after a spray or 6 shots |
 
+## 13. Rhea jazz timing (GDD v0.5.9)
+
+Rhea's fight should feel **loose and jazzy**. **Her attacks are not locked to the beat.** The music may keep a **160 BPM swing groove** for ambience (**PROPOSED**), but the player reads attack timing from her animation and telegraph. Music production is on hold while Peter and Elf decide who owns it, so 160 BPM is a timing target, not a final track. **All new values in this section are PROPOSED.** This section applies to Rhea only; Noa keeps her own kit (§12.2).
+
+### 13.1 Swing variants
+
+At startup frame 0, the dedicated combat RNG rolls one variant and fixes that hit's startup. It never changes during the hit. Store the result as whole frames at 60 FPS, rounding up if needed.
+
+| Variant | Offset from the listed §4 startup | Body tell |
+|---|---|---|
+| **Straight** | **0.00 s** | Normal animation |
+| **Swung / syncopated** | **Long:** +0.10 s ± 0.05 s (**+0.05, +0.10 or +0.15 s**). **Short:** −0.075 s ± 0.025 s (**−0.05 or −0.10 s**). Choose uniformly within each group. The first swung hit in a string is short or long with equal chance. Each following hit in that string is also swung and takes the **opposite** sign, alternating short-long or long-short | Long: she rolls her hips back and her shoulder bounces once before the punch. Short: she bounces forward on the lead foot and throws the punch early. The alternating lengths make the string feel syncopated |
+| **Delayed swing** | **+0.35 s ± 0.15 s**, range **+0.20 to +0.50 s**, uniform in steps of **0.05 s** | She reaches the cocked pose, **leans back and visibly hitches**. Her fist trembles slightly and the hydraulic hiss stretches out. For the final **0.20 s** she snaps forward |
+| **Rushed swing** | **−0.20 s ± 0.05 s**, range **−0.25 to −0.15 s**, uniform in steps of **0.05 s**, clamped to §13.2 | From frame 0 she **pitches her torso forward** and steps in with the lead foot. The wind-up is compressed and the hiss is short and sharp; there is no hold |
+
+**Syncopated pause between strings:** Rhea's neutral interval (§5.1) becomes **Phase 1: 0.90 s ± 0.30 s (0.60–1.20 s)** and **Phase 2: 0.60 s ± 0.20 s (0.40–0.80 s)**, uniform in steps of 0.10 s. She sways or shuffles her feet during this interval, with no telegraph. Punish and recovery times are unchanged.
+
+### 13.2 Resolved startups and fairness
+
+| Attack | Base | Swung | Delayed | Rushed |
+|---|---|---|---|---|
+| Piston jab | 0.70 s | 0.60–0.65 or 0.75–0.85 s | 0.90–1.20 s | 0.45–0.55 s |
+| Hook, Phase 1 | 0.60 s | 0.50–0.55 or 0.65–0.75 s | 0.80–1.10 s | 0.35–0.45 s |
+| Hook, Phase 2 | 0.55 s | 0.45–0.50 or 0.60–0.70 s | 0.75–1.05 s | **0.333 s (20f)** to 0.40 s; −0.25 s is clamped |
+| Overdrive flurry 1 | 0.70 s | 0.60–0.65 or 0.75–0.85 s | 0.90–1.20 s | 0.45–0.55 s |
+| Overdrive flurry 2–3 | 26f (0.43 s) | **20–23f (0.333–0.383 s)** or 29–35f (0.483–0.583 s) | Not allowed | Not allowed |
+| Piston uppercut; Overdrive flurry 4 | 0.90 s | 0.80–0.85 or 0.95–1.05 s | 1.10–1.40 s | Not allowed |
+| Ground slam; Charging shoulder ram | 0.90 s | Not allowed | **Phase 2 only:** 1.10–1.40 s | Not allowed |
+| Grab and toss; Vent burst | 0.80 s | Not allowed | **Phase 2 only:** 1.00–1.30 s | Not allowed |
+
+If a rolled variant is not allowed for a hit, use **straight** for that hit.
+
+- Every attack shows **white `#FFFFFF` (parryable)** or **red `#E0402F` (unparryable)** at **startup frame 0** through `OnEnemyAttackStarted`, including every follow-up hit (existing design, GDD §8 top and §9.1). If the optional `OnBossTimingVariant` is used, fire it on the same frame before `OnEnemyAttackStarted`. The colour never changes after it starts.
+- **Minimum readable startup:** white hits **20f = 0.333 s**, the fastest white attack in Boss #1 (`boss1-duelist-spec.md` §4, Thrust flurry 2–4). Red hits keep the Brawler minimum of **48f (0.80 s)**, above the GDD minimum of 0.50 s. Measure from the telegraph's first frame to the hit's active frames, including stop-time attacks.
+- `OnTelegraphFlash` still fires **0.20 s before the actual impact**, except during a stop-time attack, which uses the release cue in §13.3.
+- **Combo gaps:** keep at least **24f (0.40 s)** between consecutive combo impacts, measured from the start of one hit's active frames to the start of the next. If a variant would make the gap shorter, lengthen the next startup to meet it.
+- At most **one delayed swing or stop-time hold per string**. Never use rushed swings on **two consecutive hits**. If a roll breaks either rule, use straight.
+- **Weights:** Phase 1: straight **50%**, swung **25%**, delayed **20%**, rushed **5%**. Phase 2: straight **30%**, swung **30%**, delayed **25%**, rushed **15%**. Both phases use the same minimums.
+- The first string of each phase is entirely **straight**, so the player can learn the base timing.
+- Tracking keeps the existing lock durations, measured backward from the **actual** active frames: final 12f by default, final 6f for combo follow-ups, final 18f for grab and ram. Ground slam keeps its existing fixed-position behaviour.
+- Reuse existing attack clips and warp only the startup segment, adding the body tells above. Active frames, recovery, damage, hitboxes and parry windows stay the same. If a perfect-parry upper-body recoil overlaps the next hit, the next hit's telegraph still fires on time. Arena steam vents are environmental hazards and do not use these variants.
+
+### 13.3 Stop-time before the big super-armor punch
+
+The big super-armor punches are the **Piston uppercut** (Phases 1 and 2) and **Overdrive flurry 4** (Phase 2). At that hit's startup, roll **50%** for a stop-time hold before rolling other variants. If the string already used a delayed swing, do not use stop-time. Stop-time replaces the other variants for that hit.
+
+| Time | Action |
+|---|---|
+| **0.00 s** | Startup frame 0. Fire `OnEnemyAttackStarted` and show **white `#FFFFFF`**. Super armor is on (§12.1) |
+| **0.30 s** | She plants both feet and holds the cocked pose, leaning back. Fire **`OnBossStopTimeStart`**. Drop only the music to a muffled hold. Telegraph audio is never ducked. The white telegraph stays visible and pulses slowly |
+| Hold | Random **0.40–0.90 s**, uniform in steps of **0.05 s** (24–54f) |
+| **Release** | Fire **`OnBossStopTimeRelease`**. The white glow **peaks** in one sharp flash and a distinct **audio tick** plays. Restore the music |
+| **Release + 0.30 s** | She snaps forward and the punch becomes active |
+
+- **Total startup: 1.00–1.50 s.** The release replaces the separate 0.20 s `OnTelegraphFlash` for this hit, so the player gets one final flash. No other variant uses this release tick.
+- Timers use scaled gameplay time and pause with hitstop and the pause menu.
+- A posture break, the forced break at HP 0, a stagger, player death or an encounter reset cancels the hold. Fire `OnBossStopTimeRelease` with **`cancelled = true`**; restore the music, clear the telegraph and do not play the punch. Every start is followed by exactly one release.
+- **Super armor is unchanged (§12.1).** During startup, including the hold, and during active frames, player hits deal full HP damage and **50% posture damage**, cause no flinch and fire `OnPlayerAttackResolved` with `Armored`. Parry posture counts in full. A posture break or forced break cancels the move. Recovery hits deal full posture damage. Deathblows bypass armor. The separate 1.0 s armor after a transition or break timeout still ignores all posture gain.
+
+### 13.4 Data
+
+Add to `BossHitData`: `timingVariants` (allowed variants) and `stopTimeAllowed`. Enable jazz timing for Rhea through a per-girl gameplay override, separate from cosmetic presentation data, and leave it off for Noa. Keep `musicBpm = 160` as an ambience target only. Events are listed in §10.3.
+
+**Checklist:**
+- [ ] Rhea's attack timing distribution is the same with music playing, muted or absent.
+- [ ] Every variant shows white or red at frame 0; no white startup is below 20f, no red startup below 48f, and no combo gap below 24f.
+- [ ] Delayed, rushed and long/short swings are distinguishable from her body without sound.
+- [ ] Stop-time holds last 0.40–0.90 s; release glow and tick occur 0.30 s before impact; interruption restores music and cancels the punch.
+- [ ] Super armor values and events match §12.1 during every variant and stop-time.
+
+*Written with Grok Bot, Jan 1, 2027.*

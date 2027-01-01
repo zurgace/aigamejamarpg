@@ -1,9 +1,15 @@
-# [TITLE] — Game Design Document v0.5.8 (revised draft)
+# [TITLE] — Game Design Document v0.5.9 (revised draft)
 
 > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
+
+## Changelog v0.5.9 (Jan 1, 2027)
+
+- **Tempo flag closed:** Sector 1 and the Lian (Boss #1) fight stay at **180 BPM**, with the existing **5.33 s** first intro, **2.67 s** retry and **2.67 s** transition. The v0.5.8 line that put MVP Sector 1 and Sector 3 both at 150 BPM is corrected: Sector 3 (Astra) stays at 150 BPM, with the Titan phases in half time (75 BPM feel). Music production is on hold while Peter and Elf decide who owns it, so every tempo in these docs is a timing target, not a final track (§8.1, §8.3).
+- **Rhea jazz timing:** Rhea's attacks are no longer tied to the beat. The 160 BPM swing groove stays only as PROPOSED ambience. Added swung and syncopated timing, delayed and rushed swings, and a stop-time hold before her big super-armor punch, with new events `OnBossStopTimeStart` and `OnBossStopTimeRelease`. Her intro, retry and transition become fixed seconds (6.00 / 3.00 / 3.00 s). Super armor rules are unchanged (§8.2, `boss-sector2-rhea.md` §13).
+- **Protagonist (Peter's spec):** faceless self-insert with a 6-swatch hair-colour picker, katana at the left hip and an original salvage gauntlet on the left arm. Scrap intake pulls scrap from defeated enemies; "tech parts" is a cosmetic term, not a second currency. Conflicts and recommended resolutions are listed in §2.1.
 
 ## Changelog v0.5.8 (Jan 1, 2027)
 
@@ -13,7 +19,7 @@
 - **Energy rings:** traversal hazards on tiers 1 and 3 only, never in the Titan arena (§8.6).
 - **Titan Core absorb:** `OnTitanCoreAbsorbed` fires at **1.72 s** into the 6.40 s P1→P2 growth transition. P2→P3 has no second absorb (§8.3).
 - **Spectacle assist window:** normal prompt 0.60 s, then a 0.15 s ramp (0.75 s tail). With assist the prompt lasts 0.90 s = 0.60 s slow-mo + 0.15 s ramp + 0.15 s real-time grace (§8.3).
-- **Tempo (Audio):** Astra stays at 150 BPM, with the Titan phases in half time (75 BPM feel). In MVP, Sector 1 and Sector 3 are both at 150 BPM. This conflicts with Boss #1's 180 BPM timings, which stay unchanged until Audio and Peter decide (§8.1, §8.3).
+- **Tempo (Audio):** Astra stays at 150 BPM, with the Titan phases in half time (75 BPM feel). In MVP, Sector 1 and Sector 3 are both at 150 BPM. This conflicts with Boss #1's 180 BPM timings, which stay unchanged until Audio and Peter decide (§8.1, §8.3). **Superseded in v0.5.9:** Sector 1 and Boss #1 stay at 180 BPM.
 - **Locked fighting styles (Peter's roster list):** each girl now has her own kit inside her sector slot (§6.1, §6.4). Rhea gains super armor (§8.2). Noa keeps the Sector 2 slot with a twin-revolver gun-kata kit. Kaede, Lian and Mireille get separate Duelist kits; Kaede has no spectral blades. Iris and Vela get separate Conductor kits and keep the Titan phase. Miyako (G9) is an optional stretch ninth boss, out of MVP (§6.5). Added a per-girl audio hook list (§6.6). Fixed vs random draw and the full personality mapping stay open.
 - **Lounge and home base:** adopted the hatch mechanism, shaft depth, boss step-back beats, home-base lift, cache size and home-base materials from World's v0.5.7 blockouts; removed the proposed marks from the drone exit, hero exit, lift and cache (§6.2.1, §10.1, §10.3).
 
@@ -118,13 +124,13 @@ EXPLORE (traversal lane: dash, jump, air dash, wall-run, grind rails)
    ↓
 FIGHT robot-girl squads (parry → posture break → deathblow)
    ↓
-COLLECT scrap + HP/Focus refills
+COLLECT scrap + HP/Focus refills (left-gauntlet palm intake pulls scrap from defeated enemies)
    ↓
 BOSS duel (multi-phase, parry spectacle, banter)
    ↓
 CLAIM boss gear → unlocks a BLUEPRINT
    ↓
-3D PRINTER (sector checkpoint hub): spend scrap on upgrades / print blueprint gear
+3D/RESIN PRINTER (sector checkpoint hub): refine scrap into upgrades / print blueprint gear
    ↓
 NEXT SECTOR ... → FINAL BOSS → RESCUE → MASK-SLIP ENDING
 ```
@@ -135,6 +141,52 @@ NEXT SECTOR ... → FINAL BOSS → RESCUE → MASK-SLIP ENDING
 - Progression: decide what to print before the next boss.
 
 **Session structure:** linear sectors connected by traversal lanes. Each sector ends at a boss gate with a printer checkpoint just before it. Death respawns at the last checkpoint (printer or sector start) with scrap kept; deaths during a boss fight respawn at the boss gate checkpoint (§4.3).
+
+
+### 2.1 Protagonist, salvage gauntlet and scrap intake (v0.5.9)
+
+Source: Peter's protagonist spec and the placeholder sheets at `concept-art/placeholders/2027-01-01/turnarounds/protagonist/` on `claude-mode` (`protagonist_turnaround.png`, `protagonist_hair_colors.png`). All new UI and values below are **PROPOSED**.
+
+**Look**
+- Faceless self-insert: eyes hidden by his bangs, generic medium-short hair, average build. Clearly adult. Livestream-safe.
+- **Katana at the left hip.** A plain sheathed katana, worn diagonally. A left-hip scabbard implies a **right-hand draw**: his right hand reaches across to the hilt while the left hand steadies the scabbard. The `hero-animation-mockup` rig already puts the sword in the right hand and the left hand on the scabbard. Keep the right-hand draw; his right hand wears an ordinary glove.
+- **Original salvage gauntlet on the left arm only.** Muted gunmetal segmented armour over the left hand and forearm, with a cyan-white hexagonal grille intake in the palm. **PROPOSED:** he already wears it when T0 begins; no new acquisition scene is needed.
+
+**Hair-colour picker (minimal UI, PROPOSED)**
+- Hair colour is the **only** customization.
+- **Where:** the title screen, on the existing "quick hero setup" step before the Pairing Lounge (§6.2 beat 1), so the chosen hair appears throughout the intro. It can also be changed from the pause menu's settings (**PROPOSED**).
+- **Layout:** one row of **6 swatches**, each a 48 × 48 px circle, with the selected colour's name beneath the row. Left/right or D-pad previews a colour on the hero; Confirm applies it and continues.
+- **Swatches:** the sheet lists no hex codes. These **PROPOSED** hexes are approximate mid-tones sampled from its six shaded hair colours, in reading order.
+
+| # | Name | Hex (PROPOSED) |
+|---|---|---|
+| 1 | Black | `#313035` |
+| 2 | Brown | `#583D2C` |
+| 3 | Blonde | `#D1AE80` |
+| 4 | Silver-white | `#CDCCCF` |
+| 5 | Red | `#93342F` |
+| 6 | Blue | `#40547B` |
+
+- Default: Black. Save the choice in run state and keep it across scenes and retries. Recolour hair only.
+
+**Scrap intake and refining**
+- When an enemy is defeated, the gauntlet's palm intake pulls its scrap and tech parts out of the wreckage with a vacuum or magnet pull. The hero carries the salvage to a printer and refines it at the **3D/resin printer** to upgrade his gear (§10).
+- **Pull radius: 8 m (PROPOSED)** from the hero. Drops farther away are still credited and play a short pull streak toward him, so nothing is lost behind gates.
+- **Pull time: 0.40 s (PROPOSED).** Credit scrap immediately when the pull starts, preserving the automatic credit in `sector1-encounters-spec.md` §3.4.
+- **Event (PROPOSED):** `OnScrapIntake(sourceId, amount, kind)`, where `kind` is `Enemy`, `Cache` or `BossGear`. Fire once per reward when the pull starts. VFX streams fragments into the left palm; audio plays a short suction followed by a metallic clink as they arrive. Boss gear uses `amount = 1` and a separate event from that boss's scrap reward.
+- **Presentation only:** intake never blocks or cancels movement, attacks, parry or guard, and parry and guard poses take priority over any intake arm animation (**PROPOSED**). Intake VFX uses muted cyan and grey metal, not the red `#E0402F` telegraph colour (**PROPOSED**).
+- Caches use the same pull when collected. The home-base starter cache keeps its automatic 1 m collection (**PROPOSED** presentation change only). Zero-scrap kills, such as the T0 training Striker, fire no scrap intake. HP and Focus refills keep their existing pickup behaviour.
+
+**Conflicts and recommended resolutions (all recommendations PROPOSED)**
+
+| # | Conflict | Recommendation |
+|---|---|---|
+| 1 | "He brings them back to base" vs printers at in-sector checkpoints (K1 printer rooms with K2 exit corridors, and post-boss printers) | **Keep the in-sector printers.** The home base is where he learns the printer after T0. Later printers are forward outposts of the same network, and the gauntlet stores the salvage until he reaches one. Every printer refines salvage into upgrades. If Peter wants a literal return to base, let each checkpoint offer an instant link back (**PROPOSED**), but do not add return trips on foot: the campaign is a continuous descent and the §11 pacing has no room for them |
+| 2 | Boss-gear drops vs gauntlet intake | Keep boss gear as a separate **blueprint unlock** (§10.2). The gauntlet pulls in the gear after the boss defeat sequence, alongside the boss's existing scrap reward, without converting gear into scrap. A boss's reward fires once and stays granted across deaths and loads |
+| 3 | "Tech parts" as a possible second currency | **No second currency.** Use "tech parts" as a cosmetic term for the fragments that make up scrap, and call boss gear a rare tech part; store and spend boss gear through the existing blueprint rules. A second currency would add UI, balance and save data without a design need. All §10.1 amounts and §10.4 costs stay unchanged |
+| 4 | Left-arm gauntlet vs parry and guard animations | `player-controller-tuning.md` does not specify hand placement for parry or guard, so there is **no timing or control conflict**. The animation mock-up does affect the art: `Parry` and `Guard` inherit `READY`, whose left hand rests on the left-hip scabbard, and the two-handed ender puts the left hand on the hilt behind the right hand. **Flag for the Character Artist:** check clipping in `Parry`, `Guard`, `Parry_Perfect`, `Parry_Normal`, `Guard_Hit`, the giant-punch spectacle parry, the two-handed ender, `Sheathe` and the idle `Stand`. The sheet already shows the gauntlet hand slightly larger than the right hand. Keep the wrist slim and the parry timing unchanged |
+| 5 | The earlier quick hero setup also offered an **optional name** (§6.2 beat 1) | Removed in v0.5.9 because hair colour is the only customization. Peter can restore the name field if he considers it separate from appearance |
+| 6 | Earlier "hair-color toggle (3–4 colors)" and hair-color polish listed under Stretch (§12) | **PROPOSED:** ship the basic 6-swatch picker and basic scrap-intake VFX in MVP; keep extra polish as stretch |
 
 ---
 
@@ -405,6 +457,8 @@ Camera: third-person orbit, 4.5 m behind, collision pull-in, lock-on for combat.
 
 **Titan camera (proposed):** Phase 1 uses the normal camera. In Phase 2 the lock-on camera pulls back to **6 m** and targets a point 5 m above her feet; in Phase 3 it pulls back to **8 m** and targets her upper body, **10 m** above her feet. The camera's aim point rises to **3 m** in Phase 2 and **4.5 m** in Phase 3, between the hero and that target, so the hero and floor telegraphs remain visible while her upper body stays readable. These override the earlier 7 m Titan framing proposed in the controller tuning. Blend over **0.8 s** during growth transitions. The giant-punch spectacle camera keeps priority; the deathblow camera is in §8.3.
 
+**Traversal and the left gauntlet (v0.5.9, PROPOSED):** wall-run and ledge-grab animations should account for the left-arm gauntlet; the Character Artist should check clipping on both sides. Movement values are unchanged.
+
 **Traversal lanes:** each sector has a main lane (2–3 min) with 1–2 optional side caches holding scrap. Lanes alternate open leaps, wall-runs and rails so each sector teaches one new traversal idea.
 
 ---
@@ -413,7 +467,7 @@ Camera: third-person orbit, 4.5 m behind, collision pull-in, lock-on for combat.
 
 ### 6.1 Cast
 
-- **Hero:** adult anime protagonist, hair over the eyes, simple hair-color toggle (3–4 colors). Light self-insert, no full character creator. Wields a katana.
+- **Hero (v0.5.9, Peter's protagonist spec):** adult, **faceless self-insert**: eyes hidden by his bangs, generic medium-short hair, average build. **Hair colour is the only customization**: a hair-colour picker with **6 swatches** (§2.1). Light self-insert, no full character creator. He wears a **katana at his left hip** and an **original salvage gauntlet on his left arm**.
 - **Eight women (all clearly adult, original designs):** every girl can be the chosen girl or a boss. Each belongs to one sector slot (§7). **v0.5.8:** Peter's roster list locks each girl's fighting style (§6.4). Girls in the same slot share sector stats, arena, rewards and the deathblow rules, but no longer have to share one moveset. Inspiration references stay internal; no names, moves or looks copied.
 - **Open decision:** the full personality mapping is still unconfirmed. Personality words below that came with the style list are working notes only.
 
@@ -437,7 +491,7 @@ Names are placeholders for Peter and Elf to replace. G5–G8 fill the remaining 
 
 **Naming:** **K1** remains the reusable **printer-room** ID from `sector1-greybox-spec.md` §4.7 and the World blockout. The tutorial lane is **T0**, so existing K1 references keep their meaning.
 
-1. **Setup.** Title → quick hero setup (hair color, optional name). The hero arrives at the "Pairing Lounge" atop the megastructure in a **4 s** arrival shot.
+1. **Setup.** Title → quick hero setup (6-swatch hair-colour picker, the only customization; §2.1). The hero arrives at the "Pairing Lounge" atop the megastructure in a **4 s** arrival shot.
 2. **Pick 1 of 8 (player-paced).** Eight portraits on a circular display. Hovering shows her name, fighting style and a one-line intro. Confirming plays a **5 s** short sweet scene: she smiles and says something warm. The run's bosses are randomly drawn and locked in at confirmation.
 3. **Kidnapping (26 s Target, 22 s MVP).** The other seven surround the chosen girl. The **bosses drawn for this run** (three in the target build, two in MVP) step forward one at a time, in sector order, say their kidnapping line, and claim their sector with a shared sector-title card. The **remaining rivals** (four, or five in MVP) close the capture drone around the chosen girl and take her to the bottom. The first of them, in roster order, says the shared operator line: "We'll take {chosen} down to the cradle. The rest of you, hold your sectors." The drone carries her down through the floor hatch. The hero's katana drops from a wall rack. Smash cut.
    - **T0 tutorial lane → home-base printer room.** The hero arrives in T0 already holding the katana, completes the tutorial (§6.2.2), then makes the first print in the home-base printer room (§10.3) and takes its downward lift to Sector 1.
@@ -597,13 +651,13 @@ Source: Peter's roster list, relayed Jan 1, 2027. The styles are locked. **Every
 | **Astra** | Unchanged Conductor | Energy bolt volley, energy lance | Pull wave | Titan growth unchanged |
 | **Kaede** | Stoic iaido swordswoman, teleport dashes | **Quick-draw slashes**: fast white cuts, including a two-slash draw string | **Delayed area slash**: she sheathes, a red circle of radius 3.5 m forms around her, and the slash lands after **1.0 s**; leave the circle | **Teleport dash:** vanishes and reappears up to 6 m away in **0.25 s**, with no hitbox; it repositions her before a draw. **No spectral blades** anywhere in her kit |
 | **Lian** | Proud general, crescent glaive, on foot | **Sweeping arcs**: wide glaive combo, 150° arcs, 4 m reach. **Spinning combo**: three white spins | **Charging thrust** (the slot's red dash charge, 0.8 s tell). **Spinning low sweep** (red, jump) | The horse stays a back-burner stretch entrance only; the fight is on foot |
-| **Mireille** | Ballet fencer: pirouettes flow into rapier thrusts | **Thrust flurry** and **pirouette cuts**. **Rapier echoes** repeat each of her moves **one beat later: 0.40 s** (one beat at 150 BPM). Each echo is white and is parried on its own beat with a fresh press | **Leaping lunge**. **Rapier-echo volley**: three red echoes in a line, 0.40 s apart; dodge through or away | **Riposte (en garde counter stance):** the tell is a low en garde pose, blade tip level, held **1.2 s**, with a soft chime and **no telegraph color**, because it is not an attack. If the player hits her during the stance, she counters with a white thrust (0.30 s startup) that can be parried. **Punish:** do not attack during the stance; when it ends she recovers for **0.8 s**, open to hits |
+| **Mireille** | Ballet fencer: pirouettes flow into rapier thrusts | **Thrust flurry** and **pirouette cuts**. **Rapier echoes** repeat each of her moves **a fixed 0.40 s later**. Each echo is white and is parried on its own beat with a fresh press | **Leaping lunge**. **Rapier-echo volley**: three red echoes in a line, 0.40 s apart; dodge through or away | **Riposte (en garde counter stance):** the tell is a low en garde pose, blade tip level, held **1.2 s**, with a soft chime and **no telegraph color**, because it is not an attack. If the player hits her during the stance, she counters with a white thrust (0.30 s startup) that can be parried. **Punish:** do not attack during the stance; when it ends she recovers for **0.8 s**, open to hits |
 | **Iris** | Airborne acrobat, playful taunting | **Boomerang ring throws**: rings fly out and return; both passes are white and parryable | **Thruster dive kick**: red landing circle, radius 3 m. **Ring trap**: a ring drops around the player, red circle radius 2.5 m, and closes after **1.2 s**; dash out | Taunts between strings are cosmetic. Keeps the Titan phase |
 | **Vela** | Gadget and gravity fighter built around turrets; talkative | **Prism beams**: straight white beams, parry or sidestep | **Gravity well**: red circle radius 4 m that pulls for 1.0 s, then a **gravity slam** in the same circle; dash out before the slam | **Turrets and drones:** up to 2 small turrets, 20 HP each, firing white bolts. **Misfire opening:** every **12 s** one invention misfires and she spends **2.0 s** fixing it, open to hits. Indigo `#2F55D4` stays |
 | **Miyako** | Staff healer (§6.5) | Staff strikes | Curse bolts | Stretch only |
 
 - **Kaede spectral blades:** none are present in the current docs, and none are added. Her kit uses only her own blade and teleport dashes.
-- **Echo timing and tempo:** 0.40 s assumes the 150 BPM grid. If Boss #1 stays at 180 BPM, one beat is 0.333 s; keep 0.40 s as a fixed delay unless Audio asks otherwise (see the §8.1 tempo note).
+- **Echo timing and tempo:** 0.40 s is a fixed delay (v0.5.9). Sector 1 stays at 180 BPM, where one beat is 0.333 s; the echo is not tied to the beat unless Audio asks otherwise.
 
 ### 6.5 Miyako (G9), optional ninth boss — stretch, out of MVP
 
@@ -890,7 +944,7 @@ General boss rules:
 - **Girls:** Lian (crescent glaive), Kaede (long curved blade), Mireille (long court blade).
 - **Fighting style:** disciplined melee duelist; fast multi-hit strings and dashes.
 - **Health:** 2 segments × 300 HP. **Posture:** 100.
-- **Tempo note (v0.5.8):** Audio's decision keeps Astra at 150 BPM and puts **MVP Sector 1 and Sector 3 both at 150 BPM**. Boss #1's timings above are built on **180 BPM** (bar 1.333 s). **Conflict, unresolved:** if the MVP Sector 1 boss music is 150 BPM, 5.33 s and 2.67 s are no longer whole bars (4 bars = 6.40 s, 2 bars = 3.20 s at 150). Until Audio and Peter decide, keep the existing second values (5.33 / 2.67 s) as gameplay timing and do not retime Boss #1.
+- **Tempo (v0.5.9, flag closed):** Sector 1 and the Lian (Boss #1) fight stay at **180 BPM**, with the existing seconds: first intro **5.33 s**, retry **2.67 s**, transition **2.67 s**. Sector 3 (Astra) stays at 150 BPM, with the Titan phases in half time. **Music production is on hold** while Peter and Elf decide who owns it, so these tempos are timing targets, not final tracks.
 - **Teaches:** parrying multi-hit strings; dodging charges (red glow).
 
 | Move | Phase | Telegraph | Response | Damage | Posture to player |
@@ -939,6 +993,15 @@ General boss rules:
   - **Bypasses it:** hits during her recovery, and deathblows.
   - The existing 1.0 s armor after a transition or break timeout is separate and still ignores all posture gain. Noa does not use super armor.
 - **Phase 2:** overdrive; she takes +20% posture damage while in overdrive. Move damage remains as listed above; overdrive also enables the three phase-2 moves.
+- **Rhea jazz timing (v0.5.9, all values PROPOSED):** Rhea's fight should feel loose and jazzy. Her attacks are **not locked to the beat**. The music may keep a **160 BPM swing groove** as ambience, but attack timing is read from her animation and telegraph, never from the beat grid. Details are in `boss-sector2-rhea.md` §13.
+  - **Swung and syncopated timing (PROPOSED):** long offsets **+0.10 s ± 0.05 s** (+0.05 to +0.15 s) and short offsets **−0.05 or −0.10 s** alternate within a string. The neutral pause between strings is **0.60–1.20 s** in Phase 1 and **0.40–0.80 s** in Phase 2.
+  - **Delayed swing (PROPOSED):** **+0.35 s ± 0.15 s** (+0.20 to +0.50 s). She leans back and visibly hitches in a cocked pose, then snaps forward.
+  - **Rushed swing (PROPOSED):** **−0.20 s ± 0.05 s** (−0.25 to −0.15 s), clamped to the minimum below. She pitches her torso forward from the first frame.
+  - Straight attacks keep the listed startup. Every attack shows white `#FFFFFF` or red `#E0402F` at startup frame 0 through `OnEnemyAttackStarted`, and the delay or rush shows in her body.
+  - **Minimum readable startup:** no white hit starts faster than **0.33 s** (20f), the fastest white startup in the Boss #1 spec. Red attacks keep the Brawler minimum of **0.80 s**.
+  - **Stop-time:** before her big super-armor punch (Piston uppercut, and Overdrive flurry 4 in Phase 2), she freezes in a held pose for a random **0.40–0.90 s**. The telegraph stays visible and pulses; on release the glow peaks and an audio tick plays. `OnBossStopTimeStart` fires when the hold begins and `OnBossStopTimeRelease` when she releases.
+  - **Super armor unchanged:** 50% posture damage from player hits while armored, `OnPlayerAttackResolved(Armored)`, full parry posture, and recovery hits, posture breaks and the forced break getting through.
+  - **Fixed seconds:** first intro **6.00 s** (nameplate 3.00 s), retry **3.00 s**, non-final deathblow plus transition **3.00 s**. These no longer depend on 160 BPM bars.
 - **Arena:** **28 m** flat circular floor (radius 14 m), kept close-quarters for a melee brawler. Entry at 180° and exit at 0° **(proposed)**; ceiling at least 12 m or open. The only environmental hazard is the Phase 2 steam vents in §8.6.
 - **Gear drop:** **Sector 2 armor core** → blueprint: **Core Plate** (+25 max posture, guard costs less posture).
 
@@ -953,7 +1016,7 @@ General boss rules:
 - **Ownership of the set-piece:** the Crown Spire sector owns the giant-growth module and the giant punch. It is a shared add-on, tinted and voiced by the girl assigned to Sector 3. Only the three Conductor girls need to be checked against it in the target build, but its animation clips are authored on the shared humanoid rig.
 - **Health:** 3 segments × 320 HP. **Posture:** 100 (P1), 140 (P2), 160 (P3).
 - **Signature:** **giant punch** → in-game slow-mo → parry prompt.
-- **Tempo (v0.5.8, Audio):** Sector 3 boss music stays at **150 BPM** (bar 1.60 s). The Titan phases (P2–P3) play in **half time**, a 75 BPM feel, on the same 150 BPM grid, so the 6.40 s growth transitions stay 4 bars. In MVP, Sector 1 and Sector 3 are both at 150 BPM.
+- **Tempo (v0.5.8, Audio):** Sector 3 boss music stays at **150 BPM** (bar 1.60 s). The Titan phases (P2–P3) play in **half time**, a 75 BPM feel, on the same 150 BPM grid, so the 6.40 s growth transitions stay 4 bars. Sector 1 and Boss #1 stay at 180 BPM (v0.5.9). Tempos are timing targets while music production is on hold (§8.1).
 
 | Move | Phase | Telegraph | Response | Damage | Posture to player |
 |---|---|---|---|---|---|
@@ -1183,12 +1246,13 @@ Rules: at most 2 robots attack at once (attack tokens); others circle. Off-scree
 | Striker / Lancer / Gunner / Bulwark / Drone / Captain | 8 / 10 / 10 / 15 / 6 / 30 |
 | Optional traversal cache | 25–40 |
 | Sector 1 / Sector 2 / Sector 3 boss / Final | 80 / 100 / 120 / — |
-
-**Sector 3 scrap (v0.5.8):** the 120 is the boss reward (`Sector3.asset`). Squad drops add **132** in Target (35 + 54 + 43) or **122** in MVP (24 + 26 + 36 + 36). Two optional caches add 30 + 35 (PROPOSED). See `sector3-greybox-spec.md` §10.
 | Home-base starter cache (one time) | 30 |
 | Expected total by end of Sector 3 | ~464–564 |
 
+**Sector 3 scrap (v0.5.8):** the 120 is the boss reward (`Sector3.asset`). Squad drops add **132** in Target (35 + 54 + 43) or **122** in MVP (24 + 26 + 36 + 36). Two optional caches add 30 + 35 (PROPOSED). See `sector3-greybox-spec.md` §10.
+
 - Scrap is kept on death.
+- **Refining (v0.5.9):** the left gauntlet collects scrap and tech-part fragments (§2.1). Every printer refines the carried scrap into filament or resin for the chosen upgrade. "Tech parts" is a cosmetic term, not a second currency (**PROPOSED**). Printer locations are unchanged.
 - **Opening flow:** Title → Pairing Lounge (pick 1 of 8) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway. The home-base printer is used after T0 and before Sector 1.
 - **Home-base starter cache (v0.5.8, adopted):** one gold `#F2C94C` cache at local **(−4, 0, 3)** in the home-base printer room only, with **30 scrap**. Cache body **0.8 × 0.8 × 0.8 m** (World's PROPOSED size, adopted). It is collected automatically within 1 m and does not reset on death or scene load. The player chooses one 30-scrap first upgrade: Tempered Edge, Posture Breaker or Reinforced Plating. The T0 training Striker drops no scrap.
 - **Economy effect:** previously the two tutorial Strikers dropped 16 scrap. The new starter scrap is 30, a net **+14**, so the expected total by the end of Sector 3 changes from ~450–550 to **~464–564**. Sector 1's own totals stay **78** main-path scrap, **65** detour scrap and **80** from its boss. The home-base exit requires the first print, which spends the starter 30, so 78 Sector 1 main-path scrap is available at the end of Sector 1 traversal; add detour scrap (up to 65) and, in MVP, S4's 26.
@@ -1196,14 +1260,14 @@ Rules: at most 2 robots attack at once (attack tokens); others circle. Off-scree
 
 ### 10.2 Boss-gear blueprints
 
-Each boss drops **gear**, which unlocks a blueprint. Printing it costs scrap. Boss gear upgrades are stronger and change playstyle. **The blueprint belongs to the sector slot**, so every run unlocks the same three upgrades in the same order. The printer shows "Salvaged from {girl}" and tints the printed item's cosmetic effect with her color.
+Each boss drops **gear**, which unlocks a blueprint. **v0.5.9:** the gauntlet pulls this gear into storage separately from scrap; it remains a blueprint unlock (§2.1). Printing it costs scrap. Boss gear upgrades are stronger and change playstyle. **The blueprint belongs to the sector slot**, so every run unlocks the same three upgrades in the same order. The printer shows "Salvaged from {girl}" and tints the printed item's cosmetic effect with her color.
 
 ### 10.3 Printer UI
 
 - Left: categories (**Blade**, **Body**, **Mobility**, **Boss Gear**).
 - Center: rotating 3D preview of the hero with the selected upgrade highlighted.
 - Right: upgrade name, description, cost, current level, "Print" button.
-- Printing: 2 s printer animation (optional skip), whir SFX, stat change shown.
+- Printing: 2 s printer animation (optional skip), whir SFX, stat change shown. **PROPOSED (v0.5.9):** the 3D/resin printer shows the hero feeding stored salvage from the left gauntlet into the printer at the start of this existing animation; the duration is unchanged.
 - Controller and keyboard navigable. Show scrap total top-right.
 
 **Printer room and interaction (v0.5.7):** reuse the K1 printer-room blockout for the home base and every later printer. Local origin is the centre of the K1 entrance at floor level. K1 is **14 × 16 m** (X −7 to 7, Z 0–16), with an **8 m** ceiling. Opening flow: Title → Pairing Lounge (pick 1 of 8) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway.
@@ -1317,6 +1381,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 - Simplified Heptarch Engine final boss, reusing the giant-punch sequence.
 - Seeded random selection, seed display, debug override and automated validation; data-driven kidnapping, final-boss banter and operator portraits.
 - Printer with 3 basic upgrades + 1 boss-gear blueprint (Sector 1 gear). The Sector 3 boss drops its full scrap reward; printing its Titan upgrade is optional in MVP.
+- **PROPOSED (v0.5.9):** faceless protagonist with the 6-swatch hair-colour picker, left-hip katana, left salvage gauntlet and basic scrap-intake VFX (§2.1).
 - Shared reunion + mask-slip ending for all 8 girls, credits.
 - 30+ min playtime; estimated boss and main-cast build cost **18 person-days**.
 
@@ -1333,7 +1398,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 ### Stretch
 - Optional Sector 4; optional public seed entry for streamers; allow girls to use additional archetypes.
 - Lian's mechanical horse as a Sector 1 entrance for Lian only (confirmed: her fight stays on foot).
-- R-5 Drone; Iaido Draw; slide; boss rush / replay mode; hair-color toggle polish; difficulty assist options; unique signature move per girl.
+- R-5 Drone; Iaido Draw; slide; boss rush / replay mode; hair-color picker polish; difficulty assist options; unique signature move per girl.
 
 ---
 
@@ -1393,7 +1458,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 
 ### For Peter (REX MODE)
 
-0. **v0.5.8 open decisions:** fixed vs random boss assignment; the full personality mapping; whether Miyako (G9) is added, and whether she is selectable (§6.5); Boss #1 tempo if MVP Sector 1 is 150 BPM (§8.1).
+0. **v0.5.8 open decisions:** fixed vs random boss assignment; the full personality mapping; whether Miyako (G9) is added, and whether she is selectable (§6.5); Boss #1 tempo: closed in v0.5.9 (Sector 1 stays at 180 BPM). Music production ownership is still open between Peter and Elf.
 1. **Boss count:** is 3 sector bosses + final the target, with 2 + final as MVP?
 2. **Focus meter and Iaido Draw:** include, or keep combat to attack/parry/posture only?
 3. **Double jump vs air dash:** both, or one?
@@ -1424,6 +1489,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 | Grok Bot (Jam Game & Boss Designer) | Sector 1 enemy encounter spec, including proposed enemy moves, squad placements, scrap drops and the art-name mapping for robot-girl placeholders | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.5 revision and alignment of the Boss #1, player controller and Sector 1 encounter specs: deathblow and approach-dash timing, single parry event authority, music-synced intros and transitions, folded-in enemy updates, and the proposed Cradle Chamber arena | Jan 1, 2027 (America/Detroit) |
 
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.5.9 revision: tempo flag closed, Rhea jazz timing, protagonist and salvage-gauntlet spec | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.5.8 revision: Sector 3 greybox spec, Audio's Sector 3 notes, locked per-girl fighting styles, Miyako proposal, audio hooks, and lounge and home-base blockout decisions | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.5.7 revision: Pairing Lounge, opening flow, tutorial lane, printer room, pacing and Path to 15 minutes | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.5.3 revision: Sector 2–3 arenas, Titan lock-on, camera and deathblow, environmental hazards, inverted Crown Spire, Cradle plinth collision, robot visor colors and Vela's indigo | Jan 1, 2027 (America/Detroit) |

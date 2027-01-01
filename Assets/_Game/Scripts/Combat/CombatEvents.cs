@@ -9,6 +9,14 @@ namespace Game.Combat
         Armored = 2
     }
 
+    public enum CloakChange
+    {
+        Cloaking = 0,
+        Revealing = 1,
+        Visible = 2,
+        ForcedReveal = 3
+    }
+
     /// <summary>
     /// Shared combat events from GDD v0.5.3. Audio and VFX subscribe here.
     /// </summary>
@@ -19,6 +27,7 @@ namespace Game.Combat
         public static event System.Action<PlayerAttackResult, GameObject, int> OnPlayerAttackResolved;
         public static event System.Action<GameObject, int, TelegraphKind> OnEnemyAttackStarted;
         public static event System.Action<GameObject, int> OnEnemyAttackActive;
+        public static event System.Action<GameObject, CloakChange> OnEnemyCloakChanged;
 
         public static int NextAttackId()
         {
@@ -38,6 +47,11 @@ namespace Game.Combat
         public static void RaiseEnemyAttackActive(GameObject enemy, int attackId)
         {
             OnEnemyAttackActive?.Invoke(enemy, attackId);
+        }
+
+        public static void RaiseEnemyCloakChanged(GameObject enemy, CloakChange change)
+        {
+            OnEnemyCloakChanged?.Invoke(enemy, change);
         }
     }
 }

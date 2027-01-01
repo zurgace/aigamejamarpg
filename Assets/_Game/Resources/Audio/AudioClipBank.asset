@@ -47,11 +47,30 @@ MonoBehaviour:
   - {fileID: 8300000, guid: c3641208e31a42feb4437ee34d693d79, type: 3}
   - {fileID: 8300000, guid: 82d668de241a43e6949be68624c09679, type: 3}
   - {fileID: 8300000, guid: da8b84089b664aa8bb9aac95adad6e91, type: 3}
-  enemyBlock: []
+  enemyBlock:
+  - {fileID: 8300000, guid: b768385dd4939cebf55d206a7581356b, type: 3}
+  - {fileID: 8300000, guid: 083990bcf2eee6c9effa4a0d67732cc6, type: 3}
+  - {fileID: 8300000, guid: 638113d8302fa928279f491dfd23f8cd, type: 3}
+  enemyArmoredHit:
+  - {fileID: 8300000, guid: 4a67da0810a80b5b5865fb2c64fb052d, type: 3}
+  - {fileID: 8300000, guid: d647fbbefa55b868d4eed0097e9e49eb, type: 3}
+  katanaHit:
+  - {fileID: 8300000, guid: 7aed1472e868328ed350564f5684ff01, type: 3}
+  - {fileID: 8300000, guid: f5dc1597f468a883b96698742362c34a, type: 3}
+  - {fileID: 8300000, guid: aed74de4e05b7248abce2b959e46cc13, type: 3}
+  - {fileID: 8300000, guid: 49b24ae423045d5effab25cfac265d1e, type: 3}
+  robotEnemyHit:
+  - {fileID: 8300000, guid: 55cce7853959bf0c05016d515f4f432f, type: 3}
+  - {fileID: 8300000, guid: 095d4fce1a0a785b4e7719bf220b66ef, type: 3}
+  - {fileID: 8300000, guid: 1fefd7818228170f3cd9552295ad088f, type: 3}
   lowSweepScrape:
   - {fileID: 8300000, guid: 60e6a755477c4d0a9dae86849ab382ce, type: 3}
   - {fileID: 8300000, guid: 97837aa5ba4a4f7da0299b5b49f86aad, type: 3}
   playerPostureBreak: {fileID: 8300000, guid: 52ad390808a84740adf6bafbb3696e2f, type: 3}
+  glaiveSwing:
+  - {fileID: 8300000, guid: c1150ecccd674167987ef3b8a83d93f7, type: 3}
+  - {fileID: 8300000, guid: 4fe548029a044b8c9bd1d3bdad4a6654, type: 3}
+  - {fileID: 8300000, guid: 169e1a56ca0641bdb70432733201aaef, type: 3}
   strikerSwing:
   - {fileID: 8300000, guid: 0580808d813e43d285dcb0b69d2151e9, type: 3}
   - {fileID: 8300000, guid: 333c99596c9346c09fcc1a44584cdda0, type: 3}

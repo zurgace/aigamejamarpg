@@ -119,6 +119,8 @@ namespace Game.Enemies
         {
             if (!IsAlive || _shutdown)
                 return;
+            if (_recoilTimer > 0f && !_broken)
+                return;
 
             // Hits can empty HP, but only a deathblow finishes this target.
             _hp = Mathf.Max(0f, _hp - attack.Damage);
@@ -206,12 +208,14 @@ namespace Game.Enemies
 
             _swingTimer -= dt;
             if (_swingTimer <= 0f && _recoilTimer <= 0f)
+            {
                 _telegraphTimer = tuning.dummyTelegraphTime;
                 _attackId = CombatEvents.NextAttackId();
                 CombatEvents.RaiseEnemyAttackStarted(
                     gameObject,
                     _attackId,
                     _nextSwingUnparryable ? TelegraphKind.RedUnparryable : TelegraphKind.WhiteParryable);
+            }
         }
 
         void TryHitPlayer()

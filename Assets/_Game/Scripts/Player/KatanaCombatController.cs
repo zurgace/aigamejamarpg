@@ -370,10 +370,25 @@ namespace Game.Player
                     HitPoint = hit.ClosestPoint(origin),
                     HitDirection = transform.forward
                 };
+                var boss = hit.GetComponentInParent<Game.Bosses.DuelistBossController>();
+                var dummy = hit.GetComponentInParent<TestDummyEnemy>();
+                bool ignored = target.IsInvulnerable;
+                if (dummy != null && dummy.IsBroken && dummy.IsAlive)
+                    ignored = false;
+                if (boss != null && boss.ForcedBreak)
+                    ignored = true;
+
                 target.ReceiveAttack(info);
-                CombatEvents.RaisePlayerAttack(PlayerAttackResult.Hit, hit.gameObject, CombatEvents.NextAttackId());
-                _vitals?.AddFocus(tuning.hitFocusGain);
                 _hitThisSwing = true;
+                if (ignored)
+                {
+                    LastCombatEvent = "Hit ignored";
+                    break;
+                }
+
+                var result = boss != null && boss.IsArmored ? PlayerAttackResult.Armored : PlayerAttackResult.Hit;
+                CombatEvents.RaisePlayerAttack(result, hit.gameObject, CombatEvents.NextAttackId());
+                _vitals?.AddFocus(tuning.hitFocusGain);
                 LastCombatEvent = _currentIsHeavy ? "Heavy hit" : $"Light {_comboIndex + 1}";
                 break;
             }
@@ -476,7 +491,7 @@ namespace Game.Player
             var boss = CurrentDeathblowTarget as Game.Bosses.DuelistBossController;
             int segment = boss != null ? boss.Segment : 0;
             CurrentDeathblowTarget?.ReceiveDeathblow(gameObject);
-            bool isFinal = boss != null && !boss.IsAlive;
+            bool isFinal = boss != null && boss.LastDeathblowWasFinal;
             DeathblowFeedback.Fire(segment, isFinal);
             LastCombatEvent = "Deathblow impact";
         }

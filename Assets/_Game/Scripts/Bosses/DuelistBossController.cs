@@ -436,7 +436,7 @@ namespace Game.Bosses
                 _state = BossState.Approach;
                 Vector3 to = player.position - transform.position;
                 to.y = 0f;
-                transform.position += to.normalized * archetype.runSpeed * dt;
+                MoveBoss(to.normalized * archetype.runSpeed * dt);
             }
             else
             {
@@ -565,9 +565,9 @@ namespace Game.Bosses
             else if (_hitPhase == HitPhase.Active)
             {
                 if (hit.shape == BossHitShape.Charge)
-                    transform.position += _chargeDir * (hit.range / Mathf.Max(0.01f, hit.ActiveSeconds)) * dt;
+                    MoveBoss(_chargeDir * (hit.range / Mathf.Max(0.01f, hit.ActiveSeconds)) * dt);
                 else if (hit.forwardStep > 0f)
-                    transform.position += transform.forward * (hit.forwardStep / Mathf.Max(0.01f, hit.ActiveSeconds)) * dt;
+                    MoveBoss(transform.forward * (hit.forwardStep / Mathf.Max(0.01f, hit.ActiveSeconds)) * dt);
 
                 TryHitPlayer(hit);
                 if (_stateTimer >= hit.ActiveSeconds)
@@ -770,6 +770,20 @@ namespace Game.Bosses
                 return;
             Quaternion target = Quaternion.LookRotation(to.normalized, Vector3.up);
             transform.rotation = Quaternion.RotateTowards(transform.rotation, target, archetype.turnRate * dt);
+        }
+
+        void MoveBoss(Vector3 delta)
+        {
+            Vector3 next = transform.position + delta;
+            Vector3 flat = new Vector3(next.x, 0f, next.z);
+            const float arenaLimit = 11.4f;
+            if (flat.magnitude > arenaLimit)
+            {
+                flat = flat.normalized * arenaLimit;
+                next.x = flat.x;
+                next.z = flat.z;
+            }
+            transform.position = next;
         }
 
         static float FeetHeight(Transform actor)

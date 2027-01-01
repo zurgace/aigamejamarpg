@@ -163,8 +163,8 @@ namespace Game.Flow
             }
 
             GUI.Label(new Rect(60, 250, 460, 40), Details[_selected]);
-            int cost = NextCost(Ids[_selected], run.UpgradeLevel(Ids[_selected]));
-            GUI.Label(new Rect(60, 290, 300, 22), cost > 0 ? "Free" : "Maxed");
+            int shownLevel = run.UpgradeLevel(Ids[_selected]);
+            GUI.Label(new Rect(60, 290, 300, 22), shownLevel >= MaxLevels[_selected] ? "Maxed" : "Free");
             if (_printLeft > 0f)
                 GUI.Label(new Rect(60, 320, 300, 22), "Printing...");
             if (!string.IsNullOrEmpty(_denyMessage))
@@ -230,7 +230,6 @@ namespace Game.Flow
             var run = RunState.Ensure();
             string id = Ids[_selected];
             int level = run.UpgradeLevel(id);
-            int cost = 0;
             bool locked = id == "twin_thrusters" && !run.Sector1Blueprint;
             if (locked)
             {
@@ -238,15 +237,9 @@ namespace Game.Flow
                 FlowEvents.RaisePrinterPurchaseDenied(id);
                 return;
             }
-            if (cost <= 0)
+            if (level >= MaxLevels[_selected])
             {
                 _denyMessage = "That upgrade is already maxed.";
-                FlowEvents.RaisePrinterPurchaseDenied(id);
-                return;
-            }
-            if (!run.TrySpend(cost))
-            {
-                _denyMessage = "Not enough scrap.";
                 FlowEvents.RaisePrinterPurchaseDenied(id);
                 return;
             }

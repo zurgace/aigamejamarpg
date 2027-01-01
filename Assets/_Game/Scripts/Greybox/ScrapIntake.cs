@@ -85,7 +85,12 @@ namespace Game.Greybox
             _palm = palm;
             _fallback = fallback;
             _life = Mathf.Max(0.05f, seconds);
-            _thread = gameObject.AddComponent<LineRenderer>();
+            _age = 0f;
+            if (_thread == null)
+                _thread = GetComponent<LineRenderer>();
+            if (_thread == null)
+                _thread = gameObject.AddComponent<LineRenderer>();
+            _thread.enabled = true;
             _thread.positionCount = 2;
             _thread.startWidth = 0.025f;
             _thread.endWidth = 0.01f;

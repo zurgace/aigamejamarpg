@@ -63,6 +63,8 @@ namespace Game.Flow
         {
             var motor = _motor;
             _motor = null;
+            PauseMenu.ForceResume();
+            Time.timeScale = 1f;
             motor?.RetryNow();
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;

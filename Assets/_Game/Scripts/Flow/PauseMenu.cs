@@ -74,7 +74,7 @@ namespace Game.Flow
             }
             else if (IsPaused)
             {
-                _focus = MenuNav.Move(_focus, 5);
+                _focus = MenuNav.Move(_focus, 6);
                 if (MenuNav.Confirm())
                     Activate(_focus);
             }
@@ -134,8 +134,7 @@ namespace Game.Flow
             DrawPauseButton(x, y + 138f, 2, "Quit to title");
             DrawPauseButton(x, y + 178f, 3, "Quit game");
             DrawPauseButton(x, y + 218f, 4, "Settings");
-            if (GUI.Button(new Rect(x + 40f, y + 258f, 200f, 28f), Game.Combat.GameFeel.ShakeEnabled ? "Shake: On" : "Shake: Off"))
-                Game.Combat.GameFeel.ShakeEnabled = !Game.Combat.GameFeel.ShakeEnabled;
+            DrawPauseButton(x, y + 258f, 5, Game.Combat.GameFeel.ShakeEnabled ? "Shake: On" : "Shake: Off");
         }
 
         void DrawPauseButton(float x, float y, int index, string label)
@@ -159,6 +158,9 @@ namespace Game.Flow
                 case 4:
                     _settings = true;
                     _hairIndex = HairPalette.Load();
+                    break;
+                case 5:
+                    Game.Combat.GameFeel.ShakeEnabled = !Game.Combat.GameFeel.ShakeEnabled;
                     break;
             }
         }

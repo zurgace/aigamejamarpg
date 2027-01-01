@@ -1,10 +1,10 @@
 # Unity URP first-open smoke test
 
-> For Peter on CachyOS (Arch Linux). Local corrected copy matching the game at `75e108e` or later. This copy is not committed.
+> For Peter on CachyOS (Arch Linux). Local corrected copy matching the game at `99563c4` or later. This copy is not committed.
 
 - Tester:
 - Test date (actual):
-- Branch and commit: `claude-mode` @ `75e108e` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
+- Branch and commit: `claude-mode` @ `99563c4` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
 - Unity version: **6000.7.1f1** (Unity 6.7 LTS, changeset `d6f3d73be958`), from `ProjectSettings/ProjectVersion.txt`
 - Machine: CachyOS (Arch Linux). No Windows PC is confirmed for this test.
 - Result / bugs:
@@ -69,7 +69,7 @@ chmod +x UnityHub-x86_64.AppImage
 
 - [ ] `m_EditorVersion` is `6000.7.1f1`, and Help > About Unity shows the same version. Unity does not offer to upgrade the project. After opening and closing, `ProjectVersion.txt` is unchanged.
 - [ ] The checkout follows `docs/unity-setup.md` without undocumented manual steps. Note any step that differs. That setup doc still says only "Windows Build Support" and does not say Mono, and it does not mention Arch.
-- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file under `Assets/` has a corresponding asset. At `75e108e`, all 413 `.meta` files under `Assets/` have unique GUIDs, with no missing or orphaned `.meta` files there.
+- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file under `Assets/` has a corresponding asset. At `99563c4`, all 419 `.meta` files under `Assets/` have unique GUIDs. **Known issue at 99563c4:** the Sector 1 kit under `Assets/_Game/Environment/` has no `.meta` files (26 FBX, 4 textures, and their folders). Unity will create them on import; record that, and do not commit them during this read-only check.
 - [ ] `.gitignore` covers `Library/`, `Temp/`, `Logs/`, and `UserSettings/` at the repository root. `git check-ignore -v Library Temp Logs UserSettings` confirms they are ignored.
 - [ ] `git ls-files` lists no tracked files inside `Library/`, `Temp/`, `Logs/`, or `UserSettings/`.
 - [ ] After the first import, `git status` shows no unexplained changes. `Packages/packages-lock.json` now lists `com.unity.splines` 2.9.2, plus `com.unity.mathematics` 1.4.0 and `com.unity.settings-manager` 2.1.2. Cinemachine 6.7.0's lock entry specifies splines 2.8.4, and the resolved splines version is 2.9.2. If the lock file still changes, record the package and version Unity added or changed. Do not commit that change during this read-only check; just record it.
@@ -131,7 +131,7 @@ Do this pass before the separate arena tests. Open **`Assets/_Game/Scenes/Title.
 
 Expected route: **Title → Hair colour → pick → Opening (Pairing Lounge cutscene and kidnapping) → Tutorial (T0) → HomeBase_Printer → Sector1_Skybridge (CP0, S1, S2, S3, CP1, printer, purple gate, CP2) → Greybox_Arena (Lian, gear-tear beat) → Sector3_Approach (Crown Spire: three tiers, S3_S1 to S3_S4, C1 to C3, printer, S3_GATE) → Sector3_Arena (Astra Titan, gear-tear beat) → Cradle_Chamber (Heptarch Engine) → 18 s ending beat → Ending and credits → Title**. The Sector 3 and Final placeholder cards are no longer in the route.
 
-> This checklist was written from a static review of `75e108e`. Unity was not run. That review found no blocker from Title to credits. If a blocker happens anyway, record it with the commit, and use the Editor shortcut below only to continue a diagnostic pass. A run that needed a shortcut is not a passing run.
+> This checklist was written from a static review of `99563c4`. Unity was not run. That review found no progression blocker from Title to credits, but the printer cannot print any upgrade, and scrap intake can disappear after its pooled fragments are reused. See the run #28 checks below. If a blocker happens anyway, record it with the commit, and use the Editor shortcut below only to continue a diagnostic pass. A run that needed a shortcut is not a passing run.
 
 > **Moving the player for a shortcut:** in Play Mode, press Unity's **Pause** button (the Editor toolbar pause, not Esc), select **Player**, and set Transform Position in the Inspector. Place the player 2–3 m before a trigger and walk forward into it. Only use shortcuts for the separate diagnostic tests; the timed run must be played without them.
 
@@ -161,24 +161,27 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] Tutorial builds the lane. There is one **Player**, one camera rig, and one enabled Audio Listener. The cursor locks. No object is magenta; record it if the greybox decks are magenta.
 - [ ] **Protagonist model or capsule appears, and movement, lock-on, hair, and the palm VFX are fine either way.** Record which visual appears. The imported model appears if its FBX and idle have been pulled with Git LFS and its avatar is a valid Humanoid; otherwise only the capsule appears. There is only one hero visual. Walk in each direction: the hero faces the direction of movement, and the feet stay at the bottom of the CharacterController without floating or sinking. The model adds no colliders and is not moved by animation root motion. The camera follows, the player can lock on to the training Striker, and after a death or fall the same visual is still present and the player can take damage again after respawn protection ends.
 - [ ] If the imported model appears, its idle loops, and the left hand is cyan and glowing. It still shows the idle pose while walking; there are no walk or run animations yet. Record any overly metallic or pink rendering, and check that no idle animation is missing.
-- [ ] The capsule fallback has hair in the colour chosen at Title and a glowing cyan astral left hand with a cuff. Neither part is magenta. The same colour remains through every later scene, death, and restart. **Known issue at 75e108e:** the imported model keeps the hair colour in its texture; the picker saves the choice but does not change the model's hair.
+- [ ] **Avatar valid or capsule appears.** Select the imported protagonist in the Hierarchy during Play Mode. Its Animator should show a valid Humanoid avatar and play the idle. If the avatar is missing or invalid, only the capsule should appear, and the run should continue normally.
+- [ ] **Swatches change only the hair, in Title and in Pause.** On Title, choose each of the six swatches and confirm. In the tutorial, only the hair should change colour; the face, clothes, katana, and cyan left hand should keep their colours. Pause, open **Settings**, choose another swatch, and confirm: again only the hair changes. Cancel with Esc: the hair keeps its previous colour.
+- [ ] **No dark seam at the nape.** Look at the back of the head where the hair meets the neck and collar, from behind and from both sides. There should be no dark line or shading break along that edge. Try a light swatch such as Blonde or Silver-white and a dark one such as Black.
+- [ ] The capsule fallback has hair in the colour chosen at Title and a glowing cyan astral left hand with a cuff. Neither part is magenta. The same colour remains through every later scene, death, and restart. At 99563c4 the imported model tints only its Hair_Tint material, so this earlier known issue should be fixed; record it if the hair does not change.
 - [ ] Jump the 4 m gap at Z 12–16 and cross the 8 m gap at Z 24–32 with a jump and air dash.
-- [ ] Fight the training Striker at Z 42 through the white-parry and red-dodge lessons. The Striker drops no scrap and plays no scrap intake effect.
+- [ ] Fight the training Striker at Z 42 through the white-parry and red-dodge lessons. **Dodge a red sweep:** dash as the red sweep lands. Dodge i-frames now cover 0.00–0.20 s from the start of the dash, so an early dash should still avoid the hit. The Striker drops no scrap and plays no scrap intake effect.
 - [ ] Die or fall in the tutorial. The player respawns at the last tutorial checkpoint (T0 or T0_Combat at Z 34). Record whether the training Striker resets.
-- [ ] Wall-run the wall on the right of the 12 m gap at Z 60–72 and land on Z 72–80.
+- [ ] **Cross T0 and G09–G11 with single jumps.** At the 12 m gap at Z 60–72, a 4 m stepping platform is at Z 64–68, and the wall on the right is no longer runnable. Cross with two single jumps, without a wall run or double jump. Do the same at G09, G10, and G11 on the Skybridge (Z 196–208, 218–230, and 240–252): each has a 4 m stepping platform and two 4 m gaps.
 - [ ] Reach Z 78. HomeBase_Printer loads. In a separate run, walk to Z 78 without doing the lessons or defeating the Striker; the exit should stay closed and show "Finish the white parry, red dodge, and training Striker."
 
 ### Home-base printer
 
 - [ ] The player stands at (0, 0.9, 4). The HUD shows **Scrap 0**. The gold starter cache is at (−4, 0.5, 3).
-- [ ] Walk onto the lift at Z 19 before printing. It stays closed and Sector 1 does not load.
-- [ ] Open the printer with **E** or gamepad **RB** before collecting scrap, and try to buy the cheapest upgrade (30 scrap). **Not enough scrap.** appears. Close it with Esc; the pause menu should not open on the same press.
+- [ ] Walk onto the lift at Z 19 before collecting the starter cache. It stays closed and Sector 1 does not load.
+- [ ] Open the printer with **E** or gamepad **RB** before collecting scrap, and try to print the cheapest upgrade. The printer is meant to be free. **Known issue at 99563c4:** every print is refused with "That upgrade is already maxed." Close it with Esc; the pause menu should not open on the same press.
 - [ ] Collect the starter cache: Scrap 30, added once. Muted cyan scrap fragments fly along constellation threads (expected to look dark grey, like the floor material) toward the hero's left hand (model or capsule) and disappear after about 0.40 s. Record whether a suction sound or metallic clink plays.
-- [ ] Buy one level-1 upgrade for 30. The print completes and Scrap is 0.
+- [ ] Try to print one level-1 upgrade. It should complete without spending scrap, and Scrap should stay 30. **Known issue at 99563c4:** the print is refused as already maxed.
 - [ ] While the printer is open, press movement, attack, dash, and jump. The player does not move or attack. Press Esc or gamepad Start: the printer closes and the game does not pause. Walk out of range while it is open: it closes.
 - [ ] Stand next to the closed printer and try a deathblow on a target. The deathblow should not be blocked while the printer is closed.
 - [ ] Start a print, then leave the room or reload before it finishes. The upgrade is still granted.
-- [ ] After any upgrade, the lift turns cyan. Walk onto it at Z 19. Sector1_Skybridge loads at CP0, (0, 0.9, 2), with the same scrap and upgrades.
+- [ ] **Confirm the lift opens without a print.** After collecting the starter cache, without printing, the lift turns cyan. Walk onto it at Z 19. Sector1_Skybridge loads at CP0, (0, 0.9, 2), with the same scrap and upgrades.
 
 ### Skybridge: spawn, camera, and traversal
 
@@ -198,7 +201,8 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] Trigger S1, S2, and S3. Robots stand on the floor (about Y −9 to −10 on the upper deck, Y −24 below), not about 10 m above it. Melee attacks hit them.
 - [ ] Lock on to a robot with the lock-on button. The camera targets it.
 - [ ] Clear each squad and collect its scrap. Barriers close the squad deck while the squad is active and open when it is cleared. Record whether a squad can be passed without fighting, for example by jumping or dashing around a barrier.
-- [ ] Each robot kill plays the same 0.40 s scrap intake, and the wallet increases only once by that robot's scrap. Pause during the effect: the fragments freeze and continue after resume. No fragments remain in the Hierarchy afterward. Movement and attacks are not blocked by the effect.
+- [ ] Each robot kill plays the same 0.40 s scrap intake, and the wallet increases only once by that robot's scrap. The HUD shows **Lv**, **XP**, and **Scrap**. XP rises by the scrap collected, plus 10 when a squad is cleared. Record the level after each squad.
+- [ ] Watch later scrap intakes, after several earlier ones. The fragments and threads should still fly to the left hand for about 0.40 s. **Known issue at 99563c4:** reused pooled fragments can disappear immediately and add extra thread renderers. Pause during the effect: the fragments freeze and continue after resume. No fragments remain in the Hierarchy afterward. Movement and attacks are not blocked by the effect.
 - [ ] After a death during a squad, robots that were already defeated and credited do not award scrap again when killed again.
 - [ ] Die during a squad. After respawn the squad is back at its first wave, and scrap already credited is not given twice.
 - [ ] Fall off the bridge during a squad. The player respawns at the last checkpoint, loses 10% HP, and the squad resets.
@@ -224,7 +228,7 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] Defeat Lian with two deathblows. The first deathblow goes to Phase 2 without a gear-tear beat. After the final deathblow ends (about 0.90 s), a **2.5 s gear-tear beat** plays. At 2.5 s the camera moves back over 0.5 s, and then **Sector3_Approach** loads once. No Sector 3 placeholder card appears.
 
 - [ ] During Lian's phase transition, pause for at least 3 s and resume. Record whether the transition continues or jumps ahead.
-- [ ] Die to Lian. The player returns to Sector1_Skybridge at CP2, (0, −25.1, 642).
+- [ ] **Die to Lian and Retry.** A **Defeated** card appears after about 0.5 s, showing Lian's phase and remaining HP. Press **Retry**, or Enter, Space, or gamepad A. The player returns in the arena at (0, 0.9, −6) with full HP and 0 posture, and Lian restarts at Phase 1. The player is no longer sent back to Sector1_Skybridge.
 
 ### Gear-tear beat after Lian and Astra
 
@@ -318,11 +322,20 @@ This is the real timed run. It must be a Windows or Linux player build if one ex
 - [ ] Save the video file name: ________. Keep it with the dated work records.
 - [ ] Pass only if the total from Title to credits is at least 15 minutes and the run has a clear start and finish. Official FAQ: "Provide at least 15 minutes of gameplay with a clear start and finish." Whether menu and cutscene time counts is unconfirmed.
 
+### Run #28 starter moves, buffering, and levels
+
+- [ ] Light attacks step the hero forward about 0.3 m, and the third light and heavy attacks about 0.5 m. The step stops before a wall.
+- [ ] **Confirm Reversed Tide's 4 s cooldown.** Press **V** or gamepad **D-pad Right** while grounded. After a short wind-up the hero steps forward about 1.5 m and strikes. Press it again immediately: nothing happens. After about 4 s it works again. It does not start in the air. From level 7 the cooldown should be 3 s.
+- [ ] Press V during the 0.12 s deathblow hit-stop, or press dash during it. The action should happen when the freeze ends, not be lost.
+- [ ] After defeating Lian, the gear-tear grants the double jump. In Sector 3, press jump again in the air: the hero jumps a second time, once per airtime. Wall run stays locked in the current MVP flow.
+- [ ] Level-ups raise max HP by 10 and max posture by 5 per level, and restore the gained HP. Level 2 is at 60 XP.
+
 ### Pause, Esc, and quit
 
 Click inside the Game view before pressing keys.
 
 - [ ] Start from Title and begin a run as above. In Skybridge or the arena, press **Esc**. The **Paused** menu shows **Run seed**, **Resume**, **Restart checkpoint**, **Quit to title**, **Quit game**, and **Settings**. The cursor becomes visible, and a pause sound plays. Moving platforms, traffic, and enemies stop.
+- [ ] **Confirm the shake toggle.** The pause menu has a **Shake: On** button below Settings. Click it to turn shake off, resume, and land a heavy hit or the third light hit: the camera should not shake. Pause again and turn it back on; the shake returns. The setting is saved between sessions.
 - [ ] While paused, move the mouse, press movement, jump, dash, attack, parry, deathblow, and lock-on keys, and try the gamepad. The player does not move or act, and the camera does not rotate.
 - [ ] In the pause menu, choose **Settings** with mouse, keyboard, or gamepad. The same Hair colour picker opens and the game stays paused. Move, jump, and attack: nothing happens in the game.
 - [ ] Change the preview, then press **Esc** or gamepad **Start**. The pause menu returns with **Settings** highlighted, still paused, and the hair keeps its previous colour.
@@ -444,7 +457,7 @@ To encourage a dash charge, stand about 4 to 10 m away from Lian. The charge is 
 Restart Play Mode for a fresh attempt. Leave **Movement Test Mode** (`movementTestMode`) off.
 
 - [ ] During Phase 1, parry or hit Lian a few times so she gains posture or loses some HP, then lock on to her with **Middle mouse**.
-- [ ] Let Lian hit you without parrying until your HP reaches 0. There is no death menu. The player should automatically respawn at the checkpoint `(0, 0.9, −6)`.
+- [ ] Let Lian hit you without parrying until your HP reaches 0. A **Defeated** card appears after about 0.5 s. Choose **Retry**. The player respawns in place at the checkpoint `(0, 0.9, −6)`.
 - [ ] The player returns with full HP, 0 posture, and 0 Focus. Lian returns to `(0, 0.9, 0)`. Her HUD shows Phase 1, segment 1, 300/300 HP, 0 posture, and perfect streak 0/3. No old attack telegraph remains.
 - [ ] **Retry intro, without skipping:** do not press any key. The intro lasts about **2.67 s**, and the nameplate appears immediately. After retrying, press an attack key only after 2.67 s if you want to time the full intro.
 - [ ] After the retry intro, let a normal attack hit you. The player should take damage, which shows that respawn and intro invulnerability ended.

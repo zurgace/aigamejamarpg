@@ -1,0 +1,1106 @@
+# Unity skeleton static review
+
+reviewed at 2027-01-01 08:42 AM EST (America/Detroit), commit 1a23b88
+
+Reviewed commit: `1a23b885bdae24da9eebe5d4075642cccc211af7`, "Add Unity 6.7 LTS URP project skeleton and greybox prototype", Jan 1, 2027, 8:36:13 AM EST, on `claude-mode`.
+
+The branch tip later moved to `e09f56fbaf53a8ad738f6ca2902ffe1ed60396b9` (8:40 AM EST). `git diff 1a23b88 origin/claude-mode -- Assets Packages ProjectSettings docs/unity-setup.md .gitignore .gitattributes` is empty, so the Unity project is the same at the tip.
+
+This is a static review. The project was not opened in the Unity Editor, and Play Mode was not run. The setup doc says the scripts compiled with the 6000.7.1f1 Roslyn compiler (`docs/unity-setup.md:34`, `:170-176`). That compile was not repeated here, because the Unity reference assemblies are not on this machine. Nothing was committed, pushed, or opened on GitHub.
+
+Specs read: `docs/design/player-controller-tuning.md`, `boss1-duelist-spec.md`, `sector1-greybox-spec.md`, `GDD.md`, and `overview-2027-01-01.md`.
+
+## Verdict
+
+**No Blocker found for opening the project.** The scene, meta files, package files, and pipeline assignments are internally consistent. First open is likely to succeed and produce a project that compiles, with some package-lock and asset reserialization possible.
+
+**The greybox is not yet a faithful prototype of the controller and Boss #1 specs.** Several Major gameplay bugs are visible in the code, and Boss #1 itself is not implemented. Play Mode is still required before calling the skeleton working.
+
+## Findings
+
+### Blocker
+
+None found in the static files.
+
+### Major
+
+1. **Deathblow invulnerability is cleared every frame by movement.** `PlayerVitals.IsInvulnerable` is set true for the deathblow (`Assets/_Game/Scripts/Player/KatanaCombatController.cs:339-340`) and cleared when it ends (`:351-352`). `ThirdPersonPlayerController.MoveController` overwrites the same flag with the dash-only value on every movement update (`Assets/_Game/Scripts/Player/ThirdPersonPlayerController.cs:293-294`). The deathblow therefore does not keep the player invulnerable for its 0.90 s, contrary to the deathblow rule in `player-controller-tuning.md:260`.
+
+2. **Releasing Parry ends the parry window.** `KatanaCombatController.UpdateParry` sets `_parryHeldTime = -1` as soon as Parry is released (`Assets/_Game/Scripts/Player/KatanaCombatController.cs:157-160`). The specs say a tap keeps the window active for its full duration, and Guard starts only if Parry is still held after the window (`player-controller-tuning.md:209`, `boss1-duelist-spec.md:69`). A quick tap will miss a hit that lands later inside the 0.20 s window.
+
+3. **Dash i-frames stop when the dash movement ends.** Invulnerability requires `IsDashing` (`ThirdPersonPlayerController.cs:18-19`). The dash ends at `dashDuration` 0.18 s (`:212-214`, `MovementTuning.asset:28`), so the flag cannot stay true through `dashIFrameEnd` 0.22 s (`MovementTuning.asset:31`). The spec keeps i-frames from 0.05 s to 0.22 s, including 0.04 s after movement ends (`player-controller-tuning.md:57`, `boss1-duelist-spec.md:106`).
+
+4. **Holding Parry during attack startup or active frames freezes the attack.** After updating the parry, the combat update returns early when Parry is pressed or Guard is active and the attack is not idle or in recovery (`KatanaCombatController.cs:85-90`). That skips `TickAttack`, so the attack timer does not advance while Parry is held. The spec disallows cancelling startup or active frames, and says to buffer the input instead (`player-controller-tuning.md:72`).
+
+5. **The dummy can be killed by normal hits, and Boss #1 is not in the project.** `TestDummyEnemy.ReceiveAttack` reduces HP and calls `Shutdown` at 0 HP even when the dummy is not broken (`Assets/_Game/Scripts/Enemies/TestDummyEnemy.cs:101-105`). The boss spec says only a deathblow kills a boss, and a boss at 0 HP enters a forced break instead (`boss1-duelist-spec.md:31`, `player-controller-tuning.md:260`). There is no boss script, boss data, phase logic, or three-perfect-parry stagger. `docs/unity-setup.md:165` lists bosses as not built. This is a coverage gap for the Boss #1 review, not a claim that the dummy was meant to be the boss.
+
+6. **Wall-run can start from any collider, including the player.** Detection uses `wallRunMask = ~0` (`MovementTuning.cs:39`, `MovementTuning.asset:39-41`) and does not check a tag (`ThirdPersonPlayerController.cs:235-238`). The scene tags the wall `WallRun` (`Assets/_Game/Scenes/Greybox_Arena.unity:563`) and puts it on layer 8 (`:561`), but the code uses neither. The spec limits wall-runs to surfaces tagged `WallRunnable` (`player-controller-tuning.md:110`). The side ray starts at the player center plus 1 m (`:227`) and is 0.7 m long, while the CharacterController radius is 0.4 m (`Greybox_Arena.unity:1098`). A ray that starts inside the player's own controller is normally ignored by Unity, but a ray that starts on the capsule boundary can hit it. This needs a Play Mode check.
+
+### Minor
+
+7. **Player death has no recovery.** At 0 HP the player cannot act (`ThirdPersonPlayerController.cs:68-72`), and respawn only happens after falling below Y -20 (`:97-98`, `:320-327`). There is no death or retry flow.
+
+8. **Several tuning values differ from the controller spec.**
+
+| Item | Project | Spec |
+|---|---|---|
+| Turn rate | 720°/s (`MovementTuning.asset:19`) | 900°/s (`player-controller-tuning.md:15`) |
+| Ground stick | -4 m/s (`MovementTuning.cs:42`) | -2 m/s (`player-controller-tuning.md:23`) |
+| Capsule | height 2, radius 0.4 (`Greybox_Arena.unity:1097-1098`) | 1.80 m, 0.35 m (`player-controller-tuning.md:22`) |
+| Step offset | 0.3 (`Greybox_Arena.unity:1100`) | 0.35 m (`player-controller-tuning.md:21`) |
+| Wall-jump height | 2.0 (`MovementTuning.asset:38`) | 2.2 m (`player-controller-tuning.md:121`) |
+| Light / heavy range | 2.1 / 2.4 (`CombatTuning.asset:57-58`) | 2.2 / 2.5 m (`player-controller-tuning.md:180`) |
+| Jump launch | `sqrt(2 * 30 * 2.2)` ≈ 11.49 m/s (`ThirdPersonPlayerController.cs:159`) | 11.579 m/s, rising gravity 30.471 (`player-controller-tuning.md:35`) |
+| Fall respawn | no HP loss (`ThirdPersonPlayerController.cs:320-327`) | lose 10% HP (`player-controller-tuning.md:149`) |
+| Air dash | vertical velocity set to 0 and not restored (`ThirdPersonPlayerController.cs:202-203`) | restore the vertical velocity from before the dash (`player-controller-tuning.md:91`) |
+| Dash exit | planar speed × 0.35 (`ThirdPersonPlayerController.cs:215-216`) | resume pre-dash speed, or 0 with no input (`player-controller-tuning.md:63`) |
+
+9. **Wall-run behavior is simplified.** Downward drift is a constant 1.2 m/s (`MovementTuning.asset:35`) instead of the spec curve (`player-controller-tuning.md:118`). Entry does not check approach angle, minimum speed, or height above the ground (`ThirdPersonPlayerController.cs:220-232`). There is no same-wall or opposite-wall chain limit.
+
+10. **Combat gaps versus the specs.** There is no hit-stop (`docs/unity-setup.md:164`). Attacks do not slow movement. The attack overlap is a sphere, not a 100° front arc (`KatanaCombatController.cs:291`, `player-controller-tuning.md:180`). `heavyHoldThreshold` is stored (`CombatTuning.cs:56`) but unused. Lock-on only snaps camera yaw (`ThirdPersonCameraRig.cs:92-97`) and acquires within 25 m (`ThirdPersonCameraRig.cs:21`) rather than 15 m (`player-controller-tuning.md:293`). The player does not face the lock-on target.
+
+11. **Input is polled in `Update`, and script order is not set.** `GameInputReader` samples presses in `Update` (`GameInputReader.cs:58-73`). All script metas use `executionOrder: 0`. If combat or movement runs before the input reader in a frame, a press is seen one frame late. The windows use `Time.deltaTime`, so they are frame-rate independent in seconds, but a one-frame delay is about 16.7 ms at 60 FPS inside a 100 ms perfect window. The spec prefers event timestamps (`player-controller-tuning.md:684`).
+
+12. **No Input Actions asset.** Bindings are created in code (`GameInputReader.cs:6-9`, `:76-106`). `docs/unity-setup.md:83` says this. Active Input Handling is Input System Package only (`ProjectSettings/ProjectSettings.asset:980`, value 1). There is no rebinding asset. This is acceptable for the prototype, but it is not an actions-asset wiring.
+
+13. **Camera differs from the spec and has no collision.** Pivot height is 1.4 m (`ThirdPersonCameraRig.cs:47`) versus 1.5 m, shoulder offset 0.4 (`:68`) versus 0.35, default pitch 12° (`:29`) versus 15°, and pitch clamp -25° to 55° (`:19-20`) versus -30° to 65° (`player-controller-tuning.md:287-290`). There is no camera collision pull-in. The scene camera has no `CinemachineBrain`; the rig adds one at runtime (`ThirdPersonCameraRig.cs:59-60`).
+
+14. **`packages-lock.json` omits `com.unity.splines`.** Cinemachine 6.7.0 lists `com.unity.splines` 2.8.4 as a dependency (`Packages/packages-lock.json`, cinemachine entry), but splines is not a lock entry. Package Manager will likely add it on first open and rewrite the lock file. `docs/unity-setup.md:50` already warns that the lock file may be rewritten.
+
+15. **Default volume profile contains missing-script entries.** `Assets/_Game/Settings/URP/DefaultVolumeProfile.asset` is the URP default profile (`UniversalRenderPipelineGlobalSettings.asset:452`). It contains `m_Script: {fileID: 0}` entries named `CopyPasteTestComponent2` (`:56-57`), `VolumeComponentSupportedEverywhere` (`:257-258`), `CopyPasteTestComponent3` (`:432-433`), and `VolumeComponentSupportedOnAnySRP` (`:1048-1049`). These look like template leftovers and may log missing-script warnings. The scene uses `SampleSceneProfile` instead (`Greybox_Arena.unity:421`), which has Bloom, Vignette, Tonemapping, and disabled MotionBlur.
+
+16. **Unused template pipeline asset.** `PC_RPAsset` and `PC_Renderer` are committed but not assigned in Graphics or Quality. Graphics uses Medium (`ProjectSettings/GraphicsSettings.asset:40`).
+
+17. **Windows architecture is not written explicitly.** `platformArchitecture` and `scriptingBackend` are empty (`ProjectSettings/ProjectSettings.asset:883-884`), so Unity uses its defaults. There is no Windows build script or export preset. `docs/unity-setup.md:41` and `:168` say a Windows build was not verified.
+
+18. **`.gitkeep` files are imported as assets.** `Assets/_Game/Art/.gitkeep`, `Audio/.gitkeep`, and `Prefabs/.gitkeep` each have a `.meta`. Unity will import them as default assets. Harmless, but they are extra files in the Project window.
+
+19. **Player layer and dummy layer are set, but attack and wall masks ignore layers.** Player is layer 6 (`Greybox_Arena.unity:1005`), dummy is layer 7 (`:1178`), wall is layer 8 (`:561`). `hitMask` is everything (`Greybox_Arena.unity:1161-1163`).
+
+## What checks out
+
+### Folder structure
+
+The Unity project is at the repository root. `Assets/_Game/` contains `Art/Materials`, `Audio`, `Prefabs`, `Scenes`, `Scripts` (Combat, Data, Enemies, Greybox, Input, Player, UI), and `Settings` including `Settings/URP`. `Packages/` and `ProjectSettings/` are present. This matches `docs/unity-setup.md:85-95`.
+
+### Version and packages
+
+- `ProjectSettings/ProjectVersion.txt:1-2`: `6000.7.1f1` (changeset `d6f3d73be958`).
+- `Packages/manifest.json`: URP `17.7.0`, Input System `6.7.0`, Cinemachine `6.7.0`, uGUI `2.7.0`, plus Rider `3.0.40`, Visual Studio `2.0.28`, Collab Proxy `2.13.6`, and the vectorgraphics module. The versions match the 6.7 naming used by the setup doc. They were not resolved by Package Manager here.
+- Lock file sources are `builtin` or `https://packages.unity.com`. No absolute local package paths.
+
+### Render pipeline and quality
+
+| Level | Quality pipeline | Renderer | Notable settings |
+|---|---|---|---|
+| Low | `Low_RPAsset` (`QualitySettings.asset:51`) | `Low_Renderer` (`Low_RPAsset.asset:20`) | render scale 0.85, MSAA off (`m_MSAA: 1`), shadows 1024, 2 cascades, distance 28, soft shadows off, SSAO not in the feature list and inactive |
+| Medium | `Medium_RPAsset` (`QualitySettings.asset:104`) | `Medium_Renderer` | render scale 1, MSAA 2x, shadows 2048, 3 cascades, distance 40, soft shadows on, SSAO active and downsampled |
+| High | `High_RPAsset` (`QualitySettings.asset:157`) | `High_Renderer` | render scale 1, MSAA 4x, shadows 4096, 4 cascades, distance 60, additional-light shadows on, SSAO active at full resolution |
+
+Default Standalone quality is Medium (`QualitySettings.asset:179`, `m_CurrentQuality: 1` at `:7`). Graphics default pipeline is the Medium asset (`GraphicsSettings.asset:40`). These are reasonable starting points for 60 FPS on an RTX 2070, but they have not been measured (`docs/unity-setup.md:141`).
+
+All three quality levels use Forward+ (`m_RenderingMode: 2` on the renderers). vSync is 0 on each level.
+
+### Player settings
+
+- Company `Green Hills`, product `AI Game Jam ARPG` (`ProjectSettings.asset:16-17`).
+- Linear color space (`m_ActiveColorSpace: 1`, `:51`).
+- Active Input Handling: Input System Package (`:980`).
+- Bundle version `0.1.0` (`:162`).
+- Standalone application identifier is still the template value `com.Unity-Technologies.URP-Blank` (`:184`). Minor leftover.
+- Build Settings contains one enabled scene, `Assets/_Game/Scenes/Greybox_Arena.unity`, GUID `afc0e5e10cdf18196693b492bfa36f88` (`EditorBuildSettings.asset:7-10`), matching the scene meta.
+- Asset serialization is Force Text (`EditorSettings.asset:7`, value 2). Version control mode is Visible Meta Files (`VersionControlSettings.asset:6`).
+
+### Meta files and YAML
+
+- Every file and folder under `Assets/` has a `.meta`, and there are no orphan metas.
+- All GUIDs are 32 lowercase hex characters and unique.
+- Scene component lists match the components' `m_GameObject` references. Local `fileID` references resolve. SceneRoots lists all 13 root transforms.
+- Script references in the scene point at the matching script metas, and tuning references point at `CombatTuning.asset` and `MovementTuning.asset`.
+- Material shader GUID `933532a4fcc9baf4fa0491de14d08ed7` is the URP Lit shader used by the template. Package script GUIDs on the camera, light, volume, and URP assets are external to the project, which is expected.
+- `m_ObjectHideFlags` is present on scene and asset objects. `TagManager.asset` has no hide-flags field, which is normal for that type.
+- Tuning assets serialize the same field names as their scripts, and the script GUIDs match.
+
+### Git ignore and LFS
+
+- `.gitignore` ignores `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `Build/`, and `Builds/` at the root and one folder down.
+- No Unity binaries were added under `Assets/`. The only non-text files there are empty `.gitkeep` files.
+- `ProjectSettings/NavMeshAreas.asset` is an LFS pointer because of `*[Nn]av[Mm]esh*.asset` (`.gitattributes:31`). The LFS object is valid YAML. A clone without LFS would see the pointer text.
+- Existing art and audio elsewhere in the repo are LFS pointers, as intended.
+
+### docs/unity-setup.md
+
+The version, package table, first-open steps, input handling, controls, folder layout, and quality table match the project. The doc correctly says the editor never opened the project and Play Mode was not run (`:26-41`). It says Low has no SSAO, Medium has downsampled SSAO, and High has full SSAO (`:137-139`), which matches the renderer assets.
+
+Small mismatches:
+
+- It says the bootstrap rebuilds missing pieces and the scene is the source of truth (`:129`). The scene already contains the floor, wall, platforms, player, dummy, camera rig, HUD, and bootstrap, so the bootstrap mainly rewires tuning.
+- Sprint is documented on Left Ctrl (`:107`, `:114`). The controller spec describes optional sprint while holding Dash, disabled by default (`player-controller-tuning.md:19`). The doc explains the Ctrl choice.
+- Wall-run is listed as working prototype code (`:149`), but detection ignores the wall tag and layer, as noted above.
+
+## Mechanics coverage
+
+| Spec area | In the skeleton |
+|---|---|
+| Run, sprint, acceleration, camera-relative move | Yes, with the value differences above |
+| Jump, coyote, buffer, variable jump | Yes |
+| Dash and one air dash | Yes, but i-frames end at 0.18 s |
+| Wall-run and wall jump | Partial, and detection is too broad |
+| Double jump, grind rails, ledge mantle, slide | Not built (`docs/unity-setup.md:161`) |
+| Light 3-hit combo, heavy, combo buffer | Yes |
+| Parry perfect 0-0.10 s, normal to 0.20 s, guard after, 140° arc, spam shrink | Timings and arc are present (`CombatTuning.asset:21-27`). Tap release cancels the window |
+| White / red telegraphs | Dummy alternates them (`TestDummyEnemy.cs:150-173`) |
+| Posture, stagger, deathblow prompt | Yes for player and dummy |
+| Boss #1 phases, forced break, deathblow-only kill | Not built |
+| Hit-stop, animation, audio | Not built |
+
+Parry values in `Assets/_Game/Settings/CombatTuning.asset`: perfect window 0.10 s (`:21`), normal window end 0.20 s (`:22`), spam window 0.30 s (`:23`), spam shrink 0.30 (`:24`), minimum window 0.08 s (`:25`), recovery 0.60 s (`:26`), arc 140° (`:27`).
+
+## First open
+
+Likely to open. Watch for:
+
+- Package Manager adding `com.unity.splines` and rewriting `packages-lock.json`.
+- Missing-script warnings from the default volume profile.
+- URP asset upgrade prompts if the hand-authored serialized versions differ from what 6000.7.1f1 writes.
+- Import of the `.gitkeep` files.
+
+Then check the Console, open `Assets/_Game/Scenes/Greybox_Arena.unity`, and test Play Mode, including the Major items above.
+
+
+## Re-review 8:54 AM EST, commits 929206d / 14c2a6c / bb73834
+
+Fresh fetch of `origin/claude-mode`. Tip is `bb7383441ac223f9636aa2036af5e1f8c67cafed`, "Add modeler notes for key locations 01, 03, 04", Jan 1, 2027, 8:53 AM EST. Fix commit `929206d` is "Fix QA majors 1-6; update smoke test" (8:47 AM EST). Boss commit `14c2a6c` is "Boss #1 Duelist prototype" (8:48 AM EST). `git diff --stat 14c2a6c origin/claude-mode -- Assets Packages ProjectSettings docs/unity-setup.md docs/qa/smoke-test-first-open.md` is empty, so the Unity project, setup doc, and branch smoke test at the tip match `14c2a6c`.
+
+This is still a static review. Play Mode has never run. The earlier compile check was not repeated. Nothing was committed, pushed, or opened as a pull request.
+
+Boss spec used: `docs/design/boss1-duelist-spec.md`, which matches `docs/design/boss1-duelist-spec.md` at the tip. That spec was updated after `14c2a6c` (GDD v0.5 timing). The local design copy matches the tip.
+
+### Verdict
+
+**No first-open blocker found.** The Splines lock gap and the volume profile's missing-script entries are fixed. The six earlier majors are fixed in code, with no regression found in those paths.
+
+**Boss #1 is a playable-looking prototype, not a spec-complete fight.** It is spawned by the bootstrap, not saved in the scene. Several spec behaviors are missing or wrong, and the test dummy is still in the arena. Play Mode is still required.
+
+### The six earlier majors
+
+1. **Deathblow invulnerability overwritten by movement — fixed.** `PlayerVitals` now stores separate flags (`Assets/_Game/Scripts/Player/PlayerVitals.cs:14-23`, `:41-47`). `IsInvulnerable` is true if any flag is set (`:14`). The deathblow sets and clears only the Deathblow flag (`KatanaCombatController.cs:379`, `:390`, and `CancelCombat` at `:410-411`). Movement calls `SyncInvulnerability` (`ThirdPersonPlayerController.cs:355-358`), which writes only the Dash flag (`:254-257`). `ResetVitals` clears all flags (`PlayerVitals.cs:95`).
+
+2. **Releasing Parry ended the window — fixed.** The window is tracked by `_parryWindowActive` and `_parryElapsed` (`KatanaCombatController.cs:34-36`). `UpdateParry` advances the window until it passes the normal-window end, whether or not Parry is held (`:155-166`). Release only clears guard after the window, and only when the window is no longer active (`:168-173`). A tap can still cover a hit later inside 0.20 s.
+
+3. **Dash i-frames ended at 0.18 s — fixed.** A separate `_dashIFrameTimer` starts at dash start (`ThirdPersonPlayerController.cs:35`, `:203`) and is advanced every update by `TickDashIFrames`, including after dash movement ends (`:71`, `:240-250`). `IsInvulnerable` uses that timer against `dashIFrameStart` and `dashIFrameEnd` (`:18-20`).
+
+4. **Holding Parry during attack startup or active froze the attack — fixed.** The early return is gone. A parry press during startup or active is buffered (`KatanaCombatController.cs:87-91`). `BufferInputs` and `TickAttack` still run (`:99-100`). The buffered parry starts when the attack is idle or in recovery (`:102-106`). Recovery can still be cancelled by a parry press (`:92-97`).
+
+5. **Dummy killed by normal hits, and Boss #1 absent — fixed for the dummy, and the boss now exists.** `TestDummyEnemy.ReceiveAttack` clamps HP at 0 and enters a break instead of shutting down (`TestDummyEnemy.cs:90-101`). `IsAlive` is `!_shutdown` (`:19`). Only `ReceiveDeathblow` shuts the dummy down (`:133-137`). Boss #1 is added in `14c2a6c` and is reviewed below. The boss also dies only by deathblow.
+
+6. **Wall-run used all layers and ignored the wall tag — fixed.** `wallRunMask` is `1 << 8` (`MovementTuning.cs:40`, asset bits 256 at `MovementTuning.asset:40-42`). Tags are `WallRunnable` with fallback `WallRun` (`MovementTuning.cs:41-42`, asset `:43-44`). `TryFindWall` starts the ray outside the capsule, rejects the player, and requires `IsWallRunSurface` plus a mostly vertical normal (`ThirdPersonPlayerController.cs:284-304`). The scene wall is layer 8 and tag `WallRunnable` (`Greybox_Arena.unity:561-563`). Both tags exist in `TagManager.asset`.
+
+No regression found in these six paths. One leftover: the wall-run ray origin is `transform.position + up * 1.0` (`ThirdPersonPlayerController.cs:276`), while the capsule height is 1.8, so the ray starts about 0.1 m above the capsule top. The wall is 6 m tall, so this should still hit `WallRunWall`. Play Mode should confirm it.
+
+Related tuning from `929206d` now matches the earlier mismatch list: turn speed 900, rising gravity 30.471, ground stick 2, capsule 1.8 / 0.35, step offset 0.35, wall-jump height 2.2, light range 2.2, heavy range 2.5, fall respawn 10% HP (`MovementTuning.asset`, `CombatTuning.asset`).
+
+### Boss #1 Duelist
+
+Spawn: `GreyboxArenaBootstrap.Awake` calls `EnsureDuelist` (`GreyboxArenaBootstrap.cs:31`, `:125-153`). It creates a capsule named `Lian_Duelist` at `(0, 0.9, 6)` on layer 7 and adds `DuelistBossController`. There is no boss prefab and no boss object in `Greybox_Arena.unity`. `Assets/_Game/Prefabs/` still has only `.gitkeep`. Data is created at runtime by `DuelistContentFactory`, not from saved assets.
+
+What matches the spec:
+
+- Two segments, 300 HP each, posture max 100 (`DuelistContentFactory.cs:19-21`, `BossData.cs` defaults).
+- Phase 2 starts only from a deathblow on segment 1 (`DuelistBossController.cs:221-239`). HP 0 enters ForcedBroken and does not change phase (`:155-160`, `:545-552`).
+- Forced break has no timeout (`:139-141`). A normal break lasts `postureBreakSeconds` 2.5 s, then resets posture and grants 1.0 s armor (`:133-137`, `:554-559`).
+- Posture regen 6/s after 3 s, halved below 30% HP (`BossData.cs` defaults, `DuelistBossController.cs:561-573`).
+- Three perfect parries stagger for 1.5 s. Armor blocks posture gain and the perfect-parry count (`:177-207`). Guard or hit resets the streak (`PlayerVitals.cs:131-141`, boss `:209-211`).
+- Attack frame data matches the shared attack table: blade combo startups 36/24/48 and phase-2 36/21/45, dash charge 48/18/54, sweep 42/12/45, thrust 42 then 20s and final 48, leap 54/8/66 (`DuelistContentFactory.cs:84-160`). Damage and boss posture values match, including final thrust 24 normal / 36 perfect.
+- AI ranges, weights, and cooldowns match the proposed table (`:58-65`). The same move is not chosen a third time if another move is valid (`DuelistBossController.cs:300-345`).
+- White and red telegraphs tint the capsule and drive the HUD text (`:507-515`, `CombatHud.cs`).
+- Deathblow ranges: normal break uses `deathblowRange` 2.2 m; forced break uses 6.0 m (`KatanaCombatController.cs:345-356`).
+- Timers use `Time.deltaTime` and frame counts divided by 60, so they are frame-rate independent in the same way as the player code.
+- New scripts have `.meta` files with valid unique GUIDs. Across `Assets/`, no missing `.meta` and no duplicate GUID. No new binary under `Assets/`. LFS is still only `ProjectSettings/NavMeshAreas.asset`.
+
+Remaining boss problems:
+
+**Major**
+
+1. **The test dummy is still spawned in the boss arena.** The dummy is in the scene at `(0, 1, 2)`, between the player at `(0, 0.9, -4)` and Lian at `(0, 0.9, 6)`. It still attacks. Lock-on and deathblow targeting consider both the dummy and the boss (`ThirdPersonCameraRig.cs`, `KatanaCombatController.cs:350-356`). The first Play Mode boss test can hit, lock, or deathblow the dummy instead of Lian.
+
+2. **Dash charge is cleared by a very small hop.** The spec says a player whose feet are above 1.0 m clears the charge. The player transform is the capsule center (`m_Center` is 0, height 1.8, spawn y 0.9), so feet are `position.y - 0.9`. The charge check skips the hit when `player.position.y > 1.0f` (`DuelistBossController.cs:464-468`), which is feet above about 0.1 m. The charge also ignores its 1.8 m width and uses a 1.6 m distance from the boss center (`:468`).
+
+3. **Player death still has no retry, and the boss is not reset.** At 0 HP the player cannot act (`ThirdPersonPlayerController.cs:74-78`). Only falling below the respawn height moves the player (`:103-104`, `:384-396`). The spec resets the boss to Phase 1, both segments, and posture 0 on retry (`boss1-duelist-spec.md` §7.4). This was a minor in the skeleton review. It now blocks a boss retry.
+
+**Minor / prototype gaps**
+
+- Intro is 1.0 s (`DuelistBossController.cs:247-248`), not the 5.33 s first intro.
+- Phase transition uses the default `phaseTransitionSeconds` 2.0. The factory does not set it. The spec measures 2.67 s from the start of the non-final deathblow, so the transition after the 0.90 s deathblow is about 1.65–1.77 s. The player is not made invulnerable during the transition.
+- `ReceiveDeathblow` runs at the end of the 0.90 s (`KatanaCombatController.cs:383-388`). The spec says the segment is removed at 0.40 s by `OnDeathblowImpact`.
+- No perfect-parry recoil, no tracking lock before the active frames (`FacePlayer` runs through the move, `DuelistBossController.cs:389`), no Phase 2 link after blade combo 3, no anti-turtle, no strafe, and the first attack is not forced to Blade combo.
+- Thrusts are narrow arcs (20°), not lines. Sweep and leap add 1.0 m to the height check and compare the capsule center (`:457-462`). A full jump still clears the sweep and does not clearly clear the leap, but the thresholds are approximate.
+- Cooldown starts when the move is chosen, not when it ends.
+- Boss movement writes `transform.position` and does not stop at arena bounds. The boss capsule collider stays, so the player can collide with it.
+- No defeat rewards, exit, or shutdown sequence beyond a tint and banter string.
+- Arena is the 40 m greybox floor, not the 24 m circular boss platform.
+
+### First-open risks
+
+- **Splines lock entry: fixed.** `Packages/packages-lock.json` now contains `com.unity.splines` 2.9.2, `com.unity.mathematics` 1.4.0, and `com.unity.settings-manager` 2.1.2. Cinemachine 6.7.0 depends on splines 2.9.2.
+- **Volume profile missing scripts: fixed.** `929206d` removed the `m_Script: {fileID: 0}` test components from `DefaultVolumeProfile.asset`. The profile's component list has no missing references. `ProjectSettings/ProjectAuditorSettings.asset:12` still has `m_Script: {fileID: 0}`, which is an editor settings object, not a scene script.
+- **Reserialization: still possible.** The project has never been opened, so Unity may still rewrite hand-authored assets or the lock file. That is a record-and-review item, not a known blocker.
+- Scene script GUIDs for the gameplay scripts resolve to local `.meta` files. The other scene script GUIDs are package scripts, as in the first review.
+
+### Smoke test on the branch
+
+`docs/qa/smoke-test-first-open.md` on `claude-mode` is **not clear enough for Peter to follow alone on CachyOS**. It still names commit `1a23b88`. It still says the lock file is missing Splines, the volume profile has missing scripts, releasing Parry ends the window, holding Parry freezes the attack, the dummy can be killed by normal hits, Boss #1 is not in the scene, and wall-run uses all layers. It says to install Unity Hub only as "In Unity Hub", with no Arch install. It says "Windows Build Support" and does not say Mono, and it does not tell Peter to check the scripting backend.
+
+Corrected draft: `docs/qa/smoke-test-first-open.md`.
+
+### Remaining blockers
+
+None for opening the project, from the static files. Play Mode is still unrun, so this is not a pass.
+
+### Remaining majors
+
+1. Dummy still in the arena, interfering with the Boss #1 test.
+2. Dash charge avoided when the player's center is above 1.0 m, not when the feet are above 1.0 m.
+3. Player death has no retry, and the boss encounter is not reset.
+
+
+## Re-review 3 9:00 AM EST, d5aee08
+
+Static, read-only review of `d5aee08`, including the fixes in `c0f866d`. Play Mode was not run. Nothing was committed, pushed, or opened as a pull request. The branch tip at the final fetch was `b69935a` (9:00 AM EST). Since `d5aee08`, the only gameplay script change is in `70378c0`, which adds squad pads south of the boss platform. That change does not fix any issue below. Line numbers refer to `d5aee08`; script paths are under `Assets/_Game/Scripts/`.
+
+### Verification
+
+1. **Disabled test objects: verified.** `Assets/_Game/Scenes/Greybox_Arena.unity` saves `m_IsActive: 0` for WallRunWall (`:567`), Platform_A (`:677`), Platform_B (`:787`), Platform_C (`:897`), and TestDummy (`:1184`). `Greybox/GreyboxArenaBootstrap.cs` disables all dummies, including inactive ones, on every Play start (`:31`, `:107-111`). It also disables an active WallRunWall or platform (`:72-75`, `:100-105`); `GameObject.Find` does not return inactive objects, so already disabled ones stay disabled.
+   - Lock-on skips a dummy that is not active and enabled (`Player/ThirdPersonCameraRig.cs:131-134`). Deathblow does the same (`Player/KatanaCombatController.cs:381-384`). `FindObjectsByType` also excludes inactive objects by default. This is not an unconditional exclusion: a dummy re-enabled during Play Mode becomes targetable again.
+   - **Wall-run smoke check:** yes, the old check cannot pass in the default setup, because the only wall-run surface is disabled. The perimeter walls are on the default layer and are untagged, so they do not start a wall-run. The revised smoke test enables the objects during Play Mode. Enabling TestDummy before Play would not work.
+   - TestDummy is at `(0, 1, 2)` (`Greybox_Arena.unity:1195`), and Lian now starts at `(0, 0.9, 2)` (`GreyboxArenaBootstrap.cs:185`), so they overlap if the dummy is re-enabled. Platform_B is at `(−6, 2.75, 11)`, 12.53 m from the center, outside the 12 m radius.
+
+2. **Dash charge: height and width verified; new forward-range regression.** Feet height is the transform Y plus the controller center minus half its height (`Bosses/DuelistBossController.cs:769-776`). The charge does not hit when feet are ≥ 1.0 m (`:617-619`). Lateral distance must be within half of the 1.8 m width (`:620-628`; `Assets/_Game/Resources/Boss/DuelistArchetype.asset:89-91`). However, the new check only rejects a player more than 0.4 m behind the boss or more than `hit.range` ahead (`:628`). The range is 10 m. The charge selects players 4–10 m away, so a grounded player in the lane takes the hit on the first active step, when the boss has moved only about 0.56 m. The previous code required the player to be within 1.6 m of the boss.
+
+3. **Death and retry: main flow verified; player reset incomplete.** The scene player starts at `(0, 0.9, −6)` (`Greybox_Arena.unity:1022`), and the controller stores that position in Awake (`Player/ThirdPersonPlayerController.cs:57`). When HP is 0, the next controller Update retries (`:74-78`). A fatal fall also retries (`:390-397`). `RetryAfterDeath` moves the player, resets vitals, and calls the boss retry (`:403-413`).
+   - **During a boss attack:** yes. If the boss's attack kills the player, the player respawns on the next movement update. The boss retry discards the current move and telegraph (`DuelistBossController.cs:377-412`). An already dead player ignores further attacks (`Player/PlayerVitals.cs:112-113`).
+   - **During a deathblow:** not from a normal attack, because the player has Deathblow invulnerability (`KatanaCombatController.cs:411-417`). Fall damage ignores invulnerability (`PlayerVitals.cs:147-150`), and fall respawn is only checked on the normal movement path (`ThirdPersonPlayerController.cs:109-110`). A fatal fall during a deathblow could therefore reset the boss while the player's deathblow continues. This is unlikely with the perimeter walls present.
+   - **Boss state:** `RetryEncounter` and `ResetEncounter` restore position, Phase 1, segment 1, full HP, zero posture and perfect-parry count, zero armor, intro state, no active move, deathblow flags, cooldowns, repeated-move tracking, and no telegraph (`DuelistBossController.cs:379-412`). Left uncleared are `_timeSincePostureGain`, `_hitPhase`, `_hitPlayerThisSwing`, `_neutralTimer`, `_chargeDir`, `_rng`, and rotation. These are minor: `FinishIntro` enters idle and resets the neutral timer (`:171-175`, `:673-680`), and `StartMove` resets the hit phase and hit flag (`:514-524`). A continuous RNG is not a functional error.
+   - **Player state:** HP, posture, Focus, stagger, and all invulnerability flags reset (`PlayerVitals.cs:94-101`). Position, velocity, dash i-frame timer, and dashing reset (`ThirdPersonPlayerController.cs:415-422`). Retry never calls the combat controller. Combat is cancelled only if `KatanaCombatController.TickCombat` sees the player dead (`KatanaCombatController.cs:92-96`). If the movement controller restores HP first, or no combat step runs before then, the old attack and parry buffer survive. `CancelCombat` also leaves queued light and heavy attacks and doesn't immediately clear `_vitals.IsGuarding` (`:483-493`). Lock-on is never cleared on retry (`ThirdPersonCameraRig.cs:116-155`). The arena spec says retry resets the camera (`docs/design/boss1-duelist-spec.md:364`). Cooldown, air-dash charges, and wall-run state are also not explicitly reset.
+   - **Respawn point:** yes, `(0, 0.9, −6)` is 6 m from the center of the platform, 6 m inside the 12 m edge. It is 8 m from Lian's start at `(0, 0.9, 2)`. The collider problem below still applies there.
+   - **Intro:** normal first intro is 16/3 s (5.33 s); retry is 8/3 s (2.67 s) (`DuelistBossController.cs:136-149`). Retry can be skipped by any keyboard key after 0.5 s (`:146-147`, `:165-169`). There is **no mismatch**: `docs/design/boss1-duelist-spec.md:295` specifies 5.33 s for the first encounter, and `:301-302` specifies 2.67 s for retry. `docs/GDD.md:670-672` says the same. The previous prototype's 1 s intro has been replaced for both cases.
+
+4. **Arena: geometry verified; collider is a blocker.** The bootstrap disables ArenaFloor and creates a cylinder, BossPlatform, at `(0, −0.5, 0)` with scale `(24, 0.5, 24)` (`GreyboxArenaBootstrap.cs:57-70`). Visually this is 24 m across with its top at Y 0. It creates 16 cubes centered on a 12 m radius, each `(5.2, 4, 0.4)` at Y 2, and disables their renderers while keeping their colliders (`:79-98`).
+   - **Unity cylinder primitives use a CapsuleCollider.** Nothing replaces it. With the cylinder's default radius 0.5 and the 24× horizontal scale, the capsule radius becomes 12 m, producing approximately a sphere centered at Y −0.5. Its top is about Y 11.5 at the center. The player starts inside it. Sources: [Unity primitive objects](https://docs.unity.com/en-us/engine/6000.6/manual/working-with-gameobjects/gameobject-fundamentals/primitive-objects) and [capsule scaling discussion](https://discussions.unity.com/t/how-is-the-world-space-radius-of-a-sphere-collider-capsule-collider-calculated/858708). This still exists at `b69935a`. Fix: remove the CapsuleCollider and add a MeshCollider using the cylinder mesh.
+   - **Camera and lock-on:** the invisible walls do not block either in the current code. The camera rig has no collision casts, and Cinemachine Third Person Follow is created without configuring obstacle avoidance (`ThirdPersonCameraRig.cs:73-78`), so the camera can pass through the walls. Lock-on depends only on distance and target state (`:88-93`, `:132-154`).
+   - The walls block the player's CharacterController, but Lian moves by writing `transform.position` (`DuelistBossController.cs:436`, `:565`, `:567`). A 10 m charge toward a player near the edge can carry her through the perimeter.
+
+5. **Phase-transition i-frames: verified.** The deathblow sets its own invulnerability at start (`KatanaCombatController.cs:416`). At the end of the deathblow, `EndDeathblowLock` switches to PhaseTransition and immediately sets the player's transition invulnerability (`DuelistBossController.cs:364-374`, `:179-188`), before the player clears the Deathblow flag (`KatanaCombatController.cs:452-453`). No gap remains. The transition flag clears when Phase 2 starts, 8/3 s after the deathblow began (`DuelistBossController.cs:152-160`).
+
+### Remaining flags, ranked
+
+1. **Blocker — Play Mode:** the circular platform's CapsuleCollider is not a flat 24 m floor.
+2. **Major:** dash charge can hit up to 10 m ahead on its first active step.
+3. **Major:** Lian can move through the invisible perimeter during a charge.
+4. **Major:** combat input is discarded on frames with no combat step. `KatanaCombatController.Update` clears its input latches after the loop even when `CombatClock.StepsThisFrame` is 0 (`:64-83`; `Combat/CombatClock.cs:29-44`). Above 60 FPS, some attack, parry, and deathblow presses will be lost. This came in with `0a9036d`, before `c0f866d`, and remains at `d5aee08`.
+5. **Minor:** retry does not reliably clear player combat state or lock-on.
+6. **Minor:** retry invulnerability has a short gap. `RetryAfterDeath` sets and clears the Respawn flag synchronously (`ThirdPersonPlayerController.cs:405-412`), and the Intro flag is set only when the boss next updates (`DuelistBossController.cs:138-144`). The boss itself is reset to intro, so this mainly matters if TestDummy is enabled.
+7. **Minor:** the default wall-run and dummy tests need the test objects enabled manually; the re-enabled dummy overlaps Lian, and Platform_B lies mostly outside the arena.
+8. **Minor:** the Combat Clock discards accumulated time when it reaches four steps in a frame (`CombatClock.cs:40-42`), so combat can slow relative to movement below about 15 FPS.
+
+### Smoke test
+
+Revised `docs/qa/smoke-test-first-open.md` from the committed `d5aee08` version. Kept the CachyOS installation section unchanged. Replaced the default movement and dummy checks with the 24 m arena, invisible walls, boss combat, dash-charge jump tests, phase-transition invulnerability, and death-and-retry checks. Added optional instructions for enabling **TestDummy**, **WallRunWall**, **Platform_A**, **Platform_B**, and **Platform_C** during Play Mode. Added no jam-rule claims.
+
+
+## Re-review 4 9:07 AM EST, 3dc1dc8
+
+Static, read-only review of `3dc1dc86a14ff7ea993350052f5b969b7fb046e2`. Play Mode was not run, and nothing was committed or pushed. A later fetch showed tip `9feea64`. Since `3dc1dc8`, the branch added and wired SFX set 4 (`cb5cb94`, `81a0016`), recolored some concept art (`7b10b03`), and cleaned up documentation (`9feea64`). Those later changes were not fully reviewed. The arena, combat, retry, and committed smoke test are unchanged there. Script paths below are under `Assets/_Game/Scripts/`.
+
+### Verdict
+
+**READY for Peter's first open and Play Mode smoke test on CachyOS.** No static blocker remains for opening the project or running the first Play Mode session. This is not a release verdict. The boss-only test requires disabling TestDummy and Platform_B manually during Play Mode, and Peter should use the corrected local smoke test. He also needs a signed-in, licensed Unity editor.
+
+### Fix verification
+
+- **Mesh collider, `534c295`: verified.** `Greybox/GreyboxArenaBootstrap.cs:71-81` destroys the cylinder's CapsuleCollider, adds a MeshCollider, assigns `MeshFilter.sharedMesh`, and sets `convex = false`. A non-convex MeshCollider without a Rigidbody is appropriate for a static floor. The cylinder is centered at Y −0.5 with Y scale 0.5; the unit cylinder is 2 units tall, so its top is Y 0 (`:69-70`). The player starts and respawns at `(0, 0.9, −6)` (`Assets/_Game/Scenes/Greybox_Arena.unity:1022`), with controller height 1.8 and center 0 (`Assets/_Game/Scenes/Greybox_Arena.unity:1097-1103`), so the feet are at Y 0. `Destroy` takes effect at the end of the frame, so the old capsule can remain briefly during the first frame; this is unlikely to matter.
+- **Charge, `b223e69`: verified.** The hit test only accepts a player from 0.4 m behind Lian to 1.6 m ahead, within the 1.8 m lane width (`Bosses/DuelistBossController.cs:628-634`). Lian moves 10 m / 18 steps ≈ 0.56 m per combat step before testing the hit (`:567-572`), which is less than the 2.0 m total depth of the hitbox, so she should not skip over a stationary player.
+- **Wall clamp, `e5e5781`: verified.** Approach, charge, and forward steps all use `MoveBoss` (`DuelistBossController.cs:439`, `:568`, `:570`). It projects any position beyond radius 11.4 m back onto that circle (`:775-787`). The clamp does not affect the player. It does not lock Lian into a state: any inward movement works immediately, and the attack timer continues while she is against the edge. The inner face of each wall is 11.8 m from the center, and Lian's capsule radius is 0.5 m, so at the middle of a wall segment she can overlap it by about 0.1 m. That is a small visual overlap, not a trap.
+- **Input latch, `3a1c16b`: partially verified.** If no combat step runs, Update returns and keeps the latched input (`Player/KatanaCombatController.cs:77-87`). Parry is cleared after the first normal combat step (`:141`), and Deathblow is cleared when it starts (`:115`). Light and heavy latches, however, stay set for every combat step in the frame and are cleared only after the loop (`:84-87`). Each step queues the attack again (`:236-260`). A simple simulation of that logic showed that one light click from idle produces one attack with 1–3 steps, but with 4 steps (about 15 FPS or lower) it queues a second light attack. The fix therefore stops double-firing for parry but does not fully prevent it for attacks.
+- **Retry, `f7d6715`: verified.** Retry resets combat, queued attacks, input latches, parry state, and the deathblow prompt (`Player/KatanaCombatController.cs:488-513`), and clears lock-on and shake, and resets the camera (`Player/ThirdPersonCameraRig.cs:34-44`; calls at `Player/ThirdPersonPlayerController.cs:407-420`). It now sets a 1 s Respawn invulnerability timer (`ThirdPersonPlayerController.cs:411-413`), which clears only the Respawn flag (`:422-429`). `ResetVitals` clears all previous flags first (`Player/PlayerVitals.cs:94-102`). Intro invulnerability lasts 2.67 s, or ends sooner if the retry intro is skipped, and is independent. Repeating a retry resets the timer rather than adding time. If the player falls during the 1 s window, the existing timer simply continues; fall damage itself ignores invulnerability. No bad stacking found. This also removes the earlier gap before the boss sets the Intro flag.
+- **Dummy and Platform_B, `022255e`: moved, but regression.** Both objects were moved, but Play start now **enables both**. TestDummy is enabled at `(−7, 1, −8)` (`GreyboxArenaBootstrap.cs:119-142`), and Platform_B is enabled at `(−6, 2.75, 8)` (`:144-160`). Both are saved disabled in the scene. This reverses the earlier fix that kept the dummy out of the boss fight. From the player start, the dummy is about 7.3 m away and Lian is 8 m away, so the first lock-on selects the dummy. Platform_B is 3.5 × 3.5 m; its outer corner is about 12.45 m from the center, still slightly outside the 12 m edge, although the player can walk beneath it because its underside is at Y 2.5.
+
+### Set 3 audio and metadata
+
+Set 3 is **SFX set 3**, 33 procedural placeholder sound effects added in `f7bb051` under `Assets/_Game/Audio/sfx/2027-01-01-set3/`. Its README says they are 48 kHz, 24-bit PCM, mono WAV files, with no third-party samples or voices. It is different from the S3 squad pad.
+
+- `GreyboxArenaBootstrap.cs:27` creates PrototypeAudio, which loads `Assets/_Game/Resources/Audio/AudioClipBank.asset` through `Resources.Load` (`Audio/PrototypeAudio.cs:21-36`).
+- All 24 clip references in the bank resolve to existing WAV files with the Unity audio fileID 8300000, and its script resolves to `Audio/AudioClipBank.cs` (`AudioClipBank.asset:12-44`). Six clips come from earlier sound sets and 18 from set 3. The other 15 set 3 clips are stored but not referenced by the bank, so they are not explicitly played by this hookup. They also should not enter the build unless another included asset references them.
+- Hooks: contact sounds use ParryResolver; deathblow impact, deathblow start, and respawn use static events; telegraphs are polled in Update (`PrototypeAudio.cs:38-70`, `:72-131`). Subscriptions are removed in OnDisable (`:51-57`). Main Camera has an AudioListener (`Greybox_Arena.unity:196`).
+- LFS: all 33 set 3 WAVs are LFS pointers with `filter=lfs`, totaling 3.71 MiB. All other new binaries since `d5aee08`, including concept art outside `Assets/`, are also LFS pointers. A scan of the whole `3dc1dc8` tree found no raw binary files and no mismatch between LFS attributes and pointer files. I could not download the LFS objects in this environment, so remote availability of the object contents was not verified.
+- Import settings for all 33 clips are identical: Decompress On Load (loadType 0), preserve sample rate, Vorbis (compressionFormat 1), quality 1, preload enabled, no platform overrides. This is acceptable for short effects and should not break the build. Quality 1 is the maximum Vorbis quality and increases build size somewhat. The same settings are used for the five ambience loops, whose source files are about 11.5–13.8 MB each; if ambience is wired in later, those would be better as Compressed In Memory or Streaming.
+- **Metadata verified:** `Assets/` has exactly 174 `.meta` files, all with unique, valid 32-character GUIDs. Every asset and folder under `Assets/` has a `.meta`, and no `.meta` is orphaned.
+
+### Remaining issues
+
+**Blockers:** none found statically.
+
+**Major:**
+1. `022255e` re-enables TestDummy and Platform_B on Play, putting the dummy back into the boss arena.
+2. The committed smoke test at `3dc1dc8` describes the old setup. Corrected copy: `docs/qa/smoke-test-first-open.md`.
+
+**Minor:**
+1. One light attack can queue a second attack on a frame with four combat steps.
+2. Telegraph sounds play only when the telegraph kind changes (`PrototypeAudio.cs:114-121`). The received `hitId` is not stored. Consecutive white hits in Blade combo and Thrust flurry go directly from one active hit to the next white startup (`DuelistBossController.cs:575-582`), so later hits, including the delayed cuts, may have no telegraph sound.
+3. The final deathblow sound is not used. `KatanaCombatController.cs:476-477` checks `!boss.IsAlive` at impact, but the boss only sets pending shutdown then (`DuelistBossController.cs:351`) and shuts down when the deathblow ends. The standard deathblow clip plays for both.
+4. All sounds share one AudioSource, and each play changes its pitch (`PrototypeAudio.cs:150-155`), which changes the pitch of sounds already playing.
+5. Retry does not clear `PlayerVitals.IsGuarding` directly; the combat controller's next parry update does.
+6. Lian slightly overlaps the perimeter wall at the clamp limit, and Platform_B extends slightly past the arena edge.
+7. `docs/unity-setup.md:129` still says the test dummy and greybox platforms start disabled.
+8. First-open reserialization remains possible because the Unity Editor has not opened this project. The Splines entry in the package lock file is expected: Cinemachine depends on it.
+
+### Smoke test
+
+The committed smoke test at `3dc1dc8` is labeled for `771be23`. It still says TestDummy and Platform_B stay disabled, describes the old capsule collider, and lists old charge and retry behavior. Wrote a corrected copy to `docs/qa/smoke-test-first-open.md`, keeping the CachyOS install steps and adding audio checks.
+
+
+## Re-review 5 9:13 AM EST, 60d518a
+
+Quick static, read-only review of `60d518a488d9c40a297c82bac64d2af0a87a308f`. A later fetch showed `26d091c`, which adds the nine missing infiltrator `.meta` files and one comment. Nothing was committed or pushed, and Play Mode was not run. Script paths are under `Assets/_Game/Scripts/`.
+
+**Verdict: still READY** for Peter's first open and the default Play Mode smoke test on CachyOS. The committed smoke test is **not final**.
+
+- **Blockers:** none.
+- **Major:**
+  1. TestDummy fires an attack-start event on every idle combat step because the new statements lack braces (`Enemies/TestDummyEnemy.cs:208-214`). This only occurs when the dummy is enabled, but it would flood the audio pool with telegraph sounds.
+  2. The smoke test committed in `51879d1` and `c292c3d`, and relabeled in `60d518a`, still describes the previous scene in several places.
+- **Minor:** final deathblow sound still unchanged; Lian still overlaps the perimeter wall slightly; player-hit events always report `Hit`; boss and Lancer/dummy swings have no whoosh; new infiltrator assets lacked `.meta` files at `60d518a` (fixed in `26d091c`); the two new long ambience loops use Decompress On Load.
+
+### Movement test mode and previous minors
+
+`Greybox/GreyboxArenaBootstrap.cs:23` declares `movementTestMode = false`. The scene does not override it, so Unity uses that default. At Play start, the default disables every TestDummy and the wall and three platforms (`:33-36`, `:88-100`, `:131-147`). Turning it on enables all five (`:33-34`, `:88-93`). The previous major regression is fixed. The same commit also moves Lian's initial position to `(0, 0.9, 0)` (`:262`), and `b69fd58` moves her retry position to match (`Bosses/DuelistBossController.cs:389`).
+
+Not all of the following fixes are in `f1e1a75`; several landed in `b69fd58`. Numbers follow Re-review 4:
+
+1. **Input latch: fixed** (`b69fd58`). All four latches clear after the first combat step (`Player/KatanaCombatController.cs:81-89`). If no step runs, Update still returns early and preserves them (`:78-79`).
+2. **Repeated white telegraphs: fixed** (`b69fd58`). Each start event plays a telegraph sound (`Audio/PrototypeAudio.cs:148-171`), including follow-up boss hits (`DuelistBossController.cs:587-595`). The old polling method remains at `PrototypeAudio.cs:216` but is no longer called.
+3. **Final deathblow sound: not fixed.** A boss shutdown clip was added and the audio handler selects it when `isFinal` is true (`PrototypeAudio.cs:193-201`). The caller still sets `isFinal` from `!boss.IsAlive` at impact (`Player/KatanaCombatController.cs:479`), while the boss only records pending shutdown then and shuts down later (`DuelistBossController.cs:351-362`). Both deathblows still play the standard impact sound.
+4. **Shared pitch: fixed**, with the combat audio now using eight pooled sources and preferring an idle source (`PrototypeAudio.cs:317-344`). If all eight are busy, it replaces one. This fix is also in `b69fd58`.
+5. **Guard state on retry: fixed** (`b69fd58`). Both combat and vitals guard flags clear immediately (`KatanaCombatController.cs:493-496`).
+6. **Arena edge: partially fixed.** Platform_B moved to `(−4, 2.75, 5)` (`GreyboxArenaBootstrap.cs:189`); its outer corner is now about 8.9 m from the center. Lian's clamp is still 11.4 m (`DuelistBossController.cs:792`), so her 0.5 m capsule can still overlap the inner wall face at 11.8 m by about 0.1 m.
+7. **Unity setup doc: fixed** (`f1e1a75`, `docs/unity-setup.md:129-131`).
+8. **First-open reserialization:** unchanged, as expected. Unity still has not opened the project; this is an observation for the first open, not a code defect.
+
+### GDD v0.5.3 events, `b69fd58`
+
+Checked against `docs/GDD.md:10`, `:341`, and `:1110-1111`, and `docs/design/sector1-encounters-spec.md:346-348`. `docs/GDD.md` is identical to the repo GDD; the corresponding event table in `docs/design/sector1-encounters-spec.md:346-348` is the same.
+
+- `Combat/CombatEvents.cs:18-40` defines the three specified events and allocates unique attack IDs. Events pass a GameObject as the enemy or target identifier.
+- The boss emits start and active events at startup and on entering the active phase (`DuelistBossController.cs:535-544`, `:564-568`, `:590-595`). Squad robots do the same (`Enemies/SquadRobot.cs:331`, `:383-389`). The GDD calls startup frame 0 the same frame the enemy enters its Attack state; in this code, startup is the separate Telegraph state, and the events correctly fire at the start of that telegraph.
+- TestDummy's active event is in the right place (`TestDummyEnemy.cs:184-188`). Its start event is not: only `_telegraphTimer = ...` on line 209 belongs to the `if`, so lines 210-214 run on every waiting combat step, up to 60 times per second.
+- Audio turns start events into telegraph sounds (`PrototypeAudio.cs:148-171`). Active events play sounds only for Striker and Gunner (`:173-191`); Lian, Lancer, and the dummy emit the event but have no swing sound.
+- Player attacks raise `OnPlayerAttackResolved` with always `Hit` and a new ID for each hit (`KatanaCombatController.cs:373-374`). They also raise it if the target ignores the attack, for example an invulnerable Lian (`DuelistBossController.cs:258-262`), and they do not report `Armored`. The audio handler only handles `Blocked` (`PrototypeAudio.cs:141-146`), so there is no clean-hit or armor sound there.
+- Guard now uses `playerGuard`, matching the GDD naming (`PrototypeAudio.cs:118-121`). `enemyBlock` is intentionally empty; the GDD says no Sector 1 enemy blocks yet. Audio subscribes and unsubscribes symmetrically (`PrototypeAudio.cs:59-84`).
+
+### Lock-on from SectorData, `bf55940`
+
+`Assets/_Game/Resources/Boss/Sector1.asset:24` sets `lockOnReleaseDistance: 25`, and its script GUID (`:12`) matches `Data/SectorData.cs.meta`. It is not serialized into the scene boss, because the boss is spawned at runtime. The bootstrap assigns it on both paths through `Configure` (`GreyboxArenaBootstrap.cs:246-272`), loading it from Resources and falling back to `DuelistContentFactory` if absent (`:313-317`). An unconfigured boss also gets the fallback in Awake (`DuelistBossController.cs:103-104`). If `sector` is still null, the release distance returns 25 m (`:31`). Even if `Configure` receives null, releasing lock-on by distance still uses that fallback.
+
+Camera selection still finds active Lian enemies and considers only active, enabled, living dummies (`Player/ThirdPersonCameraRig.cs:145-178`). With the mode off, the dummy is disabled, and Lian is 6 m from the player, so lock-on selects Lian. Boss release distance now comes from SectorData; other targets use the camera's existing 25 m (`:113-143`). The value matches `docs/GDD.md:251`. Lock-on still does not select squad robots; that predates this change.
+
+### SFX set 4, `cb5cb94`, and metadata
+
+- Set 4 contains 21 procedural mono WAV files described as 48 kHz, 24-bit PCM, totaling 1.86 MiB. All **21 of 21** are referenced by `Assets/_Game/Resources/Audio/AudioClipBank.asset:47-72` with fileID 8300000. None is unused. Every one of the bank's 46 clip references resolves to an existing WAV, and its script reference resolves. The playback code uses all of the set 4 fields.
+- All 21 are LFS pointers with `filter=lfs`. Across the whole `60d518a` tree, no binary file lacks LFS coverage and no LFS attribute mismatches its stored file. Remote LFS object contents were not downloaded.
+- All 21 use Decompress On Load, Preserve Sample Rate, Vorbis at quality 1, preload on, and no background loading. This is suitable for these short clips, the longest being the 3 s cloak loop. Maximum Vorbis quality adds some size.
+- At `60d518a`, `Assets/` has **202** `.meta` files, and all GUIDs, including the pre-existing root `Assets.meta`, are unique and valid. No `.meta` under `Assets/` is orphaned. The root `Assets.meta` is an unnecessary leftover from `1a23b88`; Unity does not need a `.meta` for the Assets folder itself.
+- Nine missing `.meta` files at `60d518a`: the folders `Assets/_Game/Art/Characters/`, `Characters/Placeholders/`, and `Placeholders/RobotInfiltrator/`, plus the README, three FBX files, GLB, and texture in that last folder. The folder README said to let Unity generate them. The set 4 files and `CombatEvents.cs` all have `.meta` files. `26d091c` added all nine, and at that commit there are 211 `.meta` files under `Assets/`, all unique, with none missing or orphaned there. The infiltrator is not yet used by the scene (`SquadDirector.cs:165` at `26d091c`).
+- The new 28 s Cradle Chamber and 19 s plinth ambience loops from `a10cf1e` are stored in LFS and use Decompress On Load at quality 1. They are not in the audio bank. Use streaming or compressed-in-memory loading if they are added to the game.
+
+### Smoke test
+
+**Not final.** The committed file keeps all CachyOS install steps and says to leave `movementTestMode` off, including lines 128 and 172. It contains no jam-rule claims. However, it still expects TestDummy and Platform_B to appear at Play start (lines 116, 141-143, 237), places Lian at the old position (130, 223), expects every audio-bank field to contain clips (210), and describes the old audio behavior (212). The negative metadata claim at line 72 was also wrong for `60d518a`.
+
+Corrected copy: `docs/qa/smoke-test-first-open.md`, also reflecting the metadata fix in `26d091c`. Exact diff from the committed file:
+
+```diff
+--- a/docs/qa/smoke-test-first-open.md
++++ b/docs/qa/smoke-test-first-open.md
+@@ -3 +3 @@
+-> Draft for Peter on CachyOS (Arch Linux). Started from the committed `docs/qa/smoke-test-first-open.md` on `claude-mode` at `c292c3d`. Updated to match the game at `c292c3d`. This draft is not committed.
++> For Peter on CachyOS (Arch Linux). Corrected locally from the committed `docs/qa/smoke-test-first-open.md` on `claude-mode` to match the game at `26d091c`. This corrected copy is not committed.
+@@ -7 +7 @@
+-- Branch and commit: `claude-mode` @ `c292c3d` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
++- Branch and commit: `claude-mode` @ `26d091c` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
+@@ -72 +72 @@
+-- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file has a corresponding asset. At `c292c3d` the static check found no missing or duplicate `.meta` files.
++- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file under `Assets/` has a corresponding asset. At `26d091c`, all 211 `.meta` files under `Assets/` have unique GUIDs, with no missing or orphaned `.meta` files there.
+@@ -116 +116,2 @@
+-- [ ] Lian, the new circular floor, and the perimeter walls are **not** saved in the scene. **GreyboxArenaBootstrap** creates them when Play starts and disables the old **ArenaFloor**. When Play starts, it also **enables and moves TestDummy** to `(−7, 1, −8)` and **enables and moves Platform_B** to `(−6, 2.75, 8)`. It creates **PrototypeAudio** and three squad pads south of the boss platform, around Z −32.
++- [ ] Select **GreyboxArenaBootstrap**. In its **Greybox Arena Bootstrap** component, leave **Movement Test Mode** (`movementTestMode`) **unticked** for the default boss test. Its default is off. The bootstrap reads it only when Play starts.
++- [ ] Lian, the new circular floor, and the perimeter walls are **not** saved in the scene. **GreyboxArenaBootstrap** creates them when Play starts and disables the old **ArenaFloor**. With **Movement Test Mode** off, Play start keeps **TestDummy**, **WallRunWall**, **Platform_A**, **Platform_B**, and **Platform_C** disabled. It creates **PrototypeAudio** and three squad pads south of the boss platform, around Z −32.
+@@ -128 +129 @@
+-First observe the default setup when Play starts. Then leave movementTestMode off (default) so Play stays boss-only. Use the optional test-object section for wall-run and dummy tests.
++Leave **Movement Test Mode** (`movementTestMode`) **off** (the default) for the default Play Mode checks, so Play stays boss-only. Use the optional test-object section for wall-run and dummy tests.
+@@ -130 +131 @@
+-- [ ] Press the **Play** button at the top of Unity, then click inside the **Game** view so the game receives keyboard and mouse input. The first intro lasts 5.33 s. Lian, shown as one **Lian_Duelist** capsule, starts at `(0, 0.9, 2)`, 8 m in front of the player. There is no duplicate player or camera.
++- [ ] Press the **Play** button at the top of Unity, then click inside the **Game** view so the game receives keyboard and mouse input. The first intro lasts 5.33 s. Lian, shown as one **Lian_Duelist** capsule, starts at `(0, 0.9, 0)`, 6 m in front of the player. There is no duplicate player or camera.
+@@ -141,3 +142,3 @@
+-- [ ] **Middle mouse** or **R3** toggles lock-on to the closer of Lian and TestDummy. At the starting position, TestDummy is slightly closer (about 7.3 m) than Lian (8 m), so the default lock-on is expected to select TestDummy. Press middle mouse again to release it, leave movementTestMode off (default) and lock on to Lian.
+-- [ ] At Play start, **TestDummy** appears at `(−7, 1, −8)` and **Platform_B** appears at `(−6, 2.75, 8)`. **WallRunWall**, **Platform_A**, and **Platform_C** remain disabled. Walk under Platform_B; its outer corner extends slightly past the 12 m edge.
+-- [ ] To test the boss without interference, pause Play Mode, select **TestDummy** and **Platform_B** one at a time, and untick the checkbox to the left of each name at the top of the Inspector. Unpause and click the Game view. Restarting Play Mode enables both again, so repeat this after each restart.
++- [ ] **Middle mouse** or **R3** toggles lock-on. With **Movement Test Mode** off, it should lock on to Lian and should not select the disabled TestDummy. Press middle mouse again to release it. Lock-on to Lian also releases beyond 25 m, the value in `Assets/_Game/Resources/Boss/Sector1.asset`; the 24 m arena is too small to reach that distance normally.
++- [ ] At Play start, **TestDummy**, **WallRunWall**, **Platform_A**, **Platform_B**, and **Platform_C** all remain disabled.
++- [ ] If any of those five objects appears, record it as a failure. There is no need to disable them manually when **Movement Test Mode** is off.
+@@ -206 +207 @@
+-- [ ] **Transition invulnerability with an incoming hit:** restart Play Mode. **TestDummy** is enabled automatically when Play starts. Set its Transform Position to `(-1.5, 1, 0)`. Bring Lian to 0 HP to force a break; the dummy is still attacking, so this may take more than one attempt. Wait until the dummy starts a white or red telegraph, then start the deathblow on Lian. If the dummy's swing lands during the following transition while you are within its 2.3 m range, your HP should not drop. Record whether you managed to line up such a hit; if not, mark the check as not tested. Check afterward that a normal hit in Phase 2 does reduce HP.
++- [ ] **Transition invulnerability with an incoming hit:** restart Play Mode. **TestDummy** remains disabled when Play starts. Pause Play Mode, select **TestDummy**, and tick the checkbox to the left of its name in the Inspector to enable it for this check. Set its Transform Position to `(-1.5, 1, 0)`. Unpause and click the Game view. Bring Lian to 0 HP to force a break; the dummy is still attacking, so this may take more than one attempt. Wait until the dummy starts a white or red telegraph, then start the deathblow on Lian. If the dummy's swing lands during the following transition while you are within its 2.3 m range, your HP should not drop. Record whether you managed to line up such a hit; if not, mark the check as not tested. Check afterward that a normal hit in Phase 2 does reduce HP.
+@@ -210 +211 @@
+-- [ ] Outside Play Mode, select `Assets/_Game/Resources/Audio/AudioClipBank.asset`. The Inspector should show clips in every field, with no missing references. Select one clip in `Assets/_Game/Audio/sfx/2027-01-01-set3/` and preview it.
++- [ ] Outside Play Mode, select `Assets/_Game/Resources/Audio/AudioClipBank.asset`. The Inspector should show clips in every field, with no missing references, except **Enemy Block**, which is intentionally empty because no Sector 1 enemy blocks yet. Preview one clip from `Assets/_Game/Audio/sfx/2027-01-01-set3/` and one from `Assets/_Game/Audio/sfx/2027-01-01-set4/`.
+@@ -212,2 +213,2 @@
+-- [ ] Listen for a bright chime on a white attack and a low alarm on a red attack. During a three-hit white Blade combo, record whether each of the three hits has its own chime. Known issue: the audio code only plays a telegraph sound when the telegraph color changes, so later white hits in the same combo may be silent.
+-- [ ] Listen for sounds on a normal parry, perfect parry, guard, and a hit taken by the player, and on both deathblows. The first deathblow should also start a longer transition sound. Record whether the final deathblow sounds different from the first.
++- [ ] Listen for a bright chime on a white attack and a low alarm on a red attack. During a three-hit white Blade combo, each of the three hits should have its own chime; the delayed third hit should use the longer telegraph sound. Lian's red low spinning sweep should also play a scrape sound with the red alarm.
++- [ ] Listen for sounds on a normal parry, perfect parry, guard, and a hit taken by the player, and on both deathblows. The first deathblow should also start a longer transition sound. Record whether the final deathblow sounds different from the first. Known issue: both deathblows currently play the same impact sound, although a separate boss shutdown clip is assigned.
+@@ -219 +220 @@
+-Restart Play Mode for a fresh attempt. Disable **TestDummy** and **Platform_B** during Play Mode.
++Restart Play Mode for a fresh attempt. Leave **Movement Test Mode** (`movementTestMode`) off.
+@@ -223 +224 @@
+-- [ ] The player returns with full HP, 0 posture, and 0 Focus. Lian returns to `(0, 0.9, 2)`. Her HUD shows Phase 1, segment 1, 300/300 HP, 0 posture, and perfect streak 0/3. No old attack telegraph remains.
++- [ ] The player returns with full HP, 0 posture, and 0 Focus. Lian returns to `(0, 0.9, 0)`. Her HUD shows Phase 1, segment 1, 300/300 HP, 0 posture, and perfect streak 0/3. No old attack telegraph remains.
+@@ -226 +227 @@
+-- [ ] On another retry, skip the intro as soon as possible after 0.5 s and try to get hit during the first second after respawning, for example with TestDummy nearby. The player should remain invulnerable for 1 s after respawn. If no hit can land in that time, mark this check as not tested.
++- [ ] On another retry, skip the intro as soon as possible after 0.5 s and try to get hit during the first second after respawning, for example by enabling **TestDummy** during Play Mode and placing it nearby beforehand. The player should remain invulnerable for 1 s after respawn. If no hit can land in that time, mark this check as not tested.
+@@ -237 +238 @@
+-Change these objects only **during Play Mode**, so the changes are discarded when you stop. Every time Play starts, GreyboxArenaBootstrap enables **TestDummy** and **Platform_B** and moves them to the positions below. It disables **WallRunWall**, **Platform_A**, and **Platform_C**.
++Do the default boss checks first. The default Play session does not enable any test object. For these optional tests, either enable individual objects **during Play Mode**, which discards the changes when you stop, or stop Play Mode, select **GreyboxArenaBootstrap**, tick **Movement Test Mode**, and start Play Mode again. If **Movement Test Mode** is on when Play starts, GreyboxArenaBootstrap enables all five test objects and moves **TestDummy** and **Platform_B** to the positions below. Changing this checkbox during Play Mode has no effect until the next Play session. Individually enabled objects start at their saved scene positions.
+@@ -248 +249 @@
+-- [ ] For a platform test, enable **Platform_A** and **Platform_C**, and leave **Platform_B** enabled. Walk into Platform_A and Platform_C and confirm they block the player.
++- [ ] For a platform test, make sure **Platform_A**, **Platform_B**, and **Platform_C** are enabled. Walk into Platform_A and Platform_C and confirm they block the player.
+@@ -250 +251 @@
+-  - **Platform_B** is already enabled at `(−6, 2.75, 8)` when Play starts. Its saved position before Play is `(−6, 2.75, 11)`. The outer corner reaches about 12.5 m from the center, slightly beyond the 12 m edge. Its underside is 2.5 m above the floor, so walk underneath it and note its position.
++  - **Platform_B** is saved at `(−6, 2.75, 11)`, partly beyond the arena edge. With **Movement Test Mode** on, Play starts it at `(−4, 2.75, 5)`. If you enabled it manually, move it to `(−4, 2.75, 5)` during Play Mode. At that position its outer corner is about 8.9 m from the center, fully inside the arena. Its underside is 2.5 m above the floor.
+@@ -253 +254 @@
+-- [ ] For dummy combat tests, disable **WallRunWall** and all three platforms, and disable **Lian_Duelist**. Leave **TestDummy** enabled, or enable it again. It starts at `(−7, 1, −8)`, separate from Lian at `(0, 0.9, 2)`. You can move it in Play Mode by editing its Transform Position.
++- [ ] For dummy combat tests, disable **WallRunWall** and all three platforms, and disable **Lian_Duelist**. Enable **TestDummy**. With **Movement Test Mode** on, it starts at `(−7, 1, −8)`. If you enabled it manually during Play Mode, it starts at its saved position `(0, 1, 2)`; move it to `(−7, 1, −8)`. It should be separate from Lian at `(0, 0.9, 0)`. You can move it in Play Mode by editing its Transform Position.
+@@ -255 +256 @@
+-- [ ] Stand within about 2.3 m of the dummy. The dummy telegraphs for 0.55 s, then swings for 0.12 s. Swings alternate white (parryable) and red (unparryable), with 2.4 s between swings. A white swing deals 12 HP and posture damage.
++- [ ] Stand within about 2.3 m of the dummy. The dummy telegraphs for 0.55 s, then swings for 0.12 s. Swings alternate white (parryable) and red (unparryable), with 2.4 s between swings. A white swing deals 12 HP and posture damage. Known issue: the dummy currently plays its telegraph sound repeatedly while waiting between swings.
+@@ -257,2 +258,2 @@
+-- [ ] Stop and restart Play Mode to restore the default setup, which enables **TestDummy** again. Disable **Lian_Duelist**, then reduce the dummy to 0 HP with normal attacks before a deathblow. It should break and stay alive until a deathblow.
+-- [ ] When finished, press **Play** to stop. Play Mode changes are discarded automatically. If you accidentally changed any of these objects outside Play Mode, restore **TestDummy**, **WallRunWall**, **Platform_A**, **Platform_B**, and **Platform_C** to disabled, and do not save the scene.
++- [ ] Stop and restart Play Mode. Disable **Lian_Duelist**, and enable **TestDummy** and move it to `(−7, 1, −8)` if it is not already there. Disable the other test objects. Reduce the dummy to 0 HP with normal attacks before a deathblow. It should break and stay alive until a deathblow.
++- [ ] When finished, press **Play** to stop. Play Mode changes are discarded automatically. If you enabled **Movement Test Mode** outside Play Mode, select **GreyboxArenaBootstrap** and untick it now. If you accidentally changed any test objects outside Play Mode, restore **TestDummy**, **WallRunWall**, **Platform_A**, **Platform_B**, and **Platform_C** to disabled, and do not save the scene.
+```
+
+
+## Re-review 6 9:19 AM EST, 75b409f
+
+Static, read-only review of `75b409fcbf325f6de02c96e596caf1c7fd250c92` (merged PR #6). Nothing was committed or pushed. Script paths are under `Assets/_Game/Scripts/`.
+
+**Verdict: READY** for Peter's first open and Play Mode smoke test on CachyOS. **Smoke test: FINAL.** Blockers: none. Majors: none.
+
+### Re-review 5 fixes
+
+- **TestDummy braces: fixed.** The timer and start event are now inside the same conditional block (`Enemies/TestDummyEnemy.cs:210-218`).
+- **Final deathblow SFX: fixed.** The boss records whether the deathblow removed its last segment at impact (`Bosses/DuelistBossController.cs:349`), clearing that flag when a deathblow starts and on reset (`:334`, `:410`). The player passes it to the audio handler, which plays the boss shutdown clip (`Player/KatanaCombatController.cs:492-495`; `Audio/PrototypeAudio.cs:229-237`).
+- **Player-hit result: fixed.** Ignored hits on invulnerable or forced-broken targets no longer emit a hit event or grant Focus; armored boss hits emit `Armored`, and other connected hits emit `Hit` (`KatanaCombatController.cs:373-393`; `DuelistBossController.cs:258-267`). Armored, clean, and robot hits now play distinct sounds (`PrototypeAudio.cs:143-163`). Minor side effect: the dummy now also ignores damage during its 0.4 s recoil after the player parries it (`TestDummyEnemy.cs:21`, `:122-123`, `:158`); previously it still took damage then.
+- **Lian's swing SFX: fixed.** Every active boss attack plays one of the set 3 glaive swings (`PrototypeAudio.cs:200-210`; `DuelistBossController.cs:573`).
+- **Wall clamp: fixed.** The limit is now 12 − 0.2 − Lian's capsule radius, normally 11.3 m (`DuelistBossController.cs:793-810`). Her capsule reaches 11.8 m, the inner face of the walls, and inward movement is still unrestricted.
+
+### Set 5 and metadata
+
+- Set 5 has five short WAV files. All five are referenced in `Assets/_Game/Resources/Audio/AudioClipBank.asset:50-56`: two armored hits and three enemy blocks. All 61 clip references in the bank and its script reference resolve. The renamed set 4 guard clips kept their GUIDs.
+- No set 5 clip is missing from the bank. The three enemy-block clips will not actually play in Sector 1 because nothing reports `Blocked`; the set README documents this.
+- All five are Git LFS pointers with `filter=lfs`, and all have matching import settings: Decompress On Load, Vorbis, quality 1, preload enabled.
+- At the tip, `Assets/` contains **219** `.meta` files. All GUIDs are unique and valid, no asset or folder lacks a `.meta`, and no `.meta` under `Assets/` is orphaned. The harmless pre-existing root `Assets.meta` remains.
+
+### Cloak event
+
+- `Enemies/SquadRobot.cs:301-308` starts the reveal only when the cloak timer expires. `BeginReveal` changes state to Reveal and immediately fires `Revealing` once (`:614-621`). Reveal lasts 24 frames by default (`Data/EnemyData.cs:80`), then moves to WaitingForToken (`:156-165`). This matches `docs/GDD.md:10` and `:931`. `OnEnemyAttackStarted` does not play the cloak-out sound.
+- PrototypeAudio subscribes in OnEnable and unsubscribes in OnDisable (`PrototypeAudio.cs:66`, `:83`). The old polling playback was removed (`:280-282`). The handler returns if the bank is missing and does not dereference the enemy (`:165-176`); Play ignores missing clips (`:338-341`), and raising the event with no subscribers is safe (`Combat/CombatEvents.cs:51-54`).
+- Minor, mostly pre-existing edge case: `RevealFromHit` does not change the state itself (`SquadRobot.cs:623-629`). If a cloaked Lancer is hit while still immune to flinching, and the hit neither kills nor breaks it, it can remain cloaked, play another ForcedReveal sound on another hit, and later play Revealing too (`:195-209`, `:631-647`).
+
+### Smoke test
+
+The committed `docs/qa/smoke-test-first-open.md` actually says to open **`f9bb889` or later** (lines 3 and 7); `3bbad7c` is the commit that wrote those references. Both are ancestors of `75b409f`, and both have all 219 unique `.meta` files with full coverage under `Assets/`. The earliest commit with every current gameplay and audio feature and full metadata coverage is **`6282ed4`**; `46f13ec` is the first to also contain essentially this updated checklist. No change to the stated commit is required.
+
+The checklist matches the current scene and code, keeps Movement Test Mode off by default, retains the CachyOS steps, and makes no jam-rule claims. It is final for the first open, so no corrected copy or diff was written.
+
+
+## Re-review 7 9:43 AM EST, acdcc37
+
+Static, read-only review. The latest fetch still showed `acdcc37`. Nothing was committed or pushed. Script paths are under `Assets/_Game/Scripts/`.
+
+**Verdict: still READY** for Peter's first open and Play Mode smoke test on CachyOS.
+
+- **Blockers:** none.
+- **Majors:** none.
+- **Minors:**
+  1. The Lancer's distinct cloak-break sound is no longer triggered. A hit now plays the normal cloak-out sound (`Audio/PrototypeAudio.cs:171-174`). Using the same `Revealing` event agrees with `docs/GDD.md:935`, which says a player hit reveals the Lancer through the same event.
+  2. A hit that makes the Lancer flinch immediately replaces Reveal with Flinch (`Enemies/SquadRobot.cs:208-209`, `:636-650`). After the default 12-frame flinch, it returns to WaitingForToken, so it can start an attack before a full 24-frame reveal. The GDD says a player-hit reveal is followed by no attack.
+  3. Many optional engine modules are now enabled, including Vehicles, Terrain, XR, Video, and legacy WWW. This can increase the Windows player size. It is safe to remove unused modules before the release build.
+  4. Smoke test line 75 still says Cinemachine depends on splines 2.9.2; the lock file now records 2.8.4 there. The resolved splines package remains 2.9.2.
+
+### Fixes, `cc26df4`
+
+- **Dummy recoil: fixed.** Recoil no longer makes the dummy invulnerable (`Enemies/TestDummyEnemy.cs:21`), and `ReceiveAttack` now applies damage during recoil (`:118-136`). The player's corresponding hit event also records a Hit and grants Focus (`Player/KatanaCombatController.cs:373-391`). Recoil still delays the dummy's next swing (`TestDummyEnemy.cs:157`).
+- **Lancer reveal: fixed.** A melee or reflected hit on a cloaked Lancer enters Reveal and fires `Revealing` once, independently of flinch immunity (`Enemies/SquadRobot.cs:195-196`, `:216-217`, `:616-634`). Further hits during Reveal do not fire another cloak event.
+
+### Unity modules, `07553cc` and `acdcc37`
+
+- `07553cc` only changes and sorts `Packages/manifest.json`. It adds **30** built-in engine modules at version `1.0.0`, alongside the one that was already listed (`Packages/manifest.json:8-38`). Previously the lock file omitted Audio and AI/NavMesh entirely; Physics was present only as an indirect dependency.
+- No asmdefs, asmrefs, scripts, or new game systems were added by these two commits. The project still has no assembly definitions, so its scripts compile into the default assemblies. No existing package version changed.
+- `acdcc37` updates `Packages/packages-lock.json`. The lock grows from 32 to 56 entries; none were removed. Two of the 24 new entries are transitive modules (`physicscore2d`, `subsystems`). Both JSON files parse, every manifest dependency matches the lock, and every transitive dependency is present. All modules are marked `builtin`, meaning they ship with the editor.
+- Built-in modules use the placeholder version `1.0.0` and are supplied by the installed editor. The updated lock also contains newer Unity modules such as `hierarchycore` and `physicscore2d`, and its changed dependency details are consistent with a fresh resolution. I did not independently run Unity 6000.7.1f1, so compilation remains unverified. No new compile risk was found; the change removes the previous risk from missing modules.
+- Only Package files changed in these commits. Packages don't need `.meta` files. At the tip, **219** `.meta` files under `Assets/` all have unique GUIDs; none are missing and none under `Assets/` are orphaned. The old root `Assets.meta` remains. All 14 changed binary files since `75b409f` are outside `Assets/` in concept art and are LFS pointers. The whole tree has no LFS mismatches.
+- **First open:** the normal package resolution still runs, and the committed lock should reduce lock-file changes on first import. Expect a recompile because more engine modules are referenced.
+- **Windows Mono:** no change to the scripting backend (`ProjectSettings/ProjectSettings.asset:884-885`) and no platform-specific plugins were added. Building from Linux still requires Windows Build Support (Mono). The Analytics engine module is now enabled, but `ProjectSettings/UnityConnectSettings.asset:21-22` keeps Unity Analytics disabled. XR is enabled as an engine module only; no XR provider package was added.
+
+### Smoke test
+
+The committed smoke test is still usable for the first open and matches the scene and gameplay. Its minimum commit `f9bb889` remains an ancestor of the tip. Because of the one outdated sentence on line 75, a corrected copy is at `docs/qa/smoke-test-first-open.md`, with the one-line diff in `the re-review 7 smoke-test diff`.
+
+
+## Re-review 8 9:50 AM EST, 4f55c04
+
+Static, read-only review of the game-flow skeleton and SFX set 6. The latest fetch still showed `4f55c04`. Nothing was committed or pushed. Script paths are under `Assets/_Game/Scripts/`.
+
+**Verdict: NOT READY** for the first open starting at Title. Opening **Greybox_Arena** directly and testing combat should still work.
+
+### Blockers
+
+1. **Flow screens are created only in the first scene.** `Flow/FlowBootstrap.cs:8-9` uses `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]`, which Unity calls only once, after the initial scene loads. There is no `SceneManager.sceneLoaded` subscription. None of the five new scenes contains a script; each contains only a Main Camera. Starting at Title therefore shows the title, but clicking **Start** loads an empty Opening scene with no pick screen or way forward. The same applies to Sector 3, Final, Ending, and returning to Title, and starting at Title never creates `Sector1Flow` when entering the arena. Fix: initialize the current scene on every `sceneLoaded` event, or place and configure the flow components in each scene, without creating duplicates in the first scene.
+
+### Majors
+
+1. **Gameplay input remains active while paused.** GameInputReader uses individual Input Actions, not action maps, and nothing disables them on pause (`Input/GameInputReader.cs:27-36`, `:132-141`; `Flow/PauseMenu.cs:68-89`). While paused, the combat controller latches attack, parry, and deathblow presses (`Player/KatanaCombatController.cs:68-79`). The left click on **Resume** is also Light attack, so resuming can trigger an attack. Mouse movement also rotates the camera while paused (`Player/ThirdPersonCameraRig.cs:103-110`).
+
+### Minors
+
+1. The phase transition compares absolute `Time.unscaledTime` (`Bosses/DuelistBossController.cs:163`). The intro now stops while paused, but time spent paused during the phase transition still counts, so Phase 2 can begin immediately after resuming. The 1.5 s delay after Lian's shutdown also counts paused time and may advance immediately after resuming (`Flow/Sector1Flow.cs:18`, `:26-29`).
+2. Esc counts as any key for skipping the retry intro (`DuelistBossController.cs:154`, `:173-177`). If the boss updates before PauseMenu on the frame Esc is pressed, or PauseMenu resumes before the boss updates on the next Esc, the intro is skipped.
+3. The arena always spawns Lian and uses `Resources/Boss/Lian.asset` (`Greybox/GreyboxArenaBootstrap.cs:266-272`), while the kidnapping card can name Kaede or Mireille as the Sector 1 boss, or another duelist when Lian is the chosen girl. This may be intentional for the greybox skeleton, but the cards and the fight can disagree.
+4. **Restart checkpoint** always reloads Greybox_Arena during a run because `CheckpointScene` is never advanced (`Flow/RunState.cs:79`, `:89`; `Flow/PauseMenu.cs:91-96`).
+5. Menus are IMGUI and mouse-only. Gamepad Start can open and close PauseMenu, but there is no gamepad navigation for the menu buttons.
+6. Of 30 set 6 clips, only 11 are played. The other 19 are still referenced by the Resources audio bank, so they will be included in the build. This is documented as intentional for now.
+7. PrototypeAudio is created on the initial scene and plays its checkpoint sound immediately, including on the Title screen (`Flow/FlowBootstrap.cs:13`; `Audio/PrototypeAudio.cs:71-73`).
+
+### Checks
+
+- **Build settings:** correct. `ProjectSettings/EditorBuildSettings.asset:8-25` lists all six scenes, enabled, with Title first. Every GUID matches its scene's `.meta`. Credits share the Ending scene (`Flow/FlowScene.cs:140-153`).
+- **Persistence and reset:** RunState is persistent and destroys a duplicate instance in Awake (`Flow/RunState.cs:21-48`). PauseMenu and FlowAudio are reused if an existing instance is found (`Flow/PauseMenu.cs:17-24`; `Audio/FlowAudio.cs:15-22`). None of these objects is saved in a scene, so returning to title should not duplicate them. Start and Back to title clear the run, and Confirm starts a fresh lineup and seed (`Flow/FlowScene.cs:74-78`, `:117-120`, `:150-152`; `Flow/RunState.cs:67-90`).
+- **Seed:** each confirmed run gets a random 32-bit seed from a GUID, stored as eight hexadecimal characters (`Flow/LineupRoller.cs:33-39`, `:65-69`). It appears on the kidnapping card, in the pause menu, and on the ending card (`Flow/FlowScene.cs:136`, `:148`; `Flow/PauseMenu.cs:54-57`). There is no seed entry or replay control. All eight roster references resolve, and each of the eight choices has candidates for both sectors.
+- **Flow:** the intended links are correct: Title → Opening (`FlowScene.cs:74-78`) → pick and kidnapping in the same scene (`:117-137`) → Greybox_Arena → Sector 3 after shutdown plus 1.5 s (`Sector1Flow.cs:21-29`) → Final → Ending and credits → Title (`FlowScene.cs:52-66`, `:150-152`). They are unreachable beyond the first screen because of the blocker above.
+- **Pause:** pausing sets timeScale to 0 and unlocks and shows the cursor (`PauseMenu.cs:68-77`). Resuming restores timeScale and re-locks the cursor if it was previously locked; card screens keep it unlocked (`:79-89`). Every GameFlow load force-resumes and sets timeScale to 1 (`Flow/GameFlow.cs:15-20`), including quit to title, which also clears the run (`PauseMenu.cs:98-102`). Hit-stop no longer overrides a pause (`Combat/HitStop.cs:43-48`). No gameplay/UI action-map switching exists, as noted above.
+- **Quit:** correct. In the editor, quit stops Play Mode; in a player, it calls Application.Quit (`Flow/GameFlow.cs:22-29`). Both the title and pause menu use it.
+- **Banter:** `Flow/Banter.cs:5-13` replaces every `{chosen}` with RunState.ChosenName and falls back to "her" without a run. All eight roster names are non-empty and distinct, and the HUD formats the displayed line (`UI/CombatHud.cs:86`). The shared kidnapping line also uses this formatter (`FlowScene.cs:135`).
+- **Death and retry:** unchanged in effect. Death resets the player and Lian within the arena (`Player/ThirdPersonPlayerController.cs:407-420`; `Bosses/DuelistBossController.cs:384-391`), without clearing RunState. A retry does not shut Lian down, so it does not advance the flow.
+- **EventSystem:** none exists in any scene or in the scripts. The menus use IMGUI, so they need neither an EventSystem nor an Input System UI module. Each saved scene has one Audio Listener.
+- **SFX set 6:** all 30 clips are referenced by `Assets/_Game/Resources/Audio/AudioClipBank.asset:93-124`, and all references in that bank resolve. All 30 are LFS pointers with `filter=lfs`, totaling about 2.32 MiB, and use Decompress On Load, Vorbis, quality 1. Eleven clips play: eight hover sounds, selection confirmation, pause in, and pause out (`Audio/FlowAudio.cs:47-84`).
+- **Metadata and LFS:** 280 `.meta` files under `Assets/`, all with unique valid GUIDs. No asset or folder is missing a `.meta`, and none under `Assets/` is orphaned. Only the old root `Assets.meta` remains outside it. No LFS coverage mismatches were found.
+- **Direct arena open:** still works. Starting Play in Greybox_Arena creates the runtime flow objects for that scene. With no run started, Sector1Flow stays inactive, so defeating Lian leaves the tester in the arena (`Flow/FlowBootstrap.cs:16-22`; `Flow/Sector1Flow.cs:17-18`). Esc now also pauses in this mode.
+
+## Re-review 9 9:58 AM EST, 1bb4091 and 59f531b
+
+Static, read-only review extending Re-review 8 to the Skybridge (`61ff9c4`) and the flow, pause, and printer changes (`1bb4091`). The fresh fetch showed `59f531b` as the tip of `claude-mode`; after `1bb4091` it changes only turnaround art and `AI_DISCLOSURE.md`. A final fetch showed `266231b`, which changes only design documentation and does not change the game or the committed smoke test. Line numbers below refer to `59f531b`. Nothing was committed or pushed. Script paths are under `Assets/_Game/Scripts/`.
+
+**Verdict: NOT READY.** The flow from Title through the ending is now connected in code, but the Skybridge squad fights are not playable as built.
+
+### Previously reported issues and claimed fixes
+
+- **FlowBootstrap, previous blocker: fixed.** `Flow/FlowBootstrap.cs:14-43` builds the first scene and subscribes a persistent object to `SceneManager.sceneLoaded`, unsubscribing on disable. `Build` creates each scene's objects only if absent (`:45-94`). Starting Play directly in Skybridge or the arena still builds that scene.
+- **Paused input, previous major: fixed.** Pausing disables all gameplay input actions and clears the current input (`Flow/PauseMenu.cs:99-110`, `:141-145`; `Input/GameInputReader.cs:58-91`, camera reads the same input at `Player/ThirdPersonCameraRig.cs:103-106`). Resuming sets `ConsumeResumeClick` (`PauseMenu.cs:112-124`). The GUI Resume button fires on mouse release, during OnGUI after that frame's Update, and the following frame has no new click. Keyboard and gamepad resume happen in Update; the reader clears input either because it is still paused or because the consumption flag is set, and the flag clears on the next frame (`PauseMenu.cs:36-45`).
+- **Phase transition and Esc: fixed.** The transition accumulates elapsed time only while unpaused and resets when a transition starts (`Bosses/DuelistBossController.cs:137-138`, `:161-165`, `:390`). Skipping the retry intro explicitly ignores Esc and gamepad Start, and ignores all skips while paused (`:155`, `:175-186`).
+- **Kidnapping card names Lian: fixed.** `Flow/FlowScene.cs:176-190` always shows `Sector 1 fight: Lian`, and `:218-224` uses Lian's line. `Flow/LineupRoller.cs:50-53` forces Sector 1 to Lian. Choosing Lian shows an explanatory note; Sector 3 uses a different style, so this does not create a duplicate boss.
+- **Restart checkpoint: fixed as described.** It reloads the current scene and restores that scene's saved checkpoint (`Flow/PauseMenu.cs:127-133`; `Flow/RunState.cs:160-180`). Entering the boss arena records an Arena checkpoint at `(0, 0.9, −6)` (`Greybox/GreyboxArenaBootstrap.cs:33-41`). On a later card scene, restart reloads that same card.
+- **Keyboard and gamepad navigation: partially fixed.** Controls exist for arrows, W/S, Enter, Space, d-pad, left stick, and gamepad A (`Flow/MenuNav.cs:11-51`). Pause menu and printer handle them in Update. FlowScene handles them in OnGUI, which causes the major issue below.
+- **Checkpoint sound on Title and Opening: fixed.** `Audio/PrototypeAudio.cs:72-77` skips the startup checkpoint sound in those scenes. The persistent audio object plays this startup sound only once.
+
+### Blockers
+
+None of the remaining issues prevents a mouse-driven run from reaching the ending, because squads can be bypassed. The first major below nevertheless prevents the three Skybridge fights.
+
+### Majors
+
+1. **Skybridge robots rise 10 m into the air.** All three squads are on decks at Y −10 (`Greybox/Sector1SkybridgeBootstrap.cs:54-59`, `:110-112`), but `Enemies/SquadRobot.cs:592-595` sets `p.y = Mathf.Max(0.9f, p.y)` on the first neutral movement. Player attacks use a sphere of radius 0.7 (`Player/KatanaCombatController.cs:352-355`) and jump height is 2.2 m, so normal melee cannot reach them. Deathblow range is measured in 3D (`:421-431`). Most robot hits ignore height, so the floating robots can still attack the player (`SquadRobot.cs:497-526`). Keep each robot at its spawn height or the height of the floor beneath it.
+2. **Death and falls do not reset active squads.** Both only teleport the player to the checkpoint (`Player/ThirdPersonPlayerController.cs:405-459`). Squad triggers latch once (`Enemies/SquadTrigger.cs:57-65`), and neither `SquadTrigger` nor `SquadDirector` listens for respawns. Surviving robots keep their state and direction toward the player, and move without checking ledges. The level spec says an uncleared squad should reset if the player dies (`docs/design/sector1-greybox-spec.md:295`). Pause → **Restart checkpoint** reloads the scene and does restart uncleared squads.
+3. **Lock-on cannot target squad robots.** `Player/ThirdPersonCameraRig.cs:145-178` considers only `TestDummyEnemy` and `DuelistBossController`, never `SquadRobot`.
+4. **Printer UI does not block gameplay input.** Opening the printer changes the camera and cursor but does not stop time or disable gameplay input (`Flow/PrinterStation.cs:138-146`). Only deathblow is suppressed (`Player/KatanaCombatController.cs:70`). Clicking an upgrade, **Print**, or **Close** also triggers a light attack; W/S both navigates and moves the player; Space and gamepad A buy an upgrade and jump; mouse movement rotates the game camera. The player can walk away while the printer remains open. PrinterStation also ignores `PauseMenu.IsPaused` (`PrinterStation.cs:59-88`), so pausing near the printer and pressing E opens it behind the pause menu, after which menu keys control both.
+5. **Flow menu navigation runs once per OnGUI event.** `Flow/FlowScene.cs:38-75`, `:80`, `:107`, and `:117` read frame-level input during OnGUI. Unity calls OnGUI several times per frame, normally at least for Layout and Repaint, so one navigation press can move the highlight more than once. Confirming a girl at **Confirm** starts the run (`:117-126`); a later OnGUI call in the same frame draws the Kidnapping card, sees the same confirm press, and loads Skybridge (`:192-193`), skipping the card. The declared `_confirmLatch` field (`:27`) is never used. Other screens are new scenes, but repeated confirm calls can still request the same scene load more than once before the load occurs. Move this input handling to Update.
+
+### Minors
+
+1. **CP2 overlaps the boss gate.** Boss death during a run returns to CP2 at `(0, −25.1, 646)` (`Player/ThirdPersonPlayerController.cs:430-436`). The gate trigger spans Z 646–648 (`Greybox/Sector1SkybridgeBootstrap.cs:292-301`). The player's 0.35 m radius reaches into it, so the player will likely re-enter Lian immediately instead of waiting outside the gate. The spec places CP2 at Z 646 (`docs/design/sector1-greybox-spec.md:278`); move either the respawn point backward or the trigger forward.
+2. **CP1 can be skipped, and checkpoints are unordered.** CP1's trigger is 8 m wide on the 14 m K1 deck (`Greybox/Sector1SkybridgeBootstrap.cs:100`, `:268-277`). `Greybox/RunCheckpoint.cs:11-20` and `Flow/RunState.cs:160-167` overwrite the checkpoint unconditionally, so walking back through CP0 replaces CP1.
+3. **All squads can be bypassed.** There are no arena barriers, and `Greybox/BossGate.cs:9-17` does not require cleared squads or CP1. A player who skips the squads reaches Lian sooner and reaches the printer without scrap.
+4. **Twin Thrusters cannot be bought in a normal run.** It unlocks only when Lian dies (`Flow/Sector1Flow.cs:23-30`), after which the game advances through Sector 3, Final, and Ending. Those scenes create no printer, and Restart checkpoint stays in the current scene.
+5. **Closing the printer is the only way to leave it, and gamepad Start cannot pause there.** `Flow/PauseMenu.cs:48-49` suppresses pausing while the printer is open. The printer has no gamepad-specific close button; Esc or the mouse **Close** button closes it (`Flow/PrinterStation.cs:134`, `:237-241`).
+6. **An interrupted print loses the purchase.** Scrap is deducted at purchase, and the upgrade is granted when the 2 s print ends (`Flow/PrinterStation.cs:164-202`). Closing during a print still completes it, but changing scenes during those 2 s destroys the printer after payment. The print timer uses unscaled time and ignores pause (`:69-73`).
+7. **Insufficient funds gives only an audio cue.** Denial raises the error-sound event, but the panel shows no text explaining it (`Flow/PrinterStation.cs:173-177`; `Audio/FlowAudio.cs:90`).
+8. **Static printer and pause state survives editor sessions.** The project disables domain reload (`ProjectSettings/EditorSettings.asset:29-30`). PrinterStation never resets its static flags on destruction, and stopping Play while paused leaves `PauseMenu.IsPaused` set. If a session ends with the printer open, the next session cannot pause until the flag is cleared (`Flow/PauseMenu.cs:48`).
+9. **Pick-screen hover conflicts.** Each OnGUI call sets the detail text from keyboard focus and then from the mouse, which can repeatedly fire hover sounds when they differ (`Flow/FlowScene.cs:107-116`, `:135-154`).
+10. **Skybridge ignores the project's tuning assets and materials.** It creates default tuning objects (`Greybox/Sector1SkybridgeBootstrap.cs:139-144`, `:173-183`). Their current numeric values match `Assets/_Game/Settings/`, but later asset edits will not affect Skybridge. The printer also rebuilds default tuning after each purchase (`Flow/PrinterStation.cs:194-197`). Skybridge geometry uses Unity's default primitive material (`Sector1SkybridgeBootstrap.cs:314-323`); check for magenta objects in the Editor. Purchasing any upgrade fully restores HP because it reconfigures player vitals (`Flow/UpgradeApplier.cs:36`; `Player/PlayerVitals.cs:51-54`).
+11. **Delay after Lian still counts paused time.** `Flow/Sector1Flow.cs:18`, `:29-33` uses an absolute unscaled timestamp, so pausing during the 1.5 s delay can advance immediately on resume.
+12. Robots move directly through cover because they translate their transforms (`Enemies/SquadRobot.cs:592`). The S2 Gunner starts at Y −9.0, while its pad top is −9.0 and a standing capsule center would be −8.1 (`Enemies/SquadTrigger.cs:95`, `:123-131`); this becomes irrelevant while the height bug remains.
+13. Traffic cars have solid bodies, but the code does not implement the hazard damage described in the comment at `Greybox/TrafficLane.cs:5-6`. `Assets/_Game/Prefabs/PrinterStation.prefab` is unused; the scene creates its printer in code.
+
+### Skybridge checks
+
+- **Build settings:** all seven scenes are enabled and in order, with Sector1_Skybridge as index 2. Every scene GUID matches its `.meta`.
+- **Geometry and colliders:** decks, ramps, walls, and cover are Unity cubes with BoxColliders (`Greybox/Sector1SkybridgeBootstrap.cs:189-219`, `:314-323`). The route runs from the back wall at Z 0 to the gate at Z 648. Fixed gaps are 4 m or 8 m, with 4 m stepping stones where the original design had wall runs. MovementTuning gives run 8 m/s, sprint 10.5 m/s, jump height 2.2 m, apex at 0.38 s, falling gravity 45, and a 5 m dash. A level full jump lasts about 0.69 s and travels 5.54 m at run speed; one air dash suspends gravity for 0.18 s and brings that to 10.54 m.
+- **Moving platforms:** FB1 moves sideways but still overlaps the route. FB2 spans Z 128–136 and moves to 132–140, leaving 8 m at boarding and 8 m at exit. FB3 spans Z 166–174 and moves to 174–182, leaving 4 m at each timed end. They carry the player (`Greybox/MovingDeck.cs:72-88`).
+- **24 m traffic gap, Z 386–410:** cars start at Z 372, X −6, and travel to Z 424 at 6 m/s (`Sector1SkybridgeBootstrap.cs:62`; `Greybox/TrafficLane.cs:20-85`). The player can board one car before the gap and ride it to the other side. Car roofs are 1 m above the deck, within jump height. The optional O1 and O2 caches use separate 4 m and 8 m jumps and are also reachable.
+- **Kill planes:** −16 below Z 304, −18 from Z 304 to 498, and −30 from Z 498 onward (`Sector1SkybridgeBootstrap.cs:150-164`). Each is below the floors in its section. The 14 m drop at Z 498 onto D1 does not trigger a respawn.
+- **Squad triggers:** full deck width, centered at S1 Z 352, S2 Z 430, and S3 Z 478, with 2 m depth (`Sector1SkybridgeBootstrap.cs:110-112`). Enemies spawn on the corresponding decks after 0.8 s.
+- **Checkpoints:** CP0 is at Z 2, respawn `(0, 0.9, 2)`; CP1 triggers at Z 624, respawn `(0, −25.1, 626)`; CP2 is set by the gate. CP0 and CP1 respawns stand on their decks. A fall costs 10% of max HP and death restores full HP.
+- **Squad reset:** only a scene reload recreates uncleared squads. Cleared squads remain cleared (`Sector1SkybridgeBootstrap.cs:115-118`).
+- **Scrap:** one DontDestroyOnLoad wallet holds all scrap (`Flow/RunState.cs:27-54`). Each robot slot is credited once (`:182-188`), and caches are credited once. S1 gives 24, S2 26, and S3 28, totaling 78; optional caches add 65, and Lian adds 80. Deaths, gate transition, and restarts keep the wallet. Title **Start**, **Quit to title**, and **Back to title** call ClearRun, and confirming a girl calls BeginRun; both reset scrap, credits, squads, caches, upgrades, and the checkpoint (`:78-118`). The HUD shows the wallet in both gameplay scenes.
+- **Gate:** the gate and trigger are non-solid triggers. Entering as the player sets CP2 and loads Greybox_Arena, which spawns Lian and skips the arena's squad pads during a run (`Greybox/BossGate.cs:9-17`; `Greybox/GreyboxArenaBootstrap.cs:33-44`, `:333`).
+- **Player, camera, and lock-on:** a run spawns at the saved checkpoint facing +Z; a direct Skybridge open spawns at CP0 (`Sector1SkybridgeBootstrap.cs:124-147`). One camera rig attaches to the existing Main Camera and follows the player (`:173-183`). Lock-on works for Lian in the arena, but not for robots, as noted above.
+
+### Printer checks
+
+- The printer is at K1, centered X −4, Z 630, and occupies X −6 to −2. The standing spot is X −1, Z 630, with a 2 m interaction radius (`Greybox/Sector1SkybridgeBootstrap.cs:102`; `Flow/PrinterStation.cs:64-66`). The right side remains open toward the gate.
+- Purchases deduct the cost immediately through `RunState.TrySpend`, which rejects insufficient funds without changing the wallet (`Flow/PrinterStation.cs:164-177`; `Flow/RunState.cs:121-126`). Costs are 30/50/80 for the three three-level upgrades and 60 for Twin Thrusters (`PrinterStation.cs:221-228`).
+- The printer is not limited to one purchase overall; each upgrade can be bought again until its maximum level. During an active print, further Print calls return without charging (`:164-167`), and maxed upgrades have cost 0 and are rejected (`:170-174`).
+- Upgrades persist in RunState and are reapplied when loading Skybridge or the arena, including checkpoint restarts (`Flow/UpgradeApplier.cs:12-39`; `Greybox/Sector1SkybridgeBootstrap.cs:139-144`; `Greybox/GreyboxArenaBootstrap.cs:233-238`, `:357-365`). Direct arena opens retain the serialized tuning on the saved player. BeginRun and ClearRun reset all upgrades.
+- Set 6 audio is wired for open, close, accepted purchase, print, and completion; denial uses the set 3 UI error clip (`Audio/FlowAudio.cs:38-103`). All six clip references resolve.
+
+### Run length
+
+All figures here are **estimated and untimed**.
+
+- From the level start at Z 2 to the gate at Z 646 is 644 m: **81 s** running at 8 m/s or **61 s** sprinting at 10.5 m/s. From the S1 trigger at Z 352 it is 294 m: **37 s** running or **28 s** sprinting.
+- Nine robots total **370 HP**: S1 has 3 Strikers × 40 = 120; S2 has 2 Strikers × 40 + 1 Gunner × 30 = 110; S3 has 1 Striker × 40 + 2 Lancers × 50 = 140. Lian has **2 × 300 = 600 HP**.
+- A light combo deals 34 damage in 1.33 s, about 25.6 damage/s. If every hit landed without interruption, squads would take about 15 s and Lian about 24 s. Lian's posture is 100 per phase, so parries and heavy attacks can allow deathblows before all HP is removed.
+- Assuming the robot-height bug is fixed and the player clears every squad without repeated deaths: traversal from the start about **2.5–3 min** including moving platforms and the car; squad combat about **3 min**; printer about **0.5 min**; Lian about **2.5 min** including intros. **Estimated total: about 8.5 minutes**, with a plausible range of 6–11 minutes. From the S1 trigger to Lian's death, estimate about **6.5 minutes**. Skipping all squads would leave roughly **5 minutes**.
+- The developer's untimed 10.5 minutes is possible for a cautious first run with some falls or deaths, but it is higher than this estimate.
+- The official FAQ says: **"Provide at least 15 minutes of gameplay with a clear start and finish."** Both estimates are below 15 minutes. After Lian, only two placeholder cards and the ending remain, with no further gameplay.
+
+### Metadata, GUIDs, and LFS
+
+At `59f531b`, `Assets/` contains 291 `.meta` files with unique, valid GUIDs. No asset or folder is missing a `.meta`, and no `.meta` under `Assets/` is orphaned; only the old root `Assets.meta` remains outside it. The 104 GUID references in serialized files changed since `4f55c04` resolve to project assets or Unity built-ins, including the PrinterStation prefab script. No LFS coverage mismatches were found; the changed concept images are LFS pointers with `filter=lfs`.
+
+### Smoke test
+
+`docs/qa/smoke-test-first-open.md` now starts at Title and covers the full route through credits, keyboard and gamepad menus, Skybridge checkpoints and squad retries, scrap, the printer, a timed run, pause, and quit. It retains the CachyOS install steps. The diff against the committed `claude-mode` copy is `the re-review 9 smoke-test diff`.
+
+## Re-review 10 10:14 AM EST, 85ec5d6
+
+Fetched \`claude-mode\` fresh. The tip is \`85ec5d6\` "Add G9 and Mireille placeholder turnaround sheets", which is later than \`22b72ec\`. The commits since re-review 9 are \`8a73757\` (Sector 3 Astra Titan and Crown Spire approach), \`81fe3d2\` (re-review 9 fixes), \`fbfac74\` (Pairing Lounge, T0, home printer), \`eff2a79\`, \`edb48ee\` (SFX set 7), \`5386901\` (SFX set 8), \`c4b5c00\`, \`28e82fb\` (Heptarch Engine and 18 s ending beat), \`22b72ec\` (Crown Spire rebuilt as three 16 m tiers), and \`85ec5d6\` (art only). This is a static review. Unity was not run, so nothing here was observed in Play Mode.
+
+**Verdict: NOT READY** for Peter's first open. Three blockers stop a normal run from Title to credits.
+
+### Blockers
+
+1. **First entry to Crown Spire spawns off the deck.** \`Sector3ApproachBootstrap.cs:22-27\` starts from (23.96, 0.9, 1.41) on \`T1_Start\`, but when the run is active it calls \`UseCheckpointForScene(Sector3Scene)\` and then uses \`run.CheckpointPosition\`. \`RunState.UseCheckpointForScene\` (\`RunState.cs:212-221\`) sets \`CheckpointScene\` to the requested scene, and when that scene has no saved checkpoint it only supplies a default for the Boss and Sector 1 scenes. On the first entry there is no Sector 3 checkpoint, so \`CheckpointPosition\` is still the Lian arena spawn (0, 0.9, −6), and the check on line 26 passes. The player appears about 24 m from the start deck and falls. **Restart checkpoint** in this scene before any Sector 3 checkpoint uses the same path (\`PauseMenu.cs:142-148\`).
+2. **Falls in Crown Spire never respawn.** \`Sector3ApproachBootstrap.cs:38-42\` runs every frame and sets the fall respawn height to the player's current Y minus 12. The threshold moves down with the player, so \`ThirdPersonPlayerController.cs:123-124\` never sees the player below it. A player who falls off a deck, including from blocker 1, keeps falling. The legend says a fall respawns the player at the last safe platform.
+3. **Final boss retry drops the player outside the floor.** \`CradleChamberBootstrap.cs:37\` saves checkpoint \`FINAL_GATE\` at (0, 0.9, −22). The floor is a cylinder of diameter 40 (\`CradleChamberBootstrap.cs:28\`, \`GreyboxPlay.cs:94-99\`), so its radius is 20 and Z −22 is outside it. On death, \`ThirdPersonPlayerController.cs:422\` moves the player to the checkpoint before the final-scene branch at lines 445-447 calls \`HeptarchBossController.RetryEncounter\`. The boss itself resets correctly (\`HeptarchBossController.cs:104-129\`: phase, segment, HP, core, spectacle, ending flags, time, and position), but the player lands off the floor and falls to the −8 fall plane, which respawns them at the same point. A fall off the edge does the same. The first spawn at (0, 0.9, −17.5) is on the floor, so the fight can be won without dying; any death or fall in the final fight is a dead end.
+
+### Re-review 9 fixes in 81fe3d2
+
+| Item | State at \`85ec5d6\` |
+|---|---|
+| Robot height | Fixed. \`SquadRobot.cs:130\` stores \`_floorY\`, and line 616 restores it. |
+| Squad reset on death or fall | Fixed. \`ThirdPersonPlayerController.cs:416\` and \`423\` call \`SquadTrigger.ResetActiveSquads\` (\`SquadTrigger.cs:27\`). |
+| Lock-on for SquadRobot | Fixed. \`ThirdPersonCameraRig.cs:189\`. Lock-on also includes the Conductor (211) and Heptarch (200). |
+| Printer input blocking and pause | Fixed. \`GameInputReader.cs:88\` clears input while \`PrinterStation.IsOpen\`. \`PauseMenu.cs:63\` closes an open printer instead of pausing. |
+| FlowScene input and confirm latch | Fixed. \`FlowScene.cs:38-47\` reads input in \`Update\` with \`_confirmLatch\`. |
+| CP2 overlapping the gate | Fixed. \`BossGate.cs:12\` respawns at (0, −25.1, 642). |
+| CP ordering | Partly fixed. \`RunState.cs:169\` refuses a lower rank in the same scene, but \`RunCheckpoint.cs:20\` still sets the local respawn unconditionally, so walking back can move the local respawn backward. |
+| Squad bypass | Not fixed. No barriers were added. The Sector 3 squad triggers are 16 m wide on 18–22 m decks (\`Sector3ApproachBootstrap.cs\` PlaceSquad). |
+| Twin Thrusters | Fixed. \`RunState.cs:96\` and \`161\` unlock the Sector 1 blueprint at the start of a run. |
+| Interrupted print | Fixed. The pending upgrade is stored in \`RunState.PendingUpgradeId\` (\`RunState.cs:26\`) and completed later. |
+| Insufficient-funds text | Fixed. \`PrinterStation.cs:247\`. |
+| Static flags, domain reload off | Fixed. \`PauseMenu.cs:42\` resets on SubsystemRegistration, and \`GameFlow.Load\` resets pause and printer state. |
+| Default tuning and materials | Tuning fixed through \`GameAssets\`. Materials partly fixed: \`GreyboxPlay.Box\` (\`GreyboxPlay.cs:82-91\`) still tints the default primitive material, which is used by the lounge, tutorial, home base, Sector 3, and Cradle. Check for magenta. |
+| Paused Lian delay | Not fixed. \`Sector1Flow.cs:29-32\` uses an absolute unscaled timestamp. \`Sector3Flow.cs:27-30\` repeats the pattern with 2.5 s. |
+
+### 8a73757 and 22b72ec: Sector 3
+
+- Build settings now list ten enabled scenes: Title, Opening, Tutorial, HomeBase_Printer, Sector1_Skybridge, Greybox_Arena, Sector3_Approach, Sector3_Arena, Cradle_Chamber, Ending. \`Final_Placeholder\` and \`Sector3_Placeholder\` are out of the list; \`Sector3_Placeholder.unity\` is still on disk.
+- \`FlowBootstrap.cs:81-98\` builds the approach, arena, and Cradle on load. After Lian, \`Sector1Flow.cs:33\` loads Sector3_Approach. The approach gate (\`Sector3ApproachBootstrap.cs:184-188\`) loads Sector3_Arena and saves \`S3_GATE\` at (23.81, −47.1, 50). After the Titan, \`Sector3Flow.cs:31\` loads Cradle_Chamber.
+- \`22b72ec\` matches the World legend: three tiers of 16 m from Y 0 to −48, 100 m each, lifts L1–L3, rings on tiers 1 and 3 with side bypasses, squad decks, C1–C3, the tip printer, and the gate.
+- **Major: lift timing.** \`Sector3ApproachBootstrap.cs:141\` sets \`period = 4\`, but the shuttle cycle is hold 1.5 + travel 2 + hold 1.5 + travel 2 = 7 s (\`MovingDeck.cs\` Shuttle). \`Mathf.Repeat\` wraps at 4 s, so the lift reaches the bottom at 3.5 s and snaps back to the top at 4 s, and the player on it is carried up.
+- Astra death returns to \`S3_GATE\` on the K2 deck (\`ThirdPersonPlayerController.cs:440-443\`). The arena is rebuilt on load, so the Titan starts at Phase 1. The Titan slow motion saves and restores timeScale around pause.
+- The exposed Titan gauntlet and core are unparented (\`ConductorBossController.cs:883\`), so hits on them may not reach the boss. The body can still be hit. Minor, needs a Play Mode check.
+- Sector 3 squads S3_S2, S3_S3, and S3_S4 all use \`BuildS2\`. Minor composition difference from the spec.
+
+### fbfac74: Pairing Lounge, T0, home printer
+
+- Confirming a pick starts the lounge cutscene (5 s sweet scene, 22 s kidnapping), then Tutorial at T0, then HomeBase_Printer, then Sector1_Skybridge. The old kidnapping card is no longer drawn (\`FlowScene.cs:214\`, \`DrawKidnapping\` is unused), so the chosen girl's Sector 1 naming and the seed display on that card are gone.
+- The lounge skip accepts any key except Esc, or gamepad A or Start (\`PairingLoungeBootstrap.cs:239-245\`). Start is also the pause button, so a gamepad skip may also pause. The skip does not check \`PauseMenu.IsPaused\`. \`girls[i]\` at line 144 has no length check.
+- T0 exit at Z 78 loads the home base without requiring the lessons or the Striker (\`TutorialBootstrap.cs:82-85\`). Minor.
+- Home base: the starter cache gives 30 scrap (\`HomeBasePrinterBootstrap.cs:65-69\`), and the cheapest upgrade costs 30 (\`PrinterStation.cs:302-308\`). The lift opens after any upgrade. No dead end found if the cache can be collected.
+- \`PrinterStation.BlocksCombatInput\` is true while merely in range (\`PrinterStation.cs:96\`), so deathblows are blocked near a closed printer. Minor.
+
+### 28e82fb: Heptarch Engine and ending
+
+- The engine has 3 segments of 360 HP and posture 150 (\`CradleChamberBootstrap.cs:80-93\`). Lock-on includes it. The core is unparented while exposed (\`HeptarchBossController.cs:485\`), the same concern as the Titan.
+- The final deathblow sets \`EndingReady\` (\`HeptarchBossController.cs:556-560\`). \`EndingBeat.cs:16-40\` runs 18 s of unscaled time, paused while the pause menu is open, then loads Ending. The black fade covers only the last 0.4 s.
+- The Ending card clears the run and returns to Title (\`FlowScene.cs:88-92\`). \`RunState.ClearRun\` (\`RunState.cs:107-126\`) clears scrap, upgrades, blueprint, pending print, credited slots, squads, caches, and scene checkpoints. **Quit to title** also clears the run (\`PauseMenu.cs:151-154\`). The ending → credits → title transition and cleanup look correct in code.
+- The Heptarch plays no audio. Set 8 is not wired.
+
+### Audio sets 7 and 8
+
+- Set 7 (\`edb48ee\`, Astra and Titan): 27 WAV files, all Git LFS pointers, and all 27 are referenced by \`Resources/Audio/AudioClipBank.asset\`.
+- Set 8 (\`5386901\`, Sector 2 brawler Rhea): 42 WAV files, all Git LFS pointers, and none is referenced by the bank or by code. They are unused, which fits Sector 2 not being built.
+
+### Metadata
+
+At \`85ec5d6\`, \`Assets/\` has 390 \`.meta\` files with unique, valid GUIDs, none missing, and no orphan except the old root \`Assets.meta\`. All ten build-settings scenes resolve. No LFS coverage mismatches. Serialized GUID references that do not resolve are Unity package scripts in the URP settings and in \`Greybox_Arena.unity\` (light, camera data, volume), as in earlier reviews.
+
+### Run length: ESTIMATE, untimed
+
+Static estimate only. Nothing was timed.
+
+| Segment | Skilled (min) | First clear (min) | Basis |
+|---|---:|---:|---|
+| Title, pick, lounge and kidnapping | 0.5 | 1.0 | 27 s cutscene, skippable |
+| T0 tutorial | 1.0 | 2.5 | about 80 m lane, one training Striker |
+| Home-base printer | 0.5 | 1.0 | cache, one 30-scrap print, lift |
+| Skybridge, 648 m, 3 squads | 3.5 | 5.5 | travel plus S1–S3 |
+| Lian, 2 × 300 HP | 3.0 | 4.5 | about 25/s combo damage with gaps, one or two deaths on a first clear |
+| Crown Spire, 300 m descent plus tip, 4 squads, lifts | 3.5 | 6.0 | lifts, jumps, rings, S3_S1–S4 |
+| Astra Titan, 3 × 320 HP | 4.0 | 6.0 | growth, giant-punch spectacle, retries |
+| Heptarch Engine, 3 × 360 HP | 4.0 | 6.0 | three deathblows |
+| Ending beat and credits | 0.5 | 0.5 | 18 s beat plus card |
+| **Total** | **about 20.5** | **about 33** | |
+
+Assumptions: run speed 8 m/s with slower effective travel through jumps and lifts; combo damage about 25/s with partial uptime; first clear includes learning and a few deaths in each boss and the descent; no squad is skipped; the cutscene is watched. Placeholder cards add nothing now.
+
+Compared with the official FAQ, "Provide at least 15 minutes of gameplay with a clear start and finish.", the estimate is above 15 minutes for both a skilled run and a first clear, but only if the three blockers are fixed so the run can reach credits. It is an estimate, not proof.
+
+Compared with the developer's claim of about 28 min skilled and about 40 min on a first clear: my skilled estimate is about 7.5 min lower and my first-clear estimate about 7 min lower. The likely differences are assumptions: the developer may use the GDD pacing values (GDD §11 gives the MVP first run about 47 min and a fast MVP run about 31–32 min, including Sector 2 design values that are not built), may count more retry time, or may assume slower boss damage than the combo rate used here. The claim was not found in the repo, so its basis could not be checked. Only Peter's timed run can settle it.
+
+### Smoke test
+
+\`docs/qa/smoke-test-first-open.md\` now starts at Title and covers the lounge, T0, home printer, Skybridge, Lian, Crown Spire, Astra, the Heptarch, the ending beat, credits, pause and quit, a stopwatch timed run, and a new section for Peter's OBS timed-run proof (build or commit, start and end stamps, death count, video file). The CachyOS steps are kept. The diff against the committed copy is \`the re-review 10 smoke-test diff\`, and it applies cleanly.
+
+## Re-review 11 10:20 AM EST, 9e89e8d
+
+Fetched \`claude-mode\` fresh. The tip is \`9e89e8d\` "Rename G9 turnaround to Miyako and add style-audit v2 sheets", later than \`0084702\`. Since re-review 10: \`b031c1e\` (blockouts), \`d977838\` (GDD v0.5.8 and Sector 3 greybox spec), \`0084702\` (the claimed re-review 10 fixes and the committed smoke test), and \`9e89e8d\` (art only). Static review only; Unity was not run.
+
+**Verdict: NOT READY** for Peter's first recorded Title-to-credits run. One new blocker stops the Crown Spire descent.
+
+### Blockers from re-review 10
+
+| Blocker | State at \`9e89e8d\` |
+|---|---|
+| Crown Spire first-entry spawn | Fixed. \`Sector3ApproachBootstrap.cs:26-27\` saves \`S3_Start\` at (23.96, 0.9, 1.41) when Sector 3 has no checkpoint, and line 29 uses it. \`RunState.cs\` also adds a Sector 3 default of (23.96, 0.9, 1.41) in \`UseCheckpointForScene\`. |
+| Crown Spire kill plane | Changed, but the replacement is a new blocker (below). The plane no longer follows the player (\`Sector3ApproachBootstrap.cs:40-56\`). |
+| Heptarch retry point | Fixed. \`CradleChamberBootstrap.cs:37\` saves \`FINAL_GATE\` at (0, 0.9, −17.5), on the floor. |
+
+### New blocker
+
+**Crown Spire fall plane respawns the player on solid decks.** \`Sector3ApproachBootstrap.cs:44-47\` anchors the plane to the checkpoint height, and \`FallPlane\` (lines 50-56) returns −28 when the checkpoint Y is above −16, −44 when it is above −32, and −60 otherwise.
+
+- After C1 (Y −15.1), the plane is −28. Tier 2 continues down to \`T2_DashLand\` and \`S2_Deck\` at floor Y −30 (\`Sector3ApproachBootstrap.cs:90-91\`), where the player stands at about Y −29.1, below −28. C2 comes only after those decks (line 94).
+- After C2 (Y −31.1), the plane is −44. Tier 3 continues to \`T3_DashLand\` and \`S3_Deck\` at floor Y −46 (lines 105-106), player about Y −45.1. C3 comes after (line 109).
+
+The player is respawned at the checkpoint as soon as they stand on those decks, and again on every retry, so the descent cannot be completed without a shortcut. The player transform is about 0.9 m above the floor, as the spawn heights show (0.9 on a floor at 0).
+
+### Majors from re-review 10
+
+| Major | State |
+|---|---|
+| Lift cycle | Fixed. \`Sector3ApproachBootstrap.cs:164-166\` uses \`axis = down\` and \`period = 7\`, matching hold 1.5 + travel 2 + hold 1.5 + travel 2. The new transfer lift uses period 12 for a 10 s cycle, which only adds a longer hold at the top. |
+| Squad bypass | Fixed in code. Entry and exit barriers span the deck width on Skybridge S1–S3 (\`Sector1SkybridgeBootstrap.cs:122-124\`) and Sector 3 S3_S1–S3_S4 (\`Sector3ApproachBootstrap.cs:140-144\`). The exit stays closed until the squad is cleared, and a reset reopens the entry (\`SquadTrigger.cs\`). Needs a Play Mode check that barriers cannot be jumped or dashed around. |
+| Checkpoint ordering | Fixed. \`RunCheckpoint.cs:19-21\` sets the local respawn to the run checkpoint position, which does not move backward when a lower-ranked checkpoint is refused. |
+| Paused post-boss delays | Fixed. \`Sector1Flow.cs\` and \`Sector3Flow.cs\` count down \`_advanceLeft\` only while \`Update\` runs, and \`Update\` returns while paused. |
+
+### Minors from re-review 10
+
+| Minor | State |
+|---|---|
+| Lounge skip on gamepad Start | Fixed. \`PairingLoungeBootstrap.cs:305\` accepts only button South. The cutscene also pauses while paused (line 42). |
+| T0 exit without lessons | Fixed. \`TutorialBootstrap.cs:82-83\` requires the parry, the dodge, and the Striker defeated, and shows a prompt otherwise. |
+| Deathblow blocked near a closed printer | Fixed. \`PrinterStation.cs:97\` blocks only while open. |
+| Hits on exposed cores | Fixed in code. \`CombatHitRelay\` is added to the Titan gauntlet and core (\`ConductorBossController.cs:160\`, \`169\`) and the Heptarch core (\`HeptarchBossController.cs:100\`). Player hits use \`GetComponentInParent<ICombatTarget>\` (\`KatanaCombatController.cs:360\`), which finds the relay. |
+| Greybox materials | Fixed in code. \`GreyboxPlay.Tint\` assigns \`GameAssets.Floor()\`, which is \`Greybox_Floor.mat\`, a URP Lit material. |
+| Kidnapping card and seed | Fixed. The lounge now shows the Kidnapping card with the seed (\`PairingLoungeBootstrap.cs\` Finish, \`FlowScene.cs:117-129\`), and Continue loads Tutorial (\`FlowScene.cs:254\`). |
+| \`girls[i]\` length | Fixed. \`PairingLoungeBootstrap.cs:194-195\`. |
+| Sector 3 squad makeup | Fixed. \`Sector3ApproachBootstrap.cs:124-127\` uses the four \`BuildS3Mvp\` squads. |
+
+### Loop, regressions, metadata
+
+- The Title → credits route is unchanged: Title, pick, lounge, Kidnapping card, Tutorial, HomeBase_Printer, Skybridge, Lian, Crown Spire, Astra, Cradle_Chamber, ending beat, Ending, Title. The new blocker is the only dead end found in code.
+- No other regression was found in the changed scripts. The tutorial lesson gate could trap a player only if the Striker cannot be defeated; after the dodge lesson it is no longer invulnerable.
+- \`Assets/\` has 391 \`.meta\` files, unique valid GUIDs, none missing, and only the old root \`Assets.meta\` orphaned. \`CombatHitRelay.cs.meta\` is present. Build settings still list the same ten enabled scenes in order. No LFS coverage mismatches.
+
+### Smoke test
+
+The committed \`docs/qa/smoke-test-first-open.md\` at \`9e89e8d\` is byte-identical to the re-review 10 local copy. It still says \`85ec5d6\`, still lists the three old blockers as expected failures, and does not mention the squad barriers, the lesson gate, or the Kidnapping card. It does not match the code at the tip. The corrected local copy is \`docs/qa/smoke-test-first-open.md\`, and the diff against the committed copy is \`the re-review 11 smoke-test diff\`, which applies cleanly. The smoke test describes itself as an editor check, so the recorded run should be the editor in Play Mode from \`Title.unity\`, with Movement Test Mode off.
+
+### Run length
+
+Unchanged from re-review 10: an untimed estimate of about 20.5 min skilled and about 33 min on a first clear. The squad barriers and the tutorial lesson gate do not change the estimate materially. It stays above the FAQ minimum, "Provide at least 15 minutes of gameplay with a clear start and finish.", but the run cannot reach credits while the Crown Spire blocker stands.
+
+## Re-review 12 10:23 AM EST, aca936f
+
+Fetched `claude-mode` fresh. The tip is `aca936f` "Keep Crown Spire fall planes below every deck before the next checkpoint". Since `9e89e8d`: `327988b` (two protagonist placeholder images and AI_DISCLOSURE.md) and `aca936f`. Static review only; Unity was not run.
+
+**Verdict: READY** for Peter's first recorded Title-to-credits run in the editor, Play Mode from `Title.unity`, with `movementTestMode` off. This is READY on a static check only. He should still stop if the Console shows red errors after import.
+
+### Crown Spire fall planes
+
+`Sector3ApproachBootstrap.cs:32-33` sets the plane on scene start, lines 41-48 update it, and lines 56-68 map the checkpoint ID to a plane. The player's transform stands 0.9 m above the floor.
+
+| Segment | Surfaces (`Sector3ApproachBootstrap.cs`) | Lowest floor | Lowest player center | Plane | Clearance below floor / below player |
+|---|---|---:|---:|---:|---:|
+| Start to C1 | Transfer lift 12 → 0 (184-189), Crown Anchor 0, Anchor connector 0, T1_Start 0, L1 0 → −8, T1_Land −8, R1_Deck and R1_Bypass −8, T1_Merge −8, T1_Ramp −8 → −10, T1_JumpLand −12, T1_DashLand −14, S1_Deck −14, T1_EndRamp −14 → −16, C1 −16 (77-92) | −16 | −15.1 | −24 | 8 m / 8.9 m |
+| C1 to C2 | T2_LaneA −16, L2 −16 → −24, T2_Land −24, T2_LaneB −24, T2_Ramp −24 → −26, T2_JumpLand −28, T2_DashLand −30, S2_Deck −30, T2_EndRamp −30 → −32, C2 −32 (95-104) | −32 | −31.1 | −38 | 6 m / 6.9 m |
+| C2 to C3 | T3_Lane −32, L3 −32 → −40, T3_Land −40, R2_Deck and R2_Bypass −40, T3_Merge −40, T3_Ramp −40 → −42, T3_JumpLand −44, T3_DashLand −46, S3_Deck −46, T3_EndRamp −46 → −48, C3 −48 (107-119) | −48 | −47.1 | −54 | 6 m / 6.9 m |
+| C3 to the tip | S4_Deck, Tip_Link, K1, K2, all −48 (122-125) | −48 | −47.1 | −60 | 12 m / 12.9 m |
+
+Lifts move downward by twice their amplitude (`Sector3ApproachBootstrap.cs:172-189`, `MovingDeck.cs`), so L1 reaches −8, L2 −24, L3 −40, and the transfer lift 0. The transfer lift lowest point is on the level of Crown Anchor. All planes are finite and `ThirdPersonPlayerController.cs:123-124` respawns the player below the plane, so no fall continues indefinitely. A player falling from a higher tier may land on a lower tier where they overlap; that does not block progress.
+
+### Boundaries and transitions
+
+- First entry saves `S3_Start` (`Sector3ApproachBootstrap.cs:26-27`), which uses the default −24. The plane changes at C1 (−38), C2 (−54), and C3 (−60). Each of those decks is reached on the previous segment's lower plane, which already covers that deck.
+- Walking back to an earlier checkpoint is refused by `RunState.SetCheckpoint` (`RunState.cs:169`), so the later plane stays, and earlier surfaces are higher.
+- A death or fall before the next checkpoint returns to the last checkpoint (`ThirdPersonPlayerController.cs:405-423`, `466-472`) without changing `CheckpointId`, so the same plane remains.
+- **Restart checkpoint** calls `UseCheckpointForScene` and reloads the scene (`PauseMenu.cs:142-148`). `RunState.cs:214-237` restores both the position and the checkpoint ID, and the new scene sets the matching plane.
+- The tip gate saves `S3_GATE` at (23.81, −47.1, 50) and loads Sector3_Arena (`Sector3ApproachBootstrap.cs:222-235`, `BossGate.cs`). The arena saves `S3_ARENA` and sets its own plane to −8 (`Sector3ArenaBootstrap.cs:27-30`). Death in the arena returns to `S3_GATE` (`ThirdPersonPlayerController.cs:440-443`), which uses −60.
+
+### Regressions
+
+No regression found. `Sector3ApproachBootstrap.cs` is the only code file changed since `9e89e8d`. Opening `Sector3_Approach` directly without an active run now always uses −24 (`Sector3ApproachBootstrap.cs:32`, `47`), so a direct-open test would respawn on the lower tiers. This is minor and does not affect a run started from Title. Metadata: 391 `.meta` files, unique GUIDs, none missing; no LFS mismatches; the two new protagonist images are outside `Assets/` and are LFS pointers.
+
+### Smoke test and recorded run
+
+The committed smoke test at `aca936f` is identical to the corrected re-review 11 copy. It still expects the re-review 11 blocker on tiers 2 and 3, so it does not match the tip. The corrected copy is `docs/qa/smoke-test-first-open.md`; the diff `the re-review 12 smoke-test diff` applies cleanly.
+
+The 15 ordered steps are in `docs/qa/first-recorded-run-steps.md`.
+
+Run length is unchanged: an untimed estimate of about 20.5 min skilled and about 33 min on a first clear.
+
+## Re-review 13 10:30 AM EST, 951c515
+
+Fetched `claude-mode` fresh. The tip is `951c515` "Add the MVP hair-colour picker and salvage gauntlet scrap intake"; there is nothing later. Reviewed `aca936f..951c515`. Static review only; Unity was not run.
+
+**Verdict: READY** for the first recorded Title-to-credits run. No blockers and no majors found. Apart from the added hair step, the route is unchanged.
+
+### Hair picker and flow
+
+- Start on Title opens the hair picker on the same scene, and confirming it clears the run and loads Opening (`FlowScene.cs:54-82`). There are six swatches, and Black is the default (`HairPalette.cs:12-33`).
+- Keyboard and gamepad confirm are read in `Update` with `_confirmLatch` (`FlowScene.cs:41-50`). `OnGUI` only handles mouse buttons, including **Continue** (`FlowScene.cs:213-226`). Navigation uses Left/Right arrows, A/D, d-pad, and left stick (`MenuNav.cs:34-51`).
+- The choice is saved to PlayerPrefs and `RunState.HairIndex` (`HairPalette.cs:35-41`). `BeginRun` reloads it (`RunState.cs:99`). `HeroLook` is attached to every gameplay player (`GreyboxPlay.cs:20`, `42`; `GreyboxArenaBootstrap.cs:209`, `231`; `Sector1SkybridgeBootstrap.cs:150`).
+- **Minor:** a new game does not reset hair to Black. The last confirmed colour is remembered across runs and across editor sessions (`HairPalette.cs:30-33`). Clearing the run clears scrap and upgrades but leaves the hair choice. The picker still appears, so the player can choose Black. This is persistent settings behavior, not necessarily a bug.
+- **Minor:** the Title hair picker has no Back or cancel button. The swatches are square buttons, and the selected marker is drawn after the swatch (`HairPicker.cs:19-30`), so the marker box may cover the selected colour. The hint in GDD §2.1 to preview the colour on the hero is not implemented; only the name changes.
+
+### Pause Settings
+
+- Settings is the fifth item (`PauseMenu.cs:72`, `126-130`, `151-154`). Opening it keeps the game paused, so timeScale stays 0 and gameplay input stays disabled (`PauseMenu.cs:158-169`).
+- Confirm or **Apply** saves the colour and returns to the pause menu (`PauseMenu.cs:62-67`, `108-113`). Esc or gamepad Start returns to the pause menu without saving (`PauseMenu.cs:83-88`). The if/else structure prevents one confirm from acting on both screens.
+- Resuming restores timeScale and input (`PauseMenu.cs:172-184`). `Pause()` clears `_settings` (line 161), so a leftover settings flag cannot reopen it on the next pause. No new static mutable state was added.
+- **Minor:** the Settings picker has no mouse Close or Cancel button, and gamepad B does not close it.
+
+### Scrap intake VFX
+
+- The VFX fires only after a successful credit for kills (`SquadDirector.cs:122-123`), caches (`ScrapPickup.cs:41-45`), and the Lian and Titan rewards (`Sector1Flow.cs:28-33`, `Sector3Flow.cs:28-31`). `ScrapIntake` itself never changes the wallet, so scrap is not double-counted. The boss gear event carries amount 1 but does not add scrap.
+- Boss rewards spawn during the 1.5 s and 2.5 s pre-transition delays. The fragments last 0.40 s of scaled time (`ScrapIntake.cs:62-70`) and are normal scene objects, so a scene load removes any remainder.
+- If the player is absent, `ScrapIntake.Play` uses the source position (`ScrapIntake.cs:27-30`). If a boss has already been removed, the source falls back to `Vector3.zero`, which is minor.
+- **Minor:** the VFX is not pooled. Each intake creates 2–6 cubes and calls `FindAnyObjectByType<HeroLook>` (`ScrapIntake.cs:27-45`). Each cube also instances a material, which is not explicitly destroyed. `Radius = 8f` is declared but unused; every fragment flies to the recorded palm position.
+- **Minor:** the fragments fly to the palm position captured when the effect starts, so they do not follow a moving hero (`ScrapIntake.cs:65`).
+- **Minor:** hair, gauntlet, and scrap fragments color the default primitive material (`HeroLook.cs:50`, `63`; `ScrapIntake.cs:39-41`) instead of using `GreyboxPlay.Tint`. Check for magenta.
+- **Event:** nothing subscribes to `OnScrapIntake` (`CombatEvents.cs:41`, `91`). There is therefore no unmatched subscription to leak, but no listener either. The boss scrap event is raised with kind `Enemy`; only the gear event uses `BossGear` (`Sector1Flow.cs:32-33`).
+
+### Audio
+
+- **Minor:** no new audio was wired. The hair picker and scrap intake are silent in the new code. GDD §2.1 asks for a suction sound followed by a metallic clink. The existing `Assets/_Game/Audio/sfx/2027-01-01-set2/scrap_pickup_01.wav` through `_03.wav` are not referenced by any scene or asset.
+
+### Metadata
+
+395 `.meta` files with unique, valid GUIDs and none missing; only the old root `Assets.meta` is orphaned. All four new scripts have `.meta` files. No LFS mismatches. The build scene list is unchanged: the same ten enabled scenes in order.
+
+### Documents
+
+Both documents are now committed, and both committed copies matched the previous local copies. Updated `docs/qa/smoke-test-first-open.md` and `docs/qa/first-recorded-run-steps.md` for the hair step, the timer starting at Title Start before the picker, Pause Settings, and the scrap VFX. Diffs: `the re-review 13 smoke-test diff` and `the re-review 13 recorded-run diff`; both apply cleanly.
+
+Run length is essentially unchanged: an untimed estimate of about 20.5 min skilled and about 33 min on a first clear, plus a few seconds for the hair picker.
+
+## Re-review 14 10:42 AM EST, ade8255
+
+Fetched `claude-mode` fresh. The tip is `ade8255` "Add the astral left hand and the sector-boss gear-tear beat"; there is nothing later. Reviewed `75ab189..ade8255`. Static review only; Unity was not run.
+
+**Verdict: READY** for a first recorded run that plays both gear-tear beats straight through, with the majors below to watch for. There is no unconditional blocker on the normal route.
+
+### 58ee4df: GDD v0.6.0
+
+The MVP route and scene order are unchanged. The salvage gauntlet becomes a cyan astral left hand, and scrap intake becomes constellation threads with the same 0.40 s pull. After each sector boss's final deathblow there is a 2.5 s gear-tear beat; the Heptarch has none. The GDD says the beat replaces an existing 2.5 s defeat timeline and adds no time.
+
+### Gear-tear flow
+
+- Only `Sector1Flow` and `Sector3Flow` create `GearTearSequence`. The beat starts when the boss is no longer alive: Lian shuts down when the final deathblow lock ends (`DuelistBossController.cs:373-379`), and the Titan shuts down after its 1.2 s shrink (`ConductorBossController.cs:268-276`). The Heptarch and the 18 s ending beat are unchanged.
+- Normal beats lock input at the start (`GearTearSequence.cs:62`) and unlock it at the end (`GearTearSequence.cs:140`). Pause freezes the timer (`GearTearSequence.cs:69`), including while Settings is open.
+- The first viewing cannot be skipped. A skip needs `SeenGearTear` for that boss and at least 0.50 s (`GearTearSequence.cs:84-90`). Esc pauses instead of skipping.
+- Rewards are written once in a normal beat: `CreditScrap` uses unique slots (`RunState.cs:260-265`), and the stripped, claimed, and seen flags are sets.
+- The old `Sector1Flow` and `Sector3Flow` delays were removed. Only `Finish` loads the next scene, and `_ended` prevents a second finish, so there is no double load (`GearTearSequence.cs:125-143`).
+- Quit to title during the beat clears the run, including the pending tear (`RunState.cs:131-134`).
+- `GearTearSequence` does not change timeScale. `GameFlow.Load` restores time and resumes pause. `IsPlaying` is reset in `Finish` and `OnDestroy` (`GearTearSequence.cs:246-249`); however, no other code reads `IsPlaying`.
+
+### Majors
+
+1. **Reloading with a pending tear loses ungranted rewards and does not advance.** `Sector1Flow.cs:21-24` and `Sector3Flow.cs:20-23` call `RecoverAndAdvance` on a new `GearTearSequence`. `RecoverAndAdvance` never calls `Begin` (`GearTearSequence.cs:145-154`), so the new object has no sector, boss, gear, scrap amount, or next scene. `Acquire` credits nothing (`GearTearSequence.cs:116`), no stripped or claimed flag is written, and `Finish` clears the pending flag without loading a scene (`GearTearSequence.cs:133-142`). The reloaded arena starts a fresh boss fight. Losing the reward before 1.30 s is permanent unless the boss is fought again; after 1.30 s the earlier reward remains and is not doubled. This also happens if the player dies during the beat, because death loads the approach and the pending flag stays set until the arena is entered again. **Fix:** store the pending sector's data and reconstruct the sequence before finishing.
+2. **Titan projectiles can still hit the player after the Titan dies.** `ConductorBossController` ticks its shots before checking whether the boss is alive (`ConductorBossController.cs:373-376`). Shots are cleared only in `ResetEncounter` (`ConductorBossController.cs:216`). The beat locks input but does not make the player invulnerable; both bosses remove their invulnerability when they shut down. A remaining shot can therefore kill the locked player, leading to the recovery failure above.
+3. **Resuming from pause unlocks input during the beat.** `PauseMenu.Resume` always enables gameplay input (`PauseMenu.cs:188`), and `GearTearSequence` does not lock it again. The player can move and attack for the rest of the beat. Input is released anyway at the end, so this does not leave input stuck.
+
+### Minors
+
+- **Repeat viewing differs from the GDD.** Seen flags live only in `RunState` and are cleared by `BeginRun` and `ClearRun` (`RunState.cs:105-109`, `131-134`). Nothing is stored in PlayerPrefs. GDD §2.2 says later runs should allow skipping. In a normal single run each sector boss is defeated once, so in practice every beat is unskippable. The first-viewing protection itself works.
+- Any keyboard key skips a repeat viewing, and the skip key does not need a latch. If the next scene is gameplay, a held key is unlikely to cause a new press, but confirm in Play Mode. There is no second load because `Finish` is guarded.
+- The beat does not restore the camera before the end, and the GDD's blend back from 2.00 s is missing.
+- `IsPlaying` has no `SubsystemRegistration` reset. `OnDestroy` resets it, and nothing reads it, so there is no observed effect.
+- No listener subscribes to the six new gear-tear events or to `OnScrapIntake`, so the beat has no dedicated audio.
+- **VFX allocation:** scrap intake still creates 2–6 cubes per intake. Each fragment now also creates a LineRenderer and a new material (`ScrapIntake.cs:60-64`), and neither the thread material nor the tinted materials are explicitly destroyed. The shader is found at runtime with `Shader.Find("Universal Render Pipeline/Unlit")`; if that shader is stripped from a player build, the fallback `Sprites/Default` is used, and if both are missing the constructor throws. Check a built player for magenta or missing threads.
+- The astral hand uses `GreyboxPlay.Tint` and creates material instances per player.
+
+### Metadata
+
+396 `.meta` files with unique, valid GUIDs and none missing; only the old root `Assets.meta` is orphaned. `GearTearSequence.cs.meta` is present. No LFS mismatches. The same ten build scenes remain enabled in order.
+
+### Documents and run length
+
+Both committed documents matched the previous local copies. Updated `docs/qa/smoke-test-first-open.md` and `docs/qa/first-recorded-run-steps.md`. Diffs: `the re-review 14 smoke-test diff` and `the re-review 14 recorded-run diff`; both apply cleanly.
+
+Run length changes by only about 1 second: Lian's post-shutdown wait grows from 1.5 s to 2.5 s, and Astra's stays 2.5 s. The untimed estimate remains about 20.5 min skilled and about 33 min on a first clear.
+
+## Re-review 15 10:45 AM EST, 5f3e9b1
+
+Fetched `claude-mode` fresh. The tip is `5f3e9b1` "Fix gear-tear recovery, Titan shot cleanup, and pause resume during the beat", the only commit in `ade8255..5f3e9b1`; there is nothing later. Static review only; Unity was not run. Nothing was committed or pushed.
+
+**Verdict: READY** for the first recorded run. All three re-review 14 majors are fixed. Remaining items are minor.
+
+### Re-review 14 items
+
+- **Recovery: fixed.** `Begin` saves the sector, boss, gear, scrap, scrap slot, and next scene (`GearTearSequence.cs:62`, `RunState.cs:291-299`). After **Restart checkpoint**, `PauseMenu.cs:192-199` reloads the same arena. After death, `ThirdPersonPlayerController.cs:432-444` returns to the preceding sector, keeping the pending data until the player re-enters the arena through `BossGate.cs:14-23`. Both flows then recover (`Sector1Flow.cs:21-25`, `Sector3Flow.cs:20-24`). `RecoverAndAdvance` restores every field and calls `Tear`, `Acquire`, and `Finish` (`GearTearSequence.cs:173-193`). Scrap is credited through a unique slot, and claimed gear is a set (`RunState.cs:265-271, 325-329`). This applies within the same running session; pending run data is in memory only.
+- **Titan shots: fixed.** Entering Shutdown clears the shots (`ConductorBossController.cs:276-277`), and `TickCombat` clears them and returns while Shutdown (`ConductorBossController.cs:375-379`). `ClearShots` expires and destroys each projectile (`ConductorBossController.cs:1193-1201`, `ConductorProjectile.cs:51-57`); expired projectiles do not tick (`ConductorProjectile.cs:59-61`).
+- **Invulnerability: fixed.** A separate `GearTear` flag is set by `Begin` (`PlayerVitals.cs:25`, `GearTearSequence.cs:65`), and `ReceiveAttack` ignores attacks while invulnerable (`PlayerVitals.cs:117-120`). Normal completion, skip, and recovery all end in `TickBlend`, which clears the flag and unlocks input (`GearTearSequence.cs:95-101, 134-171, 192`). Reload and quit to title load a new scene (`PauseMenu.cs:192-204`, `GameFlow.cs:19-26`). Only `RunState`, `PauseMenu`, `FlowBootstrap`, and `FlowAudio` use `DontDestroyOnLoad`, so the old player is destroyed; the new player starts with zero flags (`PlayerVitals.cs:65-72, 102-107`). New input readers enable themselves in `OnEnable` (`GameInputReader.cs:43-46`), and `OnDestroy` resets `IsPlaying` (`GearTearSequence.cs:291-294`).
+- **Pause resume: fixed.** Resume enables gameplay input only when the beat is not playing (`PauseMenu.cs:188`). `IsPlaying` remains true during the camera blend and clears at its end. Pausing freezes both the beat and the blend (`GearTearSequence.cs:70-79`).
+- **Seen flags: fixed.** `MarkGearTearSeen` saves `gearTear.seen.<bossId>` per boss in PlayerPrefs, and `SeenGearTear` reads it (`RunState.cs:308-323`). `BeginRun` and `ClearRun` clear only the in-memory set. The flag is set at the end of the beat, before the blend (`GearTearSequence.cs:143`). A first viewing is still unskippable; a repeat can be skipped only after 0.50 s (`GearTearSequence.cs:93-99`), consistent with GDD v0.6.0 (`docs/GDD.md:243`).
+- **Camera blend: partially fixed.** A 0.5 s blend now exists (`GearTearSequence.cs:153-171`). See the timing and camera notes below.
+- **Thread material: fixed as a serialized reference.** Threads share `GameAssets.Floor()` (`ScrapIntake.cs:53-69, 81`). `Assets/_Game/Resources/GameAssets.asset:17` assigns `floorMaterial` to GUID `ddbf5d0109299efbfc52067687426add`, which resolves through `Assets/_Game/Art/Materials/Greybox_Floor.mat.meta:2` to `Greybox_Floor.mat`. Its shader GUID `933532a4fcc9baf4fa0491de14d08ed7` is URP Lit (`Greybox_Floor.mat:11`). Runtime `Shader.Find` is now only a fallback. Sharing the material also stops the per-thread material allocation.
+
+### Post-boss regressions
+
+No double advance and no new soft-lock found. Each sector flow sets its own `_started` before either recovering or beginning (`Sector1Flow.cs:23-43`, `Sector3Flow.cs:22-42`). `Begin` and `RecoverAndAdvance` both return if the sequence has started or ended (`GearTearSequence.cs:49-50, 176-177`). `Finish` returns if the blend is already running, and the only scene load happens once at the end of the blend (`GearTearSequence.cs:136-137, 164-170`). No stuck invulnerability or input lock found. The Heptarch and ending are unchanged.
+
+### Remaining minors
+
+- **Camera blend may not be visible.** `Finish` re-enables the camera rig as the blend starts (`GearTearSequence.cs:148-150`), and the `CinemachineBrain` on the main camera is never disabled (`ThirdPersonCameraRig.cs:80-81`). Cinemachine normally updates the camera after `Update`, so it can overwrite the interpolation. The blend also eases too quickly: each frame it lerps from the current position by `u` instead of from a fixed starting pose (`GearTearSequence.cs:158-160`). Check the visible result in Play Mode.
+- **Timing differs from the GDD.** The blend starts at 2.50 s, making each normal beat about 3.0 s. The GDD places it at 2.00–2.50 s (`docs/GDD.md:222`). Recovery and skips also wait 0.5 s.
+- **Restart during the blend replays the boss fight.** `Finish` clears the pending flag before the blend (`GearTearSequence.cs:144`). A restart or death in that final 0.5 s keeps the granted rewards but starts a fresh boss fight. Clear the flag when loading the next scene instead.
+- **Recovery does not lock or protect the player.** `RecoverAndAdvance` grants rewards immediately but does not call `LockPlayer(true)` or `SetBeatInvulnerable(true)` (`GearTearSequence.cs:173-193`). For the 0.5 s recovery wait, the reloaded arena has a fresh boss, and the player can move. If the player dies then, the fight would have to be replayed because the pending flag is already cleared, but rewards are retained. Recovery also marks the beat as seen (`GearTearSequence.cs:143`), even if the first viewing was interrupted.
+- **Falls still damage the player.** `ApplyFallDamage` ignores invulnerability (`PlayerVitals.cs:155-159`). A fall in progress when the beat starts can still kill the player; death recovery handles that if it happens before the blend.
+- **Threads lose their cyan colour.** The shared floor material is opaque dark grey (`_BaseColor` 0.28, 0.3, 0.33). URP Lit does not use LineRenderer vertex colours, so the colours set at `ScrapIntake.cs:82-83` are ignored. Use a dedicated serialized URP unlit or particle material to keep the intended cyan, fading threads. Fragment and tint material allocation remains.
+- Carried over: no audio listeners for the gear-tear events, and `IsPlaying` still has no `SubsystemRegistration` reset.
+
+### Metadata
+
+The commit adds no new assets. All eight changed scripts still have their `.meta` files. There are 396 `.meta` files under `Assets/`, with unique, valid GUIDs and none missing; only the old root `Assets.meta` is orphaned. No LFS mismatches. The same ten build scenes remain enabled in order, and their GUIDs resolve.
+
+### Documents and run length
+
+Both committed documents still described the re-review 14 bugs. Corrected `docs/qa/smoke-test-first-open.md` and `docs/qa/first-recorded-run-steps.md`. Diffs: `the re-review 15 smoke-test diff` and `the re-review 15 recorded-run diff`; both apply cleanly. The two extra 0.5 s blends add one second to a run, so the untimed estimate remains about 20.5 min skilled and about 33 min on a first clear.
+
+## Re-review 16 11:17 AM EST, 75e108e
+
+Fetched `claude-mode` fresh. The tip is `75e108e` "Import the rigged protagonist model, idle, and URP materials"; there is nothing later. Reviewed `5f3e9b1..75e108e`, which also contains `97393b3` "Copy QA smoke-test docs and add protagonist turnaround v3". Static review only; Unity was not run. The committed FBX files were inspected with Blender using local copies whose SHA-256 hashes match the LFS pointers. Nothing was committed or pushed.
+
+**Verdict: READY** for the first recorded run. The swap does not break gameplay in either visual mode. The hair picker no longer changes the hero's appearance when the model is active, and the Tripo disclosure entry lacks license terms; fix the disclosure before submission.
+
+### Swap and fallback
+
+- `ProtagonistVisual.TryAttach` handles a null player and a null `Resources.Load` (`ProtagonistVisual.cs:15-23`). If there is no Animator, it adds one (`ProtagonistVisual.cs:31-33`). A missing controller is tolerated, leaving the Animator without that controller (`ProtagonistVisual.cs:34-38`). If the avatar is null, invalid, or not human, the instance is destroyed and the capsule stays visible (`ProtagonistVisual.cs:39-43`).
+- Minor edge case: if the avatar is valid but neither `Left_Hand` nor `LeftHand` exists, the capsule renderer is still hidden, and `HeroLook` then adds the capsule's hair, cuff, and hand (`ProtagonistVisual.cs:45-49`, `HeroLook.cs:36-83`). The actual FBX has `Left_Hand`, so this does not happen with the committed model.
+- The swap only disables the root MeshRenderer. It leaves the CharacterController, camera target, lock-on, and vitals unchanged. All gameplay players are created through `GreyboxPlay.cs:13-44`, `GreyboxArenaBootstrap.cs:203-233`, or `Sector1SkybridgeBootstrap.cs:127-151`, and all call `HeroLook.Attach`. The primitive CapsuleCollider is removed and replaced by a CharacterController. The serialized Greybox Arena player also has a CharacterController and scale 1 (`Greybox_Arena.unity:1006, 1023, 1082`).
+- The camera follows the player root (`GreyboxPlay.cs:66`, `ThirdPersonCameraRig.cs:130`), and lock-on uses the same root (`ThirdPersonCameraRig.cs:112-120`). Fall detection and respawning use the player root and its CharacterController (`ThirdPersonPlayerController.cs:123-125, 420-475`). Invulnerability remains on the root `PlayerVitals`. Repeated attaches on the same player do not duplicate the model (`HeroLook.cs:33-34`).
+- **Hair regression:** with the model active, `HeroLook` returns without creating tintable hair (`HeroLook.cs:42-44`). `ApplyHair` does nothing when `_hair` is null (`HeroLook.cs:85-90`). The Title picker and Pause Settings still save the colour, but neither initial selection nor later changes are visible. The capsule fallback still supports hair colours.
+- The model has its own cyan emissive left hand. `LeftPalm` is parented to `Left_Hand` with a local offset of 0.08 m along the bone's Z axis (`HeroLook.cs:39-42`); the capsule keeps its original palm position (`HeroLook.cs:79-82`). Scrap intake and the gear-tear camera both read `HeroLook.LeftPalm` (`ScrapIntake.cs:26-41`, `GearTearSequence.cs:230-231`).
+
+### Physics, animation, scale
+
+- Both FBX importers set `addColliders: 0` (`protagonist_rigged.fbx.meta:49`, idle `.meta:78`). Both prefabs are plain variants without added components, and the FBX contains only an armature and two meshes. No colliders or rigidbodies are added.
+- Root motion is explicitly disabled (`ProtagonistVisual.cs:37`). The controller has one looping Idle state (`Assets/_Game/Resources/Protagonist.controller:53-67`; idle `.meta:47-50, 57`). There are no locomotion animations, so the hero slides in the idle pose while moving.
+- The model is 1.75 m tall, with its feet at 0 in the bind pose. It is placed at player-local y = −0.9 (`ProtagonistVisual.cs:28`), exactly the bottom of the 1.8 m CharacterController centered at zero (`GreyboxPlay.cs:29-32`, `MovementTuning.asset:48`). The sampled idle frames put the lowest point between about −0.003 and −0.007 m. Scale is consistent: the FBX uses centimetre units and its child nodes have scale 100. The runtime changes only the position and rotation of the Unity root, preserving those child transforms.
+- **Likely sideways facing:** in the FBX, the toes point toward Blender +X, and the left hand is on +Y. Unity flips the X axis on import, so the model is expected to face Unity −X. The runtime sets `localRotation` to identity (`ProtagonistVisual.cs:29`). Verify in Play Mode; if confirmed, a Y rotation of 90° would face the model forward. Unity's Humanoid retargeting may affect the final orientation.
+- The idle clip does not bake root orientation or position into the pose (`protagonist_rigged_idle.fbx.meta:58-61`). Root motion is disabled, so this should not move the player, but check the visual height and loop during idle.
+
+### Assets, metadata, and size
+
+- **Duplicates:** the FBX itself exists only once, under `Assets/_Game/Characters/Protagonist/`. Both `Assets/_Game/Characters/Protagonist/Protagonist.prefab` and `Assets/_Game/Resources/Protagonist.prefab` reference the same FBX GUID `41c05ca165484980ae9b899b15e655b5`. The two prefabs and two controllers are identical small copies with distinct GUIDs. There is no GUID clash and the model is not doubled in the build by the Resources copies. The duplicates can still drift apart if only one is edited.
+- **Other redundancy:** both the character FBX and the idle FBX contain the full meshes and embed the same base-colour and normal images, about 7 MiB of images per file (14 MiB together). The idle FBX could be animation-only and exported without embedded media. `protagonist_metallic_roughness.png` and `Protagonist_Katana.mat` are unused; the katana uses the remapped body material, which is correct for the FBX.
+- 413 `.meta` files under `Assets/`, unique and valid GUIDs, none missing; only the old root `Assets.meta` is orphaned. No LFS mismatches. Both FBX files and all four textures are LFS pointers. All project GUID references in the new assets resolve; the material shader GUID is the external URP Lit shader.
+- **Humanoid import:** `protagonist_rigged.fbx.meta:95-116` sets `animationType: 3` (Humanoid) and `avatarSetup: 1` (create avatar). `human` and `skeleton` are empty, but `autoGenerateAvatarMappingIfUnspecified: 1`. The FBX has 67 bones with recognizable names, including all standard limbs. The idle copies this avatar (`protagonist_rigged_idle.fbx.meta:144-145`), and its take `Armature|Scene`, frames 1–423, matches the FBX. Whether Unity generates a valid avatar is still unverified; the runtime falls back to the capsule if it does not.
+- Both controllers reference animation sub-asset `fileID: 7400000` (`Assets/_Game/Resources/Protagonist.controller:67`). Confirm in Unity that the Idle state actually plays this clip.
+- All four textures are 2048×2048, imported at max 2048 with normal compression, mipmaps, and no read/write. Base colour is sRGB; the normal map is set to Normal Map; both metallic maps are linear. Crunch compression is off, and there is no Standalone override.
+- **Material shaders:** all three materials use URP Lit. The body and katana materials have no enabled shader keywords, and the astral material enables only `_EMISSION` (`Protagonist_Body.mat:14`, `AstralHand_Emissive.mat:14-15`), although all assign normal and metallic maps. Without `_NORMALMAP` and `_METALLICSPECGLOSSMAP`, those maps are ignored, and `_Metallic: 1` can make the whole character look metallic. Unity's material inspector may add the keywords when the material is validated; check in Play Mode and in a build.
+- **Build-size estimate:** the new Unity-side files total 27.9 MiB in LFS. In a Windows build, the three used textures take about 16 MiB as compressed textures with mipmaps (5.33 MiB each). Meshes and the idle animation should add roughly 2–4 MiB, for about **18–25 MiB** before build and ZIP compression, and likely less in the ZIP. This is well within the 512 MiB compressed and 2 GiB unpacked limits.
+
+### Compliance
+
+- `AI_DISCLOSURE.md:3209-3250` has a Tripo entry dated 2027-01-01. It lists the Tripo operations, Blender cleanup, tasks, and output. **The license or terms and the account tier are missing.** The entry also still says "Not committed to the repo" (line 3211). Add the terms, the tier used, and the committed asset paths.
+- Tripo Terms of User Agreement, last updated November 13, 2026, https://www.tripo3d.ai/terms, section 5.2: "Whether you use free or paid Services, rights you lawfully hold in User Assets belong to you, and Holymolly does not acquire those rights merely by providing the Service; third-party rights are unaffected."
+- Free, section 5.2.1: "Free Outputs are public by default. For Free Outputs that you have the right to dispose of, you agree, to the extent permitted by law, to waive the relevant copyright and related rights and allow anyone, worldwide and permanently, to use, copy, modify, distribute or commercially exploit them free of charge, without further permission, payment or attribution." The same section says a later purchase does not revoke that waiver.
+- Paid, section 5.2.2: "Rights in Paid Content belong to you or the person who lawfully holds the relevant intellectual property rights", and users may distribute Paid Content "including for commercial purposes". Paid content keeps that status after cancellation.
+- Tripo's help page https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially conflicts with those terms: it answers "Yes, if you are on a paid plan." and lists free users' commercial use as "Not granted". It names the Terms of Service as authoritative. This model was generated through the Tripo connector, so confirm which terms covered that access.
+- Which tier applies to Peter's account is Peter's call.
+
+### Documents
+
+Started from the committed copies, which matched the previous local copies, and added the protagonist-or-capsule check to `docs/qa/smoke-test-first-open.md` and `docs/qa/first-recorded-run-steps.md`, recording the known hair issue. Diffs: `the re-review 16 smoke-test diff` and `the re-review 16 recorded-run diff`; both apply cleanly.
+
+## Re-review 17 11:55 AM EST, 3d67d52..99563c4
+
+Static review only. Unity was not run. The clone was fetched; nothing was committed or pushed. Tip of claude-mode is 99563c4 (11:49 AM EST). Commits: b386d39 GDD v0.6.1, 918e94a Sector 1 kit, 18f59f5 run #28 starter kit, 25f036e GDD v0.6.2, 99563c4 hair-slot protagonist.
+
+### Verdict
+
+- Peter's recorded run at 99563c4: **READY**, with two major bugs to log if they appear. The route from Title to credits is not blocked if the home starter cache is collected.
+- Friend playtest build at 99563c4: **NOT READY**. The first friends playtest is the starter kit and Sector 1, which includes the home printer. Every print is refused (PrinterStation.cs:233, 241-243), and later scrap intakes can vanish (ScrapIntake.cs:88, 99-109).
+
+### Move or stay
+
+- Recorded run: move to 99563c4. It adds the starter moves, in-place Retry, scrap-as-XP, and hair tinting, and no required path needs the missing acrobatics pack.
+- Friend build: stay on 3d67d52 until the printer refusal and the scrap-pool reuse bug are fixed. 3d67d52 still charges for prints and opens the lift after a print or the cache.
+
+### Blockers for the friend build
+
+- **Printer cannot print.** TryPrint sets cost = 0 (PrinterStation.cs:233), then if (cost <= 0) denies with "That upgrade is already maxed." (241-243). The UI shows "Free" while an upgrade can still be bought (166-167). GDD v0.6.2 makes printer refinements free, but the free print never succeeds. The lift opens after the home_starter cache or any upgrade (HomeBasePrinterBootstrap.cs:37, 68), so collecting the cache still opens it.
+- **Pooled scrap bits break on reuse.** ScrapBitFlyer.Begin adds a new LineRenderer on every reuse (ScrapIntake.cs:88) and does not reset _age (61-62). After the first 0.40 s flight, a reused bit already has _age >= _life, so it deactivates at once (99-109). Extra line renderers accumulate on the pooled object. Visual only; the wallet still updates.
+
+### Majors and minors
+
+- Missing .meta files for the Sector 1 kit added in 918e94a: 26 FBX and 4 textures under Assets/_Game/Environment/Sector1/Skybridge/, plus their folders. No scene references the kit, so it should stay out of the player build. Unity will generate the metas on import. No duplicate GUIDs and no LFS pointer mismatches. Minor for the recorded run; fix before a clean friend build.
+- Death card does not pause the world (DeathScreen.cs never sets timeScale). Esc can still pause while the card is up, and Retry while paused leaves timeScale at 0 until Resume (PauseMenu.cs:171-184). Minor; confirm in Play Mode.
+- ResetForRetry does not clear quick-draw phase, cooldown, or buffer (KatanaCombatController.cs:644-660). A quick draw interrupted by death can resume after Retry. Minor.
+- Pause shake button is mouse-only (PauseMenu.cs:137-138). Minor.
+- Old protagonist_rigged.fbx (8,194,700 bytes) and protagonist_rigged_idle.fbx (8,872,828 bytes) remain. Only their own metas reference GUIDs 41c05ca165484980ae9b899b15e655b5 and 5c008add5230425991f0ab6d71f74bc9. Orphaned duplicates in the repo; unreferenced assets normally stay out of the player build. Minor.
+- Earlier Tripo license/terms gap in AI_DISCLOSURE.md is unchanged. The kit (918e94a) and hair-slot split (99563c4) are disclosed; the hair slot adds no new generative tool.
+
+### Checks that passed
+
+- Compile: no FindObjectOfType / FindObjectsOfType; new scripts use FindAnyObjectByType. GameFeel.cs.meta and DeathScreen.cs.meta exist. Build list is still ten scenes, Title first.
+- Quick draw is V and D-pad Right (GameInputReader.cs:145). No other gameplay binding uses V. D-pad Right is also menu navigation in Pause Settings, where gameplay input is disabled.
+- Dodge i-frames are 0.00-0.20 s (MovementTuning.cs:29-30). Quick-draw cooldown is 4 s, or 3 s from level 7. Buffering does not decay while timeScale is 0, so a press during hit-stop is kept.
+- T0 stepping platform at Z 64-68 and G09-G11 stepping decks leave 4 m gaps, crossable with single jumps. Those walls are no longer runnable.
+- Double jump unlocks at the Sector 1 gear-tear. Acrobatics unlocks only for Sector 2, which is not on the current route. No current required path needs wall run.
+- Level thresholds match GDD levels 1-10. Level bonus is +10 HP and +5 posture per level. Current route without optional caches ends near 691 XP, level 7, because Sector 2 and the final-approach squads are not in the build. The 191 XP MVP Sector 3 transition award is still in code; GDD v0.6.2 removes that compensation once Sector 2 exists. Expected to change.
+- Retry is in place for Lian, Astra, and the Heptarch, and restores HP and posture.
+
+### GDD v0.6.2 (25f036e), QA flow only
+
+MVP now includes a shortened Sector 2 with Iris and the acrobatics pack, and the Sector 3 acrobatics bypass is removed (docs/GDD.md:11). Both MVP and Target include Sector 2 (docs/GDD.md:687, 1176). No Sector 2 scene exists at 99563c4, and Lian still loads Sector 3 (Sector1Flow.cs:43). The missing acrobatics grant is **EXPECTED-TO-CHANGE**, not a current bug. Scrap is XP and printer refinements are free (docs/GDD.md:10).
+
+### Hair slot (99563c4)
+
+- Model meta GUID c61146c7924a42719e8438c7f0d66e3c: Humanoid (animationType: 3), avatarSetup: 1. Idle meta GUID c44c80a3d1a54422b4c5f796547c9e85: Humanoid, copies that avatar, looping Idle. Both prefabs point at the hair-slot model; both controllers point at the hair-slot idle. Avatar validity cannot be proven without Unity. If the avatar is missing, invalid, or not human, the instance is destroyed and the capsule stays (ProtagonistVisual.cs:39-48).
+- TintHairSlot uses sharedMaterials and a MaterialPropertyBlock on the slot whose name contains Hair_Tint (HeroLook.cs:96-110). It does not call renderer.material, so it does not leak a material instance. Title and Pause both save through HairPalette.Save, which calls HeroLook.ApplyAll (HairPalette.cs:33-39; FlowScene.cs:63, 223; PauseMenu.cs:64, 116). Hair_Tint is remapped to Hair_Tint.mat.
+- New FBX and texture files are LFS pointers. Idle clip reference is the hair-slot idle.
+- Nape seam: on the matching FBX, UVs are continuous across the hair/body boundary (0 of 102 samples split). Split normals differ by more than 30 degrees on 24 of 102 boundary samples, max 132.7 degrees, including nape-area points. A dark shading seam at the nape is possible and must be checked in the Editor. The Blender preview does not clearly show one.
+
+### Run estimate
+
+Unchanged: about 20.5 minutes skilled and about 33 minutes on a first clear. In-place Retry removes the walk back from the Skybridge after a boss death, which can shorten a run with deaths, but does not change the no-death estimate.
+
+### Documents
+
+Started from the committed copies at 99563c4. Updated docs/qa/smoke-test-first-open.md and docs/qa/first-recorded-run-steps.md with the run #28 checks and the three hair-slot checks. Diffs: the re-review 17 smoke-test diff and the re-review 17 recorded-run diff; both apply cleanly.

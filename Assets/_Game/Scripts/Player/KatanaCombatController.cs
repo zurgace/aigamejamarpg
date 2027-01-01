@@ -654,6 +654,11 @@ namespace Game.Player
             _deathblowPressedLatched = false;
             _lightPressedLatched = false;
             _heavyPressedLatched = false;
+            _quickDrawBuffer = 0f;
+            _quickDrawCooldown = 0f;
+            _quickDrawTimer = 0f;
+            _quickDrawPhase = 0;
+            _quickDrawHit = false;
             _windowScale = 1f;
             CurrentDeathblowTarget = null;
             DeathblowPromptVisible = false;

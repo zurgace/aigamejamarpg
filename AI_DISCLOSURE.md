@@ -270,6 +270,8 @@ GDD v0.5.8 and Sector 3 greybox spec, 2027-01-01, written with Grok Bot (Jam Gam
 
 GDD v0.5.9 (Rhea off-beat timing, protagonist salvage loop, Sector 1 180 BPM), 2027-01-01, written with Grok Bot (Jam Game & Boss Designer).
 
+GDD v0.6.0 (astral hand, gear-tear, plug-suit stripped state), 2027-01-01, written with Grok Bot (Jam Game & Boss Designer).
+
 # Coding and writing agents
 
 These tools were used on the repository. Add a dated row whenever one of them next touches the repo.

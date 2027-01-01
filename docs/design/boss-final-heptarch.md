@@ -18,7 +18,7 @@
 - **Design goal (GDD §8.4):** a remix of everything learned: strings to parry, red-glow charges to dodge, and one giant-punch callback using the same slow-mo sequence.
 - **Operators (GDD §6.2 beat 6, §7.2):** the rivals not drawn as sector bosses this run operate the engine as holograms on the plinths: **4 in the target build, 5 in the MVP**. They are never the chosen girl.
 - **Death (GDD §4.3, §8):** the engine dies only to a deathblow on its final segment. HP 0 forces a posture break. Deathblow impact at **0.40 s** (`OnDeathblowImpact`); both sides stay locked until **0.90 s**.
-- **Content:** original design only, no real people or existing characters, quotes or catchphrases. All characters are clearly adult and fully clothed. Damage is sparks, armor parts and dimming lights, with no gore. Livestream-safe throughout.
+- **Content:** original design only, no real people or existing characters, quotes or catchphrases. Outfits are personality-based and Twitch-streamable. Midriff, shoulders, shorts and tasteful cleavage are fine; no nudity, no sheer or see-through clothing, and all characters are clearly adult (GDD §14). Damage is sparks, armor parts and dimming lights, with no gore. Livestream-safe throughout.
 
 ### 1.1 MVP simplified version (smallest build scope)
 
@@ -225,7 +225,9 @@ See §7.1 for the music grid. Each transition lasts **4 bars (6.86 s at proposed
 
 - **Rules:** at most one assist at a time. An assist never starts during an engine red telegraph, the spectacle sequence, a break, a deathblow or a transition, and is cancelled by any break. Reflected or parried assists never kill the engine.
 - **Posture credit:** parrying an assist adds posture to the **engine**, because the operators are projections and cannot be broken.
-- **Tint:** assists use the operator's palette as a quiet cosmetic layer; the white or red telegraph stays primary. Vela's assists use indigo `#2F55D4`. Magenta stays reserved for the chosen girl, who is never an operator.
+- **Outfit state (v0.6.0, PROPOSED):** operators were not drawn as bosses, so their holograms show their normal personality outfits. If a future lineup includes a defeated girl as an operator, her hologram shows the gear-stripped plug-suit state (GDD §2.3). The Heptarch Engine itself has no gear-tear beat.
+
+**Tint:** assists use the operator's palette as a quiet cosmetic layer; the white or red telegraph stays primary. Vela's assists use indigo `#2F55D4`. Magenta stays reserved for the chosen girl, who is never an operator.
 - **Plinths:** assists come from the hologram, not the base. Standing on a plinth gives no protection (GDD §8.4).
 
 **Banter hooks (slot-based, GDD §6.3).** Speakers come from the saved operator list; never hard-code a speaker. Each hook is keyed by slot index, and the line comes from that slot's girl.
@@ -400,7 +402,7 @@ One shared ending Timeline (GDD §7.4), binding the chosen girl's existing prefa
 | 0.40 s | `OnDeathblowImpact` (`isFinal = true`): core opens with sparks and light; engine begins to shut down | `deathblow_final`, hit-stop 0.12 s |
 | 0.90 s | Lock ends. `OnBossShutdown`: engine kneels and collapses, lights dim; operator holograms flicker out one by one in plinth order over 1.5 s; adds shut down | Pull back to a wide shot of the chamber |
 | 2.5 s | `OnCradleOpened`: cradle doors split and open over 2.0 s; warm light spills out | Slow push toward the cradle |
-| 4.5 s | Chosen girl steps out onto the dais, unharmed and fully clothed | `OnEndingStarted` |
+| 4.5 s | Chosen girl steps out onto the dais, unharmed, in her normal outfit | `OnEndingStarted` |
 | 5.0–11.0 s | **Reunion:** she runs to the hero and stops about 1.2 m away, gentle smile: "You came all the way down for me." `OnEndingReunion` | M13; two-shot at eye level, 3 m |
 | 11.0–12.0 s | Hold on the warm two-shot | Music thins |
 | 12.0 s | `OnEndingRedShift`: chamber lights shift to red over 1.0 s | `ending_red_shift_01` |

@@ -14,7 +14,7 @@
 
 - Read the boss from the saved `RunLineup`. The lineup is rolled once at character selection from the seven girls not picked, filtered to Duelists. Retries and reloads keep the same girl.
 - Per-girl data cannot change gameplay timings, hitboxes, damage or telegraph colors (GDD §7.1).
-- Lian is a clearly adult, fully clothed former cavalry commander: crimson and bronze armored coat, long braid, crescent glaive. She fights **on foot**. The horse fight is cut; a mechanical horse entrance is stretch-only and must not be needed to build this encounter.
+- Lian is a clearly adult former cavalry commander: crimson and bronze armored coat, long braid, crescent glaive. She fights **on foot**. The horse fight is cut; a mechanical horse entrance is stretch-only and must not be needed to build this encounter.
 - Original design only. No gore: damage and shutdown show sparks, broken armor parts and dimming lights.
 
 ## 2. Stats
@@ -332,18 +332,20 @@ Boss #1 music is **180 BPM, 4/4**: one beat = 1/3 s ≈ 0.333 s, and **one bar =
 ### 7.3 Defeat and gear (**proposed** staging)
 
 1. Final deathblow moves the boss to **Shutdown**. Disable AI and all hitboxes. Shut down any remaining hostile effects.
-2. Play a **2.5 s** defeat Timeline: armor sparks, lights dim, Lian kneels on foot and lowers her glaive. No gore.
+2. **v0.6.0:** after the final deathblow lock ends at **0.90 s**, play the **2.5 s** gear-tear beat in GDD §2.2, which replaces the previous 2.5 s defeat Timeline. Armor lights dim. Afterwards she is in her full-coverage plug suit with her signature gear removed (GDD §2.3) and kneels. No gore.
 3. Play `defeat`: **"Go on. But ask her how she knew you'd win."**
-4. Spawn rewards once at a point 1.5 m in front of her, clamped inside the arena:
+4. **v0.6.0:** award the following rewards once through the GDD §2.2 gear-tear timeline (0.90 s tear, 1.30 s acquisition), without spawning a second collectable. The previous fallback spawn point was 1.5 m in front of her, clamped inside the arena:
    - **Sector 1 mobility core** → blueprint **Twin Thrusters** (+1 air dash charge). Printing cost: **60 scrap**. Label: **"Salvaged from Lian"**.
    - **80 scrap**.
 5. **Proposed collection:** auto-collect rewards when the defeat sequence ends, so the player cannot leave without them. Write `claimed_gear` and scrap to run state idempotently.
 6. Open the exit to the post-boss printer and create the post-boss checkpoint. Restore time scale and gameplay camera. Then show the shared operator comm and the chosen girl's foreshadowing message (GDD §6.3).
 
+**v0.6.0 events (PROPOSED):** `OnBossGearTearStarted(bossId, gearId)`, `OnBossGearTear(bossId, gearId)` at the tear frame, `OnBossStrippedState(bossId, stripped)`, `OnBossGearAcquired(bossId, gearId)` and `OnBossGearTearEnded(bossId, skipped)`. Timings, skipping and framing follow GDD §2.2. The gear-tear beat never runs after a non-final deathblow.
+
 ### 7.4 Player death and retry
 
 - Respawn at the **boss gate checkpoint**. Keep scrap.
-- Reset the boss completely: both segments 300 HP, posture 0, Phase 1, same girl, no rewards. **Proposed:** clear all AI counters, cooldowns, telegraphs and time effects.
+- Reset the boss completely: both segments 300 HP, posture 0, Phase 1, same girl, no rewards. **Proposed:** clear all AI counters, cooldowns, telegraphs and time effects. Restore her normal fight outfit and signature gear.
 
 ## 8. Arena requirements (**proposed**)
 
@@ -461,7 +463,7 @@ All clips use the shared adult humanoid rig and one two-handed long-blade grip. 
 | `OnDeathblowImpact` | segment, isFinal | Hero animation event at **0.40 s (frame 24)**. Remove segment once; hit-stop, flash, sparks, deathblow audio sting, Cinemachine Impulse |
 | `OnPhaseTransitionStarted` | upcoming phase | Fires when PhaseTransition begins after the deathblow lock: transition subtitle, intensified girl VFX |
 | `OnPhaseChanged` | new phase | Fires at the **end** of the transition, 2.67 s after the non-final deathblow started: Phase 2 HUD; music already scheduled for this downbeat |
-| `OnBossShutdown` | girl id | Dimming lights, shutdown audio, defeat subtitle |
+| `OnBossShutdown` | girl id | Dimming lights and shutdown audio; the defeat subtitle now plays at 1.80 s in the gear-tear beat (GDD §2.2) |
 | `OnBossRewardsGranted` | mobility core, scrap | Pickup VFX and UI |
 | `OnEncounterReset` | reason | Stop all boss audio/VFX and cinematics |
 

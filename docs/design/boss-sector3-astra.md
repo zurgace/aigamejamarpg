@@ -15,8 +15,8 @@
 
 - **Assignment (GDD v0.5.5, current rule):** read the boss from the saved `RunLineup`. The lineup is rolled once at character selection from the seven girls not picked, filtered to Conductors (Astra, Iris, Vela). Retries and reloads keep the same girl. **This doc presents Astra as the Sector 3 boss**; if the lineup draws Iris or Vela, the same fight runs with her presentation (§1.2).
 - Per-girl data cannot change gameplay timings, hitboxes, damage or telegraph colors (GDD §7.1).
-- Astra is a clearly adult, fully clothed cool star-navigator: midnight blue and gold, tall collar, long silver-blue hair, floating astrolabe disc. Original design only. No gore: damage and shutdown show sparks, broken armor parts and dimming lights. Livestream-safe throughout.
-- **Giant-scale framing stays tasteful:** the giant attacks with her hands, feet and energy, never with her body. Every Titan deathblow targets the mechanical Titan Core on the back of her right gauntlet; no strike targets her body. Break, kneel and shrink poses are neutral and balanced, and she stays fully clothed while shrinking (GDD §8.3).
+- Astra is a clearly adult cool star-navigator: midnight blue and gold, tall collar, long silver-blue hair, floating astrolabe disc. Original design only. No gore: damage and shutdown show sparks, broken armor parts and dimming lights. Livestream-safe throughout.
+- **Giant-scale framing stays tasteful:** the giant attacks with her hands, feet and energy, never with her body. Every Titan deathblow targets the mechanical Titan Core on the back of her right gauntlet; no strike targets her body. Break, kneel and shrink poses are neutral and balanced, following GDD §14 while shrinking (GDD §8.3).
 
 ### 1.1 Astra presentation
 
@@ -410,19 +410,21 @@ Growth transitions use **4 bars instead of Boss #1's 2**, because the deathblow 
 
 ### 7.3 Defeat and gear
 
-1. Final deathblow: at **0.40 s** the core cracks with sparks and light. After the hero's animation ends at **0.90 s**, she **shrinks back to human scale over 1.2 s**, still kneeling and fully clothed. Fire `OnBossShutdown` at the start of the shrink (**proposed** point).
-2. Keep the side shot through the shrink, then return to the gameplay camera in 0.4 s.
-3. Hand off to `defeat`: **"She told us exactly when you'd arrive..."** (**proposed** 2.5 s defeat beat as Boss #1).
-4. Spawn rewards once, 1.5 m in front of her, clamped inside the arena:
+1. Final deathblow: at **0.40 s** the core cracks with sparks and light. After the hero's animation ends at **0.90 s**, she **shrinks back to human scale over 1.2 s**, still kneeling. Fire `OnBossShutdown` at the start of the shrink (**proposed** point).
+2. Keep the side shot through the shrink.
+3. **v0.6.0:** at **2.10 s** from the final deathblow start, after the shrink ends at **0.90 + 1.2 s**, play the **2.5 s** gear-tear beat in GDD §2.2. The same applies to Iris and Vela. It replaces the previous defeat beat and returns to the gameplay camera during its final 0.5 s. She ends in her full-coverage plug suit with her signature gear removed (GDD §2.3). During it, play `defeat`: **"She told us exactly when you'd arrive..."** (at 1.80 s into the gear-tear beat).
+4. **v0.6.0:** award the following rewards once through the GDD §2.2 gear-tear timeline (0.90 s tear, 1.30 s acquisition), without spawning a second collectable. The previous fallback spawn point was 1.5 m in front of her, clamped inside the arena:
    - **Titan Core fragment** → blueprint **Titan Knuckle Servo** (heavy attacks deal +50% posture damage). Printing cost: **100 scrap**. Label: **"Salvaged from Astra"**.
    - **120 scrap**.
 5. Auto-collect rewards when the defeat sequence ends (**proposed**, as Boss #1).
 6. Open the exit arch and create the post-boss checkpoint. The exit leads across a short bridge to the post-boss printer, then the 8 m × 8 m drop shaft to the Bottom (GDD §6.2). Show the operator comm "That's the last sector. You'll find us at the bottom." and the chosen girl's foreshadowing message.
 
+**v0.6.0 events (PROPOSED):** `OnBossGearTearStarted(bossId, gearId)`, `OnBossGearTear(bossId, gearId)` at the tear frame, `OnBossStrippedState(bossId, stripped)`, `OnBossGearAcquired(bossId, gearId)` and `OnBossGearTearEnded(bossId, skipped)`. Timings, skipping and framing follow GDD §2.2. The gear-tear beat never runs after a non-final deathblow.
+
 ### 7.4 Player death and retry
 
 - Respawn at the **boss gate checkpoint** in the vestibule. Keep scrap.
-- Reset completely: all three segments 320 HP, posture 0, Phase 1 at human scale, core back in CR8, gauntlet removed, same girl, no rewards, assist miss count 0, time scale 1.
+- Reset completely: all three segments 320 HP, posture 0, Phase 1 at human scale, core back in CR8, gauntlet removed, same girl, no rewards, assist miss count 0, time scale 1. Restore her normal fight outfit and signature gear.
 
 ## 8. Arena requirements
 

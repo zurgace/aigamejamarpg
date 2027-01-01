@@ -1,9 +1,15 @@
-# [TITLE] — Game Design Document v0.5.9 (revised draft)
+# [TITLE] — Game Design Document v0.6.0 (revised draft)
 
 > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
+
+## Changelog v0.6.0 (Jan 1, 2027)
+
+- **Astral left hand (Peter's protagonist change):** replaces the hero's mechanical salvage gauntlet with a glowing, translucent cyan astral left hand with constellation lines, ending at a tech cuff on the wrist. Scrap intake VFX are now constellation threads; the event, radius and pull time are unchanged. The clipping flag is closed because the hand is about the same size as his right hand (§2.1, §5, §6.1, §10).
+- **Boss gear-tear and stripped state (PROPOSED timings):** after each sector boss's final deathblow, the astral hand removes her signature armor and tech to unlock the printer blueprint. She remains fully clothed in an original full-coverage plug suit (§2.2, §2.3). Unity changes are listed in §13.1.
+- **Outfit guidance changed:** the earlier requirement that all characters wear fully clothed combat outfits now allows personality-based, Twitch-streamable outfits. Midriff, shoulders, shorts and tasteful cleavage are allowed; nudity and sheer or see-through clothing are not, and all characters remain clearly adult (§0, §14). The gear-stripped state still uses the full-coverage plug suit.
 
 ## Changelog v0.5.9 (Jan 1, 2027)
 
@@ -101,7 +107,7 @@
 | Powerhouse boss | Rebuilt as an original **industrial forge-brawler** archetype. No resemblance to any real person or existing character, and no borrowed quotes. |
 | Pacing | **~54.5 min** first-run target (range 45–60). Fast, skilled run ≈ 35 min, still above the 30-min floor. |
 | Progression | Scrap + boss-gear blueprints at the 3D printer only. No "pick 1 of 3" level-ups. |
-| Content | All characters clearly adult, fully clothed, stylized non-gory violence (sparks, parts, shutdown), stream-safe. |
+| Content | Personality-based, Twitch-streamable outfits (§14), stylized non-gory violence (sparks, parts, shutdown), stream-safe. |
 
 ---
 
@@ -124,11 +130,11 @@ EXPLORE (traversal lane: dash, jump, air dash, wall-run, grind rails)
    ↓
 FIGHT robot-girl squads (parry → posture break → deathblow)
    ↓
-COLLECT scrap + HP/Focus refills (left-gauntlet palm intake pulls scrap from defeated enemies)
+COLLECT scrap + HP/Focus refills (astral left hand pulls scrap from defeated robots)
    ↓
 BOSS duel (multi-phase, parry spectacle, banter)
    ↓
-CLAIM boss gear → unlocks a BLUEPRINT
+FINAL DEATHBLOW → astral hand takes boss gear → unlocks a BLUEPRINT
    ↓
 3D/RESIN PRINTER (sector checkpoint hub): refine scrap into upgrades / print blueprint gear
    ↓
@@ -143,14 +149,16 @@ NEXT SECTOR ... → FINAL BOSS → RESCUE → MASK-SLIP ENDING
 **Session structure:** linear sectors connected by traversal lanes. Each sector ends at a boss gate with a printer checkpoint just before it. Death respawns at the last checkpoint (printer or sector start) with scrap kept; deaths during a boss fight respawn at the boss gate checkpoint (§4.3).
 
 
-### 2.1 Protagonist, salvage gauntlet and scrap intake (v0.5.9)
+### 2.1 Protagonist, astral left hand and scrap intake (v0.6.0)
 
-Source: Peter's protagonist spec and the placeholder sheets at `concept-art/placeholders/2027-01-01/turnarounds/protagonist/` on `claude-mode` (`protagonist_turnaround.png`, `protagonist_hair_colors.png`). All new UI and values below are **PROPOSED**.
+Source: Peter's protagonist spec. The v0.5.9 placeholder sheets at `concept-art/placeholders/2027-01-01/turnarounds/protagonist/` on `claude-mode` remain the references for his face, build and hair colours only. His left hand now follows the v0.6.0 description below; the v2 art shows the astral hand. All new UI and values below are **PROPOSED**.
 
 **Look**
 - Faceless self-insert: eyes hidden by his bangs, generic medium-short hair, average build. Clearly adult. Livestream-safe.
-- **Katana at the left hip.** A plain sheathed katana, worn diagonally. A left-hip scabbard implies a **right-hand draw**: his right hand reaches across to the hilt while the left hand steadies the scabbard. The `hero-animation-mockup` rig already puts the sword in the right hand and the left hand on the scabbard. Keep the right-hand draw; his right hand wears an ordinary glove.
-- **Original salvage gauntlet on the left arm only.** Muted gunmetal segmented armour over the left hand and forearm, with a cyan-white hexagonal grille intake in the palm. **PROPOSED:** he already wears it when T0 begins; no new acquisition scene is needed.
+- **Katana at the left hip.** A plain sheathed katana, worn diagonally. A left-hip scabbard implies a **right-hand draw**: his right hand reaches across to the hilt while the left hand steadies the scabbard. The `hero-animation-mockup` rig already puts the sword in the right hand and the left hand on the scabbard. Keep the right-hand draw; his right hand wears an ordinary glove. The turnaround sheet mirrors the katana between some views: **ignore that mirroring**. In the game the katana is always on his **left** hip.
+- **Astral left hand (v0.6.0).** A glowing cyan, translucent left hand with constellation lines, ending at a **tech cuff on the wrist**. It is about the same size as his right hand. Cyan is **`#00F0FF` (PROPOSED)**, hue 180°, between Striker teal-cyan `#1FC79A` (164°) and Gunner cyan-blue `#25AEF5` (201°), and far from interaction purple `#8E5BD8` and the chosen girl's magenta. **Overlap:** it is still in the same broad cyan family as the robot visors and the `#20C8D8` traversal cues. Distinguish it with its translucent starfield hand and dotted constellation threads; it is never a combat telegraph. **PROPOSED:** he already has it when T0 begins; no new acquisition scene is needed.
+
+- **Animation:** no clipping flag remains. The astral hand is about the same size as his right hand and ends at a thin wrist cuff, so it rests on the scabbard in the guard and parry poses and fits the two-handed grip in the existing animations.
 
 **Hair-colour picker (minimal UI, PROPOSED)**
 - Hair colour is the **only** customization.
@@ -170,23 +178,81 @@ Source: Peter's protagonist spec and the placeholder sheets at `concept-art/plac
 - Default: Black. Save the choice in run state and keep it across scenes and retries. Recolour hair only.
 
 **Scrap intake and refining**
-- When an enemy is defeated, the gauntlet's palm intake pulls its scrap and tech parts out of the wreckage with a vacuum or magnet pull. The hero carries the salvage to a printer and refines it at the **3D/resin printer** to upgrade his gear (§10).
+- When an enemy is defeated, the astral left hand pulls its scrap and tech parts out of the wreckage along glowing constellation threads. The hero carries the salvage to a printer and refines it at the **3D/resin printer** to upgrade his gear (§10).
 - **Pull radius: 8 m (PROPOSED)** from the hero. Drops farther away are still credited and play a short pull streak toward him, so nothing is lost behind gates.
 - **Pull time: 0.40 s (PROPOSED).** Credit scrap immediately when the pull starts, preserving the automatic credit in `sector1-encounters-spec.md` §3.4.
-- **Event (PROPOSED):** `OnScrapIntake(sourceId, amount, kind)`, where `kind` is `Enemy`, `Cache` or `BossGear`. Fire once per reward when the pull starts. VFX streams fragments into the left palm; audio plays a short suction followed by a metallic clink as they arrive. Boss gear uses `amount = 1` and a separate event from that boss's scrap reward.
-- **Presentation only:** intake never blocks or cancels movement, attacks, parry or guard, and parry and guard poses take priority over any intake arm animation (**PROPOSED**). Intake VFX uses muted cyan and grey metal, not the red `#E0402F` telegraph colour (**PROPOSED**).
+- **Event (PROPOSED):** `OnScrapIntake(sourceId, amount, kind)`, where `kind` is `Enemy`, `Cache` or `BossGear`. Fire once per reward when the pull starts. VFX draws thin `#00F0FF` constellation threads, with small star points, from the astral left hand to the fragments; the fragments travel along the threads into his hand (**PROPOSED**). Audio plays a soft rising chime followed by a faint metallic tick as they arrive (**PROPOSED**). Boss gear uses `amount = 1` during the gear-tear beat (§2.2), as a separate event from that boss's scrap reward.
+- **Presentation only:** intake never blocks or cancels movement, attacks, parry or guard, and parry and guard poses take priority over any intake arm animation (**PROPOSED**). Intake VFX uses cyan constellation threads and grey metal, not the red `#E0402F` telegraph colour (**PROPOSED**).
 - Caches use the same pull when collected. The home-base starter cache keeps its automatic 1 m collection (**PROPOSED** presentation change only). Zero-scrap kills, such as the T0 training Striker, fire no scrap intake. HP and Focus refills keep their existing pickup behaviour.
 
 **Conflicts and recommended resolutions (all recommendations PROPOSED)**
 
 | # | Conflict | Recommendation |
 |---|---|---|
-| 1 | "He brings them back to base" vs printers at in-sector checkpoints (K1 printer rooms with K2 exit corridors, and post-boss printers) | **Keep the in-sector printers.** The home base is where he learns the printer after T0. Later printers are forward outposts of the same network, and the gauntlet stores the salvage until he reaches one. Every printer refines salvage into upgrades. If Peter wants a literal return to base, let each checkpoint offer an instant link back (**PROPOSED**), but do not add return trips on foot: the campaign is a continuous descent and the §11 pacing has no room for them |
-| 2 | Boss-gear drops vs gauntlet intake | Keep boss gear as a separate **blueprint unlock** (§10.2). The gauntlet pulls in the gear after the boss defeat sequence, alongside the boss's existing scrap reward, without converting gear into scrap. A boss's reward fires once and stays granted across deaths and loads |
+| 1 | "He brings them back to base" vs printers at in-sector checkpoints (K1 printer rooms with K2 exit corridors, and post-boss printers) | **Keep the in-sector printers.** The home base is where he learns the printer after T0. Later printers are forward outposts of the same network, and the astral hand stores the salvage until he reaches one. Every printer refines salvage into upgrades. If Peter wants a literal return to base, let each checkpoint offer an instant link back (**PROPOSED**), but do not add return trips on foot: the campaign is a continuous descent and the §11 pacing has no room for them |
+| 2 | Boss-gear drops vs astral-hand intake | Keep boss gear as a separate **blueprint unlock** (§10.2). After the final deathblow, the astral hand takes the boss's signature gear in the §2.2 beat. It is not converted into scrap. A boss's reward fires once and stays granted across deaths and loads |
 | 3 | "Tech parts" as a possible second currency | **No second currency.** Use "tech parts" as a cosmetic term for the fragments that make up scrap, and call boss gear a rare tech part; store and spend boss gear through the existing blueprint rules. A second currency would add UI, balance and save data without a design need. All §10.1 amounts and §10.4 costs stay unchanged |
-| 4 | Left-arm gauntlet vs parry and guard animations | `player-controller-tuning.md` does not specify hand placement for parry or guard, so there is **no timing or control conflict**. The animation mock-up does affect the art: `Parry` and `Guard` inherit `READY`, whose left hand rests on the left-hip scabbard, and the two-handed ender puts the left hand on the hilt behind the right hand. **Flag for the Character Artist:** check clipping in `Parry`, `Guard`, `Parry_Perfect`, `Parry_Normal`, `Guard_Hit`, the giant-punch spectacle parry, the two-handed ender, `Sheathe` and the idle `Stand`. The sheet already shows the gauntlet hand slightly larger than the right hand. Keep the wrist slim and the parry timing unchanged |
-| 5 | The earlier quick hero setup also offered an **optional name** (§6.2 beat 1) | Removed in v0.5.9 because hair colour is the only customization. Peter can restore the name field if he considers it separate from appearance |
-| 6 | Earlier "hair-color toggle (3–4 colors)" and hair-color polish listed under Stretch (§12) | **PROPOSED:** ship the basic 6-swatch picker and basic scrap-intake VFX in MVP; keep extra polish as stretch |
+| 4 | The earlier quick hero setup also offered an **optional name** (§6.2 beat 1) | Removed in v0.5.9 because hair colour is the only customization. Peter can restore the name field if he considers it separate from appearance |
+| 5 | Earlier "hair-color toggle (3–4 colors)" and hair-color polish listed under Stretch (§12) | **PROPOSED:** ship the basic 6-swatch picker and basic scrap-intake VFX in MVP; keep extra polish as stretch |
+| 6 | Wrist cuff vs v2 protagonist art | Peter's text puts the tech cuff **on the wrist**, which is the game spec. The v2 protagonist sheet places the cuff below the elbow and extends the astral effect over the forearm. Recommend moving the cuff to the wrist in the model |
+
+---
+
+### 2.2 Boss gear-tear beat (v0.6.0, all timings and new events PROPOSED)
+
+**Only after the final deathblow** of a Sector 1, 2 or 3 boss fight. Non-final deathblows go straight to the existing phase transition, so phases stay tight. This is the fiction for the existing boss-gear drop: the hero's astral left hand grabs the boss's signature gear and pulls it free, and that gear unlocks the sector's printer blueprint (§10.2). The final Heptarch Engine has no gear-tear beat and goes directly to the existing ending.
+
+**Sequence, measured from the start of the final deathblow in animation time:**
+- **0.40 s:** existing `OnDeathblowImpact`. **0.90 s:** existing deathblow lock ends. Neither changes.
+- **Sectors 1 and 2:** start the gear-tear beat at **0.90 s**.
+- **Sector 3, all Conductors:** the existing **1.2 s** shrink runs from **0.90 s to 2.10 s**. Start the gear-tear beat at **2.10 s**, after the shrink completes, cutting directly from the side shot. The deathblow and shrink cannot be skipped.
+- The 0.12 s deathblow hit-stop still pauses animation time; it does not move the impact or shorten the lock.
+
+**Gear-tear timeline: 2.50 s (150f at 60 FPS).** This replaces the existing 2.5 s defeat Timeline, so it adds no time.
+
+| Time in beat | Action |
+|---|---|
+| **0.00 s** | Fire **`OnBossGearTearStarted(bossId, gearId)`**. Both fighters enter a separate cinematic lock. The hero extends his astral left hand, and constellation threads connect it to her signature gear. Cut to a fixed close-up of the hand and the gear |
+| **0.50 s** | The astral hand closes around the gear |
+| **0.90 s** | Fire **`OnBossGearTear(bossId, gearId)`**. The hand tears the gear free in a mechanical burst of metal parts, sparks and cyan light. In the same burst, all remaining outer armor and gear break away. Swap her to the **stripped state** (§2.3) and fire **`OnBossStrippedState(bossId, true)`**. Start the boss-gear intake: `OnScrapIntake(sourceId, 1, BossGear)`, with the gear travelling to his left hand along constellation threads over **0.40 s** |
+| **1.00 s** | She says her short in-character reaction subtitle (table below), heard over the shot of the hand and gear |
+| **1.30 s** | The gear reaches his hand. Write `claimed_gear` and the boss scrap to run state once, then fire **`OnBossGearAcquired(bossId, gearId)`** and the existing **`OnBossRewardsGranted`** once. The blueprint is now unlocked. Simultaneously fire **`OnScrapIntake`** for the boss's scrap (`Enemy`) |
+| **1.30–2.00 s** | Keep a fixed close-up on the hero's hand as the gear dissolves into star points. She kneels (existing defeat animation) or steps back in retreat |
+| **1.80 s** | Play her existing `defeat` banter line. It may continue as a subtitle after control returns |
+| **2.00–2.50 s** | Blend back to the gameplay camera |
+| **2.50 s** | Fire **`OnBossGearTearEnded(bossId, skipped)`**. Release the cinematic lock, open the exit, create the post-boss checkpoint and continue with the existing operator comm. |
+
+The existing reward spawn point is replaced by the gear itself during this beat; do not spawn a second collectable copy. `OnBossShutdown` keeps its existing timing but only plays shutdown audio and dims lights. Move its defeat subtitle to **1.80 s** in this beat.
+
+**Framing (required):** only armor and tech come off: weapon rigs, armored plates and signature gear. Never depict or describe this as removing or tearing fabric. The camera frames **the hand and the gear**, not her body. Use fixed shots and cuts: no lingering camera, no slow pan over her, and no reaction framed as embarrassment. She reacts in character.
+
+| Girl | Signature gear torn free | Reaction (PROPOSED) |
+|---|---|---|
+| Lian | **Glaive guard**, with the outer armored weapon rig | Defiant: "Take the guard. You haven't taken my command." |
+| Kaede | Armored sword-guard and pauldron rig; her blade drops from its mechanical mount | Calm defiance: "Keep it. A weapon is only a weapon." |
+| Mireille | Mechanical fencing bracer and armored blade rig | Teasing: "Careful with that. It cost more than your jacket." |
+| Rhea | **Pile-driver gauntlets** and furnace armor plates | Annoyed: "Hey! Those were finally calibrated!" |
+| Noa | **Gun rig**: both revolvers and the mechanical holster rig | Comedic: "Hey, that's mine!" |
+| Astra | **Astrolabe disc** and the remaining Titan armor plates | Annoyed: "That disc wasn't part of the calculation." |
+| Iris | Back thruster fins and armored ring launcher | Teasing: "Wow, you really took my thrusters." |
+| Vela | Prism lantern housing and hip turret rig | Annoyed: "Hey, that's mine! Do you know how many hours that took?" |
+| Miyako (optional) | Armored staff housing | Comedic: "Hey, that's mine! It's also medical equipment." |
+
+The torn gear is cosmetic identity only. Printing costs, scrap amounts and sector-owned blueprints are unchanged. For Iris and Vela, any remaining Titan armor still shrinks with her; if a Titan component was already removed by an earlier step, do not recreate it for the tear.
+
+**Skipping (PROPOSED):** play the first viewing for each girl in full. After that, it is skippable once **0.50 s** of the beat has passed, in a retry, replay, boss rush or later run. Store `seenGearTear` per girl and set it when the beat ends. Pause freezes the beat. A skip jumps to the end state: stripped state, every reward granted once, camera and control restored. Fire any of `OnBossGearTear`, `OnBossStrippedState`, `OnBossGearAcquired` and `OnBossRewardsGranted` that have not fired, in order, exactly once; skip may omit the intake VFX. An unexpected scene unload or quit after the final deathblow must restore the same completed reward state on continue, so the reward cannot be lost. Each event fires at most once per boss defeat in a run.
+
+### 2.3 Gear-stripped boss state (v0.6.0)
+
+Each girl has an **original full-coverage plug suit** as her underlayer: opaque, from the neck to the gloves and boots, with **no cut-outs**. The **stripped state** shows her in that plug suit with her signature gear, weapons and outer armor removed. She is always fully clothed in this state. Art sheets come from the Character Artist.
+
+**Where it shows up (PROPOSED):**
+- **After the tear:** from `OnBossGearTear` until the hero leaves that arena, or earlier if she retreats out of view.
+- **Heptarch operator holograms:** the current operators are the girls who were **not** drawn as bosses (§7.2), so none of them has been defeated. They keep their normal personality outfits. If a future lineup puts a defeated girl in an operator hologram, that hologram shows her stripped state (**PROPOSED**). Don't add holograms or change the lineup for this.
+- **Ending:** the chosen girl was never a boss. She keeps her normal personality outfit and existing prefab.
+- Retries reset the boss to her normal fight appearance. Save `gearStripped` per defeated girl in run state so reloading a cleared arena restores the stripped state.
+
+During a fight, her normal personality-based outfit is visible (§14). The plug suit replaces that whole outfit in one swap, hidden by the burst of parts and light at the tear frame. This keeps the allowed midriff and shoulder designs visible during normal play.
 
 ---
 
@@ -457,7 +523,7 @@ Camera: third-person orbit, 4.5 m behind, collision pull-in, lock-on for combat.
 
 **Titan camera (proposed):** Phase 1 uses the normal camera. In Phase 2 the lock-on camera pulls back to **6 m** and targets a point 5 m above her feet; in Phase 3 it pulls back to **8 m** and targets her upper body, **10 m** above her feet. The camera's aim point rises to **3 m** in Phase 2 and **4.5 m** in Phase 3, between the hero and that target, so the hero and floor telegraphs remain visible while her upper body stays readable. These override the earlier 7 m Titan framing proposed in the controller tuning. Blend over **0.8 s** during growth transitions. The giant-punch spectacle camera keeps priority; the deathblow camera is in §8.3.
 
-**Traversal and the left gauntlet (v0.5.9, PROPOSED):** wall-run and ledge-grab animations should account for the left-arm gauntlet; the Character Artist should check clipping on both sides. Movement values are unchanged.
+**Traversal and the astral hand (v0.6.0):** wall-run and ledge-grab animations reuse the existing left-hand placement, because the astral hand is about the same size as his right hand. Movement values are unchanged.
 
 **Traversal lanes:** each sector has a main lane (2–3 min) with 1–2 optional side caches holding scrap. Lanes alternate open leaps, wall-runs and rails so each sector teaches one new traversal idea.
 
@@ -467,7 +533,7 @@ Camera: third-person orbit, 4.5 m behind, collision pull-in, lock-on for combat.
 
 ### 6.1 Cast
 
-- **Hero (v0.5.9, Peter's protagonist spec):** adult, **faceless self-insert**: eyes hidden by his bangs, generic medium-short hair, average build. **Hair colour is the only customization**: a hair-colour picker with **6 swatches** (§2.1). Light self-insert, no full character creator. He wears a **katana at his left hip** and an **original salvage gauntlet on his left arm**.
+- **Hero (v0.6.0, Peter's protagonist spec):** adult, **faceless self-insert**: eyes hidden by his bangs, generic medium-short hair, average build. **Hair colour is the only customization**: a hair-colour picker with **6 swatches** (§2.1). Light self-insert, no full character creator. He wears a **katana at his left hip** and a glowing cyan **astral left hand**, translucent with constellation lines and ending at a tech cuff on the wrist.
 - **Eight women (all clearly adult, original designs):** every girl can be the chosen girl or a boss. Each belongs to one sector slot (§7). **v0.5.8:** Peter's roster list locks each girl's fighting style (§6.4). Girls in the same slot share sector stats, arena, rewards and the deathblow rules, but no longer have to share one moveset. Inspiration references stay internal; no names, moves or looks copied.
 - **Open decision:** the full personality mapping is still unconfirmed. Personality words below that came with the style list are working notes only.
 
@@ -525,7 +591,7 @@ The pick screen stays on C1. A screen overlay with eight selectable portrait but
 - **Floor hatch (v0.5.8, adopted from World's PROPOSED construction):** circular, **4 m diameter**, centred at **(0, 0, 0)**, cutting the floor and the display inlay. **Two sliding leaves** retract beneath the display inlay along ±Z. Leaf tops are black hex `#232429` to match the inlay, with a thin gold `#C9A45C` rim. Each leaf travels **2 m** and opens or closes in **0.6 s**. Disable the floor collider while the hatch is open. This is a cutscene prop only.
 - **Hatch shaft (v0.5.8):** a 4 m diameter shaft runs from the floor down to **Y = −6 m**, with a dark interior and a closed dark bottom at Y = −6 m. The drone stops at **Y = −4 m**, leaving **2 m** of dark shaft below it. Below Y = −4 the drone and the chosen girl fade into the dark before the hatch closes. Nothing is playable below the hatch, and **the hero never drops through it**; the hero leaves by the smash cut below.
 - **Hero exit (v0.5.8, adopted):** at the end of C3, smash cut directly to the hero standing at the start of T0, **(0, 0, 2)**, facing +Z and holding the katana. The pickup happens between shots. The lounge is a cutscene set: the player does not walk through it. Do not build the optional walking route (4 m exit at (0, 0, 12), descending bridge, lower landing and lift).
-- **Content:** all characters are clearly adult and fully clothed. The capture is non-gory and livestream-safe, with no injury shown.
+- **Content:** Outfits are personality-based and Twitch-streamable. Midriff, shoulders, shorts and tasteful cleavage are fine; no nudity, no sheer or see-through clothing, and all characters are clearly adult. (§14). The capture is non-gory and livestream-safe, with no injury shown.
 
 **Cutscene timing (proposed).** The previous §6.2 labels ran from 0:00 to 0:05 in m:ss notation without saying what clock they used. Five seconds cannot contain the pick or the kidnapping dialogue. Those labels are replaced by the cutscene times below. §11 measures the whole first-run segment in minutes, including the time the player spends choosing.
 
@@ -593,6 +659,8 @@ Unity at `4f55c04` goes **Title → Opening (pick card → kidnapping card) → 
 5. Build the full Sector 1 route so the entry is actually the start of Skybridge Causeway. Keep direct opening of `Greybox_Arena` for development tests only; the normal run must not bypass T0 or the printer.
 
 ### 6.3 Boss banter (sample lines, original)
+
+**v0.6.0:** the optional short gear-tear reaction lines are listed in §2.2 and do not replace these four lines.
 
 Each girl has **four personal lines**, used whenever she is one of the drawn bosses. {chosen} is replaced with the chosen girl's name. Because any combination of girls can appear together, **no line names or depends on another specific rival**. Lines may refer to the chosen girl through {chosen}, to the current speaker, or to the rivals as a group. Subtitles and portraits always come from the speaking girl's `GirlData`.
 
@@ -886,7 +954,7 @@ Target asset count: **1 shared humanoid rig, 3 archetype Animator Controllers, 8
 - **Kidnapping:** timing, cameras and the drone's downward exit are in §6.2.1. One Timeline sequence with binding slots for the chosen girl, the active sector bosses and the operators. At runtime, read the saved lineup and bind each slot from `GirlData`. The drawn bosses speak their kidnapping lines in sector order, followed by a title card naming that sector. The operators activate the capture drone.
 - **MVP kidnapping:** the same Timeline builder uses two boss slots and five operator slots. Build the operator holograms and positions from the list length rather than from fixed character tracks; provide five operator marker positions and show only the ones needed.
 - **Final fight:** always the **Heptarch Engine**, a large war machine built by the rivals. Its mechanics are identical for every pick and lineup.
-- **Final-boss portraits and holograms:** a `FinalOperatorPanel` reads `RunLineup.operatorIds`, looks up each `GirlData`, and spawns one portrait in a horizontal UI layout and one hologram at the arena's operator markers. Tint the engine's accent lights with those girls' colors; this is cosmetic only. Highlight the current speaker's portrait while her subtitle is shown.
+- **Final-boss portraits and holograms:** operators were not boss fights in this run, so they wear their normal personality outfits (§2.3). A `FinalOperatorPanel` reads `RunLineup.operatorIds`, looks up each `GirlData`, and spawns one portrait in a horizontal UI layout and one hologram at the arena's operator markers. Tint the engine's accent lights with those girls' colors; this is cosmetic only. Highlight the current speaker's portrait while her subtitle is shown.
 - **Final-fight dialogue:** the subtitle controller receives a speaker ID from the operator rotation and displays that girl's name, portrait and line. If a personal line is missing, show the shared fallback line "She's watching, you know." with the same speaker, and log a warning in development builds.
 - **Ending:** one shared reunion and mask-slip Timeline. Bind the chosen girl's existing prefab, which already has a sweet expression and a possessive expression. No separate ending models are needed. Afterward, the results screen shows the run seed (§7.2).
 
@@ -1056,7 +1124,7 @@ General boss rules:
 - **Placement (proposed):** pick the landing point on the player's side of her body during the turn. In Phase 3 the core lands up to 10 m from her center; in Phase 2, up to 6 m. If the player is within that reach, land the core about 1.5 m short of the player, but outside her body collider. If the player is farther away, land at maximum reach toward the player. Keep the whole gauntlet inside the arena and at least 2 m from the rim. The slam deals no damage; before it lands, gently move the player out of the gauntlet's footprint.
 - **Prompt and range:** measure horizontal distance from the player to the floor projection of the core's `deathblowAnchor`, **not** to her body's center. Normal break: **2.2 m**. Forced break: **6.0 m**, with the 0.12 s approach dash ending 1.0 m from the core; beyond that, an on-screen marker points to the core. No deathblow can start before the core is exposed at 0.50 s.
 - **Deathblow animation:** the hero strikes **only the gauntlet core** with a diagonal cut, using the existing impact at **0.40 s** and total **0.90 s**. She holds the gauntlet down throughout. On a non-final deathblow in Phase 2, the core flashes and holds; she then rises and grows to ~15 m during the normal phase transition.
-- **Final deathblow:** at 0.40 s the core cracks with a burst of sparks and light. After the hero's animation ends at 0.90 s, she **shrinks back to human scale over 1.2 s**, still kneeling, while remaining fully clothed. Then hand off to her **defeat banter**, award boss gear (Titan Core fragment) and scrap, and open the exit.
+- **Final deathblow:** at 0.40 s the core cracks with a burst of sparks and light. After the hero's animation ends at 0.90 s, she **shrinks back to human scale over 1.2 s**, still kneeling. Then play the **gear-tear beat** (§2.2): her signature gear comes off, her **defeat banter** plays, boss gear (Titan Core fragment) and scrap are awarded, and the exit opens.
 - **Camera:** when the gauntlet lands, blend in **0.3 s** to a framing that shows the hero and the core, with the camera at **6 m** and the aim height lowered to about **2 m**. If the break expires, blend back to that phase's giant framing in **0.4 s**. During the deathblow, use a three-quarter side shot **4 m** from the core and **1.8 m** high, framing the hero, the katana and the gauntlet core. After a non-final deathblow, blend over 0.8 s to the next phase's framing. On the final deathblow, keep the side shot through the shrink, adjusting to keep both characters in frame, then return to the normal gameplay camera in 0.4 s.
 - **Livestream-safe:** every Titan deathblow targets the mechanical gauntlet core. No strike targets her body. Use a neutral, balanced kneeling pose.
 
@@ -1252,7 +1320,7 @@ Rules: at most 2 robots attack at once (attack tokens); others circle. Off-scree
 **Sector 3 scrap (v0.5.8):** the 120 is the boss reward (`Sector3.asset`). Squad drops add **132** in Target (35 + 54 + 43) or **122** in MVP (24 + 26 + 36 + 36). Two optional caches add 30 + 35 (PROPOSED). See `sector3-greybox-spec.md` §10.
 
 - Scrap is kept on death.
-- **Refining (v0.5.9):** the left gauntlet collects scrap and tech-part fragments (§2.1). Every printer refines the carried scrap into filament or resin for the chosen upgrade. "Tech parts" is a cosmetic term, not a second currency (**PROPOSED**). Printer locations are unchanged.
+- **Refining (v0.5.9):** the astral left hand collects scrap and tech-part fragments (§2.1). Every printer refines the carried scrap into filament or resin for the chosen upgrade. "Tech parts" is a cosmetic term, not a second currency (**PROPOSED**). Printer locations are unchanged.
 - **Opening flow:** Title → Pairing Lounge (pick 1 of 8) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway. The home-base printer is used after T0 and before Sector 1.
 - **Home-base starter cache (v0.5.8, adopted):** one gold `#F2C94C` cache at local **(−4, 0, 3)** in the home-base printer room only, with **30 scrap**. Cache body **0.8 × 0.8 × 0.8 m** (World's PROPOSED size, adopted). It is collected automatically within 1 m and does not reset on death or scene load. The player chooses one 30-scrap first upgrade: Tempered Edge, Posture Breaker or Reinforced Plating. The T0 training Striker drops no scrap.
 - **Economy effect:** previously the two tutorial Strikers dropped 16 scrap. The new starter scrap is 30, a net **+14**, so the expected total by the end of Sector 3 changes from ~450–550 to **~464–564**. Sector 1's own totals stay **78** main-path scrap, **65** detour scrap and **80** from its boss. The home-base exit requires the first print, which spends the starter 30, so 78 Sector 1 main-path scrap is available at the end of Sector 1 traversal; add detour scrap (up to 65) and, in MVP, S4's 26.
@@ -1260,14 +1328,14 @@ Rules: at most 2 robots attack at once (attack tokens); others circle. Off-scree
 
 ### 10.2 Boss-gear blueprints
 
-Each boss drops **gear**, which unlocks a blueprint. **v0.5.9:** the gauntlet pulls this gear into storage separately from scrap; it remains a blueprint unlock (§2.1). Printing it costs scrap. Boss gear upgrades are stronger and change playstyle. **The blueprint belongs to the sector slot**, so every run unlocks the same three upgrades in the same order. The printer shows "Salvaged from {girl}" and tints the printed item's cosmetic effect with her color.
+Each boss drops **gear**, which unlocks a blueprint. **v0.6.0:** after the final deathblow, the astral hand tears the boss's signature gear free (§2.2). It is stored separately from scrap and remains a blueprint unlock. Printing it costs scrap. Boss gear upgrades are stronger and change playstyle. **The blueprint belongs to the sector slot**, so every run unlocks the same three upgrades in the same order. The printer shows "Salvaged from {girl}" and tints the printed item's cosmetic effect with her color.
 
 ### 10.3 Printer UI
 
 - Left: categories (**Blade**, **Body**, **Mobility**, **Boss Gear**).
 - Center: rotating 3D preview of the hero with the selected upgrade highlighted.
 - Right: upgrade name, description, cost, current level, "Print" button.
-- Printing: 2 s printer animation (optional skip), whir SFX, stat change shown. **PROPOSED (v0.5.9):** the 3D/resin printer shows the hero feeding stored salvage from the left gauntlet into the printer at the start of this existing animation; the duration is unchanged.
+- Printing: 2 s printer animation (optional skip), whir SFX, stat change shown. **PROPOSED (v0.5.9):** the 3D/resin printer shows the hero feeding stored salvage from the astral left hand into the printer at the start of this existing animation; the duration is unchanged.
 - Controller and keyboard navigable. Show scrap total top-right.
 
 **Printer room and interaction (v0.5.7):** reuse the K1 printer-room blockout for the home base and every later printer. Local origin is the centre of the K1 entrance at floor level. K1 is **14 × 16 m** (X −7 to 7, Z 0–16), with an **8 m** ceiling. Opening flow: Title → Pairing Lounge (pick 1 of 8) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway.
@@ -1381,7 +1449,8 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 - Simplified Heptarch Engine final boss, reusing the giant-punch sequence.
 - Seeded random selection, seed display, debug override and automated validation; data-driven kidnapping, final-boss banter and operator portraits.
 - Printer with 3 basic upgrades + 1 boss-gear blueprint (Sector 1 gear). The Sector 3 boss drops its full scrap reward; printing its Titan upgrade is optional in MVP.
-- **PROPOSED (v0.5.9):** faceless protagonist with the 6-swatch hair-colour picker, left-hip katana, left salvage gauntlet and basic scrap-intake VFX (§2.1).
+- **PROPOSED (v0.5.9):** faceless protagonist with the 6-swatch hair-colour picker, left-hip katana, astral left hand and basic constellation-thread scrap-intake VFX (§2.1).
+- **PROPOSED (v0.6.0):** one shared gear-tear sequence and stripped-state swap for the two MVP sector bosses, reused by every girl (§2.2, §2.3).
 - Shared reunion + mask-slip ending for all 8 girls, credits.
 - 30+ min playtime; estimated boss and main-cast build cost **18 person-days**.
 
@@ -1435,16 +1504,30 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 - **Story state:** a runtime run-state object saved to JSON holds the `RunLineup` (seed, roster version, picked girl, sector bosses, final operators, forced flag), `claimed_gear`, `scrap` and `upgrades`.
 - **Greybox first:** capsule hero, primitive bosses, readable telegraph colors (white = parryable, red = unparryable). Build the vertical slice with one girl, then add a second girl of the same archetype to verify the modular framework before producing all eight.
 
----
+### 13.1 Unity changes for v0.6.0 (PROPOSED)
 
+This list is based on the `claude-mode` build as of Jan 1, 2027.
+
+| # | Area | Required change |
+|---|---|---|
+| 1 | Left-palm VFX | Restyle the scrap-intake VFX in `ScrapIntake.cs` from the salvage gauntlet to constellation threads `#00F0FF` ending at the astral left hand. Keep using `HeroLook.LeftPalm`, the **8 m** radius and the **0.40 s** pull |
+| 2 | `OnScrapIntake` | Keep `OnScrapIntake(sourceId, amount, kind)` and the current `ScrapIntakeKind` values `Enemy`, `Cache` and `BossGear`. No kind needs to change now. If a later kind is added, append it without renumbering the existing values (0, 1, 2) |
+| 3 | New events | Add to `CombatEvents`: `OnBossGearTearStarted(bossId, gearId)`, `OnBossGearTear(bossId, gearId)`, `OnBossStrippedState(bossId, stripped)`, `OnBossGearAcquired(bossId, gearId)` and `OnBossGearTearEnded(bossId, skipped)` |
+| 4 | Gear-tear hook | Add one shared defeat Timeline that starts after the final deathblow lock ends at **0.90 s**, or after the Sector 3 shrink at **2.10 s**. Do not change deathblow impact or lock, and do not run it for non-final deathblows or the Heptarch. Replace the existing 2.5 s defeat Timeline, gate boss rewards through §2.2 so they fire once, and add skipping and save recovery |
+| 5 | Stripped-state swap | Give each girl prefab separate outer-gear renderers (weapons, armor plates, signature gear) and a plug-suit underlayer or swappable material set. On `OnBossGearTear`, hide or detach the outer gear and show the plug suit. Reset to normal on retry; restore from saved `gearStripped` on load |
+| 6 | Character Artist model change | Replace the hero's gauntlet mesh with a translucent astral left-hand mesh and a wrist tech cuff, using a URP transparent emissive astral material. In greybox, replace the `SalvageGauntlet` cube in `HeroLook.cs` with an astral-hand placeholder and keep `LeftPalm`. Make each boss's signature gear a separate detachable piece with a socket |
+| 7 | Data and UI | Add to `GirlData`: signature `gearId`, gear socket, removable-gear renderers, plug-suit mesh or materials, and the optional gear-tear reaction line. Save `gearStripped` and `seenGearTear`. Keep the printer's "Salvaged from {girl}" label. Update QA and test references to the salvage gauntlet |
+
+---
 ## 14. Art direction notes (for Elf and art bots)
 
 - Style: stylized 3D anime, clean silhouettes, not chibi, not photoreal. Unity URP toon materials.
 - Palette: cool cyan/steel city, magenta/crimson accents for the chosen girl (magenta is reserved for her), white-gold parry sparks, red for danger telegraphs and the ending.
 - **Reserved accent colors:** interaction purple `#8E5BD8` marks checkpoints, printers, boss gates and other interactables. Vela uses indigo `#2F55D4` and lime, **38°** of hue away from interaction purple; magenta remains reserved for the chosen girl. The Titan Core's accent tint and the Sector 3 boss accents follow whichever Conductor holds Sector 3 (§8.3).
 - The Gunner's cyan-blue visor `#25AEF5` (**201°**) and Vela's indigo `#2F55D4` (**226°**) are **26°** of hue apart. Vela's indigo is also darker and deeper. This is acceptable because the Gunner and Vela never share the spotlight.
-- All characters clearly adult, fully clothed combat outfits, no school settings or uniforms.
+- **Outfits (v0.6.0):** outfits are personality-based and Twitch-streamable. Midriff, shoulders, shorts and tasteful cleavage are fine; no nudity, no sheer or see-through clothing, and all characters are clearly adult. No school settings or uniforms. This replaces the earlier rule requiring fully clothed combat outfits. Each girl's gear-stripped state is her original full-coverage plug suit (§2.3).
 - Original designs only: no real people, no recognizable characters, no lookalikes. Neither Brawler should resemble any existing character.
+- **Astral hand color (v0.6.0, PROPOSED):** `#00F0FF`, with pale cyan constellation lines. See §2.1 for the overlap with nearby cyan colors.
 - All eight girls share one adult humanoid rig and use matching weapon sockets. Distinguish them by hairstyle, outfit silhouette and weapon, not only by color. Weapons within one fighting style must fit the same animations and hitboxes.
 - Boss readability at gameplay camera distance: long blades (Duelist), heavy fist weapons (Brawler), floating focus (Conductor) → giant.
 - Astra, Iris and Vela must look good and animate cleanly when scaled to giant size. Their models need enough texture and mesh detail for close-up giant shots.
@@ -1489,6 +1572,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 | Grok Bot (Jam Game & Boss Designer) | Sector 1 enemy encounter spec, including proposed enemy moves, squad placements, scrap drops and the art-name mapping for robot-girl placeholders | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.5 revision and alignment of the Boss #1, player controller and Sector 1 encounter specs: deathblow and approach-dash timing, single parry event authority, music-synced intros and transitions, folded-in enemy updates, and the proposed Cradle Chamber arena | Jan 1, 2027 (America/Detroit) |
 
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.6.0 revision: astral left hand, boss gear-tear beat, stripped state, outfit guidance and Unity change list | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.5.9 revision: tempo flag closed, Rhea jazz timing, protagonist and salvage-gauntlet spec | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.5.8 revision: Sector 3 greybox spec, Audio's Sector 3 notes, locked per-girl fighting styles, Miyako proposal, audio hooks, and lounge and home-base blockout decisions | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.5.7 revision: Pairing Lounge, opening flow, tutorial lane, printer room, pacing and Path to 15 minutes | Jan 1, 2027 (America/Detroit) |

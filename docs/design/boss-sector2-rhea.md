@@ -15,7 +15,7 @@
 
 - Spawn **Rhea** as the Sector 2 boss in every run. Retries and reloads keep Rhea. The case where the player picked Rhea is unresolved (§1.2).
 - Keep Rhea's presentation in `GirlData`, separate from the Brawler moveset. Presentation data cannot change gameplay timings, hitboxes, damage or telegraph colors (GDD §7.1).
-- Rhea is a clearly adult, fully clothed original woman on the shared adult humanoid rig: a forge-brawler powerhouse who is loud and loves a good fight. Original design only. No gore: damage and shutdown show sparks, broken armor parts and dimming lights. Livestream-safe throughout.
+- Rhea is a clearly adult original woman on the shared adult humanoid rig: a forge-brawler powerhouse who is loud and loves a good fight. Original design only. No gore: damage and shutdown show sparks, broken armor parts and dimming lights. Livestream-safe throughout.
 - Rhea's silhouette is built around her furnace chest core and hydraulic pile-driver gauntlets. She has visible cropped copper hair and wears a heavy plated exosuit. **She must not resemble Senator Armstrong:** she is not bald, wears no suit, and has no political imagery, symbols, slogans or borrowed catchphrases.
 - GDD §6.1 names the palette colors but gives no hex values for Rhea or Noa. The named colors below are from §6.1; every palette and VFX hex in §1.1 and §1.3 is **proposed**.
 
@@ -55,7 +55,7 @@
 
 ### 1.3 Archetype reuse: Noa (optional override)
 
-Noa (G4) can reuse this entire Brawler fight with cosmetic overrides only. She is a clearly adult, fully clothed original woman, and her weapons share Rhea's hitboxes.
+Noa (G4) can reuse this entire Brawler fight with cosmetic overrides only. She is a clearly adult original woman, and her weapons share Rhea's hitboxes.
 
 | Field | Noa override |
 |---|---|
@@ -424,18 +424,20 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
 ### 7.3 Defeat and gear (**proposed** staging)
 
 1. Final deathblow moves the boss to **Shutdown**. Disable AI and all hitboxes. Shut down any remaining hostile effects, including both steam vents.
-2. Play a **2.5 s** defeat Timeline: armor sparks, furnace core dims, Rhea kneels and lowers her gauntlets. No gore.
+2. **v0.6.0:** after the final deathblow lock ends at **0.90 s**, play the **2.5 s** gear-tear beat in GDD §2.2, which replaces the previous 2.5 s defeat Timeline. Her furnace core dims. Afterwards she is in her full-coverage plug suit with her signature gear removed (GDD §2.3) and kneels. No gore.
 3. Play `defeat`: **"Fine. Take the scrap. Ask her what she promised us."**
-4. Spawn rewards once at a point 1.5 m in front of her, clamped inside the arena:
+4. **v0.6.0:** award the following rewards once through the GDD §2.2 gear-tear timeline (0.90 s tear, 1.30 s acquisition), without spawning a second collectable. The previous fallback spawn point was 1.5 m in front of her, clamped inside the arena:
    - **Sector 2 armor core** → blueprint **Core Plate** (+25 max posture, guard posture cost −25%). Printing cost: **80 scrap**. Label: **"Salvaged from Rhea"**.
    - **100 scrap**.
 5. **Proposed collection:** auto-collect rewards when the defeat sequence ends, so the player cannot leave without them. Write `claimed_gear` and scrap to run state idempotently.
 6. Open the exit to the post-boss printer and create the post-boss checkpoint. Restore time scale and gameplay camera. Then show the shared operator comm and the chosen girl's foreshadowing message (GDD §6.3). After the printer, the hero takes the downward transfer lift to the **Crown Anchor** at the top of the inverted Crown Spire.
 
+**v0.6.0 events (PROPOSED):** `OnBossGearTearStarted(bossId, gearId)`, `OnBossGearTear(bossId, gearId)` at the tear frame, `OnBossStrippedState(bossId, stripped)`, `OnBossGearAcquired(bossId, gearId)` and `OnBossGearTearEnded(bossId, skipped)`. Timings, skipping and framing follow GDD §2.2. The gear-tear beat never runs after a non-final deathblow.
+
 ### 7.4 Player death and retry
 
 - Respawn at the **boss gate checkpoint**. Keep scrap.
-- Reset the boss completely: both segments 360 HP, posture 0, Phase 1, Rhea again, no rewards. Both steam vents are disabled and dark. **Proposed:** clear all AI counters, cooldowns, held grabs, telegraphs and time effects.
+- Reset the boss completely: both segments 360 HP, posture 0, Phase 1, Rhea again, no rewards. Both steam vents are disabled and dark. **Proposed:** clear all AI counters, cooldowns, held grabs, telegraphs and time effects. Restore her normal fight outfit and signature gear.
 
 ## 8. Arena requirements (**proposed**)
 

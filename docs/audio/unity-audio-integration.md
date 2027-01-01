@@ -93,6 +93,8 @@ Deliver masters as 48 kHz, 24-bit WAV. In Unity, preserve the original 48 kHz sa
 | Player low-HP loop (3.2 s) | **ADPCM**, or Vorbis 80% | Decompress On Load | On | On | `loop = true`; dedicated looping AudioSource; fade in and out by volume |
 | Wall-run and rail-grind loops (2 s) | **ADPCM**, or Vorbis 80% | Decompress On Load | On | On | `loop = true`; dedicated looping AudioSources |
 | Sector and boss pre-fight ambience (40–48 s) | **Vorbis, quality 70%** | Compressed In Memory | **Off**, keep stereo | On for the current sector; preload boss drone at CP1 | `loop = true`; whole file; two sources for crossfades |
+| Cradle Chamber ambience (28 s, stereo) | **Vorbis, quality 70–80%** | Compressed In Memory | **Off**, keep stereo | Preload at the Cradle Chamber vestibule checkpoint | `loop = true`; whole file |
+| Plinth hologram loop (19 s, mono) | **Vorbis, quality 70%** | Compressed In Memory | On | Preload with the Cradle Chamber | `loop = true`; dedicated source per lit plinth |
 | Future music stems, synchronized | **Vorbis, quality 70–80%** | Compressed In Memory, as in the music direction | Off, keep stereo | On for the active section; preload boss music at CP1 | All stems `loop = true`, started together with `PlayScheduled()` |
 | Future long single-file music or alternate tracks | **Vorbis, quality 70%** | Streaming | Off, keep stereo | Off; set Load In Background | Loop only if authored as a loop |
 | Future music stings | **ADPCM** for stings under 1 s; otherwise Vorbis 80% | Decompress On Load | Off if authored in stereo | On | No loop |
@@ -144,7 +146,7 @@ Assets/_Game/Audio/
 
 ## 4. Mapping of every existing file
 
-One row per file: 47 SFX from sets 1–2, 33 SFX from set 3, 21 SFX from set 4 and 5 ambiences. Paths are the committed paths on `claude-mode` under `Assets/_Game/Audio/`.
+One row per file: 47 SFX from sets 1–2, 33 SFX from set 3, 21 SFX from set 4, 5 earlier ambiences and 2 Cradle Chamber loops. Paths are the committed paths on `claude-mode` under `Assets/_Game/Audio/`.
 
 Volume is the AudioSource volume multiplier on top of the file's baked level. Pick from a shuffle bag or random pool without immediately repeating the previous variant. Pool names are proposed. "Partial 3D" means `spatialBlend` between 0 and 1. Use Doppler 0 for all gameplay SFX. For 3D sounds, start with min distance 3 m, max distance 30 m and a custom rolloff; extend boss sounds to about 45 m.
 
@@ -202,6 +204,8 @@ Volume is the AudioSource volume multiplier on top of the file's baked level. Pi
 | `Assets/_Game/Audio/ambience/2027-01-01/ambience_crown_spire_loop.wav` | Load or enter Sector 3, Crown Spire; crossfade out at printer or boss gate | `Ambience/Ambience_Bed` | Loop, fixed | Pitch 1; vol 1.00 (−28 LUFS) | 2D, 0 |
 | `Assets/_Game/Audio/ambience/2027-01-01/ambience_printer_hub_idle_loop.wav` | Enter home-base printer hub or a printer checkpoint, such as Sector 1 K1 / `CP1`; crossfade back to sector ambience on leaving | `Ambience/Ambience_Bed` | Loop, fixed | Pitch 1; vol 1.00 (−31 LUFS) | 2D, 0 |
 | `Assets/_Game/Audio/ambience/2027-01-01/ambience_boss_arena_prefight_drone_loop.wav` | Cross `BossGate` and `OnBossIntroStarted`; fade out over 1 s on `OnBossCombatStarted` **(assumption)**. Restart on boss retry | `Ambience/Ambience_Bed` | Loop, fixed | Pitch 1; vol 1.00 (−28 LUFS) | 2D, 0 |
+| `Assets/_Game/Audio/ambience/2027-01-01/ambience_cradle_chamber_loop.wav` | Enter the final-boss arena, The Bottom: Cradle Chamber (GDD §8.4), through its doorway. Crossfade in over 1–2 s from the previous ambience; keep playing during the Heptarch Engine fight, under the music; fade out on the final deathblow or scene exit **(assumption: trigger and end)**. Keep or restart on retry | `Ambience/Ambience_Bed` | Loop, fixed | Pitch 1.00; vol 1.00 (−30 LUFS) | 2D, 0 |
+| `Assets/_Game/Audio/ambience/2027-01-01/sfx_plinth_hologram_loop.wav` | Optional: one dedicated looping AudioSource on each lit operator plinth (plinths 1–5 in MVP; plinths 1–4 in the target build, where plinth 5 stays dark). Start at a random offset when the Cradle Chamber loads; stop with the room ambience **(assumption)** | `Ambience/Ambience_Bed` | Loop, fixed | Pitch 1.00; vol 0.50–0.70 with the room loop, 1.00 alone (−36 LUFS) | 3D, 1 |
 | `Assets/_Game/Audio/sfx/2027-01-01-set3/telegraph_white_01.wav` | `OnTelegraphStarted` with white/parryable (Blade combo 1-2, Thrust flurry 1-4). Optional lighter repeat on `OnTelegraphFlash`, 0.20 s before impact (proposed spec cue) | `SFX/SFX_Telegraph` | `telegraph_white` (01-02) | Pitch 1.00; vol 1.00 | Partial 3D, 0.4; play 2D if the boss is off-screen |
 | `Assets/_Game/Audio/sfx/2027-01-01-set3/telegraph_white_02.wav` | `OnTelegraphStarted` with white/parryable; alternate variant | `SFX/SFX_Telegraph` | `telegraph_white` (01-02) | Pitch 1.00; vol 1.00 | Partial 3D, 0.4; play 2D if the boss is off-screen |
 | `Assets/_Game/Audio/sfx/2027-01-01-set3/telegraph_white_long_01.wav` | `OnTelegraphStarted` for delayed white attacks: Blade combo 3 (delayed cut) and Thrust flurry 5 (final thrust), whose tells are a long rising tone | `SFX/SFX_Telegraph` | Fixed | Pitch 1.00; vol 1.00 | Partial 3D, 0.4; play 2D if the boss is off-screen |
@@ -339,7 +343,7 @@ Animation Events may trigger footsteps and other cosmetic sounds. Keep hit, whif
 | Robots | Detection and engagement; spawn warnings; Lancer attack swings and hits; Gunner Carbine shove swing; Gunner projectile impact on cover; Bulwark shield bash and shield break; Captain buff; Drone; off-screen attack cue required by GDD §9.2. Set 4 covers R-1 Striker swings and hits, R-2 Lancer cloaking and R-3 Gunner laser charge and shots. Existing white and red telegraphs can serve squad robots. |
 | Traversal | Wall-run attach and detach; fall into void; slide; moving platforms and the soft cue when a floating-building window opens; nearby car pass and car collision. |
 | Pickups and printer | HP and Focus refills; distinct boss gear / blueprint reward; printer start, 2 s printing whir and print completion. UI error and checkpoint now exist in set 3. |
-| Ambience | Sector 1 underground tunnels; final-boss arena (The Bottom: Cradle Chamber). |
+| Ambience | Sector 1 underground tunnels. |
 | Later content | Sector 2, Sector 3 and final-boss attacks and effects, including the giant-punch rumble, slow-motion spectacle parry and Titan growth; final-boss summons; kidnapping, rescue and the mask-slip ceramic crack. |
 | Music | All music stems and stings in the music direction: Sector 1 layers, Duelist intro, phases, posture-break and deathblow stings, victory, defeat and foreshadowing music box. None are part of the delivered SFX sets. GDD v0.5 asks audio for a 4-bar first-intro sting with an accent at the nameplate slam; `nameplate_slam_01` is an SFX accent, not the music sting. |
 

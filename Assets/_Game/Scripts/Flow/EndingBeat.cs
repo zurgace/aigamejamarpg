@@ -81,7 +81,7 @@ namespace Game.Flow
         {
             if (_time < 0f || _time >= 18f)
                 return;
-            if (!string.IsNullOrEmpty(_line))
+            if (!string.IsNullOrEmpty(_line) && !CaptureSettings.HideEndingSubtitles)
                 GUI.Label(new Rect(40, Screen.height - 90, Screen.width - 80, 40), _line);
             if (_time >= 17.6f)
             {

@@ -50,6 +50,7 @@ namespace Game.Flow
 
         void Update()
         {
+            CaptureSettings.PollHotkey();
             if (DeathScreen.IsOpen)
                 return;
 
@@ -126,7 +127,7 @@ namespace Game.Flow
             const float width = 280f;
             float x = Screen.width * 0.5f - width * 0.5f;
             float y = Screen.height * 0.5f - 150f;
-            GUI.Box(new Rect(x, y, width, PauseButtonCount > 6 ? 380f : 340f), "Paused");
+            GUI.Box(new Rect(x, y, width, 40f + PauseButtonCount * 40f), "Paused");
 
             var run = RunState.Instance;
             if (run != null && run.Lineup != null)
@@ -140,6 +141,9 @@ namespace Game.Flow
             DrawPauseButton(x, y + 258f, 5, Game.Combat.GameFeel.ShakeEnabled ? "Shake: On" : "Shake: Off");
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             DrawPauseButton(x, y + 298f, 6, "Spawn Noa (debug)");
+            DrawPauseButton(x, y + 338f, 7, CaptureSettings.HideEndingSubtitles ? "Hide ending subtitles: On" : "Hide ending subtitles: Off");
+#else
+            DrawPauseButton(x, y + 298f, 6, CaptureSettings.HideEndingSubtitles ? "Hide ending subtitles: On" : "Hide ending subtitles: Off");
 #endif
         }
 
@@ -148,9 +152,9 @@ namespace Game.Flow
             get
             {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-                return 7;
+                return 8;
 #else
-                return 6;
+                return 7;
 #endif
             }
         }
@@ -189,6 +193,13 @@ namespace Game.Flow
                         Resume();
                         GameFlow.Load(GameFlow.Sector2Scene);
                     }
+                    break;
+                case 7:
+                    CaptureSettings.ToggleEndingSubtitles();
+                    break;
+#else
+                case 6:
+                    CaptureSettings.ToggleEndingSubtitles();
                     break;
 #endif
             }

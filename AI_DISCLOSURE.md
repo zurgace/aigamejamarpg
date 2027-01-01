@@ -4034,3 +4034,5 @@ The exact text of the pass 1 prompts and of the cyberpunk pass 2 and pass 3 prom
 
 ## Post-processing
 The finals were only converted from the generator's JPG to PNG. No recolouring or painting was done. Labels on the grid and crop sheets were drawn with Pillow.
+
+Body-mechanics audit pass on 44 clips by the Jam 3D Character Modeler (Blender scripting: hinge IK, joint clamps, foot locks, local smoothing). Key poses, timing and events preserved.

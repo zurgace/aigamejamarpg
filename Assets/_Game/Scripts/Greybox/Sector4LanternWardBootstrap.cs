@@ -109,7 +109,14 @@ namespace Game.Greybox
         void PlaceLock(int index, float z, float y)
         {
             Place("s4_lock_gate_frame_4x6", new Vector3(0f, y, z), 0f);
-            _lockBarriers[index] = Place("s4_lock_barrier_4x5", new Vector3(0f, y, z), 0f);
+            var barrier = Place("s4_lock_barrier_4x5", new Vector3(0f, y, z), 0f);
+            float width = z < 50f ? 20f : 22f;
+            var span = GreyboxPlay.Box("S4_LockSpan_" + index, new Vector3(0f, y + 3f, z), new Vector3(width, 6f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
+            span.transform.SetParent(barrier.transform, true);
+            var renderer = span.GetComponent<Renderer>();
+            if (renderer != null)
+                renderer.enabled = false;
+            _lockBarriers[index] = barrier;
         }
 
         GameObject Place(string piece, Vector3 position, float yaw)

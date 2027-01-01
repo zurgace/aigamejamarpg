@@ -1969,3 +1969,103 @@ Updated `docs/qa/sim/run_s3_crown_spire_rr28.py` against `MovementTuning.asset` 
 - **Perf note (minor):** `WardLanternCleanse.Update()` (`Sector4LanternWardBootstrap.cs:340-355`) calls `FindAnyObjectByType<PlayerVitals>()` and writes `renderer.material` every frame; `DimLanterns()` (`:218-226`) also writes `renderer.material` every frame. Cache and dirty-flag.
 - **AI_DISCLOSURE:** Lantern Ward 3D kit and Miyako concept art are logged; add explicit entries for the Crown Spire 3D kit (`76a0ba9`) and Lian FBX/material assets (`f3568bc`, `9f1641c`) before submission.
 - **Run estimate (untimed):** Miyako picked (S4 skipped) ~28 min skilled / ~46.5 min first clear; Miyako not picked (S4 played) ~35 min skilled / ~58.5 min first clear (unchanged).
+
+## Re-review 29 (607e8f9..dfe121b), Jan 1, 2027, 2:30 PM ET, static only
+
+**Range:** `607e8f9..6a6057d` (`c9058ab`, `635e317`, `6a6057d`), extended to `dfe121b` (`cc34398`, `dfe121b`). Line numbers are for `dfe121b`. The game was not run in Unity; collision dimensions come from the FBX colliders and the movement simulation.
+
+**Verdict at `dfe121b`: NOT READY.** Stay on **`45006d2`** for the recorded run and the friend build. All three Re-review 28 blockers are fixed, the scripts compile, and every boss passes. Sector 3 still has a fall-plane soft-lock that Re-review 28 missed, and all six Sector 3 and Sector 4 squads can be skipped. These remaining problems already existed at `607e8f9`; the commits in this range did not introduce them.
+
+### 1. Standing boss check — PASS
+
+`KatanaCombatController.UpdateDeathblowPrompt()` scans the generic `CombatRegistry.DeathblowTargets` (`Player/KatanaCombatController.cs:969-984`). Every boss below registers in `OnEnable`, unregisters in `OnDisable`, accepts a deathblow when broken and alive, and subscribes to `ParryResolver.OnParryResolved` for posture.
+
+| Boss | Controller | Registration / parry | Deathblow |
+|---|---|---|---|
+| Lian, Mireille (Sector 1) | DuelistBossController | 116-123, 214 | 30, 355 |
+| Kaede (Sector 1) | KaedeBossController | 86-93, 96 | 19, 280 |
+| Iris, Noa in debug (Sector 2) | IrisBossController | 122-129, 132 | 20, 495 |
+| Rhea (Sector 2) | RheaBossController | 128-135, 138 | 19, 571 |
+| Astra, Vela (Sector 3) | ConductorBossController | 124-131, 1083 | 29, 1122 |
+| Miyako (Sector 4) | MiyakoBossController | 133-140, 144, 525-540 | 19, 553-568 |
+| Heptarch | HeptarchBossController | 171-178, 181 | 24, 737 |
+
+- The only combat change is `CombatTypes.cs:87`: adding `new` to `ISector2Boss.ForcedBreak` silences a hiding warning without changing behavior. Nothing in `Bosses/`, `Flow/`, `Player/` or `Enemies/` changed.
+- Miyako's final deathblow still records her defeat (`MiyakoBossController.cs:565`); `Sector4Flow.cs:31-43` starts the gear-tear; `Sector4LanternWardBootstrap.cs:177-186` opens the exit; the shaft bottom loads the final scene (`Sector4ShaftBottom`, `:400`).
+- `Sector4Route.AfterSector3()` is unchanged: without Miyako picked, S3 → Sector 4 → shaft → Cradle; with Miyako picked, S3 → Cradle. Neither can currently get through Sector 3 because of blocker 1.
+- `IrisVisual.cs:11`, `MiyakoVisual.cs:11`, `LianVisual.cs:11`: `UseModel` is a static bool defaulting to false, and nothing assigns true.
+
+### 2. Re-review 28 blockers — all fixed
+
+1. **Sector 3 squad seals — fixed.** `Sector3ApproachBootstrap.cs:293-300` now creates `SquadSeal` only for i = 1 and 3, the two side rails, on all three decks.
+2. **Cleared Sector 4 locks on Retry — fixed.** `Sector4LanternWardBootstrap.cs:317-328` computes the barrier index first and deactivates both barriers before returning for a cleared squad. `BuildRoute()` creates all six barriers before `PlaceSquads()` (`:38-42`), so Pause → Restart Checkpoint, which reloads the scene (`PauseMenu.cs:236-243`), rebuilds them open. Death and fall Retry use `SquadTrigger.ResetIfUncleared()`, which leaves cleared squads open (`Enemies/SquadTrigger.cs:36-39`). All six S4 checkpoints are covered: S4_CP0, S4_C1, S4_C2, S4_CP1, S4_CP2, S4_CP3.
+3. **Sector 3 lifts — fixed.** `Sector3ApproachBootstrap.cs:416-429` sets Transfer to 10 s (hold 2, travel 3) and L2/L3 to 7 s (hold 1.5, travel 2). `MovingDeck.cs:28-64` now returns to the top at the end of each cycle. Simulated at 60 Hz over three cycles: Transfer moves 12 m and L2/L3 move 8 m, with a maximum step of 0.100 m and no discontinuity at the cycle boundary.
+
+### 3. Remaining blockers
+
+1. **Sector 3 fall planes cut through the main route — hard soft-lock.** `Sector3ApproachBootstrap.cs:97-105` returns −28 for C1 and by default, and −44 for C2. `Update()` applies this every frame (`:74-82`), and `ThirdPersonPlayerController.cs:170-171` respawns the player when its center is below the plane.
+   - After C1 (floor −16), the route reaches −28 at route 144 and −30 at route 160. S3_S2 is at −30, where the player's center is −29.1, below −28. The player respawns at C1.
+   - After C2 (floor −32), S3-C lands at −46, S3_S3 is at −46, and the exit ramp reaches −48. The player respawns at C2.
+   - Every fall respawn also deals 10% damage (`ThirdPersonPlayerController.cs:576-589`). C3 sets −60, but it comes after both sections. Avoiding the checkpoints doesn't help because the default is −28.
+   - Both routes, with and without Miyako, are blocked. `45006d2` used C1 = −38 and C2 = −54; `acb34ec` replaced those values. **Fix:** restore −38 and −54.
+2. **Sector 3 squads S3_S1, S3_S2 and S3_S3 can be skipped.** Each deck has a 1 m tall `s3_combat_pad_6x4x1` placed 2 m past the center (`Sector3ApproachBootstrap.cs:292`), so it ends only 3, 4 or 5 m before the exit. A double jump from this pad reaches 4.76 m of foot height, above the 4 m exit barrier (`:315-316`). The simulation landed on the exit ramp of all three decks without the squad being cleared, and on S3_S1 with no dash. On S3_S1 and S3_S3 some successful jumps never even triggered the squad. The two 2 m barricades at ±6 m lateral (`:290-291`) would also give 5.8 m, enough to clear the side rails.
+3. **Sector 4 squads S4_S1, S4_S2 and S4_S3 can be skipped.** The kit is present, so `Sector4LanternWardBootstrap.cs:332-333` uses `s4_lock_barrier_4x5` rather than the full-width fallback. That collider is only 4 m wide (x −2 to 2), though it is 5.2 m tall; its frame extends to x ±2.75. The decks are 20, 22 and 22 m wide, and the rest of each end has only a 1 m curb. From x = 3.5 near the exit, a double jump over the curb followed by steering back to the exit lane lands on that lane on all three decks. No dash is needed.
+
+The design lists all six squads as locked by entry and exit barriers until cleared (`docs/design/sector3-greybox-spec.md:134`; `docs/design/fifteen-minute-check.md:53-56`). Neither `RunCheckpoint` nor `BossGate` checks whether squads were cleared.
+
+**Fixes:** raise the S3 barriers and side rails well above 5.8 m (8 m matches the S4 fallback), and add full-width side colliders to the S4 locks as children of each lock, or use the full-width boxes. Rotate each S3 trigger to its deck heading.
+
+### 4. Squad barrier trace
+
+**Sector 3 placement** (`Sector3ApproachBootstrap.cs:277-320`, `Enemies/SquadTrigger.cs:66-126`):
+
+| Squad | Route / heading | Deck | Trigger | Trigger behavior |
+|---|---|---|---|---|
+| S3_S1 | 68–86 / 171.5° | 18 × 18 | center of deck, (18, 4, 2) | Nearly full width; starts 6.68 m inside the entry |
+| S3_S2 | 166–186 / 292.6° | 20 × 20 | center, (20, 4, 2) | Runs mostly lengthwise; starts 0.38 m inside the entry; lateral offsets beyond about ±5 m never touch it |
+| S3_S3 | 264–286 / 53.6° | 22 × 22 | center, (22, 4, 2) | Starts 1.55 m inside the entry; ±8 m and beyond never touch it |
+
+- **Close and open:** for an uncleared squad, `SetBarriers()` opens the entry and closes the exit as soon as the scene is built (`SquadTrigger.cs:80-93`). The first player trigger closes both barriers immediately in `OnTriggerEnter` (`:116-126`); only the robot spawn waits 0.8 s. When every robot is dead, `SquadDirector.cs:145-153` records the clear, and `SquadTrigger.Update()` opens both barriers (`:95-106`). This common code serves all three squads.
+- **Trigger orientation:** barriers are rotated to the deck heading (`Sector3ApproachBootstrap.cs:317-318`), but the trigger object is never rotated (`SquadTrigger.cs:66-78`). It stays aligned to world axes. The design also puts the trigger 2 m inside the entrance, whereas code puts it at the deck center. Triggering seals the player inside, and the only way out without skipping is to clear the squad, or to die or fall and retry.
+- **Trigger height:** the volume spans −1 m to +3 m relative to the floor. A double jump whose feet rise above 3 m can pass over the trigger, but the exit is already closed, so avoiding the trigger alone does not skip the squad.
+- **Jumping from the floor:** a floor double jump reaches 3.80 m with dash, below 4 m. Simulated floor jumps at the exit did not escape on any S3 deck. The barriers and side rails are on layer 0 with the default tag, so they are not wall-run surfaces (`ThirdPersonPlayerController.cs:478-484`; wall-run mask is layer 8).
+- **Around the deck:** the side rails meet the entry and exit barriers at the corners, and there is no connecting bridge around a deck. S3_S3 has side platforms (`Sector3ApproachBootstrap.cs:218-228`) 15 m to the right of a line through the deck; they sit outside the 11 m side rail. My simulated jumps from the 2 m barricades did not reach an exit, but a player who gets over a side rail can fall. Fall respawn sends the player back to the checkpoint. The lower tiers beneath these decks are far enough down that the fall plane intervenes first.
+- **Dash:** all dashes use `CharacterController.Move` (`ThirdPersonPlayerController.cs:547-549`), and each barrier is a default primitive cube with a solid `BoxCollider` (`GreyboxPlay.cs:88-95`). Collision layers all interact. A simulated dash into the closed S3 exit stopped with the player's center at 17.45 m, 0.35 m before the face at 17.80 m. Dash speed is 5 m / 0.18 s = 27.8 m/s, or 0.56 m per 0.02 s physics step, so the 2 m trigger is hard to tunnel through.
+- **Timing:** the exit is closed before the player arrives, so no dash can beat the exit barrier. The only delay is the 0.8 s enemy spawn, which does not affect barriers.
+- **Retry after clear:** death/fall Retry calls `ResetIfUncleared()`, which returns immediately for a cleared squad and leaves both barriers open (`SquadTrigger.cs:36-39`). Restart Checkpoint reloads the scene, and `Sector3ApproachBootstrap.cs:306-307` creates neither the trigger nor the barriers for a cleared squad. Clears persist in `RunState` until a new run (`RunState.cs:400-406`).
+- **Retry mid-fight:** the player moves to the checkpoint, then each uncleared squad destroys its robots and director, unlatches, opens the entry and keeps the exit closed (`ThirdPersonPlayerController.cs:587, 596-599, 655-664`; `SquadTrigger.cs:36-64`). This also covers Retry during the 0.8 s pre-spawn delay. IDs have no overlapping prefixes (S3_S1/S2/S3). None of the S3 checkpoint positions lies inside an S3 trigger, so no squad re-latches on respawn. No Retry soft-lock found in S3.
+
+**Sector 4 locks:** triggers are at entry + 2 m, size (width, 6, 3), world-axis aligned, which is correct because S4 runs along +Z (`Sector4LanternWardBootstrap.cs:302-308, 330`): S4_S1 z 20.5–23.5, S4_S2 z 68.5–71.5, S4_S3 z 102.5–105.5. They extend from 2 m below to 4 m above the floor. The same `SquadTrigger` logic closes the exit from the start, closes the entry on trigger and opens both on clear, and a dash cannot pass through the 5.2 m barrier itself. Jumps from the floor cannot clear 5.2 m. From the 1 m side curb of an incoming lane, the simulation also found paths over the entry trigger that land on the deck without starting the squad. Cleared locks now stay open after Retry and Restart Checkpoint (`:318-328`). Mid-fight Retry resets uncleared squads through the same shared code. No S4 checkpoint is inside a squad trigger.
+
+### 5. Re-review 28 minors
+
+- **`_dropping` — fixed.** `Sector4LanternWardBootstrap.cs:199-200` now resets the flag only when dropping and the player returns to z < 218. Normal drop puts the player at z = 222.
+- **S3-B hint — added.** `Sector3ApproachBootstrap.cs:92-94` shows "Double jump, then dash." within 8 m of the middle of the route-110 takeoff. The player is about 3.13 m from that point at both the start and the edge of the takeoff, and 5.05 m at the bottom center of L2.
+- **Lantern performance — fixed in the two reported loops.** Both now use cached renderers, change checks and `MaterialPropertyBlock` (`Sector4LanternWardBootstrap.cs:218-236, 371-390`). `WardLanternCleanse` looks up the player only if its cached reference is missing. Separate existing searches remain every frame in `Sector4LanternWardBootstrap.Update()` (`:166, 178`).
+  - Minor visual issue: `DimLanterns()` caches `GetComponentInChildren<Renderer>()` (`:214`). The lantern post FBX contains `_COL`, `_LOD0` and `_LOD1`, and its importer sorts hierarchy by name, so this likely selects the hidden `_COL` renderer. It also updates only one renderer. Cache all visible renderers and skip COL.
+  - Minor visual issue: `WardLanternCleanse._lit` starts false (`:363, 376`), and the material starts with nonzero emission (`M_S4_WardLantern_Chartreuse.mat`). The lantern therefore starts glowing until the first cursed state ends. The property block applies to every material slot on the renderer, including the kit atlas, which has its own emission. Both materials already enable `_EMISSION`, so removing `EnableKeyword` does not by itself remove the glow.
+- **AI_DISCLOSURE — pass.** Crown Spire `76a0ba9` and wiring `acb34ec` (`AI_DISCLOSURE.md:3616`); Lian `f3568bc` and `9f1641c` (`:3620`); Iris `041cb41` (`:3680`); Miyako `607e8f9` (`:3735`). Each hash matches the corresponding commit.
+
+### 6. Compile check — PASS
+
+Roslyn C# 9 build against NuGet UnityEngine.Modules 2021.3.33 with the existing shims. The unmodified source reports only API mismatches with the old Unity reference assemblies: 20 in the game build and 21 in the Editor build (`FindObjectsByType` overloads, plus `EditorApplication.isPlaying`). A separate copy with only those calls adapted to the older API compiled with **0 errors and 0 warnings**, for both runtime and Editor including tests. Unity Editor itself was not run. The two removed unused audio fields have no remaining references.
+
+### 7. Sector 3 simulation
+
+`docs/qa/sim/run_s3_crown_spire_rr29.py`, results in `docs/qa/sim/results-rereview29.txt`. Apex 2.20 m single and 3.80 m double. All intended crossings match Re-review 28: 4 m single jumps, 8 m double jumps, the 12 m S3-B double jump with dash (double jump alone still fails, as intended), the 22 m S3-C wall run, and the S4 8 m gap.
+
+### 8. P0 animation batches 2 and 3 — PASS, with one correction
+
+- Both commits add only assets and docs; no C# changed. `cc34398` adds `hero_mantle`, `hero_respawn`, `hero_strafe_l`, `hero_strafe_r`; `dfe121b` adds `hero_light_1`, `hero_light_2`, `hero_light_3`, `hero_heavy_rising`, `hero_quickdraw`, `hero_deathblow`. Each has an `.events.json` sidecar and valid JSON.
+- **LFS:** `.gitattributes` requires LFS for FBX. All 10 FBXs are stored as valid LFS pointers, and each pointer's SHA-256 and size match the actual binary FBX. Across all of `Assets/`, 703 LFS-attributed files were checked; none is a raw binary or a mismatched pointer.
+- **References:** no asset, scene, project setting or script references any of the 20 new asset GUIDs. The files are outside `Resources/`. The only name matches are `hero_strafe_l` and `hero_strafe_r` in the editor-only `LoopClips` list (`Assets/Editor/P0AnimationImportCheck.cs:35-37`), which does not wire them into the game.
+- **P0 tool:** all 10 are directly in `Assets/_Game/Characters/Protagonist/Animations/` and match the case-sensitive lowercase `hero_` filter (`:63-67, 102-119`). All 10 have `clipAnimations: []`, Humanoid `animationType: 3`, their own avatar `avatarSetup: 1`, and `importAnimation: 1`. The read-only check will select them and report "clip settings not applied yet" (`:220-222`). Apply falls back to `defaultClipAnimations` (`:165-166`) and would then copy the hero avatar and sidecar events. Each FBX has one 30 fps animation.
+- **Correction on katana bones:** the four batch 2 files have the same 67 bones as `protagonist_rigged.fbx`. All six batch 3 combat files have 69 bones, adding `Katana_Hand` and `Katana_Hip`, plus `Katana_Drawn`, `Katana_Hilt` and `Katana_Saya` meshes. The base protagonist rig still has no katana bones. This doesn't affect the current game because the clips are unreferenced, but the protagonist rig needs those bones before wiring.
+- **Disclosure:** batch 3 is logged in `AI_DISCLOSURE.md:3777`. Batch 2 is credited in `docs/animation/SOURCES_AND_LICENSES.md:8-16` (Ajian Motion MIT and Quaternius CC0), but `cc34398` did not change `AI_DISCLOSURE.md`. Earlier entries mention Ajian Motion generally. Add a specific batch 2 entry before submission.
+
+### 9. Assets and run estimate
+
+- At `6a6057d`: **1,991 files, 408.02 MiB**. At `dfe121b`: **2,031 files, 421.52 MiB**, including .meta files and actual LFS content.
+- The increase from Re-review 28 (1,929 files, 353.34 MiB) to `6a6057d` happened between `34c4984` and `607e8f9`; `607e8f9..6a6057d` added or removed no asset files. The two animation commits add 40 files.
+- **0 missing metas, 0 orphan metas, 0 duplicate GUIDs, 0 asmdefs.**
+- Run estimate unchanged and still untimed: Miyako picked ~28 min skilled / ~46.5 min first clear; Miyako not picked ~35 min skilled / ~58.5 min first clear. Skipping squads would shorten these.

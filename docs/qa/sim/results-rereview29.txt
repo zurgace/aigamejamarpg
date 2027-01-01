@@ -1,0 +1,47 @@
+Single jump apex: 2.20 m | Double jump apex (at peak): 3.80 m
+
+PASS | T1/T2 4m (-2m drop) intended (single jump)                 | land z= 6.48 (margin +2.48m, feet_at_edge=+3.82m)
+PASS | T1/T2 4m (-2m drop) sloppy (early 1.0m, full jump)         | land z= 5.52 (margin +1.52m, feet_at_edge=+2.81m)
+PASS | T1/T2 8m (-2m drop) intended (DJ, no dash)                 | land z= 9.68 (margin +1.68m, feet_at_edge=+3.75m)
+PASS | T1/T2 8m (-2m drop) sloppy (early 0.8m, single+dash)       | land z=10.84 (margin +2.84m, feet_at_edge=+4.03m)
+PASS | S3-B 12m (0m drop) intended (edge + peak DJ + peak dash)   | land z=14.08 (margin +2.08m, feet_at_edge=+3.23m)
+PASS | S3-B 12m (0m drop) coyote (+0.5m) + peak DJ + peak dash    | land z=14.58 (margin +2.58m, feet_at_edge=+3.56m)
+PASS | S3-B 12m (0m drop) sloppy (early 0.5m + late DJ + dash)    | land z=14.04 (margin +2.04m, feet_at_edge=+3.14m)
+FAIL | S3-B 12m (0m drop) DJ only (no dash, coyote +0.5m)         | feet_at_edge=-8.30m, final z=13.05
+PASS | S4 C1 8m (-2m drop) intended (DJ, no dash)                 | land z= 9.68 (margin +1.68m, feet_at_edge=+3.75m)
+PASS | S4 C1 8m (-2m drop) sloppy (early 0.8m, single+dash)       | land z=10.84 (margin +2.84m, feet_at_edge=+4.03m)
+
+PASS | S3-C 22m intended (L->R dash + wall-jump to pad) | pos=(+0.00,-3.10,+29.91) z_m=+7.91m x_m=+2.00m
+PASS | S3-C 22m sloppy (no dashes, wall-jump + DJ)    | pos=(+0.61,-3.10,+25.28) z_m=+3.28m x_m=+1.39m
+PASS | S3-C 22m early jump off L (along=6.5)          | pos=(-0.00,-3.10,+35.01) z_m=+13.01m x_m=+2.00m
+PASS | S3-C 22m late jump off L (along=10.2)          | pos=(-0.00,-3.10,+35.56) z_m=+13.56m x_m=+2.00m
+S3 squad barrier bypass search (closed 4 m exit)
+NO BYPASS | S3_S1 from floor at exit: 0/128 trials
+BYPASS | S3_S1 from 1 m combat pad: 66/128 trials escaped | start=(0, 1, 12.0) target=(0, 21) delay=0.00 dash=none steer=target -> exit_ramp (0.00,0.34,20.91) after 1.19s, max feet=4.76, triggered=False
+NO BYPASS | S3_S1 from 2 m barricade over side: 0/96 trials
+NO BYPASS | S3_S2 from floor at exit: 0/128 trials
+BYPASS | S3_S2 from 1 m combat pad: 61/128 trials escaped | start=(0, 1, 13.0) target=(0, 23) delay=0.00 dash=peak steer=target -> exit_ramp (0.00,0.34,22.98) after 1.38s, max feet=4.76, triggered=True
+NO BYPASS | S3_S2 from 2 m barricade over side: 0/96 trials
+NO BYPASS | S3_S3 from floor at exit: 0/128 trials
+BYPASS | S3_S3 from 1 m combat pad: 61/128 trials escaped | start=(0, 1, 14.0) target=(0, 25) delay=0.00 dash=peak steer=target -> exit_ramp (0.00,0.34,24.95) after 1.38s, max feet=4.76, triggered=False
+NO BYPASS | S3_S3 from 2 m barricade over side: 0/96 trials
+
+S4 squad barrier bypass search
+BYPASS | S4_S1 around exit barrier: 53/192 trials escaped | start=(3.5, 0, 18) target=(3.5, 20.6) delay=0.00 dash=none steer=nearest -> exit_lane (0.48,0.90,25.24) after 1.12s, max feet=3.76, triggered=False
+BYPASS | S4_S1 avoid entry trigger from incoming curb: 12/288 trials escaped | start=(1.88, 1, -2) target=(6, 8) delay=0.00 dash=peak steer=target -> deck (6.00,0.90,8.48) after 1.35s, max feet=4.76, triggered=False
+BYPASS | S4_S2 around exit barrier: 53/192 trials escaped | start=(3.5, 0, 20) target=(3.5, 22.6) delay=0.00 dash=none steer=nearest -> exit_lane (0.48,0.90,27.24) after 1.12s, max feet=3.76, triggered=False
+BYPASS | S4_S2 avoid entry trigger from incoming curb: 12/288 trials escaped | start=(1.88, 1, -2) target=(6, 8) delay=0.00 dash=peak steer=target -> deck (6.00,0.90,8.48) after 1.35s, max feet=4.76, triggered=False
+BYPASS | S4_S3 around exit barrier: 53/192 trials escaped | start=(3.5, 0, 20) target=(3.5, 22.6) delay=0.00 dash=none steer=nearest -> exit_lane (0.48,0.90,27.24) after 1.12s, max feet=3.76, triggered=False
+BYPASS | S4_S3 avoid entry trigger from incoming curb: 12/288 trials escaped | start=(1.88, 1, -2) target=(6, 8) delay=0.00 dash=peak steer=target -> deck (6.00,0.90,8.48) after 1.35s, max feet=4.76, triggered=False
+
+Dash into closed S3 exit
+dash result: z=17.45, exit near face z=17.80, dead=False
+
+Lift continuity
+Transfer: period=10.0s range=0.00..12.00m max 60Hz step=0.100m end-of-cycle=0.000000
+L2: period=7.0s range=0.00..8.00m max 60Hz step=0.100m end-of-cycle=0.000000
+L3: period=7.0s range=0.00..8.00m max 60Hz step=0.100m end-of-cycle=0.000000
+
+real	0m8.879s
+user	0m8.878s
+sys	0m0.000s

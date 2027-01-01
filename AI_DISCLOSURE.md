@@ -3787,3 +3787,14 @@ Custom hero combat clips for the Asmongold AI Game Jam 2027 entry: hero_light_1,
 
 ## Edits
 Mock-up attacks were retargeted and retimed to the anim-refs timing. hero_quickdraw and hero_deathblow were keyed on the rig from mock-up poses. The katana mesh was split into scabbard and hilt, and a drawn blade was added on two new bones. No mirroring, so the cyan astral left hand and the left-hip katana stay on the left.
+
+# AI disclosure entry: P0 hero animation batch 2 (2027-01-01)
+
+Four placeholder hero clips committed in `cc34398`: hero_mantle, hero_strafe_l, hero_strafe_r and hero_respawn. Each sidecar is marked placeholder. Built on the box with Blender 4.3.2, retargeted onto the 67-bone protagonist rig at 30 fps with no root motion.
+
+- hero_mantle: Ajian Motion LadderWalk.bvh frames 297-365, root vertical only, retimed to 0.333 s. Partial placeholder, a ladder top-out rather than a ledge mantle.
+- hero_strafe_l: Ajian Motion side.bvh frames 1-73, played backward then forward, 1.000 s loop. Authored separately, not mirrored.
+- hero_strafe_r: the same side step, played forward then backward, 1.000 s loop.
+- hero_respawn: hero_land from batch 1, retimed from 0.200 s to 0.300 s. Quaternius Universal Animation Library Jump_Land_Rig, CC0 1.0.
+
+Ajian Motion BVH files are MIT, Copyright (c) 2026 Ajian Motion contributors. The Ajian demo character was not used. Tripo credits spent: 0. Meshy credits spent: 0. Sources are also listed in docs/animation/SOURCES_AND_LICENSES.md.

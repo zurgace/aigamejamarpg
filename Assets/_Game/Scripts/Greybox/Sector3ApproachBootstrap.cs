@@ -98,8 +98,8 @@ namespace Game.Greybox
         {
             switch (checkpointId)
             {
-                case "C1": return -28f;
-                case "C2": return -44f;
+                case "C1": return -38f;
+                case "C2": return -54f;
                 case "C3":
                 case "S3_CP1":
                 case "S3_GATE":
@@ -293,7 +293,7 @@ namespace Game.Greybox
             for (int i = 1; i < 4; i += 2)
             {
                 float yaw = heading + i * 90f;
-                var wall = GreyboxPlay.Box("SquadSeal", centre + Forward(yaw) * (width * 0.5f) + Vector3.up * 2f, new Vector3(width, 4f, 0.3f), new Color(0.3f, 0.32f, 0.34f));
+                var wall = GreyboxPlay.Box("SquadSeal", centre + Forward(yaw) * (width * 0.5f) + Vector3.up * 3f, new Vector3(width, 6f, 0.3f), new Color(0.3f, 0.32f, 0.34f));
                 wall.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
                 var renderer = wall.GetComponent<Renderer>();
                 if (renderer != null)
@@ -308,12 +308,13 @@ namespace Game.Greybox
             var go = new GameObject("SquadTrigger_" + id);
             var squad = go.AddComponent<SquadTrigger>();
             squad.Configure(id, fight, player, centre + Vector3.up, new Vector3(width, 4f, 2f), waves);
+            go.transform.rotation = Quaternion.Euler(0f, heading, 0f);
             squad.ClearBonusXp = bonus;
             Quaternion rot = Quaternion.Euler(0f, heading, 0f);
             Vector3 forward = rot * Vector3.forward;
             float half = width * 0.5f;
-            var entry = GreyboxPlay.Box(id + "_EntryBarrier", centre + Vector3.up * 2f - forward * half, new Vector3(width, 4f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
-            var exit = GreyboxPlay.Box(id + "_ExitBarrier", centre + Vector3.up * 2f + forward * half, new Vector3(width, 4f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
+            var entry = GreyboxPlay.Box(id + "_EntryBarrier", centre + Vector3.up * 3f - forward * half, new Vector3(width, 6f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
+            var exit = GreyboxPlay.Box(id + "_ExitBarrier", centre + Vector3.up * 3f + forward * half, new Vector3(width, 6f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
             entry.transform.rotation = rot;
             exit.transform.rotation = rot;
             squad.SetBarriers(entry, exit);

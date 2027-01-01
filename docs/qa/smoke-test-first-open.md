@@ -1,5 +1,7 @@
 # Unity URP first-open smoke test
 
+> **QA Re-review 29 (`dfe121b`), Jan 1, 2027:** NOT READY — stay on **`45006d2`**. The Re-review 28 fixes work, but Sector 3's fall planes respawn the player on the main route after C1 and C2, and all six Sector 3 and Sector 4 squads can be skipped.
+
 > **QA Re-review 28 (`34c4984`):** NOT READY — stay on **`45006d2`** for the recorded run and friend build. All 15 changed `.cs` files compile with 0 errors and all 4 Re-review 27 blockers are fixed, but `34c4984` introduces 3 new blockers: S3 `SquadSeal` 4-sided invisible walls (`Sector3ApproachBootstrap.cs:290-298`), S4 cleared squad lock barriers staying solid on Retry (`Sector4LanternWardBootstrap.cs:303-315`), and S3 lift `period` teleport (`Sector3ApproachBootstrap.cs:378-396`).
 
 
@@ -610,3 +612,13 @@ Standing check, do this first: for every boss the lineup can reach, break the bo
 3. Miyako: parry Staff and Sweep and confirm posture builds and curse stacks clear (currently broken — missing ParryResolver subscription). Confirm lethal-heal HP bar flashes lime-green for 1 s before killing. Defeat Miyako, confirm gear-tear grants Lantern Exchange and 1 RefinementCharge, and confirm post-boss printer works.
 4. Drop shaft: walk past Z 218.5 into the shaft, confirm teleport and landing load Cradle_Chamber (currently blocked by S4_Wall_0, CharacterController teleport and y <= -81.1f threshold). Test Pause > Restart checkpoint from S4_CP3 and confirm no soft-lock.
 5. Miyako picked: confirm Pick 1 of 9 works, Sector 4 is skipped, plinth 5 lights in Cradle_Chamber, and Heptarch uses the shared intro line.
+
+## Re-review 29 checks (dfe121b, NOT READY — verify after fixes), Jan 1, 2027
+
+1. Sector 3: pass checkpoint C1, continue down to the −30 deck at S3_S2, then pass C2 and continue to the −46 deck at S3_S3 and the −48 checkpoint C3. The player must not be respawned while standing on the route. Step off the edge once in each section and confirm a real fall still returns to the last checkpoint.
+2. Ride the Transfer lift, L2 and L3 from top to bottom and watch a full cycle. Movement should be continuous. At the S3-B 12 m gap, confirm "Double jump, then dash." appears.
+3. For each of S3_S1, S3_S2 and S3_S3: entering the trigger must close the entrance; the exit must already be closed. Dash into a closed barrier and confirm it blocks. Try double jumping from the 1 m combat pad and the 2 m barricades; confirm neither clears a barrier. Clear the squad and confirm both barriers open.
+4. For each of S4_S1, S4_S2 and S4_S3: try to leave over the 1 m curb beside the exit gate and confirm the full deck width is locked. Try jumping past the entry trigger from the incoming lane curb.
+5. Clear one squad in each of Sector 3 and Sector 4, then die and retry before the next checkpoint; repeat with Pause → Restart Checkpoint. The cleared squad must stay cleared and both barriers open. Die during another squad fight and confirm the squad resets with the entrance open and exit closed.
+6. Sector 4 lanterns: confirm the cleanse lanterns are dim at the start, glow when the player is cursed, and that the lantern posts dim as Miyako progresses.
+7. Run Tools > P0 Import Check. It should list all 10 new clips from batches 2 and 3 (`hero_mantle`, `hero_respawn`, `hero_strafe_l/r`, and the six combat clips). Their `clipAnimations` are currently empty, so the check is expected to ask for P0 Apply Import Settings. Run Apply only if asked. Do not wire the combat clips until the protagonist rig has `Katana_Hand` and `Katana_Hip`.

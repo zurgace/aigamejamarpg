@@ -1,5 +1,7 @@
 # First recorded Title-to-credits run
 
+> **QA Re-review 29 (`dfe121b`), Jan 1, 2027:** NOT READY — stay on **`45006d2`**. The Re-review 28 fixes work, but Sector 3's fall planes respawn the player on the main route after C1 and C2, and all six Sector 3 and Sector 4 squads can be skipped.
+
 > **QA Re-review 28 (`34c4984`):** Stay on **`45006d2`** for the first recorded run. Do not move to `34c4984` until S3 `SquadSeal` (entry/exit walls), S4 cleared-squad lock barriers on Retry, and S3 lift `period` are fixed.
 
 
@@ -51,3 +53,6 @@ Editor Play Mode from Title.unity on CachyOS. Headings refer to docs/qa/smoke-te
 
 33. **Re-review 27, ee93c44 is NOT READY.** Stay on 45006d2 until the Sector 4 route flag, arena ring walls, drop shaft and Miyako melee parry routing are fixed.
 34. **Once fixed:** play one non-Miyako run through Sector 4 -> Miyako gear-tear -> drop shaft -> Cradle, and one Miyako-picked run confirming S4 skip and plinth 5.
+
+35. **Re-review 29, dfe121b is NOT READY (Jan 1, 2027).** Stay on 45006d2 for the recorded run and friend build until the Sector 3 fall planes are restored and Sector 3 and Sector 4 squad locks cover the full decks.
+36. **Once fixed:** in Sector 3, descend past C1 and C2 without being respawned on solid ground. Fight every Sector 3 and Sector 4 squad when recording; if any squad is bypassed, note it in the run log. Confirm the S3-B prompt "Double jump, then dash." and ride each lift without a teleport.

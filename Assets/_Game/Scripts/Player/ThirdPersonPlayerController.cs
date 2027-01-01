@@ -584,6 +584,8 @@ namespace Game.Player
             }
 
             MoveToCheckpoint();
+            var katana = GetComponentInChildren<KatanaVisibility>(true);
+            if (katana != null) katana.ResetToSheathed();
             Game.Enemies.SquadTrigger.ResetActiveSquads();
             Respawned?.Invoke();
         }

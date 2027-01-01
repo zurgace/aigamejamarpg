@@ -18,21 +18,11 @@
       "intParameter": 0
     },
     {
-      "name": "OnDeathblowImpact",
-      "functionName": "OnDeathblowImpact",
-      "frame": 13,
-      "time": 0.4,
-      "normalizedTime": 0.444444,
-      "stringParameter": "",
-      "floatParameter": 0.0,
-      "intParameter": 0
-    },
-    {
-      "name": "sheathe",
-      "functionName": "sheathe",
-      "frame": 26,
-      "time": 0.833333,
-      "normalizedTime": 0.925926,
+      "name": "katana_draw",
+      "functionName": "KatanaDraw",
+      "frame": 4,
+      "time": 0.1,
+      "normalizedTime": 0.111111,
       "stringParameter": "",
       "floatParameter": 0.0,
       "intParameter": 0
@@ -48,12 +38,42 @@
       "intParameter": 0
     },
     {
+      "name": "OnDeathblowImpact",
+      "functionName": "OnDeathblowImpact",
+      "frame": 13,
+      "time": 0.4,
+      "normalizedTime": 0.444444,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
       "name": "astral_glow",
       "functionName": "astral_glow",
       "frame": 22,
       "time": 0.7,
       "normalizedTime": 0.777778,
       "stringParameter": "off",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "sheathe",
+      "functionName": "sheathe",
+      "frame": 26,
+      "time": 0.833333,
+      "normalizedTime": 0.925926,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "katana_sheathe",
+      "functionName": "KatanaSheathe",
+      "frame": 26,
+      "time": 0.833333,
+      "normalizedTime": 0.925926,
+      "stringParameter": "",
       "floatParameter": 0.0,
       "intParameter": 0
     }
@@ -66,6 +86,7 @@
       "Katana_Hip",
       "Katana_Hand"
     ],
-    "note": "Deathblow is a cut, impact frame 13 (0.40 s). astral_glow events are VFX cues for the cyan left hand; the glow is not baked into the clip."
+    "note": "Deathblow is a cut, impact frame 13 (0.40 s). astral_glow events are VFX cues for the cyan left hand; the glow is not baked into the clip.",
+    "katana_visibility": "KatanaDraw/KatanaSheathe events drive KatanaVisibility.cs on the hero. Use the rebased FBX of this clip with protagonist_rigged_hairslot_katana."
   }
 }

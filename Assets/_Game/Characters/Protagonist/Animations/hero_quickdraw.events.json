@@ -8,6 +8,16 @@
   "duration": 0.633333,
   "events": [
     {
+      "name": "katana_draw",
+      "functionName": "KatanaDraw",
+      "frame": 1,
+      "time": 0.0,
+      "normalizedTime": 0.0,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
       "name": "sheathe",
       "functionName": "sheathe",
       "frame": 7,
@@ -18,8 +28,28 @@
       "intParameter": 0
     },
     {
+      "name": "katana_sheathe",
+      "functionName": "KatanaSheathe",
+      "frame": 7,
+      "time": 0.2,
+      "normalizedTime": 0.315789,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
       "name": "draw",
       "functionName": "draw",
+      "frame": 8,
+      "time": 0.233333,
+      "normalizedTime": 0.368421,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "katana_draw",
+      "functionName": "KatanaDraw",
       "frame": 8,
       "time": 0.233333,
       "normalizedTime": 0.368421,
@@ -45,6 +75,7 @@
     "weapon_bones": [
       "Katana_Hip",
       "Katana_Hand"
-    ]
+    ],
+    "katana_visibility": "KatanaDraw/KatanaSheathe events drive KatanaVisibility.cs on the hero. Use the rebased FBX of this clip with protagonist_rigged_hairslot_katana."
   }
 }

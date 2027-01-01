@@ -29,7 +29,7 @@ using UnityEngine;
 public static class P0AnimationImportCheck
 {
     const string ClipFolder = "Assets/_Game/Characters/Protagonist/Animations";
-    const string HeroModel = "Assets/_Game/Characters/Protagonist/protagonist_rigged.fbx";
+    const string HeroModel = "Assets/_Game/Characters/Protagonist/protagonist_rigged_hairslot.fbx";
     const string ApplyReport = "p0_import_report.txt";
     const string CheckReport = "p0_import_check_report.txt";
     // Loop manifest. A clip loops only if its name is listed here; every other clip is one-shot.

@@ -1,7 +1,7 @@
 // Read-only Unity check for the hero parkour clips. Version 3.
 // Copy this file to Assets/Editor/ValidateHeroHumanoid.cs.
 // Put the clips in Assets/_Game/Characters/Protagonist/Animations/.
-// The hero avatar source is Assets/_Game/Characters/Protagonist/protagonist_rigged.fbx.
+// The hero avatar source is Assets/_Game/Characters/Protagonist/protagonist_rigged_hairslot.fbx.
 //
 // Unity -batchmode -nographics -projectPath <project> \
 //   -executeMethod ValidateHeroHumanoid.Run -logFile hero_humanoid_validation.log
@@ -29,7 +29,7 @@ using UnityEngine;
 
 public static class ValidateHeroHumanoid
 {
-    const string HeroModel = "Assets/_Game/Characters/Protagonist/protagonist_rigged.fbx";
+    const string HeroModel = "Assets/_Game/Characters/Protagonist/protagonist_rigged_hairslot.fbx";
     const string ClipFolder = "Assets/_Game/Characters/Protagonist/Animations";
     const string ReportName = "hero_humanoid_validation_report.txt";
     const int Samples = 16;

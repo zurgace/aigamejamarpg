@@ -8,6 +8,16 @@
   "duration": 0.366667,
   "events": [
     {
+      "name": "katana_draw",
+      "functionName": "KatanaDraw",
+      "frame": 1,
+      "time": 0.0,
+      "normalizedTime": 0.0,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
       "name": "hit",
       "functionName": "hit",
       "frame": 3,
@@ -35,6 +45,7 @@
     "weapon_bones": [
       "Katana_Hip",
       "Katana_Hand"
-    ]
+    ],
+    "katana_visibility": "KatanaDraw/KatanaSheathe events drive KatanaVisibility.cs on the hero. Use the rebased FBX of this clip with protagonist_rigged_hairslot_katana."
   }
 }

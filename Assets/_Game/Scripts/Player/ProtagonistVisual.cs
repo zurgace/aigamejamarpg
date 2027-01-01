@@ -42,6 +42,9 @@ namespace Game.Player
                 return false;
             }
 
+            if (animator.GetComponent<KatanaVisibility>() == null)
+                animator.gameObject.AddComponent<KatanaVisibility>();
+
             visual.LeftHand = FindBone(instance.transform, "Left_Hand") ?? FindBone(instance.transform, "LeftHand");
             var capsule = player.GetComponent<Renderer>();
             if (capsule != null)

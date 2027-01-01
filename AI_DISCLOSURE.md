@@ -3816,3 +3816,7 @@ Ajian Motion BVH files are MIT, Copyright (c) 2026 Ajian Motion contributors. Th
 - **Tools used:** Blender 4.x headless Python (`girl_poses.py`, `rig_glaive.py`, `build_custom_girls.py`, `motion_paths.py`), Pillow for proof sheet composition.
 - **Sources:** Procedurally keyframed on `Lian_Outfit.fbx` (67-bone Humanoid rig); no external mocap or Mixamo assets used.
 - **Credits used:** 0 (local box compute only).
+
+# AI disclosure entry: Hero katana rig v2 (2027-01-01)
+
+Adopted the QA-approved katana rig v2 on the live hairslot hero model. The drawn blade, sheathed hilt, and scabbard are separate meshes. Visibility is driven by KatanaDraw and KatanaSheathe. The six batch 3 combat clips were replaced in place, and hero_parry was added from the rebased katana-rig export. Built with Blender on the box. No Tripo or Meshy credits. Unity import, avatar mapping, and weapon-curve playback were not run here because the Editor license is unavailable.

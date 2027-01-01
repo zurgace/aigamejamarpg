@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "clip": "hero_parry",
+  "fbx": "hero_parry.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 7,
+  "duration": 0.2,
+  "events": [
+    {
+      "name": "draw",
+      "functionName": "draw",
+      "frame": 2,
+      "time": 0.033333,
+      "normalizedTime": 0.166667,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "katana_draw",
+      "functionName": "KatanaDraw",
+      "frame": 2,
+      "time": 0.033333,
+      "normalizedTime": 0.166667,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "metadata": {
+    "source": "keyed on the hero rig from the approved hero_parry v2 key poses (posed in Blender)",
+    "root": "inplace",
+    "mirror": false,
+    "weapon_bones": [
+      "Katana_Hip",
+      "Katana_Hand"
+    ],
+    "note": "Starts sheathed in combat idle; draws on frame 2; 45 degree block across the body on frame 4; recoil frame 5; recovery frame 7. Cyan left hand stays held back at the left hip.",
+    "katana_visibility": "KatanaDraw/KatanaSheathe events drive KatanaVisibility.cs on the hero. Use the rebased FBX of this clip with protagonist_rigged_hairslot_katana."
+  }
+}

@@ -26,6 +26,9 @@ namespace Game.Player
         enum AttackPhase { Idle, Charging, Startup, Active, Recovery }
         enum HeroMove { Light1, Light2, Light3, Light4, Heavy, ChargedHeavy, AirLight1, AirLight2, Plunge, Riposte }
 
+        KatanaVisibility _katanaVisibility;
+        bool _katanaWasActive;
+
         GameInputReader _input;
         PlayerVitals _vitals;
         ThirdPersonPlayerController _motor;
@@ -89,6 +92,32 @@ namespace Game.Player
             _input = GetComponent<GameInputReader>();
             _vitals = GetComponent<PlayerVitals>();
             _motor = GetComponent<ThirdPersonPlayerController>();
+        }
+
+        void SheatheKatanaVisibility()
+        {
+            if (_katanaVisibility == null)
+            {
+                var visual = transform.Find("Protagonist");
+                if (visual != null)
+                    _katanaVisibility = visual.GetComponent<KatanaVisibility>();
+            }
+            if (_katanaVisibility != null)
+                _katanaVisibility.ResetToSheathed();
+            _katanaWasActive = false;
+        }
+
+        void LateUpdate()
+        {
+            bool active = _phase != AttackPhase.Idle
+                || _quickDrawPhase != 0
+                || _pistonPhase != 0
+                || _performingDeathblow
+                || _parryWindowActive
+                || IsGuarding;
+            if (_katanaWasActive && !active)
+                SheatheKatanaVisibility();
+            _katanaWasActive = active;
         }
 
         void Update()
@@ -1211,6 +1240,7 @@ namespace Game.Player
             _windowScale = 1f;
             CurrentDeathblowTarget = null;
             DeathblowPromptVisible = false;
+            SheatheKatanaVisibility();
         }
 
         void CancelCombat()

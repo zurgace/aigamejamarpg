@@ -258,28 +258,19 @@ namespace Game.Greybox
 
         void EnsureDuelist(Transform player)
         {
+            var run = Game.Flow.RunState.Instance;
+            string slot1 = ResolveSlot1(run);
             var existing = FindAnyObjectByType<Game.Bosses.DuelistBossController>();
-            if (existing != null)
+            if (existing != null && slot1 != "G5")
             {
                 existing.Configure(
                     LoadBossArchetype(),
                     LoadSector1(),
-                    LoadLian(),
+                    LoadSlot1Girl(slot1),
                     combatTuning,
                     player,
                     existing.GetComponentInChildren<Renderer>());
                 return;
-            }
-
-            var run = Game.Flow.RunState.Instance;
-            string slot1 = Game.Flow.BossSlotResolver.Resolve("sector1", run != null ? run.ChosenId : null);
-            if (run != null && run.Lineup != null)
-            {
-                for (int i = 0; i < run.Lineup.sectorIds.Count; i++)
-                {
-                    if (run.Lineup.sectorIds[i] == "sector1")
-                        slot1 = run.Lineup.bossIds[i];
-                }
             }
 
             var boss = GameObject.CreatePrimitive(PrimitiveType.Capsule);
@@ -299,15 +290,43 @@ namespace Game.Greybox
                 return;
             }
 
-            boss.name = "Lian_Duelist";
+            var girl = LoadSlot1Girl(slot1);
+            boss.name = (girl != null ? girl.displayName : "Lian") + "_Duelist";
+            if (girl != null)
+                boss.GetComponent<Renderer>().material.color = girl.palettePrimary;
             var controller = boss.AddComponent<Game.Bosses.DuelistBossController>();
             controller.Configure(
                 LoadBossArchetype(),
                 LoadSector1(),
-                LoadLian(),
+                girl,
                 combatTuning,
                 player,
                 boss.GetComponent<Renderer>());
+        }
+
+        static string ResolveSlot1(Game.Flow.RunState run)
+        {
+            string slot1 = Game.Flow.BossSlotResolver.Resolve("sector1", run != null ? run.ChosenId : null);
+            if (run != null && run.Lineup != null)
+            {
+                for (int i = 0; i < run.Lineup.sectorIds.Count; i++)
+                {
+                    if (run.Lineup.sectorIds[i] == "sector1")
+                        slot1 = run.Lineup.bossIds[i];
+                }
+            }
+            return slot1;
+        }
+
+        static GirlData LoadSlot1Girl(string slot1)
+        {
+            if (slot1 == "G8")
+            {
+                var mireille = Resources.Load<GirlData>("Girls/Mireille");
+                if (mireille != null)
+                    return mireille;
+            }
+            return LoadLian();
         }
 
         void EnsureSquads(Transform player)

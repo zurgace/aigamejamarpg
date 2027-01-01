@@ -1,3 +1,4 @@
+using Game.Data;
 using Game.Enemies;
 using Game.Flow;
 using Game.Player;
@@ -47,7 +48,21 @@ namespace Game.Greybox
             Deck("S4_S3", 102f, 124f, 22f, -50f, deck);
             Deck("S4_Breather", 124f, 136f, 4f, -50f, lane);
             Deck("S4_PreBossPrinter", 136f, 152f, 14f, -50f, deck);
+            Deck("S4_Vestibule", 152f, 164f, 6f, -50f, lane);
+            GreyboxPlay.CylinderFloor("S4_Arena", 36f, new Color(0.26f, 0.32f, 0.30f));
+            var arena = GameObject.Find("S4_Arena");
+            if (arena != null)
+                arena.transform.position = new Vector3(0f, -50.25f, 182f);
+            GreyboxPlay.RingWalls("S4_Wall_", 18f, 6f);
+            foreach (var wall in GameObject.FindObjectsByType<Transform>(FindObjectsSortMode.None))
+            {
+                if (wall != null && wall.name.StartsWith("S4_Wall_"))
+                    wall.position += new Vector3(0f, -50f, 182f);
+            }
+            Deck("S4_ExitLane", 200f, 210f, 6f, -50f, lane);
             PrinterStation.Create("sector4_preboss", new Vector3(-4f, -50f, 144f), new Vector3(-1f, -49.1f, 144f), 3);
+            PlaceCheckpoint("S4_CP2", new Vector3(0f, -49f, 158f), new Vector3(0f, -49.1f, 158f));
+            SpawnMiyako();
 
             PlaceCheckpoint("S4_CP0", new Vector3(0f, -47f, 4f), new Vector3(0f, -47.1f, 4f));
             PlaceCheckpoint("S4_C1", new Vector3(0f, -47f, 46f), new Vector3(0f, -47.1f, 46f));
@@ -61,8 +76,33 @@ namespace Game.Greybox
             var run = RunState.Instance;
             if (player == null || run == null || !run.InRun || PauseMenu.IsPaused)
                 return;
-            if (player.transform.position.z >= 150f)
+            if (player.transform.position.z >= 158f)
+                run.SetCheckpoint("S4_CP2", GameFlow.Sector4Scene, new Vector3(0f, -49.1f, 158f));
+            var boss = FindAnyObjectByType<Game.Bosses.MiyakoBossController>();
+            if (boss != null && !boss.IsAlive && player.transform.position.z >= 206f)
                 GameFlow.Load(GameFlow.FinalScene);
+        }
+
+        void SpawnMiyako()
+        {
+            var girl = Resources.Load<GirlData>("Girls/Miyako");
+            var sector = Resources.Load<SectorData>("Boss/Sector4");
+            var boss = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            boss.name = "Miyako_Slot4";
+            boss.transform.position = new Vector3(0f, -49.1f, 182f);
+            GreyboxPlay.Tint(boss, girl != null ? girl.palettePrimary : new Color(0.72f, 0.86f, 0.78f));
+            var staff = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            staff.name = "MiyakoStaff";
+            staff.transform.SetParent(boss.transform, false);
+            staff.transform.localPosition = new Vector3(0.45f, 0.1f, 0.2f);
+            staff.transform.localScale = new Vector3(0.12f, 0.9f, 0.12f);
+            GreyboxPlay.Tint(staff, new Color(0.55f, 0.62f, 0.58f));
+            var staffCollider = staff.GetComponent<Collider>();
+            if (staffCollider != null)
+                staffCollider.enabled = false;
+            var player = FindAnyObjectByType<ThirdPersonPlayerController>();
+            var controller = boss.AddComponent<Game.Bosses.MiyakoBossController>();
+            controller.Configure(sector, girl, player != null ? player.transform : null, new Vector3(0f, -49.1f, 182f));
         }
 
         void PlaceSquads(Transform player)

@@ -282,6 +282,7 @@ namespace Game.Flow
                 case "S4_C1": return 1;
                 case "S4_C2": return 2;
                 case "S4_CP1": return 3;
+                case "S4_CP2": return 4;
                 case "FINAL_APPROACH": return 0;
                 case "FINAL_FA1": return 1;
                 case "FINAL_FA2": return 2;

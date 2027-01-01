@@ -614,6 +614,11 @@ namespace Game.Player
                 FindAnyObjectByType<Game.Bosses.ConductorBossController>()?.RetryEncounter();
                 return;
             }
+            if (run != null && run.InRun && scene == Game.Flow.GameFlow.Sector4Scene)
+            {
+                FindAnyObjectByType<Game.Bosses.MiyakoBossController>()?.RetryEncounter();
+                return;
+            }
             if (run != null && run.InRun && scene == Game.Flow.GameFlow.FinalScene)
             {
                 FindAnyObjectByType<Game.Bosses.HeptarchBossController>()?.RetryEncounter();

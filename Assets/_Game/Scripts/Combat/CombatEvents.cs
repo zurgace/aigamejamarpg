@@ -45,6 +45,7 @@ namespace Game.Combat
         public static event System.Action<string, string> OnBossGearAcquired;
         public static event System.Action<string, bool> OnBossGearTearEnded;
         public static event System.Action<string, int> OnBossRewardsGranted;
+        public static event System.Action<string, string, int> OnAbilityAcquired;
 
         public static int NextAttackId()
         {
@@ -107,5 +108,7 @@ namespace Game.Combat
             OnBossGearTearEnded?.Invoke(bossId, skipped);
         public static void RaiseBossRewardsGranted(string bossId, int scrap) =>
             OnBossRewardsGranted?.Invoke(bossId, scrap);
+        public static void RaiseAbilityAcquired(string abilityId, string girlId, int slot) =>
+            OnAbilityAcquired?.Invoke(abilityId, girlId, slot);
     }
 }

@@ -3293,3 +3293,17 @@ Placeholder faceless protagonist for the Asmongold AI Game Jam 2027 entry (Unity
 
 - Tripo AI (paid plan) was used to generate the protagonist 3D model; under Tripo's terms, rights in paid content belong to the user.
 - The Windows build pipeline (`.github/workflows/build-windows.yml`) and installer scripts (`installer/setup.iss`, portable play helper) were written with AI assistance (Grok Bot / Grok Build cloud agent).
+
+# AI Disclosure Entry — Sector 2 Foundry Modular 3D Kit
+
+- **Date:** 2027-01-01
+- **Deliverable:** Unity meshes `Assets/_Game/Environment/Sector2/Foundry/Meshes/` (50 FBX pieces) and atlas textures `Assets/_Game/Environment/Sector2/Foundry/Textures/`. Blender source, previews, and documentation: `concept-art/world/2027-01-01/sector2-kit3d/`.
+- **Tools used:**
+  - **Blender 5.3.1** (headless, on the agent Linux box only) for procedural mesh generation, UV and UV2 lightmap unwrapping, LOD/COL generation, FBX/GLB export and Cycles preview renders.
+  - **Python 3 + Pillow** for the procedural atlas textures, preview labels and the lineup sheet.
+  - **AI assistant (Grok Bot, Jam World & Level Artist)** wrote the Blender Python build, texture, verification and preview scripts and the documentation.
+- **Generative 3D tools:** none. No Meshy, no Tripo, no AI mesh generation.
+- **Image models:** none used for this kit. No Anima or Klein renders.
+- **External or licensed assets:** none.
+- **Prior assets reused:** none. Nothing from `zurgace/placeholder-mmo`. Sector 1 kit conventions were followed, but its geometry and textures were not copied.
+- **References consulted:** GDD v0.6.3, `docs/design/sector2-greybox-spec.md`, `docs/design/boss-sector2-iris.md`, Sector 1 kit README, and Sector 2 concept art for palette only.

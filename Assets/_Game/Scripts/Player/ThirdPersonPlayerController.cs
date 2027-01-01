@@ -100,6 +100,13 @@ namespace Game.Player
                 return;
             }
 
+            TickDive(dt);
+            if (_diving)
+            {
+                MoveController(dt);
+                return;
+            }
+
             if (IsDashing)
             {
                 TickDash(dt);
@@ -176,12 +183,70 @@ namespace Game.Player
             visualRoot.rotation = Quaternion.RotateTowards(visualRoot.rotation, target, tuning.turnSpeed * dt);
         }
 
+        bool _diving;
+        bool _caught;
+        bool _diveArmed;
+        float _diveAge;
+        float _diveStartY;
+
+        void TickDive(float dt)
+        {
+            var run = Game.Flow.RunState.Instance;
+            bool unlocked = run != null && run.AcrobaticsUnlocked;
+            if (IsGrounded)
+            {
+                if (_diving && !_caught && _diveStartY - transform.position.y >= 6f)
+                    _vitals?.ApplyFallDamage(0.25f);
+                _diving = false;
+                _caught = false;
+                _diveArmed = false;
+                return;
+            }
+
+            if (!_diving && unlocked && _diveArmed && _coyoteTimer <= 0f)
+            {
+                _diving = true;
+                _diveAge = 0f;
+                _diveStartY = transform.position.y;
+            }
+            if (!_diving)
+                return;
+
+            _diveAge += dt;
+            if (_diveAge < 0.10f)
+                return;
+            _velocity.y = _caught ? Mathf.Max(_velocity.y, -6f) : -10f;
+            Vector3 forward = visualRoot != null ? visualRoot.forward : transform.forward;
+            forward.y = 0f;
+            if (forward.sqrMagnitude > 0.01f)
+            {
+                forward.Normalize();
+                _velocity.x = forward.x * 4f;
+                _velocity.z = forward.z * 4f;
+            }
+        }
+
+        void OnTriggerEnter(Collider other)
+        {
+            if (other.GetComponent<Game.Greybox.DiveEdge>() != null)
+                _diveArmed = true;
+        }
+
         void TryStartJump()
         {
             if (_jumpBufferTimer <= 0f)
                 return;
 
             var acrobatics = Game.Flow.RunState.Instance;
+            if (_diving && acrobatics != null && acrobatics.AcrobaticsUnlocked && _diveAge >= 0.10f)
+            {
+                _diving = false;
+                _caught = true;
+                _velocity.y = 0f;
+                _jumpBufferTimer = 0f;
+                return;
+            }
+
             if (IsWallRunning && acrobatics != null && acrobatics.AcrobaticsUnlocked)
             {
                 WallJump();
@@ -461,6 +526,11 @@ namespace Game.Player
             if (run != null && run.InRun && scene == Game.Flow.GameFlow.BossScene)
             {
                 FindAnyObjectByType<Game.Bosses.DuelistBossController>()?.RetryEncounter();
+                return;
+            }
+            if (run != null && run.InRun && scene == Game.Flow.GameFlow.Sector2Scene)
+            {
+                FindAnyObjectByType<Game.Bosses.IrisBossController>()?.RetryEncounter();
                 return;
             }
             if (run != null && run.InRun && scene == Game.Flow.GameFlow.Sector3ArenaScene)

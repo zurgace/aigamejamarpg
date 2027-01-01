@@ -16,6 +16,7 @@ namespace Game.Enemies
         public bool Active { get; private set; }
         public string Hint { get; private set; }
         public bool SuppressScrap { get; set; }
+        public int ClearBonusXp = 10;
         public bool RedAttackActive
         {
             get
@@ -147,7 +148,7 @@ namespace Game.Enemies
                 var run = Game.Flow.RunState.Ensure();
                 run.MarkSquadCleared(SquadId);
                 if (!SuppressScrap)
-                    run.AddXp(10);
+                    run.AddXp(ClearBonusXp > 0 ? ClearBonusXp : 10);
                 Hint = $"{SquadId} cleared. Scrap {Game.Flow.RunState.Ensure().Scrap}.";
             }
         }

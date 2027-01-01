@@ -1,0 +1,27 @@
+{
+  "constants": {
+    "g_up": 30.471,
+    "v_launch": 11.579,
+    "g_down": 45.0,
+    "dj_launch": 9.877,
+    "dj_g_up": 30.483
+  },
+  "analytic": {
+    "single_jump": 5.542,
+    "jump_air_dash": 10.542,
+    "jump_double_jump": 8.92,
+    "jump_double_jump_air_dash": 13.92
+  },
+  "numeric_6000hz": {
+    "single_jump": 5.544,
+    "jump_air_dash": 11.984,
+    "jump_double_jump": 8.924,
+    "jump_double_jump_air_dash": 15.364
+  },
+  "gap_m": 12.0,
+  "shortfall_without_double_jump_m": 1.458,
+  "margin_with_double_jump_m": 1.92,
+  "needs_double_jump": true,
+  "within_reach_with_double_jump": true,
+  "double_jump_without_dash_reaches": false
+}

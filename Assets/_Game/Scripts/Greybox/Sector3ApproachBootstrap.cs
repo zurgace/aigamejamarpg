@@ -19,8 +19,6 @@ namespace Game.Greybox
             GreyboxPlay.EnsureLight();
             BuildRoute();
             var run = RunState.Ensure();
-            if (run.InRun)
-                run.GrantMvpSector3Bonus();
             Vector3 start = new Vector3(23.96f, 0.9f, 1.41f);
             Vector3 spawn = start;
             if (run.InRun)
@@ -80,7 +78,16 @@ namespace Game.Greybox
             Deck("CrownAnchor", 0f, 0f, 0f, 12f, 12f, 0f, lane);
             Deck("AnchorConnector", 12f, 0f, 0f, 4f, 12f, 90f, lane);
             Deck("T1_Start", 23.96f, 0f, 1.41f, 4f, 8f, 347f, lane);
-            Lift("L1", 22.16f, 0f, 9.21f, -8f);
+            Deck("S3_A_HardFloor", 20.33f, -8f, 12.76f, 6f, 8f, 320.7f, lane);
+            var dive = new GameObject("S3_A_DiveEdge");
+            dive.transform.position = new Vector3(22.16f, 0.2f, 9.21f);
+            var diveBox = dive.AddComponent<BoxCollider>();
+            diveBox.isTrigger = true;
+            diveBox.size = new Vector3(6f, 2f, 2f);
+            dive.AddComponent<DiveEdge>();
+            var hard = new GameObject("S3_A_HardLanding");
+            hard.transform.position = new Vector3(20.33f, -8f, 12.76f);
+            hard.AddComponent<HardLandingMarker>();
             Deck("T1_Land", 20.33f, -8f, 12.76f, 4f, 6f, 320.7f, lane);
             Deck("R1_Deck", 16.53f, -8f, 17.4f, 12f, 12f, 299f, ringDeck);
             Deck("R1_Bypass", 16.53f + 8f, -8f, 17.4f, 4f, 12f, 299f, lane);
@@ -107,7 +114,7 @@ namespace Game.Greybox
             Checkpoint("C2", new Vector3(-8.69f, -31.1f, 22.37f), new Vector3(-8.69f, -31f, 22.37f));
 
             Deck("T3_Lane", -13.97f, -32f, 19.52f, 4f, 4f, 229.6f, lane);
-            Lift("L3", -17.01f, -32f, 16.93f, -40f);
+            WallRunGate();
             Deck("T3_Land", -19.59f, -40f, 13.87f, 4f, 6f, 208.1f, lane);
             Deck("R2_Deck", -22.42f, -40f, 8.57f, 12f, 12f, 186.5f, ringDeck);
             Deck("R2_Bypass", -22.42f - 8f, -40f, 8.57f, 4f, 12f, 186.5f, lane);
@@ -137,7 +144,6 @@ namespace Game.Greybox
             PlaceSquad("S3_S1", 1, player, new Vector3(-23.33f, -13f, 5.61f), new Vector3(18f, 4f, 2f), SquadTrigger.BuildS3MvpS1("S3_S1", new Vector3(-23.33f, -14f, 5.61f)), run.SquadCleared("S3_S1"), -23.33f, -14f, 5.61f, 18f, 171.5f);
             PlaceSquad("S3_S2", 2, player, new Vector3(17.61f, -29f, 16.3f), new Vector3(20f, 4f, 2f), SquadTrigger.BuildS3MvpS2("S3_S2", new Vector3(17.61f, -30f, 16.3f)), run.SquadCleared("S3_S2"), 17.61f, -30f, 16.3f, 20f, 292.6f);
             PlaceSquad("S3_S3", 2, player, new Vector3(3.78f, -45f, -23.7f), new Vector3(22f, 4f, 2f), SquadTrigger.BuildS3MvpS3("S3_S3", new Vector3(3.78f, -46f, -23.7f)), run.SquadCleared("S3_S3"), 3.78f, -46f, -23.7f, 22f, 53.6f);
-            PlaceSquad("S3_S4", 2, player, new Vector3(23.81f, -47f, 3f), new Vector3(20f, 4f, 2f), SquadTrigger.BuildS3MvpS4("S3_S4", new Vector3(23.81f, -48f, 3f)), run.SquadCleared("S3_S4"), 23.81f, -48f, 3f, 20f, 0f);
         }
 
         static void PlaceSquad(string id, int fight, Transform player, Vector3 trigger, Vector3 size, SquadWave[] waves, bool cleared, float x, float y, float z, float width, float heading)
@@ -168,6 +174,17 @@ namespace Game.Greybox
             var go = GreyboxPlay.Box(name, new Vector3(x, (y + endY) * 0.5f - 0.25f, z), new Vector3(4f, 0.5f, 8.2f), new Color(0.84f, 0.67f, 0.59f));
             float drop = y - endY;
             go.transform.rotation = Quaternion.Euler(Mathf.Atan2(drop, 8f) * Mathf.Rad2Deg, heading, 0f);
+        }
+
+        static void WallRunGate()
+        {
+            var left = GreyboxPlay.Box("S3_C_WallLeft", new Vector3(-19.2f, -28f, 16.9f), new Vector3(0.5f, 8f, 10f), new Color(0.13f, 0.78f, 0.85f));
+            left.layer = 8;
+            left.tag = "WallRunnable";
+            var right = GreyboxPlay.Box("S3_C_WallRight", new Vector3(-15.0f, -32f, 14.2f), new Vector3(0.5f, 8f, 12f), new Color(0.13f, 0.78f, 0.85f));
+            right.layer = 8;
+            right.tag = "WallRunnable";
+            Deck("S3_C_Land", -19.59f, -40f, 13.87f, 4f, 6f, 208.1f, new Color(0.78f, 0.80f, 0.82f));
         }
 
         static void Lift(string name, float x, float y, float z, float bottomY)

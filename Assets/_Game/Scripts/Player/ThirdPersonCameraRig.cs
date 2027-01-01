@@ -212,6 +212,18 @@ namespace Game.Player
                     chosen = heptarch.transform;
                 }
             }
+            foreach (var iris in FindObjectsByType<Game.Bosses.IrisBossController>())
+            {
+                if (iris == null || !iris.IsAlive)
+                    continue;
+                float dist = Vector3.Distance(followTarget.position, iris.transform.position);
+                if (dist < best)
+                {
+                    best = dist;
+                    var torso = iris.transform.Find("Torso");
+                    chosen = torso != null ? torso : iris.transform;
+                }
+            }
             foreach (var conductor in FindObjectsByType<Game.Bosses.ConductorBossController>())
             {
                 if (conductor == null || !conductor.IsAlive)

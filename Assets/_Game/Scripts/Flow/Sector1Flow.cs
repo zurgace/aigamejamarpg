@@ -40,7 +40,7 @@ namespace Game.Flow
                     boss != null ? boss.transform : null,
                     80,
                     "sector1_boss",
-                    GameFlow.Sector3Scene);
+                    GameFlow.Sector2Scene);
             }
         }
     }

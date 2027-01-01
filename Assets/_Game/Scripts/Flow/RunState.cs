@@ -225,6 +225,14 @@ namespace Game.Flow
                 case "CP0": return 0;
                 case "CP1": return 1;
                 case "CP2": return 2;
+                case "S2_CP0": return 0;
+                case "S2_G1": return 1;
+                case "S2_CP1": return 2;
+                case "S2_CP2": return 3;
+                case "S2_CP3": return 4;
+                case "S2_A1": return 5;
+                case "S2_A2": return 6;
+                case "S2_CP4": return 7;
                 case "S3_Start": return 0;
                 case "C1": return 1;
                 case "C2": return 2;
@@ -264,6 +272,8 @@ namespace Game.Flow
                 CheckpointPosition = new Vector3(0f, 0.9f, -6f);
             else if (scene == GameFlow.Sector1Scene)
                 CheckpointPosition = new Vector3(0f, 0.9f, 2f);
+            else if (scene == GameFlow.Sector2Scene)
+                CheckpointPosition = new Vector3(0f, 0.9f, 4f);
             else if (scene == GameFlow.Sector3Scene)
                 CheckpointPosition = new Vector3(23.96f, 0.9f, 1.41f);
             else if (scene == GameFlow.Sector3ArenaScene)
@@ -325,10 +335,11 @@ namespace Game.Flow
             AcrobaticsUnlocked = true;
         }
 
-        public void GrantMvpSector3Bonus()
+        public string SignatureAbility { get; private set; }
+
+        public void GrantSignature(string abilityId)
         {
-            if (_creditedSlots.Add("mvp_sector3_transition"))
-                AddXp(191);
+            SignatureAbility = abilityId;
         }
 
         public bool CacheCollected(string cacheId) => _collectedCaches.Contains(cacheId);

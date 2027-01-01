@@ -75,6 +75,9 @@ namespace Game.Flow
             var duelist = FindAnyObjectByType<DuelistBossController>();
             if (duelist != null && duelist.IsAlive)
                 return duelist.DisplayName + "\nPhase " + duelist.Phase + "\nHP left " + duelist.Hp.ToString("0") + " / " + duelist.MaxHp.ToString("0");
+            var iris = FindAnyObjectByType<IrisBossController>();
+            if (iris != null && iris.IsAlive)
+                return iris.DisplayName + "\nPhase " + iris.Phase + "\nHP left " + iris.Hp.ToString("0") + " / " + iris.MaxHp.ToString("0");
             var conductor = FindAnyObjectByType<ConductorBossController>();
             if (conductor != null && conductor.IsAlive)
                 return conductor.DisplayName + "\nPhase " + conductor.Phase + "\nHP left " + conductor.Hp.ToString("0") + " / " + conductor.MaxHp.ToString("0");

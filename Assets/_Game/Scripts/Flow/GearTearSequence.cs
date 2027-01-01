@@ -127,7 +127,18 @@ namespace Game.Flow
                 run.UnlockDoubleJump();
             }
             if (_sectorId == "sector2")
+            {
                 run.UnlockAcrobatics();
+                string girlId = _girl != null ? _girl.id : _bossId;
+                CombatEvents.RaiseAbilityAcquired("WallRun", girlId, 2);
+                CombatEvents.RaiseAbilityAcquired("WallJump", girlId, 2);
+                CombatEvents.RaiseAbilityAcquired("CliffDiveSelfCatch", girlId, 2);
+                string signature = girlId == "G2" ? "FoundryPiston" : girlId == "G4" ? "CatchlineDraw" : "WheelstepRhythm";
+                CombatEvents.RaiseAbilityAcquired(signature, girlId, 2);
+                run.GrantSignature(signature);
+            }
+            if (_sectorId == "sector1")
+                CombatEvents.RaiseAbilityAcquired("DoubleJump", _girl != null ? _girl.id : _bossId, 1);
             if (run.CreditScrap(_scrapSlot, _scrap) && playIntake)
             {
                 Vector3 source = _boss != null ? _boss.position : Vector3.zero;
@@ -191,6 +202,8 @@ namespace Game.Flow
             _scrap = run.PendingGearTearScrap;
             _scrapSlot = run.PendingGearTearScrapSlot;
             _nextScene = run.PendingGearTearScene;
+            if (_sectorId == "sector1" && _nextScene == GameFlow.Sector3Scene)
+                _nextScene = GameFlow.Sector2Scene;
             _girl = run.FindGirl(_bossId);
             if (!_torn)
                 Tear();

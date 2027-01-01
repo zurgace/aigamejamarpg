@@ -1,0 +1,652 @@
+[
+  {
+    "name": "s2_c1_deck_tile_2x2",
+    "slot": [
+      0,
+      0
+    ],
+    "id": "C1",
+    "cat": "tile",
+    "dims": "2 x 2 x 0.5 m",
+    "pivot": "Top-centre",
+    "budget": 700,
+    "role": "Filler hex deck tile (Foundry re-material of S1 C1)"
+  },
+  {
+    "name": "s2_a1_corridor_railed_4x8",
+    "slot": [
+      8,
+      0
+    ],
+    "id": "A1",
+    "cat": "tile",
+    "dims": "4 x 8 x 0.5 m (+1 m rails)",
+    "pivot": "Top-centre",
+    "budget": 700,
+    "role": "Standard hallway straight (breathers, entry lane)"
+  },
+  {
+    "name": "s2_a6_corridor_short_4x4",
+    "slot": [
+      16,
+      0
+    ],
+    "id": "A6",
+    "cat": "tile",
+    "dims": "4 x 4 x 0.5 m (+1 m rails)",
+    "pivot": "Top-centre",
+    "budget": 700,
+    "role": "Short hallway straight / filler"
+  },
+  {
+    "name": "s2_c2_lane_open_4x8",
+    "slot": [
+      24,
+      0
+    ],
+    "id": "C2",
+    "cat": "tile",
+    "dims": "4 x 8 x 0.5 m",
+    "pivot": "Top-centre",
+    "budget": 700,
+    "role": "Rail-free lane; combine for wide decks"
+  },
+  {
+    "name": "s2_a2_corridor_turn90",
+    "slot": [
+      34,
+      4
+    ],
+    "id": "A2",
+    "cat": "tile",
+    "dims": "4 m wide, 8 m centre radius, 90 deg",
+    "pivot": "Entry centre; exit at (+8,-8) Blender = (+8,+8) Unity",
+    "budget": 700,
+    "role": "Optional hallway turn (v0.6.2 Sector 2 route is straight; kit completeness)"
+  },
+  {
+    "name": "s2_deck_arrival_8x8",
+    "slot": [
+      48,
+      0
+    ],
+    "id": "ARR",
+    "cat": "tile",
+    "dims": "8 x 8 x 0.5 m (+1 m side rails)",
+    "pivot": "Top-centre",
+    "budget": 700,
+    "role": "Entry arrival deck (CP0) and acrobatics teaching deck (CP-A1), both 8 x 8 in spec"
+  },
+  {
+    "name": "s2_pocket_widen_4to18",
+    "slot": [
+      0,
+      -12
+    ],
+    "id": "POCKET",
+    "cat": "tile",
+    "dims": "4 -> 18 m wide x 8 m long x 0.5 m",
+    "pivot": "Narrow entry centre (0,0,0), widens along -Y",
+    "budget": 700,
+    "role": "Hallway-to-mob-pocket flare into the 18 x 18 S1 squad deck"
+  },
+  {
+    "name": "s2_pocket_narrow_18to4",
+    "slot": [
+      22,
+      -12
+    ],
+    "id": "POCKET_OUT",
+    "cat": "tile",
+    "dims": "18 -> 4 m wide x 8 m long x 0.5 m",
+    "pivot": "Wide entry centre, narrows along -Y",
+    "budget": 700,
+    "role": "Mob-pocket exit flare back to the 4 m hallway"
+  },
+  {
+    "name": "s2_squad_deck_18x18",
+    "slot": [
+      44,
+      -16
+    ],
+    "id": "S1DECK",
+    "cat": "tile",
+    "dims": "18 x 18 x 0.5 m",
+    "pivot": "Top-centre",
+    "budget": 700,
+    "role": "S1 squad deck (18 x 18, spec section 2)"
+  },
+  {
+    "name": "s2_squad_deck_20x20",
+    "slot": [
+      66,
+      -16
+    ],
+    "id": "S2DECK",
+    "cat": "tile",
+    "dims": "20 x 20 x 0.5 m",
+    "pivot": "Top-centre",
+    "budget": 700,
+    "role": "S2 squad deck (20 x 20, spec section 2)"
+  },
+  {
+    "name": "s2_step_block_4x4x1",
+    "slot": [
+      0,
+      -26
+    ],
+    "id": "STEP",
+    "cat": "tile",
+    "dims": "4 x 4 x 1 m",
+    "pivot": "Top-centre of the step top",
+    "budget": 700,
+    "role": "Step / low block (1 m rise)"
+  },
+  {
+    "name": "s2_ramp_platform_2x4",
+    "slot": [
+      10,
+      -26
+    ],
+    "id": "RAMP",
+    "cat": "tile",
+    "dims": "2 x 4 m, rise 1 m (14 deg)",
+    "pivot": "Low-end centre; rises toward -Y",
+    "budget": 700,
+    "role": "Ramp onto the arena side platforms (spec: 2 x 4 m, Y 0 to +1)"
+  },
+  {
+    "name": "s2_g1_takeoff_4x12",
+    "slot": [
+      20,
+      -28
+    ],
+    "id": "G1T",
+    "cat": "tile",
+    "dims": "4 x 12 x 0.5 m (+1 m rails)",
+    "pivot": "Top-centre; gap edge at Blender y=-6 (Unity z=+6)",
+    "budget": 700,
+    "role": "G1 breather and take-off runway with CP-G1; clear cyan take-off lip"
+  },
+  {
+    "name": "s2_g1_landing_4x8",
+    "slot": [
+      30,
+      -28
+    ],
+    "id": "G1L",
+    "cat": "tile",
+    "dims": "4 x 8 x 0.5 m (+1 m rails)",
+    "pivot": "Top-centre; gap edge at Blender y=+4 (Unity z=-4)",
+    "budget": 700,
+    "role": "G1 landing, 8 m long (full landing for double jump + air dash)"
+  },
+  {
+    "name": "s2_tunnel_hop_platform_4x4",
+    "slot": [
+      40,
+      -30
+    ],
+    "id": "HOP",
+    "cat": "tile",
+    "dims": "4 x 4 x 0.5 m (+0.1 m lips)",
+    "pivot": "Top-centre",
+    "budget": 700,
+    "role": "OPTIONAL tunnel-hop platform (legacy beat; not placed by the v0.6.2 spec)"
+  },
+  {
+    "name": "s2_fd3_molten_surface_8x8",
+    "slot": [
+      50,
+      -30
+    ],
+    "id": "FD3",
+    "cat": "tile",
+    "dims": "8 x 8 x 0.3 m",
+    "pivot": "Top-centre of molten surface",
+    "budget": 700,
+    "role": "Molten surface tile placed BELOW decks (spec: decorative molten at Y=-10, no damage; no collision)"
+  },
+  {
+    "name": "s2_tunnel_arch_12x4",
+    "slot": [
+      62,
+      -30
+    ],
+    "id": "TUN",
+    "cat": "prop",
+    "dims": "14 m wide x 4 m long, inner radius 6 m",
+    "pivot": "Floor centre",
+    "budget": 1500,
+    "role": "OPTIONAL tunnel-hop arch ring (legacy beat; decorative, no collision)"
+  },
+  {
+    "name": "s2_b3_grind_rail_8m",
+    "slot": [
+      74,
+      -30
+    ],
+    "id": "B3",
+    "cat": "prop",
+    "dims": "0.36 x 8 x 1.0 m (rail top)",
+    "pivot": "Deck level centre under rail",
+    "budget": 1500,
+    "role": "OPTIONAL grind rail, cyan strip (Target tier; spec places no rails)"
+  },
+  {
+    "name": "s2_fd4_grind_rail_descend_8m",
+    "slot": [
+      78,
+      -30
+    ],
+    "id": "FD4",
+    "cat": "prop",
+    "dims": "8 m long, drops 2 m, rail top 1 m at start",
+    "pivot": "Deck level centre at start",
+    "budget": 1500,
+    "role": "OPTIONAL descending grind rail (Target tier; spec places no rails)"
+  },
+  {
+    "name": "s2_fd5_rail_landing_8x8",
+    "slot": [
+      88,
+      -30
+    ],
+    "id": "FD5",
+    "cat": "tile",
+    "dims": "8 x 8 x 0.5 m",
+    "pivot": "Top-centre",
+    "budget": 700,
+    "role": "OPTIONAL rail transfer landing (Target tier)"
+  },
+  {
+    "name": "s2_arena_floor_half_28m",
+    "slot": [
+      0,
+      -50
+    ],
+    "id": "FD6",
+    "cat": "arena",
+    "dims": "half disc, radius 14 m, 0.5 m thick",
+    "pivot": "Arena centre",
+    "budget": 2500,
+    "role": "Foundry arena floor half (2x = 28 m diameter); neutral charcoal/hex"
+  },
+  {
+    "name": "s2_arena_curb_30deg",
+    "slot": [
+      20,
+      -50
+    ],
+    "id": "CURB",
+    "cat": "arena",
+    "dims": "30 deg arc, r 14.0-14.8 m, 0.36 m high",
+    "pivot": "Arena centre; segment centred on +X",
+    "budget": 2500,
+    "role": "Neutral physical boundary curb (gold/charcoal per GDD 8.6, pale steel top; never orange). Leave gaps at entry/exit."
+  },
+  {
+    "name": "s2_arena_wall_panel_8x6",
+    "slot": [
+      30,
+      -50
+    ],
+    "id": "B2",
+    "cat": "arena",
+    "dims": "0.5 x 8 x 6 m",
+    "pivot": "Base-centre; inner (marked) face -X",
+    "budget": 2500,
+    "role": "Marked perimeter wall panel (4 per arena at 30/150/210/330 deg) and G2 wall-run walls"
+  },
+  {
+    "name": "s2_arena_wall_apron",
+    "slot": [
+      40,
+      -50
+    ],
+    "id": "APRON",
+    "cat": "arena",
+    "dims": "8 m chord x 0.57 m max depth, flush",
+    "pivot": "Chord midpoint at circle edge; extends +X",
+    "budget": 2500,
+    "role": "Flush floor apron between the circular floor and each tangent wall panel (spec: max 0.57 m deep)"
+  },
+  {
+    "name": "s2_arena_platform_4x4x1",
+    "slot": [
+      48,
+      -50
+    ],
+    "id": "PLAT",
+    "cat": "arena",
+    "dims": "4 x 4 x 1 m",
+    "pivot": "Base-centre (floor level)",
+    "budget": 2500,
+    "role": "Low acrobatics side platform (2 per arena at 55/235 deg, radius 11 m)"
+  },
+  {
+    "name": "s2_fd2_vent_socket_4x4",
+    "slot": [
+      56,
+      -50
+    ],
+    "id": "FD2",
+    "cat": "arena",
+    "dims": "4 x 4 m flush grate",
+    "pivot": "Floor-centre",
+    "budget": 2500,
+    "role": "Steam-vent socket at (+/-10, 0, 0); idle dark hex, no red; damage trigger separate in Unity"
+  },
+  {
+    "name": "s2_arena_connector_6x2",
+    "slot": [
+      64,
+      -50
+    ],
+    "id": "CONN",
+    "cat": "arena",
+    "dims": "6 x 2 x 0.5 m",
+    "pivot": "Entry centre, extends -Y",
+    "budget": 2500,
+    "role": "Arena entry and exit connector (6 x 2 m, spec section 2)"
+  },
+  {
+    "name": "s2_fd7_furnace_wall_8x12",
+    "slot": [
+      72,
+      -50
+    ],
+    "id": "FD7",
+    "cat": "arena",
+    "dims": "8 x 1.2 x 12 m",
+    "pivot": "Base-centre; furnace face -Y",
+    "budget": 2500,
+    "role": "Background furnace wall segment ringing the arena (outside the floor, no damage)"
+  },
+  {
+    "name": "s2_boss_banner_frame",
+    "slot": [
+      82,
+      -50
+    ],
+    "id": "BANNER",
+    "cat": "prop",
+    "dims": "2.4 x 0.36 x 5.0 m",
+    "pivot": "Base-centre",
+    "budget": 1500,
+    "role": "Swappable per-girl accent banner (character-neutral arena dressing)"
+  },
+  {
+    "name": "s2_k1_printer_room_14x16",
+    "slot": [
+      0,
+      -70
+    ],
+    "id": "K1",
+    "cat": "room",
+    "dims": "14 x 16 m interior (15 x 17 m shell), 8 m ceiling",
+    "pivot": "Entry floor centre (0,0,0), extends -Y",
+    "budget": 2500,
+    "role": "Printer checkpoint room, Foundry palette (pre-boss CP1 and post-boss CP3)"
+  },
+  {
+    "name": "s2_c20_printer_4x4",
+    "slot": [
+      20,
+      -70
+    ],
+    "id": "C20",
+    "cat": "prop",
+    "dims": "4 x 4 x 6 m (faces +X)",
+    "pivot": "Bottom-centre",
+    "budget": 1500,
+    "role": "3D printer, Foundry palette; purple only on the interactable console"
+  },
+  {
+    "name": "s2_c21_checkpoint_pad_2x2",
+    "slot": [
+      28,
+      -70
+    ],
+    "id": "C21",
+    "cat": "prop",
+    "dims": "2 x 2 x 0.12 m",
+    "pivot": "Bottom-centre",
+    "budget": 1500,
+    "role": "Purple interactable checkpoint pad"
+  },
+  {
+    "name": "s2_c24_k2_corridor_6x10",
+    "slot": [
+      36,
+      -70
+    ],
+    "id": "C24",
+    "cat": "room",
+    "dims": "6 x 10 m clear (7 x 10 x 6.5 m shell)",
+    "pivot": "Entry floor centre, extends -Y",
+    "budget": 2500,
+    "role": "K2 approach (6 m) + boss vestibule (last 4 m, CP2)"
+  },
+  {
+    "name": "s2_c23_boss_gate_6x6",
+    "slot": [
+      48,
+      -70
+    ],
+    "id": "C23",
+    "cat": "prop",
+    "dims": "10.4 x 2.5 x 8.75 m frame; 6 x 6 m clear opening + purple seal",
+    "pivot": "Doorway bottom-centre",
+    "budget": 1500,
+    "role": "Character-neutral boss gate with purple seal (separate seal object in Unity)"
+  },
+  {
+    "name": "s2_g2_divider_2m",
+    "slot": [
+      60,
+      -70
+    ],
+    "id": "DIV",
+    "cat": "prop",
+    "dims": "2 x 0.5 m, Y -6 to +12",
+    "pivot": "Route centre line at deck level; blocks X 0..+2",
+    "budget": 1500,
+    "role": "G2 divider (2 per gap: d=+2 right half, d=+10 left half mirrored)"
+  },
+  {
+    "name": "s2_g2_landing_6x8",
+    "slot": [
+      66,
+      -70
+    ],
+    "id": "G2L",
+    "cat": "tile",
+    "dims": "6 x 8 x 0.5 m",
+    "pivot": "Top-centre; gap edge at Blender y=+4",
+    "budget": 700,
+    "role": "G2 landing with CP-A2"
+  },
+  {
+    "name": "s2_g3_dive_edge_6x2",
+    "slot": [
+      76,
+      -70
+    ],
+    "id": "G3E",
+    "cat": "tile",
+    "dims": "6 x 2 x 0.5 m",
+    "pivot": "Top-centre; dive edge at Blender y=-1",
+    "budget": 700,
+    "role": "Marked cliff-dive edge lip for G3 (walk off to dive)"
+  },
+  {
+    "name": "s2_g3_hard_floor_6x8",
+    "slot": [
+      84,
+      -70
+    ],
+    "id": "G3F",
+    "cat": "tile",
+    "dims": "6 x 8 x 0.5 m",
+    "pivot": "Top-centre",
+    "budget": 700,
+    "role": "G3 marked hard-landing floor, placed 8 m below the dive edge"
+  },
+  {
+    "name": "s2_exit_deck_6x6",
+    "slot": [
+      92,
+      -70
+    ],
+    "id": "EXIT",
+    "cat": "tile",
+    "dims": "6 x 6 x 0.5 m",
+    "pivot": "Top-centre",
+    "budget": 700,
+    "role": "Lower exit deck (CP4) before the Sector 3 portal"
+  },
+  {
+    "name": "s2_exit_portal_frame_4x4",
+    "slot": [
+      100,
+      -70
+    ],
+    "id": "PORTAL",
+    "cat": "prop",
+    "dims": "5.2 x 0.8 x 4.8 m frame, 4 x 4 m opening",
+    "pivot": "Doorway bottom-centre",
+    "budget": 1500,
+    "role": "Sector 3 portal frame at the end wall (portal surface is a runtime blue #2878D0 VFX, not modelled)"
+  },
+  {
+    "name": "s2_cache_platform_4x4",
+    "slot": [
+      108,
+      -70
+    ],
+    "id": "O1",
+    "cat": "tile",
+    "dims": "4 x 4 x 0.5 m",
+    "pivot": "Top-centre",
+    "budget": 700,
+    "role": "O1 staging platform (Y 0) and cache platform (Y +5), spec 4.3"
+  },
+  {
+    "name": "s2_preview_ledge_4x4",
+    "slot": [
+      116,
+      -70
+    ],
+    "id": "P1",
+    "cat": "tile",
+    "dims": "4 x 4 x 0.6 m",
+    "pivot": "Top-centre",
+    "budget": 700,
+    "role": "Unreachable wall-run preview ledges P1/P2 at Y +8 (spec 4.2), with a wall panel between"
+  },
+  {
+    "name": "s2_bg_foundry_stack_24m",
+    "slot": [
+      0,
+      -90
+    ],
+    "id": "BG1",
+    "cat": "backdrop",
+    "dims": "10 m base, 25 m tall",
+    "pivot": "Base-centre",
+    "budget": 400,
+    "role": "Foundry stack silhouette with amber furnace mouth (FD1 reduced)"
+  },
+  {
+    "name": "s2_bg_stack_cluster",
+    "slot": [
+      30,
+      -90
+    ],
+    "id": "BG2",
+    "cat": "backdrop",
+    "dims": "~36 x 22 x 30 m",
+    "pivot": "Base-centre",
+    "budget": 400,
+    "role": "Grouped foundry stacks silhouette (SK2)"
+  },
+  {
+    "name": "s2_bg_smoke_cards",
+    "slot": [
+      60,
+      -90
+    ],
+    "id": "BG3",
+    "cat": "backdrop",
+    "dims": "~12 x 10 x 22 m cards",
+    "pivot": "Base-centre",
+    "budget": 400,
+    "role": "Placeholder smoke/steam cards (alpha material, no collision)"
+  },
+  {
+    "name": "s2_bg_lower_fragments",
+    "slot": [
+      80,
+      -90
+    ],
+    "id": "BG4",
+    "cat": "backdrop",
+    "dims": "~45 x 30 x 12 m",
+    "pivot": "Cluster top-centre",
+    "budget": 400,
+    "role": "Floating lower fragments below the foundry level (SK2)"
+  },
+  {
+    "name": "s2_g2_wall_left_12x10",
+    "slot": [
+      0,
+      -110
+    ],
+    "id": "G2L_WALL",
+    "cat": "prop",
+    "dims": "12 m long x 10 m tall (Y -2 to +8) x 0.5 m",
+    "pivot": "Inner face at x=0, start d=-2; extends -Y (Unity +Z) and +X",
+    "budget": 1500,
+    "role": "G2 left marked wall, inner face X -2, d -2 to 10 (spec section 6)"
+  },
+  {
+    "name": "s2_g2_wall_right_14x10",
+    "slot": [
+      6,
+      -110
+    ],
+    "id": "G2R_WALL",
+    "cat": "prop",
+    "dims": "14 m long x 10 m tall (Y -2 to +8) x 0.5 m",
+    "pivot": "Inner face at x=0, start d=+6; extends -Y; mirror in X for the right side",
+    "budget": 1500,
+    "role": "G2 right marked wall, inner face X +2, d +6 to 20 (spec section 6)"
+  },
+  {
+    "name": "s2_squad_deck_22x22",
+    "slot": [
+      16,
+      -110
+    ],
+    "id": "S3DECK",
+    "cat": "tile",
+    "dims": "22 x 22 x 0.5 m",
+    "pivot": "Top-centre",
+    "budget": 700,
+    "role": "S3 squad deck (22 x 22), Target only (spec section 2)"
+  },
+  {
+    "name": "s2_b5_barrier_tall_4x2",
+    "slot": [
+      30,
+      -110
+    ],
+    "id": "B5",
+    "cat": "prop",
+    "dims": "4 x 1 x 2 m",
+    "pivot": "Base-centre",
+    "budget": 1500,
+    "role": "Squad barricade, two per squad deck at (+/-6, -4) (spec section 3); Foundry re-material of S1 B5"
+  }
+]

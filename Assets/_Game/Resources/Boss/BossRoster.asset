@@ -24,4 +24,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 031cd89a55d14b0e98dd30cd7cdf6191, type: 2}
   activeSectors:
   - {fileID: 11400000, guid: 3f575d4f4d0b81cb094b1e886f81fdc9, type: 2}
+  - {fileID: 11400000, guid: a25dbf20e8ec43c2ad3ecb47a03289aa, type: 2}
   - {fileID: 11400000, guid: f032c08e0cb042ba8d0f7ec90a28ff84, type: 2}

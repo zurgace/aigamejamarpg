@@ -48,9 +48,7 @@ namespace Game.Flow
                     throw new InvalidOperationException("No candidates for " + sector.id);
 
                 string chosen = pool[rng.NextIndex(pool.Count)].id;
-                // Only Lian is built for Sector 1. Keep the draw call, then fight Lian.
-                if (sector.id == "sector1")
-                    chosen = "G1";
+                chosen = FixedSlot(sector.id, pickedId, chosen);
                 if (result.bossIds.Contains(chosen))
                     throw new InvalidOperationException("Duplicate boss: " + chosen);
 
@@ -63,6 +61,22 @@ namespace Game.Flow
                 .Select(g => g.id)
                 .ToList();
             return result;
+        }
+
+        static string FixedSlot(string sectorId, string pickedId, string fallback)
+        {
+            string[] order = sectorId == "sector1" ? new[] { "G1", "G5", "G8" }
+                : sectorId == "sector2" ? new[] { "G6", "G2", "G4" }
+                : sectorId == "sector3" ? new[] { "G3", "G7" }
+                : null;
+            if (order == null)
+                return fallback;
+            foreach (var id in order)
+            {
+                if (id != pickedId)
+                    return id;
+            }
+            return fallback;
         }
 
         public static uint NewSeed()

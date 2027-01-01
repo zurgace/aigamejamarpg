@@ -78,6 +78,13 @@ namespace Game.Flow
                 return;
             }
 
+            if (name == GameFlow.Sector2Scene)
+            {
+                if (FindAnyObjectByType<Game.Greybox.Sector2FoundryBootstrap>() == null)
+                    new GameObject("Sector2FoundryBootstrap").AddComponent<Game.Greybox.Sector2FoundryBootstrap>();
+                return;
+            }
+
             if (name == GameFlow.Sector3Scene)
             {
                 if (FindAnyObjectByType<Game.Greybox.Sector3ApproachBootstrap>() == null)

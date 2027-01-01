@@ -25,6 +25,7 @@ namespace Game.Enemies
 
         public SquadDirector Director => _director;
         public bool Latched => _latched;
+        public int ClearBonusXp = 10;
 
         public static void ResetActiveSquads()
         {
@@ -130,6 +131,7 @@ namespace Game.Enemies
             go.transform.SetParent(transform, false);
             _director = go.AddComponent<SquadDirector>();
             _director.Begin(squadId, fightIndex, _player, _waves);
+            _director.ClearBonusXp = ClearBonusXp;
         }
 
         public static SquadWave[] BuildS1(Vector3 origin)
@@ -179,6 +181,33 @@ namespace Game.Enemies
                 Wave(WaveTrigger.OnWaveCleared, 2, 30,
                     Slot(squadId + "_Striker_B", RobotKind.Striker, origin, 4f, 6f),
                     Slot(squadId + "_Gunner_B", RobotKind.Gunner, origin, 4f, 12f, 1.9f))
+            };
+        }
+
+        public static SquadWave[] BuildS2MvpS1(string squadId, Vector3 origin)
+        {
+            return new[]
+            {
+                Wave(WaveTrigger.OnArenaTrigger, 2, 30,
+                    Slot(squadId + "_Striker_A", RobotKind.Striker, origin, -4f, 2f),
+                    Slot(squadId + "_Striker_B", RobotKind.Striker, origin, 0f, 2f),
+                    Slot(squadId + "_Striker_C", RobotKind.Striker, origin, 4f, 2f),
+                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, -6f, 6f, 1.9f),
+                    Slot(squadId + "_Gunner_B", RobotKind.Gunner, origin, 6f, 6f, 1.9f))
+            };
+        }
+
+        public static SquadWave[] BuildS2MvpS2(string squadId, Vector3 origin)
+        {
+            return new[]
+            {
+                Wave(WaveTrigger.OnArenaTrigger, 2, 30,
+                    Slot(squadId + "_Striker_A", RobotKind.Striker, origin, -6f, 2f),
+                    Slot(squadId + "_Striker_B", RobotKind.Striker, origin, -2f, 2f),
+                    Slot(squadId + "_Striker_C", RobotKind.Striker, origin, 2f, 2f),
+                    Slot(squadId + "_Striker_D", RobotKind.Striker, origin, 6f, 2f),
+                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, -4f, 8f, 1.9f),
+                    Slot(squadId + "_Gunner_B", RobotKind.Gunner, origin, 4f, 8f, 1.9f))
             };
         }
 

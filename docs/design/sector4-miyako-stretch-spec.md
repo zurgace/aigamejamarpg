@@ -58,7 +58,7 @@ The earlier GDD placement, between Sector 2 and the Crown Spire (GDD v0.6.8 §7.
 
 Route with Sector 4:
 
-`Sector3_Arena` (Astra or Vela, gear-tear) → post-boss K1 printer → **Sector4_LanternWard** (corridor, 3 squads, pre-boss printer, Miyako, post-boss printer) → **32 m** drop shaft → final approach → Cradle Chamber → Heptarch Engine → ending.
+`Sector3_Arena` (Astra or Vela, gear-tear) → post-boss K1 printer → **Sector4_LanternWard** (corridor, 3 squads, pre-boss printer, Miyako, post-boss printer) → **30 m** drop shaft → final approach → Cradle Chamber → Heptarch Engine → ending.
 
 Today `Sector3Flow` loads `Cradle_Chamber` straight after Astra's gear-tear (`fifteen-minute-check.md` §2). The Sector 3 post-boss bridge and printer are planned but may not be on the route yet. Sector 4 should attach to whichever Sector 3 exit exists when it is built, so it never blocks the run. **If Sector 4 is unfinished, the route must skip it** (`integration-checklist.md` row 9).
 
@@ -131,7 +131,7 @@ This is an FF13-style linear corridor: one way, with squads before the boss, pri
 ### 3.1 Coordinates
 
 - Unity: **+X right, +Y up, +Z forward**. The origin is the centre of the arrival deck's entry edge. **2 m module**, **4 m** lanes, decks **0.5 m** thick, as in Sector 2.
-- The arrival floor is at **Y = −48**, the same as the Sector 3 tip, so the Sector 3 post-boss printer exit joins it level. The exit drop shaft falls **32 m** to the Bottom at **Y = −80**, the same drop Sector 3 uses today (`sector3-greybox-spec.md` §9).
+- The arrival floor is at **Y = −48**, the same as the Sector 3 tip, so the Sector 3 post-boss printer exit joins it level. The exit drop shaft falls **30 m**, from the lip at Y −50 to the Bottom at **Y = −80** (coordinator's intentional trim, Jan 1 2027; Sector 3's own drop on Miyako-picked runs stays 32 m, `sector3-greybox-spec.md` §9).
 
 ### 3.2 Route
 
@@ -153,7 +153,7 @@ This is an FF13-style linear corridor: one way, with squads before the boss, pri
 | 164–200 | **Lantern Ward arena** | 36 × 36 | −50 | 36 m diameter |
 | 200–202 | Arena exit connector | 6 × 2 | −50 | Opens after the gear-tear |
 | 202–218 | Post-boss **K1** printer; **S4-CP3** | 14 × 16 | −50 | Free refinement charge |
-| 218–220 | Drop shaft lip | 8 × 2 | −50 | 32 m controlled drop to the final approach, no fall damage |
+| 218–220 | Drop shaft lip | 8 × 2 | −50 | 30 m controlled drop to the final approach, no fall damage |
 
 Optional cache **S4-O1** (**30 XP/scrap**) sits on a 4 × 4 m side platform off the S4-C1 lane, reached by a double jump. It can be cut without changing main-path XP.
 
@@ -391,6 +391,39 @@ Baseline from `fifteen-minute-check.md` §3: **28.3 min skilled** and **45.6 min
 - **Our own 45–60 minute target:** the first-timer estimate is **53.9** when Miyako is fought and **45.6** when she is picked, both inside the target. The skilled estimates stay below 45.
 - GDD §11's "~8 min" for stretch Sector 4 sits between these two estimates.
 - Whether menus, cutscenes and retries count toward the 15 minutes is **unconfirmed (check Discord #submission-support)**.
+
+### 6.1 Extra time for the picked-Miyako route only (PROPOSED — do not build)
+
+**Status: PROPOSED, Jan 1, 2027.** Nothing here is approved or built. The picked-Miyako route is **28.3 min skilled / 45.6 min first-timer**, 1.7 min under **our own** 30+ minute skilled floor. Each option below is built only when `RunState.ChosenId == "G9"`; the other eight picks, which take 33.7 / 53.9 min, are unchanged. Times and costs are design estimates at `6c0b4da`. Robots use the existing rate of **6.0 s skilled / 9.6 s first-timer** per robot (`fifteen-minute-check.md` §3).
+
+**Location:** the Sector 3 gear-tear loads the next scene directly (`Flow/Sector3Flow.cs:35-42`), so the Sector 3 post-boss printer and a Sector 3 drop shaft are not stops on this route today. The cheapest place for all three options is the start of the final approach in `CradleChamberBootstrap`, before `FINAL_S1`. Extend the approach floor backward only for a Miyako pick and start the player at the new end. This needs no change to the Sector 3 exit.
+
+| Option | Added skilled / first-timer (min) | Resulting skilled / first-timer (min) | Person-days | XP effect |
+|---|---|---|---:|---|
+| **A. Ward patrol epilogue squad — recommended.** One extended 22 × 32 m deck holding **two consecutive locked squads**, **18 robots** in total. Each squad uses the existing two-wave logic in `Enemies/SquadDirector.cs:130-142`:
+- First squad: 3 Strikers and 2 Gunners, then 3 Strikers and 1 Gunner (9).
+- Second squad: 2 Strikers, 2 Gunners and 1 Lancer, then 3 Strikers and 1 Gunner (9).
+
+Keep the existing limit of two attackers. Time: 18 × 6.0 s = 108 s, plus 12 s for the triggers and wave changes = **120 s = 2.0 min** skilled. First-timer: 18 × 9.6 s = 172.8 s, plus about 19 s = **3.2 min**.
+- **Story:** while fighting, subtitles only; the hero stays silent. Miyako: "My ward patrols never liked being left out." At the end: "That's enough. Come down to me." No new cutscene.
+- **Reuse:** existing Striker, Gunner and Lancer, `SquadTrigger` and `SquadDirector`, `PlaceSquad()` in `CradleChamberBootstrap.cs:148-159`, and its cleared-squad state. Use side and end barriers at least 8 m tall so neither squad can be skipped. Pass height offsets, not absolute heights (the Sector 4 spawn error in GDD §13.1). Death Retry restarts an uncleared squad; a cleared squad stays cleared.
+- **Cost:** 0.10 for the conditional deck and spawn, 0.20 for the squads and XP suppression, 0.05 for subtitles, 0.15 for QA of both routes and Retry.
+- **XP:** set `SquadDirector.SuppressScrap` for both squads; it already suppresses robot drops and clear bonuses (`Enemies/SquadDirector.cs:121`, `:150-151`). Normal drops would add **168 XP/scrap** (11 Strikers × 8 + 6 Gunners × 10 + 1 Lancer × 10 + two clear bonuses of 10), taking the player from 727 to 895 and reaching level 10 before the two final-approach squads. Suppressing the reward keeps level 9 and level 10 at the final-approach squads and the end at **842**. After the second squad, restore 30 HP as a non-XP reward.
+- Why recommended: cheapest option that guarantees the time, reuses a working encounter pattern, and adds no new mechanics.
+
+**B. Optional lantern cache circuit.** A side loop beside the start of the final approach, with three jade lanterns to light in sequence by interacting with each, two small double-jump or wall-run gaps, and a gold cache at the end, guarded by **4 Strikers and 2 Gunners**. The main path stays open.
+- Time if completed: 6 robots = 36 s, plus about 84 s of traversal and interactions = **2.0 min** skilled. First-timer: 58 s + about 122 s = **3.0 min**. A skilled player who skips it gains **0**, so this option does not secure the floor.
+- Reuse: `s4_ward_lantern`, `s4_lane_4x12`, `s4_cache_o1`, `ScrapPickup`, and Striker and Gunner.
+- Cost: 0.35 for the side geometry and fall return, 0.20 for lantern interaction and cache, 0.20 for QA.
+- XP: suppress robot drops and clear bonuses. To keep exactly **842**, the recommended cache reward is a full heal and one free refinement charge, with no XP. If the cache instead pays **60 XP/scrap**, the route ends at **902**, still level 10; opening it first would bring the player to 787, level 9, one squad early.
+
+**C. Miyako-absent story beat and challenge room.** A locked room before `FINAL_S1`. Miyako says over comms that she is waiting below and wants to see how the hero handles himself. Three rounds: light two ward lanterns by dodging through them; defeat **8 robots** (5 Strikers, 3 Gunners); then successfully parry **6** white attacks from respawning Strikers or repeat until done, with a 45 s cap that opens the exit anyway. A final line from Miyako leads out.
+- Time: 8 robots = 48 s, lanterns 20 s, parry round 40 s, opening and closing lines 12 s = **2.0 min** skilled. First-timer: 77 + 35 + 56 + 12 = 180 s = **3.0 min**.
+- Reuse: a greybox or Crown Spire deck, `s4_ward_lantern`, existing Strikers, Gunners, parry events and comm subtitles.
+- Cost: 0.25 for the room, 0.45 for the round controller and failure handling, 0.10 for lines, 0.20 for QA.
+- XP: no drops and no clear bonus, using the same suppression as A; reward is a 30 HP heal. Ends at **842**, level 10.
+
+**Acceptance if one option is approved:** run a Miyako pick and one main-girl pick from the Sector 3 gear-tear to the Heptarch; confirm the addition appears only for the Miyako pick, survives death Retry without duplicating robots, and ends at level 10 with 842 XP/scrap. Time the run; these figures are not measurements.
 
 ## 7. Build readiness details
 

@@ -2206,3 +2206,15 @@ No changes to bosses, player combat, enemies or flow. `Player/KatanaCombatContro
 - Previous non-blocking notes remain, including the invisible Sector 4 barriers and the optional S3-D side access.
 
 Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs.
+
+---
+
+## Correction to Re-review 31 (written Jan 1, 2027, 3:40 PM EST)
+
+Re-review 31 cleared `4816ddd` as READY. **That verdict was wrong and is withdrawn. `4816ddd` is NOT READY.**
+
+- The Designer found the blocker and I confirmed it statically. `Assets/_Game/Scripts/Enemies/SquadTrigger.cs`: `BuildS4MvpS1/S2/S3` (about :250-293) pass `origin.y` as the `y` argument to `Slot()`. `Slot()` (about :356) computes `origin + new Vector3(x, y, z)`, so the height is added twice. All 18 S4 robots spawn about 47–49 m below their decks, the squads can never be cleared, and the locked exits block every route to Miyako.
+- `4816ddd` has 18 affected slots. `45006d2` has 0, and S4 is masked there, so it isn't affected.
+- Why it was missed: rr27–rr31 traced the barrier, trigger and Retry logic, but never checked the final world-space spawn positions against the deck heights.
+- **New standing check, starting now:** for every squad in every sector, compute each slot's final world position and confirm it sits on its deck surface, within 0–1.5 m above it, and inside the deck bounds.
+- The cleared build goes back to `45006d2` until rr32.

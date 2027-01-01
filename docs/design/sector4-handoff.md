@@ -30,7 +30,7 @@ After each step, play from the pick through the ending once with a main girl pic
 | 7 | **Full kit** | M1–M9 run with the spec §4.4 timings. White warnings are at least 0.33 s and red at least 0.80 s. Curse bolts add stacks (max 3, 10 s). A completed heal deals 6 HP per stack and **can kill**, with no 1 HP floor. Any hit interrupts the heal. A perfect parry on a white staff strike strips 1 stack. Phase transitions last 3.00 s | Retimed shared clips: `lian_glaive_combo_1`, `conductor_bolt_charge` + `conductor_bolt_launch` |
 | 8 | **Curse UI and fairness cue** | Stack pips and count show in curse chartreuse `#B6FF3B`. When a heal would kill, the projected-damage overlay, "CURSE LETHAL" and `miyako_curse_lethal_warning_01` appear, and the heal never resolves less than **1.0 s** after the warning starts, including when lethality begins late in the channel. Two ward lanterns light while the player is cursed; dodging through a lit one cleanses 1 stack, then it stays dark 8 s. The curse death-screen tip shows only after a curse kill. No curse cue uses red or white | Pips as chartreuse squares with a count; overlay as a flat chartreuse bar; warning as a pitched UI beep; lanterns as chartreuse cylinders |
 | 9 | **Gear-tear** | After the final deathblow, the shared 2.50 s gear-tear tears off the armored staff housing, swaps her to the plug suit and shows "Hey, that's mine! It's also medical equipment." Event order: ability, then scrap, then gear acquired | Housing is a box on the staff that detaches; plug suit from the placeholder image or a plain suit material |
-| 10 | **Reward, exit and drop shaft** | Lantern Exchange is stored and usable (15 HP heal, mark, 45 HP cap per boss encounter, 12 s cooldown). 120 XP/scrap is granted once. The post-boss printer S4-CP3 gives a free refinement. The exit opens and the drop shaft falls 32 m to the final approach at Y −80 with no fall damage. Main path ends at **1,129 XP/scrap**; a Miyako pick ends at **842** | Ability icon is a text label; drop shaft is a plain vertical tube |
+| 10 | **Reward, exit and drop shaft** | Lantern Exchange is stored and usable (15 HP heal, mark, 45 HP cap per boss encounter, 12 s cooldown). 120 XP/scrap is granted once. The post-boss printer S4-CP3 gives a free refinement. The exit opens and the drop shaft falls 30 m (Y −50 → −80) to the final approach at Y −80 with no fall damage. Main path ends at **1,129 XP/scrap**; a Miyako pick ends at **842** | Ability icon is a text label; drop shaft is a plain vertical tube |
 | 11 | **Presentation** | Model, animations, VFX, audio, banter and comm lines replace placeholders. Elf's final art replaces the placeholder set | Keep every placeholder; presentation never blocks steps 1–10 |
 
 ## (b) Asset lists — all placeholders; Elf owns final art and spectacle
@@ -51,7 +51,7 @@ Priority: **P1** needed for the first playable Sector 4, **P2** needed for the f
 - `s4_ward_lantern` — two arena ward lanterns that light curse chartreuse while the player is cursed and cleanse 1 stack on a dodge through. **P2**
 - `s4_cache_o1` — optional cache platform S4-O1, 30 XP/scrap. **P3**
 - `s4_lighting_lantern_ward` — jade and dark-wood lighting pass; no white, red or purple lantern light. **P2**
-- `s4_drop_shaft` — drop shaft lip and 32 m shaft from Y −50 to the Bottom at Y −80. **P1**
+- `s4_drop_shaft` — drop shaft lip and 30 m shaft from Y −50 to the Bottom at Y −80. **P1**
 - `s4_sector3_link` — link from the Sector 3 post-boss printer into Sector 4, bypassed when Sector 4 is skipped. **P1**
 
 **World: 14 placeholders.**

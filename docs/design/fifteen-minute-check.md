@@ -25,6 +25,8 @@ Official sources:
 | Miyako picked: skilled, no deaths | **28.3 min** | **+13.3 min** | 1.7 min short | 16.7 min below 45 |
 | Miyako picked: first-timer | **45.6 min** | **+30.6 min** | Clears by 15.6 min | Inside the target |
 
+**PROPOSED, not built:** for the picked-Miyako route only, two existing-robot squads at the start of the final approach (18 robots, no XP, 0.5 person-days) would add **2.0 min skilled / 3.2 min first-timer**, for **30.3 / 48.8 min**, still ending at 842 XP and level 10; see [sector4-miyako-stretch-spec.md](sector4-miyako-stretch-spec.md) §6.1. The estimates in this check do not include it.
+
 - On the shorter Miyako-picked route, the skilled estimate can be **47%** shorter before it reaches 15 minutes. The first-timer estimate can be **67%** shorter.
 - Even QA's earlier published figures alone, **25.5 min skilled and 41.5 min first clear**, clear 15 minutes by 10.5 and 26.5 minutes. QA's older pre-Sector 2 figures, **20.5 and 33**, also clear it, by 5.5 and 18 minutes.
 - **This verdict is conditional.** At `ff1656e`, Iris could not receive the deathblow prompt, which stopped the default run in Sector 2. `1f6d8de` fixes that in code. A separate likely blocker remains at the entrance to the Cradle Chamber (§5). Neither a blocked run nor a run that cannot reach the ending gives a clear finish.

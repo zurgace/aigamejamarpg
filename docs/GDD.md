@@ -1,9 +1,16 @@
-# [TITLE] — Game Design Document v0.6.9 (revised draft)
+# [TITLE] — Game Design Document v0.7.0 (revised draft)
 
 > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
+
+## Changelog v0.7.0 (Jan 1, 2027)
+
+- **Robot squad arsenal (PROPOSED tuning):** following Peter's requests at 3:32 PM and 3:34 PM ET, R-1, R-2 and R-3 receive energy blades, plasma pistols, plasma rifles, chakrams and techno-sorcery, and R-1 gains a Heavy Striker with an oversized chainsaw greatsword (§9.1–9.2). Full spec: [robot-arsenal-spec.md](robot-arsenal-spec.md).
+- **Progression and pacing:** XP/scrap is unchanged at **1,129** when Miyako is fought and **842** when she is picked; level 10 is still reached before the Heptarch. Estimated run time increases by about 0.3–0.9 min (§11).
+- This is a minor version bump because it adds seven robot loadouts, new attack types and new squad token rules.
+- AI tools: **Grok Bot**.
 
 ## Changelog v0.6.9 (Jan 1, 2027)
 
@@ -16,6 +23,7 @@
 - **Unity, animation and AI log:** rechecked Unity read-only at **71f01fe** (§13.1); recorded clip totals, including two proposed Miyako additions (§14); closed the Miyako decisions in §15; added the AI log entry (§16).
 - Spec: [sector4-miyako-stretch-spec.md](sector4-miyako-stretch-spec.md) is now **APPROVED**; build handoff: [sector4-handoff.md](sector4-handoff.md).
 - **In-place update at `ee93c44`:** folded in the `e7719e4` squad locks and eight added Strikers, estimated at **+0.8 min skilled / +1.3 min first-timer**. Run estimates are now **33.7 / 53.9 min** when Miyako is fought and **28.3 / 45.6 min** when she is picked (§11). Added five existing hero parkour clips and two flagged Miyako clips to the animation list, now **278 clips** (§14). The Miyako cinematic spec now follows the approved decision.
+- **In-place update at `6c0b4da` (newer than `c17d05b`):** rechecked §13.1, including the Sector 4 fixes, kits and curse warnings; found Sector 4 robots spawning below the level and 10 extra XP on the Sector 4 route. Added a PROPOSED extra-time option for the picked-Miyako route in [sector4-miyako-stretch-spec.md](sector4-miyako-stretch-spec.md) §6.1.
 - AI tools: **Grok Bot**.
 
 ## Changelog v0.6.8 (Jan 1, 2027)
@@ -1555,12 +1563,28 @@ Faceless combat-doll robots, clearly adult-proportioned, fully armored plating, 
 
 | Type | Role | HP | Posture | Behavior | Drops (scrap) |
 |---|---|---|---|---|---|
-| **R-1 Striker** | Basic melee | 40 | 40 | 2-hit slash string, parryable; slow. From S2 onward, adds a delayed white cut and a red low sweep **(proposed)** | 8 |
-| **R-2 Lancer** | Reach melee | 50 | 50 | Long thrust (parry), occasional red-glow lunging stab; only the second Lancer in S3 cloaks **(proposed)** | 10 |
-| **R-3 Gunner** | Ranged | 30 | 30 | Aimed shots with laser sight; perfect parry reflects | 10 |
+| **R-1 Striker** | Basic melee | 40 | 40 | **Shardline Edge** energy blade; 2-hit slash string, parryable; slow. From S2 onward, adds a delayed white cut and a red low sweep **(proposed)**. Sidearm and Heavy variants below | 8 |
+| **R-2 Lancer** | Reach melee | 50 | 50 | **Returnwheel** chakram throw (white outbound, red return), plus close thrust and lunge; only the second Lancer in S3 cloaks **(proposed)**. Techno-sorcery variant below | 10 |
+| **R-3 Gunner** | Ranged | 30 | 30 | **Longspur Projector** plasma rifle: white bolts, perfect parry reflects; red charged beam from Sector 2. Twin-pistol variant below | 10 |
 | **R-4 Bulwark** | Shield | 80 | 80 | Frontal shield blocks light attacks; shield bash (parry to break guard); heavy attack breaks shield | 15 |
 | **R-5 Drone** (stretch) | Flying harasser | 20 | 20 | Dives, drops small bombs | 6 |
 | **R-6 Captain** (target) | Elite leader | 120 | 90 | Striker moveset + 3-hit string + buffs nearby robots' posture recovery | 30 |
+
+#### Robot arsenal (v0.7.0, PROPOSED tuning)
+
+Requested by Peter on Jan 1, 2027. Full frame data, squad placements, VFX/SFX, animation and build order: [robot-arsenal-spec.md](robot-arsenal-spec.md). All weapons and robot bodies remain placeholder art; Elf owns the final art.
+
+| Robot | Base weapon | Variants |
+|---|---|---|
+| **R-1 Striker** | **Shardline Edge**, segmented energy blade. Keeps the 2-hit white string, delayed white cut and red low sweep | **Flickerpump P35** sidearm: mid-range 3-shot white burst, 0.60 s apart. **Heavy Striker**, **Gristmill Saw**: 2.6 m chainsaw greatsword; slow bruiser, 60 HP / 60 posture; white overhead slam whose parry staggers her, red low grind sweep and red grab lunge. Armour prevents flinching during windups; posture breaks still interrupt |
+| **R-3 Gunner** | **Longspur Projector**, plasma rifle. White plasma bolts and a red charged beam up to 24 m; the sight sweeps, then the straight beam locks | **Skipjack Pair**, twin plasma pistols: close-range 4-shot white burst, 0.50 s apart |
+| **R-2 Lancer** | **Returnwheel**, chakram. White outbound throw; parry knocks it down and cancels the return. If not knocked down, a red return follows a fixed low lane, with an off-screen indicator. Keeps cloak and close moves | **Tessera Loom**, techno-sorcery gauntlet: one red floor glyph, or slow white homing orbs. Idle magic is gold #E8C35A; telegraphs override to white or red |
+
+- White #FFFFFF remains parryable (minimum 0.33 s) and red #E0402F unparryable (minimum 0.80 s). No new colour meanings.
+- **At most one ranged attacker at a time**, holding the ranged token from the start of its telegraph until its last hostile effect ends. The rifle beam, pistol bursts, chakrams, glyphs and orbs all use it. The Heavy Striker uses a melee token.
+- Perfect parries reflect pistol shots, rifle bolts and orbs into robots, damaging them.
+- Every Sector 1 Striker uses only the plain Shardline Edge. The existing Sector 1 Gunner and Lancers keep their old teaching moves; no new attacks appear before Sector 2. New threats enter one at a time, all before the end of Sector 3. MVP includes the Striker and Gunner arsenal; chakrams and techno-sorcery are Target features with the Lancer.
+- Variants keep their base robot's XP/scrap. Total remains **1,129** when Miyako is fought and **842** when she is picked.
 
 **Robot visor base colors (proposed)**
 
@@ -1624,7 +1648,7 @@ Refill drops: ~25% chance of HP refill (+30 HP) or Focus refill (+30) from any r
 
 **Decided by Peter, Jan 1 (v0.6.4):** remove the former extra MVP squads from Sector 1, Sector 3 and the final approach, which compensated for skipping Sector 2. MVP and Target now have the same squad counts except in Sector 2.
 
-Rules: at most 2 robots attack at once (attack tokens); others circle. Off-screen attacks get an audio cue + indicator.
+Rules: at most 2 robots attack at once (attack tokens), and at most one of them is ranged; others circle. Off-screen attacks get an audio cue + indicator. The MVP and Target weapon distribution for every squad is in [robot-arsenal-spec.md](robot-arsenal-spec.md) §6; where that table differs from this summary table, it takes precedence.
 
 ---
 
@@ -1958,7 +1982,7 @@ Compared with QA's current estimates, the MVP first-run plan is **51 − 33 = 18
 
 These fast-run estimates are design estimates for the completed planned routes, separate from QA's current 20.5 min skilled estimate. If playtests fall under 30, add the stretch Sector 4 (~8 min) rather than padding.
 
-**Stretch Sector 4 run estimates (v0.6.9):** static estimates from `fifteen-minute-check.md`, not timed runs. Sector 4 adds about **+5.4 min skilled** and **+8.3 min first-timer**.
+**Stretch Sector 4 baseline run estimates (v0.6.9; superseded by the v0.7.0 estimates below):** static estimates from `fifteen-minute-check.md`, not timed runs. Sector 4 adds about **+5.4 min skilled** and **+8.3 min first-timer**.
 
 | Route | Skilled (min) | First-timer (min) |
 |---|---:|---:|
@@ -1968,7 +1992,16 @@ These fast-run estimates are design estimates for the completed planned routes, 
 
 - Official [FAQ](https://joinaigamejam.com/#/faq): "Provide at least 15 minutes of gameplay with a clear start and finish." Every route above clears it on these estimates.
 - The **30+ minute** floor and **45–60 minute** target are our own, not jam rules. When Miyako is fought, the skilled estimate is 3.7 min above the floor and the first-timer estimate is inside the target. A Miyako pick stays 1.7 min short of the floor on the skilled estimate; its first-timer estimate is 0.6 min inside the target.
+
 - These estimates include **+0.8 min skilled / +1.3 min first-timer** on both routes for `e7719e4`, checked at **`ee93c44`**: eight added 40 HP Strikers (320 HP) at the previous rate of 6.0 / 9.6 s each. The four newly locked squads add no time to the main estimates, which already assumed every squad is fought. This replaces the earlier rough guess of +1.0 / +1.5. See [fifteen-minute-check.md](fifteen-minute-check.md) §3. XP is unchanged: **1,129** with Sector 4 and **842** when Miyako is picked.
+
+**Robot arsenal run estimates (v0.7.0, PROPOSED):** current estimates, adding the learning time and Heavy Striker HP from [robot-arsenal-spec.md](robot-arsenal-spec.md) §9 to the v0.6.9 baseline above.
+
+| Route | MVP skilled / first-timer (min) | Target skilled / first-timer (min) |
+|---|---:|---:|
+| **Main girl picked: Miyako fought** | **34.1 / 54.7** | **34.2 / 54.8** |
+| **Miyako picked** (Sector 4 skipped) | **28.6 / 46.3** | **28.7 / 46.3** |
+
 
 ### 11.1 Path to 15 minutes (v0.5.7)
 
@@ -2137,21 +2170,47 @@ This list is based on the `claude-mode` build as of Jan 1, 2027.
 | 40 | **Heavy input (v0.6.8)** | Implement §3. Until `3edf250`, `KatanaCombatController.BufferInputs()` queued a Heavy whenever the button was held while idle, so holding Heavy **auto-repeated**. **Removed in `4fd6905`**, which fires Heavy on press below level 4 and on release from level 4. Keep holding from auto-repeating at every level, and verify it in a playtest |
 | 41 | **Phase-transition stinger (v0.6.8)** | Route all stingers to `SFX/Stingers`; done in `e7719e4`. The Music bus contains only `Music_Sector` and `Music_Boss`. **Open:** align the 2.667 s `phase_transition_stinger_01` offset with `DuelistBossController`, which at `4774a77` still starts its full 8/3 s transition timer when `PhaseTransition` begins, after the deathblow lock. Both must measure from the start of the non-final deathblow (§6.6) |
 
-#### Current integration status — `71f01fe` (v0.6.9)
+#### Current integration status — `6c0b4da` (v0.6.9)
 
-Checked read-only on `claude-mode` at **`71f01fe`** (Jan 1, 2027, 1:40 PM ET); Unity was not run for this check. "Fixed" means fixed in code and still subject to playtesting. The previous `4774a77` table is kept below.
+Checked read-only on `claude-mode` at **`6c0b4da`**, newer than **`c17d05b`**; `6c0b4da` only adds the Heptarch concept image to `03522cc`. Unity was not run for this check. **FIXED** means fixed in code and still subject to playtesting; **OPEN** covers missing or incomplete work. Script paths are relative to `Assets/_Game/Scripts/`. The previous `71f01fe` and `4774a77` tables are kept below. Fix first: the Sector 4 robot spawn height, which blocks every route that enters Sector 4.
 
-| Known issue | Status at `71f01fe` | Commit | Evidence and remaining work |
+| Known issue | Status at `6c0b4da` | Commit | Evidence and remaining work |
 |---|---|---|---|
-| Mireille assigned as boss spawns Lian | **Fixed in code** | `a7c3375` | `GreyboxArenaBootstrap.EnsureDuelist()` now spawns Mireille for `G8` |
-| Vela runs Astra's fight | **Fixed in code** | `30a075d` | Vela has her own Conductor moveset |
-| Follow-up warnings for Iris and the Heptarch | **Fixed in code** | `e5cbc73` | Warnings added before Iris and Heptarch follow-up hits |
-| Sector 2 Target HP missing | **Fixed in code** | `ab10d47` | Target health stored beside the MVP value |
-| Noa debug spawn and availability checks | **Fixed in code** | `43227fb` | Debug spawn and Sector 2 availability checks added |
-| Sector 3 signature abilities not granted | **Fixed in code** | `b5ecd6c` | `GearTearSequence` grants and fires the Sector 3 abilities |
-| Phase-transition timer and stinger offset differ | **Fixed in code** | `629bd34` | Sector 1 transition and stinger measured from the deathblow press |
-| Hide ending subtitles | **Added in code** | `db595cb` | Capture toggle added |
-| **Sector 4 and Miyako** | **Not built** | Checked `71f01fe` | No Sector 4 scene, no Miyako controller, no G9 `GirlData`; `BossRoster.asset` lists the main girls. `FlowScene.cs` still shows "Pick 1 of 8". `Sector3Flow` loads `Cradle_Chamber` after Sector 3. `CradleChamberBootstrap.BuildPlinths()` already lights plinth 5 when `pickedId == "G9"`, but G9 cannot be picked. Build order: [sector4-handoff.md](sector4-handoff.md) |
+| Mireille assigned as boss spawns Lian | **FIXED** | `a7c3375` | `Greybox/GreyboxArenaBootstrap.cs:293-294` and `:323-331` load Mireille for `G8` and name the boss after her. She still uses `DuelistBossController`, which has no Mireille-specific moves, so her own kit remains separate work |
+| Vela runs Astra's fight | **FIXED** | `30a075d` | `Greybox/Sector3ArenaBootstrap.cs:152-158` selects Vela's archetype; `Bosses/ConductorContentFactory.cs:103-127` gives her Prism beam and Gravity well. Her Phases 2 and 3 still use the shared Titan moves (§8.3) |
+| Astra's transitions last 7.30 s instead of 6.40 s | **FIXED** | `c28c047` | The clock starts at the deathblow (`Bosses/ConductorBossController.cs:1116`, `:250-252`) and ends at 6.40 s (`:272`, `:1484`; `Resources/Boss/TitanModule.asset`). Growth starts at 0.90 s, core absorb at 1.72 s and growth ends at 3.30 s (`:329-350`) |
+| Follow-up warnings for Iris and the Heptarch | **FIXED** | `e5cbc73` | `Bosses/IrisBossController.cs:287-292` (cartwheel, 0.35 s), `:346-356` (returning ring), `:376-381` (second ring, 0.80 s); `Bosses/HeptarchBossController.cs:490` warns 0.35 s or more before each twin-blade follow-up |
+| Sector 2 Target HP missing | **FIXED** | `ab10d47`, `ac82335` | `Assets/_Game/Resources/Boss/Sector2.asset:17-19` stores 360 Target and 280 MVP HP per segment; `Data/SectorData.cs:14` selects by `Flow/BuildProfile.cs:12-29`. The default profile is still MVP; enable `TARGET_BUILD` or `Resources/BuildProfile` for Target |
+| Noa debug spawn and availability checks | **FIXED** | `43227fb`, `4e9f7db` | `Flow/BossSlotResolver.cs:12-36` checks Rhea and Noa availability; development-only F7 and pause override at `Greybox/Sector2FoundryBootstrap.cs:59-66`, `:334-338` and `Flow/PauseMenu.cs:187-196`, refused when Noa was picked; cleared at `Flow/RunState.cs:167` and `:203`. Noa still uses `IrisBossController` (`Sector2FoundryBootstrap.cs:368`), and `NoaAvailable` defaults to false |
+| Sector 3 signature abilities not granted | **FIXED** | `b5ecd6c` | `Flow/GearTearSequence.cs:148-153` grants and announces Pocket Astrolabe or Field Prism; `Player/KatanaCombatController.cs:529-537` starts them |
+| Phase-transition timer and stinger offset differ | **FIXED** | `629bd34`, `1b5d6f8` | `Bosses/DuelistBossController.cs:149-151`, `:351` and `:168-171` count the 8/3 s from the deathblow press, excluding pause time; `Audio/PrototypeAudio.cs:495-504` starts the stinger at the same point. Scope is Sector 1, as before |
+| Hide ending subtitles | **FIXED** | `db595cb` | `Flow/CaptureSettings.cs:20`, `Flow/PauseMenu.cs:144-146`, `Flow/EndingBeat.cs:84` |
+| Sector 4 never entered from Sector 3 (handoff step 1) | **FIXED** | `2832175`, `c8ff672` | `Flow/RunState.cs:137` sets `Sector4Enabled` and the old overwrite is gone (`:151-152`); `Flow/Sector4Route.cs:8-17` routes to `Cradle_Chamber` when the flag is off. Both routes go there directly after the Sector 3 gear-tear (`Flow/Sector3Flow.cs:35-42`), without stopping at the Sector 3 post-boss printer |
+| Arena walls and drop shaft blocked; cleared squad locks stayed closed | **FIXED** | `c8ff672`, `34c4984`, `c9058ab` | Arena perimeter skips entrance and exit (`Greybox/Sector4LanternWardBootstrap.cs:83-90`); exit opens after the gear-tear (`:207-212`); cleared squad locks reopen (`:345-353`) |
+| Sector 4 drop shaft and Retry from S4-CP3 | **FIXED** | `c8ff672`, `c9058ab` | Teleport toggles the CharacterController (`Greybox/Sector4LanternWardBootstrap.cs:215-224`); bottom trigger loads the final scene (`:295-300`, `:427-436`); no fall damage (`Player/ThirdPersonPlayerController.cs:88-92`, `:578`); defeat persists (`RunState.cs:426-429`; `Sector4LanternWardBootstrap.cs:323-325`). The drop is **30 m**, from Y −50 to −80, matching `sector4-miyako-stretch-spec.md` (30 m is the coordinator's intentional trim; spec corrected) |
+| Pick 1 of 9 and G9 data (handoff step 2) | **FIXED** | `6ed59e6` | `Assets/_Game/Resources/Girls/Miyako.asset:15-28` is G9, Healer, with her banter, `staff_housing` and gear-tear line; `Resources/Boss/BossRoster.asset:16-25` lists nine girls; `Flow/FlowScene.cs:234-268` shows "Pick 1 of 9" and all nine entries; confirming starts the run (`:153-161`). Hover shows name and style only, not her intro, and entries are text buttons, not portraits. Lounge and kidnapping gaps are in the next row |
+| Miyako-picked lounge and kidnapping | **OPEN** | `0084702` (last change to the portrait count) | The lounge builds only **8** portraits (`Greybox/PairingLoungeBootstrap.cs:246`), so Miyako, ninth in order, has none. The kidnapping always shows **7** rivals (`:21`, `:284-286`) and says "The other seven surround…" (`:130`; `Flow/FlowScene.cs:287`). A Miyako pick needs all **eight** main girls (`sector4-miyako-stretch-spec.md` §1.2) |
+| Picked-Miyako skip and plinth 5 (handoff step 3) | **FIXED** | `b47671f` | `Flow/RunState.cs:137` skips Sector 4 for `G9`; `Flow/LineupRoller.cs:51-65` and `Flow/BossSlotResolver.cs:8-10` give Lian, Iris and Astra and five operators; `Greybox/CradleChamberBootstrap.cs:180-190` lights plinth 5 only for G9; `Bosses/HeptarchBossController.cs:877-883` uses the shared intro line |
+| Sector 4 corridor and checkpoints (handoff step 4) | **FIXED** | `f76f65d`, `34c4984` | `ProjectSettings/EditorBuildSettings.asset:35-37` enables the scene; `Flow/FlowBootstrap.cs:102-108` creates the route and flow; `Greybox/Sector4LanternWardBootstrap.cs:49-110` builds from the arrival deck at Y −48 through the corridor to both printers, with checkpoints S4-CP0, C1, C2, CP1, CP2 and CP3 and rank protection (`Flow/RunState.cs:250-255`) |
+| Sector 4 squads (handoff step 5) | **OPEN** | Introduced `f001725`; locks `3374d76`, `4816ddd` | **Blocker.** All 18 robots spawn below the level. `Greybox/Sector4LanternWardBootstrap.cs:332-334` passes origin heights −47.1 and −49.1, and `Enemies/SquadTrigger.cs:250-293` passes `origin.y` again; `:351-357` adds it to the origin, giving **Y −94.2** for S4-S1 and **−98.2** for S4-S2 and S4-S3. `Enemies/SquadDirector.cs:177` and `Enemies/SquadRobot.cs:132`, `:615-620` keep them there. The exits stay locked, so the player cannot reach Miyako. Fix: pass `0` as the height offset. The locks themselves cover the full decks and sides. XP is wrong as well (XP row) |
+| Miyako boss data and deathblows (handoff step 6) | **FIXED** | `9f71a8d`, `cb4d40b`, `c8ff672` | `Assets/_Game/Resources/Boss/Sector4.asset:17-26`: 3 × 340 HP, posture 120 / 150 / 160, 120 scrap, lock-on 40 m. HP 0 forces a break (`Bosses/MiyakoBossController.cs:517-518`); only deathblows advance segments (`:553-587`) |
+| Miyako death Retry | **OPEN** | Introduced `9f71a8d` | `Bosses/MiyakoBossController.cs:97` places her at `_arenaCenter + 0.9 m`, but the arena centre passed by `Greybox/Sector4LanternWardBootstrap.cs:322` is already 0.9 m above the floor. After a death Retry she floats at Y −48.2. Her curse bolts then fly at Y −47.0 while the hit check is around Y −48.1, a 1.1 m difference against a 0.8 m radius (`MiyakoBossController.cs:404`; `Bosses/MiyakoBolt.cs:43-46`), so they can pass over a grounded player. Fix: reset to `_arenaCenter` |
+| Miyako parry, curse on hit and heal warnings | **FIXED** | `8f20152` | `Bosses/MiyakoBossController.cs:131-150` and `:525-540` route parries; a perfect parry strips one stack. Curse applies only when the hit lands (`:307-308`, `:467-468`). Heals show "JADE — INTERRUPT" (`:250-254`; `UI/CombatHud.cs:176-177`); any hit interrupts (`MiyakoBossController.cs:509-513`) |
+| Miyako full kit (handoff step 7) | **OPEN** | `cb4d40b`, `8f20152` | M1–M9 exist with the specified startup times, 3.00 s transitions measured from the deathblow, and lethal curse damage with no floor (`Bosses/MiyakoBossController.cs:258-385`). Remaining against `sector4-miyako-stretch-spec.md` §4: when the player is cursed she heals below **85%** HP, not below 60% (`:219-224`); interrupted heals start no 12 s cooldown (`:509-512`); normal parries give 16 posture for every strike instead of 16 / 22 / 20 (`:535-538`); a perfect parry on M8 does not reflect it (`Bosses/MiyakoBolt.cs:63-67`), and an M8 wave arriving after she enters recovery at 1.50 s gives no posture or strip (`MiyakoBossController.cs:318`, `:527`; possible from about 9.6 m); she never moves, and has no posture regeneration or three-perfect-parry stagger |
+| Curse pips | **FIXED** | `8f20152` | `UI/CombatHud.cs:84`, `:191-200` draws chartreuse pips at RGB (0.714, 1, 0.231), which rounds to #B6FF3B. Placeholder: no count, hooked-barb icon or timer ring, and the empty pips show in every sector |
+| Curse-lethal warning and death tip (handoff step 8) | **OPEN** | `d6c4b0e`, `8f20152` | The lead time works: `Bosses/MiyakoBossController.cs:323-324` and `:357-375` hold the heal until the warning has lasted **1.0 s**. The visual is only a flashing chartreuse HP bar (`UI/CombatHud.cs:80-83`): **no hatched overlay** and no "CURSE LETHAL" text. There is no `miyako_curse_lethal_warning_01` or other Miyako audio. `Flow/DeathScreen.cs:73-93` has no curse death tip and shows only the checkpoint for Miyako. Curse stacks are not cleared at the end of the fight; they expire after up to 10 s (`Player/PlayerVitals.cs:119-124`) |
+| Ward lantern cleanse | **OPEN** | `34c4984`, `635e317` | Dodging through a lit lantern cleanses one stack (`Greybox/Sector4LanternWardBootstrap.cs:416-424`). Differences: one **static** 8 s cooldown darkens both lanterns (`:386`, `:423`); lanterns stand at radius **10 m** (`:103-104`) instead of 14 m; only an entry into the small collider counts (`:416-420`), not a dodge passing within 2.0 m; starting a dodge while already inside does nothing |
+| Miyako gear-tear (handoff step 9) | **FIXED** | `f5df3a4` | `Flow/Sector4Flow.cs:31-43` starts the shared 2.50 s gear-tear and stays in Sector 4. `Flow/GearTearSequence.cs:105-114` detaches the gear, `:259-264` applies the plug-suit colour, and `:155-168` grants Lantern Exchange, then scrap, then gear acquired |
+| Miyako reward ability (handoff step 10) | **OPEN** | `4a76935` | Lantern Exchange is usable: 15 HP heal, 12 s cooldown, three ticks of 5 / 4 (`Player/KatanaCombatController.cs:547-617`). `_lanternHealed` is **never reset** (`:67`, `:591-598`), so the 45 HP cap lasts for the whole scene instead of each boss encounter, including Heptarch retries. It also counts overhealing and silently replaces the Sector 3 signature ability (`Flow/GearTearSequence.cs:159`); the spec stores the extra ability for a printer choice |
+| XP ending at 1,129, or 842 when Miyako is picked | **OPEN** | `f001725`; fallback from `45da707` | **Miyako picked: 842, correct.** Miyako fought: **1,139 XP/scrap** of nominal rewards instead of **1,129**. `Greybox/Sector4LanternWardBootstrap.cs:332` sets S4-S1's clear bonus to 0, but `Enemies/SquadDirector.cs:151` awards 10 whenever the bonus is 0. S4-S1 gives 62 instead of 52, so Sector 4 squads give **177** instead of 167. Both routes still reach the Heptarch at level 10. Separate display issue: the HUD's `Xp` stops counting once level 10 is reached (`Flow/RunState.cs:364-368`), and clear bonuses do not add to `Scrap` (`SquadDirector.cs:151`), so neither HUD counter shows the nominal total. The optional S4-O1 platform exists (`Sector4LanternWardBootstrap.cs:66`) but has no 30 XP pickup |
+| Sector 4 presentation (handoff step 11) | **OPEN** | `ee93c44`, `607e8f9` | Lantern posts and comm lines exist (`Greybox/Sector4LanternWardBootstrap.cs:232-279`). Miyako is still a capsule in play: `Bosses/MiyakoVisual.cs:11` keeps `UseModel` false. Elf owns the final art; placeholders do not need to block play |
+| Sector 3 Crown Spire kit wired in | **FIXED** | `acb34ec`, `c9058ab`, `3374d76` | `Greybox/Sector3ApproachBootstrap.cs:111-122` and `Greybox/Sector3ArenaBootstrap.cs:41-57` place the kit; `Resources/Boss/Sector3Kit.asset` resolves 50 entries and contains all 44 pieces referenced by those scripts. Later fixes removed the sealed squad decks, lift jumps and fall-plane soft-lock (`Sector3ApproachBootstrap.cs:97-109`, `:293-300`, `:416-429`). Known non-blocking leftover from QA rr30: the permanent right seal blocks the optional S3-D side dive |
+| Sector 3 connector layout | **FIXED** | `acb34ec` | `Greybox/Sector3ApproachBootstrap.cs:115-122` places two `s3_connector_4x12` pieces (4 × 12 m each), the first at the axis and the second halfway out, with `s3_anchor_gate_6x6` at the halfway point. Route 0, (23.96, 0, 1.41) (`:26`), is 24.0 m from the axis, so the total is 24 m and the gate is at 12 m |
+| Sector 4 Lantern Ward kit wired in | **FIXED** | `34c4984`, `c9058ab`, `3374d76`, `4816ddd` | `Greybox/Sector4LanternWardBootstrap.cs:29`, `:49-109`, `:142-174` builds the route from `Resources/Boss/Sector4Kit.asset` (39 resolved entries; all 21 referenced pieces present). The Sector 3 link is hidden on a skip (`:51-55`). QA rr31 found the squad locks closed to bypasses at `4816ddd`; the barriers and side walls remain invisible (`:119-121`, `:135-138`) |
+
+**Compared with QA rr27:** that review covered up to `ee93c44`, and all of its Sector 4 route and Miyako parry blockers are fixed. QA rr28–rr31 covered the later kit and squad-lock problems; rr31 rated `4816ddd` READY on a static review. None of rr27–rr31 reported the Sector 4 robot spawn height, the extra 10 XP, Miyako's height after a death Retry, the missing curse UI and death tip, the lantern differences, the seven-rival kidnapping or the Lantern Exchange cap.
+
+#### Previous integration status — `71f01fe` (v0.6.9)
 
 #### Previous integration status — `4774a77` (v0.6.8)
 
@@ -2299,3 +2358,5 @@ Add these entries to `AI_DISCLOSURE.md` when the doc is committed.
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.8 revision and player-controller tuning corrections: Heavy input, level 3–6 unlocks, boss and audio updates, trailer ending and capture option, based on a read-only check of commit 4774a77 | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | Approved revision of the Sector 4 Miyako stretch spec, curse-death fairness cue, GDD v0.6.9 revision folding in Peter's Miyako decisions, and Sector 4 handoff, based on a read-only check of commit 71f01fe | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | In-place v0.6.9 update: approved Miyako cinematics, animation clip additions, and squad-lock run-time estimates, based on a read-only check of commit ee93c44 | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | In-place v0.6.9 update: Unity integration status recheck, and proposed extra time for the picked-Miyako route, based on a read-only check of commit 6c0b4da | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.7.0 robot arsenal update and robot-arsenal spec, including the Heavy Striker, based on a read-only check of commit 6c0b4da | Jan 1, 2027 (America/Detroit) |

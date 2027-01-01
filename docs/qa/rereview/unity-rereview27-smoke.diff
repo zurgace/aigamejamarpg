@@ -1,0 +1,15 @@
+--- /tmp/smoke-before-rr27.md	2027-01-01 13:54:22.401313390 -0500
++++ docs/qa/smoke-test-first-open.md	2027-01-01 14:00:11.390633330 -0500
+@@ -598,3 +598,12 @@
+ 6. Friend build: confirm the pause menu has no "Spawn Noa (debug)" item and F7 does nothing.
+ 7. Parkour clips: select each Hero_* FBX and confirm the Rig is Humanoid. They are not used by the controller yet.
+ 8. Run Tools > P0 Import Check (read-only) and send p0_import_check_report.txt (path: the Unity project root, next to Assets). It lists only the batch 1 clips named in lowercase, hero_* (for example hero_idle_combat, hero_walk). The parkour Hero_* clips are skipped on purpose. If the report says "FAIL no hero_*.fbx", report it. Run Tools > P0 Apply Import Settings only if asked; it shows a confirm dialog, reimports the hero_* FBXs and writes p0_import_report.txt.
++
++
++## Re-review 27 checks (ee93c44, NOT READY — verify after fixes), Jan 1, 2027
++
++1. Pick any girl other than Miyako, beat Sector 3 and confirm the gear-tear loads Sector4_LanternWard (currently blocked by RunState.cs:151).
++2. Lantern Ward corridor: clear S4_S1, S4_S2 and S4_S3, cross the S4_C1Lane -> S4_Landing 8 m gap with double jump, and confirm entrance into S4_Arena is not blocked by an invisible wall (currently blocked by S4_Wall_12).
++3. Miyako: parry Staff and Sweep and confirm posture builds and curse stacks clear (currently broken — missing ParryResolver subscription). Confirm lethal-heal HP bar flashes lime-green for 1 s before killing. Defeat Miyako, confirm gear-tear grants Lantern Exchange and 1 RefinementCharge, and confirm post-boss printer works.
++4. Drop shaft: walk past Z 218.5 into the shaft, confirm teleport and landing load Cradle_Chamber (currently blocked by S4_Wall_0, CharacterController teleport and y <= -81.1f threshold). Test Pause > Restart checkpoint from S4_CP3 and confirm no soft-lock.
++5. Miyako picked: confirm Pick 1 of 9 works, Sector 4 is skipped, plinth 5 lights in Cradle_Chamber, and Heptarch uses the shared intro line.

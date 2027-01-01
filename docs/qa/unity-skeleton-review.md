@@ -1837,3 +1837,80 @@ P0AnimationImportCheck.cs changed on disk at 1:45 PM ET, after rr25. It now has 
 ### Recommendation
 
 Move to 45006d2. On the first Editor open, confirm a clean Console, then play Rhea through both phases, the Heptarch ending, and F9.
+
+
+## Re-review 27 (45006d2..ee93c44), Jan 1, 2027 2:00 PM ET, static only
+
+Fetched origin/claude-mode. The tip is ee93c4417df66cc2db1b7d6248f23f65684a1dbe. Nothing is past it.
+
+Commits after 45006d2, in order: 5d497d0 GDD v0.6.9 and Miyako docs, 16113e7 P0 batch 1 clips, 6a19897 P0 Editor scripts, a830ab3 rr26 follow-ups, 2832175 saved S4 flag, 6ed59e6 pick 1 of 9, b47671f Miyako skip and plinth 5, f76f65d Lantern Ward corridor, f001725 S4 squads, 9f71a8d Miyako capsule stub, cb4d40b Miyako kit, d6c4b0e temporary lethal-heal flash, f5df3a4 Miyako gear-tear, d90379c smoke and Q25 docs, 4a76935 Lantern Exchange, post-boss printer and drop shaft, 6b8961f Miyako concept PNGs, ee93c44 Lantern Ward posts and comm lines.
+
+Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs. docs/team-plan.md was not edited.
+
+**Verdict: NOT READY** for the recorded run at ee93c44, and **NOT READY** for the friend build at ee93c44. **Stay on 45006d2** until the Sector 4 main-path blockers and Miyako's parry routing are fixed.
+
+### Main-path findings (top risk)
+
+**Non-Miyako path (S3 gear-tear -> S4 -> drop shaft -> Cradle):** broken at four points.
+1. **Sector 4 is never entered from Sector 3 (blocker).** RunState.BeginRun sets `Sector4Enabled = Sector4Route.Ready && chosen.id != "G9"` (RunState.cs:136), then overwrites it with `Sector4Enabled = false;` fifteen lines later (RunState.cs:151). Sector4Route.AfterSector3() (Sector4Route.cs:13) checks `run.Sector4Enabled`, so every run skips Sector 4 and loads Cradle_Chamber directly.
+2. **S4_Arena is sealed by invisible ring walls at both entrance and exit (blocker).** Sector4LanternWardBootstrap.BuildRoute calls `GreyboxPlay.RingWalls("S4_Wall_", 18f, 6f)` and shifts all 24 segments to (0, -50, 182) (Sector4LanternWardBootstrap.cs:60-65). Like CradleWall_12 in rr23, `S4_Wall_12` (Z 164, entrance from S4_Vestibule) and `S4_Wall_0` (Z 200, exit to S4_ExitLane) are solid invisible 6 m BoxColliders that are never disabled. Even when `_exitBarrier` opens after Miyako's gear-tear, `S4_Wall_0` still blocks Z 200.
+3. **Drop shaft teleport, landing threshold and Retry soft-lock (blockers).**
+   - At Z >= 218.5, Sector4LanternWardBootstrap.Update teleports the player with `player.transform.position = new Vector3(0f, -49.1f, 222f)` (Sector4LanternWardBootstrap.cs:114) without disabling CharacterController (unlike ThirdPersonPlayerController.cs:653-655). With Unity 6's default `Physics.autoSyncTransforms = false`, CharacterController.Move snaps the player back to the lip.
+   - `S4_ShaftLanding` sits at Y -82.25 with height 0.5 (top at -82.0, Sector4LanternWardBootstrap.cs:175). A CharacterController of height 1.8 and default skinWidth 0.08 rests at `y = -81.02`, which is above the Cradle load threshold `y <= -81.1f` (:117). The player lands at the bottom and never loads Cradle_Chamber. (Fall damage is skipped during `_dropShaft` at ThirdPersonPlayerController.cs:578 and `_fallRespawnY` is -90, so walking off the landing respawns at S4_CP3 with `_dropping` still true.)
+   - **Pause -> Restart checkpoint at S4_CP3 (or mid-shaft)** reloads Sector4_LanternWard at S4_CP3 (Z 210), respawns Miyako alive, and sets `open = false` (:105), locking the drop shaft while `_exitBarrier` and `S4_Wall_0` block going back.
+4. **S4 scene, checkpoints and corridor geometry:**
+   - `Sector4_LanternWard.unity` is in ProjectSettings/EditorBuildSettings.asset right after Sector3_Arena and before Cradle_Chamber, enabled, with matching GUID `4c8e1a7b9d2f4063a5c0e8b1d7f39426`.
+   - S4_C1Lane (Z 40..52, Y -48) to S4_Landing (Z 60..68, Y -50) is an 8 m gap with a 2 m drop. Simulated with sim: single jump fails (falls at Z 59.92); **double jump passes** (lands at Z 61.22, t 2.00 s); **double jump + air dash passes** (lands at Z 66.34, t 2.18 s). By S4 the player has double jump and air dash.
+   - Squads S4_S1 (Z 20..40), S4_S2 (Z 68..90) and S4_S3 (Z 102..124) use the same locked-barrier pattern as S2/Final, with checkpoints S4_CP0 (Z 4), S4_C1 (Z 46), S4_C2 (Z 96), S4_CP1 (Z 144), S4_CP2 (Z 158) and S4_CP3 (Z 210). Fall respawn Y is -62 (:33).
+   - Post-boss printer (`sector4_postboss`, tier 4, Z 210): GearTearSequence grants a RefinementCharge for G9 (GearTearSequence.cs:123), so the player has a free charge.
+   - Lantern posts (ee93c44): four posts at (±16, -48.5, 170) and (±16, -48.5, 194) all have `collider.enabled = false` (:135-136), so no corridor or squad collision. Comm lines draw via OnGUI (:160-165).
+
+**Miyako picked (G9):**
+- Sector 4 is skipped; S1 Lian (G1), S2 Iris (G6), S3 Astra (G3); 5 operators in RosterOrder (G5, G8, G2, G4, G7).
+- CradleChamberBootstrap.BuildPlinths has 5 plinths (:16-23) and lights plinth 5 when `pickedId == "G9"` (:180-191). Heptarch uses the shared intro line ("We built this together…", HeptarchBossController.cs:880-881).
+- Pick 1 of 9 UI (FlowScene.cs:234-246): all 9 girls fit at 720p and keyboard/gamepad navigation wraps over `girls.Length + 1` (:98).
+- All 9 picks resolve cleanly through BossSlotResolver and LineupRoller with no duplicate bosses and 4 operators for G1–G8, 5 for G9.
+
+### Standing boss check (including Miyako)
+
+| Boss | Controller | Hits, posture, parry, break | Deathblow prompt (cache) | Defeated and next scene | HUD bar |
+| --- | --- | --- | --- | --- | --- |
+| **Miyako (slot 4)** | MiyakoBossController (Sector4LanternWardBootstrap.cs:192) | **PARRY ROUTING BROKEN for melee.** OnEnable registers with CombatRegistry (:111-119) but **never subscribes to ParryResolver.OnParryResolved**. Only Wave projectiles call NotifyParried directly (MiyakoBolt.cs:66); parrying Staff and Sweep gives 0 posture and does not strip curse stacks. HP and weapon posture still break her. | yes, CombatRegistry (:113/:118) | Final deathblow sets Shutdown (:517-521). Sector4Flow starts GearTearSequence (Sector4Flow.cs:31-42), grants LanternExchange and a RefinementCharge, stays in S4; drop shaft to Cradle is blocked (above). | yes, IBossHud |
+| Lian, Mireille, Kaede | Duelist / Kaede | unchanged | yes | Sector1Flow, gear-tear | yes |
+| Iris, Rhea, Noa (debug) | Iris / Rhea | unchanged | yes | Sector2Flow, gear-tear | yes |
+| Astra, Vela | ConductorBossController | unchanged | yes | Sector3Flow -> Sector4Route.AfterSector3() (always Cradle right now) | yes |
+| Heptarch | HeptarchBossController | unchanged (shared G9 intro line added) | yes | EndingBeat -> Ending -> credits -> Title | yes |
+
+**Miyako curse, heal and lethal flash (cb4d40b, d6c4b0e):**
+- **Curse stacking bypasses dodge i-frames:** MiyakoBolt (!wave) and Burst call `ReceiveAttack` and then unconditionally `AddCurseStack()` (MiyakoBossController.cs:270-271, :412-413), even when dodged.
+- **No curse stack display or audio cue:** CombatHud does not show `CurseStacks`, and PrototypeAudio has no Miyako cues. Heal/DesperateHeal set `CurrentTelegraph = TelegraphKind.None` (:213) and emit no attack event.
+- **Temporary lethal-heal flash (d6c4b0e):** `CurseCueSettings.TemporaryLethalFlash = true` by default in release and friend builds (CurseCueSettings.cs:8). When a heal would kill the player, it delays `CompleteHeal` by 1.0 s (:326-344) and flashes the HP bar lime-green (CombatHud.cs:80-82). It does not mask a real death. However, `CombatHud.OnGUI` calls `FindAnyObjectByType<MiyakoBossController>()` on every IMGUI pass (:80), reintroducing a per-frame scene scan.
+- **Persistence / pause / deathblow:** `PlayerVitals.Update` decays `_curseLeft` with scaled `Time.deltaTime` (PlayerVitals.cs:119-124), so it pauses while paused. `ResetVitals` clears `CurseStacks = 0` on Retry (:136-137). `ApplyCurseDamage` does not check `IsInvulnerable` (:155-160), though Miyako cannot finish a heal during a deathblow lock. Live bolts are NOT cleared in `ResetEncounter`, `EnterBreak`, `BeginDeathblowLock` or `Shutdown`, and `Update` still ticks `TickBolts` during `State.Deathblow` and `State.Shutdown` (:165).
+- **Death card:** DeathScreen.BuildBody does not check MiyakoBossController, so dying to Miyako shows the checkpoint name instead of her phase/HP (minor).
+- **Lantern Exchange (4a76935):** heals up to 15 HP per use (capped at 45 HP per segment/run-field) and marks nearest live target in CombatRegistry. Not required by any route; no soft-lock.
+
+### Save compatibility
+
+RunState is **in-memory only** (`DontDestroyOnLoad`; no JSON or file save). The only `PlayerPrefs` keys are `HairPalette` and `gearTear.seen.<bossId>`. There is no serialized save that can fail to load without the S4 flag. `Sector4Enabled` defaults to `false` and is cleared in `ClearRun()`. New-run reset in `BeginRun()` is broken by the duplicate `Sector4Enabled = false;` at RunState.cs:151.
+
+### Editor scripts (6a19897) and P0 clips (16113e7)
+
+- **Editor scripts:** `Assets/Editor/P0AnimationImportCheck.cs` is byte-identical to the reviewed restaged copy. `Assets/Editor/ApplyAnimationEvents.cs` matches the reviewed P0 copy (with `#if UNITY_EDITOR`), differing only by the header comment path (`Assets/Editor/`). Exactly one `ApplyAnimationEvents.cs` exists, no `ValidateHeroHumanoid.cs`, no `.asmdef`, both under `Assets/Editor/`. Safe.
+- **P0 clips (10 lowercase `hero_*.fbx`):** all 10 are in Git LFS (~13.05 MB total), valid binary FBXs, with `.meta` and matching `.events.json` sidecars. All 10 have `animationType: 3` (Humanoid), `avatarSetup: 1` (CreateFromThisModel) and `clipAnimations: []`. Nothing references them yet. Because `avatarSetup` is CreateFromThisModel and `clipAnimations` is empty, **Tools > P0 Import Check will report FAIL on all 10 clips** until `Tools > P0 Apply Import Settings` is run once in Unity.
+
+### Follow-ups (a830ab3), assets, performance, AI_DISCLOSURE
+
+- **a830ab3:** AI_DISCLOSURE parkour line updated to "Committed in 71f01fe." PrototypeAudio.TickHeptarchAudio now stops both Heptarch loops when `heptarch.FightHeld` is true (PrototypeAudio.cs:1025-1032), fixing the Retry loop leak.
+- **Miyako concept PNGs (6b8961f):** in `concept-art/placeholders/2027-01-01/turnarounds/miyako/` (1.18 MB total), outside `Assets/`, so not in Resources and 0 bytes in the player build. AI_DISCLOSURE has a full entry (two internal lines still say "Nothing was committed or sent" before the final "Committed placeholder files:" line; minor cleanup).
+- **Audio / metas / GUIDs:** 861 metas, 0 missing, 0 duplicate GUIDs, 0 asmdefs. Total `Assets/` size is ~220 MB (Animations folder ~19 MB). No new audio files in S4.
+- **AI_DISCLOSURE:** has entries for P0 batch 1 and Miyako concept PNGs; no separate entry for S4 code/greybox (code is Cursor Agent/Claude as elsewhere).
+- **Upcoming:** the S3 Crown Spire kit is coming next and will require re-running the S3 gap simulation in sim.
+
+### Run estimate (untimed)
+
+- **Miyako picked (S4 skipped):** ~28 min skilled, ~46.5 min first clear (unchanged).
+- **Miyako not picked (S4 played, once reachable):** +~7 min skilled / +~12 min first clear (3 locked squads + corridor + 3-segment Miyako) -> **~35 min skilled, ~58.5 min first clear**.
+
+### Recommendation
+
+Stay on **45006d2** for the recorded run and friend build. Fix: (1) remove the duplicate `Sector4Enabled = false;` at RunState.cs:151; (2) disable `S4_Wall_12` and `S4_Wall_0` in Sector4LanternWardBootstrap; (3) fix the drop shaft teleport (toggle CharacterController), landing threshold (e.g. `y <= -80.5f`), and S4_CP3 reload state; (4) subscribe `MiyakoBossController` to `ParryResolver.OnParryResolved`, clear bolts on reset/break/shutdown, and guard `AddCurseStack` against dodged hits; (5) remove the per-OnGUI `FindAnyObjectByType<MiyakoBossController>()` scan in CombatHud.

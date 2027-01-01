@@ -3553,7 +3553,7 @@ Ten placeholder hero clips in Assets/_Game/Characters/Protagonist/Animations/: h
 
 # AI disclosure entry: Miyako Sector 4 placeholder, 2027-01-01
 
-**PLACEHOLDER.** Elf owns the final art. These images are placeholder concept art for Miyako, the optional Sector 4 boss (Unity URP). Nothing was committed or sent. No files from zurgace/placeholder-mmo were used. No jobs ran on Peter's PCs. No Tripo or Meshy tools were called.
+**PLACEHOLDER.** Elf owns the final art. These images are placeholder concept art for Miyako, the optional Sector 4 boss (Unity URP). The committed placeholder files are listed at the end of this entry. No files from zurgace/placeholder-mmo were used. No jobs ran on Peter's PCs. No Tripo or Meshy tools were called.
 
 ## Tools
 
@@ -3595,7 +3595,7 @@ prompts/turnaround_p1.txt, prompts/turnaround_p2.txt, prompts/3dref_p1.txt.
 - Changes: off-shoulder pink capelet with bare shoulders, cropped corset-bodice with exposed midriff, short skirt, thigh-high boots, a haughtier expression, and the same lantern staff held in her right hand.
 - Prompt: prompts/turnaround_p3_alt_open.txt.
 - Local processing: Python with Pillow, JPEG-to-PNG conversion and inspection crops only.
-- Total for this folder: 4 cloud GenerateImage passes (3 turnaround, 1 3D reference). No Tripo or Meshy tools were called. Nothing was sent or committed.
+- Total for this folder: 4 cloud GenerateImage passes (3 turnaround, 1 3D reference). No Tripo or Meshy tools were called. The committed placeholder files are listed at the end of this entry.
 
 Committed placeholder files: concept-art/placeholders/2027-01-01/turnarounds/miyako/miyako_s4_turnaround.png and miyako_s4_3dref.png. Peter's pick. Elf owns the final art.
 

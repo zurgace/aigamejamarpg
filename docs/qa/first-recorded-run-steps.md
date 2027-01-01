@@ -44,3 +44,7 @@ Editor Play Mode from Title.unity on CachyOS. Headings refer to docs/qa/smoke-te
 30. **Re-review 26, 45006d2 is READY on static review.** Confirm the Console is clean on the first Editor open.
 31. **Rhea:** finish both phases, including a held uppercut or flurry finisher, then deathblow and confirm the gear-tear. Pause and Retry during the hold.
 32. **Heptarch and F9:** finish the Heptarch and confirm the ending. Press F9 in pause, on the death card and during the ending, and confirm input still works.
+
+
+33. **Re-review 27, ee93c44 is NOT READY.** Stay on 45006d2 until the Sector 4 route flag, arena ring walls, drop shaft and Miyako melee parry routing are fixed.
+34. **Once fixed:** play one non-Miyako run through Sector 4 -> Miyako gear-tear -> drop shaft -> Cradle, and one Miyako-picked run confirming S4 skip and plinth 5.

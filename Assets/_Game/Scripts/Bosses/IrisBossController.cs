@@ -66,6 +66,12 @@ namespace Game.Bosses
         float _armorTimer;
         float _recovery = 1.2f;
         int _cartwheelHit;
+        int _attackId;
+        int _cartwheelWarned;
+        bool _returnWarned;
+        float _returnWarnAt;
+        bool _secondRingPending;
+        float _secondRingAt;
         bool _deathblowApplied;
         bool _pendingTransition;
         bool _pendingShutdown;
@@ -149,6 +155,11 @@ namespace Game.Bosses
                 _armorTimer -= dt;
             _timer += dt;
             TickRing(dt);
+            if (_secondRingPending && Time.time >= _secondRingAt)
+            {
+                _secondRingPending = false;
+                ThrowRing();
+            }
 
             switch (_state)
             {
@@ -209,6 +220,9 @@ namespace Game.Bosses
             _timer = 0f;
             _recovery = Mathf.Clamp(recovery, 1.10f, 1.30f);
             _cartwheelHit = 0;
+            _cartwheelWarned = 0;
+            _returnWarned = false;
+            _secondRingPending = false;
             CurrentTelegraph = telegraph;
             if (move == Move.Dive)
                 _divePoint = Flat(_player.position);
@@ -221,7 +235,8 @@ namespace Game.Bosses
                 CombatEvents.RaiseIrisStateChanged(gameObject, "Dive");
             if (move == Move.RingTrap)
                 CombatEvents.RaiseIrisStateChanged(gameObject, "TrapArm");
-            CombatEvents.RaiseEnemyAttackStarted(gameObject, CombatEvents.NextAttackId(), telegraph);
+            _attackId = CombatEvents.NextAttackId();
+            CombatEvents.RaiseEnemyAttackStarted(gameObject, _attackId, telegraph);
         }
 
         void TickAttack()
@@ -240,19 +255,19 @@ namespace Game.Bosses
                 ThrowRing();
             else if (_move == Move.Dive)
             {
-                CombatEvents.RaiseEnemyAttackActive(gameObject, 1);
+                CombatEvents.RaiseEnemyAttackActive(gameObject, _attackId);
                 CombatEvents.RaiseIrisStateChanged(gameObject, "Grounded");
                 HitCircle(_divePoint, 3f, 26f, 35f, false);
             }
             else if (_move == Move.RingTrap)
             {
-                CombatEvents.RaiseEnemyAttackActive(gameObject, 1);
+                CombatEvents.RaiseEnemyAttackActive(gameObject, _attackId);
                 CombatEvents.RaiseIrisStateChanged(gameObject, "TrapTrigger");
                 HitCircle(Flat(_player.position), 2.5f, 22f, 30f, false);
             }
             else if (_move == Move.WallKick)
             {
-                CombatEvents.RaiseEnemyAttackActive(gameObject, 1);
+                CombatEvents.RaiseEnemyAttackActive(gameObject, _attackId);
                 CombatEvents.RaiseIrisStateChanged(gameObject, "WallKick");
                 HitLane(18f, 26f);
             }
@@ -267,11 +282,18 @@ namespace Game.Bosses
         void TickCartwheel()
         {
             float[] starts = { 0.60f, 1.10f, 1.60f };
+            if (_cartwheelHit < 3 && _cartwheelWarned <= _cartwheelHit && _cartwheelHit > 0 && _timer >= starts[_cartwheelHit] - 0.35f)
+            {
+                _cartwheelWarned = _cartwheelHit + 1;
+                _attackId = CombatEvents.NextAttackId();
+                CurrentTelegraph = TelegraphKind.WhiteParryable;
+                CombatEvents.RaiseEnemyAttackStarted(gameObject, _attackId, CurrentTelegraph);
+            }
             if (_cartwheelHit < 3 && _timer >= starts[_cartwheelHit])
             {
                 float damage = _cartwheelHit == 0 ? 10f : _cartwheelHit == 1 ? 12f : 16f;
                 float posture = _cartwheelHit == 0 ? 16f : _cartwheelHit == 1 ? 18f : 24f;
-                CombatEvents.RaiseEnemyAttackActive(gameObject, _cartwheelHit + 1);
+                CombatEvents.RaiseEnemyAttackActive(gameObject, _attackId);
                 CombatEvents.RaiseIrisStateChanged(gameObject, "CartwheelSwing" + (_cartwheelHit + 1));
                 if (HitLaneConnects())
                     CombatEvents.RaiseIrisStateChanged(gameObject, "CartwheelHit" + (_cartwheelHit + 1));
@@ -300,7 +322,7 @@ namespace Game.Bosses
             _ringParried = false;
             _ringTarget = Flat(_player.position) + Vector3.up * 1.1f;
             _firstRingParried = false;
-            CombatEvents.RaiseEnemyAttackActive(gameObject, 1);
+            CombatEvents.RaiseEnemyAttackActive(gameObject, _attackId);
             CombatEvents.RaiseIrisStateChanged(gameObject, "RingThrow");
         }
 
@@ -319,7 +341,18 @@ namespace Game.Bosses
             if (!_ringReturning && !_ringParried && Vector3.Distance(_ring.transform.position, dest) < 0.15f)
             {
                 _ringReturning = true;
+                _returnWarned = true;
+                _returnWarnAt = Time.time;
+                _attackId = CombatEvents.NextAttackId();
+                CurrentTelegraph = TelegraphKind.WhiteParryable;
+                CombatEvents.RaiseEnemyAttackStarted(gameObject, _attackId, CurrentTelegraph);
                 CombatEvents.RaiseIrisStateChanged(gameObject, "RingReturn");
+            }
+            if (_ringReturning && !_ringParried && _returnWarned && Time.time >= _returnWarnAt + 0.35f && Vector3.Distance(_ring.transform.position, _player.position) < 1.1f)
+            {
+                _returnWarned = false;
+                CombatEvents.RaiseEnemyAttackActive(gameObject, _attackId);
+                ResolvePlayerHit(12f, 20f, TelegraphKind.WhiteParryable, true);
             }
             if ((_ringReturning || _ringParried) && Vector3.Distance(_ring.transform.position, dest) < 0.2f)
             {
@@ -338,7 +371,12 @@ namespace Game.Bosses
                 else if (_phase >= 2 && !_firstRingParried)
                 {
                     _firstRingParried = true;
-                    ThrowRing();
+                    _secondRingPending = true;
+                    _secondRingAt = Time.time + 0.80f;
+                    _attackId = CombatEvents.NextAttackId();
+                    CurrentTelegraph = TelegraphKind.WhiteParryable;
+                    CombatEvents.RaiseEnemyAttackStarted(gameObject, _attackId, CurrentTelegraph);
+                    ClearRing();
                     return;
                 }
                 CombatEvents.RaiseIrisStateChanged(gameObject, "RingCatch");

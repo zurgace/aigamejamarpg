@@ -60,6 +60,7 @@ namespace Game.Bosses
         int _spectacleMisses;
         int _attackId;
         int _bladeHit;
+        int _bladeWarned;
         bool _introSeen;
         bool _deathblowApplied;
         bool _pendingTransition;
@@ -285,6 +286,7 @@ namespace Game.Bosses
             _state = State.Attack;
             _stateTimer = 0f;
             _bladeHit = 0;
+            _bladeWarned = 0;
             _hitThisSwing = false;
             _attackId = CombatEvents.NextAttackId();
             bool white = id == "blades" || id == "punch";
@@ -356,10 +358,16 @@ namespace Game.Bosses
         void TickBlades()
         {
             float[] starts = { 0.70f, 1.20f, 1.70f, 2.55f };
+            float[] warns = { 0f, 0.85f, 1.35f, 1.70f };
+            if (_bladeHit < 4 && _bladeHit > 0 && _bladeWarned < _bladeHit && _stateTimer >= warns[_bladeHit])
+            {
+                _bladeWarned = _bladeHit;
+                _attackId = CombatEvents.NextAttackId();
+                CurrentTelegraph = TelegraphKind.WhiteParryable;
+                CombatEvents.RaiseEnemyAttackStarted(gameObject, _attackId, CurrentTelegraph);
+            }
             if (_bladeHit < 4 && _stateTimer >= starts[_bladeHit])
             {
-                _attackId = CombatEvents.NextAttackId();
-                CombatEvents.RaiseEnemyAttackStarted(gameObject, _attackId, TelegraphKind.WhiteParryable);
                 CombatEvents.RaiseEnemyAttackActive(gameObject, _attackId);
                 TryBladeHit();
                 _bladeHit++;

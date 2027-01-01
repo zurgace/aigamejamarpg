@@ -6,6 +6,8 @@ Project files for the AI game jam ARPG.
 
 - [`docs/branch-guideline.md`](docs/branch-guideline.md) — guideline for `main`, the mode branches, and Elf's `the-nose-branch`.
 - [`docs/team-plan.md`](docs/team-plan.md) — team and AI alignment plan (written as a pre-kickoff brainstorm; the full game design doc comes next).
+- [`docs/overview.md`](docs/overview.md) — game overview (one page, current design).
+- [`docs/GDD.md`](docs/GDD.md) — game design doc v0.3.
 
 ## Concept art
 

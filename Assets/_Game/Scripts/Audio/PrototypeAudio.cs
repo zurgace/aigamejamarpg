@@ -454,10 +454,10 @@ namespace Game.Audio
             var boss = target as DuelistBossController;
             if (boss == null || boss.Segment >= 2 || _bank == null)
                 return;
-            // The file is authored from the deathblow press. The 2.667 s transition timer starts after the 0.90 s lock, so start the clip 0.90 s in when that timer starts.
+            // The file and the 2.667 s transition both measure from the deathblow press.
             _pendingStinger = _bank.phaseTransitionStinger;
-            _stingerDelay = 0.90f;
-            _stingerOffset = 0.90f;
+            _stingerDelay = 0f;
+            _stingerOffset = 0f;
         }
 
         void HandleRespawned()

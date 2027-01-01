@@ -391,7 +391,7 @@ namespace Game.Bosses
                 _posture = 0f;
                 _perfectCount = 0;
                 _state = BossState.PhaseTransition;
-                _transitionElapsed = 0f;
+                _transitionElapsed = _sequenceStartUnscaled > 0f ? Time.unscaledTime - _sequenceStartUnscaled : 0f;
                 SetPlayerIntroLock(true);
                 SetTint(girl != null ? girl.paletteAccent : Color.gray);
                 RaisePosture();

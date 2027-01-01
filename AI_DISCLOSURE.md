@@ -3029,3 +3029,36 @@ Prompts and reference lists are saved in prompts/.
 - The gauntlet hands are slightly larger than the opposite gloved hand.
 - In the back view, the katana's attachment to the belt is not clearly visible.
 - In the hair-colour sheet, a few individual hair strands differ slightly between portraits.
+
+## Personality outfit pass, seven boss girls, 2027-01-01
+
+New round after Peter allowed some skin (midriff, bare shoulders, shorts, tasteful cleavage) on clearly adult characters. Hard limits kept: no nudity, nothing explicit, no sheer fabric. Every generation was a cloud GenerateImage call (16:9, 1280x720 JPEG) using the current final sheet as the reference. Nothing ran on Peter's PCs. No files from zurgace/placeholder-mmo were used. Nothing was committed. Cap: 5 passes per girl.
+
+### What was generated
+
+- Rhea outfit pass 1, edit of final/rhea_turnaround_v3_pigtails.png. Prompt: prompts/rhea_outfit_p1.txt. Output: attempts/rhea_outfit_pass1.jpg. Charcoal gym crop top with the orange core emblem, bare midriff, bare arms and shoulders; armored pants, knee pads, boots, big gauntlets and orange pigtails kept. Used as the final.
+- Noa outfit pass 1, edit of final/noa_turnaround_v2.png. Prompt: prompts/noa_outfit_p1.txt. Output: attempts/noa_outfit_pass1.jpg. Cropped forest-green western shirt tied above the navel, bare midriff, short green shorts, bare legs, red bandana; hat, bob, twin holstered revolvers, lasso and boots kept. Used as the final.
+- Iris outfit pass 1, edit of final/iris_turnaround.png. Prompt: prompts/iris_outfit_p1.txt. Output: attempts/iris_outfit_pass1.jpg. Off-shoulder sky-blue crop top, bare shoulders and midriff, short sky-blue shorts. The floating weapons stayed closed oval rings. Not used.
+- Iris outfit pass 2, edit of pass 1. Prompt: prompts/iris_outfit_p2_crescents.txt. Output: attempts/iris_outfit_pass2.jpg. Replaced the rings with crescent boomerangs, two per view, visible in the side view too. Outfit unchanged. Used as the final.
+- Mireille outfit pass 1, edit of final/mireille_turnaround_v2.png. Prompt: prompts/mireille_outfit_p1.txt. Output: attempts/mireille_outfit_pass1.jpg. Off-shoulder plum and rose ballet bodice with bare shoulders and upper arms, rose tail, plum leggings, rapier kept. Back view nape hidden by her long hair. Used as the final.
+- Mireille outfit pass 2, edit of pass 1. Prompt: prompts/mireille_outfit_p2_nape.txt. Output: attempts/mireille_outfit_pass2.jpg. Back view shows the bare nape, but the hair became a bun in the side, back and three-quarter views. Not used.
+- Mireille outfit pass 3, edit of pass 1 with pass 2 as a nape guide. Prompt: prompts/mireille_outfit_p3_nape_swept.txt. Output: attempts/mireille_outfit_pass3.jpg. Back-view hair stayed down over the nape. Not used.
+- Mireille outfit pass 4, edit of pass 1. Prompt: prompts/mireille_outfit_p4_high_ponytail.txt. Output: attempts/mireille_outfit_pass4.jpg. High ponytail in three views, loose hair in the front view, and the ponytail covers the nape in the back view. Not used.
+- Mireille outfit pass 5, edit of pass 1. Prompt: prompts/mireille_outfit_p5_nape_split.txt. Output: attempts/mireille_outfit_pass5.jpg. Back-view hair still covers the nape. Not used.
+- Astra outfit pass 1, edit of final/astra_turnaround_v3.png. Prompt: prompts/astra_outfit_p1.txt. Output: attempts/astra_outfit_pass1.jpg. Navy and gold gown-armor with a gold-framed keyhole cleavage window and a high side slit; astrolabe disc, hair and cold expression kept. Used as the final.
+- Vela outfit pass 1, edit of final/vela_turnaround_v2.png. Prompt: prompts/vela_outfit_p1.txt. Output: attempts/vela_outfit_pass1.jpg. Cropped indigo lab jacket over a white crop top, bare midriff; apron removed; glasses, lantern, drone, hip turret and gravity sphere kept. Used as the final.
+- Lian outfit pass 1, edit of ../turnarounds-2027-01-01/final/glaive_turnaround.png. Prompt: prompts/lian_outfit_p1.txt. Output: attempts/lian_outfit_pass1.jpg. Off-shoulder crimson bodice with bare shoulders under the pauldrons, side slit in the skirt panels; crimson and gold armor and the crescent glaive on her back kept. Used as the final.
+
+### Final sheets
+
+- final/rhea_outfit_v1.png, final/noa_outfit_v1.png, final/iris_outfit_v1.png, final/mireille_outfit_v1.png, final/astra_outfit_v1.png, final/vela_outfit_v1.png, final/lian_outfit_v1.png. All 1280x720 PNG. Earlier finals were kept.
+
+Assembly, not a generation pass: each chosen jpg was saved as PNG, the background was shifted to [233, 233, 233], and the sheet was moved vertically so the lowest figure pixel sits on sole baseline 676. Figures were not cut apart or rescaled.
+
+### Leftover issues
+
+- Mireille: her bare shoulders and upper back show, but the nape of her neck is covered by her long hair in the back view. Four passes to expose it failed or changed her hair.
+- Iris: her arms are bare, so more skin shows than an off-shoulder top alone. The back thruster fins are small.
+- Vela: the lime-trimmed apron is gone, and the white crop top replaces the indigo bodysuit top. Her indigo stays a saturated blue-indigo, not a flat #2F55D4.
+- Astra: no physical lance, as before; the lance is treated as an energy effect.
+- Lian: the three-quarter boots now match the front heeled boots.

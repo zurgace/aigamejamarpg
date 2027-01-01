@@ -112,6 +112,77 @@ Player posture is calculated from GDD percentages. Boss posture uses the same ba
   - **Final or single hit:** enter Recoil for 0.4 s. This counts as the first 0.4 s of recovery; the remaining recovery follows, so total recovery does not change.
   - **Third consecutive perfect parry:** overrides both and causes the stagger in §6.2.
 
+<!-- posture-matrix:start -->
+
+### 4.1 Posture damage matrix — player and Boss #1
+
+Posture starts at **0** and fills toward a break. Values are per hit, for base characters without upgrades, in both Boss #1 phases. **(proposed)** marks new values or behavior. Keep fractional values; do not round. Apply upgrades afterward.
+
+**(a) Player attacks on the boss**
+
+| Player attack | Clean hit → boss posture | Blocked by boss → boss posture | Player posture from either | Boss HP damage if blocked |
+|---|---|---|---|---|
+| Light 1 | 8 | 4 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** |
+| Light 2 | 8 | 4 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** |
+| Light 3 | 12 | 6 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** |
+| Heavy (Rising Cut) | 30 | 15 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** |
+| Aerial light (each of 2) | 6 | 3 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** |
+| Aerial plunge | 25 | 12.5 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** |
+| Dash strike | 10 | 5 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** |
+| Iaido Draw (stretch) | 40 | 20 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** |
+
+**Proposed:** a boss block reduces the player's posture damage to 50% and prevents HP damage. Boss #1's current AI has no blocking state, so this defines blocked hits without changing its existing attack selection. If a boss block is added to her AI, add its animation and audio then. Deathblow removes the current segment and adds 0 posture damage **(proposed)**.
+
+**(a, continued) Player parries on Boss #1, and (b) Boss #1 attacks on the player**
+
+| Boss #1 attack (each hit) | Normal parry → boss | Perfect parry → boss | Boss if guarded or hit lands | Guarded → player | Normal parry → player | Perfect parry → player | Hit lands → player | Avoided → both |
+|---|---|---|---|---|---|---|---|---|
+| Blade combo 1 (phases 1, 2) | 20 **(proposed)** | 30 **(proposed)** | 0 **(proposed)** | 12 | 5 | 0 | 20 | 0 **(proposed)** |
+| Blade combo 2 (phases 1, 2) | 20 **(proposed)** | 30 **(proposed)** | 0 **(proposed)** | 12 | 5 | 0 | 20 | 0 **(proposed)** |
+| Blade combo 3 (phases 1, 2) | 20 **(proposed)** | 30 **(proposed)** | 0 **(proposed)** | 12 | 5 | 0 | 20 | 0 **(proposed)** |
+| Dash charge (red, phases 1, 2) | 0 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** | 35 **(proposed)** | 35 **(proposed)** | 35 **(proposed)** | 35 | 0 **(proposed)** |
+| Low spinning sweep (red, phases 1, 2) | 0 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** | 25 **(proposed)** | 25 **(proposed)** | 25 **(proposed)** | 25 | 0 **(proposed)** |
+| Thrust flurry 1–4 (phase 2) | 12 **(proposed)** | 18 **(proposed)** | 0 **(proposed)** | 7.2 | 3 | 0 | 12 | 0 **(proposed)** |
+| Thrust flurry 5, final thrust (phase 2) | 24 **(proposed)** | 36 **(proposed)** | 0 **(proposed)** | 7.2 | 3 | 0 | 12 | 0 **(proposed)** |
+| Leaping overhead cut (red, phase 2) | 0 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** | 30 **(proposed)** | 30 **(proposed)** | 30 **(proposed)** | 30 | 0 **(proposed)** |
+
+Red attacks cannot be guarded or parried: a parry attempt or guard counts as a full hit, deals full HP damage and the listed posture, and ends guard. The table fills those cells with the actual result. Red attacks deal 0 posture to the boss because they cannot be parried. Avoided means a successful dodge, i-frames, jump or miss.
+
+For other bosses, use the same base multipliers on that attack's posture value: normal parry gives the boss 1.0× and the player 0.25×; perfect parry gives the boss 1.5× and the player 0; guard gives the player 0.60×; a hit gives the player 1.0×. Guarded and landed hits give the boss 0. Exceptions already defined in the GDD remain: Sector 2 overdrive (+20% posture damage taken), and the giant-punch spectacle parry (40 to the boss, 0 to the player **(proposed)**); a failed spectacle parry gives the player 50 and the boss 0 **(proposed)**.
+
+**(c) Regeneration and breaks**
+
+| Rule | Player | Boss #1 |
+|---|---|---|
+| Maximum posture | 100 | 100 in both phases |
+| Regeneration in combat | 15/s | 6/s at current-segment HP ≥90 (30% of 300); 3/s below 90 |
+| Regeneration out of combat | 30/s (×2); out of combat after 4.0 s with no active encounter and no damage or posture dealt or received **(proposed definition)** | Boss fight is always in combat; 6/s or 3/s as above **(proposed)** |
+| Delay before regeneration | 1.5 s after last posture gain | 3.0 s after last posture gain |
+| What restarts the delay | Any posture gain >0; perfect parries and avoided attacks do not restart it **(proposed)** | Any posture gain >0, including a blocked player hit **(proposed clarification)** |
+| Regeneration pauses | Player stagger, pause menu, cutscenes and hit-stop **(proposed)**; guarding alone does not pause regeneration | Broken and ForcedBroken; also stagger, Deathblow, PhaseTransition, Intro, after player death, pause menu and hit-stop **(proposed)** |
+| Posture break threshold and duration | 100 → staggered 1.2 s (72f) | 100 → broken 2.5 s (150f), open to deathblow |
+| Posture during and after break | Hold at 100 and ignore further posture gain during stagger **(proposed hold value)**; reset to 0 when stagger ends | Hold at 100 and ignore further posture gain **(proposed)**; reset to 0 if the break times out or a deathblow advances to the next phase |
+| After the break | +25% damage on the next HP-damaging hit; expires 2.0 s after stagger ends | 1.0 s armor after timeout recovery or after a phase transition; armor ignores posture gain but HP damage still applies **(armor definition proposed)** |
+| Other stagger | 1.2 s posture stagger only; no separate stagger | 3 consecutive perfect parries → 1.5 s (90f) stagger; posture is retained and normal hits add posture; regeneration is paused during stagger and resumes afterward once the 3.0 s delay has elapsed **(proposed)** |
+| Forced break at HP 0 | Player dies at 0 HP; no forced-break state | Set posture to 100 immediately; no timeout, lasts until deathblow; regeneration 0 |
+| Timer clock | Scaled gameplay time | Scaled gameplay time |
+
+**Clean perfect parries to break a fresh Boss #1** (posture meter at 0, no other damage, no armor, no regeneration):
+
+| Sequence | Boss posture progression | Count to reach 100 |
+|---|---|---|
+| Perfect parries on Blade combo hits | 30 → 60 → 90 (1.5 s stagger) → 100 on the next perfect parry | **4 perfect parries** |
+| Perfect parries on Thrust flurry hits 1–4 only | 18 → 36 → 54 (1.5 s stagger) → 72 → 90 → 100 on the sixth | **6 perfect parries** |
+| Perfect parries on Thrust flurry hits 3–5, then a later Blade hit | 18 → 36 → 72 (1.5 s stagger) → 100 on the later Blade hit | **4 perfect parries**; the later parry gives 30 |
+| Normal parries on Blade combo hits, for comparison | 20 → 40 → 60 → 80 → 100 | 5 normal parries |
+| Normal parries on Thrust flurry hits 1–4, for comparison | +12 each; 8 × 12 = 96, then 100 on the ninth | 9 normal parries |
+
+**Trailer timing (calculated, assuming the next attack is scripted as Blade combo):** in Phase 1, perfect-parry the whole first blade combo (0 s, 0.50 s, 1.00 s), then the first hit of the next blade combo after 1.5 s stagger + 0.80 s neutral + 0.60 s startup. That is **4 perfect parries, 3.90 s of gameplay time** from first parry to break. In Phase 2, the first three are at 0 s, 0.45 s and 0.90 s, followed by 1.5 s stagger + 0.50 s neutral + 0.60 s startup = **3.50 s**. Add 0.30 s real time for the three earlier perfect-parry hit-stops if none overlap. The gap before the fourth parry is 2.90 s in Phase 1 and 2.60 s in Phase 2, both under the 3.0 s regeneration delay. Random AI or player positioning can make a normal playthrough longer; script the fourth attack for a trailer.
+
+**Audio and Unity (proposed):** emit `OnBossPostureChanged` with the resulting posture and maximum after every nonzero change. Use distinct sounds for a clean player hit, a blocked player hit, a normal parry, a perfect parry, a player guard, a hit on the player, and a posture break. If the boss blocks, play only the boss-block sound; if an attack is avoided, play no posture-impact sound. Store these values as per-move and per-hit data shared by all Duelist girls.
+
+<!-- posture-matrix:end -->
+
 ## 5. AI behavior (**proposed**)
 
 ### 5.1 Spacing

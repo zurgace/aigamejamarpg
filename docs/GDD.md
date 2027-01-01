@@ -1,9 +1,16 @@
-# [TITLE] — Game Design Document v0.3 (revised draft)
+# [TITLE] — Game Design Document v0.4 (revised draft)
 
-> **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.3 incorporates REX MODE's decision to keep the modular framework and draw bosses randomly each run.
+> **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.4 aligns movement and combat with the player controller spec and records the checked jam minimum.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
+
+## Changelog v0.4 (Jan 1, 2027)
+
+- Resolved all nine controller-spec recommendations: jump physics, parry boundaries, spam penalty, air parry tier, dash cooldown and i-frames, timing clocks, player posture breaks, and shared light/heavy input (§3–§5, §12–§13).
+- Recorded the 15-minute jam minimum from the current official rules and the conflicting 30-minute sources (§11). The design floor remains 30+ minutes and the target remains 45–60 minutes.
+- Added the complete posture damage matrix for the player and Boss #1 (§4.6), identical to the Boss #1 spec, including regeneration, breaks and perfect-parry counts.
+- Updated the AI tools log (§16).
 
 ---
 
@@ -30,7 +37,7 @@ You wake up in a matchmaking lounge at the top of a shattered future-tech megast
 - **Genre:** Third-person action ARPG with parry-focused katana combat and fast traversal.
 - **Tone:** Stylized anime action with a sweet-then-unsettling romance twist. Livestream-safe.
 - **Feel references (mechanics only, nothing copied):** tight deflect combat with posture breaks; stylish air combos; momentum-based platforming across broken structures.
-- **Target playtime:** 45–60 min first run, never under 30 min.
+- **Target playtime (our own target, not a jam rule):** 45–60 min first run, internal floor of 30 min. The jam minimum is 15 min (§11).
 - **Platform:** Windows PC (itch.io), 60 FPS target on Ryzen 7 2700X / RTX 2070.
 
 ---
@@ -58,7 +65,7 @@ NEXT SECTOR ... → FINAL BOSS → RESCUE → MASK-SLIP ENDING
 - Combat: read telegraphs, parry instead of dodging when safe, break posture, deathblow.
 - Progression: decide what to print before the next boss.
 
-**Session structure:** linear sectors connected by traversal lanes. Each sector ends at a boss gate with a printer checkpoint just before it. Death respawns at the last checkpoint (printer or sector start) with scrap kept.
+**Session structure:** linear sectors connected by traversal lanes. Each sector ends at a boss gate with a printer checkpoint just before it. Death respawns at the last checkpoint (printer or sector start) with scrap kept; deaths during a boss fight respawn at the boss gate checkpoint (§4.3).
 
 ---
 
@@ -70,12 +77,14 @@ NEXT SECTOR ... → FINAL BOSS → RESCUE → MASK-SLIP ENDING
 | Camera | Mouse | Right stick |
 | Jump | Space | A / Cross |
 | Dash / Dodge | Left Shift | B / Circle |
-| Light attack | Left mouse | X / Square |
-| Heavy attack | Hold left mouse, or Right mouse | Y / Triangle |
+| Light attack | Left mouse (starts on press) | X / Square |
+| Heavy attack | Right mouse (immediate), or hold left mouse for 0.25 s (queues one heavy) | Y / Triangle |
 | Parry / Guard | Q, or side mouse button | LB / L1 |
 | Deathblow / Interact | E | RB / R1 |
 | Lock-on | Middle mouse | R3 |
 | Printer / Pause | Tab / Esc | View / Menu |
+
+**Shared left-mouse input:** pressing left mouse starts a Light attack immediately. Holding it for 0.25 s queues one Heavy after the current light; releasing before 0.25 s queues nothing. This keeps light attacks responsive while retaining both bindings. Right mouse and Y / Triangle start a Heavy immediately.
 
 Rebinding in settings (target tier).
 
@@ -97,24 +106,25 @@ Rebinding in settings (target tier).
 | Deathblow | Interact near broken enemy | — | — | 0.9 total | Kills squad robots; removes the boss's current health segment | — | Invulnerable during animation; the only way to kill a boss |
 
 - Combo input buffer: **0.20 s**. Attacks can be cancelled into dash or parry after the active frames.
-- Hitstop on hit: 0.04 s (light), 0.07 s (heavy), 0.10 s (parry).
+- Hitstop on hit: 0.04 s (light, including aerial light and dash strike), 0.07 s (heavy, including plunge), 0.10 s (perfect parry). Additional values: 0.06 s (normal parry), 0.03 s (guard), 0.05 s (player takes a hit), 0.12 s (player or enemy posture break), 0.12 s (deathblow impact). All hit-stop durations use unscaled real time, excluding pause. Overlapping hit-stops use the longest remaining duration rather than adding together.
 
 ### 4.2 Parry
 
-Pressing Parry opens a parry window. Holding Parry after the window becomes **Guard**.
+Pressing Parry opens a parry window. Holding Parry after the window becomes **Guard**. Normal and perfect parry windows use **scaled gameplay time**. At exact boundaries, the player gets the better result: exactly 0.10 s is a perfect parry, and exactly 0.20 s is a normal parry. Frame 1 starts at the press.
 
 | Outcome | Timing (from parry press) | Effect on player | Effect on attacker |
 |---|---|---|---|
-| **Perfect parry** | 0–0.10 s (frames 1–6) | No damage, no posture gain. Restores 10 Focus. | Takes **1.5×** the attack's posture damage. Attacker recoils 0.4 s. Bright white-gold spark, sharp ring SFX, 0.10 s hitstop. |
-| **Normal parry** | 0.10–0.20 s (frames 7–12) | No HP damage. Gains **25%** of the attack's posture damage. | Takes **1.0×** posture damage. Small spark. |
-| **Late (guard)** | Holding after 0.20 s | No HP damage from parryable attacks. Gains **60%** of posture damage. Loses Focus slowly while holding. | None |
+| **Perfect parry** | 0 ≤ t ≤ 0.10 s (frames 1–6) | No damage, no posture gain. Restores 10 Focus. | Takes **1.5×** the attack's posture damage. Attacker recoils 0.4 s. Bright white-gold spark, sharp ring SFX, 0.10 s hitstop. |
+| **Normal parry** | 0.10 < t ≤ 0.20 s (frames 7–12) | No HP damage. Gains **25%** of the attack's posture damage. | Takes **1.0×** posture damage. Small spark. |
+| **Late (guard)** | Holding, t > 0.20 s (frames 13+) | No HP damage from parryable attacks. Gains **60%** of posture damage. Loses Focus slowly while holding. | None |
 | **Mistimed / hit** | Not parrying or guarding | Full HP damage + posture damage | — |
 
 Rules:
-- **Parry spam penalty:** each parry press within 0.30 s of the previous press shortens the next parry window by 30%, down to a minimum of 0.08 s. The window recovers after 0.6 s without pressing.
+- **Parry spam penalty:** each parry press within 0.30 s of the previous press, including exactly 0.30 s, shortens **the total parry window opened by that repeated press** by 30%, down to a minimum of **0.08 s**. The perfect window scales proportionally and remains half of the total: total windows go **0.20 → 0.14 → 0.098 → 0.08 s**, with perfect windows of 0.10 → 0.07 → 0.049 → 0.04 s. A press more than 0.30 s but less than 0.60 s after the previous one keeps the existing penalty without adding another. The full window recovers after **0.60 s** without pressing. The same inclusive boundary rule applies to shortened windows. Spam and recovery timers use scaled gameplay time.
 - **Unparryable attacks** show a **red glow** on the attacker 0.5 s before impact. They must be dodged or jumped. Grabs are unparryable.
 - **Projectile parry:** projectiles can be parried; a perfect parry reflects them at the shooter.
-- Parry works in the air (target tier).
+- Parry works in the air (target tier). Disabled in MVP.
+- **Giant-punch exception:** the spectacle parry uses unscaled real time: any fresh Parry press within **0.60 s** succeeds, or **0.90 s** with assist. It overrides the normal window and ignores the spam penalty (§8.3, §13).
 - Facing: parry covers a 140° frontal arc. Attacks from behind cannot be parried.
 
 ### 4.3 Posture and deathblows
@@ -126,8 +136,10 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 | Max posture | 100 | 30–90 by type | Per sector (see §8) |
 | Gain posture from | Being hit, guarding, normal parry | Being hit, being parried, being deflected | Same |
 | Recovery | 15/s after 1.5 s without gaining posture; ×2 while not in combat | 8/s after 2 s | 6/s after 3 s; ×0.5 while current segment HP is below 30%; no recovery while broken |
-| Break result | **Staggered** 1.2 s, cannot act; next hit deals +25% damage | **Broken** 3.0 s, open to deathblow | **Broken**, open to deathblow (see below) |
-| After break | Posture resets to 0 | — | See below |
+| Break result | **Staggered** 1.2 s, cannot act; next hit that deals HP damage gets +25% damage | **Broken** 3.0 s, open to deathblow | **Broken**, open to deathblow (see below) |
+| After break | Posture resets to 0 at the end of the 1.2 s stagger | — | See below |
+
+**Player posture break:** the hit that causes the break deals its own HP damage normally (0 if guarded or parried). The +25% applies to the following hit that deals HP damage and is consumed by that hit. A perfect or normal parry does not consume it. If unused, vulnerability expires **2.0 s after the stagger ends**. During stagger, ignore further posture gain and clear buffered actions. At the end of the 1.2 s stagger, posture resets to **0**. These timers use scaled gameplay time.
 
 **Boss health:** each boss phase has one health segment with its own HP. Sector 1 and 2 bosses have 2 segments; Sector 3 and the final boss have 3. Values come from the sector slot, so every girl fighting in that slot uses the same numbers.
 
@@ -156,11 +168,14 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 
 | Key | Value |
 |---|---|
-| `parry_perfect_window` | 0.10 s |
-| `parry_normal_window_end` | 0.20 s |
-| `parry_spam_window` | 0.30 s |
-| `parry_spam_shrink` | 0.30 per repeat |
-| `parry_min_window` | 0.08 s |
+| `parry_perfect_window` | 0.10 s (scaled); 0 ≤ elapsed ≤ this value is perfect |
+| `parry_normal_window_end` | 0.20 s (scaled); after perfect window and up to and including this value is normal; after it, guard if held |
+| `parry_spam_window` | 0.30 s (scaled, inclusive), compared with the previous press |
+| `parry_spam_shrink` | 0.30 per repeat; applies to the total window opened by the repeated press; perfect remains half of total |
+| `parry_min_window` | 0.08 s total (perfect 0.04 s) |
+| `parry_spam_recovery` | 0.60 s (scaled) without pressing; full window restored |
+| `air_parry_tier` | Target; disabled in MVP |
+| `heavy_hold_threshold` | 0.25 s; left mouse press starts Light, holding queues one Heavy; right mouse / Y starts Heavy immediately |
 | `parry_arc_degrees` | 140 |
 | `perfect_parry_posture_mult` | 1.5 |
 | `normal_parry_player_posture_frac` | 0.25 |
@@ -169,7 +184,9 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 | `player_posture_max` | 100 |
 | `player_posture_recover_per_s` | 15 |
 | `player_posture_recover_delay` | 1.5 s |
-| `player_stagger_time` | 1.2 s |
+| `player_stagger_time` | 1.2 s (scaled); posture resets to 0 at the end; posture gain ignored during stagger |
+| `player_break_damage_mult` | 1.25 (+25%); consumed by the next hit that deals HP damage; parries do not consume it |
+| `player_break_vulnerability_after_stagger` | 2.0 s (scaled) after stagger ends |
 | `robot_broken_time` | 3.0 s |
 | `boss_broken_time` | 2.5 s (posture break only) |
 | `boss_forced_broken_time` | No timeout; lasts until deathblow |
@@ -191,9 +208,87 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 | `spectacle_assist_window` | 0.90 s (real time), after 2 consecutive misses |
 | `combo_buffer` | 0.20 s |
 | `spectacle_slowmo_scale` | 0.20 |
-| `spectacle_prompt_window` | 0.60 s (real time) |
+| `spectacle_prompt_window` | 0.60 s (unscaled real time); fresh press succeeds, overrides normal parry and ignores spam penalty |
+| `parry_clock` | Normal and perfect parries: scaled (`Time.time`, `Time.deltaTime`) |
+| `spectacle_clock` | Giant-punch spectacle parry: unscaled real time |
+| `hitstop_clock` | Unscaled real time, excluding pause; hit-stop sets `Time.timeScale = 0` |
+| `hitstop_light` / `hitstop_heavy` | 0.04 s / 0.07 s |
+| `hitstop_perfect_parry` / `hitstop_normal_parry` | 0.10 s / 0.06 s |
+| `hitstop_guard` / `hitstop_player_hurt` | 0.03 s / 0.05 s |
+| `hitstop_posture_break` / `hitstop_deathblow` | 0.12 s / 0.12 s |
 
 All combat values live in one Unity **ScriptableObject**, `CombatTuning` (e.g. `Assets/Data/CombatTuning.asset`), so they can be tuned in the Inspector without code changes. Per-sector boss HP and posture live in `SectorData` ScriptableObjects.
+
+<!-- posture-matrix:start -->
+
+### 4.6 Posture damage matrix — player and Boss #1
+
+Posture starts at **0** and fills toward a break. Values are per hit, for base characters without upgrades, in both Boss #1 phases. **(proposed)** marks new values or behavior. Keep fractional values; do not round. Apply upgrades afterward.
+
+**(a) Player attacks on the boss**
+
+| Player attack | Clean hit → boss posture | Blocked by boss → boss posture | Player posture from either | Boss HP damage if blocked |
+|---|---|---|---|---|
+| Light 1 | 8 | 4 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** |
+| Light 2 | 8 | 4 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** |
+| Light 3 | 12 | 6 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** |
+| Heavy (Rising Cut) | 30 | 15 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** |
+| Aerial light (each of 2) | 6 | 3 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** |
+| Aerial plunge | 25 | 12.5 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** |
+| Dash strike | 10 | 5 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** |
+| Iaido Draw (stretch) | 40 | 20 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** |
+
+**Proposed:** a boss block reduces the player's posture damage to 50% and prevents HP damage. Boss #1's current AI has no blocking state, so this defines blocked hits without changing its existing attack selection. If a boss block is added to her AI, add its animation and audio then. Deathblow removes the current segment and adds 0 posture damage **(proposed)**.
+
+**(a, continued) Player parries on Boss #1, and (b) Boss #1 attacks on the player**
+
+| Boss #1 attack (each hit) | Normal parry → boss | Perfect parry → boss | Boss if guarded or hit lands | Guarded → player | Normal parry → player | Perfect parry → player | Hit lands → player | Avoided → both |
+|---|---|---|---|---|---|---|---|---|
+| Blade combo 1 (phases 1, 2) | 20 **(proposed)** | 30 **(proposed)** | 0 **(proposed)** | 12 | 5 | 0 | 20 | 0 **(proposed)** |
+| Blade combo 2 (phases 1, 2) | 20 **(proposed)** | 30 **(proposed)** | 0 **(proposed)** | 12 | 5 | 0 | 20 | 0 **(proposed)** |
+| Blade combo 3 (phases 1, 2) | 20 **(proposed)** | 30 **(proposed)** | 0 **(proposed)** | 12 | 5 | 0 | 20 | 0 **(proposed)** |
+| Dash charge (red, phases 1, 2) | 0 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** | 35 **(proposed)** | 35 **(proposed)** | 35 **(proposed)** | 35 | 0 **(proposed)** |
+| Low spinning sweep (red, phases 1, 2) | 0 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** | 25 **(proposed)** | 25 **(proposed)** | 25 **(proposed)** | 25 | 0 **(proposed)** |
+| Thrust flurry 1–4 (phase 2) | 12 **(proposed)** | 18 **(proposed)** | 0 **(proposed)** | 7.2 | 3 | 0 | 12 | 0 **(proposed)** |
+| Thrust flurry 5, final thrust (phase 2) | 24 **(proposed)** | 36 **(proposed)** | 0 **(proposed)** | 7.2 | 3 | 0 | 12 | 0 **(proposed)** |
+| Leaping overhead cut (red, phase 2) | 0 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** | 30 **(proposed)** | 30 **(proposed)** | 30 **(proposed)** | 30 | 0 **(proposed)** |
+
+Red attacks cannot be guarded or parried: a parry attempt or guard counts as a full hit, deals full HP damage and the listed posture, and ends guard. The table fills those cells with the actual result. Red attacks deal 0 posture to the boss because they cannot be parried. Avoided means a successful dodge, i-frames, jump or miss.
+
+For other bosses, use the same base multipliers on that attack's posture value: normal parry gives the boss 1.0× and the player 0.25×; perfect parry gives the boss 1.5× and the player 0; guard gives the player 0.60×; a hit gives the player 1.0×. Guarded and landed hits give the boss 0. Exceptions already defined in the GDD remain: Sector 2 overdrive (+20% posture damage taken), and the giant-punch spectacle parry (40 to the boss, 0 to the player **(proposed)**); a failed spectacle parry gives the player 50 and the boss 0 **(proposed)**.
+
+**(c) Regeneration and breaks**
+
+| Rule | Player | Boss #1 |
+|---|---|---|
+| Maximum posture | 100 | 100 in both phases |
+| Regeneration in combat | 15/s | 6/s at current-segment HP ≥90 (30% of 300); 3/s below 90 |
+| Regeneration out of combat | 30/s (×2); out of combat after 4.0 s with no active encounter and no damage or posture dealt or received **(proposed definition)** | Boss fight is always in combat; 6/s or 3/s as above **(proposed)** |
+| Delay before regeneration | 1.5 s after last posture gain | 3.0 s after last posture gain |
+| What restarts the delay | Any posture gain >0; perfect parries and avoided attacks do not restart it **(proposed)** | Any posture gain >0, including a blocked player hit **(proposed clarification)** |
+| Regeneration pauses | Player stagger, pause menu, cutscenes and hit-stop **(proposed)**; guarding alone does not pause regeneration | Broken and ForcedBroken; also stagger, Deathblow, PhaseTransition, Intro, after player death, pause menu and hit-stop **(proposed)** |
+| Posture break threshold and duration | 100 → staggered 1.2 s (72f) | 100 → broken 2.5 s (150f), open to deathblow |
+| Posture during and after break | Hold at 100 and ignore further posture gain during stagger **(proposed hold value)**; reset to 0 when stagger ends | Hold at 100 and ignore further posture gain **(proposed)**; reset to 0 if the break times out or a deathblow advances to the next phase |
+| After the break | +25% damage on the next HP-damaging hit; expires 2.0 s after stagger ends | 1.0 s armor after timeout recovery or after a phase transition; armor ignores posture gain but HP damage still applies **(armor definition proposed)** |
+| Other stagger | 1.2 s posture stagger only; no separate stagger | 3 consecutive perfect parries → 1.5 s (90f) stagger; posture is retained and normal hits add posture; regeneration is paused during stagger and resumes afterward once the 3.0 s delay has elapsed **(proposed)** |
+| Forced break at HP 0 | Player dies at 0 HP; no forced-break state | Set posture to 100 immediately; no timeout, lasts until deathblow; regeneration 0 |
+| Timer clock | Scaled gameplay time | Scaled gameplay time |
+
+**Clean perfect parries to break a fresh Boss #1** (posture meter at 0, no other damage, no armor, no regeneration):
+
+| Sequence | Boss posture progression | Count to reach 100 |
+|---|---|---|
+| Perfect parries on Blade combo hits | 30 → 60 → 90 (1.5 s stagger) → 100 on the next perfect parry | **4 perfect parries** |
+| Perfect parries on Thrust flurry hits 1–4 only | 18 → 36 → 54 (1.5 s stagger) → 72 → 90 → 100 on the sixth | **6 perfect parries** |
+| Perfect parries on Thrust flurry hits 3–5, then a later Blade hit | 18 → 36 → 72 (1.5 s stagger) → 100 on the later Blade hit | **4 perfect parries**; the later parry gives 30 |
+| Normal parries on Blade combo hits, for comparison | 20 → 40 → 60 → 80 → 100 | 5 normal parries |
+| Normal parries on Thrust flurry hits 1–4, for comparison | +12 each; 8 × 12 = 96, then 100 on the ninth | 9 normal parries |
+
+**Trailer timing (calculated, assuming the next attack is scripted as Blade combo):** in Phase 1, perfect-parry the whole first blade combo (0 s, 0.50 s, 1.00 s), then the first hit of the next blade combo after 1.5 s stagger + 0.80 s neutral + 0.60 s startup. That is **4 perfect parries, 3.90 s of gameplay time** from first parry to break. In Phase 2, the first three are at 0 s, 0.45 s and 0.90 s, followed by 1.5 s stagger + 0.50 s neutral + 0.60 s startup = **3.50 s**. Add 0.30 s real time for the three earlier perfect-parry hit-stops if none overlap. The gap before the fourth parry is 2.90 s in Phase 1 and 2.60 s in Phase 2, both under the 3.0 s regeneration delay. Random AI or player positioning can make a normal playthrough longer; script the fourth attack for a trailer.
+
+**Audio and Unity (proposed):** emit `OnBossPostureChanged` with the resulting posture and maximum after every nonzero change. Use distinct sounds for a clean player hit, a blocked player hit, a normal parry, a perfect parry, a player guard, a hit on the player, and a posture break. If the boss blocks, play only the boss-block sound; if an attack is avoided, play no posture-impact sound. Store these values as per-move and per-hit data shared by all Duelist girls.
+
+<!-- posture-matrix:end -->
 
 ---
 
@@ -205,11 +300,11 @@ Target feel: fast, momentum-friendly, forgiving landings, readable arcs. Referen
 |---|---|---|---|
 | Run | Move | Max speed 8.0 m/s; accel 40 m/s²; decel 50 m/s²; turn rate high | Slight camera FOV increase with speed (70 → 78) |
 | Sprint (optional) | Hold dash | 10.5 m/s | Cut if dash covers the need |
-| Jump | Jump | Height 2.2 m; time to apex 0.38 s; gravity up 30 m/s², down 45 m/s² | Variable height: releasing early cuts upward velocity by 50% |
+| Jump | Jump | Height 2.2 m; time to apex 0.38 s; derived launch velocity 2 × 2.2 / 0.38 = **11.579 m/s**; derived gravity up 2 × 2.2 / 0.38² = **30.47 m/s²** (30.471 m/s²); gravity down 45 m/s² | Calculate rising physics from height and apex time rather than using a rounded constant. Variable height: releasing early cuts upward velocity by 50% |
 | Double jump | Jump in air | 85% of first jump height | Target tier; MVP can ship single jump + air dash |
 | Coyote time | — | 0.12 s | |
 | Jump buffer | — | 0.12 s | |
-| Dash / dodge | Dash | Distance 5.0 m in 0.18 s; cooldown 0.45 s; i-frames 0.05–0.22 s | Ground and air. Air dash once per airtime, refreshed on wall-run or landing |
+| Dash / dodge | Dash | Distance 5.0 m in 0.18 s (27.78 m/s); cooldown 0.45 s, starting **at dash start** and shared by ground and air dash; i-frames 0.05–0.22 s after dash start | Ground and air. 0.27 s of cooldown remains when dash movement ends at 0.18 s. i-frames last 0.17 s, including **0.04 s after movement ends** (0.18–0.22 s), and retain their original end time if the dash is cancelled or hits a wall. Air dash once per airtime, refreshed on wall-run or landing |
 | Air dash charges | — | 1 (2 with "Twin Thrusters" upgrade) | |
 | Wall-run | Move into wall while airborne | Up to 1.6 s; speed 8.5 m/s; slight downward drift | Wall jump off: 6 m/s away + jump height |
 | Grind rail | Land on rail | 11 m/s; jump off allowed | Rails marked with glowing strips |
@@ -526,7 +621,7 @@ General boss rules:
 - HP, posture, phase count and gear belong to the **sector slot**. The girl determines appearance, weapon, VFX tint and banter.
 - Every boss has at least one clearly telegraphed **parry opportunity** per combo string, and at least one **red-glow unparryable** attack to force dodges. Telegraphs are always **white (parryable)** or **red (unparryable)**; personal colors never replace them.
 - Phase transitions happen after a deathblow removes a non-final segment: short invulnerable animation + the girl's phase-change line.
-- Checkpoints at the printer just before each boss gate.
+- Checkpoints at the printer just before each boss gate, and at the boss gate itself for boss retries.
 - Defeat: stylized shutdown (sparks, lights dimming, kneeling), no gore. Drop **boss gear** + scrap.
 - Arenas are wide and open, with clear space for dashes. Weapons within an archetype share the same hitbox dimensions.
 
@@ -546,7 +641,7 @@ General boss rules:
 | Leaping overhead cut | 2 | Jumps high, shadow under landing point | Dodge away | 22 | 30 |
 
 - **Phase 2:** adds thrust flurry and leaping overhead cut; attacks chain slightly faster, personal VFX intensify.
-- **Parry payoff:** 3 perfect parries in a row stagger her for 1.5 s (free hits).
+- **Parry payoff:** 3 perfect parries in a row stagger her for 1.5 s (free hits). See §4.6 for every posture value.
 - **Gear drop:** **Sector 1 mobility core** → blueprint: **Twin Thrusters** (+1 air dash charge).
 
 ### 8.2 Sector 2 — Brawler (Foundry Stacks)
@@ -591,10 +686,10 @@ General boss rules:
 1. Telegraph: 1.2 s wind-up, audio rumble, fist glow in the girl's color with a white parry flash at the end.
 2. When the fist starts moving toward the player, time drops to **0.20×** for up to **0.60 s real time** (≈0.12 s game time). Music muffles. Cinemachine blends to a low side angle that frames the hero, the katana and the incoming fist.
 3. A **parry prompt** appears on the unscaled UI. Use the normal parry input.
-4. A fresh parry press during slow-mo = **spectacle parry**: huge white-gold spark burst, shockwave ring, camera kick, the fist is knocked aside, the boss staggers and takes **40 posture damage**. Slow-mo ends with a short 0.15 s real-time ramp back to normal speed. If this fills her posture, she breaks normally (§4.3).
+4. A fresh parry press anywhere during the **0.60 s unscaled real-time** prompt = **spectacle parry** (overrides the normal parry window and ignores the spam penalty): huge white-gold spark burst, shockwave ring, camera kick, the fist is knocked aside, the boss staggers and takes **40 posture damage**. Slow-mo ends with a short 0.15 s real-time ramp back to normal speed. If this fills her posture, she breaks normally (§4.3).
 5. No parry = full hit (35 damage, 50 posture) and knockback; slow-mo ends.
 6. If the boss reaches 0 HP during the wind-up, cancel the giant punch and enter the forced break immediately. The giant punch never replaces or triggers the final kill by itself. Every Sector 3 fight still ends with the player's deathblow.
-7. Assist option (settings): if the player misses the spectacle parry twice in a row, slow-mo lasts 0.9 s real time.
+7. Assist option (settings): if the player misses the spectacle parry twice in a row, slow-mo and the prompt last **0.90 s unscaled real time**.
 8. On player death, scene change or interruption, restore normal time scale and gameplay camera.
 
 - **Gear drop:** **Titan Core fragment** → blueprint: **Titan Knuckle Servo** (heavy attacks deal +50% posture damage).
@@ -730,6 +825,17 @@ Target range after playtest tuning: **48–56 min**. If early playtests run long
 
 **MVP route (2 sector bosses + final):** skip Sector 2 (−12 min), leaving 41.5 min. Add **one extra squad** each to the Crown Spire, the Skybridge and the final approach, built from existing Strikers and Gunners, for about **+4.5 min**. MVP first run ≈ **46 min**. A fast MVP run is the tighter case: the target fast run (~34.5 min) loses about 6 min with Sector 2 and gains about 3 min from the extra squads, giving ≈ **31–32 min**. Playtest the MVP route early; if it runs under 30 min, lengthen the two remaining sectors before shipping.
 
+**Jam requirement (quoted, checked Jan 1, 2027):**
+- Official [FAQ](https://joinaigamejam.com/#/faq): "Provide at least 15 minutes of gameplay with a clear start and finish."
+- Official [rules](https://joinaigamejam.com/#/rules): "The game must offer at least 15 minutes of gameplay."
+- Older sources (the pre-kickoff team plan and cached search results) say 30 minutes. They are superseded by the current official site. Recheck before submitting.
+- **Trailer (official FAQ):** "A YouTube or Vimeo trailer can run up to 60 seconds and must include at least 30 seconds of unedited gameplay across one or more clips." Also: "Keep the entire YouTube or Vimeo trailer, including titles and credits, at 60 seconds or less."
+- **Deadline (official site):** "Submit the finished game, trailer and cover image by 11:59 PM CT." (Jan 28); the FAQ says to submit "by January 28 at 11:59 PM Central."
+
+**Our own targets (internal, not jam rules):** a design floor of **30+ minutes** and a target of **45–60 minutes** on a first run.
+
+**MVP margin:** a fast MVP run of ≈ **31–32 min** is about **16–17 min above the 15-minute jam minimum**, but only **1–2 min above our 30-minute design floor**.
+
 **Clear beginning and ending:** begins at title → pick; ends on the mask slip → credits → results screen showing the run seed → title (with "play again" for a new random lineup, with the same or another girl).
 
 ---
@@ -750,6 +856,7 @@ Target range after playtest tuning: **48–56 min**. If early playtests run long
 ### Target (jam ship goal)
 - Everything in MVP, plus:
 - Double jump, wall-run, grind rails.
+- Aerial parry (disabled in MVP).
 - 4 robot types (add Lancer, Bulwark) + Captain elite.
 - **3rd sector slot:** Foundry Stacks and the Brawler archetype (Rhea, Noa), making **all 8 girls fightable**. Full Heptarch Engine.
 - Full upgrade list marked Target; all 32 personal banter lines and final-engine operator holograms.
@@ -759,7 +866,7 @@ Target range after playtest tuning: **48–56 min**. If early playtests run long
 ### Stretch
 - Optional Sector 4; optional public seed entry for streamers; allow girls to use additional archetypes.
 - Lian's mechanical horse as a Sector 1 entrance for Lian only (confirmed: her fight stays on foot).
-- R-5 Drone; Iaido Draw; slide; aerial parry; boss rush / replay mode; hair-color toggle polish; difficulty assist options; unique signature move per girl.
+- R-5 Drone; Iaido Draw; slide; boss rush / replay mode; hair-color toggle polish; difficulty assist options; unique signature move per girl.
 
 ---
 
@@ -780,10 +887,13 @@ Target range after playtest tuning: **48–56 min**. If early playtests run long
 - **Giant punch (Timeline + Cinemachine):** use one reusable set-piece controller. Bind the current girl, her fist target and the hero at runtime.
   1. The boss state machine starts the 1.2 s wind-up through the Animator.
   2. An **approach Timeline** on a PlayableDirector drives the Cinemachine track to the punch camera and fires signals for VFX and the start of slow-mo.
-  3. At the slow-mo signal, set `Time.timeScale = 0.20` and show the prompt. The controller waits in unscaled time for a parry press or the end of the 0.60 s window, then stops the approach Timeline.
+  3. At the slow-mo signal, set `Time.timeScale = 0.20` and show the prompt. The controller waits in unscaled time for a parry press or the end of the 0.60 s window (0.90 s with assist), then stops the approach Timeline.
   4. Play a short **success** or **failure** Timeline for the impact, sparks and camera impulse, then blend back to the gameplay Cinemachine camera.
   5. Keep the camera PlayableDirectors on **Unscaled Game Time** so camera shots last the intended real-time duration, and pause them explicitly with the pause menu. Keep character Animators on normal scaled time during the approach so the fist visibly slows down; align the fist with an aim target on the hero. For the short success and failure shots, trigger the matching Animator states after restoring time scale.
-- **Time control:** use one `TimeController` for slow-mo, hitstop, transitions and pause, so overlapping effects never leave `Time.timeScale` stuck. It sets `Time.timeScale` and adjusts `Time.fixedDeltaTime` proportionally to the base fixed timestep when time is slowed (leave physics unchanged while paused). Ramps and prompt timers use `Time.unscaledTime` / `Time.unscaledDeltaTime`. Restore time to 1 and reset the fixed timestep on death, scene unload, interruption and when the encounter ends.
+- **Time control:** use one `TimeController` for slow-mo, hitstop, transitions and pause, so overlapping effects never leave `Time.timeScale` stuck. It sets `Time.timeScale` and adjusts `Time.fixedDeltaTime` proportionally to the base fixed timestep when time is slowed (leave physics unchanged while paused). Ramps and giant-punch prompt timers use unscaled time.
+  - **Scaled gameplay time** (`Time.time`, `Time.deltaTime`): normal and perfect parry windows, parry spam and recovery, movement, dash i-frames, cooldowns, attacks, posture and deathblow windows. If a parry starts before slow-mo or continues through the return ramp, keep accumulating scaled time without restarting or resizing the window.
+  - **Unscaled real time:** giant-punch spectacle parry (0.60 s, or 0.90 s with assist), hit-stop, and the 0.15 s ramp back from slow-mo. Hit-stop sets global `Time.timeScale = 0` and freezes scaled gameplay clocks.
+  - Use a pause-aware real clock for spectacle timing and hit-stop: `RealClock += paused ? 0 : Time.unscaledDeltaTime`. Pause freezes both clocks. Freeze the spectacle countdown during hit-stop and resume it afterward. Priority: pause → hit-stop → slow-mo → normal. Restore time to 1 and reset the fixed timestep on death, scene unload, interruption and when the encounter ends.
 - **Unscaled UI:** the parry prompt, deathblow prompt, subtitles and menus must remain responsive during slow-mo. Set UI Animators to **Unscaled Time**, run UI countdowns and fades with unscaled time, and use the pause state to pause unscaled cinematics explicitly. Muffle music through an Audio Mixer snapshot.
 - **Cutscenes:** kidnapping, boss intros, growth transition, deathblows and the ending use Timeline with Cinemachine. The kidnapping and ending are single reusable Timelines whose bindings are assigned from the saved lineup before playing.
 - **Story state:** a runtime run-state object saved to JSON holds the `RunLineup` (seed, roster version, picked girl, sector bosses, final operators, forced flag), `claimed_gear`, `scrap` and `upgrades`.
@@ -832,5 +942,8 @@ Target range after playtest tuning: **48–56 min**. If early playtests run long
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.1 first draft, based on the repo, Peter's pre-kickoff team plan and pre-kickoff planning notes | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.2 revision: Unity URP implementation, modular boss structure drawing bosses from the seven unpicked girls, and deathblow-only boss kills | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.3 revision: seeded random boss selection, seed display and debug override, data-driven final-boss banter and portraits, and updated QA plan | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | Player controller tuning spec (source of the v0.4 tuning decisions) and Boss #1 Duelist spec; alignment of the Boss #1 retry and combat rules with GDD v0.4 | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.4 revision: resolved nine controller tuning inconsistencies, updated tuning tables, checked jam playtime rules against repository documents and the public jam site, and added the changelog | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.4 and Boss #1 posture damage matrix, including proposed blocked-hit values and trailer timing calculations | Jan 1, 2027 (America/Detroit) |
 
 Add these entries to `AI_DISCLOSURE.md` when the doc is committed.

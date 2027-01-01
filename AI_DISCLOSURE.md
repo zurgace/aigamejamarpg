@@ -3617,7 +3617,7 @@ Committed placeholder files: concept-art/placeholders/2027-01-01/turnarounds/miy
 
 # AI disclosure entry: Lian outfit and plug-suit placeholder pair (2027-01-01)
 
-Placeholder 3D pair for Lian (Sector 1 Boss #1). Elf (TheNoseKnows) owns the final boss art, so these models are placeholders. Committed as a placeholder. Elf owns the final art.
+Placeholder 3D pair for Lian (Sector 1 Boss #1). Elf (TheNoseKnows) owns the final boss art, so these models are placeholders. Committed in `f3568bc`, with material remaps in `9f1641c`. Elf owns the final art.
 
 ## Tools and date
 - Date: 2027-01-01 (America/Detroit, ET).

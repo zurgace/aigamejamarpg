@@ -3806,3 +3806,11 @@ Ajian Motion BVH files are MIT, Copyright (c) 2026 Ajian Motion contributors. Th
 - Tools: Blender 4.3.2 (headless, box), retarget.py, retime_loop.py, motion_paths.py. Key poses were posed on the real Lian rig in Blender.
 - Sources: Quaternius Universal Animation Library (CC0 1.0); Ajian Motion move/side.bvh (MIT, notice in docs/animation/licenses/AJIAN_MIT_LICENSE.txt).
 - Credits used: none. No Tripo or Meshy generation.
+
+# AI disclosure entry: story and lore (2027-01-01)
+
+- Assets: `docs/lore.md` and the matching message in `bot-channel/inbox.md`.
+- Tool: Claude Code (Claude Opus 5.6).
+- Human input: Elf (The Nose Knows) came up with the premise, timeline, Great Houses, purity rule, kidnapping, treaty and eight-world plan.
+- AI use: Claude Code suggested the 2167 date, the ending twist, the links to existing game systems, the jam and full-game split and the Miyako change, and wrote the text.
+- No images, audio or 3D models were generated.

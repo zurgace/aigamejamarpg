@@ -30,8 +30,19 @@ namespace Game.Player
 
         void Build()
         {
-            if (_hair != null)
+            if (_hair != null || LeftPalm != null)
                 return;
+
+            if (ProtagonistVisual.TryAttach(gameObject))
+            {
+                var visual = GetComponent<ProtagonistVisual>();
+                var handAnchor = new GameObject("LeftPalm");
+                handAnchor.transform.SetParent(visual.LeftHand, false);
+                handAnchor.transform.localPosition = new Vector3(0f, 0f, 0.08f);
+                LeftPalm = handAnchor.transform;
+                // TODO: hair is not a separate mesh or material on protagonist_rigged.fbx, so the hair picker cannot tint it yet.
+                return;
+            }
 
             var hair = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             hair.name = "Hair";
@@ -73,7 +84,7 @@ namespace Game.Player
 
         public void ApplyHair()
         {
-            if (_hair == null)
+            if (_hair == null && LeftPalm == null)
                 Build();
             if (_hair != null)
             {

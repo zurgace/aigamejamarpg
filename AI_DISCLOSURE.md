@@ -3205,3 +3205,46 @@ Total for this revision: 4 of 4 passes.
 - In the side view, the astral forearm still crosses and partly hides the junction between the hilt and scabbard, and that hand remains below the hilt.
 - The katana's angle and apparent length still vary slightly between views.
 - In the front, back and three-quarter views, the left elbow is bent so the hand can hover beside the hilt, which departs from a straight A-pose.
+
+# AI disclosure entry: Protagonist placeholder 3D model (2027-01-01)
+
+Placeholder faceless protagonist for the Asmongold AI Game Jam 2027 entry (Unity 6000.7.1f1 URP). Not committed to the repo.
+
+## Tools and date
+- Date: 2027-01-01 (America/Detroit, ET).
+- Tripo (cloud, via the Tripo MCP connector):
+  - tripo_multiview_to_model: HD v3.5-20261108, front + left + back views, texture on, PBR on, standard (2K) texture
+  - tripo_smart_low_poly_model: P-v3.0-20260909, triangles, face_limit 20000, bake on
+  - tripo_rig_model: biped, spec unity
+  - tripo_retarget_model: preset:biped:standing_relax (idle test)
+  - tripo_export_model: GLB and FBX
+- Blender 4.3.2 and Python/Pillow on the agent box: splitting the sheet, separating the katana, moving the cuff, repainting the forearm, assigning the astral material, scaling, rendering previews. gltf-transform (Node) only to inspect GLBs.
+- No Meshy generation. Nothing ran on Peter's PCs. Nothing committed or sent.
+
+## Source
+- Generated from protagonist_turnaround_v2.png (repo copy on claude-mode matches the local copy, sha256 16f468b1...).
+- Fidelity checked against protagonist_turnaround_v3.png (local, ), which arrived after generation. Not regenerated.
+- Crops: source/protagonist_front.png, protagonist_left.png, protagonist_back.png, protagonist_three_quarter.png (1024x1024).
+
+## Task ids
+- Multiview: task 01a2d1e8-24aa-7d53-96a4-4158d2c5e673, model 01a2d1e9-0eec-77ad-9a21-c38be77c634b
+- Smart low poly: task 01a2d1eb-33c7-78b7-922c-fd3ee3063fcf, model 01a2d1eb-dc0b-76f8-a8b9-8ca637a467d1
+- Rig: task 01a2d1ec-cc82-7b9b-888f-f4b13cb6d757, model 01a2d1ee-1186-7b76-a88a-437cbf4dd9d8
+- Retarget idle: task 01a2d1ee-53a2-7242-805d-f16a12b94c34
+
+## Credits
+- The Tripo connector exposes no balance or per-task cost. Published Tripo Studio reference prices: HD Model H3.5 30, smart retopology (triangle) 35, rigging 20 per model. Retarget price is not listed there.
+- Meshy balance: 26 before and after (unused).
+
+## Cleanup done in Blender
+- Katana separated into its own mesh object "Katana" (it was already disconnected shells; nothing fused). Weighted 100% to Hips. 999 tris.
+- Tech cuff (separate shell) moved along the forearm from below the elbow to the wrist, per GDD v0.6.0.
+- Forearm between the old cuff position and the wrist repainted in the sleeve colour, keeping its shading, so the astral look starts at the wrist.
+- Astral left hand and fingers given a separate material "AstralHand_Emissive": emission #00F0FF multiplied by the base colour so the constellation lines stay visible.
+- Scaled to 1.75 m tall, feet at z=0.
+- Removed Tripo's helper Icosphere.
+
+## Output
+- 18,615 triangles total (body 17,616 + katana 999), 11,391 vertices (FBX).
+- Textures 2048x2048: base colour, normal, metallic-roughness.
+- Rig: 67 bones, Unity-style names (Hips, Spine, Chest, UpperChest, Neck, Head, shoulders, arms, all finger bones, legs, feet, toes). Not yet opened in Unity.

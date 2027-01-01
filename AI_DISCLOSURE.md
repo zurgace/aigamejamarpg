@@ -4474,3 +4474,10 @@ Jan 1, 2027 (America/New_York): retopologized deforming zones of the existing Li
 - AI use: Claude Code suggested the 2167 date, the ending twist, the links to existing game systems, the jam and full-game split and the Miyako change, and wrote the text.
 - No images, audio or 3D models were generated.
 
+# AI disclosure entry: lore update and boss art answers (2027-01-01)
+
+- Assets: `docs/lore.md` (update), `docs/boss-art-answers.md` and its `README.md` link.
+- Tool: Claude Code (Claude Opus 5.6).
+- Human input: Elf (The Nose Knows) reviewed Claude Code's suggestions in chat and approved writing them up. Elf then chose to keep nine Houses and make Miyako the bodyguard instead of a boss.
+- AI use: Claude Code compared the lore with the GDD, reviewed the placeholder art, suggested the changes and wrote the text, including how Miyako fits the treaty, death screen lines, robot explanations and House crests.
+- No images, audio or 3D models were generated.

@@ -7,7 +7,7 @@
 
 ## Changelog v0.7.6 (Jan 1, 2027)
 
-- **More fodder robots (requested by Peter; tuning PROPOSED):** added R-11 Boar and R-12 Hawk in [fodder-roster-spec.md](fodder-roster-spec.md) §12 and [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md) §7, folded into §4.3, §9.1, §11 and [robot-arsenal-spec.md](robot-arsenal-spec.md). Both are proposed for MVP and Target. They follow the v0.7.5 death rules (§4.3).
+- **More fodder robots (requested by Peter; tuning PROPOSED):** added R-11 Boar and R-12 Hawk in [fodder-roster-spec.md](fodder-roster-spec.md) §12 and [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md) §7, folded into §4.3, §9.1, §11 and [robot-arsenal-spec.md](robot-arsenal-spec.md). Both are in MVP and Target, and both are introduced in `S3-S3`. **DECIDED (Peter, 5:20 PM, via designer chat).** They follow the v0.7.5 death rules (§4.3).
 - **Placement:** six slot swaps in each build replace existing fodder robots. XP/scrap remains **1,129 / 842**.
 - **Run time:** revised estimates, skilled / first-timer: MVP **37.5 / 60.9** min with Miyako fought and **31.3 / 51.2** with Miyako picked; Target **37.4 / 60.7** and **31.3 / 51.1** (§11). The previous version is backed up in `backup-v075/GDD.md`.
 - AI tools: **Grok Bot**.
@@ -1691,7 +1691,7 @@ Requested by Peter on Jan 1, 2027. Full frame data, squad placements, VFX/SFX, a
 
 Peter requested four new non-human fodder robots. Full movesets, timings, counters, deathblows, camera framing, colours and animation clips: [fodder-roster-spec.md](fodder-roster-spec.md). Build order and tests: [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md). They use the existing attack tokens and white **#FFFFFF** (≥0.33 s) and red **#E0402F** (≥0.80 s) telegraphs. All four are introduced in hallway squads before the end of Sector 3. All four are in MVP (**DECIDED (coordinator), open to change if Peter objects**). The Spider stays in hallways, and the jump-quest Spider is a documented but disabled option (**DECIDED (coordinator), open to change if Peter objects**). All four die at 0 HP like other fodder robots (§4.3). Placeholder models are in `Assets/_Game/Art/Characters/Placeholders/Fodder/`; the Bear and Spider rigs need cleanup before animation. Dimmer accent colours for the Knight's visor and chest core and the Bear's and Dog's eyes go to Elf as proposals, because the current colours are too close to astral cyan #00F0FF (**DECIDED (coordinator), open to change if Peter objects**). Elf owns final art.
 
-**v0.7.6 addendum (PROPOSED):** R-11 Boar and R-12 Hawk add two more hallway robots, proposed for MVP and Target ([fodder-roster-spec.md](fodder-roster-spec.md) §12). In MVP, introduce the Boar in `S3-S3` wave 1 and the Hawk in wave 2. In Target, introduce the Boar in `S2-S2` wave 2 and the Hawk in `S3-S2` wave 2. The Hawk never dives across jump-quest gaps or off hallway edges. Its current cyan-blue **#25AEF5** is visually close to astral cyan and mana HUD blue; matte slate blue **#3F647D** is proposed to Elf. Both placeholder models are in `Assets/_Game/Art/Characters/Placeholders/Fodder/Boar` and `.../Hawk` on `claude-mode` at **`8fd54a9`**, and are not yet wired into squads.
+**v0.7.6 addendum:** R-11 Boar and R-12 Hawk add two more hallway robots in both builds ([fodder-roster-spec.md](fodder-roster-spec.md) §12). **DECIDED (Peter, 5:20 PM, via designer chat):** both are in MVP and Target, and both are introduced in `S3-S3` wave 1 and wave 2. The Hawk never dives across jump-quest gaps or off hallway edges. Its current cyan-blue **#25AEF5** is visually close to astral cyan and mana HUD blue; matte slate blue **#3F647D** is proposed to Elf. Both placeholder models are in `Assets/_Game/Art/Characters/Placeholders/Fodder/Boar` and `.../Hawk` on `claude-mode` at **`8fd54a9`**, and are not yet wired into squads.
 
 **Robot visor base colors (proposed)**
 
@@ -2486,9 +2486,9 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 6. Reversed Tide: cooldown 2.0 s, mana 15; level-7 reduction removed.
 7. Printers refill HP too, along with mana and stamina.
 
-**v0.7.6 Boar and Hawk questions — open:**
-1. Are both R-11 Boar and R-12 Hawk required in MVP, as proposed, or should the Hawk be Target-only?
-2. Is introducing both MVP robots in the two waves of `S3-S3` acceptable?
+**v0.7.6 Boar and Hawk questions — closed:**
+1. **Closed:** both R-11 Boar and R-12 Hawk are in MVP and Target. **DECIDED (Peter, 5:20 PM, via designer chat).**
+2. **Closed:** both are introduced in the two waves of `S3-S3`, in both builds. **DECIDED (Peter, 5:20 PM, via designer chat).**
 
 **v0.7.4 fodder questions — closed in v0.7.5:**
 1. **Closed:** every fodder robot dies at 0 HP; fodder deathblows are optional bonuses. Only bosses are deathblow-only (§4.3). **DECIDED (Peter, 4:48 PM ET, and the coordinator).**

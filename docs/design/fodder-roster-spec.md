@@ -237,7 +237,7 @@ Per robot, in both builds unless noted:
 - **Bear:** Sector 2 hallway B (MVP `S2-S2`, introduction; Target `S2-S3`, introduction); Sector 4 (MVP `S4-S3`; Target `S4-S2`); final approach (MVP `FINAL_S1`).
 - **Spider:** Sector 3 (MVP `S3-S1` hallway A, introduction; Target `S3-S3` hallway B, introduction); Sector 4 (MVP `S4-S1` and `S4-S3`; Target `S4-S1`); final approach (MVP `FINAL_S2`; Target `FINAL_S1`).
 - **Knight:** Sector 3 hallway B (MVP `S3-S2`, introduction; Target `S3-S3`, introduction); Sector 4 (MVP `S4-S2`; Target `S4-S3`); final approach (Target `FINAL_S2`).
-- **Boar and Hawk (v0.7.6):** see §12.7. Both are introduced in MVP Sector 3 `S3-S3`; in Target, the Boar enters in `S2-S2` and the Hawk in `S3-S2`.
+- **Boar and Hawk (v0.7.6):** see §12.7. Both are in both builds and introduced in `S3-S3`. **DECIDED (Peter, 5:20 PM, via designer chat).**
 
 ### 6.2 MVP slot mapping
 
@@ -576,9 +576,9 @@ The v0.7.5 rules in §5 apply to both robots.
 - **Optional bonus deathblow:** fresh E / RB, range **2.2 m**, hero stand distance **1.3 m** for the Boar and **1.1 m** for the Hawk. The cut remains at **0.40 s**, total **0.90 s**. It gives the same **8 XP/scrap** and **+15 mana**, once. No extra scrap.
 - Both keep the existing ~25% refill drop.
 ### 12.7 Sectors and slot swaps
-Both robots are **proposed for MVP and Target**. In MVP, introduce the Boar in **Sector 3, `S3-S3`, wave 1**, and the Hawk in **wave 2** of the same squad. This is the only MVP squad before Sector 4 whose waves do not already introduce another threat. The player has already learned the Dog, Bear, Spider and Knight, and both new robots appear even if the player picks Miyako.
+Both robots are in **both builds**, and both are **introduced in `S3-S3`**. **DECIDED (Peter, 5:20 PM, via designer chat).** In both builds, introduce the Boar in **Sector 3, `S3-S3`, wave 1**, and the Hawk in **wave 2** of the same squad. This is the only MVP squad before Sector 4 whose waves do not already introduce another threat. The player has already learned the Dog, Bear, Spider and Knight, and both new robots appear even if the player picks Miyako.
 
-In Target, every wave before Sector 4 already introduces a threat. Introduce the Boar in **Sector 2, `S2-S2`, wave 2**, after the sidearm Striker's introduction, and the Hawk in **Sector 3, `S3-S2`, wave 2**, after the Heavy Striker's introduction. In these two Target waves only, queue the two introductions: the existing threat makes its exclusive opening attack first; then keep other attackers waiting for **60f** while the new robot makes its own exclusive opening attack. Only one new attack runs at a time.
+Target uses the same `S3-S3` introductions. **DECIDED (Peter, 5:20 PM, via designer chat).**
 
 Repeats:
 - **Boar:** MVP Sector 4 (`S4-S3`) and final approach (`FINAL_S1`); Target Sector 4 (`S4-S2`) and final approach (`FINAL_S2`).
@@ -715,8 +715,8 @@ All clips are in place with no root motion. **P0–P4** follow §9. Retargeted c
 These clips are additional to §9. Procedural break-apart handles 0-HP death without another clip. Until clips exist, use procedural transforms on the whole model or on primitive fallbacks.
 
 ### 12.12 Open questions
-1. **Peter:** are both robots required in MVP, as proposed here, or should the Hawk be Target-only?
-2. **Peter:** is introducing both MVP robots in the two waves of `S3-S3` acceptable? The alternative is to introduce one earlier in a wave that already introduces another threat, using the sequential Target introduction rule.
+1. **Closed:** both robots are in both builds. **DECIDED (Peter, 5:20 PM, via designer chat).**
+2. **Closed:** both are introduced in the two waves of `S3-S3`, in both builds. **DECIDED (Peter, 5:20 PM, via designer chat).**
 3. **Elf:** approve or adjust the proposed Hawk accent **#3F647D** and optional Boar accent **#A88D52**.
 
 ## AI tools used

@@ -357,7 +357,7 @@ The time estimates above include the arsenal and sector-structure changes and su
 
 R-11 Boar and R-12 Hawk are separate robot types, like the Dog, Bear, Spider and Knight, not weapon loadouts. The Boar (**BO**, 45 HP / 45 posture / 8 scrap) makes a **white** outbound pass and a **white** return pass, with a **red** Vent stamp. The Hawk (**HK**, 30 HP / 30 posture / 8 scrap) makes a **white** Talon dive and **white** Wing swipe, and a **red** Crashing stoop. Full rules: [fodder-roster-spec.md](fodder-roster-spec.md) §12.
 
-The compositions in §6 now include six swaps in MVP and six in Target. Both robots appear in MVP in **`S3-S3`**. Every swap keeps 8 scrap, and no clear bonus changes: XP/scrap remains **1,129 / 842**. Both die at 0 HP with no direct mana; an optional deathblow during a 3.0 s break gives **+15 mana**.
+The compositions in §6 now include six swaps in MVP and six in Target. Both robots are in both builds and are introduced in **`S3-S3`**. **DECIDED (Peter, 5:20 PM, via designer chat).** Every swap keeps 8 scrap, and no clear bonus changes: XP/scrap remains **1,129 / 842**. Both die at 0 HP with no direct mana; an optional deathblow during a 3.0 s break gives **+15 mana**.
 
 Static estimates, not timed runs. Start from the unrounded v0.7.5 totals and use the same rates: **6.0 s skilled / 9.6 s first-timer per 40 HP** and **2 / 5 s** of learning per new threat. Add **1 / 2 s per Hawk** for waiting until it can be hit. The Boar adds no extra time beyond its HP. Robot counts are unchanged, so the v0.7.5 optional-deathblow saving is unchanged.
 

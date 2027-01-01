@@ -89,7 +89,7 @@ The audit flags frames when both feet are above the floor. It does not treat han
 - `review/iris_batch1_review_a.jpg`, `review/iris_batch1_review_b.jpg`
 - `review/iris_rising_heel_f22_closeup.jpg`: front and side close-up of rising heel f22.
 - `review/audit_pass1.csv`, `review/pass1_summary.json`
-- Nothing was committed.
+- Committed at de870d8.
 
 ## Accepted known issue
 

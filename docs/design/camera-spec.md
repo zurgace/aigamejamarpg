@@ -1,7 +1,9 @@
 # Gameplay camera spec — PROPOSED tuning
 
 > **Status:** Proposal, Jan 1, 2027, for GDD v0.7.0. Checked read-only against `zurgace/aigamejamarpg` `claude-mode` at **`556f613`**; the later commit **`d78093a`** only adds the world-style choice and does not change the scripts cited here.
-> **Every tuned number in this document is PROPOSED**, including every value in every table. Values quoted from the current build are identified as current values. Existing gameplay timings (deathblow, intro lengths, slow-mo windows, gear-tear) stay as they are.
+> **Coordinator calls — DECIDED (coordinator), open to change if Peter objects:** exploration stays 3.3 m back with the right shoulder; Camera motion intensity defaults to 100%; Skybridge lock-on release stays 25 m; the mask reveal uses the fixed E4 face-and-shoulders shot; the Titan grows from 8 m to 15 m. See §7.
+>
+> **Every other tuned number in this document is PROPOSED**, including every other value in every table. Values quoted from the current build are identified as current values. Existing gameplay timings (deathblow, intro lengths, slow-mo windows, gear-tear) stay as they are.
 > **Conventions:** All FOVs are Unity vertical FOV. Distances are metres behind the follow pivot. `f` = elapsed frames at 60 fps, counting the start as 0. Code paths are relative to `Assets/_Game/Scripts/` unless they start with another top-level folder. Events marked **new** do not exist yet.
 > **Goal:** A close, low, character-focused action camera with fast but stable movement, strong feedback on parries, and short finishers. Original camera work only; nothing is reused from `zurgace/placeholder-mmo`. Character names are placeholders.
 
@@ -29,7 +31,7 @@ Proposed rule: keep the existing **25 / 30 / 52 / 40 / 44 m** values. The brief 
 
 | Arena | Existing release | Code and data | Finding |
 |---|---|---|---|
-| Skybridge, Sector 1 | 25 m | `Assets/_Game/Resources/Boss/Sector1.asset:24`; `Bosses/DuelistContentFactory.cs:24`; `Bosses/DuelistBossController.cs:33`; `Bosses/KaedeBossController.cs:24` | Keep 25 m, just over the 24 m arena diameter |
+| Skybridge, Sector 1 | 25 m | `Assets/_Game/Resources/Boss/Sector1.asset:24`; `Bosses/DuelistContentFactory.cs:24`; `Bosses/DuelistBossController.cs:33`; `Bosses/KaedeBossController.cs:24` | **Keep 25 m**, just over the 24 m arena diameter. **DECIDED (coordinator), open to change if Peter objects** |
 | Foundry, Sector 2 | 30 m | `Assets/_Game/Resources/Boss/Sector2.asset:25`; `Bosses/IrisBossController.cs:25`; `Bosses/RheaBossController.cs:24` | **Likely bug:** lock stores the child `Torso` (`Player/ThirdPersonCameraRig.cs:252-255`; `Greybox/Sector2FoundryBootstrap.cs:357-359`), but release uses `GetComponent` on that child (`Player/ThirdPersonCameraRig.cs:152-155`), so it falls back to 25 m. Store the boss root separately from the aim anchor |
 | Sector 3, Titan | 52 m | `Assets/_Game/Resources/Boss/Sector3.asset:25`; `Bosses/ConductorContentFactory.cs:23`; `Bosses/ConductorBossController.cs:35` | Also used for acquisition (`Player/ThirdPersonCameraRig.cs:168-170`) |
 | Sector 4, Miyako | 40 m | `Assets/_Game/Resources/Boss/Sector4.asset:26`; `Bosses/MiyakoBossController.cs:24` | **Likely bug:** `MiyakoBossController` is not an `ISector2Boss` (`Bosses/MiyakoBossController.cs:11`), is spawned alone (`Greybox/Sector4LanternWardBootstrap.cs:336`), and `ThirdPersonCameraRig` never lists it. From the code, she cannot be locked onto |
@@ -54,9 +56,11 @@ Proposed acquisition (**PROPOSED**): Middle mouse / R3 picks the visible enemy w
 
 Priority, highest first: death/retry reset and ending → gear-tear → deathblow → boss intro → giant-punch slow-mo → posture break → perfect parry → combat or exploration base. Collision constrains every gameplay state, and telegraph visibility overrides decorative effects. When two effects compete, use the larger offset; do not add them together.
 
-## 1. Exploration camera — all values PROPOSED
+## 1. Exploration camera — values PROPOSED unless marked decided
 
 ### 1.1 Rig values — PROPOSED
+
+Base exploration stays **3.3 m** behind the hero with the **right shoulder (0.45 m)**, as specced: **DECIDED (coordinator), open to change if Peter objects**.
 
 | State | Distance | Pivot height | Vertical FOV | Shoulder offset (right) | Default pitch | Blend in / out | Hook |
 |---|---:|---:|---:|---:|---:|---|---|
@@ -191,7 +195,7 @@ Current code has only text labels for the test dummy and one boss (`UI/CombatHud
 
 ### 2.6 Large bosses — PROPOSED
 
-The brief describes the Titan as 12 m. The current design grows Astra or Vela to **about 8 m in P2 and 15 m in P3** (`docs/design/boss-sector3-astra.md` §6.4; scales 4 and 7.5 in `Data/TitanModuleData.cs:9-10`). The Heptarch is about **12 m** (`Greybox/CradleChamberBootstrap.cs:213-214`). Drive framing from the boss's actual bounds. If the Titan is changed to 12 m, use the Heptarch row for it.
+**DECIDED (coordinator), open to change if Peter objects:** Astra or Vela grows to **about 8 m in P2 and 15 m in P3** (`docs/design/boss-sector3-astra.md` §6.4; scales 4 and 7.5 in `Data/TitanModuleData.cs:9-10`). The Heptarch is a separate boss and remains about **12 m** (`Greybox/CradleChamberBootstrap.cs:213-214`). Drive framing from the boss's actual bounds.
 
 | Boss | Distance | Pivot height | Vertical FOV | Shoulder offset |
 |---|---:|---:|---:|---:|
@@ -199,6 +203,8 @@ The brief describes the Titan as 12 m. The current design grows Astra or Vela to
 | Titan P2, about 8 m | **7.0 m**, max 10 m | 2.0 m | **68°** | 0.60 m |
 | Titan P3, about 15 m | **10.0 m**, max 14 m | 2.8 m | **74°** | 0.80 m |
 | Heptarch, about 12 m, all phases | **9.0 m**, max 13 m | 2.4 m | **72°** | 0.70 m |
+
+**Giant-framing recheck for 8 m and 15 m:** keep the distances above. This is a geometric check, not a Unity test. With the camera directly behind the hero and the boss root 5 m in front of the hero, P2 at 7.0 m camera distance and 2.0 m height spans about **42.5°** from the hero’s feet to the Titan’s head (FOV 68°); P3 at 10.0 m and 2.8 m spans about **54.8°** (FOV 74°). The P3 body is 8 m wide (`boss-sector3-astra.md`), so the hero is normally at least about 4–5 m from its root. In that P3 case, a centred view aims about **11.7° upward**. If the head leaves the frame, the existing priority still keeps the hero and nearby floor telegraphs visible. Both maximum pull-backs (10 m P2, 14 m P3) remain subject to camera collision near the edges of the 48 × 48 m Titan arena. The 52 m Sector 3 lock-on release is unchanged.
 
 - Giant aim weights: hero 0.65, active attacking limb or core 0.25, other anchors 0.10. Pitch usually sits between **−8° and 12°**. Priority: hero → floor telegraphs near the hero → the limb that is telegraphing → core → rest of the boss. The top of a giant's head may leave the frame when the hero stands close; its telegraph may not.
 - If adds make 3 or more active enemies, add **1.0 m**, within the maximum.
@@ -273,13 +279,13 @@ Use fixed shots and cut at the existing nameplate time. Keep every existing intr
 | Boss | Existing length and hook | First shot | Second shot, from nameplate | Return | Retry |
 |---|---|---|---|---|---|
 | **Lian** (also Kaede, Mireille) | **5.33 s = 16/3 s (320f)**; `Bosses/DuelistBossController.cs:153-163` | 0–2.67 s (0–160f): fixed wide shot, **6.0 m** from her, **1.60 m** high, FOV **50°**, showing her stance and glaive | 2.67 s (160f): cut to rear over-the-shoulder shot behind the hero, **4.5 m**, FOV **55°**, her salute centered | 4.93–5.33 s | **2.67 s (160f)** |
-| **Iris** | Design **6.00 s (360f)**; `boss-sector2-iris.md` §7.1. **Code ends her intro at 2.67 s** (`Bosses/IrisBossController.cs:166-168`); fix that to 6.00 s before syncing the camera | 0–3.00 s (0–180f): fixed wide shot, **7.0 m**, **1.70 m** high, FOV **55°**, including the ring she tosses | 3.00 s (180f): cut to rear over-the-shoulder shot behind the hero, **4.5 m**, **1.60 m** high, FOV **55°**, showing her bow and kicking stance | 5.60–6.00 s | **3.00 s (180f)** |
+| **Iris** | Design **6.00 s (360f)**; `boss-sector2-iris.md` §7.1. **Code ends her intro at 2.67 s** (`Bosses/IrisBossController.cs:166-168`); fix that to 6.00 s before syncing the camera; **in progress in Unity** | 0–3.00 s (0–180f): fixed wide shot, **7.0 m**, **1.70 m** high, FOV **55°**, including the ring she tosses | 3.00 s (180f): cut to rear over-the-shoulder shot behind the hero, **4.5 m**, **1.60 m** high, FOV **55°**, showing her bow and kicking stance | 5.60–6.00 s | **3.00 s (180f)** |
 | **Astra** | **6.40 s (384f)**; `Data/TitanModuleData.cs:27-29` | 0–3.20 s (0–192f): fixed wide shot, **10.0 m**, **1.80 m** high, FOV **60°**, showing human-size Astra, her astrolabe and the Titan Core behind her | 3.20 s (192f): cut to rear shot behind the hero, **4.5 m**, FOV **55°**, Astra and the core visible | 6.00–6.40 s | **3.20 s (192f)** |
 | **Titan** | No separate intro; Astra is human-size during hers. Growth runs within **6.40 s (384f)** from the non-final deathblow start | 0–0.90 s: deathblow camera. At **0.90 s (54f)**, `OnTitanGrowthStarted`: cut to a fixed wide shot **16 m** from the growth marker, **2.0 m** high, FOV **65°**, showing the hero and her full height | Hold through growth; `OnTitanGrowthEnded` at **3.30 s (198f)** | Cut or blend **0.80 s (48f)** to the new giant framing, ending at **6.40 s** | No replay |
 | **Miyako** | **6.00 s (360f)**; nameplate at 3.00 s; `Bosses/MiyakoBossController.cs:168-171` | 0–3.00 s: fixed eye-level wide shot among the lantern posts, **6.5 m**, **1.60 m** high, FOV **52°**; she taps her staff at 1.0 s | 3.00 s: cut to **4.5 m**, **1.60 m** high, FOV **55°**, from behind the hero; face, shoulders and staff in view | 5.60–6.00 s | **3.00 s (180f)** |
 | **Heptarch** | **6.86 s = 48/7 s (about 411.4f)**; `Bosses/HeptarchBossController.cs:215-220` | 0–3.43 s: fixed wide shot near the entrance, **28 m** from the engine's centre mark, **3.0 m** high, FOV **60°**, showing the engine and operator plinths | 3.43 s (24/7 s): cut to **18 m**, **1.50 m** high, FOV **65°**, behind the hero, showing all four arms spread and the core | final 0.40 s | **3.43 s** |
 
-If a growth wide shot does not fit, use the normal giant blend instead. Skipping an intro cuts straight to the lock-on camera and clears the cinematic state. Vela reuses Astra's and the Titan's shots.
+Keep the Titan growth shot at **16 m**, **2.0 m** high and FOV **65°** for both transitions. At 8 m the Titan spans about 27.7°; aim about **7° upward**. At 15 m she spans about 46.2°; aim about **16° upward**. Choose the fixed aim before the cut to match the target height, so the full 15 m body fits with margin. If a growth wide shot does not fit, use the normal giant blend instead. Skipping an intro cuts straight to the lock-on camera and clears the cinematic state. Vela reuses Astra's and the Titan's shots.
 
 ### 3.5 Titan giant-punch slow-mo parry — PROPOSED
 
@@ -323,7 +329,7 @@ Follow `cinematic-spec.md` §6 for E0–E3 and all ending times.
 | **13.00–18.00 s (780–1080f)** | **Hard cut to fixed E4** at **(0.65, 1.60, 11.8)**, looking at **(0, 1.58, 13.2)**. Frame only her face and shoulders. No push-in, pan, tilt or roll | **32°** | 0 | add a branch at 13.0 s in `Flow/EndingBeat.cs`, or the cinematic spec's `OnCinematicExpression(chosenId, possessive)` |
 | 18.00 s (1080f) | Hard cut to black | — | 0 | existing ending clock |
 
-`cinematic-spec.md` §6.1–6.2 currently pushes E4 from (0.95, 1.60, 11.0) to (0.65, 1.60, 11.8). To satisfy the fixed-shot rule, **use the end position as one fixed shot (PROPOSED)**. E4 is beside the hero, so his head does not cover her face and his own face is not in frame. Set a fixed height offset per character to match her face; do not track her.
+The mask reveal uses **one fixed E4 face-and-shoulders shot**, not the former slow push-in: **DECIDED (coordinator), open to change if Peter objects**. `cinematic-spec.md` §6.1–6.2 now matches. E4 is beside the hero, so his head does not cover her face and his own face is not in frame. Set a fixed height offset per character to match her face; do not track her.
 
 Current `EndingBeat` uses unscaled time and does not pause its clock during the deathblow hit-stop (`Flow/EndingBeat.cs:29-31`). Use the existing ending as the fallback until the ending cameras are built.
 
@@ -350,13 +356,13 @@ Acceptance check: in each sector, capture a white and a red telegraph on the flo
 - **Girls:** all are clearly adult. Use fixed shots and cuts for authored shots of them. No lingering camera and no slow pans, orbits or tilts over a body. Gear-tear frames only the hand and the gear (`docs/GDD.md:317`). Normal gameplay tracking follows player movement and remains allowed.
 - **Livestream-safe:** authored shots stay around eye level or use wide framing. No low angles aimed under clothing, no nudity, no sexual framing and no gore. Keep the existing outfit rules.
 
-### 5.1 Comfort option — defaults PROPOSED
+### 5.1 Comfort option
 
 Place these controls in the pause menu **directly after Hide ending subtitles** (`Flow/PauseMenu.cs:141-147`). Add them to both the development and release layouts, and update `PauseButtonCount` and keyboard/gamepad navigation.
 
 | Control | Range | Default |
 |---|---|---|
-| **Camera motion intensity** | slider **0–100%**, in steps of 10%; scales camera shake, FOV and distance push-ins, parry and posture kicks, and traversal FOV changes | **100%** |
+| **Camera motion intensity** | slider **0–100%**, in steps of 10%; scales camera shake, FOV and distance push-ins, parry and posture kicks, and traversal FOV changes | **100%** — **DECIDED (coordinator), open to change if Peter objects** |
 | **Hit-stop zoom** | On / Off | **On** |
 
 - At 50%, a −4° parry push becomes −2° and a 0.12 m shake becomes 0.06 m. At **0%**, there is no shake and no decorative push-in.
@@ -393,6 +399,8 @@ The six requested beats total **23.50 s** of the trailer's **36.00 s** of unedit
 
 Start immediately with step 1. Each step leaves the game playable.
 
+**In progress in Unity (as reported by the coordinator):** camera step 1, plus three fixes: adding Miyako to the lock-on search, measuring lock-on release from the boss root, and setting Iris’s intro to 6 s.
+
 | # | Step | Person-days | Done when | Placeholder fallback |
 |---|---|---:|---|---|
 | 1 | **Exploration rig values.** Cache Cinemachine follow; set base, idle, sprint and parkour values; add damping, collision and corridor auto-framing | **1.0** | In Sector 1, standing 3 s pulls in, sprinting pulls out, and wall-run, wall-jump, double jump and cliff dive use their values. Look input stops auto-yaw immediately. The camera never enters a tunnel wall, and the legacy switch restores the old rig | Use base exploration values only; drive sprint and parkour framing from speed and existing booleans. Use simple trigger boxes for auto-framing |
@@ -409,11 +417,11 @@ If time is short, ship steps 1–4 and use the fallbacks for steps 5–7. The co
 ## 7. Open questions
 
 ### Peter
-1. Is the closer exploration camera (3.3 m, 60°) comfortable, or should the base stay nearer the current 4.5 m? Should the default shoulder be right or left?
-2. Should the comfort default be 100%, as proposed, or 70% for a calmer default?
-3. Skybridge: keep the existing 25 m lock-on release? The arena itself is 24 m across.
-4. Should the mask reveal use a fixed E4 shot, as proposed here, or keep the slow push-in written in `cinematic-spec.md`?
-5. Is the Titan meant to be 12 m, as in this request, or remain about 8 m and 15 m as in the current Astra spec?
+1. **Closed — DECIDED (coordinator), open to change if Peter objects:** exploration keeps **3.3 m** back with the **right shoulder**, as specced in §1.1.
+2. **Closed — DECIDED (coordinator), open to change if Peter objects:** Camera motion intensity defaults to **100%**.
+3. **Closed — DECIDED (coordinator), open to change if Peter objects:** Skybridge lock-on release stays **25 m**.
+4. **Closed — DECIDED (coordinator), open to change if Peter objects:** the mask reveal uses the **fixed E4 face-and-shoulders shot**, not the slow push-in.
+5. **Closed — DECIDED (coordinator), open to change if Peter objects:** the Titan grows from **8 m to 15 m**, per the design. Framing is rechecked in §2.6 and §3.4.
 
 ### Elf
 1. Where should the chest, core and telegraph anchors sit on each final character model, especially the Titan and the Heptarch?

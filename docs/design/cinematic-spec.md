@@ -252,9 +252,9 @@ The chosen girl steps onto the dais at **(0, 1, 20)**, unharmed, in her **normal
 | **E1** wide | (−6, 4.5, 3) | (0, 2, 17) | 50° |
 | **E2** cradle push | Start (−1.5, 2.0, 10); end (−1.5, 2.0, 12.5) | (0, 2.2, 20) | 40° |
 | **E3** reunion two-shot | (−3, 1.55, 12.6) | (0, 1.45, 12.6) | 50° |
-| **E4** mask slip | Start (0.95, 1.60, 11.0); end (0.65, 1.60, 11.8) | (0, 1.58, 13.2) | 32° |
+| **E4** mask slip | **Fixed** (0.65, 1.60, 11.8) | (0, 1.58, 13.2) | 32° |
 
-E4 is offset beside the hero so his head does not block her face. Frame her face and shoulders only. MVP uses fixed cameras: E1 for the wide and cradle shots, E3 for the reunion and E4 at its start position, or portrait cards throughout.
+E4 is offset beside the hero so his head does not block her face. Frame her face and shoulders only. In MVP and Target, E4 is one **fixed face-and-shoulders shot** from 13.00 to 18.00 s, with no push-in, pan, tilt or roll: **DECIDED (coordinator), open to change if Peter objects**. Set a fixed height offset per character to match her face. MVP uses fixed cameras: E1 for the wide and cradle shots, E3 for the reunion and E4 at (0.65, 1.60, 11.8), or portrait cards throughout.
 
 ### 6.2 Shot list
 
@@ -271,9 +271,9 @@ The clock starts when the **final deathblow starts**, matching the row values in
 | **7.00–11.00** | E3 | She performs her warm gesture. Hero gives one small nod at 10.0 s | Her **personal reunion line** | `OnCinematicSubtitle` |
 | **11.00–12.00** | E3 hold | Both remain still; she keeps smiling | Reunion subtitle remains until **11.8 s**, then clears | Thin out `M13`; lower ambience slightly |
 | **12.00–13.00** | E3 | Chamber lights shift to red over **1.0 s**. Her magenta accent remains visible | None | `OnEndingRedShift` at 12.00; `ending_red_shift_01`; `M14` detuned motif placeholder |
-| **13.00–16.60** | Cut to E4; slow push-in | From 13.0 to 13.6 s, her smile changes to a calm, possessive one | **13.2–16.8 s:** her **personal mask-slip line** | `OnCinematicExpression(chosenId, possessive)` at 13.00 |
-| **16.60–17.00** | E4 | She tilts her head a little too neatly and holds perfectly still, still smiling pleasantly | Clear subtitle at 16.80 s | Mute ambience at 16.80 |
-| **17.00–18.00** | E4 hold | Hold her face. Optional Target effect: one thin hairline appears in a faint translucent sheen **beside** her head, like cracked porcelain. No mark on her skin and no blood | None | **17.00 s** `OnEndingMaskSlip`; `ending_ceramic_crack_01` |
+| **13.00–16.60** | Hard cut to **fixed E4**; face and shoulders only | From 13.0 to 13.6 s, her smile changes to a calm, possessive one | **13.2–16.8 s:** her **personal mask-slip line** | `OnCinematicExpression(chosenId, possessive)` at 13.00 |
+| **16.60–17.00** | Fixed E4 | She tilts her head a little too neatly and holds perfectly still, still smiling pleasantly | Clear subtitle at 16.80 s | Mute ambience at 16.80 |
+| **17.00–18.00** | Fixed E4 hold | Hold her face. Optional Target effect: one thin hairline appears in a faint translucent sheen **beside** her head, like cracked porcelain. No mark on her skin and no blood | None | **17.00 s** `OnEndingMaskSlip`; `ending_ceramic_crack_01` |
 | **18.00–18.50** | **Hard cut to black** at 18.00 | — | Clear subtitles | Stop ambience and `M14`; `OnEndingBlackout` |
 | **18.50–21.50** | Title card on black | — | **[TITLE]**, with small text **"End"** | `OnEndingTitleCard`; `M15` credits placeholder |
 | **21.50 onward** | Credits | See §6.4 | See §6.4 | `M15`; reuse lounge ambience at low volume |

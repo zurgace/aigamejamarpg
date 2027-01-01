@@ -1,11 +1,22 @@
-# [TITLE] — Game Design Document v0.7.0 (revised draft)
+# [TITLE] — Game Design Document v0.7.1 (revised draft)
 
 > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
 
+## Changelog v0.7.1 (Jan 1, 2027)
+
+- **Home base — decided by Peter, 3:55 PM ET ("go with your default"):** each collected scrap gives 1 XP and also fills a spendable **scrap wallet**; spending never removes XP. Every post-boss printer has an instant link to the home base, plus a one-button return to where the player left. Each defeated girl adds one base expansion and a trophy of her stolen gear (gear only). The 3D printer and the resin caster each get 3–4 visual tiers, tied to scrap upgrades (§2.1, §10.1, §10.3, §10.6).
+- **Flag — change to the 11:37 AM decision:** Peter decided at 11:37 AM: "scrap counts as XP, and the printer doesn't charge." The 3:55 PM decision supersedes "the printer doesn't charge" **for the new printer and caster tiers only**. Free refinement charges and free ability switching stay free (§10.1, §10.2, §10.5).
+- **PROPOSED tuning:** wallet rules, travel timings, base layout, growth states, UI, minutes and scope cuts. See [home-base-spec.md](home-base-spec.md).
+- **Unity integration (§13.1):** marked the 1,139 XP bug fixed in `686cd99` and recorded the printer's remaining retired upgrades as open.
+- **Coordinator calls — DECIDED (coordinator), open to change if Peter objects:** accepted the tier costs and perks; the final-approach printer links to the base; the resin caster is a separate machine used only in the base; no refunds on tier purchases; no extra picked-Miyako squads are needed (§10.6, §11). Camera calls recorded in §5.2.
+- AI tools: **Grok Bot**.
+
 ## Changelog v0.7.0 (Jan 1, 2027)
+
+- **Gameplay camera and Synthwave world style (Jan 1, 2027):** added the proposed close third-person camera, combat framing, punctuation and comfort settings (§5.2, [camera-spec.md](design/camera-spec.md)); recorded Peter's choice of Synthwave as the world style and its readability rules (§14).
 
 - **Robot squad arsenal (PROPOSED tuning):** following Peter's requests at 3:32 PM and 3:34 PM ET, R-1, R-2 and R-3 receive energy blades, plasma pistols, plasma rifles, chakrams and techno-sorcery, and R-1 gains a Heavy Striker with an oversized chainsaw greatsword (§9.1–9.2). Full spec: [robot-arsenal-spec.md](robot-arsenal-spec.md).
 - **Progression and pacing:** XP/scrap is unchanged at **1,129** when Miyako is fought and **842** when she is picked; level 10 is still reached before the Heptarch. Estimated run time increases by about 0.3–0.9 min (§11).
@@ -191,7 +202,7 @@
 | Boss death | **Deathblow only.** A boss reaching 0 HP is forced into a posture break with a deathblow prompt that does not expire. |
 | Powerhouse boss | Rebuilt as an original **industrial forge-brawler** archetype. No resemblance to any real person or existing character, and no borrowed quotes. |
 | Pacing | **~54.5 min** first-run target (range 45–60). Fast, skilled run ≈ 35 min, still above the 30-min floor. |
-| Progression | Levels 1–10 plus stolen abilities and slot-based traversal packs (§10.5). Recommended: scrap is XP; decision for Peter. No "pick 1 of 3" level-ups. |
+| Progression | Levels 1–10 plus stolen abilities and slot-based traversal packs (§10.5). Scrap is XP (Peter, 11:37 AM) and also fills a spendable wallet for the home-base printer and resin caster tiers (Peter, 3:55 PM; §10.6). No "pick 1 of 3" level-ups. |
 | Content | Personality-based, Twitch-streamable outfits (§14), stylized non-gory violence (sparks, parts, shutdown), stream-safe. |
 
 ---
@@ -221,7 +232,7 @@ BOSS duel (multi-phase, parry spectacle, banter)
    ↓
 FINAL DEATHBLOW → astral hand takes boss gear → refit gear and gain her ability
    ↓
-3D/RESIN PRINTER (sector checkpoint hub): switch and refine stolen abilities
+3D/RESIN PRINTER (sector checkpoint hub): switch and refine stolen abilities; post-boss printers link to the HOME BASE (printer and resin caster tiers, trophies), then return
    ↓
 NEXT SECTOR ... → FINAL BOSS → RESCUE → MASK-SLIP ENDING
 ```
@@ -275,7 +286,7 @@ Source: Peter's protagonist spec. The v0.5.9 placeholder sheets at `concept-art/
 
 | # | Conflict | Recommendation |
 |---|---|---|
-| 1 | "He brings them back to base" vs printers at in-sector checkpoints (K1 printer rooms with K2 exit corridors, and post-boss printers) | **Keep the in-sector printers.** The home base is where he learns the printer after T0. Later printers are forward outposts of the same network. Every printer refines stolen abilities. If Peter wants a literal return to base, let each checkpoint offer an instant link back (**PROPOSED**), but do not add return trips on foot: the campaign is a continuous descent and the §11 pacing has no room for them |
+| 1 | "He brings them back to base" vs printers at in-sector checkpoints (K1 printer rooms with K2 exit corridors, and post-boss printers) | **Keep the in-sector printers.** The home base is where he learns the printer after T0. Later printers are forward outposts of the same network. Every printer refines stolen abilities. **Decided (Peter, 3:55 PM):** every post-boss printer offers an instant link back to the home base, plus a one-button return to the spot the player left. No return trips on foot: the campaign is a continuous descent and the §11 pacing has no room for them (§10.6) |
 | 2 | Boss-gear drops vs astral-hand intake | Boss gear is separate from scrap. After the final deathblow, the astral hand takes the boss's signature gear in §2.2 and the hero refits it onto his own equipment, gaining her ability (§10.2). It is not converted into XP or scrap. A boss's reward fires once and stays granted across deaths and loads |
 | 3 | "Tech parts" as a possible second currency | **No second currency.** Scrap is XP. "Tech parts" is a cosmetic term for scrap fragments. Boss gear is stored as refitted equipment (§10.5) |
 | 4 | The earlier quick hero setup also offered an **optional name** (§6.2 beat 1) | Removed in v0.5.9 because hair colour is the only customization. Peter can restore the name field if he considers it separate from appearance |
@@ -780,6 +791,16 @@ Traversal powers come only from boss steals and are **permanently available in p
 | After boss 2, Sector 2 exit, Sector 3 and final approach | Add wall run, wall jump, cliff dive and self-catch | Sector 2 exit teaching route (§8.2), then Sector 3: a **20 m** wall-run gap, a wall-jump crossing, and an **8 m** cliff dive + self-catch | Raised or side caches using wall run or a second dive |
 
 Calculate reach without Twin Thrusters. Kaede's blink requires a target and cannot cross traversal gates. Before boss 2, keep drops safe. **Both MVP and Target include Sector 2** (`sector2-greybox-spec.md`). The post-boss Sector 2 exit teaches the acrobatics pack; Sector 3 requires the same double jump and acrobatics in both builds.
+
+### 5.2 Gameplay camera (v0.7.0, PROPOSED tuning)
+
+Full spec: [camera-spec.md](design/camera-spec.md). **DECIDED (coordinator), open to change if Peter objects:** exploration keeps 3.3 m back with the right shoulder; Camera motion intensity defaults to 100%; Skybridge lock-on release stays 25 m; the mask reveal uses the fixed E4 face-and-shoulders shot from 13.00 to 18.00 s, not a slow push-in; the Titan grows from 8 m to 15 m, with giant-camera distances of 7.0 m (max 10 m) and 10.0 m (max 14 m). Extend the existing `ThirdPersonCameraRig` and the Cinemachine camera already in the project. The proposed values below supersede the earlier camera framing values once implemented; lock-on release distances stay unchanged.
+
+- **Exploration:** 3.3 m behind the hero, pivot 1.35 m, vertical FOV 60°, right shoulder offset 0.45 m. Idle pulls in to 2.8 m; sprint pulls out to 4.1 m, and parkour pulls out further. Gentle corridor auto-framing yields immediately to player input.
+- **Combat:** 3.8–4.6 m and 62° for one or two enemies, with soft lock-on framing the hero and target. Pull back to 5.0 m and 70° for three or more enemies, and up to 6.2 m and 78° for an off-screen ranged attacker or other visibility needs. White `#FFFFFF` and red `#E0402F` telegraphs must remain visible; keep off-screen edge cues.
+- **Punctuation:** perfect-parry and posture-break push-ins, deathblow cut on impact at 0.40 s (animation frame 13 at 30 fps), fixed boss intro shots, giant-punch slow-mo camera, gear-tear and a fixed E4 mask reveal. The hero remains faceless; shots of the girls use fixed shots and cuts.
+- **Comfort:** pause-menu **Camera motion intensity**, 0–100% (default 100%), and **Hit-stop zoom** (default On), next to **Hide ending subtitles**.
+- Estimated Unity work: **6.25 person-days**, starting with the exploration rig.
 
 ---
 
@@ -1656,7 +1677,7 @@ Rules: at most 2 robots attack at once (attack tokens), and at most one of them 
 
 ### 10.1 Economy
 
-**Decided by Peter (v0.6.2): scrap is XP. 1 XP/scrap = 1 XP.** There is one saved counter, `totalXp`. Every reward below, plus squad-clear bonuses, feeds that counter through `OnScrapIntake`. The printer never charges scrap. In the tables, **XP/scrap** means this single unit.
+**Decided by Peter (v0.6.2): scrap is XP. 1 XP/scrap = 1 XP.** There is one saved counter, `totalXp`. Every reward below, plus squad-clear bonuses, feeds that counter through `OnScrapIntake`. The printer never charges scrap for refinements or ability switching. **Decided (Peter, 3:55 PM):** each scrap also fills a spendable wallet, which pays only for the new home-base printer and resin caster tiers (§10.6); spending never removes XP. In the tables, **XP/scrap** means this single unit.
 
 | Source | XP/scrap |
 |---|---:|
@@ -1687,6 +1708,7 @@ Rules: at most 2 robots attack at once (attack tokens), and at most one of them 
 - **Home-base starter cache (v0.5.8, adopted):** one gold **#F2C94C** cache at local **(−4, 0, 3)** in the home-base printer room only, with **30 XP/scrap**. Cache body **0.8 × 0.8 × 0.8 m** (World's PROPOSED size, adopted). It is collected automatically within 1 m and does not reset on death or scene load. It adds **30 XP** and does not yet cause a level-up. The home-base printer shows how stolen abilities will be refined; the player interacts once to unlock the exit. The T0 training Striker drops no XP/scrap.
 - **Sector 1:** in both builds, main-path robot drops give **78 XP/scrap**, plus **30** from squad clears = **108**. Optional detours add up to **65 XP/scrap**, and the boss gives **80 XP/scrap**.
 - Printers: the home base after T0 and before Sector 1, and one checkpoint before each boss gate (and after each boss). No other printer room has a scrap cache.
+- **Home-base link — decided (Peter, 3:55 PM):** every post-boss printer links instantly to the home base, with a one-button return to the same spot. The final-approach printer also links (**DECIDED (coordinator), open to change if Peter objects**). Details in §10.6.
 
 ### 10.2 Stolen boss gear and abilities (v0.6.1)
 
@@ -1742,7 +1764,7 @@ The starter quick draw uses **V / D-pad Right**, which is separate from all thre
 
 #### Printer upgrades and former boss gear (v0.6.1, PROPOSED)
 
-- The printer **refines stolen abilities** and lets the player switch equipped abilities for free. Each defeated sector girl boss grants **one free refinement charge**, collected at her post-boss printer. Refinements never cost XP/scrap.
+- The printer **refines stolen abilities** and lets the player switch equipped abilities for free. Each defeated sector girl boss grants **one free refinement charge**, collected at her post-boss printer. Refinements never cost XP/scrap or wallet scrap. The wallet pays only for the separate printer and resin caster tiers in §10.6.
 - Ability level 2: **+20%** damage and posture. Ability level 3: **+40%** damage and posture relative to level 1, and no cooldown reduction. For healing or turrets, scale the numeric damage only; do not increase Miyako's healing cap. Traversal packs are always passive and are not upgraded.
 - **Former boss-gear blueprints:** Twin Thrusters, Core Plate and Titan Knuckle Servo are retired as new unlocks. Skill and stat growth now come from levels and stolen abilities. The former generic Blade, Body and Mobility purchases (§10.4) are also retired.
 - The former stretch **Iaido Draw** Focus move and **Iaido Sheath** are superseded by the starter **Reversed Tide** quick draw (§4.7), so there is only one basic quick-draw move. Focus is not required for MVP.
@@ -1766,6 +1788,7 @@ The starter quick draw uses **V / D-pad Right**, which is separate from all thre
 - Left: **Stolen Gear** (passive traversal and signature abilities).
 - Center: rotating 3D preview of the hero, showing the stolen gear refitted onto his equipment.
 - Right: ability name, source girl, description, ability level, **Equip** and **Refine (free charge)** buttons. Refining uses one free refinement charge and does not deduct XP/scrap (§10.2, §10.5).
+- **Home base only (PROPOSED):** tabs **Printer tiers** and **Resin caster**, each tier showing its wallet cost, benefit and Buy / Locked / Owned. Show the wallet balance top right. Linked route printers add a **Home base** button (§10.6).
 - Printing: 2 s printer animation (optional skip), whir SFX, stat change shown. **PROPOSED (v0.5.9):** the 3D/resin printer shows the hero holding the astral left hand over the printer while it reshapes the selected stolen gear, without feeding or deducting collected scrap; the duration is unchanged.
 - Controller and keyboard navigable. Show **level, XP/scrap total and XP bar, and free refinement charges** top-right. There is no separate scrap balance or price display.
 
@@ -1780,7 +1803,7 @@ The starter quick draw uses **V / D-pad Right**, which is separate from all thre
 
 ### 10.4 Former printer upgrades
 
-Retired in v0.6.2. Level-ups and stolen abilities replace the former generic purchases, and printer refinements are free (§10.2, §10.5). Do not create purchase data for the retired upgrades.
+Retired in v0.6.2. Level-ups and stolen abilities replace the former generic purchases, and printer refinements are free (§10.2, §10.5). Do not create purchase data for the retired upgrades. The home-base printer and resin caster tiers (§10.6) are new purchases paid from the wallet; they are not the retired upgrades.
 
 ### 10.5 Progression: levels, XP and stolen powers (v0.6.1, PROPOSED)
 
@@ -1793,6 +1816,8 @@ The player starts with only the starter moveset (§4.7) and grows through level-
 **Scrap is XP (Option 1, adopted).** Each astral-hand intake fills the XP bar, and the hero levels up automatically in the field without interrupting combat. The printer remains a checkpoint where the hero views and switches stolen gear and refines stolen abilities **for free**: each defeated sector girl boss gives one free refinement charge at her post-boss printer. Use a charge on one owned stolen ability to raise it one level, up to ability level 3. Gear grafts onto the hero immediately at the gear-tear, so the printer's first view only displays it.
 
 Rejected: Option 2, which would have kept XP and spendable scrap as separate currencies.
+
+**Updated (Peter, 3:55 PM):** scrap still gives 1 XP, and the same amount also goes into a spendable **scrap wallet**. The wallet pays only for the home-base printer and resin caster tiers (§10.6). Spending never removes XP or levels, and free refinements stay free. This supersedes the 11:37 AM rule "scrap counts as XP, and the printer doesn't charge" for those new tiers only.
 
 #### XP sources
 
@@ -1914,7 +1939,18 @@ MVP Sector 2 uses two squads: **S1 = 44 + 15 clear = 59**, reaching **277 XP/scr
 
 With Sector 4, **level 9 arrives at the second Sector 4 squad and level 10 at the third**, and the run ends at **1,129**. When Miyako is picked, Sector 4 is skipped and the run ends at **842**, as today. Levels stay 1–10. Both builds grant the acrobatics pack after slot 2.
 - **Option A:** use the same level thresholds and scale each reward by **842 / (sum of that route's main-path rewards)**, or award fixed checkpoint XP. Prefer this simpler version: each of the 7 short girl fights gives **40 XP**, and the 7 squads before them each give a fixed **70 XP** total including robot drops (490), plus home-base 30 = **800**; add **42 XP** across the final approach = **842**. Slot rewards still come from the first and second fights.
-- At level 10, further scrap still triggers the intake VFX but grants no additional level or spendable currency.
+- At level 10, further scrap still triggers the intake VFX and grants no additional level, but it still adds to the spendable wallet (§10.6).
+
+### 10.6 Home base: growth, scrap wallet, printer and resin caster tiers
+
+Full spec: [home-base-spec.md](home-base-spec.md). Structure **decided by Peter, 3:55 PM**; coordinator calls marked as such; remaining tuning **PROPOSED**.
+
+- **Wallet (decided):** every XP reward, including squad-clear bonuses, caches and boss rewards (80 / 100 / 120 / 120), adds the same amount to the wallet. The wallet ends at **1,129** on the main route and **842** when Miyako is picked, without optional caches. Spending never lowers XP.
+- **Tier costs (DECIDED (coordinator), open to change if Peter objects):** printer 100 / 160 / 310; resin caster 90 / 150 / 330; all six 1,140. A player who skips optional caches can buy 5 of 6 tiers (83%) on either route, but not all six.
+- **Printer tiers (DECIDED (coordinator), open to change if Peter objects):** P1 field repair, 15 HP once per printer visit; P2 one bonus free refinement charge; P3 full HP and posture once per printer visit.
+- **Resin caster (DECIDED (coordinator), open to change if Peter objects):** a separate machine, a bench used only in the base, that pours tinted resin coats onto the hero's katana fittings. C1 Grid Cyan, +5% posture damage on basic katana attacks; C2 Sunset Amber, +10 max posture; C3 Deep Chrome, +5% posture damage from parries. No tier changes parry windows or telegraph timing. **No refunds** on printer or caster tier purchases (**DECIDED (coordinator), open to change if Peter objects**).
+- **Travel (decided):** instant link from every post-boss printer to the base and one-button return. The final-approach printer also links (**DECIDED (coordinator), open to change if Peter objects**). PROPOSED: 0.35 s fades, route checkpoint unchanged, Retry unchanged.
+- **Growth (decided):** one expansion and one gear trophy per defeated girl. PROPOSED: four slot modules (E1 gallery, E2 caster bay, E3 portrait lounge, E4 lantern annex), per-girl trophy plinths, Synthwave style with no magenta except the chosen girl's portrait ring. States: only the starting K1 room at first, then 1–4 expansions; the Miyako-picked route ends at 3.
 
 ---
 
@@ -1928,7 +1964,7 @@ First-run estimates include learning, deaths and retries. **Every pick and its f
 |---|---|---|---|
 | 1 | Pairing Lounge intro | Title, hero setup, arrival (4 s), pick 1 of 9, sweet scene (5 s), kidnapping by the other seven, or by all eight when Miyako is picked (26 s in both builds) | 3 |
 | 2 | T0 tutorial lane | Run, single jump, air dash, 1 training Striker (white parry, red dodge, posture, deathblow), quick draw | 3 |
-| 2a | Home-base printer room | Collect 30 XP/scrap, inspect printer, lift down to Sector 1 | 1 |
+| 2a | Home-base printer room | Collect 30 XP/scrap, inspect printer and resin caster, lift down to Sector 1 | 1 |
 | 3 | Sector 1 traversal | Skybridge lane, single jumps and air dashes, 1 optional cache | 2.5 |
 | 4 | Sector 1 squads | 2–3 squads | 2.5 |
 | 5 | Sector 1 boss | Lian, or Kaede if Lian is picked → steal double jump and her ability | 5.5 |
@@ -2002,6 +2038,8 @@ These fast-run estimates are design estimates for the completed planned routes, 
 | **Main girl picked: Miyako fought** | **34.1 / 54.7** | **34.2 / 54.8** |
 | **Miyako picked** (Sector 4 skipped) | **28.6 / 46.3** | **28.7 / 46.3** |
 
+**Home base (PROPOSED estimates):** base visits add about **+1.6 min skilled / +2.8 first-timer** on the main route and **+1.2 / +2.1** when Miyako is picked, giving **35.7 / 57.5** and **29.8 / 48.4**. With a visit from the final-approach printer: **36.0 / 58.0** and **30.1 / 48.9**. See [home-base-spec.md](home-base-spec.md) §5.2. The final-approach link is **DECIDED (coordinator), open to change if Peter objects**. Exact picked-route skilled estimate: 28.3 + 20/60 + 4 × 0.3 + 3 × 0.1 = **30.133 min**, so **no extra picked-Miyako squads** are un-held; both [sector4-miyako-stretch-spec.md](sector4-miyako-stretch-spec.md) §6.1 squads stay on hold.
+
 
 ### 11.1 Path to 15 minutes (v0.5.7)
 
@@ -2053,6 +2091,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 - Starter moveset (§4.7): three-hit katana light combo, one heavy, Reversed Tide quick draw; existing parry (perfect/normal), guard, posture for player and enemies, posture break, and **deathblow-only boss kills** including the forced break at 0 HP.
 - 2 robot types (Striker, Gunner) in small squads; **scrap is XP** for levels 1–10 (§10.5).
 - T0 tutorial lane and home-base printer room before Sector 1; only starter traversal before boss slot 1 (§6.2.2).
+- **Home base (decided structure, Peter 3:55 PM; MVP cut PROPOSED, about 3.6 person-days):** scrap wallet, base link and return on post-boss printers and the final-approach printer, greybox expansions with gear trophies, printer and resin caster tiers (§10.6).
 - **3 sector slots + shared final boss:** Sector 1 (Lian → Kaede → Mireille), **shortened Sector 2** (Iris → Rhea → Noa; Noa also supports debug overrides), and Sector 3 Conductor with the Titan growth and slow-mo giant punch (Astra → Vela). Apply the fixed selection rule in §7.2.
 
 - **Vela turret fallback (PROPOSED, inactive):** only if Peter approves a late fallback, disable only Vela's **turret module** (`VelaGadgetModule.enableTurrets = false`). She keeps her own prism beams, gravity well, wrench strike, misfire openings, Titan phases and rewards, with no HP or damage compensation. Drones have a separate flag, and the hero's Field Prism ability is independent. Use Astra's kit only as an interim placeholder if Vela's core fight is missing. The planned scope remains full.
@@ -2074,6 +2113,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 - Full Heptarch Engine.
 - All eight main girls' stolen abilities and refinements; all 32 personal banter lines and final-engine operator holograms.
 - Foreshadowing comm messages; music and SFX pass; gamepad support.
+- **Home base Target cut (PROPOSED, about +3.2 person-days):** Synthwave base kit, detailed trophy props, portrait art, animated printer and caster tiers, dedicated upgrade screen (§10.6).
 - 45–60 min playtime (**our own target**); estimated first run **54.5 min**; estimated boss and main-cast build cost **25 person-days**.
 
 ### Stretch
@@ -2202,7 +2242,9 @@ Checked read-only on `claude-mode` at **`6c0b4da`**, newer than **`c17d05b`**; `
 | Ward lantern cleanse | **OPEN** | `34c4984`, `635e317` | Dodging through a lit lantern cleanses one stack (`Greybox/Sector4LanternWardBootstrap.cs:416-424`). Differences: one **static** 8 s cooldown darkens both lanterns (`:386`, `:423`); lanterns stand at radius **10 m** (`:103-104`) instead of 14 m; only an entry into the small collider counts (`:416-420`), not a dodge passing within 2.0 m; starting a dodge while already inside does nothing |
 | Miyako gear-tear (handoff step 9) | **FIXED** | `f5df3a4` | `Flow/Sector4Flow.cs:31-43` starts the shared 2.50 s gear-tear and stays in Sector 4. `Flow/GearTearSequence.cs:105-114` detaches the gear, `:259-264` applies the plug-suit colour, and `:155-168` grants Lantern Exchange, then scrap, then gear acquired |
 | Miyako reward ability (handoff step 10) | **OPEN** | `4a76935` | Lantern Exchange is usable: 15 HP heal, 12 s cooldown, three ticks of 5 / 4 (`Player/KatanaCombatController.cs:547-617`). `_lanternHealed` is **never reset** (`:67`, `:591-598`), so the 45 HP cap lasts for the whole scene instead of each boss encounter, including Heptarch retries. It also counts overhealing and silently replaces the Sector 3 signature ability (`Flow/GearTearSequence.cs:159`); the spec stores the extra ability for a printer choice |
-| XP ending at 1,129, or 842 when Miyako is picked | **OPEN** | `f001725`; fallback from `45da707` | **Miyako picked: 842, correct.** Miyako fought: **1,139 XP/scrap** of nominal rewards instead of **1,129**. `Greybox/Sector4LanternWardBootstrap.cs:332` sets S4-S1's clear bonus to 0, but `Enemies/SquadDirector.cs:151` awards 10 whenever the bonus is 0. S4-S1 gives 62 instead of 52, so Sector 4 squads give **177** instead of 167. Both routes still reach the Heptarch at level 10. Separate display issue: the HUD's `Xp` stops counting once level 10 is reached (`Flow/RunState.cs:364-368`), and clear bonuses do not add to `Scrap` (`SquadDirector.cs:151`), so neither HUD counter shows the nominal total. The optional S4-O1 platform exists (`Sector4LanternWardBootstrap.cs:66`) but has no 30 XP pickup |
+| XP ending at 1,129, or 842 when Miyako is picked | **FIXED** | `686cd99`; originally `f001725`, fallback from `45da707` | **Miyako picked: 842. Miyako fought: 1,129.** At `71fb5d9`, `Enemies/SquadDirector.cs:187-188` awards `ClearBonusXp` as set, and S4-S1 keeps its 0 (`Greybox/Sector4LanternWardBootstrap.cs:347`); the old fallback of 10, which gave **1,139**, is removed. The same commit made `Xp` keep counting past level 10 (`Flow/RunState.cs:364-370`) and gave S4-O1 its 30 XP pickup (`Sector4LanternWardBootstrap.cs:66-76`). Remaining display and wallet work: clear bonuses still add XP only, so the HUD's `Scrap` counter is **65** below XP on the main route and **54** below when Miyako is picked. The new wallet must credit them (§10.6). |
+| Camera step 1 and related fixes | **IN PROGRESS** | reported by coordinator, Jan 1, 2027 | Unity has started camera step 1, the exploration rig (§5.2), plus three fixes: add Miyako to the lock-on search, measure lock-on release from the boss root, and set Iris’s intro to **6 s** instead of 2.67 s. Verify after completion that Miyako can be locked on, Iris releases beyond 30 m, and Iris’s intro lasts 6 s. |
+| Printer still offers retired upgrades | **OPEN** | checked at `71fb5d9` | `Flow/PrinterStation.cs:22-31` and `:152-163` still list the retired Tempered Edge, Posture Breaker, Reinforced Plating and Twin Thrusters, and spending a refinement charge raises those (`PrinterStation.cs:247`, `Flow/RunState.cs:305-311`). The GDD says refinements raise stolen abilities (§10.2); the generic purchases were retired in §10.4. Unused legacy prices remain in `PrinterStation.NextCost` (`:304-311`). Switch refinement charges to stolen abilities, and do not wire the new home-base tiers to these legacy upgrades (§10.6). |
 | Sector 4 presentation (handoff step 11) | **OPEN** | `ee93c44`, `607e8f9` | Lantern posts and comm lines exist (`Greybox/Sector4LanternWardBootstrap.cs:232-279`). Miyako is still a capsule in play: `Bosses/MiyakoVisual.cs:11` keeps `UseModel` false. Elf owns the final art; placeholders do not need to block play |
 | Sector 3 Crown Spire kit wired in | **FIXED** | `acb34ec`, `c9058ab`, `3374d76` | `Greybox/Sector3ApproachBootstrap.cs:111-122` and `Greybox/Sector3ArenaBootstrap.cs:41-57` place the kit; `Resources/Boss/Sector3Kit.asset` resolves 50 entries and contains all 44 pieces referenced by those scripts. Later fixes removed the sealed squad decks, lift jumps and fall-plane soft-lock (`Sector3ApproachBootstrap.cs:97-109`, `:293-300`, `:416-429`). Known non-blocking leftover from QA rr30: the permanent right seal blocks the optional S3-D side dive |
 | Sector 3 connector layout | **FIXED** | `acb34ec` | `Greybox/Sector3ApproachBootstrap.cs:115-122` places two `s3_connector_4x12` pieces (4 × 12 m each), the first at the axis and the second halfway out, with `s3_anchor_gate_6x6` at the halfway point. Route 0, (23.96, 0, 1.41) (`:26`), is 24.0 m from the axis, so the total is 24 m and the gate is at 12 m |
@@ -2265,8 +2307,18 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 - **Animation clip list (v0.6.9):** [animation-clip-list.md](animation-clip-list.md) lists **278 clips** for the hero and bosses: **214 new** clips to author, **58** that can be adapted (37 derived from other clips and 21 from the existing hero mockup), and **6** already in Unity. By tier: **P0 69, P1 38, P2 74, P3 33, P4 64**. The six Unity clips are the hero idle (P4) and five **P1** parkour clips from **`71f01fe`**: `Hero_WallRun`, `Hero_WallJump`, `Hero_CliffDive`, `Hero_CliffDive_Loop` and `Hero_SelfCatch`. The parkour clips are not yet wired to an Animator Controller and overlap five of the earlier P1 traversal entries; folding them into those entries would leave 273 clips. The later P0 batch in `16113e7` is noted in the list but not reflected in these status counts. Miyako owns **7** clips (4 new, 3 adapted), plus the hero ability `hero_ability_lantern_exchange`; all are P4. The two added Miyako clips, `miyako_lantern_burst` (adapted) and `miyako_intro` (new), are **flagged as proposed** and can use placeholders. Because she is pickable, `miyako_sweet` and `miyako_reunion` are needed. Deliver in priority order from P0 to P4; the fifteen starting P0 clips support the first friends playtest. The eight level 3–6 hero clips are also listed in §10.5.
 
 - Style: stylized 3D anime, clean silhouettes, not chibi, not photoreal. Unity URP toon materials.
+
+- **World style — Synthwave (chosen by Peter, Jan 1, 2027, 3:50 PM ET):** a cyan-dominant grid that dims near combat, a sunset skybox, chrome and low bloom. This applies within the stylized anime direction; Elf still owns final art.
+  - **Combat dimming and backgrounds:** dim the grid when combat starts, and bias the camera so combat floors and enemies sit against dimmer backgrounds. Do not frame bright grid lines or the sunset directly behind a telegraphing enemy.
+  - **Telegraphs:** unchanged, white `#FFFFFF` for parry and red `#E0402F` for dodge. Keep bloom low so white telegraphs stay crisp.
+  - **Chrome:** chrome reflections must not create white-looking highlights that could be mistaken for telegraphs.
+  - **Astral hand:** keep the astral hand cyan `#00F0FF` distinct from the cyan grid, for example with a thin dark edge (**PROPOSED**).
+  - **Magenta:** the chosen girl's magenta `#E83BD0` stays off combat floors, including grid lines, decals and reflections.
+  - Details: [camera-spec.md](design/camera-spec.md) §4. Reference: `concept-art/world/2027-01-01/style-directions/PICK.md`.
+
 - Palette: cool cyan/steel city, magenta **`#E83BD0`** (**PROPOSED**) / crimson accents for the chosen girl (magenta is reserved for her), white-gold parry sparks, red for danger telegraphs and the ending.
 - **Reserved accent colors:** the chosen girl uses magenta **`#E83BD0`** (**PROPOSED**) for a thin rim light, a line under her subtitle name and a ring on her portrait, without tinting her whole outfit. Interaction purple `#8E5BD8` marks checkpoints, printers, boss gates and other interactables. Vela uses indigo `#2F55D4` and lime, **38°** of hue away from interaction purple; magenta remains reserved for the chosen girl. The Titan Core's accent tint and the Sector 3 boss accents follow whichever Conductor holds Sector 3 (§8.3).
+- **Home base (Peter picked Synthwave, 3:50 PM):** cyan-dominant grid, sunset skybox, chrome, low bloom. The base is not a combat floor, but it uses no magenta except the chosen girl's portrait ring `#E83BD0`. Trophies show stolen gear only, never a girl. Placeholder art; Elf owns the final look (§10.6).
 - The Gunner's cyan-blue visor `#25AEF5` (**201°**) and Vela's indigo `#2F55D4` (**226°**) are **26°** of hue apart. Vela's indigo is also darker and deeper. This is acceptable because the Gunner and Vela never share the spotlight.
 - **Outfits (v0.6.0):** outfits are personality-based and Twitch-streamable. Midriff, shoulders, shorts and tasteful cleavage are fine; no nudity, no sheer or see-through clothing, and all characters are clearly adult. No school settings or uniforms. This replaces the earlier rule requiring fully clothed combat outfits. Each girl's gear-stripped state is her original full-coverage plug suit (§2.3).
 - Original designs only: no real people, no recognizable characters, no lookalikes. Neither Brawler should resemble any existing character.
@@ -2298,7 +2350,7 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 | 9 | Dodge i-frames were 0.05–0.22 s | Define a clear starter dodge window | Use **0.00–0.20 s**; keep 5 m, 0.18 s and 0.45 s cooldown |
 | 10 | Stretch Focus move Iaido Draw; Kaede also uses a draw-slash | Add one starter quick draw | Replace the stretch Focus move with **Reversed Tide**. Keep Kaede's teleport ability distinct (§4.7) |
 | 11 | Internal floor 30+ min, target 45–60 min | **Corrected:** 20–33 min was QA's current run estimate (about 20.5 min skilled, about 33 min first clear), not a Peter target | **Closed as a design conflict.** Keep the 30+ min floor and 45–60 min target and the encounter-based level curve. New design estimates: **51 min MVP**, **54.5 min Target**. Continue measuring playtests because QA's current estimate is shorter |
-| 12 | Scrap was previously spent at the printer | Level-up progression | **Closed — decided (v0.6.2): Option 1.** Scrap is XP; printer refinements are free. Option 2, separate XP and scrap, was rejected. `OnScrapIntake` feeds XP except for `BossGear` |
+| 12 | Scrap was previously spent at the printer | Level-up progression | **Closed — decided (v0.6.2): Option 1.** Scrap is XP; printer refinements are free. Option 2, separate XP and scrap, was rejected. `OnScrapIntake` feeds XP except for `BossGear`. **Updated (Peter, 3:55 PM):** scrap also fills a spendable wallet for the new home-base printer and resin caster tiers only; refinements stay free (§10.6) |
 | 13 | Existing controller docs and some level descriptions allow aerial attacks, dash strike and wall run from the start | Starter kit must be minimal | Lock those moves behind levels or boss steals. Keep air dash as the airborne form of the starter dodge because existing early 8 m gaps require it. If Peter wants no air dash at the start, convert those early gaps to stepping platforms |
 | 14 | Earlier notes in this revision could have been read as changing the final boss | **Correction:** Heptarch Engine remains the final boss | **Closed.** The Heptarch Engine remains the final boss. **v0.6.9:** Miyako is added and pickable as the stretch Sector 4 boss (§6.5) |
 | 15 | Existing falls into voids already respawn the hero; ordinary landings had no separate fall damage | Slot 2 adds cliff dive and self-catch | Add fall damage only to new marked hard-landing floors after slot 2. Keep earlier drops and scripted shafts safe |
@@ -2315,6 +2367,7 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 4. **Pick-1-of-3 level-ups:** this draft uses automatic fixed level-ups (§10.5). Confirm.
 5. **Title and final girl names.**
 6. **Dialogue:** subtitles only, or original voices?
+7. **Home base:** **closed — DECIDED (coordinator), open to change if Peter objects.** Tier costs and perks accepted; the final-approach printer links to the base; the resin caster is a separate machine used only in the base; no refunds; no extra picked-Miyako squads ([home-base-spec.md](home-base-spec.md) §5.2, §7).
 
 ### For Elf (The Nose Knows) — boss art and spectacle direction
 
@@ -2360,3 +2413,5 @@ Add these entries to `AI_DISCLOSURE.md` when the doc is committed.
 | Grok Bot (Jam Game & Boss Designer) | In-place v0.6.9 update: approved Miyako cinematics, animation clip additions, and squad-lock run-time estimates, based on a read-only check of commit ee93c44 | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | In-place v0.6.9 update: Unity integration status recheck, and proposed extra time for the picked-Miyako route, based on a read-only check of commit 6c0b4da | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.7.0 robot arsenal update and robot-arsenal spec, including the Heavy Striker, based on a read-only check of commit 6c0b4da | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.7.0 gameplay camera section, camera spec and Synthwave world-style note, based on a read-only check of commit 556f613 and the style choice in d78093a | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | Hero home base spec and GDD patch: scrap wallet, base link, growth and trophies, printer and resin caster tiers, based on a read-only check of commit 71fb5d9 | Jan 1, 2027 (America/Detroit) |

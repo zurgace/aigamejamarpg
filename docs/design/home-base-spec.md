@@ -1,9 +1,9 @@
 # Hero home base spec: growth, scrap wallet, printer and resin caster tiers
 
-> **Status:** mixed. The structure Peter approved at **3:55 PM ET on Jan 1, 2027** ("go with your default", relayed by the coordinator) is marked **DECIDED**. All tuning in this spec (tier benefits, costs, minutes, scope cuts, layout numbers, colours beyond the existing rules) is **PROPOSED** for Peter's review.
+> **Status:** mixed. The structure Peter approved at **3:55 PM ET on Jan 1, 2027** ("go with your default", relayed by the coordinator) is marked **DECIDED**. Six follow-up calls are marked **DECIDED (coordinator), open to change if Peter objects** (see §0). Remaining tuning (minutes, scope cuts, layout numbers, colours beyond the existing rules) is **PROPOSED** for Peter's review.
 > **Written by:** Jam Game & Boss Designer (Grok Bot), Jan 1, 2027, America/Detroit.
 > **Checked against:** `(local)` v0.7.0, `levelup-unlocks-lv3-6.md`, the sector encounter and greybox specs, `sector4-miyako-stretch-spec.md`, `robot-arsenal-spec.md`, `fifteen-minute-check.md`, and `zurgace/aigamejamarpg` `claude-mode` at **`71fb5d9`** (read-only).
-> **GDD:** GDD.md is not edited. The matching GDD changes are in [home-base-gdd-patch.md](home-base-gdd-patch.md).
+> **GDD:** folded into GDD v0.7.1 through [home-base-gdd-patch.md](home-base-gdd-patch.md). Later coordinator decisions are recorded in both this spec and the GDD.
 > **Art:** every model, material and prop named here is a **placeholder**. Elf owns the final art.
 
 ## 0. Decisions and proposals at a glance
@@ -16,7 +16,13 @@
 | Each defeated girl adds one base expansion and a trophy of her stolen gear (gear only, no girl present) | **DECIDED** (Peter, 3:55 PM) |
 | The 3D printer and the resin caster each get 3–4 visual tiers, tied to scrap upgrades | **DECIDED** (Peter, 3:55 PM) |
 | The new tiers cost wallet scrap. This supersedes the 11:37 AM "printer doesn't charge" rule **for the new tiers only**; existing free refinements stay free | **DECIDED** change, flagged in §1.1 |
-| Wallet income rules, tier costs, tier benefits, travel timings, layout, growth-state details, UI, minutes, MVP/Target cuts | **PROPOSED** |
+| Tier costs: printer 100 / 160 / 310, caster 90 / 150 / 330; perks P1–P3 and C1–C3 as in §4 | **DECIDED (coordinator), open to change if Peter objects** |
+| The final-approach printer also links to the base | **DECIDED (coordinator), open to change if Peter objects** |
+| The resin caster works only in the base | **DECIDED (coordinator), open to change if Peter objects** |
+| No refunds on tier purchases | **DECIDED (coordinator), open to change if Peter objects** |
+| The resin caster is a separate machine from the printer | **DECIDED (coordinator), open to change if Peter objects** |
+| No extra picked-Miyako squads are un-held; the route estimates 30.133 min skilled (§5.2) | **DECIDED (coordinator), open to change if Peter objects** (rule to un-hold the minimum needed) |
+| Other wallet income rules, travel timings, layout, growth-state details, UI, minutes, MVP/Target cuts | **PROPOSED** |
 
 ## 1. Scrap economy
 
@@ -34,7 +40,7 @@ At **11:37 AM ET**, Peter decided: **"scrap counts as XP, and the printer doesn'
 
 1. **One wallet, `scrapWallet`.** Add it to `RunState`. It is separate from `Xp` and from the legacy `Scrap` field.
 2. **Income equals XP income, 1:1.** Every reward that adds XP adds the same amount to the wallet at the same moment: robot drops, squad-clear bonuses, caches, boss rewards and progression bonuses. `BossGear` intake adds nothing, as today.
-3. **Spending** subtracts from `scrapWallet` only. No refunds in MVP; Target may add a refund at the base only (open question).
+3. **Spending** subtracts from `scrapWallet` only. **No refunds on tier purchases** in MVP or Target: **DECIDED (coordinator), open to change if Peter objects**.
 4. **Death and Retry** keep the wallet, the same way XP is kept (GDD §10.1).
 5. **New run** (`RunState.BeginRun`, `:128`) resets the wallet, both tier levels and the return anchor.
 6. **Level 10:** XP past level 10 still adds to the wallet, so late scrap still matters.
@@ -86,7 +92,7 @@ Sources: GDD §10.1 and §10.5; `sector4-miyako-stretch-spec.md` §3.4 and §5. 
 
 Collectible optional income today: **125** on the main route, **95** on the Miyako-picked route. If the Sector 3 pickups are added, **220** and **190**.
 
-### 1.5 Tier costs (PROPOSED)
+### 1.5 Tier costs (DECIDED (coordinator), open to change if Peter objects)
 
 Each machine has its base look (tier 0) and **3 purchasable tiers**, so 4 visual tiers each, inside Peter's "3–4". Tiers are bought in order on each machine.
 
@@ -146,13 +152,13 @@ Each defeated sector girl boss grants one free refinement charge (`GearTearSeque
 | After slot 3 boss | `sector3_postboss` (`Sector3ArenaBootstrap.cs:73`) | **Yes** |
 | Sector 4, before Miyako | `sector4_preboss` (`Sector4LanternWardBootstrap.cs:109`) | No |
 | After Miyako | `sector4_postboss` (`Sector4LanternWardBootstrap.cs:105`) | **Yes** |
-| Final approach, before the Heptarch | `final_approach` (`CradleChamberBootstrap.cs:128`) | **Yes (PROPOSED addition)** |
+| Final approach, before the Heptarch | `final_approach` (`CradleChamberBootstrap.cs:128`) | **Yes** |
 
-The final-approach printer is not a post-boss printer, but it is the last printer before the Heptarch, and on the picked route it is the first chance to spend the final 115. Adding the link there is a small extension of the decided rule; Peter can drop it.
+The final-approach printer is not a post-boss printer, but it is the last printer before the Heptarch, and on the picked route it is the first chance to spend the final 115. It also links to the base: **DECIDED (coordinator), open to change if Peter objects**.
 
 ### 2.2 Link and return (PROPOSED behaviour)
 
-- **Prompt:** within the printer's 2 m radius, show "E / RB: Printer" as today, plus "Q / LB: Home base" on linked printers. In the printer UI, add a **Home base** button.
+- **Prompt:** within the printer's 2 m radius, show "E / RB: Printer" as today, and add a **Home base** button inside the linked printer’s UI. Do not use Q / LB, which are Parry / Guard.
 - **Return anchor:** on leaving, save `returnScene`, `returnPosition`, `returnRotation` and the printer ID in `RunState`. The anchor is kept on death.
 - **Arrival at base:** the hero appears at the home-base respawn (0, 0.9, 4) (`HomeBasePrinterBootstrap.cs:19`), facing the printer.
 - **Return:** a **Return pad** beside the lift, or a "Return to route" button in the base printer UI. One press returns the hero to the saved anchor, facing as saved. The lift to Sector 1 stays as the first-visit exit only.
@@ -235,13 +241,13 @@ Reuse the gear meshes from each girl's gear-tear where they exist; otherwise use
 
 ## 4. 3D printer and resin caster tiers
 
-**DECIDED:** 3–4 visual tiers each, tied to scrap upgrades. **PROPOSED:** 4 visual tiers each (base + 3), the benefits below, and the caster definition.
+**DECIDED:** 3–4 visual tiers each, tied to scrap upgrades. 4 visual tiers each (base + 3), the perks below and the caster as a separate machine: **DECIDED (coordinator), open to change if Peter objects**. Visual descriptions remain placeholders.
 
 ### 4.1 What the resin caster is (original concept)
 
-The **resin caster** is a bench-sized machine beside the printer. It melts spare scrap and robot plating into tinted **katana resin**, then pours and cures a thin resin coat over the hero's **katana fittings**: the hilt wrap, guard and scabbard. Each tier gives a new finish and a small perk. It does not make abilities, and it is not the printer: the printer refines stolen gear, while the caster finishes the hero's own katana. The name "3D/resin printer" in GDD §2 and §10.3 refers to the one printer; this spec treats the caster as a separate machine, as Peter's request describes two machines.
+The **resin caster** is a bench-sized machine beside the printer. It melts spare scrap and robot plating into tinted **katana resin**, then pours and cures a thin resin coat over the hero's **katana fittings**: the hilt wrap, guard and scabbard. Each tier gives a new finish and a small perk. It does not make abilities, and it is not the printer: the printer refines stolen gear, while the caster finishes the hero's own katana. The name "3D/resin printer" in GDD §2 and §10.3 refers to the one printer; this spec treats the caster as a separate machine, as Peter's request describes two machines. **Separate machine: DECIDED (coordinator), open to change if Peter objects.**
 
-### 4.2 Printer tiers (PROPOSED)
+### 4.2 Printer tiers (costs and benefits: DECIDED (coordinator), open to change if Peter objects; visuals: placeholder)
 
 | Tier | Cost | Visual (placeholder, for World and Elf) | Benefit |
 |---|---:|---|---|
@@ -252,7 +258,7 @@ The **resin caster** is a bench-sized machine beside the printer. It melts spare
 
 "Printer visit" means opening any printer UI, in the base or on the route. The heal is applied when the UI opens and never during combat.
 
-### 4.3 Resin caster tiers (PROPOSED)
+### 4.3 Resin caster tiers (costs and benefits: DECIDED (coordinator), open to change if Peter objects; visuals: placeholder)
 
 | Tier | Cost | Visual (placeholder) | Finish | Benefit |
 |---|---:|---|---|---|
@@ -261,7 +267,7 @@ The **resin caster** is a bench-sized machine beside the printer. It melts spare
 | C2 | 150 | Adds a chrome hood and a second vat (amber) | **Sunset Amber** coat, plus a resin band on the scabbard | **+10 max posture** |
 | C3 | 330 | Adds a chrome pour arm, three vats and a lit curing chamber | **Deep Chrome** coat with a cyan edge line | **+5% posture damage from parries** (perfect and normal) |
 
-The caster is used only in the base. Finishes apply at once and are kept on death.
+The caster is used only in the base (**DECIDED (coordinator), open to change if Peter objects**). Finishes apply at once and are kept on death.
 
 ### 4.4 Fairness checks (PROPOSED)
 
@@ -278,7 +284,7 @@ The caster is used only in the base. Finishes apply at once and are kept on deat
 | Piece | MVP | Target |
 |---|---|---|
 | Wallet in `RunState`, credited with all XP, HUD display | Yes | Yes |
-| Base link and return on post-boss printers, fade | Yes | Yes, plus the final-approach printer link |
+| Base link and return on post-boss printers and the final-approach printer, fade | Yes | Yes |
 | Growth: 4 slot modules as greybox rooms with sliding panels | Yes, simple boxes | Yes, Synthwave kit pieces |
 | Trophy plinths | Placeholder shapes for all 9 girls | All 9 trophy props with detail |
 | Portrait wall | 8 or 9 frames, placeholder colours | Portraits with art |
@@ -307,7 +313,7 @@ World and Character Art placeholder work is included in the growth, trophy and v
 
 Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** Our own targets, not jam rules: a **30+ minute** floor and **45–60 minutes**.
 
-Assumed visits: one base round trip after each defeated girl, plus one from the final-approach printer if that link is kept. Each round trip is about **0.3 min skilled / 0.5 min first-timer**. Looking at new rooms and reveals adds about **0.1 / 0.2 min** per expansion.
+Assumed visits: one base round trip after each defeated girl, plus one from the final-approach printer. Each round trip is about **0.3 min skilled / 0.5 min first-timer**. Looking at new rooms and reveals adds about **0.1 / 0.2 min** per expansion.
 
 | Route | Visits | Added skilled / first-timer | Current MVP estimate | With home base |
 |---|---:|---:|---:|---:|
@@ -315,7 +321,26 @@ Assumed visits: one base round trip after each defeated girl, plus one from the 
 | Miyako picked | 3 (+1) | +1.2 / +2.1 (+0.3 / +0.5) | 28.6 / 46.3 | **29.8 / 48.4** (**30.1 / 48.9** with the final-approach visit) |
 
 - Every route stays far above the 15-minute FAQ floor.
-- The picked route's skilled estimate reaches our own 30-minute floor only if the final-approach visit happens (30.1). Without it, 29.8 is 0.2 short. The held proposal of two extra squads on the picked route (`sector4-miyako-stretch-spec.md` §6.1) would also close that gap.
+- The picked route clears our own 30-minute floor with the final-approach visit: **30.133 min**. Without that visit it is **29.833 min**.
+
+**Coordinator decision — DECIDED (coordinator), open to change if Peter objects:** no extra squad is un-held. Both Option A squads (9 + 9 robots), and Options B and C, stay on hold.
+
+| Picked-Miyako route, skilled | Calculation | Minutes |
+|---|---|---:|
+| Before robot arsenal | Section 4 timing table | 28.3 |
+| MVP robot arsenal | 20 s / 60 | +0.333 |
+| **Current estimate** | | **28.633** (shown as 28.6) |
+| Three post-boss base visits | 3 × 0.3 | +0.9 |
+| Three new rooms and reveals | 3 × 0.1 | +0.3 |
+| **Without final-approach visit** | | **29.833** (shown as 29.8) |
+| Final-approach base visit | 1 × 0.3 | +0.3 |
+| **With final-approach visit, 0 extra squads** | | **30.133** (shown as **30.1**) |
+| If the first Option A squad were added | 9 × 6 s + 6 s = 60 s | 31.133 |
+| If both Option A squads were added | 120 s | 32.133 |
+
+First-timer: 45.6 + 39.2 / 60 = 46.253; plus 4 × 0.5 base visits and 3 × 0.2 for rooms = **48.853**, or **48.9** from the rounded 46.3. With no extra squads the picked route still ends at **842 XP**.
+
+Base visits are optional, so the 0.133 min (8 s) margin depends on the player making all four visits. If a timed playtest is under 30.0 min, the first fallback is the **first** Option A squad only (9 robots, no XP or wallet scrap). These are static estimates, not timed runs.
 - First-timer estimates stay inside 45–60 on both routes.
 
 ### 5.3 Unity build order (cheapest first, PROPOSED)
@@ -364,19 +389,23 @@ Assumed visits: one base round trip after each defeated girl, plus one from the 
 ## 6. Pushback on the defaults
 
 1. **Wallet source:** agreed, but the wallet must include squad-clear bonuses, which the current `Scrap` counter misses (§1.2).
-2. **Final-approach printer:** propose adding the base link there too, so the last income can be spent before the Heptarch (§2.1).
+2. **Final-approach printer:** adds the base link there too, so the last income can be spent before the Heptarch (§2.1). **DECIDED (coordinator), open to change if Peter objects**.
 3. **Caster benefit "longer parry window":** not used; it would make parries easier. Caster perks change posture only (§4.4).
 4. **Trophy "per defeated girl":** agreed, implemented per slot so any lineup works (§3.1).
 5. **Lounge portraits:** read as a portrait wall in the base's E3 lounge; the Pairing Lounge stays a cutscene set.
 
 ## 7. Open questions for Peter
 
-1. Tier costs (§1.5) and benefits (§4.2–4.3): OK as proposed?
-2. Should the final-approach printer also link to the base?
-3. Should the resin caster be usable only in the base, as proposed?
-4. Should tier purchases be refundable at the base?
-5. Is the resin caster a separate machine from the "3D/resin printer", as this spec assumes?
-6. Should the picked route get the held extra-squads option if its skilled estimate stays just under 30 minutes?
+The previous six questions were closed by the coordinator. Each answer is **DECIDED (coordinator), open to change if Peter objects**:
+
+1. **Closed:** tier costs (§1.5) and benefits (§4.2–4.3) accepted as proposed.
+2. **Closed:** the final-approach printer also links to the base.
+3. **Closed:** the resin caster works only in the base.
+4. **Closed:** no refunds on tier purchases.
+5. **Closed:** the resin caster is a separate machine from the printer.
+6. **Closed:** no extra picked-Miyako squads are un-held; the estimated skilled run is 30.133 min (§5.2).
+
+No home-base questions for Peter remain open here. Scope cuts and the remaining layout and UI details are still proposals.
 
 ## AI tools used
 

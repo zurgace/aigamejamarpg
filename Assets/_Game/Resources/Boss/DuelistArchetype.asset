@@ -98,8 +98,8 @@ MonoBehaviour:
     proposedTimings: 1
     hits:
   - id: sweep
-    startupFrames: 42
-    startupFramesPhase2: 42
+    startupFrames: 48
+    startupFramesPhase2: 48
     activeFrames: 12
     recoveryFrames: 45
     parryable: 0

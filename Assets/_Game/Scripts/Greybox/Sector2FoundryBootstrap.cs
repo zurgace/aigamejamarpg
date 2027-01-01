@@ -278,17 +278,17 @@ namespace Game.Greybox
         void PlaceSquads(Transform player)
         {
             var run = RunState.Ensure();
-            PlaceSquad("S2_S1", player, new Vector3(0f, 1f, 18f), SquadTrigger.BuildS2MvpS1("S2_S1", new Vector3(0f, 0f, 25f)), run.SquadCleared("S2_S1"), 15);
-            PlaceSquad("S2_S2", player, new Vector3(0f, 1f, 68f), SquadTrigger.BuildS2MvpS2("S2_S2", new Vector3(0f, 0f, 76f)), run.SquadCleared("S2_S2"), 16);
+            PlaceSquad("S2_S1", player, new Vector3(0f, 1f, 18f), SquadTrigger.BuildS2MvpS1("S2_S1", new Vector3(0f, 0f, 25f)), run.SquadCleared("S2_S1"), 15, 18f);
+            PlaceSquad("S2_S2", player, new Vector3(0f, 1f, 68f), SquadTrigger.BuildS2MvpS2("S2_S2", new Vector3(0f, 0f, 76f)), run.SquadCleared("S2_S2"), 16, 20f);
         }
 
-        static void PlaceSquad(string id, Transform player, Vector3 trigger, SquadWave[] waves, bool cleared, int bonus)
+        static void PlaceSquad(string id, Transform player, Vector3 trigger, SquadWave[] waves, bool cleared, int bonus, float width)
         {
             if (cleared)
                 return;
             var go = new GameObject("SquadTrigger_" + id);
             var squad = go.AddComponent<SquadTrigger>();
-            squad.Configure(id, 1, player, trigger, new Vector3(16f, 4f, 2f), waves);
+            squad.Configure(id, 1, player, trigger, new Vector3(width, 4f, 2f), waves);
             squad.ClearBonusXp = bonus;
         }
 

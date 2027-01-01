@@ -163,11 +163,12 @@ namespace Game.Enemies
             return new[]
             {
                 Wave(WaveTrigger.OnArenaTrigger, 2, 30,
-                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, -6f, 8f, 1.9f),
-                    Slot(squadId + "_Gunner_B", RobotKind.Gunner, origin, 6f, 8f, 1.9f)),
-                Wave(WaveTrigger.OnWaveCleared, 2, 30,
-                    Slot(squadId + "_Striker_A", RobotKind.Striker, origin, -3f, 4f),
-                    Slot(squadId + "_Striker_B", RobotKind.Striker, origin, 3f, 4f))
+                    Slot(squadId + "_Striker_A", RobotKind.Striker, origin, -2f, 2f),
+                    Slot(squadId + "_Striker_B", RobotKind.Striker, origin, 2f, 2f),
+                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, -6f, 8f)),
+                Wave(WaveTrigger.OnFirstDeathInWave, 2, 30,
+                    Slot(squadId + "_Striker_C", RobotKind.Striker, origin, 6f, 2f),
+                    Slot(squadId + "_Striker_D", RobotKind.Striker, origin, -6f, 2f))
             };
         }
 
@@ -188,12 +189,13 @@ namespace Game.Enemies
         {
             return new[]
             {
-                Wave(WaveTrigger.OnArenaTrigger, 2, 30,
+                Wave(WaveTrigger.OnArenaTrigger, 2, 45,
                     Slot(squadId + "_Striker_A", RobotKind.Striker, origin, -4f, 2f),
                     Slot(squadId + "_Striker_B", RobotKind.Striker, origin, 0f, 2f),
+                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, -6f, 6f)),
+                Wave(WaveTrigger.OnFirstDeathInWave, 2, 45,
                     Slot(squadId + "_Striker_C", RobotKind.Striker, origin, 4f, 2f),
-                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, -6f, 6f, 1.9f),
-                    Slot(squadId + "_Gunner_B", RobotKind.Gunner, origin, 6f, 6f, 1.9f))
+                    Slot(squadId + "_Gunner_B", RobotKind.Gunner, origin, 6f, 6f))
             };
         }
 
@@ -201,13 +203,14 @@ namespace Game.Enemies
         {
             return new[]
             {
-                Wave(WaveTrigger.OnArenaTrigger, 2, 30,
+                Wave(WaveTrigger.OnArenaTrigger, 2, 36,
                     Slot(squadId + "_Striker_A", RobotKind.Striker, origin, -6f, 2f),
                     Slot(squadId + "_Striker_B", RobotKind.Striker, origin, -2f, 2f),
+                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, -4f, 8f)),
+                Wave(WaveTrigger.OnWaveCleared, 2, 36,
                     Slot(squadId + "_Striker_C", RobotKind.Striker, origin, 2f, 2f),
                     Slot(squadId + "_Striker_D", RobotKind.Striker, origin, 6f, 2f),
-                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, -4f, 8f, 1.9f),
-                    Slot(squadId + "_Gunner_B", RobotKind.Gunner, origin, 4f, 8f, 1.9f))
+                    Slot(squadId + "_Gunner_B", RobotKind.Gunner, origin, 4f, 8f))
             };
         }
 
@@ -215,23 +218,27 @@ namespace Game.Enemies
         {
             return new[]
             {
-                Wave(WaveTrigger.OnArenaTrigger, 1, 0, Slot(squadId + "_Striker_A", RobotKind.Striker, origin, 0f, 4f)),
-                Wave(WaveTrigger.OnWaveCleared, 1, 0,
-                    Slot(squadId + "_Striker_B", RobotKind.Striker, origin, -4f, 2f),
-                    Slot(squadId + "_Striker_C", RobotKind.Striker, origin, 4f, 2f))
+                Wave(WaveTrigger.OnArenaTrigger, 2, 36,
+                    Slot(squadId + "_Striker_A", RobotKind.Striker, origin, 0f, 2f),
+                    Slot(squadId + "_Striker_B", RobotKind.Striker, origin, 4f, 2f)),
+                Wave(WaveTrigger.OnFirstDeathInWave, 2, 36,
+                    Slot(squadId + "_Striker_C", RobotKind.Striker, origin, -4f, 2f),
+                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, 0f, 6f))
             };
         }
 
         public static SquadWave[] BuildS3MvpS2(string squadId, Vector3 origin)
         {
-            var striker = Slot(squadId + "_Striker_A", RobotKind.Striker, origin, -4f, 4f);
-            striker.forceRedOpener = true;
             return new[]
             {
-                Wave(WaveTrigger.OnArenaTrigger, 1, 0, striker),
-                Wave(WaveTrigger.OnWaveCleared, 2, 45,
-                    Slot(squadId + "_Striker_B", RobotKind.Striker, origin, 4f, 4f),
-                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, 0f, 10f, 1.9f))
+                Wave(WaveTrigger.OnArenaTrigger, 2, 30,
+                    Slot(squadId + "_Striker_A", RobotKind.Striker, origin, -4f, 2f),
+                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, 6f, 8f),
+                    Slot(squadId + "_Gunner_B", RobotKind.Gunner, origin, 0f, 8f)),
+                Wave(WaveTrigger.OnWaveCleared, 2, 30,
+                    Slot(squadId + "_Striker_B", RobotKind.Striker, origin, 4f, 2f),
+                    Slot(squadId + "_Striker_C", RobotKind.Striker, origin, -4f, 2f),
+                    Slot(squadId + "_Gunner_C", RobotKind.Gunner, origin, -6f, 8f))
             };
         }
 

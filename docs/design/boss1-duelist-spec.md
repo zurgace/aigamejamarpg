@@ -489,3 +489,13 @@ All clips use the shared adult humanoid rig and one two-handed long-blade grip. 
 - [ ] Target (**proposed**): a completed active fight takes about 2.5–4 min for a first-time player. Tune HP and posture per sector only, never per girl.
 
 *Written with Grok Bot, Jan 1, 2027.*
+
+## 12. Locked fighting styles (GDD v0.5.8)
+
+Telegraphs keep the existing design: white `#FFFFFF` = parryable, red `#E0402F` = dodge / unparryable (GDD §8 top and §9.1). All new numbers are **PROPOSED**. Slot stats stay 2 × 300 HP and posture 100 for all three Duelists. The §4 shared table is now **Lian's kit**; Kaede and Mireille use their own kits below.
+
+- **Lian:** proud general, crescent glaive, on foot. White sweeping arcs (wide glaive combo, 150° arcs, 4 m reach) and a white spinning combo of three spins. Red charging thrust (the dash charge, 0.8 s tell) and red spinning low sweep (jump). The horse stays a back-burner stretch entrance only.
+- **Kaede:** stoic iaido swordswoman, teleport dashes. White quick-draw slashes, including a two-slash draw string. Red delayed area slash: she sheathes, a red circle of radius 3.5 m forms around her, and the slash lands after 1.0 s; leave the circle. Teleport dash: reappears up to 6 m away in 0.25 s with no hitbox. **No spectral blades.**
+- **Mireille:** ballet fencer. White thrust flurry and pirouette cuts. Rapier echoes repeat each move **one beat later, 0.40 s** (one beat at 150 BPM); each echo is white and is parried on its own beat with a fresh press. Red leaping lunge and red rapier-echo volley (three red echoes, 0.40 s apart). **Riposte:** en garde stance held 1.2 s, blade tip level, soft chime, no telegraph color; a player hit during the stance triggers a white counter thrust (0.30 s startup) that can be parried. If nobody attacks, the stance ends and she recovers for 0.8 s, open to hits.
+- **Tempo:** Audio puts MVP Sector 1 and Sector 3 at 150 BPM, which conflicts with this spec's 180 BPM timings. Keep 5.33 / 2.67 s until Audio and Peter decide (GDD §8.1).
+

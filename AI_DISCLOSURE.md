@@ -266,6 +266,8 @@ No images for this work were generated with the local stable-diffusion.cpp setup
 
 The two boss specs `docs/design/boss-sector2-rhea.md` and `docs/design/boss-sector3-astra.md`, and GDD v0.5.6, were written with Grok Bot (the Jam Designer bot) on 2027-01-01.
 
+GDD v0.5.8 and Sector 3 greybox spec, 2027-01-01, written with Grok Bot (Jam Game & Boss Designer).
+
 # Coding and writing agents
 
 These tools were used on the repository. Add a dated row whenever one of them next touches the repo.

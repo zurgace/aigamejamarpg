@@ -58,8 +58,8 @@ Noa (G4) can reuse this entire Brawler fight with cosmetic overrides only. She i
 
 | Field | Noa override |
 |---|---|
-| Archetype | Amazon tomboy; blunt, athletic, friendly trash talk |
-| Weapon | Heavy round shield-fists, one on each hand socket. Cosmetic only; they do not block attacks |
+| Archetype | American cowboy tomboy (v0.5.8); blunt, athletic, friendly trash talk |
+| Weapon | Twin revolvers (v0.5.8; formerly heavy round shield-fists). Gun-kata kit in §12.2 |
 | Palette (GDD §6.1) and look | Forest green `#2E6B4E` and matte ivory `#E8DFC8`; tied-back hair, armored athletic gear. **Proposed:** dark brown hair `#3B2A22` |
 | VFX and audio (**proposed**) | Green `#55C98A` pressure pulses and steam from forearm vents; compressed-air bursts and metallic disc clanks |
 | `kidnapping` | "Oh, come on. You picked {chosen}? Really?" |
@@ -405,7 +405,7 @@ No Sector 2 boss tempo is defined in the GDD or the audio plans. **Proposed:** B
 3. **Input.** Only a **fresh Deathblow press** after the prompt appears triggers it. Discard buffered or held input from before the break. If the player is dead, do not accept a deathblow.
 4. **Start.** Enter Deathblow. Lock the segment index, disable all combat hitboxes and make the hero invulnerable. Total duration **0.9 s (54f)**, including the approach dash. Both player and boss stay locked until this ends. For a non-final deathblow, also start the 3.00 s music-synced sequence in §6.3.
 5. **Cinematic (proposed staging).** Play the shared deathblow PlayableDirector, binding hero and Rhea at runtime.
-   - **0–0.12 s (0–7.2f):** hero aligns to a point in front of the boss; for a forced break, this is the **player's approach dash**. [`docs/design/player-controller-tuning.md`](player-controller-tuning.md) §7.4 owns this movement: `deathblowApproachTime` = **0.12 s** and `deathblowStandDistance` = **1.0 m**. Use a short trail.
+   - **0–0.12 s (0–7.2f):** hero aligns to a point in front of the boss; for a forced break, this is the **player's approach dash**. [`player-controller-tuning.md`](player-controller-tuning.md) §7.4 owns this movement: `deathblowApproachTime` = **0.12 s** and `deathblowStandDistance` = **1.0 m**. Use a short trail.
    - **0.12–0.40 s (7.2–24f):** side-angle Cinemachine shot. At **24f (0.40 s)**, the hero's `OnDeathblowImpact` animation event fires the cut through Rhea's furnace-core lock, with white-gold flash and sparks.
    - **24–42f (0.40–0.70 s):** hero passes beside the boss; she buckles.
    - **42–54f (0.70–0.90 s):** hero sheathes; blend back to gameplay camera.
@@ -616,3 +616,33 @@ All clips use the shared adult humanoid rig and one two-fist grip. Author attack
 - [ ] Target (**proposed**): a completed active fight takes about 2.5–4.5 min for a first-time player. Tune HP and posture per sector only, never per girl.
 
 *Written with Grok Bot, Jan 1, 2027.*
+
+## 12. Locked fighting styles (GDD v0.5.8)
+
+Telegraphs keep the existing design: white `#FFFFFF` = parryable, red `#E0402F` = dodge / unparryable (GDD §8 top and §9.1). All numbers here are **PROPOSED**.
+
+### 12.1 Rhea super armor
+
+Rhea has big HP, trades hits and has super armor: she absorbs hits and hits back. Slot stats stay 2 × 360 HP and posture 120.
+
+| Rule | Value |
+|---|---|
+| Armored moves | Startup and active frames of Piston uppercut, Ground slam, Grab and toss, Charging shoulder ram, and every Overdrive flurry hit |
+| Not armored | Recovery, idle, approach, stagger, Broken, ForcedBroken |
+| Player hit while armored | Full HP damage; **50% posture damage**; no flinch; move not interrupted; `OnPlayerAttackResolved` result `Armored` (`enemy_armored_hit`) |
+| Breaks armor | Posture break or forced break at HP 0 cancels the move. Parry posture counts in full, so perfect parries are the main way through |
+| Bypasses armor | Hits during her recovery; deathblows |
+| Separate armor | The 1.0 s armor after a transition or break timeout still ignores all posture gain |
+
+### 12.2 Noa gun-kata kit
+
+Noa stays force-paired with Rhea in the Sector 2 slot and keeps the slot stats, arena and rewards, but replaces the shared Brawler moveset and does not use super armor. §1.3's cosmetic-only override is superseded for moves.
+
+| Move | Telegraph | Response | Notes |
+|---|---|---|---|
+| Quick-draw shot | White | Perfect parry deflects it back; normal parry or guard destroys it | Projectile, GDD §4.2 |
+| Pistol-whip / kick string | White | Parry each hit | Close range |
+| Fan-the-hammer spray | Red | Dodge sideways | Cone 6 m, 60° |
+| Lasso yank | Red | Dodge sideways or dash with i-frames | Pulls the player 4 m, then a point-blank shot |
+| Reload | None | Hit her | 1.5 s opening after a spray or 6 shots |
+

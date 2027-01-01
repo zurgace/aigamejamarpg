@@ -1,9 +1,21 @@
-# [TITLE] — Game Design Document v0.5.7 (revised draft)
+# [TITLE] — Game Design Document v0.5.8 (revised draft)
 
 > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
+
+## Changelog v0.5.8 (Jan 1, 2027)
+
+- **Sector 3 greybox:** new [`sector3-greybox-spec.md`](design/sector3-greybox-spec.md) adopts the World blockout's inverted Crown Spire descent: 12 m transfer lift, three 100 m tiers on a 24 m route radius, spire radius 9 → 7 → 5 m, arena centre (23.81, −48, 77), and a 32 m drop to the Bottom. The last 4 m of K2 is the boss-gate vestibule (§6.2, §9.2).
+- **Sector 3 squads:** MVP mixes use only Strikers and Gunners; the Target keeps the Lancer, Bulwark and Captain (§9.2). The 120 scrap in `Sector3.asset` is the boss reward; squad drops and caches are listed separately (§10.1).
+- **Stomp and shockwave (Audio):** the giant stomp is a local red circle only. The traveling shockwave belongs only to the finger flick (§8.3).
+- **Energy rings:** traversal hazards on tiers 1 and 3 only, never in the Titan arena (§8.6).
+- **Titan Core absorb:** `OnTitanCoreAbsorbed` fires at **1.72 s** into the 6.40 s P1→P2 growth transition. P2→P3 has no second absorb (§8.3).
+- **Spectacle assist window:** normal prompt 0.60 s, then a 0.15 s ramp (0.75 s tail). With assist the prompt lasts 0.90 s = 0.60 s slow-mo + 0.15 s ramp + 0.15 s real-time grace (§8.3).
+- **Tempo (Audio):** Astra stays at 150 BPM, with the Titan phases in half time (75 BPM feel). In MVP, Sector 1 and Sector 3 are both at 150 BPM. This conflicts with Boss #1's 180 BPM timings, which stay unchanged until Audio and Peter decide (§8.1, §8.3).
+- **Locked fighting styles (Peter's roster list):** each girl now has her own kit inside her sector slot (§6.1, §6.4). Rhea gains super armor (§8.2). Noa keeps the Sector 2 slot with a twin-revolver gun-kata kit. Kaede, Lian and Mireille get separate Duelist kits; Kaede has no spectral blades. Iris and Vela get separate Conductor kits and keep the Titan phase. Miyako (G9) is an optional stretch ninth boss, out of MVP (§6.5). Added a per-girl audio hook list (§6.6). Fixed vs random draw and the full personality mapping stay open.
+- **Lounge and home base:** adopted the hatch mechanism, shaft depth, boss step-back beats, home-base lift, cache size and home-base materials from World's v0.5.7 blockouts; removed the proposed marks from the drone exit, hero exit, lift and cache (§6.2.1, §10.1, §10.3).
 
 ## Changelog v0.5.7 (Jan 1, 2027)
 
@@ -402,20 +414,22 @@ Camera: third-person orbit, 4.5 m behind, collision pull-in, lock-on for combat.
 ### 6.1 Cast
 
 - **Hero:** adult anime protagonist, hair over the eyes, simple hair-color toggle (3–4 colors). Light self-insert, no full character creator. Wields a katana.
-- **Eight women (all clearly adult, original designs):** every girl can be the chosen girl or a boss. Each belongs to one fighting-style archetype (§7).
+- **Eight women (all clearly adult, original designs):** every girl can be the chosen girl or a boss. Each belongs to one sector slot (§7). **v0.5.8:** Peter's roster list locks each girl's fighting style (§6.4). Girls in the same slot share sector stats, arena, rewards and the deathblow rules, but no longer have to share one moveset. Inspiration references stay internal; no names, moves or looks copied.
+- **Open decision:** the full personality mapping is still unconfirmed. Personality words below that came with the style list are working notes only.
 
-| # | Working name | Character archetype | Fighting style | Signature weapon | Palette and look |
+| # | Working name | Character archetype | Fighting style (locked, v0.5.8) | Signature weapon | Palette and look |
 |---|---|---|---|---|---|
-| G1 | **Lian** | Disciplined former commander of a cavalry company; formal and competitive | Duelist (Sector 1) | Crescent glaive | Crimson and bronze; long braided hair, armored coat |
-| G2 | **Rhea** | Forge-brawler powerhouse; loud, loves a good fight | Brawler (Sector 2) | Hydraulic pile-driver gauntlets + furnace chest core | Charcoal and furnace orange; cropped copper hair, heavy plated exosuit |
-| G3 | **Astra** | Cool star-navigator; sees everything from a distance | Conductor (Sector 3) | Floating astrolabe disc | Midnight blue and gold; tall collar, long silver-blue hair |
-| G4 | **Noa** | Amazon tomboy; blunt, athletic, friendly trash talk | Brawler (Sector 2) | Heavy round shield-fists | Forest green and ivory; tied-back hair, armored athletic gear |
-| G5 | **Kaede** | Calm swordswoman; polite and precise | Duelist (Sector 1) | Long curved blade | White and indigo; straight dark hair, split-tail coat |
-| G6 | **Iris** | Sky acrobat; playful and showy | Conductor (Sector 3) | Twin hovering rings, used as one projected focus | Sky blue and silver; short swept hair, small thruster fins |
-| G7 | **Vela** | Eccentric inventor and gravity caster | Conductor (Sector 3) | Prism lantern | Indigo `#2F55D4` and lime; round glasses, work apron over armor. When Vela holds Sector 3, her Sector 3 accents and the Titan Core tint are indigo `#2F55D4` |
-| G8 | **Mireille** | Charming court fencer with a teasing streak | Duelist (Sector 1) | Long slender court blade | Plum and rose; wavy hair, tailored armored jacket |
+| G1 | **Lian** | Proud general; formal and competitive | Duelist slot (Sector 1): heavy polearm sweeps, spinning combos, charging thrust; fights on foot | Crescent glaive | Crimson and bronze; long braided hair, armored coat |
+| G2 | **Rhea** | Forge-brawler powerhouse; loud, loves a good fight | Brawler slot (Sector 2): big HP, trades hits, super armor; absorbs hits and hits back | Hydraulic pile-driver gauntlets + furnace chest core | Charcoal and furnace orange; cropped copper hair, heavy plated exosuit |
+| G3 | **Astra** | Cool star-navigator; sees everything from a distance | Conductor slot (Sector 3), unchanged: ranged bolts and lance; absorbs the Titan Core and grows giant | Floating astrolabe disc | Midnight blue and gold; tall collar, long silver-blue hair |
+| G4 | **Noa** | American cowboy tomboy; blunt, athletic, friendly trash talk | Brawler slot (Sector 2): close-range twin-revolver gun-kata. Force-paired with Rhea as the Sector 2 boss | Twin revolvers (**PROPOSED** replacement for the earlier shield-fists) | Forest green and ivory; tied-back hair, armored athletic gear |
+| G5 | **Kaede** | Stoic iaido swordswoman; polite and precise | Duelist slot (Sector 1): calm quick draws and teleport dashes | Long curved blade, drawn from the sheath | White and indigo; straight dark hair, split-tail coat |
+| G6 | **Iris** | Airborne sky acrobat; playful and showy, taunting | Conductor slot (Sector 3): boomerang ring throws, thruster dive kick, ring trap; keeps the Titan phase | Twin hovering rings | Sky blue and silver; short swept hair, small thruster fins |
+| G7 | **Vela** | Eccentric inventor and gravity caster; talkative nerd | Conductor slot (Sector 3): prism beams, gravity well and slam, turrets and drones, misfiring inventions; keeps the Titan phase | Prism lantern | Indigo `#2F55D4` and lime; round glasses, work apron over armor. When Vela holds Sector 3, her Sector 3 accents and the Titan Core tint are indigo `#2F55D4` |
+| G8 | **Mireille** | Ballet fencer; charming, teasing streak | Duelist slot (Sector 1): dance merged with fencing; pirouettes into rapier thrusts, rapier echoes, en garde riposte | Slender rapier | Plum and rose; wavy hair, tailored armored jacket |
+| G9 | **Miyako** (optional, stretch) | Staff healer; disagreeable and taunting | Optional ninth boss, **out of MVP** (§6.5) | Staff | **PROPOSED:** pale jade and white; long dark hair, layered healer robes over armor |
 
-Names are placeholders for Peter and Elf to replace. G5–G8 fill the remaining roster slots from the team plan. Weapons within one fighting style share the same grip and animation set: Duelists hold a long blade, Brawlers fight with both fists, and Conductors project energy from one floating focus.
+Names are placeholders for Peter and Elf to replace. G5–G8 fill the remaining roster slots from the team plan, and G9 is the optional stretch addition. v0.5.8: weapons no longer have to share one grip within a slot; Noa uses twin revolvers, and each girl's kit is in §6.4.
 
 ### 6.2 Beats
 
@@ -440,7 +454,7 @@ Adopted from the World Artist's `key-locations/blockout/MODELER_NOTES_blockouts.
 
 - **Room:** circular floor **24 m** in diameter, 0.5 m thick, with a flush **12 m** black-hex display inlay and a **10 m** ceiling. Walls are 0.5 m thick. Architectural sizes follow the 2 m module. Portraits and character marks use polar placement, and cameras keep their framing positions; these, and small props, are exceptions to the grid.
 - **Hero and portraits:** hero starts at **H (0, 0, −8)**, facing +Z. Eight portrait frames P1–P8, each 1 × 0.2 × 2.4 m and standing on the floor, form a circle of radius **5 m** at 0°, 45°, 90°, 135°, 180°, 225°, 270° and 315°, facing inward. Shrink or fade out the portrait display when the kidnapping begins. P5 (0, 0, −5) and the hero lie on C1's centre line; during the sweet scene, fade both out for C1 only **(proposed)**.
-- **Kidnapping marks:** chosen girl G at **(0, 0, 0)**, facing −Z. Seven rivals surround her at radius **3.6 m**, angles **180° + (i + 0.5) × 360° / 7**, i = 0–6, facing inward. R1–R2 are bosses and R3–R7 operators in MVP; R1–R3 are bosses and R4–R7 operators in Target. Each boss steps inward to radius **2.25 m** to speak.
+- **Kidnapping marks:** chosen girl G at **(0, 0, 0)**, facing −Z. Seven rivals surround her at radius **3.6 m**, angles **180° + (i + 0.5) × 360° / 7**, i = 0–6, facing inward. R1–R2 are bosses and R3–R7 operators in MVP; R1–R3 are bosses and R4–R7 operators in Target. Each boss steps inward to radius **2.25 m** to speak, then steps back to **3.6 m** before the hatch opens (v0.5.8, see the hatch beats below).
 - **Katana:** rack 2 × 0.25 × 1.5 m built into the +X wall, centred at **(11.875, 1.5, 0)**. The katana drops to **(10, 0, 0)**.
 
 Unity cameras use vertical FOV by default; the vertical values below are converted for 16:9.
@@ -453,8 +467,10 @@ Unity cameras use vertical FOV by default; the vertical values below are convert
 
 The pick screen stays on C1. A screen overlay with eight selectable portrait buttons shows names, fighting styles and intros, so every girl is readable even when her 3D frame is seen edge-on or from behind **(proposed)**. Use purple `#8E5BD8` for the selected-frame interaction cue.
 
-- **Drone exit (proposed):** the capture drone starts on the **6 m** docking ring at Y = 6 m and descends to the centre, closing to radius **1.2 m** and covering Y = 0–2.2 m. The bosses step back to radius 3.6 m. A **4 m** diameter hatch at the centre of the display opens, and the drone carries her straight down from **(0, 0, 0)** to **(0, −4, 0)**; then the hatch closes. This follows the operator line and keeps the descent direction. The drone encloses her in a light field without striking her. It has no gameplay collision.
-- **Hero exit (proposed):** at the end of C3, smash cut directly to the hero standing at the start of T0, holding the katana. The pickup happens between shots. The lounge is a cutscene set: the player does not walk through it. Do not build the blockout's optional walking route (4 m exit at (0, 0, 12), descending bridge, lower landing and lift).
+- **Drone exit (v0.5.8, adopted):** the capture drone starts on the **6 m** docking ring at Y = 6 m and descends to the centre, closing to radius **1.2 m** and covering Y = 0–2.2 m. The bosses step back to radius 3.6 m. A **4 m** diameter hatch at the centre of the display opens, and the drone carries her straight down from **(0, 0, 0)** to **(0, −4, 0)**; then the hatch closes. This follows the operator line and keeps the descent direction. The drone encloses her in a light field without striking her. It has no gameplay collision.
+- **Floor hatch (v0.5.8, adopted from World's PROPOSED construction):** circular, **4 m diameter**, centred at **(0, 0, 0)**, cutting the floor and the display inlay. **Two sliding leaves** retract beneath the display inlay along ±Z. Leaf tops are black hex `#232429` to match the inlay, with a thin gold `#C9A45C` rim. Each leaf travels **2 m** and opens or closes in **0.6 s**. Disable the floor collider while the hatch is open. This is a cutscene prop only.
+- **Hatch shaft (v0.5.8):** a 4 m diameter shaft runs from the floor down to **Y = −6 m**, with a dark interior and a closed dark bottom at Y = −6 m. The drone stops at **Y = −4 m**, leaving **2 m** of dark shaft below it. Below Y = −4 the drone and the chosen girl fade into the dark before the hatch closes. Nothing is playable below the hatch, and **the hero never drops through it**; the hero leaves by the smash cut below.
+- **Hero exit (v0.5.8, adopted):** at the end of C3, smash cut directly to the hero standing at the start of T0, **(0, 0, 2)**, facing +Z and holding the katana. The pickup happens between shots. The lounge is a cutscene set: the player does not walk through it. Do not build the optional walking route (4 m exit at (0, 0, 12), descending bridge, lower landing and lift).
 - **Content:** all characters are clearly adult and fully clothed. The capture is non-gory and livestream-safe, with no injury shown.
 
 **Cutscene timing (proposed).** The previous §6.2 labels ran from 0:00 to 0:05 in m:ss notation without saying what clock they used. Five seconds cannot contain the pick or the kidnapping dialogue. Those labels are replaced by the cutscene times below. §11 measures the whole first-run segment in minutes, including the time the player spends choosing.
@@ -469,6 +485,21 @@ The pick screen stays on C1. A screen overlay with eight selectable portrait but
 | Operator line; drone descends and closes | C2 | 15–20 s | 11–16 s |
 | Drone exits through the floor | C2 | 20–23 s | 16–19 s |
 | Katana drops; smash cut to T0 | C3 | 23–26 s | 19–22 s |
+
+**Hatch beats (v0.5.8).** Kidnapping times restart after the sweet scene. The bosses stand at radius 2.25 m while speaking, only **0.25 m** outside the 2 m hatch edge, so they step back **1.35 m** to radius 3.6 m **before** the hatch opens. The step-back takes **1.0 s** and happens at the start of the operator line, inside the existing shot boundaries.
+
+| Beat | Target | MVP |
+|---|---:|---:|
+| Bosses begin stepping back from 2.25 m to 3.6 m; operator line starts | 15.0 s | 11.0 s |
+| Bosses reach 3.6 m | 16.0 s | 12.0 s |
+| Drone has descended and closed; operator shot ends | 20.0 s | 16.0 s |
+| Hatch leaves start opening (0.6 s) | 20.0 s | 16.0 s |
+| Hatch fully open; drone starts down | 20.6 s | 16.6 s |
+| Drone reaches (0, −4, 0) and fades into the dark | 22.4 s | 18.4 s |
+| Hatch closed | 23.0 s | 19.0 s |
+| Katana drops; smash cut to T0 | 23–26 s | 19–22 s |
+
+The hatch never opens while a boss is inside radius 3.6 m. Skipping the cutscene skips these beats.
 
 Kidnapping times restart after the sweet scene. Total scripted opening, arrival + sweet scene + kidnapping: **4 + 5 + 26 = 35 s** in Target and **4 + 5 + 22 = 31 s** in MVP. Cutscenes are skippable **(proposed)**; skipping still equips the katana, keeps the locked lineup and loads T0.
 
@@ -548,9 +579,59 @@ Each girl has **four personal lines**, used whenever she is one of the drawn bos
 - **Skybridge Causeway → Foundry Stacks:** after the Sector 1 boss and post-boss printer, the hero takes a downward drop shaft to the Foundry Stacks.
 - **Entering the Crown Spire:** the Crown Spire hangs downward from the underside of the megastructure. Its **base is its top**, where it attaches to that underside. From the previous sector's post-boss printer (**Foundry Stacks** in the Target build, **Skybridge Causeway** in the MVP), the hero rides a downward transfer lift through the megastructure's lower hull. It stops at the **Crown Anchor**, a deck inside the attachment point. The hero walks horizontally through the Anchor's 6 m × 6 m gate onto the first outer deck of the spire.
 - **Descending the Crown Spire:** three tiers spiral around the hanging spire, each descending **16 m**, for **48 m** in total. Use downward CR2 lifts (8 m in 2.0 s, the same lift running in reverse), descending 4 m lanes and jumps down to lower platforms. The Crown Spire MVP route needs only jumps, air dashes and lifts; requiring wall-runs in later sectors is Target tier. Keep gravity normal and keep every walkable deck, printer and character upright. Only the outer silhouette tapers downward: rebuild or reorient the decorative shaft and outer spires, and place the tower segments from wide at the Anchor to narrow at the tip. Reuse the CR1–CR4 pieces rather than rotating whole rooms upside down. No extra traversal time is needed; §11 keeps 2.5 min.
+- **Sector 3 greybox (v0.5.8):** layout, coordinates, squads, checkpoints, energy-ring placement, vestibule and drop depth are in [`sector3-greybox-spec.md`](design/sector3-greybox-spec.md). Adopted values: transfer lift **12 m** (Y +12 → 0); route centreline radius **24 m**; central spire radius **9 → 7 → 5 m**; **100 m** per tier, **300 m** descent; tip at **Y = −48**; arena centre **(23.81, −48, 77)**, offset beside the spire; the last 4 m of the 10 m K2 corridor is the boss-gate vestibule with CP2; drop shaft **32 m** down to the Bottom's final approach at **Y = −80** (PROPOSED depth).
 - **The tip:** the Titan arena is the 48 m platform at the lowest tip of the spire, after the pre-boss printer and boss gate (§8.3). Keep the arena open above it for at least 30 m; the underside of the megastructure is visible far above.
 - **Exiting to the Bottom:** after the Titan's final deathblow, shrink and defeat banter, the player collects the boss gear and leaves through the exit arch onto a short bridge attached to the tip. This bridge reaches the **post-boss printer** platform for final upgrades (§11, segment 14). Beyond the printer is an **8 m × 8 m** controlled drop shaft with a cyan edge. The hero steps in and drops straight down; a fade covers the scene load, and the braking field lands the hero without damage at the start of **the Bottom's final approach** (§11, segment 15). After the final approach, the hero enters the **Cradle Chamber** through its 180° vestibule and doorway (§8.4). This drop never triggers fall damage.
 - **Art update:** World's concept images and skybox prompts show an upright Crown Spire, and the skybox prompts place Sector 1 lowest and Sector 3 highest. Only concept images and proposed modular pieces exist, so the change is cheap. For final backdrops, show the hanging spire and make each later sector visibly deeper than the one before it.
+
+### 6.4 Locked fighting styles and per-girl kits (v0.5.8)
+
+Source: Peter's roster list, relayed Jan 1, 2027. The styles are locked. **Every timing, damage and placement number in this section is PROPOSED** unless it cites the GDD. Telegraphs keep the existing design: **white `#FFFFFF` = parryable, red `#E0402F` = dodge / unparryable** (GDD §8 top and §9.1). Personal colors never replace them.
+
+**Shared slot rules:** girls in one sector slot keep that slot's HP, segments, posture, arena, lock-on, scrap, blueprint and deathblow rules. Per-girl kits change moves, not slot stats. Sector 3 girls all keep the Titan growth and giant punch. Fixed vs random boss assignment is still an **open decision**; §7.2 stays in force.
+
+| Girl | Kit | White (parry) | Red (dodge) | Openings and notes |
+|---|---|---|---|---|
+| **Rhea** | Heavy gauntlet brawler | Piston jab → hook, uppercut, overdrive flurry | Ground slam, grab and toss, shoulder ram, vent burst | **Super armor** on listed moves (§8.2). Big HP: the slot value of 2 × 360 stays |
+| **Noa** | Twin-revolver gun-kata: pistol-whips, kicks, point-blank shots | **Quick-draw shots**: projectiles; a **perfect parry deflects** them back at her (GDD §4.2 projectile rule); a normal parry or guard destroys them | **Fan-the-hammer spray**: short cone, 6 m, 60°; dodge sideways. **Lasso yank**: pulls the player 4 m toward her, then a point-blank shot; dodge sideways or dash with i-frames | **Reload opening:** after a spray, or after 6 shots, she reloads for **1.5 s** and is open to hits. No super armor |
+| **Astra** | Unchanged Conductor | Energy bolt volley, energy lance | Pull wave | Titan growth unchanged |
+| **Kaede** | Stoic iaido swordswoman, teleport dashes | **Quick-draw slashes**: fast white cuts, including a two-slash draw string | **Delayed area slash**: she sheathes, a red circle of radius 3.5 m forms around her, and the slash lands after **1.0 s**; leave the circle | **Teleport dash:** vanishes and reappears up to 6 m away in **0.25 s**, with no hitbox; it repositions her before a draw. **No spectral blades** anywhere in her kit |
+| **Lian** | Proud general, crescent glaive, on foot | **Sweeping arcs**: wide glaive combo, 150° arcs, 4 m reach. **Spinning combo**: three white spins | **Charging thrust** (the slot's red dash charge, 0.8 s tell). **Spinning low sweep** (red, jump) | The horse stays a back-burner stretch entrance only; the fight is on foot |
+| **Mireille** | Ballet fencer: pirouettes flow into rapier thrusts | **Thrust flurry** and **pirouette cuts**. **Rapier echoes** repeat each of her moves **one beat later: 0.40 s** (one beat at 150 BPM). Each echo is white and is parried on its own beat with a fresh press | **Leaping lunge**. **Rapier-echo volley**: three red echoes in a line, 0.40 s apart; dodge through or away | **Riposte (en garde counter stance):** the tell is a low en garde pose, blade tip level, held **1.2 s**, with a soft chime and **no telegraph color**, because it is not an attack. If the player hits her during the stance, she counters with a white thrust (0.30 s startup) that can be parried. **Punish:** do not attack during the stance; when it ends she recovers for **0.8 s**, open to hits |
+| **Iris** | Airborne acrobat, playful taunting | **Boomerang ring throws**: rings fly out and return; both passes are white and parryable | **Thruster dive kick**: red landing circle, radius 3 m. **Ring trap**: a ring drops around the player, red circle radius 2.5 m, and closes after **1.2 s**; dash out | Taunts between strings are cosmetic. Keeps the Titan phase |
+| **Vela** | Gadget and gravity fighter built around turrets; talkative | **Prism beams**: straight white beams, parry or sidestep | **Gravity well**: red circle radius 4 m that pulls for 1.0 s, then a **gravity slam** in the same circle; dash out before the slam | **Turrets and drones:** up to 2 small turrets, 20 HP each, firing white bolts. **Misfire opening:** every **12 s** one invention misfires and she spends **2.0 s** fixing it, open to hits. Indigo `#2F55D4` stays |
+| **Miyako** | Staff healer (§6.5) | Staff strikes | Curse bolts | Stretch only |
+
+- **Kaede spectral blades:** none are present in the current docs, and none are added. Her kit uses only her own blade and teleport dashes.
+- **Echo timing and tempo:** 0.40 s assumes the 150 BPM grid. If Boss #1 stays at 180 BPM, one beat is 0.333 s; keep 0.40 s as a fixed delay unless Audio asks otherwise (see the §8.1 tempo note).
+
+### 6.5 Miyako (G9), optional ninth boss — stretch, out of MVP
+
+- **Status:** optional stretch content. **Not in MVP.** Sector and tier are **PROPOSED**: a stretch ninth boss in the optional stretch Sector 4 slot, or a Sector 3 alternate only if Peter and Elf want one. Sector 4 is the recommendation because it does not disturb the three sector pools.
+- **Kit (PROPOSED numbers):**
+  - **Red curse bolts:** unparryable projectiles, 8 HP damage. Each hit applies **1 curse stack**. Maximum **3 stacks**. Stacks last **10 s**, refreshed by each new stack.
+  - **Curse effect:** while the player has at least 1 stack, each of her **completed heals** damages the player for **6 HP per stack** (up to 18). A heal she does not complete deals nothing.
+  - **White staff strikes:** parryable. Each **perfect parry strips 1 curse stack**; normal parries and guards do not.
+  - **Heal channel:** **2.5 s**, with a visible heal glow that is not white or red. **Any player hit interrupts** the channel.
+- **Effects if she is added (open decision):**
+  - **Pick-1-of-8 intro:** if she is selectable, the lounge becomes pick 1 of 9 and needs a ninth portrait and mark. If she is boss-only, the pick stays 1 of 8.
+  - **Random-draw combo count:** unchanged if she is a fixed stretch Sector 4 boss. If she joins a sector pool, that pool grows by one and the 90 target combinations increase.
+  - **Heptarch operators:** unchanged if she is always a boss. If she can be left undrawn, she can become an operator, and the operator count can rise by one. The Cradle Chamber has five plinths, so five is the limit without a new plinth.
+
+### 6.6 Audio hooks per girl (v0.5.8, PROPOSED)
+
+| Girl | Signature sounds |
+|---|---|
+| Lian | Heavy polearm whoosh, long sweeping arc, armor clink on spins, boot stomp on the charging thrust |
+| Rhea | Furnace roar, hydraulic piston hiss, heavy armor thud on armored hits (`enemy_armored_hit`), gauntlets knocked together |
+| Astra | Bell-like chimes, orbital whir, crystalline disc hum, Titan Core lock pulse |
+| Noa | Revolver cock and hammer click, sharp gunshot, bullet deflect ping, lasso rope whip, cylinder reload spin |
+| Kaede | Sheath click, fast draw ring, teleport whoosh with a short air snap, delayed slash release |
+| Iris | Ring spin whir, boomerang return flutter, thruster burst, light taunt sting |
+| Vela | Prism chime, gravity hum, turret deploy clack, drone buzz, misfire sputter and wrench clank |
+| Mireille | Ballet shoe tap, rapier swish, echo shimmer one beat later, en garde stance chime, riposte ring |
+| Miyako | Staff knock, curse bolt hiss, rising tone per curse stack, heal chime that turns sour when it damages a marked player |
+
 
 ---
 
@@ -567,6 +648,8 @@ Build **three fighting-style archetypes** and **eight distinct character present
 | 1 — Skybridge Causeway | **Duelist** | Lian, Kaede, Mireille (3) |
 | 2 — Foundry Stacks | **Brawler** | Rhea, Noa (2) |
 | 3 — Crown Spire | **Conductor** + shared Titan growth module | Astra, Iris, Vela (3) |
+
+**v0.5.8:** the slot assignments above stay, but each girl now has her own locked kit (§6.4). The shared-moveset rule below applies to slot stats and rules; movesets may differ per girl.
 
 1. **Coverage:** the player removes only one girl. Every archetype has at least two girls, so at least one remains in every sector for every pick.
 2. **Each girl is herself in combat.** She uses her own face, hair, outfit, palette, weapon, VFX tint, nameplate and banter. Only the underlying moveset, timings and telegraphs are shared. She is never presented as a substitute for another girl.
@@ -807,6 +890,7 @@ General boss rules:
 - **Girls:** Lian (crescent glaive), Kaede (long curved blade), Mireille (long court blade).
 - **Fighting style:** disciplined melee duelist; fast multi-hit strings and dashes.
 - **Health:** 2 segments × 300 HP. **Posture:** 100.
+- **Tempo note (v0.5.8):** Audio's decision keeps Astra at 150 BPM and puts **MVP Sector 1 and Sector 3 both at 150 BPM**. Boss #1's timings above are built on **180 BPM** (bar 1.333 s). **Conflict, unresolved:** if the MVP Sector 1 boss music is 150 BPM, 5.33 s and 2.67 s are no longer whole bars (4 bars = 6.40 s, 2 bars = 3.20 s at 150). Until Audio and Peter decide, keep the existing second values (5.33 / 2.67 s) as gameplay timing and do not retime Boss #1.
 - **Teaches:** parrying multi-hit strings; dodging charges (red glow).
 
 | Move | Phase | Telegraph | Response | Damage | Posture to player |
@@ -834,7 +918,7 @@ General boss rules:
 
 ### 8.2 Sector 2 — Brawler (Foundry Stacks)
 
-- **Girls:** Rhea (hydraulic pile-driver gauntlets and furnace core), Noa (heavy round shield-fists).
+- **Girls:** Rhea (hydraulic pile-driver gauntlets and furnace core), Noa (twin revolvers, v0.5.8; formerly heavy round shield-fists). Noa stays force-paired with Rhea in the Sector 2 slot, with her own gun-kata kit (§6.4).
 - **Fighting style:** original heavy powerhouse. Both strike with two heavy fist weapons; the glowing core, steam and shockwaves take the girl's color, while telegraphs stay white or red. Rhea remains the industrial forge-brawler. **Design guardrail:** no suits, political imagery or borrowed catchphrases; both girls are original women whose silhouettes are built around their fist weapons.
 - **Health:** 2 segments × 360 HP. **Posture:** 120.
 - **Teaches:** guarding vs dodging heavy hits; punishing long recoveries.
@@ -848,6 +932,12 @@ General boss rules:
 | Overdrive flurry (4 punches) | 2 | Core flares, vents steam | Parry; last punch slow | 10 ×4 | 18 ×4 |
 | Vent burst | 2 | Kneels, core opens | Stay beyond 3 m; punishes greed | 20 | 25 |
 
+- **Rhea super armor (v0.5.8, PROPOSED):** Rhea absorbs hits and hits back.
+  - **Armored moves:** startup and active frames of the Piston uppercut, Ground slam, Grab and toss, Charging shoulder ram, and every Overdrive flurry hit. Not during recovery, idle, stagger or breaks.
+  - **While armored:** a connecting player attack deals full HP damage, deals **50% posture damage**, does not flinch or interrupt her, and fires `OnPlayerAttackResolved` with `Armored` (audio: `enemy_armored_hit`).
+  - **Breaks it:** a posture break or the forced break at HP 0 ends the armored move. Parry posture counts at full value, because parries are not player attacks, so perfect parries are the main way to break through.
+  - **Bypasses it:** hits during her recovery, and deathblows.
+  - The existing 1.0 s armor after a transition or break timeout is separate and still ignores all posture gain. Noa does not use super armor.
 - **Phase 2:** overdrive; she takes +20% posture damage while in overdrive. Move damage remains as listed above; overdrive also enables the three phase-2 moves.
 - **Arena:** **28 m** flat circular floor (radius 14 m), kept close-quarters for a melee brawler. Entry at 180° and exit at 0° **(proposed)**; ceiling at least 12 m or open. The only environmental hazard is the Phase 2 steam vents in §8.6.
 - **Gear drop:** **Sector 2 armor core** → blueprint: **Core Plate** (+25 max posture, guard costs less posture).
@@ -857,11 +947,13 @@ General boss rules:
 - **Girls:** Astra (astrolabe disc), Iris (hovering rings), Vela (prism lantern).
 - **Arena:** **48 m** flat circular floor (radius 24 m), with no cover, pits or environmental hazards, used for all three phases at the tip of the inverted Crown Spire. A 15 m giant needs this space. Entry at 180°; the CR8 Titan Core housing stands behind the back rim at 0° **(proposed)**. Lock-on release is **52 m**.
 - **Fighting style:** mid-range energy caster who launches parryable projectiles. Phase 1 is at human scale. At the start of Phase 2 she absorbs the Crown Spire's **Titan Core** and grows to ~8 m; Phase 3 grows to ~15 m, towering over the arena.
+- **Titan Core absorb timing (v0.5.8):** each growth transition lasts **6.40 s** (4 bars at 150 BPM) from the start of the non-final deathblow. In **P1→P2**, the deathblow runs 0.00–0.90 s and growth starts at **0.90 s** (`OnTitanGrowthStarted`). The core leaves CR8 at 0.90 s and locks into the right gauntlet **0.82 s later**, at **1.72 s**, where `OnTitanCoreAbsorbed` fires (the lock point of the 1.40 s absorb sound). The 2.40 s growth animation ends at **3.30 s** (`OnTitanGrowthEnded`); the rest of the transition settles, and the next phase starts at **6.40 s**. In **P2→P3** the core is already in the gauntlet, so there is **no second absorb** and `OnTitanCoreAbsorbed` does not fire; the core pulses in the gauntlet at the same 1.72 s point.
 - **Titan Core location:** on absorption, the core transfers from the CR8 housing into her **right gauntlet/bracer**, and CR8 dims. The shared Titan module equips this gauntlet on all three Conductors. It is the same fist that throws every giant punch, including both strikes of the double giant punch. The core, mounted on the outer back of the gauntlet/bracer, glows and is readable at hero scale. **Elf decides its appearance.** Keep its glow distinct from white and red attack telegraphs.
 - **Sector 3 personal tint:** a small accent on the neutral Titan Core and the Sector 3 boss-specific accents take the color of whichever Conductor holds Sector 3. For Vela this is indigo `#2F55D4`; Astra and Iris use their own palettes (§6.1). This never changes white or red telegraphs or purple interactions.
 - **Ownership of the set-piece:** the Crown Spire sector owns the giant-growth module and the giant punch. It is a shared add-on, tinted and voiced by the girl assigned to Sector 3. Only the three Conductor girls need to be checked against it in the target build, but its animation clips are authored on the shared humanoid rig.
 - **Health:** 3 segments × 320 HP. **Posture:** 100 (P1), 140 (P2), 160 (P3).
 - **Signature:** **giant punch** → in-game slow-mo → parry prompt.
+- **Tempo (v0.5.8, Audio):** Sector 3 boss music stays at **150 BPM** (bar 1.60 s). The Titan phases (P2–P3) play in **half time**, a 75 BPM feel, on the same 150 BPM grid, so the 6.40 s growth transitions stay 4 bars. In MVP, Sector 1 and Sector 3 are both at 150 BPM.
 
 | Move | Phase | Telegraph | Response | Damage | Posture to player |
 |---|---|---|---|---|---|
@@ -870,9 +962,13 @@ General boss rules:
 | Pull wave | 1 | Red ring around her feet | Dodge out of the ring | 15 | 20 |
 | Growth burst | 1→2 transition | Kneels, Titan Core light erupts and flows into her right gauntlet/bracer | Move away; no damage during transition | — | — |
 | Giant palm sweep | 2+ | Arm draws across body | Jump or dash through | 22 | 30 |
+| Giant stomp (proposed) | 2, 3 | Foot lifts; red circle on the floor | Leave the circle or dash out; jumping does not clear it | 24 | 32 |
 | **Giant punch** | 2, 3 | Right fist pulls back behind her, energy gathers 1.2 s, deep rumble, fist glows | **Slow-mo parry** (below) | 35 if missed | 50 |
 | Finger flick shockwave | 3 | Flicks finger, ring expands | Jump | 18 | 25 |
 | Double giant punch | 3 | Two right-fist wind-ups in a row | Two slow-mo parries | 35 each | 50 |
+
+- **Stomp and shockwave (v0.5.8, Audio's mapping confirmed):** the **giant stomp is a local circle only**. Its red circle appears under the landing point (radius 4 m in P2, 5 m in P3) and does **not** send a traveling shockwave. The **traveling shockwave belongs only to the finger flick** (Phase 3), an expanding red ring that the player jumps over.
+- **Energy rings** are Sector 3 traversal hazards on tiers 1 and 3, not part of the arena (§8.6).
 
 **Giant-punch slow-mo parry sequence**
 1. Telegraph: 1.2 s wind-up, audio rumble, fist glow in the girl's color with a white parry flash at the end.
@@ -882,6 +978,7 @@ General boss rules:
 5. No parry = full hit (35 damage, 50 posture) and knockback; `ParryResolver` fires `OnParryResolved` with `Hit`; slow-mo ends.
 6. If the boss reaches 0 HP during the wind-up, cancel the giant punch and enter the forced break immediately. The giant punch never replaces or triggers the final kill by itself. Every Sector 3 fight still ends with the player's deathblow.
 7. Assist option (settings): if the player misses the spectacle parry twice in a row, slow-mo and the prompt last **0.90 s unscaled real time**.
+   - **Assist window rule (v0.5.8):** time is counted in unscaled real time from the slow-mo start. **Normal:** the prompt is open **0.00–0.60 s** at 0.20×; after the outcome, time ramps back over **0.15 s**, so the full normal tail is **0.75 s**. **Assist:** the prompt stays open **0.00–0.90 s**. Slow-mo still runs **0.00–0.60 s**, the **0.15 s ramp** runs **0.60–0.75 s**, and **0.75–0.90 s** is a **0.15 s grace at normal speed**. A fresh press anywhere in 0.00–0.90 s is a spectacle parry. The fist is held short of impact until the prompt closes, so a miss lands at 0.90 s. On an early success the ramp starts right after the press. The Heptarch Engine's core overdrive punch reuses this rule.
 8. On player death, scene change or interruption, restore normal time scale and gameplay camera.
 
 **Titan gauntlet-down deathblow (Phases 2–3).** This applies to both a normal posture break and the forced break at 0 HP. Phase 1, at human scale before she absorbs the core, uses the standard boss deathblow. New timings are **(proposed)**.
@@ -981,7 +1078,7 @@ E = engine start; + = center; 1–5 = operator plinths.
 |---|---|---|---|---|---|
 | **Steam vents (FD2)** | **Brawler arena only, Phase 2.** Two grates at **(10, 0, 0)** and **(−10, 0, 0)**, firing together as one hazard. Each damage area is **4 × 4 m**, from the floor to 3 m high | **10 HP / 15 posture**, once per cycle | Unparryable red `#E0402F`: exact floor outline with triangular marks, filling inward, plus a rising hiss. Active steam is translucent grey-beige; the red outline remains | **5.2 s**: 1.2 s warning → 1.0 s active → **3.0 s idle**. First warning starts 3.0 s after Phase 2 combat begins | **3.0 s idle**, plus the 1.2 s warning before damage (4.2 s total without damage). Spatially, the entire arena outside the two 4 × 4 m squares is safe, including the center, entry and exit |
 | **Molten pits (FD3)** | **Sector 2 traversal only**, in the deeper **tunnel-hop** beat below the gaps. Surface is 4 m below the walkable floor. Never in a boss arena | **10% of max HP / 0 posture**; respawn at the last safe platform (§5). 0.30 s transition and 0.50 s protection | Permanent fall hazard, so no timed red telegraph. Always visible as amber `#D98A2B` with dark crust, below decks with cyan route edges or raised lips | Permanent; no cycle | No timed safe window. Every deck, platform and C8 walkable pipe above it is safe. Hops use the standard 4 m jumps or 8 m jump + air dash, with at least 3 m of safe landing run-up |
-| **Energy rings (CR4)** | **Sector 3 traversal only:** one teaching ring on **tier 1** and one on **tier 3**, each on a 12 × 12 m deck. Damage radius **4 m**, floor to 3 m high. Not placed with squads or on required landing run-ups | **10 HP / 15 posture**, once per cycle | Unparryable red `#E0402F`: circular outline at 4 m radius, triangular marks, filling outward, plus a rising hum. Active ring rises within the same circle | **4.0 s**: 1.2 s warning → 0.8 s active → **2.0 s idle**. Starts idle | **2.0 s idle**, plus the 1.2 s warning (3.2 s total without damage). Spatially, there is a **2 m** margin from the circle to each side midpoint and a separate **4 m** bypass lane beside both rings |
+| **Energy rings (CR4)** | **Sector 3 traversal only** (v0.5.8: never in the Titan arena; placement in `sector3-greybox-spec.md` §6): one teaching ring on **tier 1** and one on **tier 3**, each on a 12 × 12 m deck. Damage radius **4 m**, floor to 3 m high. Not placed with squads or on required landing run-ups | **10 HP / 15 posture**, once per cycle | Unparryable red `#E0402F`: circular outline at 4 m radius, triangular marks, filling outward, plus a rising hum. Active ring rises within the same circle | **4.0 s**: 1.2 s warning → 0.8 s active → **2.0 s idle**. Starts idle | **2.0 s idle**, plus the 1.2 s warning (3.2 s total without damage). Spatially, there is a **2 m** margin from the circle to each side midpoint and a separate **4 m** bypass lane beside both rings |
 
 - Idle timed hazards show dark black-hex housings with no red. Neither timed hazard can be parried or guarded; leave the area or use dash i-frames. Jumping alone does not clear their 3 m height. They do not push the player off a platform.
 - Brawler steam vents never start a warning while the Brawler is telegraphing or performing a red attack; delay the warning until that attack ends. If the Brawler breaks or enters a transition, cancel any warning or active burst immediately and turn the vents safe. After a normal break, restart their cycle with 3.0 s idle. Disable them on the final deathblow and reset them on retry.
@@ -1070,7 +1167,7 @@ Refill drops: ~25% chance of HP refill (+30 HP) or Focus refill (+30) from any r
 | T0 tutorial lane | 1 | 1× training Striker; white parry lesson, then red dodge lesson (§6.2.2); no scrap drop **(proposed)** |
 | Sector 1 | 2–3 | 3× Striker; 2× Striker + 1× Gunner; 2× Lancer + 1× Striker |
 | Sector 2 | 3 | 2× Lancer + 1× Gunner; 1× Bulwark + 2× Striker; 2× Gunner + 2× Striker |
-| Sector 3 | 3 | 1× Bulwark + 2× Lancer; 1× Captain + 3× Striker; 2× Gunner + 1× Bulwark + 1× Striker (Drone replaces Striker if built) |
+| Sector 3 | 3 | 1× Bulwark + 2× Lancer; 1× Captain + 3× Striker; 2× Gunner + 1× Bulwark + 1× Striker (Drone replaces Striker if built). **MVP (v0.5.8):** 3× Striker; 2× Striker + 1× Gunner; 2× Gunner + 2× Striker; plus the extra MVP squad S4, 2× Striker + 2× Gunner, at the tip |
 | Final approach | 2 | Mixed elite squads, 5–6 robots |
 
 Rules: at most 2 robots attack at once (attack tokens); others circle. Off-screen attacks get an audio cue + indicator.
@@ -1086,12 +1183,14 @@ Rules: at most 2 robots attack at once (attack tokens); others circle. Off-scree
 | Striker / Lancer / Gunner / Bulwark / Drone / Captain | 8 / 10 / 10 / 15 / 6 / 30 |
 | Optional traversal cache | 25–40 |
 | Sector 1 / Sector 2 / Sector 3 boss / Final | 80 / 100 / 120 / — |
-| Home-base starter cache (one time, proposed) | 30 |
+
+**Sector 3 scrap (v0.5.8):** the 120 is the boss reward (`Sector3.asset`). Squad drops add **132** in Target (35 + 54 + 43) or **122** in MVP (24 + 26 + 36 + 36). Two optional caches add 30 + 35 (PROPOSED). See `sector3-greybox-spec.md` §10.
+| Home-base starter cache (one time) | 30 |
 | Expected total by end of Sector 3 | ~464–564 |
 
 - Scrap is kept on death.
 - **Opening flow:** Title → Pairing Lounge (pick 1 of 8) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway. The home-base printer is used after T0 and before Sector 1.
-- **Home-base starter cache (proposed):** one gold cache at local **(−4, 0, 3)** in the home-base printer room only, with **30 scrap**. It is collected automatically within 1 m **(proposed)** and does not reset on death or scene load. The player chooses one 30-scrap first upgrade: Tempered Edge, Posture Breaker or Reinforced Plating. The T0 training Striker drops no scrap.
+- **Home-base starter cache (v0.5.8, adopted):** one gold `#F2C94C` cache at local **(−4, 0, 3)** in the home-base printer room only, with **30 scrap**. Cache body **0.8 × 0.8 × 0.8 m** (World's PROPOSED size, adopted). It is collected automatically within 1 m and does not reset on death or scene load. The player chooses one 30-scrap first upgrade: Tempered Edge, Posture Breaker or Reinforced Plating. The T0 training Striker drops no scrap.
 - **Economy effect:** previously the two tutorial Strikers dropped 16 scrap. The new starter scrap is 30, a net **+14**, so the expected total by the end of Sector 3 changes from ~450–550 to **~464–564**. Sector 1's own totals stay **78** main-path scrap, **65** detour scrap and **80** from its boss. The home-base exit requires the first print, which spends the starter 30, so 78 Sector 1 main-path scrap is available at the end of Sector 1 traversal; add detour scrap (up to 65) and, in MVP, S4's 26.
 - Printers: the home base after T0 and before Sector 1, and one checkpoint before each boss gate (and after each boss). No other printer room has a scrap cache.
 
@@ -1109,11 +1208,12 @@ Each boss drops **gear**, which unlocks a blueprint. Printing it costs scrap. Bo
 
 **Printer room and interaction (v0.5.7):** reuse the K1 printer-room blockout for the home base and every later printer. Local origin is the centre of the K1 entrance at floor level. K1 is **14 × 16 m** (X −7 to 7, Z 0–16), with an **8 m** ceiling. Opening flow: Title → Pairing Lounge (pick 1 of 8) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway.
 - **K1 entry:** **4 m wide**, centred at (0, 0, 0), on the 2 m module. Height **4 m (proposed)**. K1 exit is **6 × 6 m** at (0, 0, 16). CP1 trigger spans Z = 2; respawn (0, 0, 4).
-- **Home-base exit:** replace K2 and the boss gate with a **6 × 6 m** downward transfer lift at Z = 16–22 **(proposed)**. It opens after the first print **(proposed)**, and fades to Sector 1 CP0. Leave the pre-boss K1 rooms connected to K2 and their boss gates.
+- **Home-base exit (v0.5.8, adopted):** replace K2 and the boss gate with a **6 × 6 m** downward transfer lift, **centred on X = 0**, occupying **X −3 to 3, Z 16 to 22**, centre **(0, 0, 19)**. It travels **12 m** down at **4 m/s**, so **3.0 s**, then fades to Sector 1 CP0. It unlocks after the first print. The lift is 8 m beyond the printer interaction point U (−1, 0, 8) along Z, well outside the 2 m interaction radius, and 16 m from the 4 × 4 m K1 entry at (0, 0, 0), so neither overlaps it. The cache at (−4, 0, 3) is clear of the lift and the entry. Leave the pre-boss K1 rooms connected to K2 and their boss gates.
 - **Printer:** 4 × 4 m footprint (X −6 to −2, Z 6–10), 6 m tall, centre (−4, 0, 8), facing +X. Interaction point U = **(−1, 0, 8)**, facing −X; set `Printer.interactionPoint` to U.
 - **Interaction radius:** **2 m**, horizontal distance from U, excluding the area inside the printer collider. Show a purple prompt and open with E / RB. Lock player movement and combat while the UI is open.
 - **Printer UI camera:** at **(3, 2, 11)**, aimed at **(−2.2, 1.4, 8)**, **55° horizontal FOV** (32.6° vertical at 16:9). Blend in over 0.4 s. The three-column printer UI is a translucent screen overlay on top of this view **(proposed)**, leaving the hero and printer visible around its panels. On closing, blend 0.4 s back to the gameplay camera 4.5 m behind the player.
-- **Scrap cache:** only the home-base instance has the one-time **30-scrap** starter cache at (−4, 0, 3); see §10.1. Keep X = 1 to 7 free of fixed props.
+- **Scrap cache:** only the home-base instance has the one-time **30-scrap** starter cache at (−4, 0, 3), a 0.8 m gold cube; see §10.1. Keep X = 1 to 7 free of fixed props.
+- **Home-base materials (v0.5.8):** the MVP home base reuses the **Sector 1 materials**: steel walls `#C8CBD0`, floor `#7C8086`, black hex `#232429`, gold trim `#C9A45C`. A home-base accent is a Target-build extra only. Use interaction purple `#8E5BD8` only on the printer and its prompt; the cache body is gold (a purple interaction cue is allowed on the cache, but not required), and the lift uses a non-purple cue such as the blue lift color `#2878D0` (**PROPOSED**).
 
 ### 10.4 Upgrade list
 
@@ -1292,6 +1392,8 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 ## 15. Open questions
 
 ### For Peter (REX MODE)
+
+0. **v0.5.8 open decisions:** fixed vs random boss assignment; the full personality mapping; whether Miyako (G9) is added, and whether she is selectable (§6.5); Boss #1 tempo if MVP Sector 1 is 150 BPM (§8.1).
 1. **Boss count:** is 3 sector bosses + final the target, with 2 + final as MVP?
 2. **Focus meter and Iaido Draw:** include, or keep combat to attack/parry/posture only?
 3. **Double jump vs air dash:** both, or one?
@@ -1322,6 +1424,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 | Grok Bot (Jam Game & Boss Designer) | Sector 1 enemy encounter spec, including proposed enemy moves, squad placements, scrap drops and the art-name mapping for robot-girl placeholders | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.5 revision and alignment of the Boss #1, player controller and Sector 1 encounter specs: deathblow and approach-dash timing, single parry event authority, music-synced intros and transitions, folded-in enemy updates, and the proposed Cradle Chamber arena | Jan 1, 2027 (America/Detroit) |
 
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.5.8 revision: Sector 3 greybox spec, Audio's Sector 3 notes, locked per-girl fighting styles, Miyako proposal, audio hooks, and lounge and home-base blockout decisions | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.5.7 revision: Pairing Lounge, opening flow, tutorial lane, printer room, pacing and Path to 15 minutes | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.5.3 revision: Sector 2–3 arenas, Titan lock-on, camera and deathblow, environmental hazards, inverted Crown Spire, Cradle plinth collision, robot visor colors and Vela's indigo | Jan 1, 2027 (America/Detroit) |
 

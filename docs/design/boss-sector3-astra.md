@@ -1,6 +1,6 @@
 # Boss #3 — Sector 3 Conductor + Titan Build Spec (Astra)
 
-> **Engine:** Unity URP. **Source:** GDD v0.5.5, especially §4, §5, §6, §7, §8.3, §8.6 and §13. If this spec and GDD v0.5.5 disagree, the GDD wins.
+> **Engine:** Unity URP. **Source:** GDD v0.5.8 (updated from v0.5.5 in the v0.5.8 pass), especially §4, §5, §6, §7, §8.3, §8.6 and §13. If this spec and GDD v0.5.5 disagree, the GDD wins.
 > **Values:** Unmarked numbers come from GDD v0.5.5. Values marked **proposed** are new implementation defaults. Whole tables or bullets marked **proposed** contain proposed values except where a value is identified as GDD. Energy-ring values are reused exactly from GDD §8.6, where that section marks them proposed.
 > **Scope:** One shared Conductor moveset plus the shared Titan growth module. **Astra is the primary presentation** in this doc (Peter's working direction, not final; see §12). Iris and Vela reuse the same archetype and are covered in the shorter §1.2. Sector 3 is in both the target build and MVP (GDD §7.2, §12). Pacing budget: 6.5 min for the Sector 3 boss, including learning and retries (GDD §11).
 
@@ -42,6 +42,9 @@
 | `finalOperator` (only if Astra is a final-boss operator, not this boss) | "Every route led you to us. {chosen} knew it would." |
 
 ### 1.2 Archetype reuse: Iris and Vela (shorter override list)
+
+**v0.5.8 locked styles:** Iris and Vela keep the Sector 3 slot, stats, Titan growth and giant punch, but now have their own Phase 1 kits (GDD §6.4). Iris: white boomerang ring throws; red thruster dive kick and ring trap. Vela: white prism beams; red gravity well and slam; turrets and drones; misfire openings. The shared table in §4 is Astra's kit. Giant phases stay shared.
+
 
 If the seeded lineup draws Iris or Vela for Sector 3, she gets the same Conductor moveset and the Titan module, with only these presentation overrides. Under the open fixed-assignment decision (§12), these apply only if Iris or Vela is given a boss role.
 
@@ -142,9 +145,9 @@ HP damage, player posture and base tells come from GDD §8.3. The giant punch wi
 | **Energy lance** | 1 | **White `#FFFFFF`.** Focus aims a straight line; thin white line on the floor along the aim; rising chime. | S: 54f (0.90 s)<br>A: until contact<br>R: 54f (0.90 s) | **Perfect:** 0–6f (0–0.10 s)<br>**Normal:** 7–12f (>0.10–0.20 s), timed to arrival | Parry (perfect reflects) or sidestep | 18 | **Player:** perfect 0; normal 6.25; guard 15; hit 25<br>**Boss:** perfect 37.5; normal 25; guard/hit 0 | Lance travels 24 m/s straight, 1.0 m wide, up to 40 m | None |
 | **Pull wave** | 1 | **Red `#E0402F`.** Red ring around her feet, filling outward; low alarm and inward suction sound. | S: 54f (0.90 s)<br>A: 18f (0.30 s)<br>R: 48f (0.80 s) | None | Dodge out of the ring | 15 | **Player:** hit 20<br>**Boss:** 0 | 360°, radius 6.0 m around her, 0–3.0 m high. **Proposed:** pulls the player 2 m toward her during the last 18f of startup; the pull deals no damage | None |
 | **Giant palm sweep** | 2, 3 | **Red `#E0402F`.** Arm draws across her body; red band on the floor in front of her; low alarm and heavy whoosh. | S: 66f (1.10 s)<br>A: 18f (0.30 s)<br>R: 60f (1.00 s) | None | Jump, or dash through with i-frames | 22 | **Player:** hit 30<br>**Boss:** 0 | P2: 140° arc, 10 m from her center, band 0–1.6 m high. P3: 140° arc, 16 m, band 0–1.6 m high. A 2.2 m jump clears it | None |
-| **Giant stomp** (**proposed** move) | 2, 3 | **Red `#E0402F`.** Foot lifts high; red circle on the floor under the landing point; low alarm and rumble. | S: 72f (1.20 s)<br>A: 12f (0.20 s)<br>R: 66f (1.10 s) | None | Leave the circle, or dash out with i-frames. Jumping does not clear it | 24 | **Player:** hit 32<br>**Boss:** 0 | P2: radius 4.0 m. P3: radius 5.0 m. Circle tracks the player until 24f before impact, then locks. 0–3.0 m high | None |
+| **Giant stomp** (**proposed** move) | 2, 3 | **Red `#E0402F`.** Foot lifts high; red circle on the floor under the landing point. **Local circle only; no traveling shockwave** (v0.5.8); low alarm and rumble. | S: 72f (1.20 s)<br>A: 12f (0.20 s)<br>R: 66f (1.10 s) | None | Leave the circle, or dash out with i-frames. Jumping does not clear it | 24 | **Player:** hit 32<br>**Boss:** 0 | P2: radius 4.0 m. P3: radius 5.0 m. Circle tracks the player until 24f before impact, then locks. 0–3.0 m high | None |
 | **Giant punch** | 2, 3 | **White parry flash** at the end of the wind-up. Right fist pulls back behind her, energy gathers 1.2 s, deep rumble, fist glows in Astra's gold. | Wind-up: 72f (1.20 s)<br>Approach: slow-mo, up to 0.60 s real time (0.90 s assist)<br>R: 72f (1.20 s) after the outcome | Spectacle: fresh press within 0.60 s real time (0.90 s assist) | **Slow-mo spectacle parry** (§4.2) | 35 if missed | **Player:** success 0; miss 50<br>**Boss:** success 40; miss 0 | Fist reaches the player wherever she stands in the arena; impact area radius P2 3 m, P3 4 m | None |
-| **Finger flick shockwave** | 3 | **Red `#E0402F`.** Flicks a finger; red ring outline expands on the floor; low alarm and sharp flick. | S: 60f (1.00 s)<br>A: ring travels outward for up to 90f (1.50 s)<br>R: 54f (0.90 s) | None | Jump over the ring | 18 | **Player:** hit 25<br>**Boss:** 0 | Ring expands from her feet at 14 m/s to the rim; ring 0–0.8 m high, so a jump clears it | None |
+| **Finger flick shockwave** | 3 | **Red `#E0402F`.** Flicks a finger; red ring outline expands on the floor. **The only traveling shockwave in this fight** (v0.5.8); low alarm and sharp flick. | S: 60f (1.00 s)<br>A: ring travels outward for up to 90f (1.50 s)<br>R: 54f (0.90 s) | None | Jump over the ring | 18 | **Player:** hit 25<br>**Boss:** 0 | Ring expands from her feet at 14 m/s to the rim; ring 0–0.8 m high, so a jump clears it | None |
 | **Double giant punch** | 3 | Two right-fist wind-ups in a row, each with the giant punch tell and white flash. | Each wind-up 72f (1.20 s); second wind-up starts after the first outcome and its 36f (0.60 s) gap<br>R: 84f (1.40 s) after the second outcome | Spectacle, twice | **Two slow-mo parries** | 35 each | As giant punch, per strike | As giant punch | Second strike always follows unless a break occurs |
 
 ### 4.2 Giant-punch slow-mo parry sequence (GDD §8.3, §13)
@@ -155,7 +158,7 @@ HP damage, player posture and base tells come from GDD §8.3. The giant punch wi
 4. **Success:** a fresh parry press anywhere during the **0.60 s unscaled real-time** prompt = **spectacle parry**, resolved by `ParryResolver`, which fires `OnParryResolved` with `Perfect`. It overrides the normal parry window and ignores the spam penalty. Huge white-gold spark burst, shockwave ring, camera kick; the fist is knocked aside; the boss staggers and takes **40 posture damage**. Slow-mo ends with a 0.15 s real-time ramp back to normal speed. If this fills her posture, she breaks normally.
 5. **Miss:** no parry = full hit (35 damage, 50 posture) and knockback (**proposed** 6 m, clamped inside the arena); `ParryResolver` fires `OnParryResolved` with `Hit`; slow-mo ends.
 6. **Cancel:** if the boss reaches 0 HP during the wind-up, cancel the giant punch and enter the forced break immediately. The giant punch never replaces or triggers the final kill by itself. Every Sector 3 fight still ends with the player's deathblow.
-7. **Assist:** if the player misses the spectacle parry twice in a row, slow-mo and the prompt last **0.90 s unscaled real time**. **Proposed:** the assist stays on until a spectacle parry succeeds, then resets the miss count.
+7. **Assist:** if the player misses the spectacle parry twice in a row, slow-mo and the prompt last **0.90 s unscaled real time**. **v0.5.8 rule (GDD §8.3):** counted from the slow-mo start in unscaled real time. Normal: prompt 0.00–0.60 s, then a 0.15 s ramp, tail 0.75 s. Assist: prompt 0.00–0.90 s = slow-mo 0.00–0.60 s + ramp 0.60–0.75 s + 0.15 s grace at normal speed, 0.75–0.90 s. The fist is held short of impact until the prompt closes, so an assist miss lands at 0.90 s. A fresh press anywhere in the open prompt is a spectacle parry. **Proposed:** the assist stays on until a spectacle parry succeeds, then resets the miss count.
 8. **Interruptions:** on player death, scene change or interruption, restore normal time scale and gameplay camera.
 9. **Double giant punch (proposed):** each strike runs the full sequence with its own slow-mo and prompt. A successful first parry does not cancel the second strike. If the first strike breaks her, cancel the second. Each strike counts separately for the assist miss count.
 10. **Fist:** every giant punch, including both strikes of the double giant punch, uses the right gauntlet that holds the Titan Core (GDD §8.3).
@@ -318,7 +321,7 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
 
 ### 6.3 Growth transitions and music sync
 
-No Sector 3 boss tempo is defined in the GDD or the audio plans. The pre-kickoff cue sheet uses 150 BPM for the soundtrack, and Boss #1 uses 180 BPM. **Proposed:** Sector 3 boss music (cue M09, giant-form) is **150 BPM, 4/4**, heavy downtuned metal with large drums. One beat = **2/5 s = 0.40 s (24f)**, and **one bar = 4 × 60 / 150 = 8/5 s = 1.60 s (96f)**. **3.20 s is two bars** (exactly 16/5 s) and **6.40 s is four bars** (exactly 32/5 s). Store the exact fractions. At 48 kHz, one bar is 76,800 sample frames.
+**v0.5.8 (Audio):** Sector 3 boss music is confirmed at **150 BPM**; the Titan phases play in half time (75 BPM feel) on the same grid, so the bar values below stand. Earlier text: The pre-kickoff cue sheet uses 150 BPM for the soundtrack, and Boss #1 uses 180 BPM. **Proposed:** Sector 3 boss music (cue M09, giant-form) is **150 BPM, 4/4**, heavy downtuned metal with large drums. One beat = **2/5 s = 0.40 s (24f)**, and **one bar = 4 × 60 / 150 = 8/5 s = 1.60 s (96f)**. **3.20 s is two bars** (exactly 16/5 s) and **6.40 s is four bars** (exactly 32/5 s). Store the exact fractions. At 48 kHz, one bar is 76,800 sample frames.
 
 | Sequence (**proposed**) | Bars | Duration | Timing |
 |---|---|---|---|
@@ -342,6 +345,7 @@ Growth transitions use **4 bars instead of Boss #1's 2**, because the deathblow 
 | Music | At the **start** of the non-final deathblow, begin a 4-bar transition section; deathblow sting still at 0.40 s. Next phase music starts at 6.40 s | Same |
 | End | At 6.40 s, fire `OnPhaseChanged`, start **1.0 s armor** | Same |
 
+- **Absorb timing (v0.5.8):** P1→P2: growth starts at **0.90 s** (`OnTitanGrowthStarted`); the core leaves CR8 then and locks into the right gauntlet at **1.72 s**, firing `OnTitanCoreAbsorbed`; the 2.40 s growth ends at **3.30 s** (`OnTitanGrowthEnded`); Phase 2 starts at **6.40 s**. P2→P3: no second absorb; the core pulses in the gauntlet at 1.72 s and `OnTitanCoreAbsorbed` does not fire.
 - **Clock:** as Boss #1, drive these sequences from the music clock, paused only by the pause menu. Absorb the 0.12 s deathblow hit-stop into the transition animation so the next phase starts on the scheduled downbeat.
 
 ### 6.4 Giant-scale rules (**proposed**)
@@ -420,12 +424,15 @@ Growth transitions use **4 bars instead of Boss #1's 2**, because the deathblow 
 
 ## 8. Arena requirements
 
+**v0.5.8:** arena centre in sector coordinates is **(23.81, −48, 77)**, offset beside the spire. Layout: `sector3-greybox-spec.md`. Energy rings are traversal hazards only.
+
+
 | Item | Requirement |
 |---|---|
 | Layout | **48 m diameter** (radius 24 m) flat circular floor at the tip of the inverted Crown Spire, used for all three phases. 2 m module. No cover, pits or environmental hazards (GDD §8.3) |
 | Hazards | **None in any phase**; in Phase 3 the giant herself is the hazard (GDD §8.6) |
 | Axes | 0° = +Z, CR8 Titan Core housing behind the back rim (front face Z = 24, housing Z 24–28). 180° = −Z, entry |
-| Entry | C23, 6 × 6 m at (0, 0, −24); F9 vestibule outside from Z = −24 to −28 with the boss-gate retry checkpoint (World notes, **proposed**) |
+| Entry | C23, 6 × 6 m at (0, 0, −24). **v0.5.8:** the separate 4 m F9 vestibule is dropped; the vestibule is the **last 4 m of the 10 m K2 corridor** (local Z 22–26), holding CP2 at local Z = 24, 2 m before the gate (`sector3-greybox-spec.md` §8) |
 | Exit | CR10 exit arch, 6 × 6 m, or the entry reopened; opens after defeat to the bridge, post-boss printer and drop shaft |
 | Markers | Player start (0, 0, −18); boss start (0, 0, 0); growth marker (0, 0, 12) (World notes, **proposed**) |
 | Edges | CR7 perimeter, 4 m tall, invisible collision to 8 m |

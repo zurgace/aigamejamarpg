@@ -1,6 +1,6 @@
 # Final Boss — Heptarch Engine Build Spec (Cradle Chamber)
 
-> **Engine:** Unity URP. **Source:** GDD v0.5.7 ([`docs/GDD.md`](../GDD.md)), especially §4, §6.2, §6.3, §7.2, §7.4, §8, §8.4, §9.1, §10.1, §11, §12, §13 and §14. If this spec and GDD v0.5.7 disagree, the GDD wins.
+> **Engine:** Unity URP. **Source:** GDD v0.5.7, especially §4, §6.2, §6.3, §7.2, §7.4, §8, §8.4, §9.1, §10.1, §11, §12, §13 and §14. If this spec and GDD v0.5.7 disagree, the GDD wins.
 > **Values:** Unmarked numbers come from GDD v0.5.7. Values marked **proposed** are new implementation defaults. Whole tables or bullets marked **proposed** contain proposed values except where a value is identified as GDD.
 > **Scope:** The shared final boss, fought in the Cradle Chamber at the Bottom. It is the same fight for every pick and lineup (GDD §7.4). This doc covers the **MVP simplified version** (GDD §12: "Simplified Heptarch Engine final boss, reusing the giant-punch sequence") and the **target version** ("Full Heptarch Engine"). Pacing budget: 6 min for the final boss and 2.5 min for the ending, including learning and retries (GDD §11).
 > **Jam rules:** the only jam requirement quoted here is the official FAQ's "Provide at least 15 minutes of gameplay with a clear start and finish." The final boss and ending are what give the run its clear finish.
@@ -14,7 +14,7 @@
 | Operators | Saved `RunLineup.operatorIds` (GDD §7.2, §7.4) | 4 in the target build, 5 in MVP. Drive holograms, portraits, banter and (target) assist attacks |
 | Chosen girl | Saved `RunLineup.pickedId` | Appears only in the ending, inside the cradle |
 
-- **Archetype (GDD §8.4):** a large four-armed war machine built by the rivals together, with a glowing core and operator comms. Proposed height about 12 m (GDD §8.4, proposed there), footprint about 8 m ([`concept-art/world/2027-01-01/key-locations/MODELER_NOTES.md`](../../concept-art/world/2027-01-01/key-locations/MODELER_NOTES.md)).
+- **Archetype (GDD §8.4):** a large four-armed war machine built by the rivals together, with a glowing core and operator comms. Proposed height about 12 m (GDD §8.4, proposed there), footprint about 8 m (World modeler notes).
 - **Design goal (GDD §8.4):** a remix of everything learned: strings to parry, red-glow charges to dodge, and one giant-punch callback using the same slow-mo sequence.
 - **Operators (GDD §6.2 beat 6, §7.2):** the rivals not drawn as sector bosses this run operate the engine as holograms on the plinths: **4 in the target build, 5 in the MVP**. They are never the chosen girl.
 - **Death (GDD §4.3, §8):** the engine dies only to a deathblow on its final segment. HP 0 forces a posture break. Deathblow impact at **0.40 s** (`OnDeathblowImpact`); both sides stay locked until **0.90 s**.
@@ -22,7 +22,7 @@
 
 ### 1.1 MVP simplified version (smallest build scope)
 
-The MVP keeps the three segments, the deathblow-only kill, the arena and the giant-punch callback, and cuts everything that needs new systems beyond Boss #1 ([`docs/design/boss1-duelist-spec.md`](boss1-duelist-spec.md)) and the Sector 3 giant punch ([`docs/design/boss-sector3-astra.md`](boss-sector3-astra.md)).
+The MVP keeps the three segments, the deathblow-only kill, the arena and the giant-punch callback, and cuts everything that needs new systems beyond Boss #1 and the Sector 3 giant punch.
 
 | Item | MVP | Target |
 |---|---|---|
@@ -51,7 +51,7 @@ Everything in MVP, plus Missile volley (parry to reflect, including into adds), 
 | Posture regen (**proposed**, boss default GDD §4.3) | **6/s**, starting after **3.0 s (180f)** without gaining posture; **3/s** while current segment HP is below 30% (below 108 HP). Never regenerates while Broken or ForcedBroken, and **proposed:** paused during Intro, Deathblow, PhaseTransition, spectacle slow-mo and after player death |
 | Posture break | Broken for **2.5 s** after the core is exposed (§7.2). Timeout resets posture to 0 and grants 1.0 s armor |
 | Forced break | At HP 0: clamp HP, cancel attack and hitboxes, set posture to 150, show the deathblow prompt. **No timeout** |
-| Armor (**proposed**, as Boss #1 [`docs/design/boss1-duelist-spec.md`](boss1-duelist-spec.md)) | 1.0 s after a phase transition or a timed-out break. No flinch; posture gain ignored; HP damage still applies |
+| Armor (**proposed**, as Boss #1) | 1.0 s after a phase transition or a timed-out break. No flinch; posture gain ignored; HP damage still applies |
 | Lock-on | `lockOnReleaseDistance` **44 m**, reacquisition **44 m** (**proposed**), measured horizontally to the engine root |
 | Movement (**proposed**) | Walk 3.5 m/s, turn 180°/s. Repositions rarely; reach comes from arm length |
 | Body collider (**proposed**) | 8 m diameter capsule matching the footprint |
@@ -90,8 +90,8 @@ Upgrades apply on top. **Engine hurtboxes (proposed):** the player hits the legs
 - **Perfect parry:** 0 ≤ t ≤ 0.10 s (frames 1–6). **Normal parry:** 0.10 < t ≤ 0.20 s (frames 7–12). **Guard:** holding after 0.20 s (GDD §4.2).
 - Parry spam penalty and the 140° frontal arc apply as in GDD §4.2.
 - **Contact authority:** the player-side `ParryResolver` fires the single `OnParryResolved(result: Perfect|Normal|Guard|Hit, attacker, defender, attackId)`. Audio and VFX for defensive contacts hook only this event. Player hits on the engine fire `OnPlayerAttackResolved(Hit|Blocked|Armored)`.
-- **Telegraphs (existing design, [`docs/GDD.md`](../GDD.md) v0.5.7 §8 and §9.1):** telegraphs are always **white `#FFFFFF` (parryable)** or **red `#E0402F` (unparryable)**, and personal colors never replace them. Red attacks must be dodged or jumped. Purple `#8E5BD8` is interaction only. Only the per-attack assignments below are new.
-- **Projectile parry (GDD §4.2):** a perfect parry reflects a missile at the shooter. **Proposed (as the Astra spec [`docs/design/boss-sector3-astra.md`](boss-sector3-astra.md)):** a normal parry or guard destroys it; a reflected missile travels at 18 m/s and deals 2× its HP damage (20). Reflected damage can force a break but never kills.
+- **Telegraphs (existing design, GDD v0.5.7 §8 and §9.1):** telegraphs are always **white `#FFFFFF` (parryable)** or **red `#E0402F` (unparryable)**, and personal colors never replace them. Red attacks must be dodged or jumped. Purple `#8E5BD8` is interaction only. Only the per-attack assignments below are new.
+- **Projectile parry (GDD §4.2):** a perfect parry reflects a missile at the shooter. **Proposed (as the Astra spec):** a normal parry or guard destroys it; a reflected missile travels at 18 m/s and deals 2× its HP damage (20). Reflected damage can force a break but never kills.
 - **Giant-punch exception (GDD §4.2):** any fresh Parry press within **0.60 s** unscaled real time succeeds, or **0.90 s** with assist. It overrides the normal window and ignores the spam penalty.
 
 ### 3.1 Attack warnings (**proposed** presentation, except the GDD colors and 0.5 s red minimum)
@@ -129,7 +129,7 @@ Damage and player posture come from GDD §8.4. **All timings, ranges, shapes and
 4. **Success:** a fresh press in the prompt = spectacle parry; `ParryResolver` fires `OnParryResolved` with `Perfect`. White-gold spark burst, shockwave, camera kick; the fist is knocked aside; the engine staggers **1.0 s (proposed)** and takes **40 posture**. Ramp back over 0.15 s. If posture fills, it breaks normally.
 5. **Miss:** 35 damage, 50 posture, knockback (**proposed** 6 m, clamped inside the arena); `OnParryResolved` with `Hit`.
 6. **Cancel:** HP 0 during the wind-up cancels the punch and forces a break. The punch never kills.
-7. **Assist:** after two missed spectacle parries in a row, the prompt lasts **0.90 s**.
+7. **Assist:** after two missed spectacle parries in a row, the prompt lasts **0.90 s**. **v0.5.8 rule (GDD §8.3):** prompt open 0.00–0.90 s from slow-mo start = slow-mo 0.00–0.60 s + 0.15 s ramp 0.60–0.75 s + 0.15 s grace at normal speed 0.75–0.90 s. Without assist the prompt lasts 0.60 s and the ramp follows (0.75 s tail). The fist is held short of impact until the prompt closes.
 8. **Interruptions:** restore time scale 1 and the gameplay camera on death, scene change or reset.
 9. **Fist (proposed):** the punch uses the engine's upper-right arm, which unfolds into a giant-scale fist. Elf decides the look.
 10. **Reuse:** bind the engine, its fist target and the hero into the existing set-piece controller (GDD §13). No new slow-mo code.
@@ -139,7 +139,7 @@ Damage and player posture come from GDD §8.4. **All timings, ranges, shapes and
 - Twin blades: the engine turns toward the player until 12f before each hit's active frames.
 - Laser sweep: the start angle locks 18f before the beam fires.
 - Charge: the path locks 18f before the charge starts.
-- Core overdrive punch: the fist aims at the hero during slow-mo and cannot be dodged (as the Astra spec [`docs/design/boss-sector3-astra.md`](boss-sector3-astra.md)).
+- Core overdrive punch: the fist aims at the hero during slow-mo and cannot be dodged (as the Astra spec).
 
 <!-- posture-matrix:start -->
 
@@ -193,7 +193,7 @@ Damage and player posture come from GDD §8.4. **All timings, ranges, shapes and
 
 ### 6.2 Three perfect parries in a row
 
-- **Proposed:** reuse Boss #1's rule ([`docs/design/boss1-duelist-spec.md`](boss1-duelist-spec.md)). 3 perfect parries in a row stagger the engine for 1.5 s. Spectacle parries count as `Perfect`. Counting rules as [`docs/design/boss1-duelist-spec.md`](boss1-duelist-spec.md) §6.2.
+- **Proposed:** reuse Boss #1's rule. 3 perfect parries in a row stagger the engine for 1.5 s. Spectacle parries count as `Perfect`. Counting rules as Boss #1 §6.2.
 
 ### 6.3 Phase transitions
 
@@ -257,7 +257,7 @@ With 5 MVP operators the same rotation applies; operators 4 and 5 speak only if 
 
 ### 7.1 Music and intro timing (**proposed**, pending Audio)
 
-No final-boss tempo is set. The cue sheet's ([`docs/trailer/trailer-cue-sheet.md`](../trailer/trailer-cue-sheet.md)) soundtrack grid is 150 BPM, and M10 is the shared boss fallback. **Proposed:** final-boss music at **140 BPM, 4/4**, heavy and slower than the sector bosses so the machine feels massive. One beat = **3/7 s ≈ 0.4286 s**, and **one bar = 4 × 60 / 140 = 12/7 s ≈ 1.7143 s (about 102.9f)**. Store exact fractions. If Audio picks another tempo, recalculate to whole bars.
+No final-boss tempo is set. The cue sheet's soundtrack grid is 150 BPM, and M10 is the shared boss fallback. **Proposed:** final-boss music at **140 BPM, 4/4**, heavy and slower than the sector bosses so the machine feels massive. One beat = **3/7 s ≈ 0.4286 s**, and **one bar = 4 × 60 / 140 = 12/7 s ≈ 1.7143 s (about 102.9f)**. Store exact fractions. If Audio picks another tempo, recalculate to whole bars.
 
 | Sequence (**proposed**) | Bars | Duration | Timing |
 |---|---|---|---|
@@ -315,7 +315,7 @@ Segment 1 and 2 deathblows lead to the phase transition (§6.3). The segment 3 d
 | Add spawns (target, **proposed**) | Two points 6 m either side of the engine's position when it summons |
 | Lighting | Neutral cool fill; no red room lighting during the fight, so red telegraphs stay readable. The ending's red shift is the only red lighting (§11) |
 
-The brief's arena values match [`docs/GDD.md`](../GDD.md) v0.5.7 §8.4 exactly; no conflict found.
+The brief's arena values match GDD v0.5.7 §8.4 exactly; no conflict found.
 
 ## 9. Animation list (**proposed**)
 
@@ -350,7 +350,7 @@ The brief's arena values match [`docs/GDD.md`](../GDD.md) v0.5.7 §8.4 exactly; 
 
 ### 10.2 State machine
 
-Reuse the Astra states ([`docs/design/boss-sector3-astra.md`](boss-sector3-astra.md)), including `SpectacleWindup`, `SpectacleSlowMo`, `SpectacleSuccess/Fail`. Add **proposed** `CoreDown` (kneel, 0.50 s) before the prompt in Broken and ForcedBroken, and `EndingHandoff` after Shutdown. Breaks cancel assists, adds and the punch.
+Reuse the Astra states, including `SpectacleWindup`, `SpectacleSlowMo`, `SpectacleSuccess/Fail`. Add **proposed** `CoreDown` (kneel, 0.50 s) before the prompt in Broken and ForcedBroken, and `EndingHandoff` after Shutdown. Breaks cancel assists, adds and the punch.
 
 ### 10.3 Unity and audio events
 
@@ -376,7 +376,7 @@ Reuse the Astra states ([`docs/design/boss-sector3-astra.md`](boss-sector3-astra
 | `OnPhaseChanged` | Existing | new phase | End of transition; armor |
 | `OnBossShutdown` | Existing | boss id | Engine collapse |
 | `OnEncounterReset` | Existing | reason | Stop audio and VFX, restore time |
-| `OnGiantPunchWindupStarted` / `OnGiantPunchSlowMoStarted` / `OnGiantPunchPromptShown` / `OnGiantPunchEnded` | Proposed in the Astra spec ([`docs/design/boss-sector3-astra.md`](boss-sector3-astra.md)); reuse | strike index, window, success | Core overdrive punch |
+| `OnGiantPunchWindupStarted` / `OnGiantPunchSlowMoStarted` / `OnGiantPunchPromptShown` / `OnGiantPunchEnded` | Proposed in the Astra spec; reuse | strike index, window, success | Core overdrive punch |
 | `OnHeptarchCoreLanded` | **New (proposed)** | normal or forced | 0.50 s; show core prompt |
 | `OnOperatorSpeak` | **New (proposed)** | slot index, girl id, hook | Hologram speak gesture, portrait highlight, subtitle |
 | `OnOperatorAssistStarted` | **New (proposed, target)** | slot index, girl id, archetype, attackId | Assist cast gesture and telegraph |
@@ -388,7 +388,7 @@ Reuse the Astra states ([`docs/design/boss-sector3-astra.md`](boss-sector3-astra
 | `OnEndingMaskSlip` | Proposed by Audio | — | Ceramic crack |
 | `OnEndingFinished` | **New (proposed)** | seed | Results screen with seed |
 
-**Audio cues (proposed mapping):** `telegraph_white`, `telegraph_red`, `player_guard` (Guard result), `enemy_block` (only if the engine ever blocks; it does not in this spec), `deathblow_standard` / `deathblow_final`, `phase_transition_stinger` (needs a 4-bar 140 BPM version), Cradle Chamber ambience loop and per-plinth hologram loops ([`docs/audio/unity-audio-integration.md`](../audio/unity-audio-integration.md)), `boss_shutdown`, ending `ending_red_shift_01` and `ending_ceramic_crack_01`. Player low-HP heartbeat at ≤ 30% HP.
+**Audio cues (proposed mapping):** `telegraph_white`, `telegraph_red`, `player_guard` (Guard result), `enemy_block` (only if the engine ever blocks; it does not in this spec), `deathblow_standard` / `deathblow_final`, `phase_transition_stinger` (needs a 4-bar 140 BPM version), Cradle Chamber ambience loop and per-plinth hologram loops (Audio integration doc), `boss_shutdown`, ending `ending_red_shift_01` and `ending_ceramic_crack_01`. Player low-HP heartbeat at ≤ 30% HP.
 
 ## 11. Ending hand-off: reunion and mask slip (**proposed** timings)
 
@@ -444,13 +444,13 @@ One shared ending Timeline (GDD §7.4), binding the chosen girl's existing prefa
 5. Ending staging: reunion two-shot and mask-slip close-up.
 
 ### Conflicts and notes found
-- **Plinth color:** [`concept-art/world/2027-01-01/key-locations/MODELER_NOTES.md`](../../concept-art/world/2027-01-01/key-locations/MODELER_NOTES.md) says purple `#8E5BD8` marks the operator plinths and holograms, but GDD §14 reserves purple for interaction. Plinths are not interactable. **Proposed:** use a neutral steel or cyan hologram tint, with each operator's own palette; Elf to decide.
+- **Plinth color:** World modeler notes say purple `#8E5BD8` marks the operator plinths and holograms, but GDD §14 reserves purple for interaction. Plinths are not interactable. **Proposed:** use a neutral steel or cyan hologram tint, with each operator's own palette; Elf to decide.
 - **Name:** "Heptarch" means rule of seven, matching the intro line "All seven of us built this." The operators are 4 or 5, which is fine because the line refers to the seven rivals who built it.
-- Arena numbers in the brief match [`docs/GDD.md`](../GDD.md) v0.5.7 §8.4.
+- Arena numbers in the brief match GDD v0.5.7 §8.4.
 
 ## 14. Open decision: fixed vs random boss assignment (for Peter and Elf)
 
-> **OPEN DECISION — not decided.** [`docs/GDD.md`](../GDD.md) v0.5.7 §7.2 still uses the seeded random draw.
+> **OPEN DECISION — not decided.** GDD v0.5.7 §7.2 still uses the seeded random draw.
 
 - The engine fight itself does not change: same stats, moves and arena.
 - **Operators:** with fixed sector bosses (for example Lian, Rhea, Astra), the operators become the other unpicked rivals. If the player picks a fixed boss, that sector needs a stand-in or the pick is disallowed; either way the operator list is still "unpicked rivals who are not sector bosses", so it can hold 4 or 5 girls. The plinth logic already handles both counts (4 lit in target, 5 in MVP), so build it from list length.

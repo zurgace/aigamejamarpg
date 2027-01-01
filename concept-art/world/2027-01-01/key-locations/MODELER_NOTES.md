@@ -2,7 +2,7 @@
 
 02 alcove: no separate image; use concept-art/world/2027-01-01/sector1-skybridge/printer_checkpoint_room_v2.jpg (stream-safe checked 2027-01-01).
 
-Cradle Chamber plinth grid alignment is pending a Designer decision (polar placement vs. snapping to 2 m grid).
+Plinth grid resolved in GDD v0.5.1 §8.4: polar placement at radius 14 m, 2 m holograms, 6×4 m vestibule. Where these notes still say 16 m or 2.4 m, the GDD wins; notes update pending.
 
 Date: 2027-01-01. Follows the format of `concept-art/world/2027-01-01/sector1-skybridge/README.md` on `claude-mode`, with the Modeler notes expanded into piece tables.
 

@@ -1,9 +1,13 @@
-# [TITLE] — Game Design Document v0.5 (revised draft)
+# [TITLE] — Game Design Document v0.5.1 (revised draft)
 
 > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
+
+## Changelog v0.5.1 (Jan 1, 2027)
+
+- **Cradle Chamber grid fix (§8.4):** plinths use **polar placement** from the arena center, not world-grid snapping, with exact X/Z given. The plinth radius moves from 16 m to **14 m** so the front plinth leaves **4 m** clear inside the entry, and a **6 m × 4 m** entry vestibule is added outside the door. Holograms go from 2.4 m to **2 m** tall so they sit on the module. The 1 m plinth bases and 1 m cradle dais stay as documented half-module prop heights.
 
 ## Changelog v0.5 (Jan 1, 2027)
 
@@ -749,14 +753,26 @@ General boss rules:
 |---|---|
 | Floor | Circular, **40 m diameter** (radius 20 m), flat. Walls rise at the rim. No pits or hazards |
 | Axis | Cradle at **0°** (back); entry at **180°** (front) |
-| Operator plinths | **5** plinths at a radius of **16 m** from center, evenly spaced **72°** apart: plinth 1 at **180°** (front, between the entry and center), then plinth 2 at **108°**, plinth 3 at **36°**, plinth 4 at **324°** and plinth 5 at **252°**. The 36° and 324° plinths flank the cradle. Each base is an octagon **4 m across and 1 m tall**, with solid collision, usable as cover from missiles. Above it is a non-colliding hologram cylinder **2 m in diameter and 2.4 m tall**, containing a life-size operator hologram |
+| Operator plinths | **5** plinths at a radius of **14 m** from center, evenly spaced **72°** apart: plinth 1 at **180°** (front, between the entry and center), then plinth 2 at **108°**, plinth 3 at **36°**, plinth 4 at **324°** and plinth 5 at **252°**. The 36° and 324° plinths flank the cradle. Each base is an octagon **4 m across and 1 m tall**, with solid collision, usable as cover from missiles. Above it is a non-colliding hologram cylinder **2 m in diameter and 2 m tall**, containing a life-size operator hologram |
 | Operators | Fill plinths 1 → 5 in roster order from `RunLineup.operatorIds`. **Target build:** 4 operators light plinths 1–4; plinth 5 stays dark. **MVP:** all 5 are lit. These are the five operator marker positions in §7.4 |
 | Cradle | **8 m wide × 6 m deep** on a **1 m dais**, recessed into a back-wall alcove so its front face sits at the rim (**20 m** from center) and takes no floor space. Arch **10 m tall**. Stays closed during the fight and opens on the final deathblow |
 | Engine start | Docked in front of the cradle at a radius of **12 m** on the **0°** axis; steps to center when the fight starts |
-| Entry | Doorway **6 m wide × 6 m tall** at **180°** in the rim wall; seals behind the player. The boss-gate checkpoint sits just outside it; retries start there, as with other bosses |
+| Entry | Doorway **6 m wide × 6 m tall** at **180°** in the rim wall; seals behind the player. Outside it is a **6 m wide × 4 m deep** vestibule holding the boss-gate checkpoint; retries start there, as with other bosses. The front plinth's base spans radius 12–16 m, so there's **4 m** of clear floor between the doorway and the plinth, plus the 4 m vestibule run-up |
 | Ceiling | Dome, **24 m** high at center and **16 m** at the rim wall, leaving headroom for the engine (proposed ~12 m tall) and the giant-punch slow-mo camera |
 
-Dimensions are snapped to the **2 m module**; the 1 m plinth and dais heights are half a module. Circular and 72° positions follow the exact angles above, with those angles taking priority over grid snapping.
+**Placement rule (v0.5.1):** this room is **polar**. Plinths, the cradle, the engine start and the entry are placed by angle and radius from the arena center, and are **not** snapped to world-grid points; no set of 2 m grid points forms an even pentagon. The **2 m module** applies to the pieces themselves (4 m plinth bases, 8 × 6 m cradle, 6 m doorway, 2 m holograms) and to the floor pattern: concentric rings every 2 m of radius, with wall segments sized to the rim. The **1 m** plinth bases and **1 m** cradle dais are intentional half-module prop heights, the same exception the greybox allows for car roofs and combat pads. They're non-traversal props, so this doesn't affect movement metrics.
+
+Plinth centers (origin at arena center; +Z toward the cradle, +X to the right when facing the cradle; angle measured from +Z toward +X; radius 14 m):
+
+| Plinth | Angle | X (m) | Z (m) |
+|---|---|---|---|
+| 1 (front) | 180° | 0.00 | −14.00 |
+| 2 | 108° | 13.31 | −4.33 |
+| 3 | 36° | 8.23 | 11.33 |
+| 4 | 324° | −8.23 | 11.33 |
+| 5 | 252° | −13.31 | −4.33 |
+
+Other anchors: engine start (0, 12); cradle front face at Z = 20, recessed beyond it; doorway centered at (0, −20); vestibule from Z = −20 to −24. Clearances: rear plinth bases to the docked engine's ~8 m footprint ≈ 2.2 m; every plinth base to the rim wall ≥ 4 m; adjacent plinth centers are 16.5 m apart.
 
 Top view (sketch, not to scale):
 
@@ -772,7 +788,7 @@ Top view (sketch, not to scale):
         '.                             .'
           '-..          1          ..-'
               ''----[ ENTRY ]----''
-                     outside: checkpoint
+                  outside: vestibule + checkpoint
 
 E = engine start; + = center; 1–5 = operator plinths.
 ```

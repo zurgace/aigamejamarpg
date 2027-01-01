@@ -1355,3 +1355,75 @@ Orthographic FRONT view, straight-on, of one original adult feminine black-and-g
 Design lock: black helmet with gold lines and a swept rear fin, matte black armour, thin gold panel lines, thick thighs, full hips.
 FOOTWEAR IS THE POINT OF THIS IMAGE: the character wears black stiletto high heels. From the front, each foot is a pointed black shoe raised on a tall thin heel, the heel is clearly visible behind and below the shoe, and there is open space under the arch between the toe and the heel. The ankle is narrow. Do NOT draw flat boots, ankle boots, or shoes whose soles sit flat on the ground.
 Plain light grey background, clean cel shading, full body visible head to toe. Fully covered opaque armour, no skin, no anatomical detail, livestream-safe, no text.
+
+# AI log: Sector 1 Skybridge v2 (greybox spec alignment)
+
+Date: 2027-01-01 (America/Detroit)
+Artist: Jam World & Level Artist
+Spec: docs/design/sector1-greybox-spec.md (identical to docs/design/sector1-greybox-spec.md on claude-mode)
+Status: local files only. Nothing committed. The committed originals in this folder and key-locations/02 were not modified (md5 checked).
+
+## Tools
+
+| Tool | Where | Used for |
+|---|---|---|
+| Cloud image generation tool (GenerateImage; model name, seed, steps and sampler are not exposed) | Cloud | boss_gate_sector1_v2, printer_checkpoint_room_v2, kit sheets C1-C4 raw images |
+| Python 3 + Pillow, DejaVu fonts | Box | Labels, palette card, contact sheet (make_overlays_v2.py, make_contact_v2.py) |
+
+Nothing ran on Peter's PCs. No assets from zurgace/placeholder-mmo were used. No licensed third-party assets were used.
+
+Style references passed to the generator: hero_pick_seed1102.png and boss-glaive_pick_seed2201.png (style only), plus boss_gate_sector1.jpg (gate design), 05_printer_hub.jpg (printer gantry) and vehicle-originals/02_traversal_lane_pov_original_vehicles.jpg (original egg pod), all earlier outputs of this project.
+
+All prompts asked for no text, letters, numbers, logos or people. Every label, dimension and hex value was added on the box.
+
+## Generations
+
+| Raw file | Result | Notes |
+|---|---|---|
+| raw_v2/boss_gate_v2_a.jpg | Kept as boss_gate_sector1_v2.jpg | Underground chamber, steel / black-hex / gold gate, purple seal, purple CP2 pad in front, no printer beside the gate |
+| raw_v2/printer_room_v2_a.jpg | Kept as printer_checkpoint_room_v2.jpg | Enclosed underground K1 room, gantry printer on the left, purple checkpoint pad, doorway to the K2 corridor |
+| raw_v2/kit_c1_a.jpg | Rejected | The gentle descent ramp came out flat, so two pieces read as the same rail-free deck |
+| raw_v2/kit_c1_b.jpg | Kept for kit_sheet_C1 | Ramp clearly slopes |
+| raw_v2/kit_c2_a.jpg | Rejected | The side alcove came out as a second tunnel portal |
+| raw_v2/kit_c2_b.jpg | Kept for kit_sheet_C2 | Alcove is a wall recess |
+| raw_v2/kit_c3_a.jpg | Kept for kit_sheet_C3 | |
+| raw_v2/kit_c4_a.jpg | Kept for kit_sheet_C4 | |
+
+Prompt summaries:
+- Boss gate v2: the Sector 1 boss gate underground at the end of a 6 m wide, 6 m high approach corridor; same pylons, black hex panels, gold filigree and faceted arch as the gate reference; 6 x 6 m opening closed by dark doors with a glowing purple seal, not red; purple checkpoint pad in front; no printer or alcove; glimpse of a circular arena beyond.
+- Printer room v2: enclosed underground safe room, 14 x 16 m, 8 m ceiling; dark plating, steel, black hex panels, gold seams, cyan strips, soft purple checkpoint light; the gantry printer from the hub reference on the left facing the room centre; purple checkpoint pad; doorway to a corridor toward the unseen gate.
+- Kit sheets: six separate pieces in two rows of three on plain light grey, same three-quarter view, steel / black hex / gold with cyan accents. C1: 2 x 2 filler, rail-free 4 x 8 deck, gentle descent ramp, 1 m wedge ramp, 8 x 8 drop shaft, 12 m tunnel section. C2: tunnel side alcove, 2 m pipe, coolant pool, road lane with sidewalk, 2 m median, traffic portal with amber lights. C3: suspended cyan guide strip, crossing signal post, original egg-shaped hover pod, 4 x 4 m raised pad with ramp, squad closure barrier, loudspeaker. C4: gold scrap cache, gantry 3D printer, purple checkpoint pad, 24 m circular arena, purple-seal boss gate, 6 m corridor segment.
+
+## Files
+
+- boss_gate_sector1_v2.jpg: underground boss gate with purple seal.
+- printer_checkpoint_room_v2.jpg: underground K1 printer checkpoint room (replaces the idea of key-locations/02 alcove).
+- kit_sheet_C1_decks_ramps_underground.png, kit_sheet_C2_tunnel_city.png, kit_sheet_C3_city_combat.png, kit_sheet_C4_progression_arena.png: kit sheet C split into four sheets of six pieces, labelled C1-C24.
+- kit_sheet_A_lanes_v2.png, kit_sheet_B_structures_props_v2.png: same art, subtitle changed from "no Designer greybox spec found" to cite the spec.
+- palette_card_v2.png: boss gate seal changed from red #E0402F to purple #8E5BD8; cue row added (green #35A853, amber #F28C28, gold #F2C94C, red #E0402F marked reserved for unparryable telegraphs).
+- contact_sheet_sector1_v2.png: overview of the v2 set.
+- make_overlays_v2.py, make_contact_v2.py: box scripts.
+- raw_v2/: unedited generator outputs.
+
+## Spec sections matched
+
+- §1 module: 2 m module, 0.5 m decks, 1 m half-step pads.
+- §4.3 R1: gentle descent ramp, 8.5°, no grind rail.
+- §4.4: 4 m lanes and sidewalks, 2 m medians, traffic portals 4 m wide x 4 m high x 2 m deep with amber warning, crossing signals cyan/amber, guide strips over the 24 m gap, pod collider 2 x 4 x 1 m.
+- §4.5: D1 8 x 8 m, 14 m drop; tunnel 12 m wide, ceiling 8 m above floor; pipes 2 m diameter, T3/T6 2 x 8 m; coolant 4 m below the floor.
+- §4.6: O2 side alcove X 6-26, Z 582-594; gold caches.
+- §4.7: K1 14 x 16 m, ceiling 8 m, printer at (-4, -26, 630) facing +X; K2 6 m wide x 10 m, 6 m clearance; CP2 outside the gate; gate at Z 648, opening 6 x 6 m.
+- §5: raised pads +1 m with ramps of about 20° or less; closure barriers.
+- §10: purple #8E5BD8 for checkpoint, printer and boss gate; red reserved for telegraphs.
+- §11: all listed missing pieces; overrides for gate placement and seal colour.
+- §13: 24 m circular arena, 4 m perimeter.
+
+## Kit A and B check
+
+No label dimension on A or B disagrees with the spec. B1 (8 x 8 m, ~10 m tall), B2 (8 x 6 x 0.5 m), B4 (1 m tall) and B5 (4 m wide x 1 m deep x 2 m high) match. A1, A4, A5 and A6 are 4 m wide and consistent with the 4 m lanes. A2, A3 and B3 are not required by the layout (§11) but are not size conflicts. All A lane pieces have side rails; the rail-free variant is C2 on sheet C1. The only label problem was the outdated subtitle, fixed in the *_v2 copies.
+
+## Known issues
+
+- The C3 gentle ramp and C4 1 m ramp are drawn steeper than the labelled 8.5° and ~20°. The labels give the spec values; the models should follow the labels.
+- The boss gate v2 is framed in a wide underground chamber rather than a visibly narrow 6 m corridor. The printer room shows the corridor doorway but not the gate.
+- The C17 closure barrier is drawn as a horizontal beam gate; the spec does not define its shape.

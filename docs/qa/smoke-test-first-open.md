@@ -1,10 +1,10 @@
 # Unity URP first-open smoke test
 
-> For Peter on CachyOS (Arch Linux). Local corrected copy matching the game at `aca936f` or later. This copy is not committed.
+> For Peter on CachyOS (Arch Linux). Local corrected copy matching the game at `951c515` or later. This copy is not committed.
 
 - Tester:
 - Test date (actual):
-- Branch and commit: `claude-mode` @ `aca936f` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
+- Branch and commit: `claude-mode` @ `951c515` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
 - Unity version: **6000.7.1f1** (Unity 6.7 LTS, changeset `d6f3d73be958`), from `ProjectSettings/ProjectVersion.txt`
 - Machine: CachyOS (Arch Linux). No Windows PC is confirmed for this test.
 - Result / bugs:
@@ -69,7 +69,7 @@ chmod +x UnityHub-x86_64.AppImage
 
 - [ ] `m_EditorVersion` is `6000.7.1f1`, and Help > About Unity shows the same version. Unity does not offer to upgrade the project. After opening and closing, `ProjectVersion.txt` is unchanged.
 - [ ] The checkout follows `docs/unity-setup.md` without undocumented manual steps. Note any step that differs. That setup doc still says only "Windows Build Support" and does not say Mono, and it does not mention Arch.
-- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file under `Assets/` has a corresponding asset. At `aca936f`, all 391 `.meta` files under `Assets/` have unique GUIDs, with no missing or orphaned `.meta` files there.
+- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file under `Assets/` has a corresponding asset. At `951c515`, all 395 `.meta` files under `Assets/` have unique GUIDs, with no missing or orphaned `.meta` files there.
 - [ ] `.gitignore` covers `Library/`, `Temp/`, `Logs/`, and `UserSettings/` at the repository root. `git check-ignore -v Library Temp Logs UserSettings` confirms they are ignored.
 - [ ] `git ls-files` lists no tracked files inside `Library/`, `Temp/`, `Logs/`, or `UserSettings/`.
 - [ ] After the first import, `git status` shows no unexplained changes. `Packages/packages-lock.json` now lists `com.unity.splines` 2.9.2, plus `com.unity.mathematics` 1.4.0 and `com.unity.settings-manager` 2.1.2. Cinemachine 6.7.0's lock entry specifies splines 2.8.4, and the resolved splines version is 2.9.2. If the lock file still changes, record the package and version Unity added or changed. Do not commit that change during this read-only check; just record it.
@@ -129,16 +129,19 @@ This smoke test is an editor check. If you also make a Windows player from this 
 
 Do this pass before the separate arena tests. Open **`Assets/_Game/Scenes/Title.unity`** by double-clicking it in the Project window, then press **Play**. Keep **Movement Test Mode** off on the arena's GreyboxArenaBootstrap for this pass.
 
-Expected route: **Title → pick → Opening (Pairing Lounge cutscene and kidnapping) → Tutorial (T0) → HomeBase_Printer → Sector1_Skybridge (CP0, S1, S2, S3, CP1, printer, purple gate, CP2) → Greybox_Arena (Lian) → Sector3_Approach (Crown Spire: three tiers, S3_S1 to S3_S4, C1 to C3, printer, S3_GATE) → Sector3_Arena (Astra Titan) → Cradle_Chamber (Heptarch Engine) → 18 s ending beat → Ending and credits → Title**. The Sector 3 and Final placeholder cards are no longer in the route.
+Expected route: **Title → Hair colour → pick → Opening (Pairing Lounge cutscene and kidnapping) → Tutorial (T0) → HomeBase_Printer → Sector1_Skybridge (CP0, S1, S2, S3, CP1, printer, purple gate, CP2) → Greybox_Arena (Lian) → Sector3_Approach (Crown Spire: three tiers, S3_S1 to S3_S4, C1 to C3, printer, S3_GATE) → Sector3_Arena (Astra Titan) → Cradle_Chamber (Heptarch Engine) → 18 s ending beat → Ending and credits → Title**. The Sector 3 and Final placeholder cards are no longer in the route.
 
-> This checklist was written from a static review of `aca936f`. Unity was not run. That review found no blocker from Title to credits. If a blocker happens anyway, record it with the commit, and use the Editor shortcut below only to continue a diagnostic pass. A run that needed a shortcut is not a passing run.
+> This checklist was written from a static review of `951c515`. Unity was not run. That review found no blocker from Title to credits. If a blocker happens anyway, record it with the commit, and use the Editor shortcut below only to continue a diagnostic pass. A run that needed a shortcut is not a passing run.
 
 > **Moving the player for a shortcut:** in Play Mode, press Unity's **Pause** button (the Editor toolbar pause, not Esc), select **Player**, and set Transform Position in the Inspector. Place the player 2–3 m before a trigger and walk forward into it. Only use shortcuts for the separate diagnostic tests; the timed run must be played without them.
 
 ### Title, pick, and Pairing Lounge
 
 - [ ] The title card **Pairing Lounge** appears with **Start** and **Quit**. The cursor is visible and unlocked. No checkpoint sound plays on Title.
-- [ ] Click **Start**. Opening shows **Pick 1 of 8**: Lian, Rhea, Astra, Noa, Kaede, Iris, Vela, and Mireille. Hovering over a girl plays a hover sound. **Confirm** is disabled until a girl is selected.
+- [ ] Click **Start**. The **Hair colour** picker appears on Title with six swatches: Black, Brown, Blonde, Silver-white, Red, and Blue. On first use it shows **Black**. If a colour was confirmed before, it shows that saved colour.
+- [ ] Use Left/Right arrows, A/D, the gamepad d-pad or left stick, or click a swatch. Each change previews the colour name. This screen has no Back button; record whether that is a problem.
+- [ ] Choose a colour other than Black, for example **Blue**, and confirm once with Enter, Space, gamepad **A**, or **Continue**. Opening loads and remains on the pick screen.
+- [ ] Opening shows **Pick 1 of 8**: Lian, Rhea, Astra, Noa, Kaede, Iris, Vela, and Mireille. Hovering over a girl plays a hover sound. **Confirm** is disabled until a girl is selected.
 - [ ] Select a girl other than Lian, for example **Rhea**, and click **Confirm**. The 3D Pairing Lounge cutscene starts: a 5 s sweet scene, then the 22 s MVP kidnapping. The chosen girl's name appears in the cutscene lines.
 - [ ] Let the cutscene finish without input. The **Kidnapping** card appears, naming the chosen girl and showing **Run seed** as eight hexadecimal characters. Write down the seed: __________. Click **Continue** or press confirm. **Tutorial** loads and the player stands at T0, (0, 0.9, 2).
 - [ ] In a separate run, press any key except Esc during the cutscene. It skips to the Kidnapping card. Repeat with gamepad **A**. Then press gamepad **Start** during the cutscene: the pause menu should open and the cutscene should not skip. Press **Esc** during the cutscene: the pause menu should open and the cutscene should not skip. Resume and confirm the cutscene continues.
@@ -148,16 +151,17 @@ Expected route: **Title → pick → Opening (Pairing Lounge cutscene and kidnap
 Do this before starting the main run, or afterward as a separate run.
 
 - [ ] From Title, use **Down/Up arrows** and **S/W**. Each single press should move the highlight by exactly one item. Confirm the same with the gamepad d-pad and left stick.
-- [ ] Select **Start** and press **Enter**. Repeat in another session with **Space** and with gamepad **A / Cross**. The opening screen should remain on the pick screen; one press must not also select a girl.
+- [ ] Select **Start** and press **Enter**. Repeat in another session with **Space** and with gamepad **A / Cross**. The Hair colour picker should appear and stay open; one press must not continue past it. Press confirm again: the opening screen should remain on the pick screen; one press must not also select a girl.
 - [ ] On the pick screen, move to Rhea and press Enter or gamepad A to select her. Move down to **Confirm** and press once. The lounge cutscene should start and play from its beginning. If the confirm press also skips the cutscene, record a failure.
 - [ ] Rest the mouse over one girl and use the keyboard to highlight another. The detail text and hover sound should not flicker between them.
-- [ ] In any pause menu, move between **Resume**, **Restart checkpoint**, **Quit to title**, and **Quit game** with keyboard and gamepad. Resuming with Space or gamepad A should not make the player jump.
+- [ ] In any pause menu, move between **Resume**, **Restart checkpoint**, **Quit to title**, **Quit game**, and **Settings** with keyboard and gamepad. Resuming with Space or gamepad A should not make the player jump.
 
 ### T0 tutorial
 
 - [ ] Tutorial builds the lane. There is one **Player**, one camera rig, and one enabled Audio Listener. The cursor locks. No object is magenta; record it if the greybox decks are magenta.
+- [ ] The hero has hair in the colour chosen at Title and a salvage gauntlet on his left arm. Neither part is magenta. The same colour remains through every later scene, death, and restart.
 - [ ] Jump the 4 m gap at Z 12–16 and cross the 8 m gap at Z 24–32 with a jump and air dash.
-- [ ] Fight the training Striker at Z 42 through the white-parry and red-dodge lessons. The Striker drops no scrap.
+- [ ] Fight the training Striker at Z 42 through the white-parry and red-dodge lessons. The Striker drops no scrap and plays no scrap intake effect.
 - [ ] Die or fall in the tutorial. The player respawns at the last tutorial checkpoint (T0 or T0_Combat at Z 34). Record whether the training Striker resets.
 - [ ] Wall-run the wall on the right of the 12 m gap at Z 60–72 and land on Z 72–80.
 - [ ] Reach Z 78. HomeBase_Printer loads. In a separate run, walk to Z 78 without doing the lessons or defeating the Striker; the exit should stay closed and show "Finish the white parry, red dodge, and training Striker."
@@ -167,7 +171,8 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] The player stands at (0, 0.9, 4). The HUD shows **Scrap 0**. The gold starter cache is at (−4, 0.5, 3).
 - [ ] Walk onto the lift at Z 19 before printing. It stays closed and Sector 1 does not load.
 - [ ] Open the printer with **E** or gamepad **RB** before collecting scrap, and try to buy the cheapest upgrade (30 scrap). **Not enough scrap.** appears. Close it with Esc; the pause menu should not open on the same press.
-- [ ] Collect the starter cache: Scrap 30. Buy one level-1 upgrade for 30. The print completes and Scrap is 0.
+- [ ] Collect the starter cache: Scrap 30, added once. Muted cyan and grey scrap fragments fly toward the hero's left hand and disappear after about 0.40 s. Record whether a suction sound or metallic clink plays.
+- [ ] Buy one level-1 upgrade for 30. The print completes and Scrap is 0.
 - [ ] While the printer is open, press movement, attack, dash, and jump. The player does not move or attack. Press Esc or gamepad Start: the printer closes and the game does not pause. Walk out of range while it is open: it closes.
 - [ ] Stand next to the closed printer and try a deathblow on a target. The deathblow should not be blocked while the printer is closed.
 - [ ] Start a print, then leave the room or reload before it finishes. The upgrade is still granted.
@@ -191,6 +196,8 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] Trigger S1, S2, and S3. Robots stand on the floor (about Y −9 to −10 on the upper deck, Y −24 below), not about 10 m above it. Melee attacks hit them.
 - [ ] Lock on to a robot with the lock-on button. The camera targets it.
 - [ ] Clear each squad and collect its scrap. Barriers close the squad deck while the squad is active and open when it is cleared. Record whether a squad can be passed without fighting, for example by jumping or dashing around a barrier.
+- [ ] Each robot kill plays the same 0.40 s scrap intake, and the wallet increases only once by that robot's scrap. Pause during the effect: the fragments freeze and continue after resume. No fragments remain in the Hierarchy afterward. Movement and attacks are not blocked by the effect.
+- [ ] After a death during a squad, robots that were already defeated and credited do not award scrap again when killed again.
 - [ ] Die during a squad. After respawn the squad is back at its first wave, and scrap already credited is not given twice.
 - [ ] Fall off the bridge during a squad. The player respawns at the last checkpoint, loses 10% HP, and the squad resets.
 
@@ -211,7 +218,9 @@ Do this before starting the main run, or afterward as a separate run.
 ### Boss gate and Lian
 
 - [ ] Enter the purple gate. Greybox_Arena loads with Lian. The player stands at (0, 0.9, −6).
+
 - [ ] Defeat Lian with two deathblows. About 1.5 s after she shuts down, **Sector3_Approach** loads. No Sector 3 placeholder card appears.
+- [ ] When Lian shuts down, scrap intake plays for her 80 scrap and her gear, before Sector3_Approach loads. Scrap increases by 80 only. Check the same for the Astra Titan's 120 scrap before Cradle_Chamber loads.
 - [ ] During Lian's phase transition, pause for at least 3 s and resume. Record whether the transition continues or jumps ahead.
 - [ ] Die to Lian. The player returns to Sector1_Skybridge at CP2, (0, −25.1, 642).
 
@@ -254,18 +263,21 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] Click **Start** again. The pick screen has no previous selection. Choose a different girl and confirm. Scrap is 0, upgrades are gone, the starter cache is present again, cleared squads return, and movement and combat run at normal speed.
 - [ ] Optional: start another run choosing **Lian**. Confirm the run still reaches the Lian fight.
 
+**Hair note:** the confirmed hair colour is also saved in PlayerPrefs (`hero.hair`). A new game shows the Hair colour picker with the last saved colour, not reset to Black. To test the Black default, use a fresh environment or record that the saved colour appeared.
+
 **Seed note:** each confirmed run generates a new random seed automatically. There is no field for entering or reusing a seed. The seed was shown on the old kidnapping card, in the pause menu during a run, and on the Ending card. Death, retry, and **Restart checkpoint** keep the same seed. Write it down when reporting a bug.
 
 ### Timed run (stopwatch, in the Editor)
 
 Use a separate, fresh run and play normally without Editor shortcuts.
 
-- [ ] Start a stopwatch when clicking **Start** on Title. Record splits below. Keep pauses recorded separately.
+- [ ] Start a stopwatch when clicking **Start** on Title, before the Hair colour picker. The time spent choosing hair counts as part of the run. Record splits below. Keep pauses recorded separately.
 - [ ] Stop the stopwatch when the Ending and credits appear.
 
 | Split | Actual time |
 |---|---|
-| Start on Title → lounge cutscene ends | |
+| Start on Title → hair colour confirmed | |
+| Hair colour confirmed → lounge cutscene ends | |
 | Enter Tutorial → enter HomeBase_Printer | |
 | Leave home lift → enter Sector1_Skybridge | |
 | S1, S2, S3 cleared | |
@@ -284,7 +296,7 @@ This is the real timed run. It must be a Windows or Linux player build if one ex
 
 - [ ] Build or commit tested: `git rev-parse --short HEAD` = ________. Build name or version: ________.
 - [ ] Start OBS and record the whole screen. Show the system clock in the recording, or note the clock time when recording starts.
-- [ ] Start on **Title**, click **Start**, and play the full route to the **Ending** card with credits. Do not cut the recording.
+- [ ] Start on **Title**, click **Start**, start timing immediately before confirming the Hair colour picker, and play the full route to the **Ending** card with credits. Do not cut the recording.
 - [ ] Start stamp (Title, Start clicked): ________. End stamp (credits visible): ________. Total: ________.
 - [ ] Death count: ________. Falls: ________. Pauses and total paused time: ________. Squads skipped: ________.
 - [ ] Save the video file name: ________. Keep it with the dated work records.
@@ -294,8 +306,12 @@ This is the real timed run. It must be a Windows or Linux player build if one ex
 
 Click inside the Game view before pressing keys.
 
-- [ ] Start from Title and begin a run as above. In Skybridge or the arena, press **Esc**. The **Paused** menu shows **Run seed**, **Resume**, **Restart checkpoint**, **Quit to title**, and **Quit game**. The cursor becomes visible, and a pause sound plays. Moving platforms, traffic, and enemies stop.
+- [ ] Start from Title and begin a run as above. In Skybridge or the arena, press **Esc**. The **Paused** menu shows **Run seed**, **Resume**, **Restart checkpoint**, **Quit to title**, **Quit game**, and **Settings**. The cursor becomes visible, and a pause sound plays. Moving platforms, traffic, and enemies stop.
 - [ ] While paused, move the mouse, press movement, jump, dash, attack, parry, deathblow, and lock-on keys, and try the gamepad. The player does not move or act, and the camera does not rotate.
+- [ ] In the pause menu, choose **Settings** with mouse, keyboard, or gamepad. The same Hair colour picker opens and the game stays paused. Move, jump, and attack: nothing happens in the game.
+- [ ] Change the preview, then press **Esc** or gamepad **Start**. The pause menu returns with **Settings** highlighted, still paused, and the hair keeps its previous colour.
+- [ ] Open **Settings** again, choose another colour, and confirm with Enter, gamepad **A**, or **Apply**. The pause menu returns and the hero's hair changes to that colour; the game stays paused. Choose **Resume**: time, cursor, and controls return to normal.
+- [ ] Change the hair back to the original colour through **Settings**, or note the colour now in use. Stop Play Mode once while the Settings picker is open, then start Play Mode from Title again: the game is not frozen and accepts input.
 - [ ] Click **Resume**. The cursor locks and hides again, and the game continues at normal speed. The player does not attack. Click once more after resuming: a light attack should now happen normally.
 - [ ] Pause and resume again with **Esc**. Do the same once with the gamepad **Start** button if a gamepad is available. Resume once more with keyboard and gamepad confirm from the highlighted **Resume** item; the player should not jump. On both the pick screen and a later card, Esc pauses and the cursor stays visible after resuming.
 - [ ] Press Esc during Lian's first intro, wait a few seconds, and resume. The intro should continue from where it stopped.

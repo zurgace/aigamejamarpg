@@ -65,6 +65,12 @@ namespace Game.Flow
                     _settings = false;
                     _focus = 4;
                 }
+                else if (SettingsClosed())
+                {
+                    _settings = false;
+                    _focus = 4;
+                    return;
+                }
             }
             else if (IsPaused)
             {
@@ -208,6 +214,13 @@ namespace Game.Flow
         {
             bool keyboard = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
             bool pad = Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame;
+            return keyboard || pad;
+        }
+
+        static bool SettingsClosed()
+        {
+            bool keyboard = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
+            bool pad = Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame;
             return keyboard || pad;
         }
 

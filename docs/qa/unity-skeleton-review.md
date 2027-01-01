@@ -1609,3 +1609,112 @@ Unchanged from re-review 23: about 27.5 min skilled and about 45.5 min first cle
 ### Recommendation
 
 Do not move to fe80b3a yet. Fix the Game.Tests assembly reference, cache the per-frame MonoBehaviour scans, and then play a full run that breaks and deathblows every boss on each lineup, walks from FINAL_GATE into the Cradle, and reaches Title.
+
+
+## Re-review 25 (fe80b3a..629bd34), Jan 1, 2027 1:41 PM ET, static only
+
+Fetched origin/claude-mode. The tip is 629bd34f77a43ac71384e558aaa4909208f9705a. Nothing is past it.
+
+Commits after fe80b3a:
+- e7719e4 Route gameplay stingers through SFX and tighten the main-path squads
+- 028e9db Move gameplay tests out of the isolated test assembly
+- 1f25fec Cache live deathblow targets and boss HUD entries
+- 80c434d Name the Anvil Rise release in the level 4 toast
+- 4774a77 Add the rr24 QA review, smoke notes and rereview diffs
+- d87c4a7 Import audio set 21 and route cinematic cues
+- c28c047 Start the Titan transition at the deathblow and read moves from the archetype
+- dfe4295 Add the proposed Sector 4 Miyako stretch spec
+- 6bd48ee Update the GDD to v0.6.8 and refresh player controller tuning
+- a7c3375 Spawn Mireille when she is the assigned Sector 1 boss
+- 30a075d Give Vela her own Conductor moveset
+- e5cbc73 Warn before Iris and Heptarch follow-up hits
+- ab10d47 Store Sector 2 Target health beside the MVP value
+- 43227fb Add Noa's debug spawn and Sector 2 availability checks
+- b5ecd6c Grant and fire the Sector 3 signature abilities
+- 629bd34 Measure the Sector 1 transition and stinger from the deathblow press
+
+Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs. docs/team-plan.md was not edited.
+
+**Verdict: READY** for the recorded run at 629bd34, and **READY** for the friend build at 629bd34, on static review only. The rr24 compile blocker is fixed: no .asmdef remains, and the tests are under Assets/_Game/Editor/Tests. No new soft-lock was found. Neither build has been compiled or played here, so the first Editor open must confirm a clean Console before the recorded run. The builds can move off 51aaf25 to 629bd34 for that check.
+
+### Standing check (first)
+
+Every boss the lineup can reach must be able to receive a deathblow, and parries and posture must route to it. At 629bd34 this passes on static review.
+
+| Boss | Controller | Hits and posture | Parry routes posture | Break | Deathblow prompt (cache) | Defeated and next scene | HUD bar |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Lian | DuelistBossController | yes | yes | yes | yes, CombatRegistry | Sector1Flow, gear-tear | yes, IBossHud |
+| Mireille (slot 1) | DuelistBossController, Mireille GirlData (GreyboxArenaBootstrap.cs, LoadSlot1Girl) | yes, same controller | yes | yes | yes | Sector1Flow, gear-tear | yes |
+| Kaede (Lian pick) | KaedeBossController | yes | yes | yes | yes | Sector1Flow, gear-tear | yes |
+| Iris | IrisBossController | yes | yes | yes | yes | Sector2Flow via Sector2BossLookup | yes |
+| Rhea | RheaBossController | yes | yes | yes | yes | Sector2Flow | yes |
+| Noa | IrisBossController stand-in; NoaAvailable is false (BossSlotResolver.cs:13), so Noa appears only through the debug spawn | yes | yes | yes | yes | Sector2Flow | yes |
+| Astra | ConductorBossController | yes | yes | yes | yes | Sector3Flow, gear-tear | yes |
+| Vela | still ConductorBossController, with CreateVelaArchetype moves (Sector3ArenaBootstrap LoadArchetype) | yes | yes | yes | yes | Sector3Flow, gear-tear | yes |
+| Heptarch | HeptarchBossController | yes | yes | yes | yes | EndingBeat, Ending, credits, Title | yes |
+
+Mireille is not a new controller. The existing-duelist path now skips reuse only when slot 1 is Kaede, and otherwise configures the duelist with Mireille or Lian. Vela's move ids v1, v4, sweep, stomp, punch, flick and double are handled in ConductorBossController (opener at :469, ranges at :554-558, active hits at :691-712). Punch and double share the spectacle path. No missing move id leaves Vela idle forever on static review.
+
+Cache (1f25fec): CombatRegistry registers in OnEnable and unregisters in OnDisable for Duelist, Kaede, Iris, Rhea, Conductor, Heptarch, SquadRobot and TestDummyEnemy. Scene unload disables objects, so entries leave the lists. Destroyed objects are also skipped by CombatRegistry.IsLive (CombatTypes.cs:126-132). Retry resets the boss in place and does not disable it, so it stays registered. Enter Play Mode Options disable domain reload (ProjectSettings/EditorSettings.asset:29-30). Static lists survive between Play sessions only if OnDisable did not run; exiting Play Mode destroys scene objects and calls OnDisable, so this is acceptable. The per-frame FindObjectsByType<MonoBehaviour> scans from rr24 are gone from the deathblow prompt (KatanaCombatController.cs:886) and the HUD (CombatHud.cs:120).
+
+### Test assembly (028e9db)
+
+- No .asmdef or .asmref remains in the tree at 629bd34.
+- The tests live in Assets/_Game/Editor/Tests, so they compile into Assembly-CSharp-Editor and are excluded from player builds. Yes, no test code goes into the player.
+- Game namespaces resolve: Assembly-CSharp-Editor references Assembly-CSharp, where the game scripts compile.
+- NUnit: yes, Assembly-CSharp-Editor can see NUnit.Framework. Predefined assemblies automatically reference precompiled plugin assemblies, and the Test Framework package ships nunit.framework as one. A Stack Overflow answer describes this exact layout, tests in an Editor folder with no asmdef, compiling and appearing in the Test Runner. The official page "Edit mode and Play mode tests" says edit mode tests must have an assembly definition that references nunit.framework.dll, which describes the supported setup rather than forbidding the predefined one. This was not compiled here, so the first Editor open is the confirmation.
+
+### Titan and Sector 1 transitions
+
+c28c047 starts the Titan transition clock at the deathblow press (ConductorBossController.cs:1115 resets _transitionElapsed, and :247-248 advances it during State.Deathblow). EndDeathblowLock then enters Transition without resetting the clock (:1162). The sequence uses unscaled time and pauses while PauseMenu.IsPaused (:237). Hit stop does not stop unscaled time. The deathblow lasts 0.9 s and the transition is 6.4 s (TransitionDuration, :1484), so the transition still has time left when the lock ends. If the player dies during the lock, Retry calls ResetEncounter, which returns the boss to Intro. The player is invulnerable during the deathblow, so death during the lock is unlikely. No stall found.
+
+629bd34 does the same for Sector 1: the 2.667 s timer includes the 0.9 s lock (DuelistBossController.cs:394), and the stinger starts at offset 0. Pause does not advance TickSequence, but Time.unscaledTime keeps running, so a pause during the lock shortens the visible transition. It still ends. Not a stall.
+
+### Squad barriers (e7719e4)
+
+Sector 2 and the final approach now lock squads with entry and exit barriers (SquadTrigger.cs:76-125). The exit barrier stays closed until the director is cleared, then both open. Retry destroys an uncleared squad and unlatches it. If the respawn is outside the trigger, the entry barrier opens and the exit stays closed. If the respawn is inside the trigger box, the squad latches again and both barriers close (SquadTrigger.cs:36-63, called from ThirdPersonPlayerController.cs:578 and :590). Sector 2 checkpoints before the squads are at Z 2, before S2_S1's entry at Z 16. Final-approach respawns inside a lock can sit past the trigger; the player can walk back into the trigger to restart the squad. A squad that cannot be cleared would trap the player, but wave advance and clear logic is unchanged apart from added robots. Smoke check: clear each locked squad and confirm both barriers open.
+
+### S3 signatures (b5ecd6c)
+
+After the Sector 3 gear-tear, Astra's boss grants Pocket Astrolabe and Vela's grants Field Prism (GearTearSequence.cs). Both fire from the ability input only while idle. They are attacks, not traversal, and no route requires them. SignatureAbility is cleared on BeginRun and ClearRun (RunState.cs). Retry does not remove a granted signature, which is correct. Field Prism uses the deathblow cache to find the nearest live target. No soft-lock.
+
+### Noa debug spawn (43227fb)
+
+F7 and the pause button "Spawn Noa (debug)" are inside #if UNITY_EDITOR || DEVELOPMENT_BUILD (Sector2FoundryBootstrap.cs:58-66, PauseMenu.cs:141-143 and :183-193). A release player build cannot trigger them, and F7 is not a gameplay binding. A Development Build still includes them. DebugForceNoa is static and is never set back to false, so in the Editor or a development build, later Sector 2 loads in the same session keep Noa. Minor. Noa uses the Iris controller.
+
+### Sector 2 HP (ab10d47)
+
+Sector2.asset stores hpPerSegment 360 and mvpHpPerSegment 280. Iris and Rhea read HpPerSegment, which returns 280 unless BuildProfile.Target is true (SectorData.cs:14). Nothing sets BuildProfile.Target, so MVP HP stays 280.
+
+### Audio
+
+Set 21 adds 30 WAVs, all LFS, 5,952,840 bytes, all Decompress On Load and Vorbis. No missing metas, no duplicate GUIDs, no asmdef. All 210 clip-bank GUID references resolve. GameAudio.mixer has Master, Music, SFX and Stingers. Stinger playback checks for a null clip and a null source (PrototypeAudio.cs:791). AI_DISCLOSURE.md adds set 21 and names Grok Bot.
+
+### Level 4 toast
+
+CombatHud.cs:33 now says "Level 4 — Anvil Rise. Hold Heavy, then release."
+
+### Run estimate
+
+The locked squads add robots and stop the player from skipping a fight. Add about 0.5 min skilled and about 1 min first clear. About 28 min skilled and about 46.5 min first clear, untimed.
+
+### P0 import check (Part B)
+
+Reviewed Assets/Editor/P0AnimationImportCheck.cs. It is not safe to commit as a check, because it modifies animation import settings.
+
+- Location: the header says to copy it to Assets/_Game/Editor/P0AnimationImportCheck.cs, which is under an Editor folder. The whole file is inside #if UNITY_EDITOR.
+- No asmdef beside it.
+- APIs used are UnityEditor and UnityEngine types that exist in 6000.7: ModelImporter, ModelImporterAnimationType.Human, ModelImporterAvatarSetup.CopyFromOther, ModelImporterMaterialImportMode.None, Avatar, AnimationClip, HumanTrait.BoneName, AssetDatabase.FindAssets. No obsolete API that is an error was found.
+- No reference to a missing project type. It does not depend on ApplyAnimationEvents.
+- MenuItem "Tools/P0 Import Check" exists.
+- It writes p0_import_report.txt with a relative path, so the file lands in the Editor's current directory, normally the project root, next to Assets. Batch mode uses the same path. Prefer an explicit path under the project root, and do not put the report in Assets.
+- Side effects: despite the comment "Does not modify the hero model importer", it changes every FBX in Assets/_Game/Art/Animations/Hero: animation type, avatar setup, source avatar, clip names, loop flags, root locks, and events, then calls SaveAndReimport. That rewrites .meta files. It is an apply tool, not a read-only check.
+- Assets/_Game/Art/Animations/Hero does not exist at 629bd34, so the check currently writes a FAIL report for the missing folder.
+- No class-name or MenuItem clash with ApplyAnimationEvents ("Tools/Animation/Apply Sidecar Animation Events") or repo scripts.
+- Event timing differs from ApplyAnimationEvents: this script uses (frame - 1) / (lastFrame - firstFrame), while ApplyAnimationEvents uses normalizedTime. Check that both sidecars agree.
+
+Fixes before commit: make the check read-only, or rename it and say it reimports. Write the report to Path.Combine(projectRoot, "p0_import_report.txt") using the parent of Application.dataPath. Add the Hero animation folder, or expect the missing-folder FAIL.
+
+### Recommendation
+
+Move to 629bd34 for the first Editor open. Confirm the Console is clean, run the Edit Mode tests if they appear, then play a full run.

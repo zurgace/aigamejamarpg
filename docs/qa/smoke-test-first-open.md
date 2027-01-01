@@ -576,3 +576,14 @@ Standing check, do this first: for every boss the lineup can reach, break the bo
 3. Cradle: from FINAL_GATE, walk through the entrance and confirm Heptarch starts. Retry at FINAL_GATE and walk in again. Finish Heptarch and confirm Ending, credits, and Back to title.
 4. Level 4: hold Heavy for 0.60 s and release for the charged heavy. Release early for a normal heavy. Hold Heavy through pause, hit stop, a deathblow, and death, then confirm the next attack still works after Retry.
 5. Levels 3, 5 and 6: confirm Light 4, air attacks, and the riposte unlock, and that a new run starts at level 1.
+
+
+## Re-review 25 checks (629bd34), Jan 1, 2027
+
+1. Open the project and confirm the Console has no compile errors. Confirm no .asmdef remains. In Window > General > Test Runner, Edit Mode, confirm CradleEntranceTests and DeathblowPromptTests appear and pass.
+2. Standing check: break and deathblow every reachable boss, including Mireille in slot 1 and Vela in slot 3. Confirm the prompt, the deathblow, the HUD bar, and the gear-tear or ending.
+3. Titan: deathblow Astra or Vela into phase 2 and phase 3, including during hit stop and after a pause, and confirm the transition finishes.
+4. Locked squads: clear S2_S1, S2_S2, FINAL_S1 and FINAL_S2 and confirm the entry and exit barriers open. Die inside one and confirm Retry lets the squad restart.
+5. Sector 3 signatures: after the Sector 3 gear-tear, fire Pocket Astrolabe or Field Prism. Confirm a new run does not keep it.
+6. Noa debug spawn: in the Editor, F7 may spawn Noa. A release player build must not show "Spawn Noa (debug)".
+7. Run Tools > P0 Import Check and send p0_import_report.txt (path: the Unity project root, next to the Assets folder, unless the Editor's working directory differs). Note that this menu item currently reimports the hero animation FBXs.

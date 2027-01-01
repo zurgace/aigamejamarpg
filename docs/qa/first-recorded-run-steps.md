@@ -34,3 +34,8 @@ Editor Play Mode from Title.unity on CachyOS. Headings refer to docs/qa/smoke-te
 24. **Re-review 24, fe80b3a is NOT READY.** First confirm the Editor compiles. The new Game.Tests assembly is expected to fail until it references the game scripts.
 25. **Bosses:** break and deathblow every boss the lineup reaches, including Rhea and Kaede, and confirm the HUD bar.
 26. **Cradle:** walk from FINAL_GATE into the chamber. **Level 4 Heavy:** hold, then release.
+
+
+27. **Re-review 25, 629bd34 is READY on static review.** On the first Editor open, confirm the Console is clean and the Edit Mode tests appear.
+28. **Bosses:** break and deathblow Mireille, Vela, and every other boss the lineup reaches.
+29. **Squads:** clear each locked Sector 2 and final-approach squad and confirm the barriers open.

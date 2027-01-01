@@ -1187,7 +1187,7 @@ Design: glossy white shell panels, matte black panels, dark grey mechanical join
 
 # 2027-01-01: Feminine robot turnaround sheets
 
-Tool: Grok Bot built-in cloud image generation (GenerateImage). ImageMagick was used only to crop views, match backgrounds, scale figures to one height, align sole baselines, and assemble the sheets. Nothing was committed.
+Tool: Grok Bot built-in cloud image generation (GenerateImage). ImageMagick, Pillow and numpy were used to crop views, match backgrounds, scale figures, align sole baselines, assemble the sheets, and make the local heel edits described below. Nothing was committed.
 
 ## References
 
@@ -1197,11 +1197,9 @@ Tool: Grok Bot built-in cloud image generation (GenerateImage). ImageMagick was 
 
 ## Passes
 
-- Combat: 5 of 7. Final assembled from pass 3 front, back and three-quarter, plus the pass 4 side view.
-- Assault: 3 of 7. Final assembled from pass 1 front, back and three-quarter, plus the pass 3 side view.
-- Infiltrator: 5 of 7. Final assembled from the pass 5 front, the pass 3 side view, and pass 1 back and three-quarter.
-
-Generation attempts named below are kept outside the repository.
+- Combat: 7 of 7. All four views come from pass 6. The front feet were replaced with the pass 6 three-quarter boot and its mirror image, using Pillow.
+- Assault: 7 of 7. Final assembled from pass 1 front, back and three-quarter, plus the pass 4 side view.
+- Infiltrator: 7 of 7. Final assembled from the pass 7 front, the pass 3 side view, and pass 1 back and three-quarter.
 
 ## Finals
 
@@ -1209,13 +1207,22 @@ Generation attempts named below are kept outside the repository.
 - `concept-art/placeholders/2027-01-01/robot-girls/turnarounds/assault_turnaround.png`
 - `concept-art/placeholders/2027-01-01/robot-girls/turnarounds/infiltrator_turnaround.png`
 
-Assembly: each chosen view was cropped, its background shifted to light grey (239,239,239), scaled so the figure height matches, and placed on one sole baseline on a 1920x1080 canvas.
+Assembly: each chosen view was cropped, its background shifted to light grey (239,239,239), scaled so the figure height matches, and placed on the 1920x1080 canvas.
 
 ## Remaining differences
 
-- Combat: thighs and hips are fuller than a slim figure but still slimmer than the approved combat pick. Front-view feet read as lower heels than the side-view heels.
-- Assault: the side-view arm is angled down and behind the body rather than straight out to the side. The cable ponytail hangs down the back in the side and back views.
-- Infiltrator: the side-view arm is angled down and behind the body. The replacement front view shows high heels, but they are taller and thinner than the heels in the side and three-quarter views.
+- Combat: the side-view arm hangs down beside the body. The transferred front boots point outward and have a minor discontinuity in the ankle panel lines. The two feet in the three-quarter view sit at slightly different heights.
+- Assault: the side-view arm now points outward toward the viewer and down, but it is strongly foreshortened and the elbow looks slightly bent. The cable ponytail hangs down the back in the side and back views.
+- Infiltrator: each front foot has one heel, matching the other views more closely. The left front heel ends a few pixels above the toe baseline. The side-view arm is angled down and behind the body, and the side view sits slightly higher than the other views.
+
+## Correction passes
+
+Peter asked for further corrections up to the cap of seven passes per character. Eight additional cloud GenerateImage passes were run. Nothing was committed.
+
+- Infiltrator pass 6 produced a single heel on each foot, but the shoes looked nearly flat and were not used. Infiltrator pass 7 produced one heel per front foot. The complete pass 7 front figure replaced the previous front figure because compositing only its lower legs left visible seams on the calves. It was scaled to the same height, and both heels were lengthened toward the toe baseline. The other three views are pixel-identical to the previous final.
+- Combat pass 6 restored the thicker thighs and fuller hips in all four views. Combat pass 7 front still mostly hid the heels and was not used. The combat final uses one three-quarter boot from pass 6, and a mirrored copy, for its front feet.
+- Assault passes 5 and 6 showed the side arm hanging down and were not used. Assault pass 7 was similar to pass 4, whose arm was slightly better proportioned, so pass 4 was used.
+- Previous finals are preserved in `infiltrator_before_heel_fix.png` (not committed), `combat_before_pass6.png` (not committed) and `assault_before_pass4.png` (not committed).
 
 ## Generation log
 
@@ -1250,7 +1257,7 @@ Character turnaround model sheet of the original adult feminine matte black-and-
 
 References:
 - `concept-art/placeholders/2027-01-01/robot-girls/combat-android_r3_pick.jpg`
-- `attempts/combat_pass1_sheet.jpg`
+- `combat_pass1_sheet.jpg` (not committed)
 
 Prompt:
 
@@ -1260,7 +1267,7 @@ Single full-body orthographic LEFT-FACING SIDE VIEW, true profile, of the origin
 
 References:
 - `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_r3_pick.jpg`
-- `attempts/assault_pass1_sheet.jpg`
+- `assault_pass1_sheet.jpg` (not committed)
 
 Prompt:
 
@@ -1270,7 +1277,7 @@ Single full-body orthographic LEFT-FACING SIDE VIEW, true profile, of the origin
 
 References:
 - `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_final_r2v2.jpg`
-- `attempts/infiltrator_pass1_sheet.jpg`
+- `infiltrator_pass1_sheet.jpg` (not committed)
 
 Prompt:
 
@@ -1280,7 +1287,7 @@ Single full-body orthographic LEFT-FACING SIDE VIEW, true profile, of the origin
 
 References:
 - `concept-art/placeholders/2027-01-01/robot-girls/combat-android_r3_pick.jpg`
-- `attempts/combat_pass2_side.jpg`
+- `combat_pass2_side.jpg` (not committed)
 
 Prompt:
 
@@ -1290,7 +1297,7 @@ Character turnaround model sheet of the original adult feminine white-and-black 
 
 References:
 - `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_r3_pick.jpg`
-- `attempts/combat_pass2_side.jpg`
+- `combat_pass2_side.jpg` (not committed)
 
 Prompt:
 
@@ -1300,7 +1307,7 @@ Single full-body orthographic TRUE LEFT PROFILE of the original adult feminine g
 
 References:
 - `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_final_r2v2.jpg`
-- `attempts/combat_pass2_side.jpg`
+- `combat_pass2_side.jpg` (not committed)
 
 Prompt:
 
@@ -1310,7 +1317,7 @@ Single full-body orthographic TRUE LEFT PROFILE of the original adult feminine m
 
 References:
 - `concept-art/placeholders/2027-01-01/robot-girls/combat-android_r3_pick.jpg`
-- `attempts/combat_pass2_side.jpg`
+- `combat_pass2_side.jpg` (not committed)
 
 Prompt:
 
@@ -1320,8 +1327,8 @@ Single full-body orthographic TRUE LEFT PROFILE of the original adult feminine w
 
 References:
 - `concept-art/placeholders/2027-01-01/robot-girls/combat-android_r3_pick.jpg`
-- `attempts/combat_pass3_sheet.jpg`
-- `attempts/combat_pass4_side.jpg`
+- `combat_pass3_sheet.jpg` (not committed)
+- `combat_pass4_side.jpg` (not committed)
 
 Prompt:
 
@@ -1335,7 +1342,7 @@ Match the first reference design: smooth white bob helmet, glossy black visor wi
 
 References:
 - `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_final_r2v2.jpg`
-- `attempts/infiltrator_pass3_side.jpg`
+- `infiltrator_pass3_side.jpg` (not committed)
 
 Prompt:
 
@@ -1347,7 +1354,7 @@ Plain light grey background, clean thin outlines, crisp cel shading. Entire char
 
 References:
 - `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_final_r2v2.jpg`
-- `attempts/infiltrator_pass1_sheet.jpg`
+- `infiltrator_pass1_sheet.jpg` (not committed)
 
 Prompt:
 
@@ -1355,6 +1362,122 @@ Orthographic FRONT view, straight-on, of one original adult feminine black-and-g
 Design lock: black helmet with gold lines and a swept rear fin, matte black armour, thin gold panel lines, thick thighs, full hips.
 FOOTWEAR IS THE POINT OF THIS IMAGE: the character wears black stiletto high heels. From the front, each foot is a pointed black shoe raised on a tall thin heel, the heel is clearly visible behind and below the shoe, and there is open space under the arch between the toe and the heel. The ankle is narrow. Do NOT draw flat boots, ankle boots, or shoes whose soles sit flat on the ground.
 Plain light grey background, clean cel shading, full body visible head to toe. Fully covered opaque armour, no skin, no anatomical detail, livestream-safe, no text.
+
+### Pass 6 — infiltrator — `infiltrator_pass6_front.jpg`
+
+References:
+- `infiltrator_pass5_front.jpg` (not committed)
+- `infiltrator_ref_side.png` (not committed)
+- `infiltrator_ref_threequarter.png` (not committed)
+
+Prompt:
+
+Edit the front view in the first reference: a straight-on orthographic front view of one original adult feminine black-and-gold infiltrator android. Keep the same full-body front figure, helmet, black armor, gold panel lines, proportions, and neutral A-pose: both arms straight and angled about 40 degrees down and away from the body, empty hands with five separated fingers, feet shoulder-width apart.
+Correct ONLY the footwear so it matches the shoes in the second reference (side view) and third reference (three-quarter view). Each foot wears one normal black ankle bootie with a thin gold ankle trim. The toe of each shoe rests on the ground. Exactly ONE moderately thick, gently tapered black stiletto heel sits directly behind each shoe, mostly hidden behind the foot when viewed from the front. The heel and the toe both touch the same ground line. The sole is thin, with no platform.
+Do not draw two supports under one shoe. Do not draw tall stilts, double heels, stacked heels, or platform shoes. Both shoes must look like the same ordinary single-heeled boots seen in references 2 and 3, viewed straight from the front.
+Plain light grey background, clean cel shading, entire character visible from head to toe. Fully covered opaque robotic armour, no skin, no anatomical detail, livestream-safe. No text, no logos.
+
+### Pass 7 — infiltrator — `infiltrator_pass7_front.jpg`
+
+References:
+- `infiltrator_pass6_front.jpg` (not committed)
+- `infiltrator_ref_side.png` (not committed)
+- `infiltrator_ref_threequarter.png` (not committed)
+
+Prompt:
+
+Create a straight-on orthographic FRONT model-sheet view of the original adult feminine black-and-gold infiltrator android. The first reference is the current front view; preserve its helmet, black armor, gold lines, body proportions and neutral A-pose. Arms straight, angled about 40 degrees down and away from the body, open empty hands with five separated fingers, feet shoulder-width apart.
+The feet in the first reference are wrong because they look almost flat. Copy the footwear geometry from the second reference (true side profile) and the third reference (three-quarter view).
+Each foot is a black ankle boot with one thin gold ankle band. The forefoot touches the ground. The back of the foot is raised by exactly ONE heel, located at the rear of that same shoe. The heel is moderately thick at the top and tapers gently toward the floor, matching the height and shape of the side-view heel: about half the length of the shoe's footprint. Between the forefoot and the single heel, show a small curved arch with light grey background visible underneath.
+Point the toes slightly outward, about 15 degrees, so that the single rear heel of each shoe is visible just outside or behind the toe while the body and camera remain straight-on front view. Both the toe and the heel touch the same horizontal ground line.
+Exactly one heel per foot. Thin sole, no platform, no stilts, no extra legs or supports, no double heels. Do not hide the shoes.
+Full body visible, plain light grey background, clean cel shading. Fully covered opaque robotic armour, no skin, no anatomical detail, livestream-safe. No text.
+
+### Pass 6 — combat — `combat_pass6_sheet.jpg`
+
+References:
+- `concept-art/placeholders/2027-01-01/robot-girls/combat-android_r3_pick.jpg`
+- `combat_before_pass6.png` (not committed)
+
+Prompt:
+
+Corrected full-body character turnaround model sheet of the original adult feminine white-and-black combat android. The first reference is the approved design and is authoritative for body proportions. The second reference is the current turnaround, in which the hips and thighs are too narrow. Restore the approved first reference's substantially thicker thighs and wider, fuller rounded hips in ALL four views: the outer hip width is slightly wider than the outer shoulders, each upper thigh is roughly as wide as her narrow waist, and the thighs stay broad and rounded well down toward the knees. Keep the same shoulder width, chest and narrow waist as the approved design, plus the same bob-shaped white helmet, glossy black face visor with one thin cyan horizontal line, glossy white shell panels and black joint panels.
+Four orthographic views of this identical character, side by side from left to right: 1) exact front view, 2) left-facing true profile side view, 3) exact back view, 4) three-quarter view at 45 degrees toward the viewer's left. Same scale and alignment: head tops, waists, knees and soles on shared horizontal lines.
+IMPORTANT FOOTWEAR: in every view, including the front, both feet are the same white high-heeled robot boots visible in the second reference's side and three-quarter views. Each shoe has exactly ONE moderately thick, slightly tapered black-and-white heel at the back of the foot, with a thin forefoot sole and a raised arch. The heel is about the same height as the foot is long from arch to heel, clearly lifting the heel off the ground relative to the ankle. In the FRONT view, angle both toes slightly outward so the single heel behind each inner ankle is visible beside the foot. The front boots must not look like flat shoes or slippers. No platforms, no double heels, no stacked heels. Both toes and heels touch the same ground line.
+Every view is the same neutral symmetric rigging A-pose: standing upright, both arms straight and angled 40 degrees down and outward to the sides, elbows straight, empty open hands with five separated fingers, feet shoulder-width apart. No hand on hip. In the true profile view, the near arm extends laterally toward the camera and downward, appearing foreshortened near the torso; do not angle it backward behind the body. Orthographic camera at waist height, no perspective, no floor shadows. Plain uniform light grey background. Clean thin dark outlines and crisp two-tone cel shading. Fully covered opaque robotic armour, no human skin, no anatomical detail, livestream-safe. No weapons, text, labels or logos.
+
+### Pass 4 — assault — `assault_pass4_side.jpg`
+
+References:
+- `assault_ref_side.png` (not committed)
+- `assault_ref_front.png` (not committed)
+- `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_r3_pick.jpg`
+
+Prompt:
+
+Edit the first reference image: a single full-body orthographic LEFT-FACING TRUE SIDE PROFILE of an original adult feminine grey-and-crimson assault robot. Keep the exact character, crimson helmet, panel lines, colours, thick thighs, full hips, blocky heel feet, and long crimson-and-grey cable ponytail hanging down the back. Change only the pose of the arms.
+The current side view incorrectly swings the arm backward. Draw a correct neutral rigging A-pose: the near arm is lifted laterally away from the body, toward the viewer, and downward at 40 degrees from vertical. Because the arm points toward the camera, in this profile it is strongly FORESHORTENED: draw the near upper arm projecting from the shoulder toward the viewer, and the elbow and forearm coming down and slightly forward, overlapping the front-middle of the torso in front of the crimson cable ponytail. The whole near arm lies directly in front of the body silhouette, between the front and back contours of the torso. The open empty hand with five separated fingers appears larger due to foreshortening and sits at about hip height, near the center line under the shoulder. The arm must NOT extend backward behind the back, and must NOT reach forward in front of the chest. Separate the arm visually from the torso with clean dark outlines and a slightly lighter cel-shaded surface. The far arm is mostly hidden behind the body.
+The second and third references show the desired A-pose geometry and approved design. Exactly one character, entire figure visible from head to feet, head and torso in strict left profile, standing upright with feet aligned. Orthographic camera at waist height, no perspective, no floor shadows. Plain uniform light grey background. Clean thin dark outlines and crisp two-tone cel shading. Fully covered opaque robotic armour, no human skin, no anatomical detail, livestream-safe. No weapons, text, labels or logos.
+
+### Pass 7 — combat — `combat_pass7_front.jpg`
+
+References:
+- `combat_before_pass6.png` (not committed)
+- `concept-art/placeholders/2027-01-01/robot-girls/combat-android_r3_pick.jpg`
+- `combat_pass6_sheet.jpg` (not committed)
+- `infiltrator_pass7_front.jpg` (not committed)
+
+Prompt:
+
+Single full-body exact FRONT orthographic view of the original adult feminine white-and-black combat android. Approved design and proportions come from the second reference: bob-shaped white helmet, glossy black face visor with one thin cyan line, white shell armour and black joint panels, narrow waist, very thick rounded thighs and wide full hips. The hips are as wide as the shoulders or slightly wider, and each thigh is about as wide as the waist. Do not slim the legs.
+The character stands upright in a symmetric neutral rigging A-pose, matching the layout of the fourth reference: both arms straight, angled 40 degrees down and away from the body, open empty hands with five separated fingers, legs and feet shoulder-width apart.
+FOOTWEAR IS THE MAIN CORRECTION. Previous front views wrongly drew flat shoes. Give her the same white HIGH-HEELED mechanical boots shown in the side and three-quarter views on the first reference. Use the fourth reference ONLY for the camera angle and orientation of the feet: turn both feet outward about 30 degrees, toes pointing outward and toward the viewer. This exposes the arch and the heel of each shoe on the inner side. Each foot has exactly ONE single moderately thick tapered heel, white with a dark tip, directly beneath the back of the foot. The forefoot has a thin sole lying on the ground; the arch rises steeply up to the heel. Make the heels tall enough to match the side-view heels, approximately 40 percent of the length of the foot. Both heels and both toes reach the same ground line. No platforms, no wedges, no double heels, no stacked heels. All armour remains white and black; do not use the fourth reference's black-and-gold design.
+Entire character from head to feet, centered with margins. Eye-level orthographic camera, head facing straight toward viewer. Orthographic camera at waist height, no perspective, no floor shadows. Plain uniform light grey background. Clean thin dark outlines and crisp two-tone cel shading. Fully covered opaque robotic armour, no human skin, no anatomical detail, livestream-safe. No weapons, text, labels or logos.
+
+### Pass 5 — assault — `assault_pass5_side.jpg`
+
+References:
+- `assault_pass4_side.jpg` (not committed)
+- `assault_ref_front.png` (not committed)
+- `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_r3_pick.jpg`
+
+Prompt:
+
+Edit the first reference, a full-body left-facing orthographic side profile of an original adult feminine crimson-and-grey assault robot. Keep its helmet, colours, armour panel lines, full hips, thick thighs, block heels, and cable ponytail hanging down the back.
+Correct the near arm: in the first reference it is too short and looks like the hand is reaching toward the viewer. Draw the natural full-length straight arm of the front reference, matching a neutral rigging A-pose in which both arms are angled outward to the sides and 40 degrees down. In the side profile, the near arm should be moderately foreshortened and descend almost vertically along a line directly beneath the shoulder, passing in front of the side of the torso and slightly in front of the hip. The wrist should reach the upper hip area, and the open hand with five separated fingers should end at the upper thigh. Keep the entire arm in front of the cable ponytail and do not swing it backward behind the body. Do not extend it forward. Separate the arm from the torso with a clear outline. The far arm remains mostly occluded behind the body.
+Strict left-facing profile, head and torso upright, both feet on the same ground line. Exactly one character, entire figure visible from head to feet. Orthographic camera at waist height, no perspective, no floor shadows. Plain uniform light grey background. Clean thin dark outlines and crisp two-tone cel shading. Fully covered opaque robotic armour, no human skin, no anatomical detail, livestream-safe. No weapons, text, labels or logos.
+
+### Pass 6 — assault — `assault_pass6_sheet.jpg`
+
+References:
+- `assault_before_pass4.png` (not committed)
+- `assault_pass4_side.jpg` (not committed)
+- `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_r3_pick.jpg`
+
+Prompt:
+
+A four-view orthographic character turnaround sheet of one original adult feminine crimson-and-grey assault robot, preserving the approved design in the references: smooth crimson helmet, crimson and grey armour, thick thighs, full hips, crimson shoulders, block-heel robotic boots, and long cable ponytail hanging down the back.
+Arrange four full-body figures side by side, left to right:
+1. Exact front view.
+2. Exact left-facing 90-degree side profile.
+3. Exact back view.
+4. Three-quarter view at 45 degrees.
+All four figures depict the SAME symmetric A-pose for 3D rigging, as if a single rigid 3D model were rotated in front of the camera. Both elbows are straight. Both arms are abducted sideways, away from the torso, at 40 degrees from vertical. The arms remain in the same vertical plane as the shoulders: neither arm swings forward or backward.
+In the front and back views the arms form a clear A-shaped silhouette. In the exact side profile, because the arms extend sideways toward and away from the camera, the near arm is seen along its length: it projects laterally toward the viewer and downward, similar to the second reference. Draw this near arm as a straight, moderately foreshortened arm sloping downward toward the viewer. Its elbow remains straight and its open hand is at hip level, directly beneath the shoulder when viewed from the side. The back of the hand, rather than the palm, faces somewhat outward. The far arm is hidden behind the torso except possibly a small portion of the fingers. Keep the profile arm completely clear of the cable ponytail, which hangs freely behind the back.
+All hands empty, five fingers separated. Feet shoulder-width apart. All figures same scale, heads, waists, knees and soles aligned. Wide sheet, generous spacing between figures. Orthographic camera at waist height, no perspective, no floor shadows. Plain uniform light grey background. Clean thin dark outlines and crisp two-tone cel shading. Fully covered opaque robotic armour, no human skin, no anatomical detail, livestream-safe. No weapons, text, labels or logos.
+
+### Pass 7 — assault — `assault_pass7_side.jpg`
+
+References:
+- `assault_pass4_side.jpg` (not committed)
+- `assault_ref_threequarter.png` (not committed)
+- `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_r3_pick.jpg`
+
+Prompt:
+
+Refine the first reference image into a cleaner single full-body orthographic LEFT-FACING true side profile of the same original adult feminine crimson-and-grey assault robot. Preserve the character design from the third reference and the first reference: crimson helmet, crimson shoulder armour, grey and crimson shell panels, thick thighs, full hips, block-heeled feet, and long cable ponytail hanging down the back.
+Keep the first reference's A-pose: the near arm extends sideways OUT of the body toward the camera and slopes downward, 40 degrees from vertical. Improve the drawing of that arm. Make the shoulder, upper arm, elbow and wrist form one straight abducted arm, with the elbow completely straight. Show the outer side and back of the relaxed open hand, fingers pointing down and outward toward the viewer, spread apart. Do not show the palm facing the viewer and do not make a stopping gesture. The arm should look naturally proportioned: the elbow is in front of the lower ribs and the open hand ends near hip height. Keep the arm near the middle of the torso silhouette, clearly overlapping and separated from the torso by dark contour lines. There must be a large visible gap of background between the arm and the cable ponytail behind it. Do not swing the arm backward, do not let it hang against the body, and do not reach forward.
+The second reference shows the same character in A-pose from a three-quarter angle; rotate that exact pose so the camera sees her from a true left profile. Only one character, fully visible, centered, with margins. Orthographic camera at waist height, no perspective, no floor shadows. Plain uniform light grey background. Clean thin dark outlines and crisp two-tone cel shading. Fully covered opaque robotic armour, no human skin, no anatomical detail, livestream-safe. No weapons, text, labels or logos.
 
 # AI log: Sector 1 Skybridge v2 (greybox spec alignment)
 

@@ -2762,3 +2762,16 @@ Keep everything else exactly as the first reference: clearly adult woman in her 
 | SciPy | 1.18.1 | Verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
 | python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
 | FFmpeg / ffprobe | 7.1.6-0+deb13u1 | Measured loudness and true peak; verified formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |
+
+## Added 2027-01-01: SFX set 8 for Sector 2 brawler Rhea
+
+42 original procedural sounds in Assets/_Game/Audio/sfx/2027-01-01-set8/: Rhea's hydraulic and gauntlet swings, landed punches and other attacks, grab and toss, shoulder ram, ground slam, armor, overdrive, furnace intro, phase transition, defeat, footsteps and arena steam vents. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX and ambience are reused as listed in the set 8 README; no new music was made.
+
+| Tool | Version / model | What it produced | Date | License / terms link |
+| --- | --- | --- | --- | --- |
+| Grok Bot (AI) | Not shown | make_sfx_2027-01-01_set8.py, 42 procedural set 8 SFX, set 8 README, and unity-audio-integration.md mappings for the Rhea spec and GDD v0.5.7 | 2027-01-01 (ET) | [Verify official terms before submission](https://x.ai/legal/terms-of-service) |
+| Python | 3.13.5 | Ran synthesis and verification scripts | 2027-01-01 (ET) | [PSF License](https://docs.python.org/3/license.html) |
+| NumPy | 2.6.0 | Procedural synthesis | 2027-01-01 (ET) | [BSD-3-Clause](https://numpy.org/doc/stable/license.html) |
+| SciPy | 1.18.1 | Procedural synthesis and verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
+| python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
+| FFmpeg / ffprobe | 7.1.6-0+deb13u1 | Verified formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |

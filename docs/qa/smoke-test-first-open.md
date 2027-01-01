@@ -1,5 +1,8 @@
 # Unity URP first-open smoke test
 
+> **QA Re-review 28 (`34c4984`):** NOT READY — stay on **`45006d2`** for the recorded run and friend build. All 15 changed `.cs` files compile with 0 errors and all 4 Re-review 27 blockers are fixed, but `34c4984` introduces 3 new blockers: S3 `SquadSeal` 4-sided invisible walls (`Sector3ApproachBootstrap.cs:290-298`), S4 cleared squad lock barriers staying solid on Retry (`Sector4LanternWardBootstrap.cs:303-315`), and S3 lift `period` teleport (`Sector3ApproachBootstrap.cs:378-396`).
+
+
 > For Peter on CachyOS (Arch Linux). Local corrected copy matching the game at `62a3be4` or later. This copy is not committed.
 
 - Tester:

@@ -1,0 +1,310 @@
+--- /tmp/review-before-rr28.md	2027-01-01 14:12:00.705827150 -0500
++++ unity-skeleton-review.md	2027-01-01 14:21:07.546336242 -0500
+@@ -8,7 +8,7 @@
+ 
+ This is a static review. The project was not opened in the Unity Editor, and Play Mode was not run. The setup doc says the scripts compiled with the 6000.7.1f1 Roslyn compiler (`docs/unity-setup.md:34`, `:170-176`). That compile was not repeated here, because the Unity reference assemblies are not on this machine. Nothing was committed, pushed, or opened on GitHub.
+ 
+-Specs read: `docs/design/player-controller-tuning.md`, `boss1-duelist-spec.md`, `sector1-greybox-spec.md`, `GDD.md`, and `overview-2027-01-01.md`.
++Specs read: `docs/design/player-controller-tuning.md`, `boss1-duelist-spec.md`, `sector1-greybox-spec.md`, `GDD.md`, and `overview-2027-01-01.md`.
+ 
+ ## Verdict
+ 
+@@ -174,7 +174,7 @@
+ 
+ This is still a static review. Play Mode has never run. The earlier compile check was not repeated. Nothing was committed, pushed, or opened as a pull request.
+ 
+-Boss spec used: `docs/design/boss1-duelist-spec.md`, which matches `docs/design/boss1-duelist-spec.md` at the tip. That spec was updated after `14c2a6c` (GDD v0.5 timing). The local design copy matches the tip.
++Boss spec used: `docs/design/boss1-duelist-spec.md`, which matches `docs/design/boss1-duelist-spec.md` at the tip. That spec was updated after `14c2a6c` (GDD v0.5 timing). The local design copy matches the tip.
+ 
+ ### Verdict
+ 
+@@ -251,7 +251,7 @@
+ 
+ `docs/qa/smoke-test-first-open.md` on `claude-mode` is **not clear enough for Peter to follow alone on CachyOS**. It still names commit `1a23b88`. It still says the lock file is missing Splines, the volume profile has missing scripts, releasing Parry ends the window, holding Parry freezes the attack, the dummy can be killed by normal hits, Boss #1 is not in the scene, and wall-run uses all layers. It says to install Unity Hub only as "In Unity Hub", with no Arch install. It says "Windows Build Support" and does not say Mono, and it does not tell Peter to check the scripting backend.
+ 
+-Corrected draft: `docs/qa/smoke-test-first-open.md`.
++Corrected draft: `docs/qa/smoke-test-first-open.md`.
+ 
+ ### Remaining blockers
+ 
+@@ -281,9 +281,9 @@
+    - **During a boss attack:** yes. If the boss's attack kills the player, the player respawns on the next movement update. The boss retry discards the current move and telegraph (`DuelistBossController.cs:377-412`). An already dead player ignores further attacks (`Player/PlayerVitals.cs:112-113`).
+    - **During a deathblow:** not from a normal attack, because the player has Deathblow invulnerability (`KatanaCombatController.cs:411-417`). Fall damage ignores invulnerability (`PlayerVitals.cs:147-150`), and fall respawn is only checked on the normal movement path (`ThirdPersonPlayerController.cs:109-110`). A fatal fall during a deathblow could therefore reset the boss while the player's deathblow continues. This is unlikely with the perimeter walls present.
+    - **Boss state:** `RetryEncounter` and `ResetEncounter` restore position, Phase 1, segment 1, full HP, zero posture and perfect-parry count, zero armor, intro state, no active move, deathblow flags, cooldowns, repeated-move tracking, and no telegraph (`DuelistBossController.cs:379-412`). Left uncleared are `_timeSincePostureGain`, `_hitPhase`, `_hitPlayerThisSwing`, `_neutralTimer`, `_chargeDir`, `_rng`, and rotation. These are minor: `FinishIntro` enters idle and resets the neutral timer (`:171-175`, `:673-680`), and `StartMove` resets the hit phase and hit flag (`:514-524`). A continuous RNG is not a functional error.
+-   - **Player state:** HP, posture, Focus, stagger, and all invulnerability flags reset (`PlayerVitals.cs:94-101`). Position, velocity, dash i-frame timer, and dashing reset (`ThirdPersonPlayerController.cs:415-422`). Retry never calls the combat controller. Combat is cancelled only if `KatanaCombatController.TickCombat` sees the player dead (`KatanaCombatController.cs:92-96`). If the movement controller restores HP first, or no combat step runs before then, the old attack and parry buffer survive. `CancelCombat` also leaves queued light and heavy attacks and doesn't immediately clear `_vitals.IsGuarding` (`:483-493`). Lock-on is never cleared on retry (`ThirdPersonCameraRig.cs:116-155`). The arena spec says retry resets the camera (`docs/design/boss1-duelist-spec.md:364`). Cooldown, air-dash charges, and wall-run state are also not explicitly reset.
++   - **Player state:** HP, posture, Focus, stagger, and all invulnerability flags reset (`PlayerVitals.cs:94-101`). Position, velocity, dash i-frame timer, and dashing reset (`ThirdPersonPlayerController.cs:415-422`). Retry never calls the combat controller. Combat is cancelled only if `KatanaCombatController.TickCombat` sees the player dead (`KatanaCombatController.cs:92-96`). If the movement controller restores HP first, or no combat step runs before then, the old attack and parry buffer survive. `CancelCombat` also leaves queued light and heavy attacks and doesn't immediately clear `_vitals.IsGuarding` (`:483-493`). Lock-on is never cleared on retry (`ThirdPersonCameraRig.cs:116-155`). The arena spec says retry resets the camera (`docs/design/boss1-duelist-spec.md:364`). Cooldown, air-dash charges, and wall-run state are also not explicitly reset.
+    - **Respawn point:** yes, `(0, 0.9, −6)` is 6 m from the center of the platform, 6 m inside the 12 m edge. It is 8 m from Lian's start at `(0, 0.9, 2)`. The collider problem below still applies there.
+-   - **Intro:** normal first intro is 16/3 s (5.33 s); retry is 8/3 s (2.67 s) (`DuelistBossController.cs:136-149`). Retry can be skipped by any keyboard key after 0.5 s (`:146-147`, `:165-169`). There is **no mismatch**: `docs/design/boss1-duelist-spec.md:295` specifies 5.33 s for the first encounter, and `:301-302` specifies 2.67 s for retry. `docs/GDD.md:670-672` says the same. The previous prototype's 1 s intro has been replaced for both cases.
++   - **Intro:** normal first intro is 16/3 s (5.33 s); retry is 8/3 s (2.67 s) (`DuelistBossController.cs:136-149`). Retry can be skipped by any keyboard key after 0.5 s (`:146-147`, `:165-169`). There is **no mismatch**: `docs/design/boss1-duelist-spec.md:295` specifies 5.33 s for the first encounter, and `:301-302` specifies 2.67 s for retry. `docs/GDD.md:670-672` says the same. The previous prototype's 1 s intro has been replaced for both cases.
+ 
+ 4. **Arena: geometry verified; collider is a blocker.** The bootstrap disables ArenaFloor and creates a cylinder, BossPlatform, at `(0, −0.5, 0)` with scale `(24, 0.5, 24)` (`GreyboxArenaBootstrap.cs:57-70`). Visually this is 24 m across with its top at Y 0. It creates 16 cubes centered on a 12 m radius, each `(5.2, 4, 0.4)` at Y 2, and disables their renderers while keeping their colliders (`:79-98`).
+    - **Unity cylinder primitives use a CapsuleCollider.** Nothing replaces it. With the cylinder's default radius 0.5 and the 24× horizontal scale, the capsule radius becomes 12 m, producing approximately a sphere centered at Y −0.5. Its top is about Y 11.5 at the center. The player starts inside it. Sources: [Unity primitive objects](https://docs.unity.com/en-us/engine/6000.6/manual/working-with-gameobjects/gameobject-fundamentals/primitive-objects) and [capsule scaling discussion](https://discussions.unity.com/t/how-is-the-world-space-radius-of-a-sphere-collider-capsule-collider-calculated/858708). This still exists at `b69935a`. Fix: remove the CapsuleCollider and add a MeshCollider using the cylinder mesh.
+@@ -305,7 +305,7 @@
+ 
+ ### Smoke test
+ 
+-Revised `docs/qa/smoke-test-first-open.md` from the committed `d5aee08` version. Kept the CachyOS installation section unchanged. Replaced the default movement and dummy checks with the 24 m arena, invisible walls, boss combat, dash-charge jump tests, phase-transition invulnerability, and death-and-retry checks. Added optional instructions for enabling **TestDummy**, **WallRunWall**, **Platform_A**, **Platform_B**, and **Platform_C** during Play Mode. Added no jam-rule claims.
++Revised `docs/qa/smoke-test-first-open.md` from the committed `d5aee08` version. Kept the CachyOS installation section unchanged. Replaced the default movement and dummy checks with the 24 m arena, invisible walls, boss combat, dash-charge jump tests, phase-transition invulnerability, and death-and-retry checks. Added optional instructions for enabling **TestDummy**, **WallRunWall**, **Platform_A**, **Platform_B**, and **Platform_C** during Play Mode. Added no jam-rule claims.
+ 
+ 
+ ## Re-review 4 9:07 AM EST, 3dc1dc8
+@@ -342,7 +342,7 @@
+ 
+ **Major:**
+ 1. `022255e` re-enables TestDummy and Platform_B on Play, putting the dummy back into the boss arena.
+-2. The committed smoke test at `3dc1dc8` describes the old setup. Corrected copy: `docs/qa/smoke-test-first-open.md`.
++2. The committed smoke test at `3dc1dc8` describes the old setup. Corrected copy: `docs/qa/smoke-test-first-open.md`.
+ 
+ **Minor:**
+ 1. One light attack can queue a second attack on a frame with four combat steps.
+@@ -356,7 +356,7 @@
+ 
+ ### Smoke test
+ 
+-The committed smoke test at `3dc1dc8` is labeled for `771be23`. It still says TestDummy and Platform_B stay disabled, describes the old capsule collider, and lists old charge and retry behavior. Wrote a corrected copy to `docs/qa/smoke-test-first-open.md`, keeping the CachyOS install steps and adding audio checks.
++The committed smoke test at `3dc1dc8` is labeled for `771be23`. It still says TestDummy and Platform_B stay disabled, describes the old capsule collider, and lists old charge and retry behavior. Wrote a corrected copy to `docs/qa/smoke-test-first-open.md`, keeping the CachyOS install steps and adding audio checks.
+ 
+ 
+ ## Re-review 5 9:13 AM EST, 60d518a
+@@ -388,7 +388,7 @@
+ 
+ ### GDD v0.5.3 events, `b69fd58`
+ 
+-Checked against `docs/GDD.md:10`, `:341`, and `:1110-1111`, and `docs/design/sector1-encounters-spec.md:346-348`. `docs/GDD.md` is identical to the repo GDD; the corresponding event table in `docs/design/sector1-encounters-spec.md:346-348` is the same.
++Checked against `docs/GDD.md:10`, `:341`, and `:1110-1111`, and `docs/design/sector1-encounters-spec.md:346-348`. `docs/GDD.md` is identical to the repo GDD; the corresponding event table in `docs/design/sector1-encounters-spec.md:346-348` is the same.
+ 
+ - `Combat/CombatEvents.cs:18-40` defines the three specified events and allocates unique attack IDs. Events pass a GameObject as the enemy or target identifier.
+ - The boss emits start and active events at startup and on entering the active phase (`DuelistBossController.cs:535-544`, `:564-568`, `:590-595`). Squad robots do the same (`Enemies/SquadRobot.cs:331`, `:383-389`). The GDD calls startup frame 0 the same frame the enemy enters its Attack state; in this code, startup is the separate Telegraph state, and the events correctly fire at the start of that telegraph.
+@@ -416,7 +416,7 @@
+ 
+ **Not final.** The committed file keeps all CachyOS install steps and says to leave `movementTestMode` off, including lines 128 and 172. It contains no jam-rule claims. However, it still expects TestDummy and Platform_B to appear at Play start (lines 116, 141-143, 237), places Lian at the old position (130, 223), expects every audio-bank field to contain clips (210), and describes the old audio behavior (212). The negative metadata claim at line 72 was also wrong for `60d518a`.
+ 
+-Corrected copy: `docs/qa/smoke-test-first-open.md`, also reflecting the metadata fix in `26d091c`. Exact diff from the committed file:
++Corrected copy: `docs/qa/smoke-test-first-open.md`, also reflecting the metadata fix in `26d091c`. Exact diff from the committed file:
+ 
+ ```diff
+ --- a/docs/qa/smoke-test-first-open.md
+@@ -555,7 +555,7 @@
+ 
+ ### Smoke test
+ 
+-The committed smoke test is still usable for the first open and matches the scene and gameplay. Its minimum commit `f9bb889` remains an ancestor of the tip. Because of the one outdated sentence on line 75, a corrected copy is at `docs/qa/smoke-test-first-open.md`, with the one-line diff in `unity-rereview7-smoke.diff`.
++The committed smoke test is still usable for the first open and matches the scene and gameplay. Its minimum commit `f9bb889` remains an ancestor of the tip. Because of the one outdated sentence on line 75, a corrected copy is at `docs/qa/smoke-test-first-open.md`, with the one-line diff in `unity-rereview7-smoke.diff`.
+ 
+ 
+ ## Re-review 8 9:50 AM EST, 4f55c04
+@@ -680,7 +680,7 @@
+ 
+ ### Smoke test
+ 
+-`docs/qa/smoke-test-first-open.md` now starts at Title and covers the full route through credits, keyboard and gamepad menus, Skybridge checkpoints and squad retries, scrap, the printer, a timed run, pause, and quit. It retains the CachyOS install steps. The diff against the committed `claude-mode` copy is `unity-rereview9-smoke.diff`.
++`docs/qa/smoke-test-first-open.md` now starts at Title and covers the full route through credits, keyboard and gamepad menus, Skybridge checkpoints and squad retries, scrap, the printer, a timed run, pause, and quit. It retains the CachyOS install steps. The diff against the committed `claude-mode` copy is `unity-rereview9-smoke.diff`.
+ 
+ ## Re-review 10 10:14 AM EST, 85ec5d6
+ 
+@@ -772,7 +772,7 @@
+ 
+ ### Smoke test
+ 
+-\`docs/qa/smoke-test-first-open.md\` now starts at Title and covers the lounge, T0, home printer, Skybridge, Lian, Crown Spire, Astra, the Heptarch, the ending beat, credits, pause and quit, a stopwatch timed run, and a new section for Peter's OBS timed-run proof (build or commit, start and end stamps, death count, video file). The CachyOS steps are kept. The diff against the committed copy is \`unity-rereview10-smoke.diff\`, and it applies cleanly.
++\`docs/qa/smoke-test-first-open.md\` now starts at Title and covers the lounge, T0, home printer, Skybridge, Lian, Crown Spire, Astra, the Heptarch, the ending beat, credits, pause and quit, a stopwatch timed run, and a new section for Peter's OBS timed-run proof (build or commit, start and end stamps, death count, video file). The CachyOS steps are kept. The diff against the committed copy is \`unity-rereview10-smoke.diff\`, and it applies cleanly.
+ 
+ ## Re-review 11 10:20 AM EST, 9e89e8d
+ 
+@@ -827,7 +827,7 @@
+ 
+ ### Smoke test
+ 
+-The committed \`docs/qa/smoke-test-first-open.md\` at \`9e89e8d\` is byte-identical to the re-review 10 local copy. It still says \`85ec5d6\`, still lists the three old blockers as expected failures, and does not mention the squad barriers, the lesson gate, or the Kidnapping card. It does not match the code at the tip. The corrected local copy is \`docs/qa/smoke-test-first-open.md\`, and the diff against the committed copy is \`unity-rereview11-smoke.diff\`, which applies cleanly. The smoke test describes itself as an editor check, so the recorded run should be the editor in Play Mode from \`Title.unity\`, with Movement Test Mode off.
++The committed \`docs/qa/smoke-test-first-open.md\` at \`9e89e8d\` is byte-identical to the re-review 10 local copy. It still says \`85ec5d6\`, still lists the three old blockers as expected failures, and does not mention the squad barriers, the lesson gate, or the Kidnapping card. It does not match the code at the tip. The corrected local copy is \`docs/qa/smoke-test-first-open.md\`, and the diff against the committed copy is \`unity-rereview11-smoke.diff\`, which applies cleanly. The smoke test describes itself as an editor check, so the recorded run should be the editor in Play Mode from \`Title.unity\`, with Movement Test Mode off.
+ 
+ ### Run length
+ 
+@@ -866,9 +866,9 @@
+ 
+ ### Smoke test and recorded run
+ 
+-The committed smoke test at `aca936f` is identical to the corrected re-review 11 copy. It still expects the re-review 11 blocker on tiers 2 and 3, so it does not match the tip. The corrected copy is `docs/qa/smoke-test-first-open.md`; the diff `unity-rereview12-smoke.diff` applies cleanly.
++The committed smoke test at `aca936f` is identical to the corrected re-review 11 copy. It still expects the re-review 11 blocker on tiers 2 and 3, so it does not match the tip. The corrected copy is `docs/qa/smoke-test-first-open.md`; the diff `unity-rereview12-smoke.diff` applies cleanly.
+ 
+-The 15 ordered steps are in `first-recorded-run-steps.md`.
++The 15 ordered steps are in `first-recorded-run-steps.md`.
+ 
+ Run length is unchanged: an untimed estimate of about 20.5 min skilled and about 33 min on a first clear.
+ 
+@@ -913,7 +913,7 @@
+ 
+ ### Documents
+ 
+-Both documents are now committed, and both committed copies matched the previous local copies. Updated `docs/qa/smoke-test-first-open.md` and `first-recorded-run-steps.md` for the hair step, the timer starting at Title Start before the picker, Pause Settings, and the scrap VFX. Diffs: `unity-rereview13-smoke.diff` and `unity-rereview13-steps.diff`; both apply cleanly.
++Both documents are now committed, and both committed copies matched the previous local copies. Updated `docs/qa/smoke-test-first-open.md` and `first-recorded-run-steps.md` for the hair step, the timer starting at Title Start before the picker, Pause Settings, and the scrap VFX. Diffs: `unity-rereview13-smoke.diff` and `unity-rereview13-steps.diff`; both apply cleanly.
+ 
+ Run length is essentially unchanged: an untimed estimate of about 20.5 min skilled and about 33 min on a first clear, plus a few seconds for the hair picker.
+ 
+@@ -959,7 +959,7 @@
+ 
+ ### Documents and run length
+ 
+-Both committed documents matched the previous local copies. Updated `docs/qa/smoke-test-first-open.md` and `first-recorded-run-steps.md`. Diffs: `unity-rereview14-smoke.diff` and `unity-rereview14-steps.diff`; both apply cleanly.
++Both committed documents matched the previous local copies. Updated `docs/qa/smoke-test-first-open.md` and `first-recorded-run-steps.md`. Diffs: `unity-rereview14-smoke.diff` and `unity-rereview14-steps.diff`; both apply cleanly.
+ 
+ Run length changes by only about 1 second: Lian's post-shutdown wait grows from 1.5 s to 2.5 s, and Astra's stays 2.5 s. The untimed estimate remains about 20.5 min skilled and about 33 min on a first clear.
+ 
+@@ -999,7 +999,7 @@
+ 
+ ### Documents and run length
+ 
+-Both committed documents still described the re-review 14 bugs. Corrected `docs/qa/smoke-test-first-open.md` and `first-recorded-run-steps.md`. Diffs: `unity-rereview15-smoke.diff` and `unity-rereview15-steps.diff`; both apply cleanly. The two extra 0.5 s blends add one second to a run, so the untimed estimate remains about 20.5 min skilled and about 33 min on a first clear.
++Both committed documents still described the re-review 14 bugs. Corrected `docs/qa/smoke-test-first-open.md` and `first-recorded-run-steps.md`. Diffs: `unity-rereview15-smoke.diff` and `unity-rereview15-steps.diff`; both apply cleanly. The two extra 0.5 s blends add one second to a run, so the untimed estimate remains about 20.5 min skilled and about 33 min on a first clear.
+ 
+ ## Re-review 16 11:17 AM EST, 75e108e
+ 
+@@ -1046,7 +1046,7 @@
+ 
+ ### Documents
+ 
+-Started from the committed copies, which matched the previous local copies, and added the protagonist-or-capsule check to `docs/qa/smoke-test-first-open.md` and `first-recorded-run-steps.md`, recording the known hair issue. Diffs: `unity-rereview16-smoke.diff` and `unity-rereview16-steps.diff`; both apply cleanly.
++Started from the committed copies, which matched the previous local copies, and added the protagonist-or-capsule check to `docs/qa/smoke-test-first-open.md` and `first-recorded-run-steps.md`, recording the known hair issue. Diffs: `unity-rereview16-smoke.diff` and `unity-rereview16-steps.diff`; both apply cleanly.
+ 
+ ## Re-review 17 11:55 AM EST, 3d67d52..99563c4
+ 
+@@ -1103,7 +1103,7 @@
+ 
+ ### Documents
+ 
+-Started from the committed copies at 99563c4. Updated docs/qa/smoke-test-first-open.md and first-recorded-run-steps.md with the run #28 checks and the three hair-slot checks. Diffs: unity-rereview17-smoke.diff and unity-rereview17-steps.diff; both apply cleanly.
++Started from the committed copies at 99563c4. Updated docs/qa/smoke-test-first-open.md and first-recorded-run-steps.md with the run #28 checks and the three hair-slot checks. Diffs: unity-rereview17-smoke.diff and unity-rereview17-steps.diff; both apply cleanly.
+ 
+ ## Re-review 18 11:57 AM EST, 99563c4..fb7053a
+ 
+@@ -1151,7 +1151,7 @@
+ 
+ ### Documents
+ 
+-Updated docs/qa/smoke-test-first-open.md and first-recorded-run-steps.md. Diffs against fb7053a: unity-rereview18-smoke.diff and unity-rereview18-steps.diff; both apply cleanly.
++Updated docs/qa/smoke-test-first-open.md and first-recorded-run-steps.md. Diffs against fb7053a: unity-rereview18-smoke.diff and unity-rereview18-steps.diff; both apply cleanly.
+ 
+ ## Re-review 19 12:01 PM EST, fb7053a..62a3be4
+ 
+@@ -1223,7 +1223,7 @@
+ 
+ ### Documents
+ 
+-Updated docs/qa/smoke-test-first-open.md and first-recorded-run-steps.md. Diffs against 62a3be4: unity-rereview19-smoke.diff and unity-rereview19-steps.diff; both apply cleanly.
++Updated docs/qa/smoke-test-first-open.md and first-recorded-run-steps.md. Diffs against 62a3be4: unity-rereview19-smoke.diff and unity-rereview19-steps.diff; both apply cleanly.
+ 
+ ## Re-review 20 (62a3be4..197418c, Unity run #32), Jan 1, 2027 12:05 PM ET, static only
+ Verdict: READY for the recorded run and the friend build at 197418c.
+@@ -1347,7 +1347,7 @@
+ 
+ ### Crossing math
+ 
+-Simulation: `docs/qa/sim/crossing_sim.py` and `docs/qa/sim/run_crossings.py`. Results: `docs/qa/sim/results-rereview22.txt`. Step 1/240 s. Tuning from `MovementTuning.asset`: wall-run speed 8.5, max 1.6 s, down drift 1.2, wall-jump away 6 plus the new tangent carry of 8.5 (`ThirdPersonPlayerController.cs:445-446`), jump launch 11.579, rise gravity 30.471, fall gravity 45, air dash 5 m in 0.18 s, run speed 8, acceleration 40, deceleration 50, capsule radius 0.35. Double jump is available but was not required.
++Simulation: `docs/qa/sim/crossing_sim.py` and `docs/qa/sim/run_crossings.py`. Results: `docs/qa/sim/results-rereview22.txt`. Step 1/240 s. Tuning from `MovementTuning.asset`: wall-run speed 8.5, max 1.6 s, down drift 1.2, wall-jump away 6 plus the new tangent carry of 8.5 (`ThirdPersonPlayerController.cs:445-446`), jump launch 11.579, rise gravity 30.471, fall gravity 45, air dash 5 m in 0.18 s, run speed 8, acceleration 40, deceleration 50, capsule radius 0.35. Double jump is available but was not required.
+ 
+ Geometry from the FBX collision meshes and the placement code:
+ - G2 left wall, lane face X −1.5, Z 186–198. Right wall, lane face X +2.0, Z 194–208. Landing X −3..3, Z 208–216.
+@@ -1483,7 +1483,7 @@
+ 
+ S3 is unchanged in outcome: riding the left wall to its end still lands on R2_Deck with a 1.07 m edge margin. A wall jump after 0.30 s now lands with a 2.42 m edge margin, because the cooldown stops the immediate reattach.
+ 
+-Results: docs/qa/sim/results-rereview23.txt.
++Results: docs/qa/sim/results-rereview23.txt.
+ 
+ ### Audio
+ 
+@@ -1700,7 +1700,7 @@
+ 
+ ### P0 import check (Part B)
+ 
+-Reviewed (local) It is not safe to commit as a check, because it modifies animation import settings.
++Reviewed (local notes) It is not safe to commit as a check, because it modifies animation import settings.
+ 
+ - Location: the header says to copy it to Assets/_Game/Editor/P0AnimationImportCheck.cs, which is under an Editor folder. The whole file is inside #if UNITY_EDITOR.
+ - No asmdef beside it.
+@@ -1828,7 +1828,7 @@
+ **ApplyAnimationEvents.cs (handoff): compiles, and it is honest about modifying assets, but do not commit it alongside the P0 copy.**
+ - Intended for Assets/Editor. No #if UNITY_EDITOR. No asmdef.
+ - It applies sidecar events to the selected FBX importers and calls SaveAndReimport. The menu "Tools/Animation/Apply Sidecar Animation Events" says Apply. Output is a Console log only.
+-- It differs from (local) only by the missing #if UNITY_EDITOR / #endif and the header path comment (Assets/Editor versus Assets/_Game/Editor). Same global class name ApplyAnimationEvents. If both copies are in the project, CS0101.
++- It differs from (local notes) only by the missing #if UNITY_EDITOR / #endif and the header path comment (Assets/Editor versus Assets/_Game/Editor). Same global class name ApplyAnimationEvents. If both copies are in the project, CS0101.
+ - Recommendation: commit only the P0 copy, which has the UNITY_EDITOR guard, placed in an Editor folder. Do not commit the handoff copy as well.
+ - Neither copy clashes with ValidateHeroHumanoid or P0AnimationImportCheck. The repo at 45006d2 has no Editor scripts other than the tests, and no MenuItem.
+ 
+@@ -1860,7 +1860,7 @@
+    - **Pause -> Restart checkpoint at S4_CP3 (or mid-shaft)** reloads Sector4_LanternWard at S4_CP3 (Z 210), respawns Miyako alive, and sets `open = false` (:105), locking the drop shaft while `_exitBarrier` and `S4_Wall_0` block going back.
+ 4. **S4 scene, checkpoints and corridor geometry:**
+    - `Sector4_LanternWard.unity` is in ProjectSettings/EditorBuildSettings.asset right after Sector3_Arena and before Cradle_Chamber, enabled, with matching GUID `4c8e1a7b9d2f4063a5c0e8b1d7f39426`.
+-   - S4_C1Lane (Z 40..52, Y -48) to S4_Landing (Z 60..68, Y -50) is an 8 m gap with a 2 m drop. Simulated with sim: single jump fails (falls at Z 59.92); **double jump passes** (lands at Z 61.22, t 2.00 s); **double jump + air dash passes** (lands at Z 66.34, t 2.18 s). By S4 the player has double jump and air dash.
++   - S4_C1Lane (Z 40..52, Y -48) to S4_Landing (Z 60..68, Y -50) is an 8 m gap with a 2 m drop. Simulated with sim: single jump fails (falls at Z 59.92); **double jump passes** (lands at Z 61.22, t 2.00 s); **double jump + air dash passes** (lands at Z 66.34, t 2.18 s). By S4 the player has double jump and air dash.
+    - Squads S4_S1 (Z 20..40), S4_S2 (Z 68..90) and S4_S3 (Z 102..124) use the same locked-barrier pattern as S2/Final, with checkpoints S4_CP0 (Z 4), S4_C1 (Z 46), S4_C2 (Z 96), S4_CP1 (Z 144), S4_CP2 (Z 158) and S4_CP3 (Z 210). Fall respawn Y is -62 (:33).
+    - Post-boss printer (`sector4_postboss`, tier 4, Z 210): GearTearSequence grants a RefinementCharge for G9 (GearTearSequence.cs:123), so the player has a free charge.
+    - Lantern posts (ee93c44): four posts at (±16, -48.5, 170) and (±16, -48.5, 194) all have `collider.enabled = false` (:135-136), so no corridor or squad collision. Comm lines draw via OnGUI (:160-165).
+@@ -1904,7 +1904,7 @@
+ - **Miyako concept PNGs (6b8961f):** in `concept-art/placeholders/2027-01-01/turnarounds/miyako/` (1.18 MB total), outside `Assets/`, so not in Resources and 0 bytes in the player build. AI_DISCLOSURE has a full entry (two internal lines still say "Nothing was committed or sent" before the final "Committed placeholder files:" line; minor cleanup).
+ - **Audio / metas / GUIDs:** 861 metas, 0 missing, 0 duplicate GUIDs, 0 asmdefs. Total `Assets/` size is ~220 MB (Animations folder ~19 MB). No new audio files in S4.
+ - **AI_DISCLOSURE:** has entries for P0 batch 1 and Miyako concept PNGs; no separate entry for S4 code/greybox (code is Cursor Agent/Claude as elsewhere).
+-- **Upcoming:** the S3 Crown Spire kit is coming next and will require re-running the S3 gap simulation in sim.
++- **Upcoming:** the S3 Crown Spire kit is coming next and will require re-running the S3 gap simulation in sim.
+ 
+ ### Run estimate (untimed)
+ 
+@@ -1914,3 +1914,58 @@
+ ### Recommendation
+ 
+ Stay on **45006d2** for the recorded run and friend build. Fix: (1) remove the duplicate `Sector4Enabled = false;` at RunState.cs:151; (2) disable `S4_Wall_12` and `S4_Wall_0` in Sector4LanternWardBootstrap; (3) fix the drop shaft teleport (toggle CharacterController), landing threshold (e.g. `y <= -80.5f`), and S4_CP3 reload state; (4) subscribe `MiyakoBossController` to `ParryResolver.OnParryResolved`, clear bolts on reset/break/shutdown, and guard `AddCurseStack` against dodged hits; (5) remove the per-OnGUI `FindAnyObjectByType<MiyakoBossController>()` scan in CombatHud.
++
++## Re-review 28 — 2:10 PM EST, 34c4984
++
++**Range:** `ee93c44..34c4984` (12 commits on `origin/claude-mode`; `389cec7` and `34c4984` are past `c17d05b`, nothing past `34c4984`).  
++**Verdict at `34c4984`:**
++- **Recorded run:** **NOT READY**
++- **Friend build:** **NOT READY**
++- **Stay on `45006d2`?** **YES — stay on `45006d2`** until the 3 blockers below are fixed.
++
++### 1. Compile Verification (First)
++
++- **Verification level achieved:** Full **Roslyn C# 9.0 syntax + semantic build** (`.NET 8.0.428 SDK`, `netstandard2.1`) against real NuGet `UnityEngine.Modules` 2021.3.33 + NUnit 3.14.0 + minimal Unity 6 / Cinemachine / InputSystem / UnityEditor shims, compiling **100% of `Assets/_Game/Scripts/**/*.cs` (including all 15 changed `.cs` files), `Assets/Editor/**/*.cs`, and `Assets/_Game/Editor/**/*.cs`**.
++- **Result:** **0 real compile errors** across all 15 changed `.cs` files (`LianVisual.cs`, `Sector3KitCatalog.cs`, `Sector4KitCatalog.cs`, `MiyakoBossController.cs`, `CombatTypes.cs`, `RunState.cs`, `GreyboxArenaBootstrap.cs`, `MovingDeck.cs`, `Sector2FoundryBootstrap.cs`, `Sector3ApproachBootstrap.cs`, `Sector3ArenaBootstrap.cs`, `Sector4LanternWardBootstrap.cs`, `PlayerVitals.cs`, `ThirdPersonPlayerController.cs`, `CombatHud.cs`) and all other project scripts. Every `IDeathblowTarget`, `IBossHud`, and `ISector2Boss` member, namespace, using, and signature type-checked cleanly. (The only 4 diagnostics in the 2021.3.33 reference build are Unity 6's `FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)` calls in `GreyboxArenaBootstrap.cs:144,156,165,188`, which are valid Unity 6 APIs.)
++- **Non-blocking warnings:** `CombatTypes.cs:87` CS0108 (`ISector2Boss.ForcedBreak` hides inherited `IDeathblowTarget.ForcedBreak`); `PrototypeAudio.cs:37, :66` unused fields.
++
++### 2. Blockers at `34c4984`
++
++1. **`Sector3ApproachBootstrap.cs:290-298` — `SquadSeal` permanently seals all 3 S3 squad decks (`S3_S1`, `S3_S2`, `S3_S3`) on all 4 sides:** `Barricades()` loops `i = 0..3` (`heading + i * 90f`), placing permanent, invisible, solid 4.0 m tall `GreyboxPlay.Box("SquadSeal", ...)` walls across both the **entry (`i = 2`)** and **exit (`i = 0`)** faces of every S3 squad deck. They are never passed to `SquadTrigger.SetBarriers` and never disabled. Because max double-jump apex is **3.80 m < 4.00 m**, **both main paths (with and without Miyako) are hard-blocked at `S3_S1` (route 68)**. *Fix:* place side rails only (`i = 1` and `i = 3`).
++2. **`Sector4LanternWardBootstrap.cs:102-106, :303-315` — Cleared S4 squad lock barriers stay closed and solid on Retry / Pause → Restart Checkpoint:** `BuildRoute()` instantiates all six `s4_lock_barrier_4x5` prefabs active (each carries `s4_lock_barrier_4x5_COL` → solid `MeshCollider`). `PlaceSquad()` returns early on `if (cleared) return;` (`:305`) without disabling `_lockBarriers[entryIndex]` and `_lockBarriers[entryIndex + 1]`. Clearing `S4_S1` and dying before `S4_C1` respawns the player at `S4_CP0` (`z = 4`) soft-locked behind solid `z = 20` and `z = 40` barriers; clearing `S4_S2` and restarting at `S4_C1` soft-locks at `z = 68`; all cleared barriers behind `S4_CP1..CP3` remain closed. *Fix:* deactivate both lock barriers before returning when `cleared` is true.
++3. **`Sector3ApproachBootstrap.cs:378-396` + `MovingDeck.cs:29, :51-64` — S3 lifts teleport upward in 1 frame (`period < 2 * (hold + travel)`):** Transfer lift (`s3_transfer_lift_6x6`) has `hold = 2f, travel = 3f` (full cycle = `10f`) but `period = 6f` → holds 1.0 s at bottom then teleports `+12 m` in 1 frame. `L2` and `L3` (`s3_cr2_lift_4x4`) have `hold = 1.5f, travel = 2f` (full cycle = `7f`) but `period = 4f` → holds only **0.5 s** at bottom then teleports `+8 m` in 1 frame, carrying any player still on the pad back up. *Fix:* set `mover.period = (mover.hold + mover.travel) * 2f`.
++
++### 3. Main Paths & S4 Checkpoints / Retry
++
++- **All 4 Re-review 27 blockers are fixed:** `RunState.cs:152` no longer overwrites `Sector4Enabled`; `Sector4LanternWardBootstrap.cs:76-81` opens `angle == 0f || angle == 180f` on the arena perimeter; `BuildDropShaft()` (`:242-263`) trims the shaft to 30 m (`y = -50` to `-80.25`), `Update()` (`:185-194`) disables/enables `CharacterController`, `BeginDropShaft()` (`ThirdPersonPlayerController.cs:88-92, :578`) suppresses fall damage and sets `_fallRespawnY = -92f`, and `Sector4ShaftBottom` trigger (`y = -78.6f`, size `(7, 3, 7)`) loads `FinalScene`.
++- **Main path without Miyako:** S3 blocked by `SquadSeal` (#1) and S3 lifts (#3). Once fixed: `Sector4Enabled == true` (`RunState.cs:137`), S3 gear-tear → S4 arrival → C1 gap (8 m, -2 m drop, PASS) → `S4_S1..S3` → Miyako → exit gate & barrier open (`:177-182`) → post-boss printer → 30 m drop shaft → Cradle/FinalScene → Heptarch → ending.
++- **Main path with Miyako (G9):** `Sector4Enabled == false` (`RunState.cs:137`), S3 → Cradle skips S4 with plinth 5 lit; currently blocked only by S3 #1 and #3.
++- **S4 Checkpoints & Retry (`S4_CP0` z=4, `S4_C1` z=46, `S4_C2` z=96, `S4_CP1` z=144, `S4_CP2` z=158, `S4_CP3` z=210):**
++  - `MiyakoDefeated` persists across both death Retry (`ThirdPersonPlayerController.cs:629`) and Pause → Restart Checkpoint (`PauseMenu.cs:236` reloads scene → `Sector4LanternWardBootstrap.cs:285` calls `controller.RestoreDefeat()`), keeping the exit and drop shaft armed at `S4_CP3`.
++  - Mid-shaft Pause → Restart Checkpoint reloads `Sector4Scene` cleanly at `S4_CP3`.
++  - **Broken:** cleared squad barriers stay solid on Retry / Restart Checkpoint (#2 above). Minor: `Sector4LanternWardBootstrap.cs:196` `if (!_dropping && player.transform.position.z < 218f) _dropping = false;` is a no-op (`!_dropping` should be `_dropping`).
++
++### 4. S3 Crown Spire & S4 C1 Gap Simulation (`docs/qa/sim/results-rereview28.txt`)
++
++Updated `docs/qa/sim/run_s3_crown_spire_rr28.py` against `MovementTuning.asset` (single-jump apex 2.20 m, double-jump apex 3.80 m):
++- **S3-A cliff dive (route 0 → 12):** 0 m horizontal gap, -8 m drop onto `s3_s3a_hard_floor_6x8` (PASS).
++- **Tier 1 & Tier 2 4 m gap (-2 m drop):** intended single jump **PASS** (+2.48 m); sloppy 1.0 m early full jump **PASS** (+1.52 m).
++- **Tier 1 & Tier 2 8 m gap (-2 m drop) & S4 C1 8 m gap (-2 m drop):** intended double jump **PASS** (+1.68 m); sloppy 0.8 m early single jump + air dash **PASS** (+2.84 m).
++- **S3-B 12 m gap (0 m drop, route 110 → 116+12):** intended edge + peak DJ + peak air dash **PASS** (+2.08 m, +3.23 m vertical at edge); coyote +0.5 m **PASS** (+2.58 m); sloppy 0.5 m early + late DJ + air dash **PASS** (+2.04 m). *(Requires air dash; DJ-only fails.)*
++- **S3-C 22 m wall-run gate (-4 m drop, route 238):** intended L→R dash + wall-jump to pad/join **PASS** (+7.91 m z, +2.00 m x); sloppy no-dash wall-jump + DJ **PASS** (+3.28 m z, +1.39 m x); early/late L wall-jump (6.5 m / 10.2 m) **PASS**.
++
++### 5. Standing Boss Check
++
++| Boss | Status | Key Verification (`file:line`) |
++|---|---|---|
++| **Miyako (S4)** | **PASS** | `ParryResolver.OnParryResolved` subscribed/unsubscribed (`MiyakoBossController.cs:81-94`), routes posture for Staff, Sweep, Wave (`:524-540`); curse only on hit via `PlayerVitals.TryReceiveHit` (`:313, :596`); `TelegraphKind.HealGlow` ("JADE — INTERRUPT", `CombatHud.cs:139`); `ClearBolts()` on disable/reset/break/forced-break/deathblow/restore-defeat (`:87, :100, :553, :578, :589, :604`); HUD uses `CombatRegistry.BossHuds` with 0 `FindAnyObjectByType` in `OnGUI` (`CombatHud.cs:19-30`); curse pips (`:177-198`); lethal flash default `true` (`CurseCueSettings.cs:8`); defeat persisted (`RunState.cs:426`). |
++| **Lian (S1)** | **PASS** | `LianVisual.UseModel` defaults to `false` (`LianVisual.cs:11`), keeping capsule fallback + `DuelistBossController` hitboxes & parry (`DuelistBossController.cs:117-123, :214-221`) unchanged. All 4 FBXs are real binaries (0 LFS pointers), Humanoid (`animationType: 3, avatarSetup: 1`), all 5 material remaps & texture GUIDs resolve. *(Note: `Resources/Lian/Lian_Outfit` does not exist yet when `UseModel` is later enabled.)* |
++| **Kaede, Rhea, Mireille, Iris, Noa, Astra, Vela, Heptarch** | **PASS** | Unchanged behavior; all compile cleanly with 0 errors and intact parry/HUD/deathblow wiring. |
++
++### 6. Assets, Performance, AI_DISCLOSURE & Run Estimate
++
++- **Kits & Lian:** Crown Spire = 50 FBXs, 3 mats, 3.13 MiB (`Sector3Kit.asset` 50/50 resolved, 44/44 used). Lantern Ward = 39 FBXs, 2 mats, 2.34 MiB (`Sector4Kit.asset` 39/39 resolved, 21/21 used). Lian = 4 FBXs + 10 PNGs + 5 mats = **133.39 MiB** (unreferenced in scenes/Resources so stripped from current player build, but prune `Lian_Both.fbx` / `*_original_reference.png` before wiring).
++- **Totals:** `Assets/` = **353.34 MiB** (< 512 MiB ZIP limit), **1,929 files** (< 10,000), **0 missing metas**, **0 duplicate GUIDs**, **0 asmdefs**.
++- **Perf note (minor):** `WardLanternCleanse.Update()` (`Sector4LanternWardBootstrap.cs:340-355`) calls `FindAnyObjectByType<PlayerVitals>()` and writes `renderer.material` every frame; `DimLanterns()` (`:218-226`) also writes `renderer.material` every frame. Cache and dirty-flag.
++- **AI_DISCLOSURE:** Lantern Ward 3D kit and Miyako concept art are logged; add explicit entries for the Crown Spire 3D kit (`76a0ba9`) and Lian FBX/material assets (`f3568bc`, `9f1641c`) before submission.
++- **Run estimate (untimed):** Miyako picked (S4 skipped) ~28 min skilled / ~46.5 min first clear; Miyako not picked (S4 played) ~35 min skilled / ~58.5 min first clear (unchanged).

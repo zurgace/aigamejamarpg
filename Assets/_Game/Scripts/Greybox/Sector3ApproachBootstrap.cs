@@ -89,6 +89,9 @@ namespace Game.Greybox
                 return;
             string chosen = string.IsNullOrEmpty(run.ChosenName) ? "Her" : run.ChosenName;
             GUI.Label(new Rect(Screen.width * 0.5f - 280f, 84f, 560f, 28f), chosen + ": \"Don't talk to them too much.\"");
+            Vector3 gap = At(110f, 3f);
+            if (Vector3.Distance(player.transform.position, gap) < 8f)
+                GUI.Label(new Rect(Screen.width * 0.5f - 160f, 116f, 320f, 28f), "Double jump, then dash.");
         }
 
         static float FallPlane(string checkpointId)

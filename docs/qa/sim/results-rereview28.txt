@@ -1,0 +1,17 @@
+Single jump apex: 2.20 m | Double jump apex (at peak): 3.80 m
+
+PASS | T1/T2 4m (-2m drop) intended (single jump)                 | land z= 6.48 (margin +2.48m, feet_at_edge=+3.82m)
+PASS | T1/T2 4m (-2m drop) sloppy (early 1.0m, full jump)         | land z= 5.52 (margin +1.52m, feet_at_edge=+2.81m)
+PASS | T1/T2 8m (-2m drop) intended (DJ, no dash)                 | land z= 9.68 (margin +1.68m, feet_at_edge=+3.75m)
+PASS | T1/T2 8m (-2m drop) sloppy (early 0.8m, single+dash)       | land z=10.84 (margin +2.84m, feet_at_edge=+4.03m)
+PASS | S3-B 12m (0m drop) intended (edge + peak DJ + peak dash)   | land z=14.08 (margin +2.08m, feet_at_edge=+3.23m)
+PASS | S3-B 12m (0m drop) coyote (+0.5m) + peak DJ + peak dash    | land z=14.58 (margin +2.58m, feet_at_edge=+3.56m)
+PASS | S3-B 12m (0m drop) sloppy (early 0.5m + late DJ + dash)    | land z=14.04 (margin +2.04m, feet_at_edge=+3.14m)
+FAIL | S3-B 12m (0m drop) DJ only (no dash, coyote +0.5m)         | feet_at_edge=-8.30m, final z=13.05
+PASS | S4 C1 8m (-2m drop) intended (DJ, no dash)                 | land z= 9.68 (margin +1.68m, feet_at_edge=+3.75m)
+PASS | S4 C1 8m (-2m drop) sloppy (early 0.8m, single+dash)       | land z=10.84 (margin +2.84m, feet_at_edge=+4.03m)
+
+PASS | S3-C 22m intended (L->R dash + wall-jump to pad) | pos=(+0.00,-3.10,+29.91) z_m=+7.91m x_m=+2.00m
+PASS | S3-C 22m sloppy (no dashes, wall-jump + DJ)    | pos=(+0.61,-3.10,+25.28) z_m=+3.28m x_m=+1.39m
+PASS | S3-C 22m early jump off L (along=6.5)          | pos=(-0.00,-3.10,+35.01) z_m=+13.01m x_m=+2.00m
+PASS | S3-C 22m late jump off L (along=10.2)          | pos=(-0.00,-3.10,+35.56) z_m=+13.56m x_m=+2.00m

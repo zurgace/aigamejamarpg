@@ -84,7 +84,7 @@ namespace Game.Combat
     {
         new Transform Transform { get; }
         Game.Data.GirlData Girl { get; }
-        bool ForcedBreak { get; }
+        new bool ForcedBreak { get; }
         bool IsArmored { get; }
         bool LastDeathblowWasFinal { get; }
         int Segment { get; }

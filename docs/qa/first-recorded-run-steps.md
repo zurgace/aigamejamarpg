@@ -1,5 +1,8 @@
 # First recorded Title-to-credits run
 
+> **QA Re-review 28 (`34c4984`):** Stay on **`45006d2`** for the first recorded run. Do not move to `34c4984` until S3 `SquadSeal` (entry/exit walls), S4 cleared-squad lock barriers on Retry, and S3 lift `period` are fixed.
+
+
 Editor Play Mode from Title.unity on CachyOS. Headings refer to docs/qa/smoke-test-first-open.md.
 
 1. **Clone and check LFS / Install on CachyOS:** If needed, run `sudo pacman -S --needed git git-lfs base-devel` and `git lfs install`. In the repository root, run `git fetch origin`, `git checkout claude-mode`, `git pull --ff-only`, `git lfs pull`, and `git rev-parse --short HEAD`. Use the corrected local smoke test, which adds the hair picker, scrap checks, and post-boss gear-tear beat. Expect `9490059`. If the commit differs, record the actual commit. Confirm no working-tree file is still an LFS pointer.

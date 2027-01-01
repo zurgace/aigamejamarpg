@@ -34,7 +34,6 @@ namespace Game.Audio
         AudioSource _shockwaveLoop;
         AudioSource _ringLoop;
         int _passIndex;
-        int _boltLaunchIndex;
         AudioSource _irisRingLoop;
         AudioSource _diveWhoosh;
         int _irisThrowIndex;
@@ -63,7 +62,6 @@ namespace Game.Audio
         bool _heptarchBrokenSeen;
         bool _heptarchCoreSeen;
         bool _heptarchDeadSeen;
-        bool _heptarchStaggerSeen;
         int _heptarchCoreHitIndex;
         float _stingerDelay = -1f;
         float _stingerOffset;

@@ -17,6 +17,9 @@ namespace Game.Greybox
         GameObject _sector3Link;
         bool _dropping;
         readonly GameObject[] _lanternPosts = new GameObject[4];
+        readonly Renderer[] _lanternRenderers = new Renderer[4];
+        int _lanternDimmed = -1;
+        MaterialPropertyBlock _lanternBlock;
         readonly GameObject[] _lockBarriers = new GameObject[6];
         string _comm = "";
         void Awake()
@@ -193,7 +196,7 @@ namespace Game.Greybox
                 if (controller != null)
                     controller.enabled = true;
             }
-            if (!_dropping && player.transform.position.z < 218f)
+            if (_dropping && player.transform.position.z < 218f)
                 _dropping = false;
         }
 
@@ -208,6 +211,7 @@ namespace Game.Greybox
                 foreach (var collider in post.GetComponentsInChildren<Collider>())
                     collider.enabled = false;
                 _lanternPosts[i] = post;
+                _lanternRenderers[i] = post.GetComponentInChildren<Renderer>();
             }
         }
 
@@ -216,13 +220,21 @@ namespace Game.Greybox
             int dimmed = 0;
             if (boss != null)
                 dimmed = boss.IsAlive ? Mathf.Clamp(boss.Segment - 1, 0, 3) : 3;
-            for (int i = 0; i < _lanternPosts.Length; i++)
+            if (dimmed == _lanternDimmed)
+                return;
+            _lanternDimmed = dimmed;
+            if (_lanternBlock == null)
+                _lanternBlock = new MaterialPropertyBlock();
+            for (int i = 0; i < _lanternRenderers.Length; i++)
             {
-                if (_lanternPosts[i] == null)
+                var renderer = _lanternRenderers[i];
+                if (renderer == null)
                     continue;
-                var renderer = _lanternPosts[i].GetComponent<Renderer>();
-                if (renderer != null)
-                    renderer.material.color = i < dimmed ? new Color(0.18f, 0.22f, 0.20f) : new Color(0.45f, 0.62f, 0.52f);
+                Color color = i < dimmed ? new Color(0.18f, 0.22f, 0.20f) : new Color(0.45f, 0.62f, 0.52f);
+                renderer.GetPropertyBlock(_lanternBlock);
+                _lanternBlock.SetColor("_BaseColor", color);
+                _lanternBlock.SetColor("_Color", color);
+                renderer.SetPropertyBlock(_lanternBlock);
             }
         }
 
@@ -345,25 +357,32 @@ namespace Game.Greybox
     public class WardLanternCleanse : MonoBehaviour
     {
         static float _readyAt;
+        static PlayerVitals _vitals;
         Renderer[] _cores;
+        MaterialPropertyBlock _block;
+        bool _lit;
 
         void Awake()
         {
             _cores = GetComponentsInChildren<Renderer>();
+            _block = new MaterialPropertyBlock();
         }
 
         void Update()
         {
-            var player = FindAnyObjectByType<PlayerVitals>();
-            bool lit = player != null && player.CurseStacks > 0 && Time.time >= _readyAt;
-            if (_cores == null)
+            if (_vitals == null)
+                _vitals = FindAnyObjectByType<PlayerVitals>();
+            bool lit = _vitals != null && _vitals.CurseStacks > 0 && Time.time >= _readyAt;
+            if (_cores == null || lit == _lit)
                 return;
+            _lit = lit;
             foreach (var renderer in _cores)
             {
                 if (renderer == null || renderer.name.IndexOf("COL", System.StringComparison.OrdinalIgnoreCase) >= 0)
                     continue;
-                renderer.material.EnableKeyword("_EMISSION");
-                renderer.material.SetColor("_EmissionColor", lit ? new Color(0.714f, 1f, 0.231f) * 2f : Color.black);
+                renderer.GetPropertyBlock(_block);
+                _block.SetColor("_EmissionColor", lit ? new Color(0.714f, 1f, 0.231f) * 2f : Color.black);
+                renderer.SetPropertyBlock(_block);
             }
         }
 

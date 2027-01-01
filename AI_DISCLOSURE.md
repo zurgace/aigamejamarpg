@@ -3613,6 +3613,7 @@ Committed placeholder files: concept-art/placeholders/2027-01-01/turnarounds/miy
 - **External or licensed assets:** none.
 - **Prior assets reused:** none. Nothing from `zurgace/placeholder-mmo`. Sector 1 and Sector 2 kit conventions (naming, pivots, atlas layout, export pipeline) were followed; this kit was generated procedurally.
 - **References consulted:** `docs/design/sector3-greybox-spec.md` (claude-mode commit `132d539bc1f83eedb5a12a66ced1a05a4191097e`, blob `d8654467ff5fba5204bc868e732ed19a124c6bbc`), `docs/GDD.md` v0.6.5, `docs/design/boss-sector3-astra.md`, the earlier Sector 3 blockout and Sector 3 concept art for context.
+- **Committed:** `76a0ba9` imported the kit FBX, atlas and docs. `acb34ec` wired the kit into Sector 3.
 
 # AI disclosure entry: Lian outfit and plug-suit placeholder pair (2027-01-01)
 
@@ -3676,7 +3677,7 @@ No new Tripo jobs were started while finishing this delivery.
 
 # AI disclosure entry: Iris outfit and plug-suit placeholder pair (2027-01-01)
 
-Placeholder 3D pair for Iris (Asmongold AI Game Jam 2027 entry, Unity 6000.7.1f1 URP). Elf (TheNoseKnows) owns final boss art, so these models are placeholders. Committed as a placeholder. Elf owns the final art.
+Placeholder 3D pair for Iris (Asmongold AI Game Jam 2027 entry, Unity 6000.7.1f1 URP). Elf (TheNoseKnows) owns final boss art, so these models are placeholders. Committed in `041cb41`. Elf owns the final art.
 
 ## Tools and date
 - Date: 2027-01-01 (America/Detroit, ET).
@@ -3731,7 +3732,7 @@ All jobs ran on 2027-01-01 (9 jobs total, matching Lian's budget).
 
 # AI disclosure entry: Miyako Sector 4 placeholder 3D model (2027-01-01)
 
-Placeholder 3D model of Miyako, Sector 4 boss, for the Asmongold AI Game Jam 2027 entry (Unity 6000.7.1f1 URP). **Placeholder.** Elf (The Nose Knows) owns the final art. Committed as a placeholder. Elf owns the final art.
+Placeholder 3D model of Miyako, Sector 4 boss, for the Asmongold AI Game Jam 2027 entry (Unity 6000.7.1f1 URP). **Placeholder.** Elf (The Nose Knows) owns the final art. Committed in `607e8f9`. Elf owns the final art.
 
 Built from the covered-dress pick Peter chose ("Covered dress (original)"). Peter approved spending Tripo credits at 1:55 PM ET: "Yes, use Tripo" (image-to-3D, texture, rig).
 

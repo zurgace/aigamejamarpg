@@ -1914,3 +1914,58 @@ RunState is **in-memory only** (`DontDestroyOnLoad`; no JSON or file save). The 
 ### Recommendation
 
 Stay on **45006d2** for the recorded run and friend build. Fix: (1) remove the duplicate `Sector4Enabled = false;` at RunState.cs:151; (2) disable `S4_Wall_12` and `S4_Wall_0` in Sector4LanternWardBootstrap; (3) fix the drop shaft teleport (toggle CharacterController), landing threshold (e.g. `y <= -80.5f`), and S4_CP3 reload state; (4) subscribe `MiyakoBossController` to `ParryResolver.OnParryResolved`, clear bolts on reset/break/shutdown, and guard `AddCurseStack` against dodged hits; (5) remove the per-OnGUI `FindAnyObjectByType<MiyakoBossController>()` scan in CombatHud.
+
+## Re-review 28 — 2:10 PM EST, 34c4984
+
+**Range:** `ee93c44..34c4984` (12 commits on `origin/claude-mode`; `389cec7` and `34c4984` are past `c17d05b`, nothing past `34c4984`).  
+**Verdict at `34c4984`:**
+- **Recorded run:** **NOT READY**
+- **Friend build:** **NOT READY**
+- **Stay on `45006d2`?** **YES — stay on `45006d2`** until the 3 blockers below are fixed.
+
+### 1. Compile Verification (First)
+
+- **Verification level achieved:** Full **Roslyn C# 9.0 syntax + semantic build** (`.NET 8.0.428 SDK`, `netstandard2.1`) against real NuGet `UnityEngine.Modules` 2021.3.33 + NUnit 3.14.0 + minimal Unity 6 / Cinemachine / InputSystem / UnityEditor shims, compiling **100% of `Assets/_Game/Scripts/**/*.cs` (including all 15 changed `.cs` files), `Assets/Editor/**/*.cs`, and `Assets/_Game/Editor/**/*.cs`**.
+- **Result:** **0 real compile errors** across all 15 changed `.cs` files (`LianVisual.cs`, `Sector3KitCatalog.cs`, `Sector4KitCatalog.cs`, `MiyakoBossController.cs`, `CombatTypes.cs`, `RunState.cs`, `GreyboxArenaBootstrap.cs`, `MovingDeck.cs`, `Sector2FoundryBootstrap.cs`, `Sector3ApproachBootstrap.cs`, `Sector3ArenaBootstrap.cs`, `Sector4LanternWardBootstrap.cs`, `PlayerVitals.cs`, `ThirdPersonPlayerController.cs`, `CombatHud.cs`) and all other project scripts. Every `IDeathblowTarget`, `IBossHud`, and `ISector2Boss` member, namespace, using, and signature type-checked cleanly. (The only 4 diagnostics in the 2021.3.33 reference build are Unity 6's `FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)` calls in `GreyboxArenaBootstrap.cs:144,156,165,188`, which are valid Unity 6 APIs.)
+- **Non-blocking warnings:** `CombatTypes.cs:87` CS0108 (`ISector2Boss.ForcedBreak` hides inherited `IDeathblowTarget.ForcedBreak`); `PrototypeAudio.cs:37, :66` unused fields.
+
+### 2. Blockers at `34c4984`
+
+1. **`Sector3ApproachBootstrap.cs:290-298` — `SquadSeal` permanently seals all 3 S3 squad decks (`S3_S1`, `S3_S2`, `S3_S3`) on all 4 sides:** `Barricades()` loops `i = 0..3` (`heading + i * 90f`), placing permanent, invisible, solid 4.0 m tall `GreyboxPlay.Box("SquadSeal", ...)` walls across both the **entry (`i = 2`)** and **exit (`i = 0`)** faces of every S3 squad deck. They are never passed to `SquadTrigger.SetBarriers` and never disabled. Because max double-jump apex is **3.80 m < 4.00 m**, **both main paths (with and without Miyako) are hard-blocked at `S3_S1` (route 68)**. *Fix:* place side rails only (`i = 1` and `i = 3`).
+2. **`Sector4LanternWardBootstrap.cs:102-106, :303-315` — Cleared S4 squad lock barriers stay closed and solid on Retry / Pause → Restart Checkpoint:** `BuildRoute()` instantiates all six `s4_lock_barrier_4x5` prefabs active (each carries `s4_lock_barrier_4x5_COL` → solid `MeshCollider`). `PlaceSquad()` returns early on `if (cleared) return;` (`:305`) without disabling `_lockBarriers[entryIndex]` and `_lockBarriers[entryIndex + 1]`. Clearing `S4_S1` and dying before `S4_C1` respawns the player at `S4_CP0` (`z = 4`) soft-locked behind solid `z = 20` and `z = 40` barriers; clearing `S4_S2` and restarting at `S4_C1` soft-locks at `z = 68`; all cleared barriers behind `S4_CP1..CP3` remain closed. *Fix:* deactivate both lock barriers before returning when `cleared` is true.
+3. **`Sector3ApproachBootstrap.cs:378-396` + `MovingDeck.cs:29, :51-64` — S3 lifts teleport upward in 1 frame (`period < 2 * (hold + travel)`):** Transfer lift (`s3_transfer_lift_6x6`) has `hold = 2f, travel = 3f` (full cycle = `10f`) but `period = 6f` → holds 1.0 s at bottom then teleports `+12 m` in 1 frame. `L2` and `L3` (`s3_cr2_lift_4x4`) have `hold = 1.5f, travel = 2f` (full cycle = `7f`) but `period = 4f` → holds only **0.5 s** at bottom then teleports `+8 m` in 1 frame, carrying any player still on the pad back up. *Fix:* set `mover.period = (mover.hold + mover.travel) * 2f`.
+
+### 3. Main Paths & S4 Checkpoints / Retry
+
+- **All 4 Re-review 27 blockers are fixed:** `RunState.cs:152` no longer overwrites `Sector4Enabled`; `Sector4LanternWardBootstrap.cs:76-81` opens `angle == 0f || angle == 180f` on the arena perimeter; `BuildDropShaft()` (`:242-263`) trims the shaft to 30 m (`y = -50` to `-80.25`), `Update()` (`:185-194`) disables/enables `CharacterController`, `BeginDropShaft()` (`ThirdPersonPlayerController.cs:88-92, :578`) suppresses fall damage and sets `_fallRespawnY = -92f`, and `Sector4ShaftBottom` trigger (`y = -78.6f`, size `(7, 3, 7)`) loads `FinalScene`.
+- **Main path without Miyako:** S3 blocked by `SquadSeal` (#1) and S3 lifts (#3). Once fixed: `Sector4Enabled == true` (`RunState.cs:137`), S3 gear-tear → S4 arrival → C1 gap (8 m, -2 m drop, PASS) → `S4_S1..S3` → Miyako → exit gate & barrier open (`:177-182`) → post-boss printer → 30 m drop shaft → Cradle/FinalScene → Heptarch → ending.
+- **Main path with Miyako (G9):** `Sector4Enabled == false` (`RunState.cs:137`), S3 → Cradle skips S4 with plinth 5 lit; currently blocked only by S3 #1 and #3.
+- **S4 Checkpoints & Retry (`S4_CP0` z=4, `S4_C1` z=46, `S4_C2` z=96, `S4_CP1` z=144, `S4_CP2` z=158, `S4_CP3` z=210):**
+  - `MiyakoDefeated` persists across both death Retry (`ThirdPersonPlayerController.cs:629`) and Pause → Restart Checkpoint (`PauseMenu.cs:236` reloads scene → `Sector4LanternWardBootstrap.cs:285` calls `controller.RestoreDefeat()`), keeping the exit and drop shaft armed at `S4_CP3`.
+  - Mid-shaft Pause → Restart Checkpoint reloads `Sector4Scene` cleanly at `S4_CP3`.
+  - **Broken:** cleared squad barriers stay solid on Retry / Restart Checkpoint (#2 above). Minor: `Sector4LanternWardBootstrap.cs:196` `if (!_dropping && player.transform.position.z < 218f) _dropping = false;` is a no-op (`!_dropping` should be `_dropping`).
+
+### 4. S3 Crown Spire & S4 C1 Gap Simulation (`docs/qa/sim/results-rereview28.txt`)
+
+Updated `docs/qa/sim/run_s3_crown_spire_rr28.py` against `MovementTuning.asset` (single-jump apex 2.20 m, double-jump apex 3.80 m):
+- **S3-A cliff dive (route 0 → 12):** 0 m horizontal gap, -8 m drop onto `s3_s3a_hard_floor_6x8` (PASS).
+- **Tier 1 & Tier 2 4 m gap (-2 m drop):** intended single jump **PASS** (+2.48 m); sloppy 1.0 m early full jump **PASS** (+1.52 m).
+- **Tier 1 & Tier 2 8 m gap (-2 m drop) & S4 C1 8 m gap (-2 m drop):** intended double jump **PASS** (+1.68 m); sloppy 0.8 m early single jump + air dash **PASS** (+2.84 m).
+- **S3-B 12 m gap (0 m drop, route 110 → 116+12):** intended edge + peak DJ + peak air dash **PASS** (+2.08 m, +3.23 m vertical at edge); coyote +0.5 m **PASS** (+2.58 m); sloppy 0.5 m early + late DJ + air dash **PASS** (+2.04 m). *(Requires air dash; DJ-only fails.)*
+- **S3-C 22 m wall-run gate (-4 m drop, route 238):** intended L→R dash + wall-jump to pad/join **PASS** (+7.91 m z, +2.00 m x); sloppy no-dash wall-jump + DJ **PASS** (+3.28 m z, +1.39 m x); early/late L wall-jump (6.5 m / 10.2 m) **PASS**.
+
+### 5. Standing Boss Check
+
+| Boss | Status | Key Verification (`file:line`) |
+|---|---|---|
+| **Miyako (S4)** | **PASS** | `ParryResolver.OnParryResolved` subscribed/unsubscribed (`MiyakoBossController.cs:81-94`), routes posture for Staff, Sweep, Wave (`:524-540`); curse only on hit via `PlayerVitals.TryReceiveHit` (`:313, :596`); `TelegraphKind.HealGlow` ("JADE — INTERRUPT", `CombatHud.cs:139`); `ClearBolts()` on disable/reset/break/forced-break/deathblow/restore-defeat (`:87, :100, :553, :578, :589, :604`); HUD uses `CombatRegistry.BossHuds` with 0 `FindAnyObjectByType` in `OnGUI` (`CombatHud.cs:19-30`); curse pips (`:177-198`); lethal flash default `true` (`CurseCueSettings.cs:8`); defeat persisted (`RunState.cs:426`). |
+| **Lian (S1)** | **PASS** | `LianVisual.UseModel` defaults to `false` (`LianVisual.cs:11`), keeping capsule fallback + `DuelistBossController` hitboxes & parry (`DuelistBossController.cs:117-123, :214-221`) unchanged. All 4 FBXs are real binaries (0 LFS pointers), Humanoid (`animationType: 3, avatarSetup: 1`), all 5 material remaps & texture GUIDs resolve. *(Note: `Resources/Lian/Lian_Outfit` does not exist yet when `UseModel` is later enabled.)* |
+| **Kaede, Rhea, Mireille, Iris, Noa, Astra, Vela, Heptarch** | **PASS** | Unchanged behavior; all compile cleanly with 0 errors and intact parry/HUD/deathblow wiring. |
+
+### 6. Assets, Performance, AI_DISCLOSURE & Run Estimate
+
+- **Kits & Lian:** Crown Spire = 50 FBXs, 3 mats, 3.13 MiB (`Sector3Kit.asset` 50/50 resolved, 44/44 used). Lantern Ward = 39 FBXs, 2 mats, 2.34 MiB (`Sector4Kit.asset` 39/39 resolved, 21/21 used). Lian = 4 FBXs + 10 PNGs + 5 mats = **133.39 MiB** (unreferenced in scenes/Resources so stripped from current player build, but prune `Lian_Both.fbx` / `*_original_reference.png` before wiring).
+- **Totals:** `Assets/` = **353.34 MiB** (< 512 MiB ZIP limit), **1,929 files** (< 10,000), **0 missing metas**, **0 duplicate GUIDs**, **0 asmdefs**.
+- **Perf note (minor):** `WardLanternCleanse.Update()` (`Sector4LanternWardBootstrap.cs:340-355`) calls `FindAnyObjectByType<PlayerVitals>()` and writes `renderer.material` every frame; `DimLanterns()` (`:218-226`) also writes `renderer.material` every frame. Cache and dirty-flag.
+- **AI_DISCLOSURE:** Lantern Ward 3D kit and Miyako concept art are logged; add explicit entries for the Crown Spire 3D kit (`76a0ba9`) and Lian FBX/material assets (`f3568bc`, `9f1641c`) before submission.
+- **Run estimate (untimed):** Miyako picked (S4 skipped) ~28 min skilled / ~46.5 min first clear; Miyako not picked (S4 played) ~35 min skilled / ~58.5 min first clear (unchanged).

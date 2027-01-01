@@ -3773,3 +3773,17 @@ Built from the covered-dress pick Peter chose ("Covered dress (original)"). Pete
 - Rig: 67 bones, Unity humanoid names (Hips, Spine, Chest, UpperChest, Neck, Head, eyes, shoulders, arms, full fingers, legs, feet, toes). No animation clips. Not yet opened in Unity.
 - miyako_staff: 548 triangles. miyako_staff_housing_detachable: 2,314 triangles. Prop total 2,862 triangles.
 - Textures 2048x2048: base colour (chartreuse sigils), normal, ORM.
+
+# AI disclosure entry: Hero combat animations, P0 batch 3 (2027-01-01)
+
+Custom hero combat clips for the Asmongold AI Game Jam 2027 entry: hero_light_1, hero_light_2, hero_light_3, hero_heavy_rising, hero_quickdraw, hero_deathblow. Committed. Not wired into the Animator, and the katana bones are not added yet.
+
+## Tools and date
+- Date: 2027-01-01 (America/Detroit, ET).
+- Motion source: project-made mock-up rig HeroRobot.fbx, commit 80ed908 (actions Attack_Light1, Attack_Light2, Attack_Light3, Attack_Heavy). No third-party motion data.
+- Blender 4.3.2 on the agent box: retarget to protagonist_rigged.fbx, retiming, hand keying of hero_quickdraw and hero_deathblow, drawn-katana weapon bones and blade, FBX export, validation, face-check renders, motion-path plots, and the hero_parry v2 key-pose sheet. No heavy jobs ran on Peter's PCs.
+- Cloud image-generation tool: not used for batch 3 or the parry v2 sheet.
+- Tripo/Meshy credits used: 0.
+
+## Edits
+Mock-up attacks were retargeted and retimed to the anim-refs timing. hero_quickdraw and hero_deathblow were keyed on the rig from mock-up poses. The katana mesh was split into scabbard and hilt, and a drawn blade was added on two new bones. No mirroring, so the cyan astral left hand and the left-hip katana stay on the left.

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "clip": "hero_heavy_rising",
+  "fbx": "hero_heavy_rising.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 28,
+  "duration": 0.9,
+  "events": [
+    {
+      "name": "draw",
+      "functionName": "draw",
+      "frame": 4,
+      "time": 0.1,
+      "normalizedTime": 0.111111,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "hit",
+      "functionName": "hit",
+      "frame": 12,
+      "time": 0.366667,
+      "normalizedTime": 0.407407,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "footstep",
+      "functionName": "footstep",
+      "frame": 12,
+      "time": 0.366667,
+      "normalizedTime": 0.407407,
+      "stringParameter": "Right",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "metadata": {
+    "source": "mock-up HeroRobot.fbx Attack_Heavy (commit 80ed908, project-made), retargeted and retimed 1.10 s -> 0.90 s",
+    "root": "inplace",
+    "mirror": false,
+    "weapon_bones": [
+      "Katana_Hip",
+      "Katana_Hand"
+    ]
+  }
+}

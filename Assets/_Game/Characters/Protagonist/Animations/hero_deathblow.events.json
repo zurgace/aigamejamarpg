@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "clip": "hero_deathblow",
+  "fbx": "hero_deathblow.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 28,
+  "duration": 0.9,
+  "events": [
+    {
+      "name": "draw",
+      "functionName": "draw",
+      "frame": 4,
+      "time": 0.1,
+      "normalizedTime": 0.111111,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "OnDeathblowImpact",
+      "functionName": "OnDeathblowImpact",
+      "frame": 13,
+      "time": 0.4,
+      "normalizedTime": 0.444444,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "sheathe",
+      "functionName": "sheathe",
+      "frame": 26,
+      "time": 0.833333,
+      "normalizedTime": 0.925926,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "astral_glow",
+      "functionName": "astral_glow",
+      "frame": 9,
+      "time": 0.266667,
+      "normalizedTime": 0.296296,
+      "stringParameter": "on",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "astral_glow",
+      "functionName": "astral_glow",
+      "frame": 22,
+      "time": 0.7,
+      "normalizedTime": 0.777778,
+      "stringParameter": "off",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "metadata": {
+    "source": "hand-keyed cut built from mock-up Attack_Heavy wind-up and Attack_Light1 cut/draw retargets (project-made); mock-up Deathblow thrust not used",
+    "root": "inplace",
+    "mirror": false,
+    "weapon_bones": [
+      "Katana_Hip",
+      "Katana_Hand"
+    ],
+    "note": "Deathblow is a cut, impact frame 13 (0.40 s). astral_glow events are VFX cues for the cyan left hand; the glow is not baked into the clip."
+  }
+}

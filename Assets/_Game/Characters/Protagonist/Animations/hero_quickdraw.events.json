@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "clip": "hero_quickdraw",
+  "fbx": "hero_quickdraw.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 20,
+  "duration": 0.633333,
+  "events": [
+    {
+      "name": "sheathe",
+      "functionName": "sheathe",
+      "frame": 7,
+      "time": 0.2,
+      "normalizedTime": 0.315789,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "draw",
+      "functionName": "draw",
+      "frame": 8,
+      "time": 0.233333,
+      "normalizedTime": 0.368421,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "hit",
+      "functionName": "hit",
+      "frame": 9,
+      "time": 0.266667,
+      "normalizedTime": 0.421053,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "metadata": {
+    "source": "hand-keyed from mock-up Attack_Light1 retarget (project-made) and combat idle; sheath pose keyed on the rig",
+    "root": "inplace",
+    "mirror": false,
+    "weapon_bones": [
+      "Katana_Hip",
+      "Katana_Hand"
+    ]
+  }
+}

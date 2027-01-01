@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "clip": "hero_light_1",
+  "fbx": "hero_light_1.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 13,
+  "duration": 0.4,
+  "events": [
+    {
+      "name": "draw",
+      "functionName": "draw",
+      "frame": 2,
+      "time": 0.033333,
+      "normalizedTime": 0.083333,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "hit",
+      "functionName": "hit",
+      "frame": 4,
+      "time": 0.1,
+      "normalizedTime": 0.25,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "footstep",
+      "functionName": "footstep",
+      "frame": 4,
+      "time": 0.1,
+      "normalizedTime": 0.25,
+      "stringParameter": "Right",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "metadata": {
+    "source": "mock-up HeroRobot.fbx Attack_Light1 (commit 80ed908, project-made), retargeted and retimed 0.70 s -> 0.40 s",
+    "root": "inplace",
+    "mirror": false,
+    "weapon_bones": [
+      "Katana_Hip",
+      "Katana_Hand"
+    ]
+  }
+}

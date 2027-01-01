@@ -148,7 +148,7 @@ namespace Game.Flow
 
             var run = RunState.Ensure();
             GUI.Box(new Rect(40, 40, 520, 420), "3D Printer");
-            GUI.Label(new Rect(60, 68, 300, 22), "Scrap " + run.Scrap);
+            GUI.Label(new Rect(60, 68, 460, 22), "Lv " + run.Level + "   XP " + run.Xp + "   Refinement charges " + run.RefinementCharges);
             for (int i = 0; i < Ids.Length; i++)
             {
                 int level = run.UpgradeLevel(Ids[i]);
@@ -240,6 +240,12 @@ namespace Game.Flow
             if (level >= MaxLevels[_selected])
             {
                 _denyMessage = "That upgrade is already maxed.";
+                FlowEvents.RaisePrinterPurchaseDenied(id);
+                return;
+            }
+            if (!run.TrySpendRefinementCharge())
+            {
+                _denyMessage = "No refinement charges. Defeat a sector boss to earn one.";
                 FlowEvents.RaisePrinterPurchaseDenied(id);
                 return;
             }

@@ -3,9 +3,19 @@ guid: 3aa38db9df7d47c2a74dd9dadaffd920
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_S1_KitAtlas
+    second: {fileID: 2100000, guid: 9954e389835d4856b9a4f4c4e1cc5a6a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_S1_GirlAccent_Swappable
+    second: {fileID: 2100000, guid: fe73af86673c4fb4909e750582dc2b11, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

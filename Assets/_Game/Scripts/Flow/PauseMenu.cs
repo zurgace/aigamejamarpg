@@ -50,6 +50,9 @@ namespace Game.Flow
 
         void Update()
         {
+            if (DeathScreen.IsOpen)
+                return;
+
             if (ConsumeResumeClick && MouseReleased())
                 ConsumeResumeClick = false;
 
@@ -100,7 +103,7 @@ namespace Game.Flow
 
         void OnGUI()
         {
-            if (!IsPaused)
+            if (!IsPaused || DeathScreen.IsOpen)
                 return;
 
             if (_settings)

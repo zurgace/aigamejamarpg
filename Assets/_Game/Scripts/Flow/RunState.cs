@@ -28,6 +28,7 @@ namespace Game.Flow
         public bool DoubleJumpUnlocked { get; private set; }
         public bool AcrobaticsUnlocked { get; private set; }
         public bool Sector1Blueprint { get; private set; }
+        public int RefinementCharges { get; private set; }
         public string PendingUpgradeId { get; private set; }
         readonly System.Collections.Generic.HashSet<string> _creditedSlots = new System.Collections.Generic.HashSet<string>();
         readonly System.Collections.Generic.HashSet<string> _clearedSquads = new System.Collections.Generic.HashSet<string>();
@@ -35,6 +36,7 @@ namespace Game.Flow
         readonly System.Collections.Generic.HashSet<string> _gearStripped = new System.Collections.Generic.HashSet<string>();
         readonly System.Collections.Generic.HashSet<string> _seenGearTear = new System.Collections.Generic.HashSet<string>();
         readonly System.Collections.Generic.HashSet<string> _claimedGear = new System.Collections.Generic.HashSet<string>();
+        readonly System.Collections.Generic.HashSet<string> _refinementBosses = new System.Collections.Generic.HashSet<string>();
         public string PendingGearTearSector { get; private set; }
         public string PendingGearTearBossId { get; private set; }
         public string PendingGearTearId { get; private set; }
@@ -113,6 +115,8 @@ namespace Game.Flow
             ReinforcedPlating = 0;
             TwinThrusters = 0;
             Sector1Blueprint = true;
+            RefinementCharges = 0;
+            _refinementBosses.Clear();
             HairIndex = HairPalette.Load();
             PendingUpgradeId = null;
             _creditedSlots.Clear();
@@ -144,6 +148,8 @@ namespace Game.Flow
             ReinforcedPlating = 0;
             TwinThrusters = 0;
             Sector1Blueprint = false;
+            RefinementCharges = 0;
+            _refinementBosses.Clear();
             PendingUpgradeId = null;
             _creditedSlots.Clear();
             _clearedSquads.Clear();
@@ -367,6 +373,21 @@ namespace Game.Flow
             if (string.IsNullOrEmpty(bossId))
                 return false;
             return _seenGearTear.Contains(bossId) || PlayerPrefs.GetInt("gearTear.seen." + bossId, 0) == 1;
+        }
+
+        public void GrantRefinementCharge(string bossId)
+        {
+            if (string.IsNullOrEmpty(bossId) || !_refinementBosses.Add(bossId))
+                return;
+            RefinementCharges++;
+        }
+
+        public bool TrySpendRefinementCharge()
+        {
+            if (RefinementCharges <= 0)
+                return false;
+            RefinementCharges--;
+            return true;
         }
 
         public void ClaimGear(string gearId)

@@ -1,10 +1,10 @@
 # Unity URP first-open smoke test
 
-> For Peter on CachyOS (Arch Linux). Local corrected copy matching the game at `99563c4` or later. This copy is not committed.
+> For Peter on CachyOS (Arch Linux). Local corrected copy matching the game at `fb7053a` or later. This copy is not committed.
 
 - Tester:
 - Test date (actual):
-- Branch and commit: `claude-mode` @ `99563c4` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
+- Branch and commit: `claude-mode` @ `fb7053a` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
 - Unity version: **6000.7.1f1** (Unity 6.7 LTS, changeset `d6f3d73be958`), from `ProjectSettings/ProjectVersion.txt`
 - Machine: CachyOS (Arch Linux). No Windows PC is confirmed for this test.
 - Result / bugs:
@@ -69,7 +69,7 @@ chmod +x UnityHub-x86_64.AppImage
 
 - [ ] `m_EditorVersion` is `6000.7.1f1`, and Help > About Unity shows the same version. Unity does not offer to upgrade the project. After opening and closing, `ProjectVersion.txt` is unchanged.
 - [ ] The checkout follows `docs/unity-setup.md` without undocumented manual steps. Note any step that differs. That setup doc still says only "Windows Build Support" and does not say Mono, and it does not mention Arch.
-- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file under `Assets/` has a corresponding asset. At `99563c4`, all 419 `.meta` files under `Assets/` have unique GUIDs. **Known issue at 99563c4:** the Sector 1 kit under `Assets/_Game/Environment/` has no `.meta` files (26 FBX, 4 textures, and their folders). Unity will create them on import; record that, and do not commit them during this read-only check.
+- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file under `Assets/` has a corresponding asset. At `fb7053a`, all 454 `.meta` files under `Assets/` have unique GUIDs, including the Sector 1 kit (26 FBX, 4 textures, and 5 folders). After import, check that the Console shows no import error for the kit and that Unity did not rewrite or add `.meta` files (`git status --short`). If a kit piece appears, check whether its atlas texture is applied; the FBX metas have no material remaps.
 - [ ] `.gitignore` covers `Library/`, `Temp/`, `Logs/`, and `UserSettings/` at the repository root. `git check-ignore -v Library Temp Logs UserSettings` confirms they are ignored.
 - [ ] `git ls-files` lists no tracked files inside `Library/`, `Temp/`, `Logs/`, or `UserSettings/`.
 - [ ] After the first import, `git status` shows no unexplained changes. `Packages/packages-lock.json` now lists `com.unity.splines` 2.9.2, plus `com.unity.mathematics` 1.4.0 and `com.unity.settings-manager` 2.1.2. Cinemachine 6.7.0's lock entry specifies splines 2.8.4, and the resolved splines version is 2.9.2. If the lock file still changes, record the package and version Unity added or changed. Do not commit that change during this read-only check; just record it.
@@ -131,7 +131,7 @@ Do this pass before the separate arena tests. Open **`Assets/_Game/Scenes/Title.
 
 Expected route: **Title → Hair colour → pick → Opening (Pairing Lounge cutscene and kidnapping) → Tutorial (T0) → HomeBase_Printer → Sector1_Skybridge (CP0, S1, S2, S3, CP1, printer, purple gate, CP2) → Greybox_Arena (Lian, gear-tear beat) → Sector3_Approach (Crown Spire: three tiers, S3_S1 to S3_S4, C1 to C3, printer, S3_GATE) → Sector3_Arena (Astra Titan, gear-tear beat) → Cradle_Chamber (Heptarch Engine) → 18 s ending beat → Ending and credits → Title**. The Sector 3 and Final placeholder cards are no longer in the route.
 
-> This checklist was written from a static review of `99563c4`. Unity was not run. That review found no progression blocker from Title to credits, but the printer cannot print any upgrade, and scrap intake can disappear after its pooled fragments are reused. See the run #28 checks below. If a blocker happens anyway, record it with the commit, and use the Editor shortcut below only to continue a diagnostic pass. A run that needed a shortcut is not a passing run.
+> This checklist was written from a static review of `fb7053a`. Unity was not run. That review found no blocker from Title to credits. The fixes for the free printer, scrap reuse, Retry, and the shake toggle still need the in-Editor checks below. If a blocker happens anyway, record it with the commit, and use the Editor shortcut below only to continue a diagnostic pass. A run that needed a shortcut is not a passing run.
 
 > **Moving the player for a shortcut:** in Play Mode, press Unity's **Pause** button (the Editor toolbar pause, not Esc), select **Player**, and set Transform Position in the Inspector. Place the player 2–3 m before a trigger and walk forward into it. Only use shortcuts for the separate diagnostic tests; the timed run must be played without them.
 
@@ -164,7 +164,7 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] **Avatar valid or capsule appears.** Select the imported protagonist in the Hierarchy during Play Mode. Its Animator should show a valid Humanoid avatar and play the idle. If the avatar is missing or invalid, only the capsule should appear, and the run should continue normally.
 - [ ] **Swatches change only the hair, in Title and in Pause.** On Title, choose each of the six swatches and confirm. In the tutorial, only the hair should change colour; the face, clothes, katana, and cyan left hand should keep their colours. Pause, open **Settings**, choose another swatch, and confirm: again only the hair changes. Cancel with Esc: the hair keeps its previous colour.
 - [ ] **No dark seam at the nape.** Look at the back of the head where the hair meets the neck and collar, from behind and from both sides. There should be no dark line or shading break along that edge. Try a light swatch such as Blonde or Silver-white and a dark one such as Black.
-- [ ] The capsule fallback has hair in the colour chosen at Title and a glowing cyan astral left hand with a cuff. Neither part is magenta. The same colour remains through every later scene, death, and restart. At 99563c4 the imported model tints only its Hair_Tint material, so this earlier known issue should be fixed; record it if the hair does not change.
+- [ ] The capsule fallback has hair in the colour chosen at Title and a glowing cyan astral left hand with a cuff. Neither part is magenta. The same colour remains through every later scene, death, and restart. At fb7053a the imported model tints only its Hair_Tint material, so this earlier known issue should be fixed; record it if the hair does not change.
 - [ ] Jump the 4 m gap at Z 12–16 and cross the 8 m gap at Z 24–32 with a jump and air dash.
 - [ ] Fight the training Striker at Z 42 through the white-parry and red-dodge lessons. **Dodge a red sweep:** dash as the red sweep lands. Dodge i-frames now cover 0.00–0.20 s from the start of the dash, so an early dash should still avoid the hit. The Striker drops no scrap and plays no scrap intake effect.
 - [ ] Die or fall in the tutorial. The player respawns at the last tutorial checkpoint (T0 or T0_Combat at Z 34). Record whether the training Striker resets.
@@ -175,9 +175,10 @@ Do this before starting the main run, or afterward as a separate run.
 
 - [ ] The player stands at (0, 0.9, 4). The HUD shows **Scrap 0**. The gold starter cache is at (−4, 0.5, 3).
 - [ ] Walk onto the lift at Z 19 before collecting the starter cache. It stays closed and Sector 1 does not load.
-- [ ] Open the printer with **E** or gamepad **RB** before collecting scrap, and try to print the cheapest upgrade. The printer is meant to be free. **Known issue at 99563c4:** every print is refused with "That upgrade is already maxed." Close it with Esc; the pause menu should not open on the same press.
+- [ ] Open the printer with **E** or gamepad **RB** before collecting scrap, check that the level-0 upgrades show **Free**, and start printing Tempered Edge 0/3. The print starts even with Scrap 0 and raises it to 1/3 once. Skip it with Space or gamepad A: the printer stays open and input returns. Close it with Esc; the pause menu should not open on the same press.
 - [ ] Collect the starter cache: Scrap 30, added once. Muted cyan scrap fragments fly along constellation threads (expected to look dark grey, like the floor material) toward the hero's left hand (model or capsule) and disappear after about 0.40 s. Record whether a suction sound or metallic clink plays.
-- [ ] Try to print one level-1 upgrade. It should complete without spending scrap, and Scrap should stay 30. **Known issue at 99563c4:** the print is refused as already maxed.
+- [ ] Try to print one level-1 upgrade. It should complete without spending scrap, and Scrap should stay 30. Click Print repeatedly while it is printing: the upgrade increases by only one level.
+- [ ] Print Tempered Edge twice more, to 3/3. The printer shows **Maxed**. Try to print it again: it shows "That upgrade is already maxed." and stays at 3/3. Twin Thrusters is also available from the start of a normal run; it maxes at 1/1. Record which upgrades were printed, because every upgrade can now be maxed for free at home.
 - [ ] While the printer is open, press movement, attack, dash, and jump. The player does not move or attack. Press Esc or gamepad Start: the printer closes and the game does not pause. Walk out of range while it is open: it closes.
 - [ ] Stand next to the closed printer and try a deathblow on a target. The deathblow should not be blocked while the printer is closed.
 - [ ] Start a print, then leave the room or reload before it finishes. The upgrade is still granted.
@@ -202,7 +203,7 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] Lock on to a robot with the lock-on button. The camera targets it.
 - [ ] Clear each squad and collect its scrap. Barriers close the squad deck while the squad is active and open when it is cleared. Record whether a squad can be passed without fighting, for example by jumping or dashing around a barrier.
 - [ ] Each robot kill plays the same 0.40 s scrap intake, and the wallet increases only once by that robot's scrap. The HUD shows **Lv**, **XP**, and **Scrap**. XP rises by the scrap collected, plus 10 when a squad is cleared. Record the level after each squad.
-- [ ] Watch later scrap intakes, after several earlier ones. The fragments and threads should still fly to the left hand for about 0.40 s. **Known issue at 99563c4:** reused pooled fragments can disappear immediately and add extra thread renderers. Pause during the effect: the fragments freeze and continue after resume. No fragments remain in the Hierarchy afterward. Movement and attacks are not blocked by the effect.
+- [ ] Watch later scrap intakes, after several earlier ones. The fragments and threads should still fly to the left hand for about 0.40 s. Defeat enough robots to reuse the 16 pooled fragments. Each active ScrapBit should have only one LineRenderer, and no fragment should stay frozen mid-flight. Pause during the effect: the fragments freeze and continue after resume. No fragments remain in the Hierarchy afterward. Movement and attacks are not blocked by the effect.
 - [ ] After a death during a squad, robots that were already defeated and credited do not award scrap again when killed again.
 - [ ] Die during a squad. After respawn the squad is back at its first wave, and scrap already credited is not given twice.
 - [ ] Fall off the bridge during a squad. The player respawns at the last checkpoint, loses 10% HP, and the squad resets.
@@ -217,7 +218,7 @@ Do this before starting the main run, or afterward as a separate run.
 
 ### Skybridge: printer at K1
 
-- [ ] Open the printer. Twin Thrusters is available. Buy upgrades with scrap from the same wallet as the home printer.
+- [ ] Open the printer. Twin Thrusters is available. All upgrades are free and keep the levels printed at home.
 - [ ] While open, gameplay input is blocked. Pause while it is open closes it instead of pausing.
 - [ ] A denied purchase shows the reason: locked, maxed, or not enough scrap.
 
@@ -229,6 +230,8 @@ Do this before starting the main run, or afterward as a separate run.
 
 - [ ] During Lian's phase transition, pause for at least 3 s and resume. Record whether the transition continues or jumps ahead.
 - [ ] **Die to Lian and Retry.** A **Defeated** card appears after about 0.5 s, showing Lian's phase and remaining HP. Press **Retry**, or Enter, Space, or gamepad A. The player returns in the arena at (0, 0.9, −6) with full HP and 0 posture, and Lian restarts at Phase 1. The player is no longer sent back to Sector1_Skybridge.
+- [ ] Use Reversed Tide, then die before its 4 s cooldown ends, preferably during the move itself. Retry: the interrupted move does not resume by itself, and pressing V starts a fresh quick draw.
+- [ ] Die again. When the Defeated card appears, press Esc or gamepad Start, then click **Retry** with the mouse. The pause menu should close, time should return to normal, and the player and boss should move. If using Enter, Space, or gamepad A instead, note whether the focused pause item also activates.
 
 ### Gear-tear beat after Lian and Astra
 
@@ -336,6 +339,7 @@ Click inside the Game view before pressing keys.
 
 - [ ] Start from Title and begin a run as above. In Skybridge or the arena, press **Esc**. The **Paused** menu shows **Run seed**, **Resume**, **Restart checkpoint**, **Quit to title**, **Quit game**, and **Settings**. The cursor becomes visible, and a pause sound plays. Moving platforms, traffic, and enemies stop.
 - [ ] **Confirm the shake toggle.** The pause menu has a **Shake: On** button below Settings. Click it to turn shake off, resume, and land a heavy hit or the third light hit: the camera should not shake. Pause again and turn it back on; the shake returns. The setting is saved between sessions.
+- [ ] With the keyboard, pause and press Up or W once: focus wraps from Resume to the Shake item and highlights it. Press Enter or Space once: Shake toggles once and the menu stays paused. Repeat with a gamepad: D-pad up or left stick up, then gamepad A. Use Down or S to move through all six items and confirm each one is reachable.
 - [ ] While paused, move the mouse, press movement, jump, dash, attack, parry, deathblow, and lock-on keys, and try the gamepad. The player does not move or act, and the camera does not rotate.
 - [ ] In the pause menu, choose **Settings** with mouse, keyboard, or gamepad. The same Hair colour picker opens and the game stays paused. Move, jump, and attack: nothing happens in the game.
 - [ ] Change the preview, then press **Esc** or gamepad **Start**. The pause menu returns with **Settings** highlighted, still paused, and the hair keeps its previous colour.

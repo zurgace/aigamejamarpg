@@ -20,6 +20,18 @@ namespace Game.Greybox
         public const float PullSeconds = 0.40f;
         static readonly GameObject[] Pool = new GameObject[16];
         static int _poolIndex;
+        static Material _scrapMaterial;
+
+        static Material ScrapMaterial()
+        {
+            if (_scrapMaterial != null)
+                return _scrapMaterial;
+            var shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Sprites/Default");
+            _scrapMaterial = shader != null ? new Material(shader) : Game.Data.GameAssets.Floor();
+            if (_scrapMaterial != null)
+                _scrapMaterial.color = new Color(0f, 0.941f, 1f);
+            return _scrapMaterial;
+        }
 
         public static void Play(string sourceId, int amount, ScrapIntakeKind kind, Vector3 source)
         {
@@ -44,7 +56,9 @@ namespace Game.Greybox
                 bit.transform.position = source + Random.insideUnitSphere * 0.25f;
                 bit.transform.localScale = Vector3.one * 0.12f;
                 Object.Destroy(bit.GetComponent<Collider>());
-                GreyboxPlay.Tint(bit, new Color(0f, 0.941f, 1f));
+                var renderer = bit.GetComponent<Renderer>();
+                if (renderer != null)
+                    renderer.sharedMaterial = ScrapMaterial();
                 var flyer = bit.GetComponent<ScrapBitFlyer>();
                 if (flyer == null)
                     flyer = bit.AddComponent<ScrapBitFlyer>();

@@ -1104,3 +1104,51 @@ Unchanged: about 20.5 minutes skilled and about 33 minutes on a first clear. In-
 ### Documents
 
 Started from the committed copies at 99563c4. Updated docs/qa/smoke-test-first-open.md and docs/qa/first-recorded-run-steps.md with the run #28 checks and the three hair-slot checks. Diffs: the re-review 17 smoke-test diff and the re-review 17 recorded-run diff; both apply cleanly.
+
+## Re-review 18 11:57 AM EST, 99563c4..fb7053a
+
+Static review only. Unity was not run. Nothing was committed or pushed. Tip of claude-mode: fb7053a626f0d6b758a1acdff3264db11e6b88e0. Commits: 5d14fc8 (run #30 fixes and QA docs) and fb7053a (GDD v0.6.3, docs only). Paths below are under Assets/_Game/Scripts unless stated otherwise.
+
+### Verdict
+
+- Friend playtest build at fb7053a: **READY** on static review. Both re-review 17 friend-build blockers are fixed.
+- Peter's recorded run at fb7053a: **READY**.
+- The friend build can move off 3d67d52 to fb7053a, and the recorded run should use fb7053a. An actual Windows build and its minimal launch checklist are still needed before sending a build to friends.
+- Blockers found: none. No functional regression found.
+
+### Requested fixes
+
+1. **Printer: fixed.** A new run starts all upgrades at 0 (Flow/RunState.cs:111-114). TryPrint no longer clears or rejects a zero cost. It refuses only when level >= MaxLevels (Flow/PrinterStation.cs:240-245); the limits are 3, 3, 3 and 1 (line 31). A level-0 print therefore sets the pending upgrade and starts the 2 s print (247-252). At maximum, the UI shows Maxed (166-167) and the print shows "That upgrade is already maxed." Further presses during a print return immediately (228-229). CompletePendingUpgrade grants one level and clears the pending id (Flow/RunState.cs:237-248). Scene load finishes a pending print first (Flow/GameFlow.cs:23), and destroying the printer calls the same idempotent completion (Flow/PrinterStation.cs:212-215, 255-270). Upgrades are applied to fresh tuning copies (Data/GameAssets.cs:26-40), so the bonuses do not stack twice. Only one printer exists per scene. No double grant or soft-lock found. The lift opens after the home_starter cache or after any upgrade (Greybox/HomeBasePrinterBootstrap.cs:37-47, 68).
+2. **Scrap pool: fixed.** Begin resets _age to 0, reuses an existing LineRenderer, and enables it (Greybox/ScrapIntake.cs:82-100). It also rewrites start position, palm target, fallback, life, line positions count, widths, shared material and colours. Play reactivates the bit and resets position, scale and tint (35-51). After a scene unload, destroyed bits are recreated (36-41). Line endpoints are updated on the first Update (102-116), as before; a reused line could show its previous endpoints only if rendered before that first update.
+3. **Retry: fixed.** DeathScreen.Retry calls PauseMenu.ForceResume, then sets timeScale to 1, then retries (Flow/DeathScreen.cs:62-71). ForceResume clears IsPaused and restores gameplay input (Flow/PauseMenu.cs:30-36, 182-194). ResetForRetry clears all five quick-draw fields: buffer, cooldown, timer, phase and hit (Player/KatanaCombatController.cs:657-661; declared at 50-54). This agrees with GDD rule that retries reset cooldowns (docs/GDD.md:1505).
+4. **Shake toggle: fixed.** This pause menu is IMGUI and does not use an EventSystem. The project has no EventSystem in Assets. Shake is now focus index 5, drawn with the shared button, and toggled by Activate (Flow/PauseMenu.cs:77-79, 132-137, 140-165). Navigation is Up/Down, W/S, D-pad or left stick; confirm is Enter, Space or gamepad A (Flow/MenuNav.cs:11-32, 52-68). Pressing Up from Resume wraps directly to Shake. The highlight follows _focus.
+5. **Sector 1 kit metas: valid.** 35 new metas: 26 ModelImporter, 4 TextureImporter, 5 folder DefaultImporter (Environment, Sector1, Skybridge, Meshes, Textures). All 455 GUIDs in the repo are unique and 32 lowercase hex characters; no missing meta remains. The old orphan root Assets.meta remains. All 26 FBX metas are identical apart from GUID and match the existing infiltrator_rigged.fbx.meta (ModelImporter serializedVersion 22200), except static settings: importAnimation 0, animationType 0, avatarSetup 0. The albedo texture meta matches protagonist_basecolor.png.meta (TextureImporter serializedVersion 13). Metallic and roughness are linear (sRGBTexture 0); albedo and emission are sRGB. All 30 kit assets are well-formed LFS pointers, 1,706,546 bytes total, covered by .gitattributes; metas are plain text with LF. The local clone lacks these 30 LFS objects, so their binary contents were not rechecked. No compile of the asset import was possible.
+
+### Issues remaining
+
+- **Major, balance, not a progression blocker:** the home printer now lets a player print every upgrade for free before Sector 1, including Twin Thrusters, because BeginRun sets Sector1Blueprint to true (Flow/RunState.cs:115; Flow/PrinterStation.cs:31, 226-252). That is +30% attack damage, +30% posture damage, +60 max HP and an extra air dash (Flow/UpgradeApplier.cs:20-34). The GDD limits refinements to one free charge per defeated sector boss (docs/GDD.md:1511, 1559), and its newer refinement system is still proposed or not implemented. Record upgrades used during the timed run. Consider limiting free prints before sending the friend build if a comparable difficulty is wanted.
+- **Minor, pre-existing:** each scrap-bit reuse calls GreyboxPlay.Tint, which sets sharedMaterial and then renderer.material, creating a new material instance (Greybox/ScrapIntake.cs:47; Greybox/GreyboxPlay.cs:94-109). The previous instance is not destroyed. Growth is gradual; replace with a shared material and MaterialPropertyBlock.
+- **Minor, pre-existing:** the death card still accepts Confirm while paused (Flow/DeathScreen.cs:41-46; Flow/PauseMenu.cs:75-80). One Enter, Space or gamepad A press can both Retry and activate the focused pause item. The mouse Retry button does not have this problem.
+- **Minor:** the kit FBX metas have no material remaps (externalObjects: {}, for example Assets/_Game/Environment/Sector1/Skybridge/Meshes/s1_a1_lane_railed_4x8.fbx.meta:5). The kit README expects a shared M_S1_KitAtlas material (concept-art/world/2027-01-01/sector1-kit3d/README.md:56). The kit is still unreferenced by scenes, so this matters only when it is placed in a scene.
+- Carried over: unused old protagonist FBX files remain in the repo; the earlier Tripo license/terms disclosure gap; possible dark shading seam at the nape from split normals. All still need the existing checks.
+
+### GDD v0.6.3 (fb7053a)
+
+Docs-only: docs/GDD.md, docs/design/boss-sector2-iris.md, docs/design/boss-sector2-rhea.md and docs/schedule-check.md. No changes to Assets or ProjectSettings.
+
+- Iris is specified as a two-phase boss with no Titan phase, with substitute Rhea or Noa (docs/design/boss-sector2-iris.md:35-42). She must be beatable with grounded starter attacks (line 94).
+- Sector 2 must be connected between Sector 1 and Sector 3. The Sector 2 gear-tear grants wall run, wall jump and cliff dive/self-catch, and those gate the Sector 2 exit and Sector 3 routes. The 191 XP compensation is to be removed (docs/GDD.md:1845-1867).
+- Current code is unchanged: Lian still leads to Sector 3 (Flow/Sector1Flow.cs:43), and the build list still has ten scenes with Title first. Missing Sector 2 and acrobatics remain EXPECTED-TO-CHANGE. Add the new acceptance checks when Sector 2 lands.
+- Schedule cuts from 21 to 18 person-days are proposed only. The GDD lists a disclosure row at docs/GDD.md:1956 that is not yet in AI_DISCLOSURE.md; it is a documentation entry, not a shipped asset.
+
+### QA documents
+
+Committed docs/qa/smoke-test-first-open.md and docs/qa/first-recorded-run-steps.md were byte-identical to the local copies before this update. The committed docs/qa/unity-skeleton-review.md includes Re-review 17; its 21 differing lines are only path rewrites. dev-records-checklist.md (2 lines) and trailer-compliance-checklist.md (1 line) differ only in paths. The other QA files present in both places match. friend-playtest-build-plan.md is local only and is not committed.
+
+### Run estimate
+
+About 20.5 minutes skilled and about 33 minutes on a first clear, if upgrades are used sparingly. Printing every free upgrade at home would make combat faster and could shorten the run; the amount is not measurable statically.
+
+### Documents
+
+Updated docs/qa/smoke-test-first-open.md and docs/qa/first-recorded-run-steps.md. Diffs against fb7053a: the re-review 18 smoke-test diff and the re-review 18 recorded-run diff; both apply cleanly.

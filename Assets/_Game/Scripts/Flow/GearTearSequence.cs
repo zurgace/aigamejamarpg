@@ -120,6 +120,7 @@ namespace Game.Flow
             _acquired = true;
             var run = RunState.Ensure();
             run.ClaimGear(_gearId);
+            run.GrantRefinementCharge(_bossId);
             if (_sectorId == "sector1")
             {
                 run.UnlockSector1Blueprint();

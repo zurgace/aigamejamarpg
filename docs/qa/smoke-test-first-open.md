@@ -1,10 +1,10 @@
 # Unity URP first-open smoke test
 
-> For Peter on CachyOS (Arch Linux). Local corrected copy matching the game at `9e89e8d` or later. This copy is not committed.
+> For Peter on CachyOS (Arch Linux). Local corrected copy matching the game at `aca936f` or later. This copy is not committed.
 
 - Tester:
 - Test date (actual):
-- Branch and commit: `claude-mode` @ `9e89e8d` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
+- Branch and commit: `claude-mode` @ `aca936f` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
 - Unity version: **6000.7.1f1** (Unity 6.7 LTS, changeset `d6f3d73be958`), from `ProjectSettings/ProjectVersion.txt`
 - Machine: CachyOS (Arch Linux). No Windows PC is confirmed for this test.
 - Result / bugs:
@@ -69,7 +69,7 @@ chmod +x UnityHub-x86_64.AppImage
 
 - [ ] `m_EditorVersion` is `6000.7.1f1`, and Help > About Unity shows the same version. Unity does not offer to upgrade the project. After opening and closing, `ProjectVersion.txt` is unchanged.
 - [ ] The checkout follows `docs/unity-setup.md` without undocumented manual steps. Note any step that differs. That setup doc still says only "Windows Build Support" and does not say Mono, and it does not mention Arch.
-- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file under `Assets/` has a corresponding asset. At `9e89e8d`, all 391 `.meta` files under `Assets/` have unique GUIDs, with no missing or orphaned `.meta` files there.
+- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file under `Assets/` has a corresponding asset. At `aca936f`, all 391 `.meta` files under `Assets/` have unique GUIDs, with no missing or orphaned `.meta` files there.
 - [ ] `.gitignore` covers `Library/`, `Temp/`, `Logs/`, and `UserSettings/` at the repository root. `git check-ignore -v Library Temp Logs UserSettings` confirms they are ignored.
 - [ ] `git ls-files` lists no tracked files inside `Library/`, `Temp/`, `Logs/`, or `UserSettings/`.
 - [ ] After the first import, `git status` shows no unexplained changes. `Packages/packages-lock.json` now lists `com.unity.splines` 2.9.2, plus `com.unity.mathematics` 1.4.0 and `com.unity.settings-manager` 2.1.2. Cinemachine 6.7.0's lock entry specifies splines 2.8.4, and the resolved splines version is 2.9.2. If the lock file still changes, record the package and version Unity added or changed. Do not commit that change during this read-only check; just record it.
@@ -131,7 +131,7 @@ Do this pass before the separate arena tests. Open **`Assets/_Game/Scenes/Title.
 
 Expected route: **Title → pick → Opening (Pairing Lounge cutscene and kidnapping) → Tutorial (T0) → HomeBase_Printer → Sector1_Skybridge (CP0, S1, S2, S3, CP1, printer, purple gate, CP2) → Greybox_Arena (Lian) → Sector3_Approach (Crown Spire: three tiers, S3_S1 to S3_S4, C1 to C3, printer, S3_GATE) → Sector3_Arena (Astra Titan) → Cradle_Chamber (Heptarch Engine) → 18 s ending beat → Ending and credits → Title**. The Sector 3 and Final placeholder cards are no longer in the route.
 
-> This checklist was written from a static review of `9e89e8d`. Unity was not run. The three re-review 10 blockers are fixed in code, but the static review expects one new blocker: in Crown Spire, after checkpoint C1 the fall plane stays at Y −28, and after C2 it stays at Y −44. The tier 2 decks T2_DashLand and S2_Deck (floor Y −30) and the tier 3 decks T3_DashLand and S3_Deck (floor Y −46) are below those planes, so standing on them respawns the player at the checkpoint, over and over. If this happens, record it with the commit, and use the Editor shortcut below only to continue a diagnostic pass. A run that needed a shortcut is not a passing run.
+> This checklist was written from a static review of `aca936f`. Unity was not run. That review found no blocker from Title to credits. If a blocker happens anyway, record it with the commit, and use the Editor shortcut below only to continue a diagnostic pass. A run that needed a shortcut is not a passing run.
 
 > **Moving the player for a shortcut:** in Play Mode, press Unity's **Pause** button (the Editor toolbar pause, not Esc), select **Player**, and set Transform Position in the Inspector. Place the player 2–3 m before a trigger and walk forward into it. Only use shortcuts for the separate diagnostic tests; the timed run must be played without them.
 
@@ -218,9 +218,9 @@ Do this before starting the main run, or afterward as a separate run.
 ### Crown Spire descent (Sector3_Approach)
 
 - [ ] On first entry, the player stands on **T1_Start** at about (23.96, 0.9, 1.41). Record the position.
-- [ ] Walk off a deck on tier 1. The player should respawn at the last checkpoint and lose 10% HP.
-- [ ] Continue past C1 to **T2_DashLand** and **S2_Deck** (floor Y −30), before C2. **Expected failure at `9e89e8d`:** the player respawns at C1 as soon as they stand there, because the fall plane is Y −28. Record it.
-- [ ] Continue past C2 to **T3_DashLand** and **S3_Deck** (floor Y −46), before C3. **Expected failure at `9e89e8d`:** the player respawns at C2, because the fall plane is Y −44. Record it.
+- [ ] Walk off a deck on tier 1. The player should respawn at the last checkpoint and lose 10% HP. The fall plane is Y −24 before C1, Y −38 from C1 to C2, Y −54 from C2 to C3, and Y −60 from C3 to the tip.
+- [ ] Continue past C1 to **T2_DashLand** and **S2_Deck** (floor Y −30), before C2. The player should stand there without respawning. Falling off these decks should respawn the player at C1.
+- [ ] Continue past C2 to **T3_DashLand** and **S3_Deck** (floor Y −46), before C3. The player should stand there without respawning. Falling off these decks should respawn the player at C2.
 - [ ] Ride lift **L1** from Y 0 to Y −8, **L2** from −16 to −24, and **L3** from −32 to −40. Each holds at the top, travels down, holds at the bottom, and returns. Each lift should hold about 1.5 s at the bottom before returning.
 - [ ] On tiers 1 and 3, cross the energy ring deck or take the side bypass. A ring deals 10 damage once per cycle. Its set 7 sounds play: warning, spawn, active loop.
 - [ ] Take the ramps and the 4 m and 8 m jumps on each tier. Each landing is 2 m lower.

@@ -1,6 +1,6 @@
 # Resources spec: mana for special moves, stamina for parkour
 
-> **Status:** the resource rules are **DECIDED by Peter, Jan 1, 2027, 4:24 PM ET**: rest stops "replenish mana, stamina, health"; "special moves should cost some mana, and stamina is used for the 'parkour' moves". Every number, refill gains and HUD colours are **PROPOSED**.
+> **Status:** the resource rules are **DECIDED by Peter, Jan 1, 2027, 4:24 PM ET**: rest stops "replenish mana, stamina, health"; "special moves should cost some mana, and stamina is used for the 'parkour' moves". HUD colours are **DECIDED (coordinator), open to change if Peter objects**. Other numbers and refill gains are **PROPOSED** unless marked otherwise.
 > **Coordinator calls, 4:36 PM ET, each DECIDED (coordinator), open to change if Peter objects:** the ground dodge stays free; Reversed Tide's cooldown drops to **2.0 s** so mana is the main gate, and the level-7 cooldown reduction is removed; printers refill **HP** too, along with mana and stamina.
 > **Written by:** Jam Game & Boss Designer (Grok Bot), Jan 1, 2027, America/New_York.
 > **Checked against:** GDD v0.7.1 (§3, §4.2, §4.4, §4.7, §5, §5.1, §10.2, §10.5, §10.6), `player-controller-tuning.md` §10.3, `levelup-unlocks-lv3-6.md`, `home-base-spec.md` §4, `camera-spec.md`, `sector4-miyako-stretch-spec.md` §4, and `claude-mode` at **`58a5f9b`** (read-only).
@@ -51,7 +51,7 @@
 | Field Prism (`FieldPrism`) | Vela | Heavy | 35 |
 | Lantern Exchange (`LanternExchange`) | Miyako | Heavy | 35 |
 - **Why Reversed Tide keeps a short cooldown (**DECIDED (coordinator), open to change if Peter objects**: 2.0 s, 4:36 PM):** mana is the main gate on how often specials can be chained across a fight, and the short cooldown only stops back-to-back presses inside one combo. A full level-1 bar gives at most 6 quick draws (90 mana) before refills, and never faster than one per 2 s. Removing the cooldown entirely would let a player dump the bar in a few seconds.
-- **Level 7 (removing the reduction: DECIDED (coordinator), open to change if Peter objects; replacement PROPOSED):** the level-7 reduction to 3.0 s is removed, so the cooldown is 2.0 s at every level. Proposed replacement for the level-7 grant: **Quick-draw upgrade I — mana refund:** each Reversed Tide that hits at least one enemy refunds **5 mana**. Level 8 (28 / 30 damage) is unchanged.
+- **Level 7 (removing the reduction and its replacement: DECIDED (coordinator), open to change if Peter objects):** the level-7 reduction to 3.0 s is removed, so the cooldown is 2.0 s at every level. Replacement for the level-7 grant: **Quick-draw upgrade I — mana refund:** each Reversed Tide that hits at least one enemy refunds **5 mana**. Level 8 (28 / 30 damage) is unchanged.
 - **Not enough mana:** the move does not start, no cooldown starts, and the mana bar flashes once with a short dry "empty" click. Buffered presses follow the existing buffers and are dropped if mana is still short when they would execute.
 - Mana is spent when the move starts. If the move is cancelled before its active frames by a hit, stagger or the giant-punch spectacle, refund **half** the cost (PROPOSED). Lantern Exchange already cancels without cooldown if hit during startup (GDD §10.2); it also refunds all mana in that case.
 - Ability refinements (levels 2–3) raise damage only (GDD §10.2) and do not change mana cost.
@@ -148,7 +148,7 @@ Every chain is within the 60 budget. Optional caches may cost more; a player who
 ## 4. Rest checkpoints and printers
 
 - **Rest checkpoint:** on entering the rest room, or on touching the rest pad, set **HP, mana and stamina to full** and posture to 0. Show "Rested" for 1.5 s. Peter: rest stops "replenish mana, stamina, health".
-- **Printers (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM):** opening any printer UI, on the route or in the base, refills **HP**, mana and stamina to full. This makes the printer tier perks P1 (+15 HP per visit) and P3 (full HP and posture per visit) redundant; replacement perks are proposed in home-base-spec.md §4.2.
+- **Printers (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM):** opening any printer UI, on the route or in the base, refills **HP**, mana and stamina to full. This makes the printer tier perks P1 (+15 HP per visit) and P3 (full HP and posture per visit) redundant; replacement perks in home-base-spec.md §4.2 are P1 +10 max mana and P3 posture reset per visit plus +5% posture damage from signature moves (**DECIDED (coordinator), open to change if Peter objects**).
 - **Home base:** arriving at the base refills HP, mana and stamina.
 - Rest stops give no XP or scrap.
 
@@ -159,12 +159,12 @@ Every chain is within the 60 budget. Optional caches may cost more; a player who
 | **Lantern Exchange 45 HP heal cap** (`Player/KatanaCombatController.cs:594`) | Mana pays for the cast; the heal amount and the 45 HP cap per boss encounter are unchanged. Rest-stop healing is separate and does not count toward the cap | Consistent |
 | **0.12 s input buffers** (jump buffer `Data/MovementTuning.cs:23`; parry and dash 0.12 s proposed in `player-controller-tuning.md` §10.3) | Resource checks happen when a buffered move executes, not when it is pressed. Buffers are not shortened or lengthened. Note: the dash currently uses `actionBuffer` **0.20 s** (`Data/MovementTuning.cs:31`); this spec does not change it | Consistent |
 | **Miyako's curse and heal** | Curse damage and healing ignore mana and stamina. Rest stops are outside her arena, so curse stacks (10 s) expire before any rest. Retry refills mana and stamina and clears curse as today | Consistent |
-| **Home-base printer and caster perks** | Printers now refill HP to full (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM), so P1 (+15 HP) and P3 (full HP and posture) are redundant. `home-base-spec.md` §4.2 proposes replacements; tier costs stay 100 / 160 / 310 | Change proposed in home-base-spec |
-| **Level 7 quick-draw cooldown** | Reduction removed (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM): 2.0 s at every level; proposed replacement is a 5 mana refund on a Reversed Tide hit; mana cost stays 15 | Changed |
+| **Home-base printer and caster perks** | Printers now refill HP to full (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM), so P1 (+15 HP) and P3 (full HP and posture) are redundant. `home-base-spec.md` §4.2 replacements: P1 +10 max mana; P3 posture reset per visit plus +5% posture damage from signature moves (**DECIDED (coordinator), open to change if Peter objects**); tier costs stay 100 / 160 / 310 | Changed |
+| **Level 7 quick-draw cooldown** | Reduction removed (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM): 2.0 s at every level; replacement is a 5 mana refund when a Reversed Tide hits at least one enemy (**DECIDED (coordinator), open to change if Peter objects**); mana cost stays 15 | Changed |
 | **Giant-punch spectacle parry** | Costs nothing | Consistent |
 | **Camera HUD** | §6 | Consistent |
 
-## 6. HUD placement and colours (PROPOSED)
+## 6. HUD placement (PROPOSED) and colours (DECIDED (coordinator), open to change if Peter objects)
 
 Current HUD: a top-left prototype panel (`UI/CombatHud.cs:84`) with HP at y 44 (`:92`), curse pips at y 62 (`:93`), posture at y 78 (`:94`) and the level/XP/wallet line at y 100 (`:106`).
 
@@ -180,8 +180,8 @@ Current HUD: a top-left prototype panel (`UI/CombatHud.cs:84`) with HP at y 44 (
 
 | Bar | Colour | Notes |
 |---|---|---|
-| **Mana** | **#4F7CFF** (periwinkle blue) | Not white, red, astral cyan, printer purple, chartreuse or magenta |
-| **Stamina** | **#FF9F1C** (orange) | Same exclusions |
+| **Mana** | **#4F7CFF** (periwinkle blue; **DECIDED (coordinator), open to change if Peter objects**) | Not white, red, astral cyan, printer purple, chartreuse or magenta |
+| **Stamina** | **#FF9F1C** (orange; **DECIDED (coordinator), open to change if Peter objects**) | Same exclusions |
 | Panel background | dark **#10141C** at 80% | Keeps both bars readable against the Synthwave cyan grid |
 
 CIE76 distance (ΔE) to reserved and nearby colours:
@@ -194,7 +194,7 @@ CIE76 distance (ΔE) to reserved and nearby colours:
 - Mana is closest to printer purple (ΔE 24), but purple is used on world interactables, not on HUD bars, and the mana bar carries its label and icon.
 - Stamina is closest to the posture gold (ΔE 27) and cache gold; the label, icon and position separate them.
 - Neither colour is used for telegraphs, and neither bar overlaps the safe frame rules in `camera-spec.md` §2.4, because the panel is a fixed HUD area.
-- Elf owns final UI colours.
+- The mana and stamina bar colours above are coordinator decisions. Elf owns the remaining final UI colours.
 
 ## 7. Open questions for Peter
 
@@ -203,6 +203,9 @@ Closed by the coordinator at 4:36 PM, each **DECIDED (coordinator), open to chan
 - Reversed Tide cooldown is 2.0 s, and the level-7 reduction is removed (§1.2).
 - Printers refill HP too, along with mana and stamina (§4).
 
-Still open:
-1. Mana and stamina HUD colours OK, pending Elf?
-2. Level 7 replacement: is the proposed 5 mana refund on a Reversed Tide hit OK? (PROPOSED)
+Closed in v0.7.4, each **DECIDED (coordinator), open to change if Peter objects**:
+- Mana HUD **#4F7CFF** and stamina HUD **#FF9F1C** (§6).
+- Level 7 replacement: a Reversed Tide that hits at least one enemy refunds 5 mana (§1.2).
+- Printer P1 +10 max mana; P3 posture reset per visit plus +5% posture damage from signature moves (§4).
+
+No resource questions for Peter remain open here.

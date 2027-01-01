@@ -4241,3 +4241,7 @@ Staged in (local)
 Previews in (local)
 
 - {dog,bear,spider,knight}_{front,side,back}.png
+
+## Fodder roster docs v0.7.4
+
+- Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: Game Design Document v0.7.4, fodder robot roster spec, Unity implementation brief, and refreshed resources and home-base specs. Copied into `docs/GDD.md` and `docs/design/`. `fodder-roster-patches.md` was not copied. `robot-arsenal-spec.md` was already identical to the handoff copy and was left unchanged.

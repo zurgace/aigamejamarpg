@@ -1,15 +1,21 @@
-# [TITLE] — Game Design Document v0.7.3 (revised draft)
+# [TITLE] — Game Design Document v0.7.4 (revised draft)
 
 > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
 
+## Changelog v0.7.4 (Jan 1, 2027)
+
+- **Fodder robots (requested by Peter; tuning PROPOSED):** added R-7 Dog, R-8 Bear, R-9 Spider and R-10 Knight in [fodder-roster-spec.md](fodder-roster-spec.md) and [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md), folded into §9.1, §9.2, §10.1 and [robot-arsenal-spec.md](robot-arsenal-spec.md). They replace existing hallway robots. These four die only to a deathblow (§4.3). XP/scrap remains **1,129 / 842**. Estimated run times increase slightly (§11).
+- **Coordinator calls, v0.7.4, each **DECIDED (coordinator), open to change if Peter objects**:** printer P1 gives **+10 max mana**; printer P3 resets **posture to 0 per visit** and gives **+5% posture damage from signature moves** (§10.6); from level 7, a Reversed Tide that hits at least one enemy refunds **5 mana**, replacing the level-7 cooldown reduction (§4.4.1, §10.5); HUD colours are mana **#4F7CFF** and stamina **#FF9F1C** (§4.9). Their questions are closed in §15.
+- AI tools: **Grok Bot**.
+
 ## Changelog v0.7.3 (Jan 1, 2027)
 
 - **Stolen signature moves (Peter approved building them as real moves, 4:25 PM ET):** added [signature-moves-spec.md](signature-moves-spec.md) and [unity-brief-signature-moves.md](unity-brief-signature-moves.md). §10.2 now lists the per-move mana costs (Command Sweep 25, Wheelstep Rhythm 25, Pocket Astrolabe 25, Foldstep Draw 25, Second Step 25, Foundry Piston 35, Catchline Draw 15, Field Prism 35, Lantern Exchange 35; PROPOSED), the build status at `f716ecc`, and the slot fill order. §4.4.1 points to the assigned costs. §10.2 now records that Sector 3 granting is fixed.
 - **Unity integration (§13.1):** row 11 adds the signature-move routing fix. The current status adds two OPEN rows: five signature abilities fall through to the quick draw (`Player/KatanaCombatController.cs:544`) and all signatures fire from V / D-pad Right; Field Prism is an instant burst. The Miyako reward row now says the Lantern Exchange heal cap resets only on death retry.
-- **Coordinator calls, 4:36 PM ET, each DECIDED (coordinator), open to change if Peter objects:** (1) S2 gets a temporary wall-run and wall-jump trial inside the S2 jump-quest map only, never saved, from a salvaged gear shard picked up at the quest entrance that burns out at the exit (§5.1); (2) the final approach is hallway → rest → Cradle; (3) S1's skybridge moves after the city; (4) keep the current lengths (§11); (5) the ground dodge stays free (§4.9); (6) Reversed Tide's cooldown drops to **2.0 s**, so mana is the main gate, and the level-7 cooldown reduction is removed, with a replacement grant PROPOSED (§4.4.1, §10.5); (7) printers refill HP too, along with mana and stamina, which makes printer tier perks P1 and P3 redundant; replacement perks are PROPOSED in [home-base-spec.md](home-base-spec.md) §4.2, with costs unchanged (§10.6). The coordinator's Unity build order is resources first, then the sector structure with Sector 4 deferred, then the signature moves (§13.1).
+- **Coordinator calls, 4:36 PM ET, each DECIDED (coordinator), open to change if Peter objects:** (1) S2 gets a temporary wall-run and wall-jump trial inside the S2 jump-quest map only, never saved, from a salvaged gear shard picked up at the quest entrance that burns out at the exit (§5.1); (2) the final approach is hallway → rest → Cradle; (3) S1's skybridge moves after the city; (4) keep the current lengths (§11); (5) the ground dodge stays free (§4.9); (6) Reversed Tide's cooldown drops to **2.0 s**, so mana is the main gate, and the level-7 cooldown reduction is removed, with a replacement grant, a 5 mana refund when a Reversed Tide hits at least one enemy: **DECIDED (coordinator), open to change if Peter objects** (v0.7.4; §4.4.1, §10.5); (7) printers refill HP too, along with mana and stamina, which makes printer tier perks P1 and P3 redundant; replacement perks P1 +10 max mana and P3 posture reset per visit plus +5% posture damage from signature moves are **DECIDED (coordinator), open to change if Peter objects** (v0.7.4; [home-base-spec.md](home-base-spec.md) §4.2), with costs unchanged (§10.6). The coordinator's Unity build order is resources first, then the sector structure with Sector 4 deferred, then the signature moves (§13.1).
 - AI tools: **Grok Bot**.
 
 ## Changelog v0.7.2 (Jan 1, 2027)
@@ -17,7 +23,7 @@
 - **Sector structure — DECIDED by Peter, 4:19 PM ET:** every sector runs **hallway map → rest checkpoint → hallway map → jump-quest map → printer + boss**, "rinse and repeat, with liberties on size of hallway maps and jump quest maps". Robots fight only in the hallways. S1's skybridge gaps become S1's jump quest (jump and dash only), S3's spiral stays S3's jump quest, S2 gets a new wall-run and wall-jump jump quest, and S4 follows the same pattern. The final approach becomes hallway → rest → Cradle (§2, §5, §8.5, §11). Full layout: [sector-structure-spec.md](sector-structure-spec.md).
 - **Resources — DECIDED by Peter, 4:24 PM ET:** rest stops "replenish mana, stamina, health"; "special moves should cost some mana, and stamina is used for the 'parkour' moves". Adds a **mana** bar for Reversed Tide and stolen signature moves, and a **stamina** bar for double jump, air dash, wall run, wall jump, cliff dive and self-catch (§3, §4.4.1, §4.9, §5, §10.1). Full spec: [resources-spec.md](resources-spec.md).
 - **Rest checkpoints** get the same instant base link and one-button return as the post-boss printers (§10.1).
-- **PROPOSED tuning:** sector sizes, squad placement, rest-stop minutes, the S2 wall-run **trial** (recommended, flagged for Peter), mana and stamina numbers, the free ground dodge, the soft-lock guard and HUD colours.
+- **PROPOSED tuning:** sector sizes, squad placement, rest-stop minutes, the S2 wall-run **trial** (recommended, flagged for Peter), mana and stamina numbers, the free ground dodge and the soft-lock guard. HUD colours mana **#4F7CFF** and stamina **#FF9F1C**: **DECIDED (coordinator), open to change if Peter objects** (v0.7.4).
 - **Pacing (§11):** rest stops and new jump quests add about **+1.85 / +3.15 min** skilled / first-timer when Miyako is fought and **+1.20 / +2.10** when she is picked. MVP estimates: **37.6 / 60.7** fought, **31.3 / 51.0** picked. XP unchanged at **1,129 / 842**.
 - **Signature moves:** Peter approved building the 8 stolen signature moves as real moves (4:25 PM). Per-move mana costs live in the separate signature-moves-spec.md; this GDD gives cost bands only.
 - AI tools: **Grok Bot**.
@@ -488,7 +494,7 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 - **Prompt and range:** normal deathblows require the player to be within 2.2 m (in Titan Phases 2–3, measured to the gauntlet core; §8.3). For a forced break, pressing Deathblow within 6.0 m dashes the hero to the boss in **0.12 s**, reading `deathblowApproachTime` from [`player-controller-tuning.md`](design/player-controller-tuning.md) §7.4, which owns player movement values; beyond that, an on-screen marker points to her. Only a fresh Deathblow press triggers it.
 - Every deathblow is stylized: a flash, a cut through armor or a core lock, sparks and a shutdown. No gore.
 
-**Robots:** squad robots can be shut down either by HP reaching 0 or by a deathblow while broken. The deathblow-only rule applies to bosses only.
+**Robots:** existing squad robots R-1–R-6 can be shut down either by HP reaching 0 or by a deathblow while broken. **R-7 Dog, R-8 Bear, R-9 Spider and R-10 Knight die only to a deathblow:** at 0 HP they enter a forced break that never times out ([fodder-roster-spec.md](fodder-roster-spec.md) §5).
 
 **Player death:** HP 0. Show the death screen in §4.8. Respawn at last checkpoint. Boss retries restart at the boss gate; the boss resets fully (every segment at full HP, posture 0) and keeps the same girl assignment.
 
@@ -502,7 +508,7 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 Mana replaces Focus as the resource for special moves. Full spec: [resources-spec.md](resources-spec.md) §1.
 
 - **Max mana:** **100** at level 1, **+5 per level**, **145** at level 10.
-- **Costs:** Reversed Tide **15**, with a **2.0 s** cooldown at every level (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM; was 4.0 s, 3.0 s from level 7). Mana is the main gate. The level-7 reduction is removed; proposed replacement: a Reversed Tide that hits at least one enemy refunds **5 mana** (PROPOSED). Signature moves use bands: **light 15**, **medium 25**, **heavy 35**; per-move costs live in [signature-moves-spec.md](signature-moves-spec.md) §4: Command Sweep 25, Wheelstep Rhythm 25, Pocket Astrolabe 25, Foldstep Draw 25, Second Step 25, Foundry Piston 35, Catchline Draw 15, Field Prism 35, Lantern Exchange 35 (PROPOSED). Level-up moves cost no mana.
+- **Costs:** Reversed Tide **15**, with a **2.0 s** cooldown at every level (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM; was 4.0 s, 3.0 s from level 7). Mana is the main gate. The level-7 reduction is removed; replacement (**DECIDED (coordinator), open to change if Peter objects**): a Reversed Tide that hits at least one enemy refunds **5 mana**. Signature moves use bands: **light 15**, **medium 25**, **heavy 35**; per-move costs live in [signature-moves-spec.md](signature-moves-spec.md) §4: Command Sweep 25, Wheelstep Rhythm 25, Pocket Astrolabe 25, Foldstep Draw 25, Second Step 25, Foundry Piston 35, Catchline Draw 15, Field Prism 35, Lantern Exchange 35 (PROPOSED). Level-up moves cost no mana.
 - **Gains:** **+6** per perfect parry, **+15** per deathblow. Full at rest checkpoints, printers, respawn and Retry.
 - Not enough mana: the move does not start and no cooldown starts.
 - Focus stays in saves for compatibility but is hidden and not spent.
@@ -773,7 +779,7 @@ Full spec: [resources-spec.md](resources-spec.md) §2–3.
 
 - **Dodge:** the ground dodge stays **free** (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM), because it answers red attacks and already has i-frames and a 0.45 s cooldown. Only the air dash, the parkour use of the same button, costs stamina.
 - **Soft-lock guard:** jump-quest starts, landing pads (after 0.25 s standing), fall recovery and respawn refill stamina to full; a move required by the current gap is never refused for low stamina. Each required chain between pads costs at most **60**.
-- **HUD (PROPOSED):** mana bar **#4F7CFF** and stamina bar **#FF9F1C**, labelled, under posture in the top-left panel.
+- **HUD:** colours mana **#4F7CFF** and stamina **#FF9F1C** (**DECIDED (coordinator), open to change if Peter objects**); labelled placement under posture in the top-left panel remains **PROPOSED**.
 
 ---
 
@@ -1629,7 +1635,7 @@ E = engine start; + = center; 1–5 = operator plinths.
 
 ## 9. Robot-girl squad encounters
 
-Faceless combat-doll robots, clearly adult-proportioned, fully armored plating, stylized. Defeated robots spark, drop parts and shut down (no gore). Squads are small (2–6), not hordes.
+Faceless combat-doll robots, clearly adult-proportioned, fully armored plating, stylized, joined by the mechanical Dog, Bear, Spider and adult male Knight (§9.1). Defeated robots spark, drop parts and shut down (no gore). Squads are small (2–6), not hordes.
 
 ### 9.1 Enemy types
 
@@ -1641,6 +1647,10 @@ Faceless combat-doll robots, clearly adult-proportioned, fully armored plating, 
 | **R-4 Bulwark** | Shield | 80 | 80 | Frontal shield blocks light attacks; shield bash (parry to break guard); heavy attack breaks shield | 15 |
 | **R-5 Drone** (stretch) | Flying harasser | 20 | 20 | Dives, drops small bombs | 6 |
 | **R-6 Captain** (target) | Elite leader | 120 | 90 | Striker moveset + 3-hit string + buffs nearby robots' posture recovery | 30 |
+| **R-7 Dog** (v0.7.4, PROPOSED) | Fast flanker | 30 | 30 | White two-bite chain and pounce; red low rush from Sector 3 | 8 |
+| **R-8 Bear** (v0.7.4, PROPOSED) | Armoured tank | 60 | 60 | Frontal armour halves light attacks; white paw swipe and rearing slam; red shoulder charge | 8 |
+| **R-9 Spider** (v0.7.4, PROPOSED) | Wall and ceiling harasser | 35 | 35 | Hallway walls and ceilings; white filament bolt and foreleg stab; red drop. No displacement or stamina drain | 10 |
+| **R-10 Knight** (v0.7.4, PROPOSED) | Shielded duelist | 50 | 50 | Adult male armoured robot; shield blocks frontal light attacks; white two cuts and shield bash; red thrust | 8 |
 
 #### Robot arsenal (v0.7.0, PROPOSED tuning)
 
@@ -1657,6 +1667,10 @@ Requested by Peter on Jan 1, 2027. Full frame data, squad placements, VFX/SFX, a
 - Perfect parries reflect pistol shots, rifle bolts and orbs into robots, damaging them.
 - Every Sector 1 Striker uses only the plain Shardline Edge. The existing Sector 1 Gunner and Lancers keep their old teaching moves; no new attacks appear before Sector 2. New threats enter one at a time, all before the end of Sector 3. MVP includes the Striker and Gunner arsenal; chakrams and techno-sorcery are Target features with the Lancer.
 - Variants keep their base robot's XP/scrap. Total remains **1,129** when Miyako is fought and **842** when she is picked.
+
+#### Fodder robots (v0.7.4, PROPOSED tuning)
+
+Peter requested four new non-human fodder robots. Full movesets, timings, counters, deathblows, camera framing, colours and animation clips: [fodder-roster-spec.md](fodder-roster-spec.md). Build order and tests: [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md). They use the existing attack tokens and white **#FFFFFF** (≥0.33 s) and red **#E0402F** (≥0.80 s) telegraphs. All four are introduced in hallway squads before the end of Sector 3. The Spider also stays in hallways by default. Placeholder models are in `Assets/_Game/Art/Characters/Placeholders/Fodder/`; the Bear and Spider rigs need cleanup before animation. Dim the Knight's visor and chest core and the Bear's and Dog's eyes, which are currently too close to astral cyan #00F0FF. Elf owns final art.
 
 **Robot visor base colors (proposed)**
 
@@ -1720,7 +1734,7 @@ Refill drops: ~25% chance of HP refill (+30 HP) or Focus refill (+30) from any r
 
 **Decided by Peter, Jan 1 (v0.6.4):** remove the former extra MVP squads from Sector 1, Sector 3 and the final approach, which compensated for skipping Sector 2. MVP and Target now have the same squad counts except in Sector 2.
 
-Rules: at most 2 robots attack at once (attack tokens), and at most one of them is ranged; others circle. Off-screen attacks get an audio cue + indicator. The MVP and Target weapon distribution for every squad is in [robot-arsenal-spec.md](robot-arsenal-spec.md) §6; where that table differs from this summary table, it takes precedence.
+Rules: at most 2 robots attack at once (attack tokens), and at most one of them is ranged; others circle. Off-screen attacks get an audio cue + indicator. The MVP and Target weapon distribution for every squad is in [robot-arsenal-spec.md](robot-arsenal-spec.md) §6; where that table differs from this summary table, it takes precedence. From v0.7.4, that table also includes the fodder substitutions in [fodder-roster-spec.md](fodder-roster-spec.md) §6.
 
 ---
 
@@ -1733,7 +1747,8 @@ Rules: at most 2 robots attack at once (attack tokens), and at most one of them 
 | Source | XP/scrap |
 |---|---:|
 | Striker / Lancer / Gunner / Bulwark / Drone / Captain | 8 / 10 / 10 / 15 / 6 / 30 |
-| Squad-clear bonus | **10**, once per squad; adjusted for some MVP squads as listed in §10.5 |
+| Dog / Bear / Spider / Knight (PROPOSED) | 8 / 8 / 10 / 8 |
+| Squad-clear bonus | **10**, once per squad; adjusted for some MVP squads as listed in §10.5. Target Sector 2 squad 1: **12**, compensating for the Dog that replaces a Lancer (PROPOSED) |
 | Optional traversal cache | 25–40 |
 | Sector 1 / Sector 2 / Sector 3 boss / Final | 80 / 100 / 120 / — |
 | Home-base starter cache (one time) | 30 |
@@ -1908,7 +1923,7 @@ Levels **1–10**. Each level above 1 adds **+10 max HP** and **+5 max posture**
 | 4 | 210 | **Anvil Rise (charged heavy):** Heavy changes to firing on release; hold Right mouse / Y for **0.60 s**, then release for 35 damage / 40 posture. A release under 0.15 s, or any release before 0.60 s, gives the normal heavy, 25 / 30 |
 | 5 | 290 | **Crosswind Pair and Drop Anchor:** existing two aerial lights and aerial plunge. Requires `DoubleJumpUnlocked` as well |
 | 6 | 440 | **Backcurrent (parry → riposte):** after a perfect parry, press Light within **0.60 s** for one 0.08 s startup counter, 18 damage / 22 posture. Parry and guard windows themselves stay unchanged |
-| 7 | 550 | **Quick-draw upgrade I:** level-7 cooldown reduction removed (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM). PROPOSED replacement: a Reversed Tide that hits at least one enemy refunds **5 mana** |
+| 7 | 550 | **Quick-draw upgrade I:** level-7 cooldown reduction removed (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM). Replacement (**DECIDED (coordinator), open to change if Peter objects**): a Reversed Tide that hits at least one enemy refunds **5 mana** |
 | 8 | 720 | **Quick-draw upgrade II:** Reversed Tide **28 damage / 30 posture**, still no teleport |
 | 9 | 780 | **+10% basic katana damage**, beyond the HP and posture increase |
 | 10 | 840 | **+10% basic katana posture damage** |
@@ -2003,7 +2018,7 @@ Full spec: [home-base-spec.md](home-base-spec.md). Structure **decided by Peter,
 - **Wallet (decided):** every XP reward, including squad-clear bonuses, caches and boss rewards (80 / 100 / 120 / 120), adds the same amount to the wallet. The wallet ends at **1,129** on the main route and **842** when Miyako is picked, without optional caches. Spending never lowers XP.
 - **Tier costs (DECIDED (coordinator), open to change if Peter objects):** printer 100 / 160 / 310; resin caster 90 / 150 / 330; all six 1,140. A player who skips optional caches can buy 5 of 6 tiers (83%) on either route, but not all six.
 - **Printers refill HP, mana and stamina** on opening the UI (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM).
-- **Printer tiers (DECIDED (coordinator), open to change if Peter objects):** P2 one bonus free refinement charge. P1 (15 HP per visit) and P3 (full HP and posture per visit) are redundant now that every printer refills HP. **PROPOSED replacements:** P1 **Mana cell**, +10 max mana; P3 **Posture service**, posture reset to 0 per printer visit and +5% posture damage from stolen signature moves. Costs stay 100 / 160 / 310 ([home-base-spec.md](home-base-spec.md) §4.2).
+- **Printer tiers (DECIDED (coordinator), open to change if Peter objects):** P2 one bonus free refinement charge. P1 (15 HP per visit) and P3 (full HP and posture per visit) are redundant now that every printer refills HP. **Replacements (**DECIDED (coordinator), open to change if Peter objects**):** P1 **Mana cell**, +10 max mana; P3 **Posture service**, posture reset to 0 per printer visit and +5% posture damage from stolen signature moves. Costs stay 100 / 160 / 310 ([home-base-spec.md](home-base-spec.md) §4.2).
 - **Resin caster (DECIDED (coordinator), open to change if Peter objects):** a separate machine, a bench used only in the base, that pours tinted resin coats onto the hero's katana fittings. C1 Grid Cyan, +5% posture damage on basic katana attacks; C2 Sunset Amber, +10 max posture; C3 Deep Chrome, +5% posture damage from parries. No tier changes parry windows or telegraph timing. **No refunds** on printer or caster tier purchases (**DECIDED (coordinator), open to change if Peter objects**).
 - **Travel (decided):** instant link from every post-boss printer to the base and one-button return. The final-approach printer also links (**DECIDED (coordinator), open to change if Peter objects**). PROPOSED: 0.35 s fades, route checkpoint unchanged, Retry unchanged.
 - **Growth (decided):** one expansion and one gear trophy per defeated girl. PROPOSED: four slot modules (E1 gallery, E2 caster bay, E3 portrait lounge, E4 lantern annex), per-girl trophy plinths, Synthwave style with no magenta except the chosen girl's portrait ring. States: only the starting K1 room at first, then 1–4 expansions; the Miyako-picked route ends at 3.
@@ -2024,6 +2039,7 @@ Full spec: [home-base-spec.md](home-base-spec.md). Structure **decided by Peter,
 - Added time when Miyako is fought: rest stops 5 × 0.15 / 0.25 = +0.75 / +1.25; S2 jump quest +0.40 / +0.70; S4 Lantern Span +0.50 / +0.80; S1 reorder +0.10 / +0.15; S3 halls +0.10 / +0.15; resources +0.00 / +0.10. Total **+1.85 / +3.15**. When Miyako is picked: 4 rest stops +0.60 / +1.00, no S4, total **+1.20 / +2.10**. PROPOSED estimates.
 - Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** All four estimates clear it. The 30+ minute floor and 45–60 minute target are our own. First-timer runs with Miyako fought sit at about 60–61 min, at the top of our target.
 - XP/scrap unchanged: **1,129** fought, **842** picked.
+- **Fodder robots (v0.7.4, PROPOSED estimates):** after the substitutions in [fodder-roster-spec.md](fodder-roster-spec.md) §6.5, skilled / first-timer estimates are MVP **38.0 / 61.6** min with Miyako fought and **31.7 / 51.7** with Miyako picked; Target **37.9 / 61.4** and **31.6 / 51.5**. First-timer runs with Miyako fought are slightly above our own 45–60 target.
 
 **Full flow for MVP and Target:** Title → Pairing Lounge (pick 1 of 9) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway → Sector 2 Foundry Stacks (shortened in MVP) → Sector 3 Crown Spire → final approach → Heptarch Engine → ending. **With stretch Sector 4 (v0.6.9):** Sector 3 Crown Spire → Sector 3 post-boss printer → **Sector 4 Lantern Ward** → drop shaft to the Bottom → final approach. Sector 4 is skipped when Miyako is picked. Segments 1, 2 and 2a are the **intro segment, 7 min** in total (§6.2.1).
 
@@ -2448,9 +2464,10 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 6. Reversed Tide: cooldown 2.0 s, mana 15; level-7 reduction removed.
 7. Printers refill HP too, along with mana and stamina.
 
-**v0.7.3 open questions (PROPOSED items for Peter):**
-1. Level 7 replacement: a Reversed Tide hit refunds 5 mana (§10.5)?
-2. Printer tier replacement perks: P1 +10 max mana, P3 posture reset and +5% signature posture damage (§10.6)?
+**v0.7.3 questions — closed by the coordinator in v0.7.4, each **DECIDED (coordinator), open to change if Peter objects**:**
+1. **Closed:** level 7 replacement is a 5 mana refund when a Reversed Tide hits at least one enemy (§10.5).
+2. **Closed:** printer P1 gives +10 max mana; P3 resets posture per visit and gives +5% posture damage from signature moves (§10.6).
+3. **Closed:** HUD colours are mana **#4F7CFF** and stamina **#FF9F1C** (§4.9).
 
 0. **v0.5.8 open decisions:** fixed vs random boss assignment: **closed, fixed slots with replacement (v0.6.1)**; the full personality mapping; whether Miyako (G9) is added, and whether she is selectable: **closed, added and pickable (Peter, 1:37 PM ET, v0.6.9)** (§6.5); Boss #1 tempo: closed in v0.5.9 (Sector 1 stays at 180 BPM). Music production ownership is still open between Peter and Elf.
 1. **Boss count:** **closed (v0.6.2):** 3 sector bosses + final in both MVP and Target, with a shortened Sector 2 in MVP.
@@ -2509,3 +2526,4 @@ Add these entries to `AI_DISCLOSURE.md` when the doc is committed.
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.7.0 robot arsenal update and robot-arsenal spec, including the Heavy Striker, based on a read-only check of commit 6c0b4da | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.7.0 gameplay camera section, camera spec and Synthwave world-style note, based on a read-only check of commit 556f613 and the style choice in d78093a | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | Hero home base spec and GDD patch: scrap wallet, base link, growth and trophies, printer and resin caster tiers, based on a read-only check of commit 71fb5d9 | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.7.4 fodder robot roster, Unity brief and coordinator decision updates, based on a read-only check of commit f716ecc | Jan 1, 2027 (America/New_York) |

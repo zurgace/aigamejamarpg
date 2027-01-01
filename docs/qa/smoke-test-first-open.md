@@ -1,10 +1,10 @@
 # Unity URP first-open smoke test
 
-> Draft for Peter on CachyOS (Arch Linux). Started from the committed `docs/qa/smoke-test-first-open.md` on `claude-mode` at `d5aee08`, which followed `9165aaf`. Updated to match the game at `d5aee08`. This draft is not committed.
+> Draft for Peter on CachyOS (Arch Linux). Started from the committed `docs/qa/smoke-test-first-open.md` on `claude-mode` at `a6aeda2`, which followed `9165aaf`. Updated to match the game at `a6aeda2`. This draft is not committed.
 
 - Tester:
 - Test date (actual):
-- Branch and commit: `claude-mode` @ `d5aee08` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
+- Branch and commit: `claude-mode` @ `a6aeda2` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
 - Unity version: **6000.7.1f1** (Unity 6.7 LTS, changeset `d6f3d73be958`), from `ProjectSettings/ProjectVersion.txt`
 - Machine: CachyOS (Arch Linux). No Windows PC is confirmed for this test.
 - Result / bugs:
@@ -69,7 +69,7 @@ chmod +x UnityHub-x86_64.AppImage
 
 - [ ] `m_EditorVersion` is `6000.7.1f1`, and Help > About Unity shows the same version. Unity does not offer to upgrade the project. After opening and closing, `ProjectVersion.txt` is unchanged.
 - [ ] The checkout follows `docs/unity-setup.md` without undocumented manual steps. Note any step that differs. That setup doc still says only "Windows Build Support" and does not say Mono, and it does not mention Arch.
-- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file has a corresponding asset. At `d5aee08` the static check found no missing or duplicate `.meta` files.
+- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file has a corresponding asset. At `a6aeda2` the static check found no missing or duplicate `.meta` files.
 - [ ] `.gitignore` covers `Library/`, `Temp/`, `Logs/`, and `UserSettings/` at the repository root. `git check-ignore -v Library Temp Logs UserSettings` confirms they are ignored.
 - [ ] `git ls-files` lists no tracked files inside `Library/`, `Temp/`, `Logs/`, or `UserSettings/`.
 - [ ] After the first import, `git status` shows no unexplained changes. `Packages/packages-lock.json` now lists `com.unity.splines` 2.9.2, plus `com.unity.mathematics` 1.4.0 and `com.unity.settings-manager` 2.1.2. Cinemachine 6.7.0's lock entry depends on splines 2.9.2. If the lock file still changes, record the package and version Unity added or changed. Do not commit that change during this read-only check; just record it.
@@ -113,7 +113,7 @@ This smoke test is an editor check. If you also make a Windows player from this 
 - [ ] Open `Assets/_Game/Scenes/Greybox_Arena.unity`. **Hierarchy** is the list of objects in the scene. It contains Main Camera, Directional Light, Global Volume, ArenaFloor, WallRunWall, Platform_A, Platform_B, Platform_C, Player, TestDummy, CameraRig, CombatHud, and GreyboxArenaBootstrap.
 - [ ] Before Play, **WallRunWall**, **Platform_A**, **Platform_B**, **Platform_C**, and **TestDummy** are disabled. Their names are greyed out in the Hierarchy. To check, select one and look at the **Inspector** (the panel showing the selected object's settings): the checkbox to the left of its name, at the top, is unticked.
 - [ ] Select **Player**. Its Transform Position in the Inspector is X 0, Y 0.9, Z −6.
-- [ ] Lian, the new circular floor, and the perimeter walls are **not** saved in the scene. **GreyboxArenaBootstrap** creates them when Play starts and disables the old **ArenaFloor**. At `d5aee08`, this scene does not spawn the Sector 1 squads. From `70378c0` onward, Play Mode also creates three squad pads south of the boss platform, around Z −32.
+- [ ] Lian, the new circular floor, and the perimeter walls are **not** saved in the scene. **GreyboxArenaBootstrap** creates them when Play starts and disables the old **ArenaFloor**. At `a6aeda2`, this scene does not spawn the Sector 1 squads. From `70378c0` onward, Play Mode also creates three squad pads south of the boss platform, around Z −32.
 
 ## Missing scripts and materials
 

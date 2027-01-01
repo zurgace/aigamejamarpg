@@ -1,0 +1,61 @@
+{
+  "clip": "girl_shared_deathblow_victim_final",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 28,
+  "durationSeconds": 0.9,
+  "loop": false,
+  "source": "custom keyed on Lian_Outfit.fbx (67 bones, Glaive rigidly weighted 100% to Right_Hand)",
+  "rightHandSocket": {
+    "localPositionBlenderM": [
+      0.0021,
+      0.0479,
+      -0.0009
+    ],
+    "localRotationQuatWXYZ": [
+      0.3674,
+      0.2885,
+      0.0057,
+      0.8842
+    ],
+    "localRotationEulerDeg": [
+      14.91,
+      -30.39,
+      130.8
+    ],
+    "gripT": 0.5,
+    "glaiveLengthM": 1.2462
+  },
+  "events": [
+    {
+      "name": "OnDeathblowImpact",
+      "functionName": "OnDeathblowImpact",
+      "frame": 13,
+      "time": 0.4,
+      "normalizedTime": 0.444444,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "hit",
+      "functionName": "hit",
+      "frame": 13,
+      "time": 0.4,
+      "normalizedTime": 0.444444,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "defeat_slump",
+      "functionName": "defeat_slump",
+      "frame": 28,
+      "time": 0.9,
+      "normalizedTime": 1.0,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ]
+}

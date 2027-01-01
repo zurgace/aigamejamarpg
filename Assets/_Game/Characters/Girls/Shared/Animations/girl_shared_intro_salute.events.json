@@ -1,0 +1,61 @@
+{
+  "clip": "girl_shared_intro_salute",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 81,
+  "durationSeconds": 2.666667,
+  "loop": false,
+  "source": "custom keyed on Lian_Outfit.fbx (67 bones, Glaive rigidly weighted 100% to Right_Hand)",
+  "rightHandSocket": {
+    "localPositionBlenderM": [
+      0.0021,
+      0.0479,
+      -0.0009
+    ],
+    "localRotationQuatWXYZ": [
+      0.3674,
+      0.2885,
+      0.0057,
+      0.8842
+    ],
+    "localRotationEulerDeg": [
+      14.91,
+      -30.39,
+      130.8
+    ],
+    "gripT": 0.5,
+    "glaiveLengthM": 1.2462
+  },
+  "events": [
+    {
+      "name": "footstep",
+      "functionName": "footstep",
+      "frame": 16,
+      "time": 0.5,
+      "normalizedTime": 0.1875,
+      "stringParameter": "Left",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "salute_peak",
+      "functionName": "salute_peak",
+      "frame": 28,
+      "time": 0.9,
+      "normalizedTime": 0.3375,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "footstep",
+      "functionName": "footstep",
+      "frame": 64,
+      "time": 2.1,
+      "normalizedTime": 0.7875,
+      "stringParameter": "Right",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ]
+}

@@ -65,3 +65,7 @@ Unity import has not been run (no licensed editor on the box). Use the batch 1 e
 
 
 Committed as placeholder clips. Previews and motion plots were left out.
+
+# Glaive RightHand socket
+
+The shared girl clips keep the glaive weighted to `Right_Hand`. In Unity, attach the separate glaive as a child of the Humanoid `RightHand` bone. The grip sits 0.623 m from the butt, halfway along the 1.246 m shaft, centered in the palm.

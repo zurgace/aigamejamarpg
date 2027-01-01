@@ -1,0 +1,61 @@
+{
+  "clip": "girl_shared_phase_transition",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 54,
+  "durationSeconds": 1.766667,
+  "loop": false,
+  "source": "custom keyed on Lian_Outfit.fbx (67 bones, Glaive rigidly weighted 100% to Right_Hand)",
+  "rightHandSocket": {
+    "localPositionBlenderM": [
+      0.0021,
+      0.0479,
+      -0.0009
+    ],
+    "localRotationQuatWXYZ": [
+      0.3674,
+      0.2885,
+      0.0057,
+      0.8842
+    ],
+    "localRotationEulerDeg": [
+      14.91,
+      -30.39,
+      130.8
+    ],
+    "gripT": 0.5,
+    "glaiveLengthM": 1.2462
+  },
+  "events": [
+    {
+      "name": "footstep",
+      "functionName": "footstep",
+      "frame": 14,
+      "time": 0.433333,
+      "normalizedTime": 0.245283,
+      "stringParameter": "Both",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "phase_burst",
+      "functionName": "phase_burst",
+      "frame": 30,
+      "time": 0.966667,
+      "normalizedTime": 0.54717,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "footstep",
+      "functionName": "footstep",
+      "frame": 44,
+      "time": 1.433333,
+      "normalizedTime": 0.811321,
+      "stringParameter": "Right",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ]
+}

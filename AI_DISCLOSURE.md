@@ -3806,3 +3806,13 @@ Ajian Motion BVH files are MIT, Copyright (c) 2026 Ajian Motion contributors. Th
 - Tools: Blender 4.3.2 (headless, box), retarget.py, retime_loop.py, motion_paths.py. Key poses were posed on the real Lian rig in Blender.
 - Sources: Quaternius Universal Animation Library (CC0 1.0); Ajian Motion move/side.bvh (MIT, notice in docs/animation/licenses/AJIAN_MIT_LICENSE.txt).
 - Credits used: none. No Tripo or Meshy generation.
+
+# AI disclosure entry: P0 girl animation batch 2
+
+# AI_DISCLOSURE Entry — anim-p0-girls-batch2
+
+- **Date:** 2027-01-01 (America/Detroit, UTC-5)
+- **Assets:** 12 custom 3D animation FBX clips + normalizedTime sidecars (`Assets/_Game/Characters/Girls/Shared/Animations/`)
+- **Tools used:** Blender 4.x headless Python (`girl_poses.py`, `rig_glaive.py`, `build_custom_girls.py`, `motion_paths.py`), Pillow for proof sheet composition.
+- **Sources:** Procedurally keyframed on `Lian_Outfit.fbx` (67-bone Humanoid rig); no external mocap or Mixamo assets used.
+- **Credits used:** 0 (local box compute only).

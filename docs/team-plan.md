@@ -12,8 +12,8 @@
 - **Live Showcase & Finals:** Feb 1 (Asmongold livestream; votes reset → voters pick up to 3 finalists)
 - **Required Deliverables:**
   - Free **Windows PC** build hosted on a new public **itch.io** page (watch ZIP/build size; keep assets lean)
-  - **30+ minutes of gameplay** with a clear beginning and ending *(internal target: ~45–60 min)*
-  - **60+ second gameplay trailer** on YouTube/Vimeo with **at least 30 seconds of unedited gameplay**
+  - **15+ minutes of gameplay** with a clear beginning and ending *(internal target: ~45–60 min)*
+  - **60 seconds or less gameplay trailer** on YouTube/Vimeo with **at least 30 seconds of unedited gameplay**
   - Full **AI tool disclosure list** + third-party licensed asset credits
   - Clean dated receipts (git history, file timestamps, build screenshots) starting **Jan 1**
 - **Content Guardrail (Livestream-Safe):**
@@ -109,7 +109,7 @@
 - **Days 4–10 (Jan 4–10):** **Vertical Slice** — Boss #1 fully playable (with slow-mo parry/spectacle), 1 robot-girl enemy, 1 megastructure traversal lane, basic 3D printer upgrade.
 - **Days 11–18 (Jan 11–18):** Build Bosses #2–#3 (and #4 if ahead of schedule), wire 8-girl selection + kidnapping intro + progression balance.
 - **Days 19–23 (Jan 19–23):** Ending & yandere twist sequence, audio/music/VFX polish, low-spec performance pass, external playtesting (`Michał`, `Yomiki`, `xXGoonlord69Xx`).
-- **Days 24–26 (Jan 24–26):** Feature freeze, bug fixes, **capture & edit 60+ sec trailer** (30+ sec unedited gameplay + mask-slip ending).
+- **Days 24–26 (Jan 24–26):** Feature freeze, bug fixes, **capture & edit 60 sec or less trailer** (30+ sec unedited gameplay + mask-slip ending).
 - **Days 27–28 (Jan 27–28):** Final Windows PC build test, itch.io upload, AI & asset disclosure verification, submit before **Jan 28, 11:59 PM CT**.
 
 ---
@@ -130,3 +130,5 @@
 - **Target Unity URP + Low-Spec PC:** Optimize for **Ryzen 2700X / RTX 2070 (8 GB VRAM)** at 60 FPS on Low/Medium settings; keep Windows build ZIP lean.
 - **Track every AI tool & licensed asset:** Log every model/service/asset pack used into `AI_DISCLOSURE.md` starting Day 1.
 - **Livestream-safe content only:** Adult stylized anime aesthetics only; zero nudity or explicit material.
+
+_Rules corrected 2027-01-01 against the official jam FAQ at joinaigamejam.com._

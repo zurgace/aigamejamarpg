@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05d01e5936f15c1498851c7cf16515e6, type: 3}
+  m_Name: MovementTuning
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Data.MovementTuning
+  runSpeed: 8
+  sprintSpeed: 10.5
+  acceleration: 40
+  deceleration: 50
+  turnSpeed: 720
+  jumpHeight: 2.2
+  timeToApex: 0.38
+  gravityUp: 30
+  gravityDown: 45
+  jumpCutMultiplier: 0.5
+  coyoteTime: 0.12
+  jumpBuffer: 0.12
+  dashDistance: 5
+  dashDuration: 0.18
+  dashCooldown: 0.45
+  dashIFrameStart: 0.05
+  dashIFrameEnd: 0.22
+  airDashCharges: 1
+  wallRunMaxTime: 1.6
+  wallRunSpeed: 8.5
+  wallRunDownDrift: 1.2
+  wallRunDetectDistance: 0.7
+  wallJumpAwaySpeed: 6
+  wallJumpHeight: 2
+  wallRunMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  groundedStickForce: 4
+  fallRespawnY: -20

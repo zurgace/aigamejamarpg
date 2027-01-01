@@ -1,0 +1,50 @@
+using UnityEngine;
+
+namespace Game.Combat
+{
+    public enum TelegraphKind
+    {
+        None = 0,
+        WhiteParryable = 1,
+        RedUnparryable = 2
+    }
+
+    public enum ParryResult
+    {
+        None = 0,
+        Perfect = 1,
+        Normal = 2,
+        Guarded = 3,
+        Hit = 4,
+        Dodged = 5
+    }
+
+    public struct AttackInfo
+    {
+        public GameObject Attacker;
+        public float Damage;
+        public float PostureDamage;
+        public TelegraphKind Telegraph;
+        public Vector3 HitPoint;
+        public Vector3 HitDirection;
+        public bool CanBeParried => Telegraph != TelegraphKind.RedUnparryable;
+    }
+
+    public interface ICombatTarget
+    {
+        Transform Transform { get; }
+        bool IsAlive { get; }
+        bool IsBroken { get; }
+        bool IsInvulnerable { get; }
+        void ReceiveAttack(in AttackInfo attack);
+        void ApplyPostureDamage(float amount, GameObject source);
+        void NotifyParried(ParryResult result, GameObject defender);
+    }
+
+    public interface IDeathblowTarget
+    {
+        bool CanReceiveDeathblow { get; }
+        Transform Transform { get; }
+        void ReceiveDeathblow(GameObject attacker);
+    }
+}

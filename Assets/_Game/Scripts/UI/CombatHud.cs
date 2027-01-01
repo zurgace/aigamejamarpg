@@ -1,0 +1,91 @@
+using Game.Combat;
+using Game.Enemies;
+using Game.Player;
+using UnityEngine;
+
+namespace Game.UI
+{
+    /// <summary>
+    /// Prototype HUD drawn with IMGUI so the greybox works before uGUI/TMP wiring.
+    /// </summary>
+    public class CombatHud : MonoBehaviour
+    {
+        [SerializeField] PlayerVitals player;
+        [SerializeField] KatanaCombatController combat;
+        [SerializeField] ThirdPersonPlayerController motor;
+
+        public void Configure(PlayerVitals vitals, KatanaCombatController combatController, ThirdPersonPlayerController controller)
+        {
+            player = vitals;
+            combat = combatController;
+            motor = controller;
+        }
+
+        void Awake()
+        {
+            if (player == null)
+                player = FindAnyObjectByType<PlayerVitals>();
+            if (combat == null)
+                combat = FindAnyObjectByType<KatanaCombatController>();
+            if (motor == null)
+                motor = FindAnyObjectByType<ThirdPersonPlayerController>();
+        }
+
+        void OnGUI()
+        {
+            const int width = 280;
+            GUI.Box(new Rect(16, 16, width, 168), "Prototype");
+
+            if (player != null)
+            {
+                DrawBar(28, 44, width - 24, 16, player.Hp / Mathf.Max(1f, player.MaxHp), new Color(0.75f, 0.2f, 0.22f), $"HP {player.Hp:0}/{player.MaxHp:0}");
+                DrawBar(28, 68, width - 24, 16, player.Posture / Mathf.Max(1f, player.MaxPosture), new Color(0.85f, 0.7f, 0.2f), $"Posture {player.Posture:0}/{player.MaxPosture:0}");
+                GUI.Label(new Rect(28, 90, width - 24, 20), $"Focus {player.Focus:0}");
+                if (player.IsStaggered)
+                    GUI.Label(new Rect(28, 110, width - 24, 20), "STAGGERED");
+            }
+
+            if (motor != null)
+            {
+                string state = motor.IsWallRunning ? "Wall-run" : motor.IsDashing ? "Dash" : motor.IsGrounded ? "Ground" : "Air";
+                GUI.Label(new Rect(28, 130, width - 24, 20), $"{state}  air-dash {motor.AirDashChargesRemaining}");
+            }
+
+            if (combat != null)
+            {
+                GUI.Label(new Rect(28, 150, width - 24, 20), combat.LastCombatEvent);
+                if (combat.DeathblowPromptVisible)
+                {
+                    var style = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };
+                    GUI.Label(new Rect(Screen.width * 0.5f - 160, Screen.height * 0.72f, 320, 36), "DEATHBLOW  [E / RB]", style);
+                }
+            }
+
+            var dummy = FindAnyObjectByType<TestDummyEnemy>();
+            if (dummy != null && dummy.IsAlive)
+            {
+                float x = Screen.width - 296;
+                GUI.Box(new Rect(x, 16, 280, 92), "Test Dummy");
+                DrawBar(x + 12, 44, 256, 16, dummy.Hp / Mathf.Max(1f, dummy.MaxHp), new Color(0.75f, 0.2f, 0.22f), $"HP {dummy.Hp:0}/{dummy.MaxHp:0}");
+                DrawBar(x + 12, 68, 256, 16, dummy.Posture / Mathf.Max(1f, dummy.MaxPosture), new Color(0.85f, 0.7f, 0.2f), $"Posture {dummy.Posture:0}/{dummy.MaxPosture:0}");
+                if (dummy.CurrentTelegraph == TelegraphKind.WhiteParryable)
+                    GUI.Label(new Rect(Screen.width * 0.5f - 120, 80, 240, 28), "WHITE  —  PARRY");
+                else if (dummy.CurrentTelegraph == TelegraphKind.RedUnparryable)
+                    GUI.Label(new Rect(Screen.width * 0.5f - 120, 80, 240, 28), "RED  —  DODGE / JUMP");
+            }
+
+            GUI.Label(new Rect(16, Screen.height - 72, 720, 56),
+                "WASD move  Mouse/RS look  Space jump  Shift dash  Ctrl sprint\nLMB light  RMB heavy  Q/LB parry  E/RB deathblow  MMB/R3 lock-on");
+        }
+
+        static void DrawBar(float x, float y, float w, float h, float fill, Color color, string label)
+        {
+            GUI.Box(new Rect(x, y, w, h), GUIContent.none);
+            Color old = GUI.color;
+            GUI.color = color;
+            GUI.DrawTexture(new Rect(x + 1, y + 1, (w - 2) * Mathf.Clamp01(fill), h - 2), Texture2D.whiteTexture);
+            GUI.color = old;
+            GUI.Label(new Rect(x + 4, y - 1, w, h + 2), label);
+        }
+    }
+}

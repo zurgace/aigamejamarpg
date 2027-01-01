@@ -1,6 +1,6 @@
 # Player controller tuning targets — Unity URP
 
-> **Source of truth:** [docs/GDD.md](../GDD.md) v0.5. Values marked **GDD** are reused exactly. Every value or behavior marked **proposed** is an addition for this spec. **Derived** values are calculated from those rules. Frames are conversions at 60 FPS (1 frame = 16.667 ms); store seconds and do not round stored values. Times are scaled gameplay time unless marked **real time**. Base character unless a row says otherwise.
+> **Source of truth:** [GDD.md](../GDD.md) v0.5. Values marked **GDD** are reused exactly. Every value or behavior marked **proposed** is an addition for this spec. **Derived** values are calculated from those rules. Frames are conversions at 60 FPS (1 frame = 16.667 ms); store seconds and do not round stored values. Times are scaled gameplay time unless marked **real time**. Base character unless a row says otherwise.
 
 ## 1. Ground movement
 
@@ -45,7 +45,7 @@
 | Ceiling hit | Set positive vertical velocity to 0 | proposed |
 | Landing | No landing recovery lock; buffered jump or movement starts immediately | proposed |
 
-MVP is single jump + air dash. Double jump, wall-run and grind rails are target tier (GDD §12). MVP main routes must be traversable without target-tier moves (**proposed** level rule).
+MVP is single jump + air dash, plus basic wall-run from the T0 tutorial (GDD v0.5.7). Double jump and grind rails are target tier (GDD §12). MVP main routes must be traversable without target-tier moves (**proposed** level rule).
 
 ## 3. Dash / dodge
 

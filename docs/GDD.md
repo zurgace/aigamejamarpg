@@ -1,13 +1,21 @@
-# [TITLE] — Game Design Document v0.5.6 (revised draft)
+# [TITLE] — Game Design Document v0.5.7 (revised draft)
 
 > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
 
+## Changelog v0.5.7 (Jan 1, 2027)
+
+- **Opening flow:** Title → Pairing Lounge (pick 1 of 8) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway (§6.2, §10.1, §11). T0 is the new tutorial lane; K1 keeps its existing meaning as the printer room. Added the Unity hand-off from commit 4f55c04 (§6.2.3).
+- **Pairing Lounge:** adopted the World blockout's 24 m lounge, portrait and character marks, cameras and katana rack; defined the drone's exit through a floor hatch and the hero's smash cut into T0 (§6.2.1). The optional walk out of the lounge was not adopted. The kidnapping is 26 s in Target and 22 s in MVP.
+- **Pacing:** intro segment is 3 + 3 + 1 = 7 min. First-run Target total is 54.5 min; MVP is about 47 min (§11).
+- **Printer room:** 4 m K1 entry, 2 m interaction radius, UI camera with an overlay, and a one-time 30-scrap starter cache in the home base only (§10.1, §10.3). The tutorial now uses one training Striker with no scrap drop (§9.2).
+- **Gameplay-length risk:** added the Path to 15 minutes (§11.1). Basic wall-run is available from the tutorial in every build (§12).
+
 ## Changelog v0.5.6 (Jan 1, 2027)
 
-- **New boss fight specs:** `docs/design/boss-sector2-rhea.md` (Sector 2 Brawler, Rhea primary, Noa reuse) and `docs/design/boss-sector3-astra.md` (Sector 3 Conductor and Titan module, Astra primary, Iris and Vela reuse). Both follow the Boss #1 spec's structure, and their new values are marked proposed.
+- **New boss fight specs:** `boss-sector2-rhea.md` (Sector 2 Brawler, Rhea primary, Noa reuse) and `boss-sector3-astra.md` (Sector 3 Conductor and Titan module, Astra primary, Iris and Vela reuse). Both follow the Boss #1 spec's structure, and their new values are marked proposed.
 - **Per-boss music timing (proposed):** Sector 2 at 160 BPM (bar 1.5 s): first intro 4 bars (6 s), retry 2 bars (3 s), deathblow plus transition 2 bars (3 s). Sector 3 at 150 BPM (bar 1.6 s): first intro 4 bars (6.4 s), retry 2 bars (3.2 s), each growth transition **4 bars (6.4 s)** from the deathblow start. The longer transition gives the scale change time and overrides the Boss #1 default for this boss only. Audio hasn't set either tempo yet.
 - **Brawler lock-on:** `lockOnReleaseDistance` is 30 m, so lock-on never drops inside the 28 m arena (§8).
 - **Giant stomp (proposed):** a red Phase 2–3 Titan move, added in the Astra spec. It's listed here so §8.3 and the spec agree.
@@ -46,7 +54,7 @@
 ## Changelog v0.5 (Jan 1, 2027)
 
 - **1. Deathblow timing:** the cut, segment removal, hit-stop, camera shake and audio sting now fire from `OnDeathblowImpact` at 0.40 s; both fighters remain locked until the 0.90 s animation ends (§4.1, §4.3, §4.5).
-- **2. Approach dash:** the player's deathblow approach dash is 0.12 s, owned by `docs/design/player-controller-tuning.md` (§4.3).
+- **2. Approach dash:** the player's deathblow approach dash is 0.12 s, owned by `player-controller-tuning.md` (§4.3).
 - **3. Parry event authority:** the player-side `ParryResolver` and its single `OnParryResolved` event are the only source for contact results, audio and VFX (§4.2, §13).
 - **4. Music sync:** Boss #1 intro and phase transition are aligned to 180 BPM music: first intro 5.33 s (4 bars), retry intro 2.67 s (2 bars), and deathblow plus phase transition 2.67 s (2 bars, trimmed from 2.9 s) (§8, §8.1).
 - **5. Sector 1 enemies:** added the art-name mapping, the Striker's delayed white cut and red low sweep, and the second S3 Lancer's cloaking from the encounters spec (§9).
@@ -70,10 +78,10 @@
 | Boss count | **3 sector bosses + 1 shared final boss** per run (target). MVP ships 2 sector bosses + final. Stretch adds a 4th sector slot. |
 | 8-girl problem | **Modular boss framework.** Three fighting-style archetypes are shared by all eight girls, each of whom has her own appearance, weapon, palette and banter. Each run randomly draws one boss per sector from the seven girls who were not picked, using a saved seed. Estimated boss and main-cast cost: 25 person-days (MVP 18). The shared final boss is the rivals' war engine. |
 | Giant-punch spectacle | **Owned by the Sector 3 slot (Crown Spire).** Whoever guards Sector 3 draws power from the spire's Titan Core, grows and throws the slow-mo giant punch. It happens for every pick, and the final boss repeats it. The core sits in her right gauntlet/bracer. |
-| Campaign direction | **Continuous descent:** Pairing Lounge → Skybridge Causeway → Foundry Stacks (Target only) → inverted Crown Spire → the Bottom (Cradle Chamber). See §6.2. |
+| Campaign direction | **Continuous descent:** Pairing Lounge → T0 tutorial lane → home-base printer room → Skybridge Causeway → Foundry Stacks (Target only) → inverted Crown Spire → the Bottom (Cradle Chamber). See §6.2. |
 | Boss death | **Deathblow only.** A boss reaching 0 HP is forced into a posture break with a deathblow prompt that does not expire. |
 | Powerhouse boss | Rebuilt as an original **industrial forge-brawler** archetype. No resemblance to any real person or existing character, and no borrowed quotes. |
-| Pacing | **~53.5 min** first-run target (range 45–60). Fast, skilled run ≈ 35 min, still above the 30-min floor. |
+| Pacing | **~54.5 min** first-run target (range 45–60). Fast, skilled run ≈ 35 min, still above the 30-min floor. |
 | Progression | Scrap + boss-gear blueprints at the 3D printer only. No "pick 1 of 3" level-ups. |
 | Content | All characters clearly adult, fully clothed, stylized non-gory violence (sparks, parts, shutdown), stream-safe. |
 
@@ -205,7 +213,7 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 - If segments remain: play a short phase transition (§8.1), reset posture to 0, fill the next segment's HP, and give the boss 1.0 s of armor after the transition.
 - If it was the **final segment**: the boss shuts down. **No boss, including the final boss, can die any other way.** Direct damage, reflected projectiles, Focus moves, hazards and falls only reduce HP and never kill a boss.
 - During a forced break, summoned adds stop attacking until the deathblow resolves. On the final deathblow they shut down too.
-- **Prompt and range:** normal deathblows require the player to be within 2.2 m (in Titan Phases 2–3, measured to the gauntlet core; §8.3). For a forced break, pressing Deathblow within 6.0 m dashes the hero to the boss in **0.12 s**, reading `deathblowApproachTime` from [`docs/design/player-controller-tuning.md`](design/player-controller-tuning.md) §7.4, which owns player movement values; beyond that, an on-screen marker points to her. Only a fresh Deathblow press triggers it.
+- **Prompt and range:** normal deathblows require the player to be within 2.2 m (in Titan Phases 2–3, measured to the gauntlet core; §8.3). For a forced break, pressing Deathblow within 6.0 m dashes the hero to the boss in **0.12 s**, reading `deathblowApproachTime` from [`player-controller-tuning.md`](design/player-controller-tuning.md) §7.4, which owns player movement values; beyond that, an on-screen marker points to her. Only a fresh Deathblow press triggers it.
 - Every deathblow is stylized: a flash, a cut through armor or a core lock, sparks and a shutdown. No gore.
 
 **Robots:** squad robots can be shut down either by HP reaching 0 or by a deathblow while broken. The deathblow-only rule applies to bosses only.
@@ -258,7 +266,7 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 | `forced_deathblow_range` | 6.0 m (hero dashes to boss) |
 | `deathblow_duration` | 0.9 s |
 | `deathblow_impact_time` | 0.40 s (frame 24), via `OnDeathblowImpact` |
-| `deathblowApproachTime` | 0.12 s, within the 0.90 s deathblow; owned by `docs/design/player-controller-tuning.md` |
+| `deathblowApproachTime` | 0.12 s, within the 0.90 s deathblow; owned by `player-controller-tuning.md` |
 | `boss_intro_first` | Boss #1: 5.33 s (4 bars, exactly 16/3 s); nameplate at 2.67 s |
 | `boss_intro_retry` | Boss #1: 2.67 s (2 bars, exactly 8/3 s); skippable after 0.5 s |
 | `boss_deathblow_and_phase_transition` | Boss #1: 2.67 s total (2 bars, exactly 8/3 s) from the start of a non-final deathblow to the next phase |
@@ -411,15 +419,93 @@ Names are placeholders for Peter and Elf to replace. G5–G8 fill the remaining 
 
 ### 6.2 Beats
 
-1. **Setup (0:00–0:02).** Title → quick hero setup (hair color, optional name). The hero arrives at the "Pairing Lounge" atop the megastructure.
-2. **Pick 1 of 8 (0:02–0:04).** Eight portraits on a circular display. Hovering shows her name, fighting style and a one-line intro. Confirming plays a short sweet scene: she smiles and says something warm. The run's bosses are randomly drawn and locked in at confirmation.
-3. **Kidnapping (0:04–0:05).** The other seven surround the chosen girl. The **bosses drawn for this run** (three in the target build, two in MVP) step forward one at a time, in sector order, say their kidnapping line, and claim their sector with a shared sector-title card. The **remaining rivals** (four, or five in MVP) close the capture drone around the chosen girl and take her to the bottom. The first of them, in roster order, says the shared operator line: "We'll take {chosen} down to the cradle. The rest of you, hold your sectors." The hero's katana drops from a wall rack. Smash cut.
-4. **Descent.** The hero goes steadily downward: **Pairing Lounge (top) → Sector 1, Skybridge Causeway → Sector 2, Foundry Stacks (Target only) → Sector 3, inverted Crown Spire → the Bottom (final approach and Cradle Chamber)**. The MVP skips Sector 2. Each sector is guarded by the rival drawn for it this run. She speaks through sector loudspeakers and during her boss intro (**boss banter**), always naming or referring to the chosen girl. Between sectors, one operator may send a single comm line; the game picks operators by cycling through the saved operator list.
+**Opening flow (v0.5.7):** Title → Pairing Lounge (pick 1 of 8) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway. The tutorial lane and home-base printer room are cheap greybox content that teach the core verbs and add real play time (§11.1). The World blockout labels the lounge lift "home base / tutorial" and does not fix the order between them, so this flow uses the tutorial first. Both new areas sit below the lounge and above Sector 1.
+
+**Naming:** **K1** remains the reusable **printer-room** ID from `sector1-greybox-spec.md` §4.7 and the World blockout. The tutorial lane is **T0**, so existing K1 references keep their meaning.
+
+1. **Setup.** Title → quick hero setup (hair color, optional name). The hero arrives at the "Pairing Lounge" atop the megastructure in a **4 s** arrival shot.
+2. **Pick 1 of 8 (player-paced).** Eight portraits on a circular display. Hovering shows her name, fighting style and a one-line intro. Confirming plays a **5 s** short sweet scene: she smiles and says something warm. The run's bosses are randomly drawn and locked in at confirmation.
+3. **Kidnapping (26 s Target, 22 s MVP).** The other seven surround the chosen girl. The **bosses drawn for this run** (three in the target build, two in MVP) step forward one at a time, in sector order, say their kidnapping line, and claim their sector with a shared sector-title card. The **remaining rivals** (four, or five in MVP) close the capture drone around the chosen girl and take her to the bottom. The first of them, in roster order, says the shared operator line: "We'll take {chosen} down to the cradle. The rest of you, hold your sectors." The drone carries her down through the floor hatch. The hero's katana drops from a wall rack. Smash cut.
+   - **T0 tutorial lane → home-base printer room.** The hero arrives in T0 already holding the katana, completes the tutorial (§6.2.2), then makes the first print in the home-base printer room (§10.3) and takes its downward lift to Sector 1.
+4. **Descent.** The hero goes steadily downward: **Pairing Lounge (top) → T0 tutorial lane → home-base printer room → Sector 1, Skybridge Causeway → Sector 2, Foundry Stacks (Target only) → Sector 3, inverted Crown Spire → the Bottom (final approach and Cradle Chamber)**. The MVP skips Sector 2. Each sector is guarded by the rival drawn for it this run. She speaks through sector loudspeakers and during her boss intro (**boss banter**), always naming or referring to the chosen girl. Between sectors, one operator may send a single comm line; the game picks operators by cycling through the saved operator list.
 5. **Foreshadowing (subtle).** Between sectors, short comm messages from the kidnapped girl: sweet, but with one odd phrase each time ("I'm keeping track of how long you've been gone." / "Don't talk to them too much."). Optional: one sour note in the music-box motif.
 6. **Final confrontation.** The rivals who were not drawn as sector bosses this run, four in the target build, operate their shared war engine at the bottom. After the final deathblow, the chosen girl is freed.
 7. **Reunion.** She runs to the hero, gentle smile, warm line: "You came all the way down for me."
 8. **Mask slip (ending).** Lights shift to red. Close-up: her smile changes to a calm, possessive one. Line (subtitle): "Now nobody else gets to choose. Not them. Not you." A soft ceramic-crack sound, the motif returns distorted, cut to black. Title card, credits.
    - Stream-safe: no violence shown, no gore, no explicit content. The threat is implied by expression, lighting and words.
+
+#### 6.2.1 Pairing Lounge layout, cameras and cutscene timing (v0.5.7)
+
+Adopted from the World Artist's `key-locations/blockout/MODELER_NOTES_blockouts.md` (2027-01-01). Additions are marked **(proposed)**. Local origin is the centre of the main floor; Y = 0 is the walkable top. Unity axes: +X right, +Y up, +Z forward. Angles start at +Z and increase toward +X: X = r sin(angle), Z = r cos(angle).
+
+- **Room:** circular floor **24 m** in diameter, 0.5 m thick, with a flush **12 m** black-hex display inlay and a **10 m** ceiling. Walls are 0.5 m thick. Architectural sizes follow the 2 m module. Portraits and character marks use polar placement, and cameras keep their framing positions; these, and small props, are exceptions to the grid.
+- **Hero and portraits:** hero starts at **H (0, 0, −8)**, facing +Z. Eight portrait frames P1–P8, each 1 × 0.2 × 2.4 m and standing on the floor, form a circle of radius **5 m** at 0°, 45°, 90°, 135°, 180°, 225°, 270° and 315°, facing inward. Shrink or fade out the portrait display when the kidnapping begins. P5 (0, 0, −5) and the hero lie on C1's centre line; during the sweet scene, fade both out for C1 only **(proposed)**.
+- **Kidnapping marks:** chosen girl G at **(0, 0, 0)**, facing −Z. Seven rivals surround her at radius **3.6 m**, angles **180° + (i + 0.5) × 360° / 7**, i = 0–6, facing inward. R1–R2 are bosses and R3–R7 operators in MVP; R1–R3 are bosses and R4–R7 operators in Target. Each boss steps inward to radius **2.25 m** to speak.
+- **Katana:** rack 2 × 0.25 × 1.5 m built into the +X wall, centred at **(11.875, 1.5, 0)**. The katana drops to **(10, 0, 0)**.
+
+Unity cameras use vertical FOV by default; the vertical values below are converted for 16:9.
+
+| Camera | Use | Position | Look at | Horizontal FOV | Vertical FOV (16:9) |
+|---|---|---|---|---:|---:|
+| **C1** | Arrival, pick screen and sweet scene | (0, 1.8, −11.2) | (0, 1.3, 0) | 70° | 43.0° |
+| **C2** | Kidnapping wide shot, capture and drone exit | (−7.5, 4, −6.5) | (0, 1, 0) | 60° | 36.0° |
+| **C3** | Katana drop | (6.5, 2, 5) | (11.8, 1.2, 0) | 50° | 29.4° |
+
+The pick screen stays on C1. A screen overlay with eight selectable portrait buttons shows names, fighting styles and intros, so every girl is readable even when her 3D frame is seen edge-on or from behind **(proposed)**. Use purple `#8E5BD8` for the selected-frame interaction cue.
+
+- **Drone exit (proposed):** the capture drone starts on the **6 m** docking ring at Y = 6 m and descends to the centre, closing to radius **1.2 m** and covering Y = 0–2.2 m. The bosses step back to radius 3.6 m. A **4 m** diameter hatch at the centre of the display opens, and the drone carries her straight down from **(0, 0, 0)** to **(0, −4, 0)**; then the hatch closes. This follows the operator line and keeps the descent direction. The drone encloses her in a light field without striking her. It has no gameplay collision.
+- **Hero exit (proposed):** at the end of C3, smash cut directly to the hero standing at the start of T0, holding the katana. The pickup happens between shots. The lounge is a cutscene set: the player does not walk through it. Do not build the blockout's optional walking route (4 m exit at (0, 0, 12), descending bridge, lower landing and lift).
+- **Content:** all characters are clearly adult and fully clothed. The capture is non-gory and livestream-safe, with no injury shown.
+
+**Cutscene timing (proposed).** The previous §6.2 labels ran from 0:00 to 0:05 in m:ss notation without saying what clock they used. Five seconds cannot contain the pick or the kidnapping dialogue. Those labels are replaced by the cutscene times below. §11 measures the whole first-run segment in minutes, including the time the player spends choosing.
+
+| Shot | Camera | Target time | MVP time |
+|---|---|---:|---:|
+| Arrival | C1 | 0–4 s (4 s) | same |
+| Pick 1 of 8 | C1 | Player-paced, budget 100 s | same |
+| Sweet scene after confirmation | C1 | 5 s | same |
+| Kidnapping: seven surround her | C2 | 0–3 s | 0–3 s |
+| Bosses speak, 4 s each; sector card overlaps each line | C2 | 3–15 s (3 bosses) | 3–11 s (2 bosses) |
+| Operator line; drone descends and closes | C2 | 15–20 s | 11–16 s |
+| Drone exits through the floor | C2 | 20–23 s | 16–19 s |
+| Katana drops; smash cut to T0 | C3 | 23–26 s | 19–22 s |
+
+Kidnapping times restart after the sweet scene. Total scripted opening, arrival + sweet scene + kidnapping: **4 + 5 + 26 = 35 s** in Target and **4 + 5 + 22 = 31 s** in MVP. Cutscenes are skippable **(proposed)**; skipping still equips the katana, keeps the locked lineup and loads T0.
+
+**Intro segment:** the first-run intro segment covers the lounge pick, kidnapping, T0 and the home-base printer room, plus title and hero setup.
+- Pairing Lounge intro: **3 min** (180 s) = title and hero setup 40 s + arrival 4 s + pick 100 s + sweet scene 5 s + kidnapping 26 s + transitions and allowance 5 s.
+- T0 tutorial lane: **3 min**.
+- Home-base printer room: **1 min**.
+- **Total intro segment: 7 min.** MVP's 4 s shorter kidnapping does not change the rounded estimate.
+
+#### 6.2.2 T0 tutorial lane (proposed)
+
+An **80 m** greybox lane on the 2 m module. Local origin is the entrance centre; all decks are level in this scene. Spawn at **(0, 0, 2)**, facing +Z, with the katana equipped.
+
+| Z (m) | Element | Lesson | Time |
+|---|---|---|---:|
+| 0–12 | 8 × 12 m start deck | Run and move the camera | |
+| 12–16 | 4 m gap | Jump | |
+| 16–24 | 8 × 8 m deck | Run-up | |
+| 24–32 | 8 m gap | Jump + air dash | 45 s for Z 0–32 |
+| 32–48 | 16 × 16 m combat deck | One training Striker at (0, 0, 42) | 90 s |
+| 48–60 | 8 × 12 m run-up deck | Wall-run prompt | |
+| 60–72 | 12 m gap, runnable wall along the +X side | One wall-run: 2 m entry jump + 10 m wall-run | |
+| 72–80 | 8 × 8 m landing deck, **4 m** wide exit at (0, 0, 80) | Walk into the exit to load the home-base printer room | 45 s for Z 48–80 |
+
+- **Training Striker:** reuse R-1, which avoids building the stretch R-5 Drone. It first repeats its basic white `#FFFFFF` slash until the player parries once. Then it repeats the red `#E0402F` low sweep (§9.1) until the player dodges once; the tutorial is the only exception to that move's "S2 onward" rule. During these two lessons it loses no HP or posture. Afterward it fights normally, and the player finishes it with a posture break and deathblow. Prompts: "White: parry" and "Red: dodge".
+- The training Striker drops no scrap; the first print is funded by the home-base cache (§10.1).
+- Checkpoint at the start and at **(0, 0, 34)** before combat. Use normal fall recovery.
+- Basic wall-run is enabled here in every build, including MVP and the 15-minute route. Later MVP sectors may keep their existing stepping-platform fallbacks.
+
+#### 6.2.3 Unity hand-off for the opening
+
+Unity at `4f55c04` goes **Title → Opening (pick card → kidnapping card) → Greybox_Arena (Sector 1, Lian)**. It skips T0 and the home-base printer room. Add **(new scene names proposed)**:
+1. Keep `Title` → `Opening`. Turn `Opening` into the 3D Pairing Lounge with C1 and the pick overlay, then the skippable kidnapping Timeline using C2 and C3 and binding the saved lineup.
+2. Add `Assets/_Game/Scenes/Tutorial.unity` (T0) and `Assets/_Game/Scenes/HomeBase_Printer.unity` (home-base instance of K1), and enable both in Build Settings.
+3. Change the end of the kidnapping, including skip, to load `Tutorial` instead of `Greybox_Arena`. Wire T0's exit → `HomeBase_Printer`, and the home-base lift → `Greybox_Arena`, spawning at Sector 1 **CP0 (0, 0, 2)** facing +Z on Skybridge Causeway. Start the hero with the katana equipped.
+4. Carry the chosen girl, locked lineup, scrap, upgrades, HP, collected-cache flag and first-print flag across scenes in persistent run state. Set checkpoints at T0 and at the home base; never reroll the lineup or grant the cache twice.
+5. Build the full Sector 1 route so the entry is actually the start of Skybridge Causeway. Keep direct opening of `Greybox_Arena` for development tests only; the normal run must not bypass T0 or the printer.
 
 ### 6.3 Boss banter (sample lines, original)
 
@@ -461,7 +547,7 @@ Each girl has **four personal lines**, used whenever she is one of the drawn bos
 
 - **Skybridge Causeway → Foundry Stacks:** after the Sector 1 boss and post-boss printer, the hero takes a downward drop shaft to the Foundry Stacks.
 - **Entering the Crown Spire:** the Crown Spire hangs downward from the underside of the megastructure. Its **base is its top**, where it attaches to that underside. From the previous sector's post-boss printer (**Foundry Stacks** in the Target build, **Skybridge Causeway** in the MVP), the hero rides a downward transfer lift through the megastructure's lower hull. It stops at the **Crown Anchor**, a deck inside the attachment point. The hero walks horizontally through the Anchor's 6 m × 6 m gate onto the first outer deck of the spire.
-- **Descending the Crown Spire:** three tiers spiral around the hanging spire, each descending **16 m**, for **48 m** in total. Use downward CR2 lifts (8 m in 2.0 s, the same lift running in reverse), descending 4 m lanes and jumps down to lower platforms. The MVP route needs only jumps, air dashes and lifts; wall-runs are Target tier. Keep gravity normal and keep every walkable deck, printer and character upright. Only the outer silhouette tapers downward: rebuild or reorient the decorative shaft and outer spires, and place the tower segments from wide at the Anchor to narrow at the tip. Reuse the CR1–CR4 pieces rather than rotating whole rooms upside down. No extra traversal time is needed; §11 keeps 2.5 min.
+- **Descending the Crown Spire:** three tiers spiral around the hanging spire, each descending **16 m**, for **48 m** in total. Use downward CR2 lifts (8 m in 2.0 s, the same lift running in reverse), descending 4 m lanes and jumps down to lower platforms. The Crown Spire MVP route needs only jumps, air dashes and lifts; requiring wall-runs in later sectors is Target tier. Keep gravity normal and keep every walkable deck, printer and character upright. Only the outer silhouette tapers downward: rebuild or reorient the decorative shaft and outer spires, and place the tower segments from wide at the Anchor to narrow at the tip. Reuse the CR1–CR4 pieces rather than rotating whole rooms upside down. No extra traversal time is needed; §11 keeps 2.5 min.
 - **The tip:** the Titan arena is the 48 m platform at the lowest tip of the spire, after the pre-boss printer and boss gate (§8.3). Keep the arena open above it for at least 30 m; the underside of the megastructure is visible far above.
 - **Exiting to the Bottom:** after the Titan's final deathblow, shrink and defeat banter, the player collects the boss gear and leaves through the exit arch onto a short bridge attached to the tip. This bridge reaches the **post-boss printer** platform for final upgrades (§11, segment 14). Beyond the printer is an **8 m × 8 m** controlled drop shaft with a cyan edge. The hero steps in and drops straight down; a fade covers the scene load, and the braking field lands the hero without damage at the start of **the Bottom's final approach** (§11, segment 15). After the final approach, the hero enters the **Cradle Chamber** through its 180° vestibule and doorway (§8.4). This drop never triggers fall damage.
 - **Art update:** World's concept images and skybox prompts show an upright Crown Spire, and the skybox prompts place Sector 1 lowest and Sector 3 highest. Only concept images and proposed modular pieces exist, so the change is cheap. For final backdrops, show the hanging spire and make each later sector visibly deeper than the one before it.
@@ -490,7 +576,7 @@ Build **three fighting-style archetypes** and **eight distinct character present
 
 ### 7.2 Selection rule: random each run, seeded
 
-> **Open decision (v0.5.6):** Peter is considering fixed boss assignments instead of this random draw. This rule stands until Peter and Elf decide. See §12 of `docs/design/boss-sector3-astra.md` and §1.2 of `docs/design/boss-sector2-rhea.md` for what would change.
+> **Open decision (v0.5.6):** Peter is considering fixed boss assignments instead of this random draw. This rule stands until Peter and Elf decide. See §12 of `boss-sector3-astra.md` and §1.2 of `boss-sector2-rhea.md` for what would change.
 
 Roll the whole lineup **once per run**, when the player confirms the chosen girl, before the kidnapping starts. Every new run rolls again, including "play again" after the ending.
 
@@ -660,7 +746,7 @@ Target asset count: **1 shared humanoid rig, 3 archetype Animator Controllers, 8
 
 ### 7.4 Kidnapping, final fight and ending
 
-- **Kidnapping:** one Timeline sequence with binding slots for the chosen girl, the active sector bosses and the operators. At runtime, read the saved lineup and bind each slot from `GirlData`. The drawn bosses speak their kidnapping lines in sector order, followed by a title card naming that sector. The operators activate the capture drone.
+- **Kidnapping:** timing, cameras and the drone's downward exit are in §6.2.1. One Timeline sequence with binding slots for the chosen girl, the active sector bosses and the operators. At runtime, read the saved lineup and bind each slot from `GirlData`. The drawn bosses speak their kidnapping lines in sector order, followed by a title card naming that sector. The operators activate the capture drone.
 - **MVP kidnapping:** the same Timeline builder uses two boss slots and five operator slots. Build the operator holograms and positions from the list length rather than from fixed character tracks; provide five operator marker positions and show only the ones needed.
 - **Final fight:** always the **Heptarch Engine**, a large war machine built by the rivals. Its mechanics are identical for every pick and lineup.
 - **Final-boss portraits and holograms:** a `FinalOperatorPanel` reads `RunLineup.operatorIds`, looks up each `GirlData`, and spawns one portrait in a horizontal UI layout and one hologram at the arena's operator markers. Tint the engine's accent lights with those girls' colors; this is cosmetic only. Highlight the current speaker's portrait while her subtitle is shown.
@@ -981,7 +1067,7 @@ Refill drops: ~25% chance of HP refill (+30 HP) or Focus refill (+30) from any r
 
 | Sector | Squads | Compositions |
 |---|---|---|
-| Tutorial lane | 1 | 2× Striker |
+| T0 tutorial lane | 1 | 1× training Striker; white parry lesson, then red dodge lesson (§6.2.2); no scrap drop **(proposed)** |
 | Sector 1 | 2–3 | 3× Striker; 2× Striker + 1× Gunner; 2× Lancer + 1× Striker |
 | Sector 2 | 3 | 2× Lancer + 1× Gunner; 1× Bulwark + 2× Striker; 2× Gunner + 2× Striker |
 | Sector 3 | 3 | 1× Bulwark + 2× Lancer; 1× Captain + 3× Striker; 2× Gunner + 1× Bulwark + 1× Striker (Drone replaces Striker if built) |
@@ -1000,10 +1086,14 @@ Rules: at most 2 robots attack at once (attack tokens); others circle. Off-scree
 | Striker / Lancer / Gunner / Bulwark / Drone / Captain | 8 / 10 / 10 / 15 / 6 / 30 |
 | Optional traversal cache | 25–40 |
 | Sector 1 / Sector 2 / Sector 3 boss / Final | 80 / 100 / 120 / — |
-| Expected total by end of Sector 3 | ~450–550 |
+| Home-base starter cache (one time, proposed) | 30 |
+| Expected total by end of Sector 3 | ~464–564 |
 
 - Scrap is kept on death.
-- Printers: home base after the intro, and one checkpoint before each boss gate (and after each boss).
+- **Opening flow:** Title → Pairing Lounge (pick 1 of 8) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway. The home-base printer is used after T0 and before Sector 1.
+- **Home-base starter cache (proposed):** one gold cache at local **(−4, 0, 3)** in the home-base printer room only, with **30 scrap**. It is collected automatically within 1 m **(proposed)** and does not reset on death or scene load. The player chooses one 30-scrap first upgrade: Tempered Edge, Posture Breaker or Reinforced Plating. The T0 training Striker drops no scrap.
+- **Economy effect:** previously the two tutorial Strikers dropped 16 scrap. The new starter scrap is 30, a net **+14**, so the expected total by the end of Sector 3 changes from ~450–550 to **~464–564**. Sector 1's own totals stay **78** main-path scrap, **65** detour scrap and **80** from its boss. The home-base exit requires the first print, which spends the starter 30, so 78 Sector 1 main-path scrap is available at the end of Sector 1 traversal; add detour scrap (up to 65) and, in MVP, S4's 26.
+- Printers: the home base after T0 and before Sector 1, and one checkpoint before each boss gate (and after each boss). No other printer room has a scrap cache.
 
 ### 10.2 Boss-gear blueprints
 
@@ -1016,6 +1106,14 @@ Each boss drops **gear**, which unlocks a blueprint. Printing it costs scrap. Bo
 - Right: upgrade name, description, cost, current level, "Print" button.
 - Printing: 2 s printer animation (optional skip), whir SFX, stat change shown.
 - Controller and keyboard navigable. Show scrap total top-right.
+
+**Printer room and interaction (v0.5.7):** reuse the K1 printer-room blockout for the home base and every later printer. Local origin is the centre of the K1 entrance at floor level. K1 is **14 × 16 m** (X −7 to 7, Z 0–16), with an **8 m** ceiling. Opening flow: Title → Pairing Lounge (pick 1 of 8) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway.
+- **K1 entry:** **4 m wide**, centred at (0, 0, 0), on the 2 m module. Height **4 m (proposed)**. K1 exit is **6 × 6 m** at (0, 0, 16). CP1 trigger spans Z = 2; respawn (0, 0, 4).
+- **Home-base exit:** replace K2 and the boss gate with a **6 × 6 m** downward transfer lift at Z = 16–22 **(proposed)**. It opens after the first print **(proposed)**, and fades to Sector 1 CP0. Leave the pre-boss K1 rooms connected to K2 and their boss gates.
+- **Printer:** 4 × 4 m footprint (X −6 to −2, Z 6–10), 6 m tall, centre (−4, 0, 8), facing +X. Interaction point U = **(−1, 0, 8)**, facing −X; set `Printer.interactionPoint` to U.
+- **Interaction radius:** **2 m**, horizontal distance from U, excluding the area inside the printer collider. Show a purple prompt and open with E / RB. Lock player movement and combat while the UI is open.
+- **Printer UI camera:** at **(3, 2, 11)**, aimed at **(−2.2, 1.4, 8)**, **55° horizontal FOV** (32.6° vertical at 16:9). Blend in over 0.4 s. The three-column printer UI is a translucent screen overlay on top of this view **(proposed)**, leaving the hero and printer visible around its panels. On closing, blend 0.4 s back to the gameplay camera 4.5 m behind the player.
+- **Scrap cache:** only the home-base instance has the one-time **30-scrap** starter cache at (−4, 0, 3); see §10.1. Keep X = 1 to 7 free of fixed props.
 
 ### 10.4 Upgrade list
 
@@ -1037,13 +1135,16 @@ Each boss drops **gear**, which unlocks a blueprint. Printing it costs scrap. Bo
 
 ## 11. Pacing: 45–60 min target
 
+**Opening flow:** Title → Pairing Lounge (pick 1 of 8) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway. Segments 1, 2 and 2a are the **intro segment, 7 min** in total (§6.2.1).
+
 First-run estimates include learning, deaths and retries. **Every pick and every random lineup uses the same timeline**: bosses in a given sector share health, phases and rewards, so changing the lineup does not change the expected length. Boss banter (intro, phase change, defeat) plays during combat or scripted moments and needs no extra dialogue time.
 
 | # | Segment | Content | Minutes |
 |---|---|---|---|
-| 1 | Intro | Title, hero setup, pick 1 of 8, sweet scene, kidnapping by the other seven | 4 |
-| 2 | Tutorial lane | Movement prompts, 1 tutorial squad (parry, posture, deathblow), first printer | 2 |
-| 3 | Sector 1 traversal | Skybridge lane, new wall-run, 1 optional cache | 2.5 |
+| 1 | Pairing Lounge intro | Title, hero setup, arrival (4 s), pick 1 of 8, sweet scene (5 s), kidnapping by the other seven (26 s Target / 22 s MVP) | 3 |
+| 2 | T0 tutorial lane | Run, jump, air dash, 1 training Striker (white parry, red dodge, posture, deathblow), one wall-run | 3 |
+| 2a | Home-base printer room | Collect 30 starter scrap, first print, lift down to Sector 1 | 1 |
+| 3 | Sector 1 traversal | Skybridge lane, wall-run practice, 1 optional cache | 2.5 |
 | 4 | Sector 1 squads | 2–3 squads | 2.5 |
 | 5 | Sector 1 boss | Drawn Duelist (Lian, Kaede or Mireille) | 5.5 |
 | 6 | Printer + story beat | Print Sector 1 gear, comm message from chosen girl | 1 |
@@ -1058,13 +1159,37 @@ First-run estimates include learning, deaths and retries. **Every pick and every
 | 15 | Final approach | The Bottom: 2 elite squads, traversal to the Cradle Chamber | 2.5 |
 | 16 | Final boss | Heptarch Engine | 6 |
 | 17 | Ending | Reunion with chosen girl, mask slip, credits | 2.5 |
-| | **Total** | | **53.5** |
+| | **Total** | | **54.5** |
 
 Target range after playtest tuning: **48–56 min**. If early playtests run long, shorten squads and printer stops first; never cut the ending. Tune boss HP per sector, not per girl, so all eight routes stay within the same range.
 
-**30-min floor check:** a skilled player with few deaths: intro 3, tutorial 2, traversal ~6 total, squads ~6 total, bosses ~12 total, printers/story 3, ending 2.5 ≈ **34–35 min**. If playtests fall under 30, add the stretch Sector 4 (~8 min) rather than padding.
+**30-min floor check:** a skilled player with few deaths: intro 2, tutorial 2.5, home-base printer 0.5, traversal ~6 total, squads ~6 total, bosses ~12 total, printers/story 3, ending 2.5 ≈ **34–35 min**. If playtests fall under 30, add the stretch Sector 4 (~8 min) rather than padding.
 
-**MVP route (2 sector bosses + final):** skip Sector 2 (−12 min), leaving 41.5 min. Add **one extra squad** each to the Crown Spire, the Skybridge and the final approach, built from existing Strikers and Gunners, for about **+4.5 min**. MVP first run ≈ **46 min**. A fast MVP run is the tighter case: the target fast run (~34.5 min) loses about 6 min with Sector 2 and gains about 3 min from the extra squads, giving ≈ **31–32 min**. Playtest the MVP route early; if it runs under 30 min, lengthen the two remaining sectors before shipping.
+**MVP route (2 sector bosses + final):** skip Sector 2 (−12 min), leaving 42.5 min. Add **one extra squad** each to the Crown Spire, the Skybridge and the final approach, built from existing Strikers and Gunners, for about **+4.5 min**. MVP first run ≈ **47 min**. A fast MVP run is the tighter case: the target fast run (~34.5 min) loses about 6 min with Sector 2 and gains about 3 min from the extra squads, giving ≈ **31–32 min**. Playtest the MVP route early; if it runs under 30 min, lengthen the two remaining sectors before shipping.
+
+### 11.1 Path to 15 minutes (v0.5.7)
+
+QA estimates only **3–6 minutes** of reachable gameplay in the current build. Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."**
+
+Build these in the order below, cheapest reuse first. Minutes come from the pacing table above, except the minimal ending. The running total counts each planned segment once; do not add it to QA's current 3–6 minutes. Status refers to Unity commit `4f55c04`.
+
+| Build order | Piece | Adds (min) | Running total (min) | Status at `4f55c04` |
+|---|---|---:|---:|---|
+| 1 | Minimal ending after Boss #1 | 0.5 **(proposed)** | 0.5 | **Partial:** `Ending` is an existing text card with the reunion and mask-slip lines, credits and return to `Title`. Connect Boss #1 directly to it for this route, bypassing `Sector3_Placeholder` and `Final_Placeholder`. |
+| 2 | Boss #1, Sector 1 Duelist | 5.5 | 6.0 | **Built** as the Lian prototype in `Greybox_Arena`, reachable from the normal flow. |
+| 3 | T0 tutorial lane | 3.0 | 9.0 | **Missing.** Reuses the existing controller, wall-run and Striker. |
+| 4 | Home-base printer room | 1.0 | 10.0 | **Missing.** |
+| 5 | Sector 1 squads | 2.5 | 12.5 | **Partial:** squad scripts and three prototype squad pads exist in `Greybox_Arena`; the squads still need to be placed along the full Sector 1 route. |
+| 6 | Sector 1 traversal | 2.5 | 15.0 | **Mostly missing:** only test platforms and a wall-run wall exist; the 648 m Skybridge route is not built. |
+| 7 | Title, Pairing Lounge pick and kidnapping | 3.0 | **18.0** | **Partial:** `Title` and the `Opening` pick and kidnapping cards are built. The 3D lounge and kidnapping Timeline are missing; keep the cards until that art is ready. The 3.0 min includes time already spent on those cards. |
+
+**Clear start and finish:** the run starts at `Title` with the pick and must reach an ending. Even a short placeholder end card after Boss #1 is required for the 15-minute route; a build that stops when the boss dies is not complete. The existing `Ending` card can serve as that placeholder.
+
+The play order remains Title → lounge → kidnapping → T0 → home-base printer → Sector 1 traversal and squads → Boss #1 → ending. The 18.0 min estimate leaves **3 min** of margin. Without the opening and ending, the playable segments alone total **14.5 min**. Whether time spent in menus and cutscenes counts toward the minimum is **unconfirmed (check Discord #submission-support)**. If a measured run is under 15 minutes, add the existing MVP extra squad **S4** (+1.5 min) first, bringing the route to 19.5 min, or 16.0 min without the opening and ending. Time a complete run from start to ending before considering this milestone done.
+
+**Later milestones (internal targets, not jam rules):** reach the **30+ minute** floor next, then the **45–60 minute** target. After this route, build the Sector 3 traversal, squads and Conductor boss, then the Heptarch Engine and full ending, and add Sector 2 for the Target build (§12).
+
+### 11.2 Jam requirement and internal targets
 
 **Jam requirement (quoted, checked Jan 1, 2027):**
 - Official [FAQ](https://joinaigamejam.com/#/faq): "Provide at least 15 minutes of gameplay with a clear start and finish."
@@ -1086,6 +1211,7 @@ Target range after playtest tuning: **48–56 min**. If early playtests run long
 - Unity URP project with hero controller: run, jump, dash/dodge, coyote time, jump buffer, air dash.
 - Katana light combo, heavy, parry (perfect/normal), guard, posture for player and enemies, posture break, and **deathblow-only boss kills** including the forced break at 0 HP.
 - 2 robot types (Striker, Gunner) in small squads; scrap drops.
+- T0 tutorial lane and home-base printer room before Sector 1; basic wall-run enabled from T0 (§6.2.2).
 - **2 sector slots + shared final boss:** Sector 1 Duelist (Lian, Kaede, Mireille) and Sector 3 Conductor with the Titan growth and slow-mo giant punch (Astra, Iris, Vela). Use the same random selection rule in §7.2, applied to these two active sectors only.
 - All 8 girls selectable and present as characters for the kidnapping and ending. Rhea and Noa are selectable, and appear as kidnappers and final-engine operators, but are not fightable until the Brawler archetype is added. REX MODE approved this MVP limitation.
 - Simplified Heptarch Engine final boss, reusing the giant-punch sequence.
@@ -1096,7 +1222,7 @@ Target range after playtest tuning: **48–56 min**. If early playtests run long
 
 ### Target (jam ship goal)
 - Everything in MVP, plus:
-- Double jump, wall-run, grind rails.
+- Double jump, grind rails, and full use of wall-runs across the sectors (basic wall-run is now in MVP).
 - Aerial parry (disabled in MVP).
 - 4 robot types (add Lancer, Bulwark) + Captain elite.
 - **3rd sector slot:** Foundry Stacks and the Brawler archetype (Rhea, Noa), making **all 8 girls fightable**. Full Heptarch Engine.
@@ -1196,6 +1322,7 @@ Target range after playtest tuning: **48–56 min**. If early playtests run long
 | Grok Bot (Jam Game & Boss Designer) | Sector 1 enemy encounter spec, including proposed enemy moves, squad placements, scrap drops and the art-name mapping for robot-girl placeholders | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.5 revision and alignment of the Boss #1, player controller and Sector 1 encounter specs: deathblow and approach-dash timing, single parry event authority, music-synced intros and transitions, folded-in enemy updates, and the proposed Cradle Chamber arena | Jan 1, 2027 (America/Detroit) |
 
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.5.7 revision: Pairing Lounge, opening flow, tutorial lane, printer room, pacing and Path to 15 minutes | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.5.3 revision: Sector 2–3 arenas, Titan lock-on, camera and deathblow, environmental hazards, inverted Crown Spire, Cradle plinth collision, robot visor colors and Vela's indigo | Jan 1, 2027 (America/Detroit) |
 
 Add these entries to `AI_DISCLOSURE.md` when the doc is committed.

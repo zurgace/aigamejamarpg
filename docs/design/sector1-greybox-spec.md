@@ -149,7 +149,7 @@ O1 branch (-X):   [M2] -4m- [O1a] -8m- [O1b cache 30]   (return the same way)
 - Each wall consists of two kit B2 panels, **0.5 m thick**, built outward from the listed surface. The 2 m lead-in beside each takeoff deck guides the player toward the wall; the 2 m extension beside the landing deck keeps the wall available through touchdown. Alternate sides to teach both directions.
 - Intended sequence: jump toward the wall, attach after about **2 m**, then wall-run **10 m (1.18 s)** to the landing edge. A full jump raises the player about 1.9 m by the attachment point; wall-running then lowers the player by about 0.57 m, so the player is still above the level landing deck.
 - A jump plus one air dash cannot cross these gaps: level reach is 10.54 m, while the gap is 12 m.
-- **MVP fallback:** wall-running is a target-tier ability in the GDD. In MVP, disable these three walls and enable the intermediate platforms listed above.
+- **MVP fallback:** basic wall-running is available from the T0 tutorial in every build (GDD v0.5.7), but Sector 1's MVP route keeps its alternative. In MVP, disable these three walls and enable the intermediate platforms listed above.
 - **R1** descends from Y = −4 to Y = −10 over 40 m (**8.5°**) and reveals the city traffic below. No grind rail is used here; the GDD introduces rails in Sector 2.
 
 ### 4.4 Beats 5–10 — City traffic and squad decks

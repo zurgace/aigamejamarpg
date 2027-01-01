@@ -43,7 +43,7 @@ You choose one of eight super-powered adult women, and the other seven immediate
 - **Giant punch:** The Sector 3 boss absorbs the Crown Spire core, grows giant, and throws the slow-motion punch you parry.
 - **One final fight:** The four unpicked girls who weren't drawn operate the **Heptarch Engine**, so every run has the same final fight.
 
-**Pacing:** ~53 min target · ~46 min MVP · 30+ min floor.
+**Pacing:** ~54.5 min target · ~47 min MVP · 30+ min floor.
 
 **Questions for Elf**
 1. Can one shared adult rig support eight distinct looks?

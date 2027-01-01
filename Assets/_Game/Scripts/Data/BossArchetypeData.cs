@@ -67,6 +67,7 @@ namespace Game.Data
         public float maxRange;
         public float phase1Weight;
         public float phase2Weight;
+        public float phase3Weight;
         public float phase1Cooldown;
         public float phase2Cooldown;
         public bool proposed = true;

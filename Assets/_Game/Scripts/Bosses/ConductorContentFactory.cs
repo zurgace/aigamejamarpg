@@ -137,6 +137,7 @@ namespace Game.Bosses
                 maxRange = max,
                 phase1Weight = p1,
                 phase2Weight = p2,
+                phase3Weight = p3,
                 phase1Cooldown = cooldown,
                 phase2Cooldown = cooldown,
                 proposed = true

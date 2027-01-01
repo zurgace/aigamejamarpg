@@ -214,7 +214,9 @@ namespace Game.Bosses
             _lastMoveId = null;
             _sameMoveCount = 0;
             transform.localScale = Vector3.one;
+            AttachGauntlet();
             SetTitanVisible(false);
+            RestoreCr8();
             SpectacleActive = false;
             RestoreTime();
             ClearShots();
@@ -236,7 +238,7 @@ namespace Game.Bosses
             if (!Game.Flow.PauseMenu.IsPaused)
                 TickSequence(Time.unscaledDeltaTime);
 
-            if (SpectacleActive && !Game.Flow.PauseMenu.IsPaused)
+            if ((SpectacleActive || _spectacleRamp > 0f) && !Game.Flow.PauseMenu.IsPaused)
                 TickSpectacle();
 
             CombatClock.Ensure();
@@ -246,6 +248,9 @@ namespace Game.Bosses
 
         void TickSequence(float unscaledDt)
         {
+            if (_state == State.Deathblow)
+                _transitionElapsed += unscaledDt;
+
             if (_state == State.Intro)
             {
                 _introElapsed += unscaledDt;
@@ -301,10 +306,11 @@ namespace Game.Bosses
             float target = _phase >= 3 ? ScaleP3() : ScaleP2();
             float start = _phase >= 3 ? ScaleP2() : 1f;
             float growth = titan != null ? titan.growthSeconds : 2.4f;
-            float growStart = 0.9f;
-            if (_phase == 2 && _transitionElapsed < 1.6f)
+            float growStart = 0.90f;
+            float growEnd = growStart + growth;
+            if (_phase == 2 && _transitionElapsed < 2.50f)
             {
-                Vector3 marker = new Vector3(0f, 1f, 12f);
+                Vector3 marker = new Vector3(0f, transform.position.y, 12f);
                 transform.position = Vector3.MoveTowards(transform.position, marker, 8f * Time.unscaledDeltaTime);
                 if (player != null)
                 {
@@ -327,14 +333,22 @@ namespace Game.Bosses
                     _growthAudioStarted = true;
                     CombatEvents.RaiseTitanGrowthStarted(gameObject, _phase - 1, _phase);
                 }
-                if (_phase == 2 && !_coreAbsorbFired)
+                if (_phase == 2 && !_coreAbsorbFired && _transitionElapsed >= 1.72f)
                 {
                     _coreAbsorbFired = true;
                     CombatEvents.RaiseTitanCoreAbsorbed(gameObject);
                 }
                 float u = Mathf.Clamp01((_transitionElapsed - growStart) / growth);
                 transform.localScale = Vector3.one * Mathf.Lerp(start, target, u);
+                transform.position = new Vector3(transform.position.x, transform.localScale.y, transform.position.z);
                 SetTitanVisible(true);
+                if (!_growthEndedFired && _transitionElapsed >= growEnd)
+                {
+                    _growthEndedFired = true;
+                    transform.localScale = Vector3.one * target;
+                    transform.position = new Vector3(transform.position.x, transform.localScale.y, transform.position.z);
+                    CombatEvents.RaiseTitanGrowthEnded(gameObject, _phase);
+                }
                 if (_cr8 != null)
                 {
                     var renderer = _cr8.GetComponent<Renderer>();
@@ -352,10 +366,15 @@ namespace Game.Bosses
             _armorTimer = 1f;
             _idleTimer = _phase == 2 ? 1f : 0.8f;
             _attackCount = 0;
+            _cooldowns.Clear();
             SetTitanVisible(true);
             SetPlayerLock(false);
             ApplyPalette();
-            CombatEvents.RaiseTitanGrowthEnded(gameObject, _phase);
+            if (!_growthEndedFired)
+            {
+                _growthEndedFired = true;
+                CombatEvents.RaiseTitanGrowthEnded(gameObject, _phase);
+            }
         }
 
         static bool SkipPressed()
@@ -447,9 +466,9 @@ namespace Game.Bosses
         {
             if (_attackCount == 0)
             {
-                if (_phase == 1) return "bolts";
-                if (_phase == 2) return "sweep";
-                return "flick";
+                string opener = _phase == 1 ? "bolts" : _phase == 2 ? "sweep" : "flick";
+                if (HasMove(opener))
+                    return opener;
             }
 
             var valid = new List<string>();
@@ -505,6 +524,13 @@ namespace Game.Bosses
 
         float WeightFor(string id)
         {
+            var row = FindWeight(id);
+            if (row != null)
+            {
+                if (_phase <= 1) return row.phase1Weight;
+                if (_phase == 2) return row.phase2Weight;
+                return row.phase3Weight;
+            }
             switch (id)
             {
                 case "bolts": return _phase == 1 ? 50f : 0f;
@@ -515,7 +541,7 @@ namespace Game.Bosses
                 case "punch": return _phase == 2 ? 35f : _phase == 3 ? 20f : 0f;
                 case "flick": return _phase == 3 ? 20f : 0f;
                 case "double": return _phase == 3 ? 15f : 0f;
-                default: return 0f;
+                default: return HasMove(id) ? 10f : 0f;
             }
         }
 
@@ -528,8 +554,47 @@ namespace Game.Bosses
                 case "pull": return dist <= 6f;
                 case "sweep": return dist <= (_phase >= 3 ? 16f : 10f);
                 case "stomp": return dist <= (_phase >= 3 ? 20f : 14f);
-                default: return true;
             }
+            var row = FindWeight(id);
+            if (row != null)
+                return dist >= row.minRange && dist <= row.maxRange;
+            return true;
+        }
+
+        bool HasMove(string id)
+        {
+            if (archetype == null || archetype.moves == null)
+                return false;
+            foreach (var move in archetype.moves)
+            {
+                if (move != null && move.id == id)
+                    return true;
+            }
+            return false;
+        }
+
+        BossAiWeight FindWeight(string id)
+        {
+            if (archetype == null || archetype.aiWeights == null)
+                return null;
+            foreach (var row in archetype.aiWeights)
+            {
+                if (row != null && row.moveId == id)
+                    return row;
+            }
+            return null;
+        }
+
+        BossHitData FindHit(string id)
+        {
+            if (archetype == null || archetype.moves == null)
+                return null;
+            foreach (var move in archetype.moves)
+            {
+                if (move != null && move.id == id && move.hits != null && move.hits.Length > 0)
+                    return move.hits[0];
+            }
+            return null;
         }
 
         void StartMove(string id)
@@ -749,7 +814,6 @@ namespace Game.Bosses
 
         public void NotifyReflectedHit()
         {
-            _perfectCount = 0;
         }
 
         void BeginSpectacle()
@@ -761,6 +825,7 @@ namespace Game.Bosses
             }
             SpectacleActive = true;
             _spectacleResolved = false;
+            _spectacleElapsed = 0f;
             _spectacleLeft = _spectacleMisses >= 2 ? AssistWindow() : PromptWindow();
             Time.timeScale = titan != null ? titan.spectacleSlowMoScale : 0.2f;
             CurrentTelegraph = TelegraphKind.WhiteParryable;
@@ -770,7 +835,7 @@ namespace Game.Bosses
 
         void TickSpectacle()
         {
-            if (_spectacleRamp > 0f)
+            if (!SpectacleActive)
             {
                 _spectacleRamp -= Time.unscaledDeltaTime;
                 float u = 1f - Mathf.Clamp01(_spectacleRamp / 0.15f);
@@ -780,9 +845,26 @@ namespace Game.Bosses
                 return;
             }
 
-            _spectacleLeft -= Time.unscaledDeltaTime;
+            float dt = Time.unscaledDeltaTime;
+            _spectacleElapsed += dt;
+            float slowMo = titan != null ? titan.spectacleSlowMoScale : 0.2f;
+            bool assist = _spectacleMisses >= 2;
+            float prompt = assist ? AssistWindow() : PromptWindow();
+            const float slowMoSeconds = 0.60f;
+            const float rampSeconds = 0.15f;
+
+            if (_spectacleElapsed < slowMoSeconds)
+                Time.timeScale = slowMo;
+            else if (_spectacleElapsed < slowMoSeconds + rampSeconds)
+            {
+                float u = Mathf.Clamp01((_spectacleElapsed - slowMoSeconds) / rampSeconds);
+                Time.timeScale = Mathf.Lerp(slowMo, 1f, u);
+            }
+            else
+                RestoreTime();
+
             var input = player != null ? player.GetComponent<Game.Input.GameInputReader>() : null;
-            if (!_spectacleResolved && input != null && input.ParryPressed)
+            if (!_spectacleResolved && input != null && input.ParryPressed && _spectacleElapsed <= prompt)
             {
                 _spectacleResolved = true;
                 AddPosture(titan != null ? titan.spectacleSuccessPosture : 40f);
@@ -793,7 +875,7 @@ namespace Game.Bosses
                 return;
             }
 
-            if (_spectacleLeft <= 0f && !_spectacleResolved)
+            if (_spectacleElapsed >= prompt && !_spectacleResolved)
             {
                 _spectacleResolved = true;
                 _spectacleMisses++;
@@ -820,6 +902,8 @@ namespace Game.Bosses
         {
             SpectacleActive = false;
             _spectacleRamp = 0.15f;
+            if (IsBroken || _state == State.Stagger)
+                return;
             if (_moveId == "double" && !_doubleSecond && IsAlive && !IsBroken)
             {
                 _doubleSecond = true;
@@ -922,14 +1006,27 @@ namespace Game.Bosses
             _posture = 0f;
             _armorTimer = 1f;
             _coreExposed = false;
-            if (_gauntlet != null)
-            {
-                _gauntlet.SetParent(transform, false);
-                _gauntlet.localPosition = new Vector3(0.55f, 0.15f, 0.35f);
-                _gauntlet.localScale = new Vector3(0.4f, 0.3f, 0.65f);
-            }
+            AttachGauntlet();
             EnterIdle();
             RaisePosture();
+        }
+
+        void AttachGauntlet()
+        {
+            if (_gauntlet == null)
+                return;
+            _gauntlet.SetParent(transform, false);
+            _gauntlet.localPosition = new Vector3(0.55f, 0.15f, 0.35f);
+            _gauntlet.localScale = new Vector3(0.4f, 0.3f, 0.65f);
+        }
+
+        void RestoreCr8()
+        {
+            if (_cr8 == null)
+                return;
+            var renderer = _cr8.GetComponent<Renderer>();
+            if (renderer != null)
+                renderer.material.color = new Color(0.95f, 0.90f, 0.85f);
         }
 
         public void ReceiveAttack(in AttackInfo attack)
@@ -984,6 +1081,7 @@ namespace Game.Bosses
                 _stateTimer = 1.5f;
                 CurrentTelegraph = TelegraphKind.None;
                 SpectacleActive = false;
+                ClearShots();
                 RestoreTime();
                 if (_phase > 1)
                     ExposeCore();
@@ -996,6 +1094,7 @@ namespace Game.Bosses
                 return;
             _state = State.Deathblow;
             _deathblowApplied = false;
+            _transitionElapsed = 0f;
             CurrentTelegraph = TelegraphKind.None;
             SpectacleActive = false;
             RestoreTime();
@@ -1022,7 +1121,9 @@ namespace Game.Bosses
 
         bool _growthAudioStarted;
         bool _coreAbsorbFired;
+        bool _growthEndedFired;
         bool _flickPassed;
+        float _spectacleElapsed;
 
         public void EndDeathblowLock()
         {
@@ -1045,9 +1146,10 @@ namespace Game.Bosses
                 _perfectCount = 0;
                 _coreExposed = false;
                 _state = State.Transition;
-                _transitionElapsed = 0f;
                 _growthAudioStarted = false;
                 _coreAbsorbFired = false;
+                _growthEndedFired = false;
+                ClearShots();
                 LastBanter = girl != null ? girl.phaseChange : "";
                 RaisePosture();
             }
@@ -1060,6 +1162,7 @@ namespace Game.Bosses
             _coreExposed = _phase == 1;
             CurrentTelegraph = TelegraphKind.None;
             SpectacleActive = false;
+            ClearShots();
             RestoreTime();
             SetTint(new Color(1f, 0.85f, 0.2f));
             _perfectCount = 0;
@@ -1074,6 +1177,7 @@ namespace Game.Bosses
             _coreExposed = _phase == 1;
             CurrentTelegraph = TelegraphKind.None;
             SpectacleActive = false;
+            ClearShots();
             RestoreTime();
             SetTint(new Color(1f, 0.55f, 0.15f));
             RaisePosture();
@@ -1153,7 +1257,7 @@ namespace Game.Bosses
             var motor = player.GetComponent<CharacterController>();
             Vector3 to = transform.position - player.position;
             to.y = 0f;
-            if (to.sqrMagnitude < 0.01f)
+            if (to.sqrMagnitude < 0.01f || to.magnitude > 6f)
                 return;
             Vector3 step = to.normalized * (2f / 0.30f) * dt;
             if (motor != null)
@@ -1277,10 +1381,19 @@ namespace Game.Bosses
             _spectacleRamp = 0f;
         }
 
-        static bool IsWhite(string move) => move == "bolts" || move == "lance" || move == "punch" || move == "double";
-
-        static float Startup(string move)
+        bool IsWhite(string move)
         {
+            var hit = FindHit(move);
+            if (hit != null)
+                return hit.parryable;
+            return move == "bolts" || move == "lance" || move == "punch" || move == "double";
+        }
+
+        float Startup(string move)
+        {
+            var hit = FindHit(move);
+            if (hit != null)
+                return hit.StartupSeconds(_phase);
             switch (move)
             {
                 case "bolts": return 0.80f;
@@ -1307,8 +1420,11 @@ namespace Game.Bosses
             }
         }
 
-        static float RecoverySeconds(string move)
+        float RecoverySeconds(string move)
         {
+            var hit = FindHit(move);
+            if (hit != null && hit.recoveryFrames > 0)
+                return hit.RecoverySeconds;
             switch (move)
             {
                 case "bolts": return 0.80f;
@@ -1323,8 +1439,11 @@ namespace Game.Bosses
             }
         }
 
-        static float Cooldown(string move)
+        float Cooldown(string move)
         {
+            var row = FindWeight(move);
+            if (row != null)
+                return _phase >= 2 ? row.phase2Cooldown : row.phase1Cooldown;
             switch (move)
             {
                 case "bolts": return 2f;

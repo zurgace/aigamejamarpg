@@ -2918,3 +2918,7 @@ She is Mireille, a glamorous adult woman in her mid-twenties. Personality: tsund
 New expression: proud, slightly pouty, flustered and haughty. Chin lifted, lips pushed into a clear small pout, brows slightly drawn together, a visible flustered pink blush across the cheeks, eyes looking aside as if pretending not to care. Not a smile. Not calm and pleasant. Not blank.
 
 Fully covered, high closed collar. Plain light grey background. No text.
+
+## Lounge and printer blockouts updated to GDD v0.5.7, 2027-01-01
+
+The updated lounge and printer plans were drawn by a Python script (`make_blockouts.py`) with no AI imagery, written with Grok Bot (Jam World & Level Artist). See `concept-art/world/2027-01-01/key-locations/blockout/AI_LOG_blockouts.md`.

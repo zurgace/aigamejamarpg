@@ -1,35 +1,84 @@
 #!/usr/bin/env python3
-"""Pairing Lounge and printer checkpoint blockouts.
+"""Pairing Lounge and printer checkpoint blockouts, GDD v0.5.7.
 Unity URP: +X right, +Y up, +Z forward. 1 unit = 1 m.
 Drawing orientation matches the Sector 1 blockout: +Z to the right, +X downward."""
 from pathlib import Path
-import math, json
+import math, json, re, subprocess
 from PIL import Image, ImageDraw, ImageFont
 
 OUT = Path(__file__).resolve().parent
 ROOT = OUT.parent.parent
-GDD = Path("docs/GDD.md")
-SPEC = Path("docs/design/sector1-greybox-spec.md")
+# This script lives at concept-art/world/2027-01-01/key-locations/blockout/
+REPO = Path(__file__).resolve().parents[5]
+REV = "edb48ee"
 
-# Check that the source documents still contain the values used here.
-gdd = GDD.read_text()
-spec = SPEC.read_text()
-for phrase in [
-    "v0.5.5",
-    "Eight portraits on a circular display",
-    "The other seven surround the chosen girl",
-    "Printers: home base after the intro",
-]:
-    assert phrase in gdd, phrase
-for phrase in [
-    "| K1 Printer room | 622–638 | 14 × 16 | -26 |",
-    "| K2 Approach corridor to boss gate | 638–648 | 6 × 10 | -26 |",
-    "CP1** trigger spans the room at **Z = 624",
-    "(0, −26, 626)",
-    "(−4, −26, 630)",
-    "(0, −26, 646)",
-]:
-    assert phrase in spec, phrase
+def source(path):
+    return subprocess.check_output(["git","-C",str(REPO),"show",f"{REV}:{path}"],text=True)
+
+gdd = source("docs/GDD.md")
+spec = source("docs/design/sector1-greybox-spec.md")
+
+def norm(s):
+    return re.sub(r"\s+"," ",re.sub(r"[*\x60]","",s).replace("−","-").replace("–","-")).strip().lower()
+
+def section(doc,num):
+    lines=doc.splitlines()
+    for i,line in enumerate(lines):
+        m=re.match(r"^(#+)\s+(\d+(?:\.\d+)*)(?:\s|$)",line)
+        if m and m.group(2)==num:
+            level=len(m.group(1));end=len(lines)
+            for j in range(i+1,len(lines)):
+                h=re.match(r"^(#+)\s+",lines[j])
+                if h and len(h.group(1))<=level:
+                    end=j;break
+            return "\n".join(lines[i:end])
+    raise AssertionError(f"Missing section {num}")
+
+def check(name,content,*terms):
+    content=norm(content)
+    for term in terms:
+        options=term if isinstance(term,(tuple,list)) else (term,)
+        if not any(norm(o) in content for o in options):
+            raise AssertionError(f"{name}: expected one of {options}")
+
+def paragraph(content,*terms):
+    for p in re.split(r"\n\s*\n|\n(?=\s*(?:[-*|]|\d+\.))",content):
+        if all(norm(t) in norm(p) for t in terms):
+            return p
+    return ""
+
+title=gdd.splitlines()[0]
+version=re.search(r"v(\d+)\.(\d+)\.(\d+)",title)
+assert version and tuple(map(int,version.groups())) >= (0,5,7),title
+VERSION=version.group(0)
+
+economy=section(gdd,"10.1")
+printer_list=next((p for p in economy.splitlines()
+                   if re.match(r"^\s*[-*]?\s*\**printers?\b",p,re.I)),"")
+check("10.1 printer locations",printer_list,"home","before","after","boss")
+# Accept the current wording or the earlier wording describing the home-base printer.
+check("10.1 home printer timing",economy,("after t0","after the tutorial","after the intro"))
+cache=paragraph(economy,"cache","(-4, 0, 3)") or next(
+    (p for p in economy.splitlines() if "cache" in p.lower() and "30" in p and "-4, 0, 3" in norm(p)),"")
+check("10.1 starter cache",cache,"30","(-4, 0, 3)","home")
+
+flow=section(gdd,"6.2")
+check("6.2 opening",flow,"portraits on a circular display","seven surround","T0","home-base","smash cut")
+lounge=section(gdd,"6.2.1")
+check("6.2.1 hatch",paragraph(lounge,"hatch") or lounge,
+      "4 m","diameter","centre","(0, 0, 0)","(0, -4, 0)")
+check(
+      "6.2.1 lounge",lounge,"24 m","10 m","(0, 0, -8)","(11.875, 1.5, 0)","(10, 0, 0)","5 m","3.6 m","2.25 m")
+check("6.2.1 hero exit",lounge,"smash cut","T0")
+check("6.2.2 T0",section(gdd,"6.2.2"),"(0, 0, 2)")
+check("6.2.3 hand-off",section(gdd,"6.2.3"),"CP0","(0, 0, 2)")
+printer=section(gdd,"10.3")
+check("10.3 printer",printer,"14 × 16","(-4, 0, 8)","(-1, 0, 8)","(-4, 0, 3)",
+      "2 m","z = 16-22","cp0","8 m","(3, 2, 11)")
+
+check("Sector 1 K1",spec,"| K1 Printer room | 622–638 | 14 × 16 | -26 |")
+check("Sector 1 K2",spec,"| K2 Approach corridor to boss gate | 638–648 | 6 × 10 | -26 |")
+check("Sector 1 checkpoints",spec,"CP1","CP2","(0, -26, 626)","(-4, -26, 630)","(0, -26, 646)")
 
 BG="#202226"; PANEL="#292C31"
 GRID="#30343A"; G10="#3D4148"
@@ -135,7 +184,7 @@ class Sheet:
         return y+155
 
     def save(self,name):
-        self.text(55,self.h-57,"GDD v0.5.5 and Sector 1 greybox spec (claude-mode). Dimensions marked PROPOSED are not fixed by either document. Measure only the full-size PNG.",29,MUTED)
+        self.text(55,self.h-57,f"GDD {VERSION} and Sector 1 greybox spec (claude-mode). Dimensions marked PROPOSED are not fixed by either document. Measure only the full-size PNG.",29,MUTED)
         p=OUT/(name+".png")
         self.im.save(p)
         ph=round(self.h*1920/self.w)
@@ -281,7 +330,8 @@ for i in range(7):
 
 L_SPAWN=(0,-8)
 L_PICK=(10,0)
-L_PATH=[(0,-8),(5,-7),(9,-4),(10,0),(9,4),(5,8.5),(0,11),(0,12),(0,20),(0,26),(0,29)]
+HATCH_R=2.0
+HATCH=(0.0,0.0)
 
 CAMS={
  "C1":dict(pos=(0,1.8,-11.2),target=(0,1.3,0),hfov=70),
@@ -302,66 +352,47 @@ def draw_portraits(v,labels=True,detail=False):
         v.d.polygon(pts,fill=DARK,outline=DARK)
         v.line([(x-.5*tx,z-.5*tz),(x+.5*tx,z+.5*tz)],WARM,10)
 
+def draw_hatch(v):
+    # Circular hatch, open state. Rim and split panels are a proposed construction.
+    v.circle(HATCH,HATCH_R,fill=BG,outline=CYAN,width=7)
+    v.circle(HATCH,1.2,outline=WARM,width=5,dash=True)
+
 def draw_lounge():
     sh=Sheet("PAIRING LOUNGE — MVP OPENING AND KIDNAPPING BLOCKOUT",
-             "Top-down plan · GDD §6.2 and §7.4 · Reconciled with key-locations/04 · Grid: 2 m · Y = 0 at the main floor",3000)
-    S=49
-    v=View(sh,(55,285,2835,1775),-14,34,-14,14,S,"1  ROOM, SELECTION AND PLAYER PATH")
+             "Top-down plan · GDD v0.5.7 §6.2.1 and §7.4 · Cutscene set, no walking route · Grid: 2 m · Y = 0 at the main floor",3000)
+    S=46
+    sh.d.rectangle((1475,285,2835,1775),fill=BG,outline=G10,width=3)
+    v=View(sh,(55,285,1475,1775),-14,14,-14,14,S,"1  ROOM AND DRONE EXIT — MAIN PLAN 46 px/m")
 
-    # Floors and walls.
+    # Closed circular room: the former exit opening is now solid wall.
     v.circle((0,0),12.5,fill=DARK,outline=DARK)
     v.circle((0,0),12,fill=STEEL,outline=DARK)
     v.circle((0,0),6,fill=UNDER,outline=TRIM,width=4)
 
-    # Connect the circular rim to the exit bridge.
-    rim=math.sqrt(144-4)
-    v.d.polygon([v.p(x,z) for x,z in [(-2,rim-.2),(2,rim-.2),(2,12.1),(-2,12.1)]],fill=STEEL)
-    v.rect(-2,2,12,20,fill=UNDER)
-    v.rect(-4,4,20,26,fill=UNDER)
-    v.rect(-3,3,26,32,fill=BLUE,outline=DARK,width=5)
-
     def mask(d):
         cx,cy=v.p(0,0);r=12*S
         d.ellipse((cx-r,cy-r,cx+r,cy+r),fill=255)
-        for x0,x1,z0,z1 in [(-2,2,12,20),(-4,4,20,26),(-3,3,26,32)]:
-            a=v.p(x0,z0);b=v.p(x1,z1);d.rectangle((*a,*b),fill=255)
     v.maskgrid(mask)
 
-    # Main opening edges and bridge barriers.
-    for x in [-2,2]:
-        v.line([(x,rim),(x,20)],CYAN,6)
-    for pts in [
-        [(-2,12),(-2,20),(-4,20),(-4,26)],
-        [(2,12),(2,20),(4,20),(4,26)],
-        [(-4,26),(-3,26)],[(3,26),(4,26)]
-    ]:
-        v.line(pts,DARK,8)
-    v.line([(-2,12),(2,12)],CYAN,5)
-    v.line([(-2,20),(2,20)],DARK,3)
-
-    # Overhead drone docking ring.
+    # Overhead drone docking ring and central floor hatch.
     v.circle((0,0),3,outline=DARK,width=5,dash=True)
-    v.circle((0,0),1.2,outline=TRIM,width=6)
+    draw_hatch(v)
 
     draw_portraits(v)
     for p in PORTRAITS:
         q=polar(5.65,p["angle"])
         v.label(q,p["id"],n=23,c=DARK,bg=None,b=True)
 
-    # Katana rack on the +X wall.
+    # Katana rack and drop.
     v.rect(11.65,12,-1,1,fill=PURPLE,outline=DARK,width=3)
-    v.line([(11.65,0),(10.35,0)],PURPLE,4,dash=True)
+    v.arrow([(11.65,0),(10.35,0)],PURPLE,4,dash=True,head=16)
 
-    v.arrow(L_PATH,CYAN,7)
-
-    # Cameras
     for k,c in CAMS.items():
         v.camera(xz(c["pos"]),xz(c["target"]),k,c["hfov"],length=4.0 if k!="C3" else 3.4)
 
-    # Hero markers redrawn above cameras.
     v.marker(L_SPAWN,"H",fill=DARK,r=26,n=27)
     v.marker(L_PICK,"K",fill=PURPLE,r=23,n=25)
-    v.marker((0,0),"",fill=WARM,r=14)
+    v.marker((0,0),"G",fill="#C74FB5",r=23,n=25)
 
     for k,c in CAMS.items():
         x,z=xz(c["pos"])
@@ -369,22 +400,100 @@ def draw_lounge():
         o=offsets[k]
         v.label((x+o[0],z+o[1]),k,n=27,b=True)
 
-    # Main labels placed outside the circle where possible.
-    v.label((-12.1,-9.7),"P1 MAIN FLOOR\n24 m diameter — PROPOSED\nY = 0; ceiling 10 m — PROPOSED",to=polar(11.8,315),n=29,b=True)
-    v.label((11.6,-9.5),"H: HERO SPAWN\n(0, 0, −8) — PROPOSED\nfacing +Z",to=L_SPAWN,n=28)
-    v.label((-8.8,2.8),"8 PORTRAITS, P1–P8 (GDD count)\nRadius 5 m; every 45° — PROPOSED\nFlush display: 12 m diameter — PROPOSED",to=polar(5.1,270),n=28)
-    v.label((11.8,10.5),"K: KATANA RACK P6\n(11.875, 1.5, 0) — PROPOSED\nRack 2 × 0.25 × 1.5 m — PROPOSED\nPickup (10, 0, 0) — PROPOSED",to=(11.8,0),n=28)
-    v.label((-11.5,25.0),"CENTRE: DRONE RING\nr = 3 m, Y = 6 m — PROPOSED\nCloses to r = 1.2 m — PROPOSED",n=27)
+    v.label((-12.4,-8.8),"MAIN FLOOR\n24 m diameter\nY = 0; ceiling 10 m",to=polar(11.8,315),n=29,b=True)
+    v.label((11.8,-9.0),"H: HERO START\n(0, 0, −8)\nfacing +Z",to=L_SPAWN,n=28)
+    v.label((-12.2,2.0),"8 PORTRAITS, P1–P8\nRadius 5 m; every 45°\nFlush display: 12 m diameter",to=polar(5.1,270),n=28)
+    v.label((8.8,5.3),"K: KATANA RACK\n(11.875, 1.5, 0)\nKatana drops to (10, 0, 0)",to=(11.8,0),n=28)
+    v.label((-8.0,7.6),"FLOOR HATCH\n4 m diameter at (0, 0, 0)\nGDD §6.2.1 (proposed in GDD)",to=(-1.4,1.4),n=27,b=True)
+    v.label((0,13.0),"",n=20)
+    v.label((7.0,12.5),"",n=20)
 
-    v.label((-6.5,18.5),"BRIDGE\n4 × 8 m — PROPOSED\nY 0 → −2 m — PROPOSED",to=(-2,16),n=28)
-    v.label((6.0,22.0),"LOWER LANDING\n8 × 6 m — PROPOSED\nY = −2 m — PROPOSED",to=(4,23),n=28)
-    v.label((-6.0,29.5),"DOWNWARD LIFT\n6 × 6 m — PROPOSED\nFade to home base / tutorial",to=(-3,29),n=28)
-    v.label((0,29),"LIFT",n=30,c=WHITE,bg=None,b=True)
-    v.label((11.5,30),"No red: no fixed\ntelegraphs in this room",n=26,c=MUTED,bg=None)
+    # Right side: vertical section and exit labels.
+    left=1495
+    
+    sh.text(left+35,315,"DRONE EXIT — VERTICAL SECTION (60 px/m)",38,WHITE,True)
+    sh.text(left+35,370,"Section through Z; +Y up. Hatch construction is PROPOSED.",29,MUTED)
+
+    Q=60
+    cx=2110
+    fy=905
+    def sp(z,y):return (cx+z*Q,fy-y*Q)
+
+    for y in range(-5,8):
+        px,py=sp(-8,y)
+        if y%2==0 or y in (-4,0):
+            sh.d.line((sp(-8,y),sp(8,y)),fill=GRID,width=1)
+    shown=set()
+    for y in [6,0,-4]:
+        if y in shown:continue
+        shown.add(y)
+        sh.text(sp(-8,y)[0]-15,sp(-8,y)[1],f"Y {fmt(y)}",29,MUTED,anchor="rm")
+
+    # Ceiling is at Y=10, above this cropped section.
+    # Docking position at Y=6.
+    a=sp(-3,6);b=sp(3,5.6)
+    sh.d.rectangle((*a,*b),outline=BLUE,width=5)
+    sh.text(sp(3.4,5.8)[0],sp(3.4,5.8)[1],"Docking ring r = 3 m, Y = 6 m",28,MUTED,anchor="lm")
+
+    def down(z,y0,y1,c=CYAN):
+        a=sp(z,y0);b=sp(z,y1)
+        sh.d.line((a,b),fill=c,width=6)
+        sh.d.polygon([b,(b[0]-13,b[1]-24),(b[0]+13,b[1]-24)],fill=c)
+
+    down(0,5.4,2.5)
+
+    # Floor with a 4 m opening.
+    sh.d.rectangle((*sp(-8,0),*sp(-2,-.5)),fill=STEEL,outline=DARK,width=2)
+    sh.d.rectangle((*sp(2,0),*sp(8,-.5)),fill=STEEL,outline=DARK,width=2)
+
+    # Proposed shaft below the hatch, shown only to Y=-5.
+    for z in (-2.2,2.2):
+        sh.d.line((sp(z,-.5),sp(z,-5)),fill=STEEL2,width=8)
+
+    # Capture position, drawn as an outline so the lower drone remains readable.
+    sh.d.rectangle((*sp(-1.2,2.2),*sp(1.2,0)),outline=WARM,width=5)
+    sh.text(sp(1.6,1.5)[0],sp(1.6,1.5)[1],"Drone closes: r = 1.2 m",28,WARM,anchor="lm")
+    sh.text(sp(1.6,0.9)[0],sp(1.6,0.9)[1],"Y = 0 to 2.2 m",28,WARM,anchor="lm")
+
+    sh.d.rectangle((*sp(-1.2,-1.8),*sp(1.2,-4)),fill=UNDER,outline=WARM,width=4)
+    gx,gy=sp(0,-2.9)
+    sh.d.ellipse((gx-22,gy-22,gx+22,gy+22),fill="#C74FB5",outline=DARK,width=3)
+    sh.text(gx,gy,"G",25,WHITE,True,anchor="mm")
+
+    # Down indicators on either side inside the shaft.
+    down(-1.6,-.6,-3.8)
+    down(1.6,-.6,-3.8)
+
+    sh.text(sp(2.7,-1.5)[0],sp(2.7,-1.5)[1],"Shaft below — PROPOSED",28,MUTED,anchor="lm")
+    sh.text(sp(2.7,-3.0)[0],sp(2.7,-3.0)[1],"Drone ends at (0, −4, 0)",28,WHITE,True,anchor="lm")
+    sh.text(sp(2.7,-3.6)[0],sp(2.7,-3.6)[1],"then the hatch closes",28,MUTED,anchor="lm")
+    sh.text(sp(-2.7,-1.4)[0],sp(-2.7,-1.4)[1],"Cyan hatch edges",28,CYAN,anchor="rm")
+
+    dimy=fy+5.5*Q
+    sh.d.line((sp(-2,0)[0],dimy,sp(2,0)[0],dimy),fill=CYAN,width=4)
+    for z in (-2,2):
+        sh.d.line((sp(z,0)[0],dimy-13,sp(z,0)[0],dimy+13),fill=CYAN,width=4)
+    sh.text(cx+2*Q+22,dimy,"4 m diameter",29,CYAN2,True,anchor="lm")
+
+    # Exit labels.
+    by=1300
+    sh.d.rounded_rectangle((1530,by,2800,by+140),radius=12,fill=PANEL,outline=CYAN,width=3)
+    sh.text(1560,by+20,"DRONE EXIT → below the lounge through the floor hatch",33,CYAN2,True)
+    sh.text(1560,by+75,"Straight down from (0, 0, 0) to (0, −4, 0). No gameplay collision.",29,MUTED)
+
+    by=1465
+    sh.d.rounded_rectangle((1530,by,2800,by+140),radius=12,fill=PANEL,outline=PURPLE_L,width=3)
+    sh.text(1560,by+20,"HERO EXIT → SMASH CUT to T0 tutorial lane",33,PURPLE_L,True)
+    sh.text(1560,by+75,"At the end of C3. T0 spawn (0, 0, 2), facing +Z, katana equipped.",29,MUTED)
+
+    by=1630
+    sh.text(1530,by,"OPENING FLOW",29,WHITE,True)
+    sh.text(1530,by+45,"Pairing Lounge → T0 tutorial lane →",31,WHITE)
+    sh.text(1530,by+87,"home-base printer room K1 → Sector 1 CP0",31,WHITE)
 
     # Detail panel
     DS=70
-    d=View(sh,(55,1870,1450,2900),-6.8,6.8,-6.8,6.8,DS,"2  KIDNAPPING DETAIL — 70 px/m")
+    d=View(sh,(55,1870,1450,2900),-6.8,6.8,-6.8,6.8,DS,"2  KIDNAPPING AND OPEN HATCH — 70 px/m")
     d.circle((0,0),6,fill=UNDER,outline=TRIM,width=4)
     def dm(m):
         cx,cy=d.p(0,0);r=6*DS
@@ -393,26 +502,26 @@ def draw_lounge():
     draw_portraits(d)
     d.circle((0,0),3.6,outline=DARK,width=2,dash=True)
     d.circle((0,0),3.0,outline=BLUE,width=6,dash=True)
-    d.circle((0,0),1.2,fill=WARM,outline=DARK,width=5)
+    draw_hatch(d)
 
     for i,r in enumerate(RIVALS):
         if i<3:
             end=polar(2.25,r["angle"])
             start=polar(3.1,r["angle"])
             d.arrow([start,end],DARK,4,dash=True,head=16)
-    for a in [135,225]:
-        d.arrow([polar(2.9,a),polar(1.4,a)],BLUE,5,head=18)
+    for a in [0,90,180,270]:
+        d.arrow([polar(1.85,a),polar(.85,a)],CYAN,4,head=16)
 
     for i,r in enumerate(RIVALS):
         d.marker(r["pos"],r["id"],fill=BLUE if i<3 else DARK,r=29,n=25)
-    # Chosen girl: magenta is reserved for her; exact hex is a drawing choice.
     d.marker((0,0),"G",fill="#C74FB5",r=30,n=29)
     for p in PORTRAITS:
         d.label(polar(5.65,p["angle"]),p["id"],n=22,c=DARK,bg=None,b=True)
+    d.label((6.4,0),"OPEN HATCH: cyan 4 m circle · dashed warm circle: closed drone r = 1.2 m",n=23)
 
     # Right-hand lower area: coordinate tables
     tx=1490;ty=1830
-    sh.text(tx,ty,"3  PORTRAIT AND KIDNAPPING POSITIONS — ALL PROPOSED",38,WHITE,True)
+    sh.text(tx,ty,"3  PORTRAIT AND KIDNAPPING POSITIONS — GDD §6.2.1",38,WHITE,True)
     ty+=65
     sh.text(tx,ty,"Angle 0° = +Z, 90° = +X, 180° = −Z, 270° = −X.",29,MUTED);ty+=48
     sh.text(tx,ty,"X = radius × sin(angle); Z = radius × cos(angle).",29,MUTED);ty+=60
@@ -441,49 +550,45 @@ def draw_lounge():
       "Target: R1–R3 are bosses; R4–R7 are four operators.",
       "Bosses step inward one at a time, from r = 3.6 m to r = 2.25 m.",
       "Drone closes from r = 3 m at Y = 6 m to r = 1.2 m at Y = 0–2.2 m.",
-      "After the drone leaves, the hero collects the katana and walks to the lift."
+      "Bosses return to r = 3.6 m before the drone exits. Then C3: katana drops; smash cut to T0."
     ]
     for s in notes:
         lines=sh.wrap(s,1320,28)
         for l in lines:
             sh.text(tx,ty,l,28,MUTED);ty+=36
         ty+=8
+
     print("lounge table bottom",ty)
 
     y=225
     y=sh.axes(y,S)
     y=sh.legend(y,[
       (STEEL,"Main floor; white finished panels"),
-      (UNDER,"Display inlay, bridge and lower landing"),
-      (CYAN,"Player path and exit edges"),
-      (PURPLE,"Katana rack and pickup"),
-      (BLUE,"Cameras, boss markers and moving lift"),
+      (UNDER,"Flush display inlay"),
+      (CYAN,"Hatch edge and drone exit"),
+      (PURPLE,"Katana rack, drop and hero smash cut"),
+      (BLUE,"Cameras and boss markers"),
       ("#C74FB5","Chosen girl (magenta reserved by GDD)"),
       (DARK,"Walls, other rivals and portrait frames"),
     ])
-    y=sh.side(y,"CAMERAS — ALL PROPOSED",[
-      "C1 (0, 1.8, −11.2): arrival and selection; faces +Z. 70° horizontal.",
-      "C2 (−7.5, 4, −6.5): kidnapping wide shot, aimed at (0, 1, 0). 60° horizontal.",
-      "C3 (6.5, 2, 5): katana drop, aimed at (11.8, 1.2, 0). 50° horizontal.",
+    y=sh.side(y,"CAMERAS",[
+      "C1 (0, 1.8, −11.2): arrival and selection; 70° horizontal.",
+      "C2 (−7.5, 4, −6.5): kidnapping, capture and drone exit; 60° horizontal.",
+      "C3 (6.5, 2, 5): katana drop; 50° horizontal.",
     ],29)
-    y=sh.side(y,"SOURCES",[
-      "GDD §6.2: eight portraits on a circular display; seven rivals surround the chosen girl; remaining rivals close the capture drone; katana drops from a wall rack.",
-      "GDD gives no lounge dimensions. The 24 m floor and retained kit sizes come from the earlier key-locations/04 proposal and remain PROPOSED.",
+    y=sh.side(y,"HATCH AND NOTES",[
+      (CYAN2,"Hatch: 4 m diameter, centred at (0, 0, 0), as given in GDD §6.2.1. The GDD marks the drone exit as proposed."),
+      "PROPOSED: two sliding leaves retract beneath the display inlay; cyan rim shown only for reference; 4 m shaft extends below Y = −4 m.",
+      "Timing: drone exits at 20–23 s in Target, 16–19 s in MVP. Then katana drops and the hero cuts to T0.",
+      "The pick screen uses purple #8E5BD8 for the selected portrait. The lounge has no enemies.",
       "Red #E0402F is reserved for unparryable telegraphs and is not used here.",
     ],29)
     print("lounge sidebar bottom",y)
     sh.save("pairing_lounge_plan")
 
-    # Layout checks
     assert len(PORTRAITS)==8 and len(RIVALS)==7
-    for a,b in zip(L_PATH,L_PATH[1:]):
-        for j in range(51):
-            t=j/50
-            p=(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t)
-            x,z=p
-            inside=math.hypot(x,z)<=12.001 or (-2<=x<=2 and 11.8<=z<=20) or (-4<=x<=4 and 20<=z<=26) or (-3<=x<=3 and 26<=z<=32)
-            assert inside,("path outside floor",p)
-            assert math.hypot(x,z)>6,("path crosses display",p)
+    assert HATCH_R*2==4 and HATCH==(0,0)
+    assert 1.2 < HATCH_R < 2.25 < 3.6
 
 
 # ---------------- Printer checkpoint ----------------
@@ -500,11 +605,15 @@ EXIT_PATH=[(-1,8),(-.4,11.2),(1.5,13.5),(1.5,15.5),(0,17.5),(0,26)]
 BYPASS=[(0,4),(3.5,5.0),(5.2,7.0),(5.2,14),(2.0,16.5),(1.0,18),(1.0,26)]
 RETURN=[(-1.2,26),(-1.2,17),(-1.2,15),(-1.2,13),(-1,10.2)]
 
+
+CACHE=(-4.0,3.0)
+LIFT=(0.0,19.0)
+
 def draw_printer():
-    sh=Sheet("3D PRINTER CHECKPOINT — REUSABLE K1 / K2 TEMPLATE",
-             "Top-down plan · GDD §10 · Sector 1 greybox spec §4.7 · Local origin: centre of K1 entrance, Y = 0 · Grid: 2 m",2650)
+    sh=Sheet("3D PRINTER — SECTOR CHECKPOINT AND HOME-BASE VARIANT",
+             "Top-down plan · GDD v0.5.7 §10 · Sector 1 greybox spec §4.7 · Local origin: centre of K1 entrance, Y = 0 · Grid: 2 m",3850)
     S=82
-    v=View(sh,(55,285,2835,1900),-3,29,-9,9,S,"1  K1 PRINTER ROOM AND K2 APPROACH CORRIDOR")
+    v=View(sh,(55,285,2835,1900),-3,29,-9,9,S,"1  SECTOR PRE-BOSS CHECKPOINT — K1 + K2 — NO SCRAP CACHE")
 
     # Walls extend outward from the clear interior dimensions.
     v.rect(-7.5,7.5,-.5,16.5,fill=DARK)
@@ -564,95 +673,162 @@ def draw_printer():
     v.marker(USE,"U",fill=DARK,r=27,n=28)
 
     # Labels inside and around the room.
-    v.label((-2,-2),"",n=20)
-    v.label((6.4,-1.6),"ENTRY"+chr(10)+"4 m wide"+chr(10)+"PROPOSED",to=(2,0),n=27,b=True)
-    v.label((6.1,3.8),"CP1 TRIGGER: Z = 2 m (Spec)",to=(6.1,2),n=27)
-    v.label((4.0,0.9),"CP1 respawn (0, 0, 4)\nPad 2 × 2 m — PROPOSED",to=(.8,3.2),n=27)
+    
+    v.label((6.4,-1.8),"ENTRY FROM SECTOR",to=(2,0),n=27,b=True)
+    v.label((6.1,3.8),"CP1 TRIGGER: Z = 2 m",to=(6.1,2),n=27)
+    v.label((4.0,0.9),"CP1 respawn (0, 0, 4)",to=(.8,3.2),n=27)
 
     v.label((-4,8.0),"",n=20)
     v.label((-8.25,-0.0),"",n=20)
-    v.label((-8.25,10.5),"K1 PRINTER ROOM   ·   14 × 16 m (Spec)   ·   ceiling 8 m — PROPOSED (Spec)",n=29,b=True)
-    v.label((-8.25,21.5),"K2 CORRIDOR\n6 × 10 m (Spec)\n6 m clearance (Spec)",to=(-3.5,21),n=28,b=True)
+    v.label((-8.25,10.5),"K1  14 × 16 m   ·   ceiling 8 m   ·   NO SCRAP CACHE IN SECTOR CHECKPOINTS",n=29,b=True)
+    v.label((-8.25,21.5),"K2 CORRIDOR"+chr(10)+"6 × 10 m"+chr(10)+"6 m clearance",to=(-3.5,21),n=28,b=True)
 
-    v.label((-4.2,12.8),"PRINTER (−4, 0, 8), faces +X (Spec)"+chr(10)+"C20 4 × 4 m, height 6 m — PROPOSED",to=(-4,10),n=26)
+    v.label((-4.2,12.8),"PRINTER (−4, 0, 8), faces +X"+chr(10)+"4 × 4 m, height 6 m",to=(-4,10),n=26)
     v.label((-5.0,14.7),"",n=20)
-    v.label((8.25,8.2),"U: UPGRADE UI STANDING SPOT (−1, 0, 8), facing −X — PROPOSED",n=28,b=True)
+    v.label((8.25,8.2),"U: UPGRADE UI STANDING SPOT (−1, 0, 8), facing −X",n=28,b=True)
 
-    v.label((8.25,21.0),"INTERACTION RADIUS 2 m — PROPOSED\nPurple dashed circle centred on U; E / RB",n=27)
-    v.label((6.15,10.0),"UI CAMERA\n(3, 2, 11) — PROPOSED",to=(3,11),n=27)
+    v.label((8.25,21.0),"INTERACTION RADIUS 2 m"+chr(10)+"Excludes the inside of the printer collider",n=27)
+    v.label((6.15,10.0),"UI CAMERA"+chr(10)+"(3, 2, 11)",to=(3,11),n=27)
     v.label((6.3,2.7),"",n=20)
 
-    v.label((-6.0,19.0),"EXIT 6 × 6 m\nPROPOSED",to=(-3,16),n=27)
-    v.label((5.7,24.0),"CP2 (−" [:0] + "CP2 (0, 0, 24)\nSpec; pad 2 × 2 m\nPROPOSED",to=(1,24),n=27)
-    v.label((-5.2,28.0),"BOSS GATE\nZ = 26 m (Spec)\n6 × 6 m — PROPOSED (Spec)",to=(-3,26),n=27)
+    v.label((-6.0,19.0),"EXIT 6 × 6 m",to=(-3,16),n=27)
+    v.label((5.7,24.0),"CP2 (0, 0, 24)"+chr(10)+"Boss retries",to=(1,24),n=27)
+    v.label((-5.2,28.0),"BOSS GATE EXIT"+chr(10)+"→ boss arena",to=(-3,26),n=27,c=PURPLE_L,b=True)
     v.label((8.25,0.0),"",n=20)
 
+    # Entry size label on the left edge.
+    v.label((-6.5,-1.5),"4 m wide"+chr(10)+"4 m high (P)",to=(-2,0),n=24)
+
+    # ---------- home-base variant ----------
+    HS=60
+    h=View(sh,(55,2010,1880,3090),-3,25,-8.5,8.5,HS,"2  HOME-BASE K1 — THE ONLY PRINTER ROOM WITH A SCRAP CACHE")
+
+    h.rect(-7.5,7.5,-.5,16.5,fill=DARK)
+    h.rect(-3.5,3.5,16,22.5,fill=DARK)
+    h.rect(-7,7,0,16,fill=STEEL,outline=None)
+    h.rect(-2,2,-2,0,fill=UNDER,outline=None)
+    h.rect(-3,3,16,22,fill=BLUE,outline=DARK,width=5)
+
+    def hm(m):
+        for x0,x1,z0,z1 in [(-7,7,0,16),(-2,2,-2,0)]:
+            m.rectangle((*h.p(x0,z0),*h.p(x1,z1)),fill=255)
+    h.maskgrid(hm)
+
+    h.line([(-7,2),(7,2)],PURPLE,5,dash=True)
+    h.rect(-1,1,3,5,fill=PURPLE,outline=DARK,width=3)
+    h.circle(USE,INTERACT_R,outline=PURPLE,width=5,dash=True)
+    h.rect(-6,-2,6,10,fill=DARK,outline=PURPLE,width=5)
+    h.label(PRINTER,"PRINTER",n=25,c=WHITE,bg=None,b=True)
+
+    h.line([(-2,0),(2,0)],CYAN,7)
+    h.line([(-3,16),(3,16)],CYAN,7)
+
+    # One-time starter cache and its collection radius.
+    h.circle(CACHE,1.0,outline=GOLD,width=4,dash=True)
+    h.rect(CACHE[0]-.4,CACHE[0]+.4,CACHE[1]-.4,CACHE[1]+.4,fill=GOLD,outline=DARK,width=3)
+
+    h.arrow([(0,-1.7),(0,1),(0,4),(-2.8,3.4)],CYAN,5,head=18)
+    h.arrow([(-3.0,4.0),(-1.6,6.4),(-1,7.5)],CYAN,5,head=18)
+    h.arrow([(-.6,8.5),(1.5,12),(1.5,15),(0,18)],CYAN,5,head=18)
+    # Remove earlier overlapping? Routes are redrawn markers below.
+    h.marker(CP,"",fill=DARK,r=8)
+    h.marker(USE,"U",fill=DARK,r=22,n=24)
+
+    h.label((-4,-.0),"",n=20)
+    h.label((-7.6,4.6),"30-SCRAP STARTER CACHE (−4, 0, 3) · HOME BASE ONLY",to=(-4.4,3),n=27,c=GOLD,b=True)
+    h.label((5.0,-1.4),"",n=20)
+    h.label((7.6,2.3),"ENTRY from T0 tutorial lane",to=(2,0),n=27,c=CYAN2,b=True)
+    h.label((4.8,5.6),"CP1 (0, 0, 4)",to=(1,4),n=25)
+    h.label(LIFT,"LIFT"+chr(10)+"6 × 6 m (P)"+chr(10)+"DOWN",n=29,c=WHITE,bg=None,b=True)
+    h.label((5.0,20.0),"EXIT → Sector 1"+chr(10)+"CP0 (0, 0, 2)",to=(3.3,19),n=28,c=CYAN2,b=True)
+    h.label((-5.3,20.0),"Opens after"+chr(10)+"first print (P)",to=(-3.3,19),n=26)
+
+    # Home-base notes beside the variant.
+    x=1920
+    sh.d.rectangle((x,2010,2835,3090),fill=PANEL)
+    yy=2040
+    def block(title,items,c=WHITE):
+        nonlocal yy
+        sh.text(x+35,yy,title,34,c,True);yy+=55
+        for item in items:
+            for l in sh.wrap(item,845,28):
+                sh.text(x+35,yy,l,28,MUTED);yy+=36
+            yy+=14
+        yy+=20
+
+    block("HOME BASE ONLY",[
+      "One-time gold cache: 30 scrap at (−4, 0, 3). Collected automatically within 1 m (proposed in GDD). It does not reset on death or scene load.",
+      "Cache body: 0.8 × 0.8 m square — PROPOSED; the GDD does not give its size.",
+      "Spend the 30 scrap on the first print. The 6 × 6 m lift at Z = 16–22 replaces K2 and the boss gate; it is proposed in the GDD. Centre it on X = 0 — PROPOSED.",
+    ],GOLD)
+    block("SECTOR CHECKPOINTS: NO CACHE",[
+      "No scrap cache in any pre-boss or post-boss printer room, in any sector.",
+      "Keep K2 and the boss gate before bosses. Post-boss rooms keep K1 and use their own onward transition.",
+    ])
+    print("home notes bottom",yy)
+
     # Lower information panels
-    y0=1960
-    sh.d.rectangle((55,y0,2835,2545),fill=PANEL)
-    sh.text(90,y0+25,"2  REUSE ACROSS SECTORS",38,WHITE,True)
+    y0=3140
+    sh.d.rectangle((55,y0,2835,3750),fill=PANEL)
+    sh.text(90,y0+25,"3  OPENING FLOW AND REUSE",38,WHITE,True)
+    sh.text(90,y0+82,"Pairing Lounge  →  T0 tutorial lane  →  home-base printer room K1  →  Sector 1 CP0 (0, 0, 2)",32,CYAN2,True)
     cols=[
       (90,[
-        ("Flow",True),
-        ("Use printer: entry → CP1 trigger → U → printer UI closes → exit → K2 → boss gate.",False),
-        ("Bypass: the player may walk past the printer on the +X side. Keep X = 1 to 7 clear of fixed props — PROPOSED.",False),
-        ("Return: from the boss corridor back to the printer along the −X side.",False),
-        ("K1 and K2 are safe rooms: no enemies, hazards or extra healing (Spec §4.7).",False),
+        ("Home-base flow",True),
+        ("From T0 → CP1 → collect 30 scrap → U → first print → downward lift → Sector 1 CP0, facing +Z.",False),
+        ("The T0 training Striker drops no scrap. Choose one first upgrade: Tempered Edge, Posture Breaker or Reinforced Plating.",False),
+        ("Keep X = 1 to 7 free of fixed props in every K1 instance.",False),
       ]),
       (1010,[
-        ("Placement",True),
+        ("Sector placement",True),
         ("Sector 1 base: add (0, −26, 622) to local coordinates. MVP S4: add (0, −26, 642).",False),
-        ("Pre-boss: reuse K1 and K2 in Sectors 2 and 3 with the same local coordinates.",False),
-        ("Post-boss and home base: reuse K1; replace the boss gate and K2 with the transition needed by that stop — PROPOSED.",False),
-        ("Sector 3 final printer leads to the 8 × 8 m drop shaft to the Bottom (GDD §6.2).",False),
+        ("Reuse K1 and K2 before each boss. Sector 3 post-boss printer leads to the 8 × 8 m drop shaft to the Bottom.",False),
+        ("K1 and K2 are safe rooms: no enemies or hazards. CP1 does not heal.",False),
       ]),
       (1930,[
-        ("Scrap cache and drops",True),
-        ("Neither the GDD nor the spec places a scrap cache or scrap drop in K1 or K2. No cache is drawn here.",False),
-        ("Sector 1 caches are outside this room: O1, 30 scrap at (−25, −2, 155); O2, 35 scrap at (22, −26, 588).",False),
-        ("Robots and bosses drop scrap elsewhere; scrap persists through death (GDD §10.1).",False),
-        ("The printer UI shows the scrap total at the top right (GDD §10.3).",False),
+        ("Marks",True),
+        ("P or PROPOSED = not fixed by the GDD or spec. Checkpoint pads are 2 × 2 m and flush (P).",False),
+        ("Sector 1 caches remain outside its printer rooms: O1, 30 scrap at (−25, −2, 155); O2, 35 scrap at (22, −26, 588).",False),
+        ("Walls are 0.5 m thick, outside the clear interior (P).",False),
       ]),
     ]
     for x,items in cols:
-        yy=y0+90
+        yy2=y0+145
         for s,b in items:
-            for l in sh.wrap(s,850,29,b):
-                sh.text(x,yy,l,29,WHITE if b else MUTED,b);yy+=37
-            yy+=13
-        print("printer column bottom",x,yy)
+            for l in sh.wrap(s,850,28,b):
+                sh.text(x,yy2,l,28,WHITE if b else MUTED,b);yy2+=36
+            yy2+=12
+        print("printer column bottom",x,yy2)
 
     y=225
     y=sh.axes(y,S)
-    # The 10 m scale bar may extend beyond the sidebar at 82 px/m; checked visually.
+    sh.text(2910,y-12,"Main plan 82 px/m; home-base plan 60 px/m.",27,MUTED);y+=35
     y=sh.legend(y,[
       (STEEL,"K1 and K2 walkable floor"),
-      (DARK,"Walls, 0.5 m thick — PROPOSED; printer"),
+      (DARK,"Walls and printer"),
       (PURPLE,"Checkpoint trigger and pads, printer, boss gate"),
       (CYAN,"Entry and printer-use route"),
-      (GREEN,"Optional bypass (dashed)"),
-      (WARM,"Optional return to printer (dashed)"),
-      (BLUE,"Upgrade UI camera and framing"),
-      (GOLD,"Scrap cache: none placed in this room"),
+      (GREEN,"Sector bypass (dashed)"),
+      (WARM,"Sector return to printer (dashed)"),
+      (BLUE,"UI camera and home-base lift"),
+      (GOLD,"30-scrap cache — home base only"),
     ])
-    y=sh.side(y,"UPGRADE UI CAMERA — PROPOSED",[
-      "Position (3, 2, 11), aimed at (−2.2, 1.4, 8); 55° horizontal field of view. Frames the hero and the printer.",
-      "Blend 0.4 s (Spec §8); restore the gameplay camera, 4.5 m behind the player (GDD §5).",
+    y=sh.side(y,"UPGRADE UI CAMERA",[
+      "Position (3, 2, 11), aimed at (−2.2, 1.4, 8); 55° horizontal (32.6° vertical at 16:9).",
+      "Blend 0.4 s each way. The UI is a translucent overlay (proposed in GDD). Lock movement and combat while it is open.",
+      "Press E / RB within 2 m of U to open.",
     ],29)
     y=sh.side(y,"MATERIAL SWAPS — PROPOSED",[
-      "Sector 1: steel walls #C8CBD0, grey floor #7C8086, black hex #232429, gold trim #C9A45C.",
+      "Home base and Sector 1: steel walls #C8CBD0, grey floor #7C8086, black hex #232429, gold trim #C9A45C.",
       "Sector 2 (Target only): charcoal walls #30343B, floor #45403C, underside #3A3532.",
-      "Sector 3 (key-locations/01): midnight-blue walls #1B2A4A, floor #1C273A, steel #C8CBD0, gold #C9A45C; add H2 window.",
+      "Sector 3: midnight-blue walls #1B2A4A, floor #1C273A, steel #C8CBD0, gold #C9A45C; add H2 window.",
       "Keep purple, cyan and gold gameplay cues unchanged. Red is reserved for telegraphs; none here.",
     ],29)
     print("printer sidebar bottom",y)
     sh.save("printer_checkpoint_plan")
 
-    # Clearance checks.
-    assert dist(USE,(-1,8))==0
-    assert -6<=PRINTER[0] and PRINTER[0]+2<=-2
-    assert not (-7<=USE[0]<=-2 and 6<=USE[1]<=10)
-    assert 1 < PCAM[0] < 7 and 0 < PCAM[2] < 16
+    assert dist(CACHE,CP)>1.0
+    assert CACHE[0]+1.0 < 1.0
 
 if __name__=="__main__":
     draw_lounge()

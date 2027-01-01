@@ -1,0 +1,99 @@
+{
+  "spec": "docs/design/sector4-miyako-stretch-spec.md",
+  "spec_commit": "095ff02 (spec unchanged from e7719e4)",
+  "constants": {
+    "g_up": 30.471,
+    "v_launch": 11.579,
+    "g_down": 45.0,
+    "dj_launch": 9.877,
+    "dj_g_up": 30.483,
+    "v_run": 8.0,
+    "dash_analytic_m": 5.0
+  },
+  "route_length_check": {
+    "z_start_m": 0.0,
+    "z_end_m": 220.0,
+    "total_length_m": 220.0,
+    "matches_spec_220m": true,
+    "segments_count": 17
+  },
+  "arena_check": {
+    "center_unity": [
+      0.0,
+      -50.0,
+      182.0
+    ],
+    "floor_diameter_m": 36.0,
+    "floor_radius_m": 18.0,
+    "lockon_release_diameter_m": 40.0,
+    "lockon_release_radius_m": 20.0,
+    "entry_exit_width_m": 6.0,
+    "hero_start_unity": [
+      0.0,
+      -50.0,
+      172.0
+    ],
+    "boss_start_unity": [
+      0.0,
+      -50.0,
+      182.0
+    ],
+    "ceiling_clearance_m": 12.4,
+    "lantern_posts_count": 4,
+    "lantern_posts_radius_m": 20.6,
+    "status": "PASS"
+  },
+  "gaps": [
+    {
+      "id": "S4-G1",
+      "name": "Main corridor gap (Z=52..60, Y=-48 -> -50)",
+      "gap_m": 8.0,
+      "delta_y_m": -2.0,
+      "spec_note": "Spec 3.2: Double-jump gap S4-G1 (4x8 m, deltaY -2 m; Jump + air dash reaches 11.50 m).",
+      "analytic": {
+        "single_jump": 6.496,
+        "jump_air_dash": 11.496,
+        "jump_double_jump": 9.694,
+        "jump_double_jump_air_dash": 14.694
+      },
+      "numeric_6000hz": {
+        "single_jump": 6.496,
+        "jump_air_dash": 12.936,
+        "jump_double_jump": 9.695,
+        "jump_double_jump_air_dash": 16.135
+      },
+      "status": "PASS",
+      "finding": "Single jump alone falls short (6.46 m < 8.0 m); jump+air-dash (11.46 m analytic / 12.90 m numeric) or double jump (9.65 m analytic) clears with comfortable margin."
+    },
+    {
+      "id": "S4-O1",
+      "name": "PROPOSED Optional cache side platform off S4-C1 (X=+2..+11 gap=9.0 m, deltaY=+1.0 m)",
+      "gap_m": 9.0,
+      "delta_y_m": 1.0,
+      "spec_note": "Spec 3.2: 4x4 side platform off S4-C1 lane, reached by a double jump (30 XP/scrap). Offset & elevation PROPOSED.",
+      "analytic": {
+        "single_jump": 4.888,
+        "jump_air_dash": 9.888,
+        "jump_double_jump": 8.454,
+        "jump_double_jump_air_dash": 13.454
+      },
+      "numeric_6000hz": {
+        "single_jump": 4.887,
+        "jump_air_dash": 11.327,
+        "jump_double_jump": 8.455,
+        "jump_double_jump_air_dash": 14.895
+      },
+      "status": "PASS",
+      "finding": "At 9.0 m horizontal gap and +1.0 m step-up (landing edge X=+11.0 m, centre X=+13.0 m, Z=46 m, Y=-47 m): single jump fails (4.35 m), jump+double-jump+air-dash clears cleanly (13.11 m analytic / 14.55 m numeric)."
+    },
+    {
+      "id": "S4-DROP",
+      "name": "Exit drop shaft (Z=220, Y=-50 -> Bottom Y=-80)",
+      "gap_m": 0.0,
+      "delta_y_m": -30.0,
+      "spec_note": "Controlled drop to Bottom (Y=-80), no fall damage. WIRING NOTE: Spec 3.1/3.2 state a 32 m drop to Y=-80, but after S4-G1 drops Y=-48 -> -50, the lip at Z=218-220 sits at Y=-50, so Y=-50 to Y=-80 is 30.0 m (not 32.0 m).",
+      "status": "FLAGGED_WIRING_MISMATCH",
+      "finding": "Drop height from lip Y=-50 to Bottom Y=-80 is 30.0 m (2 m shorter than the 32 m stated in spec 3.1/3.2). Either adjust Bottom link to 30 m or keep S4-G1 flat at Y=-48."
+    }
+  ]
+}

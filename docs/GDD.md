@@ -1,9 +1,19 @@
-# [TITLE] — Game Design Document v0.4 (revised draft)
+# [TITLE] — Game Design Document v0.5 (revised draft)
 
-> **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.4 aligns movement and combat with the player controller spec and records the checked jam minimum.
+> **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
+
+## Changelog v0.5 (Jan 1, 2027)
+
+- **1. Deathblow timing:** the cut, segment removal, hit-stop, camera shake and audio sting now fire from `OnDeathblowImpact` at 0.40 s; both fighters remain locked until the 0.90 s animation ends (§4.1, §4.3, §4.5).
+- **2. Approach dash:** the player's deathblow approach dash is 0.12 s, owned by `player-controller-tuning.md` (§4.3).
+- **3. Parry event authority:** the player-side `ParryResolver` and its single `OnParryResolved` event are the only source for contact results, audio and VFX (§4.2, §13).
+- **4. Music sync:** Boss #1 intro and phase transition are aligned to 180 BPM music: first intro 5.33 s (4 bars), retry intro 2.67 s (2 bars), and deathblow plus phase transition 2.67 s (2 bars, trimmed from 2.9 s) (§8, §8.1).
+- **5. Sector 1 enemies:** added the art-name mapping, the Striker's delayed white cut and red low sweep, and the second S3 Lancer's cloaking from the encounters spec (§9).
+- **Cradle Chamber:** added the proposed final-boss arena layout (§8.4).
+- Updated the AI tools log (§16).
 
 ## Changelog v0.4 (Jan 1, 2027)
 
@@ -103,7 +113,7 @@ Rebinding in settings (target tier).
 | Aerial light (×2) | Light in air | 0.08 | 0.08 | 0.20 | 8 | 6 | Holds height briefly |
 | Aerial plunge | Heavy in air | 0.20 | until land | 0.30 | 22 | 25 | Small shockwave on landing |
 | Dash strike | Dash + Light | 0.06 | 0.10 | 0.25 | 12 | 10 | Gap closer, 4 m |
-| Deathblow | Interact near broken enemy | — | — | 0.9 total | Kills squad robots; removes the boss's current health segment | — | Invulnerable during animation; the only way to kill a boss |
+| Deathblow | Interact near broken enemy | Impact at 0.40 s | — | 0.9 total | Kills squad robots; removes the boss's current health segment | — | Invulnerable during animation; the only way to kill a boss |
 
 - Combo input buffer: **0.20 s**. Attacks can be cancelled into dash or parry after the active frames.
 - Hitstop on hit: 0.04 s (light, including aerial light and dash strike), 0.07 s (heavy, including plunge), 0.10 s (perfect parry). Additional values: 0.06 s (normal parry), 0.03 s (guard), 0.05 s (player takes a hit), 0.12 s (player or enemy posture break), 0.12 s (deathblow impact). All hit-stop durations use unscaled real time, excluding pause. Overlapping hit-stops use the longest remaining duration rather than adding together.
@@ -127,6 +137,8 @@ Rules:
 - **Giant-punch exception:** the spectacle parry uses unscaled real time: any fresh Parry press within **0.60 s** succeeds, or **0.90 s** with assist. It overrides the normal window and ignores the spam penalty (§8.3, §13).
 - Facing: parry covers a 140° frontal arc. Attacks from behind cannot be parried.
 
+**Single contact authority:** a player-side `ParryResolver` decides the result of every parry, guard or hit contact between an enemy attack and the player, and fires a single `OnParryResolved(result: Perfect|Normal|Guard|Hit, attacker, defender, attackId)` event per contact. `attacker` is the boss or enemy (the shooter for a projectile), `defender` is the player, and `attackId` identifies the individual hit. The resolver first applies the player's damage, posture and Focus changes, then fires the event. Bosses and enemies listen to it and apply their own recoil and posture changes exactly once. Audio and VFX for these contacts hook only `OnParryResolved`; bosses and enemies do not fire their own parry audio event. A red attack that connects resolves as `Hit`. A dodge, jump or miss with no contact fires no contact event and plays no impact sound. The separate hits the player lands on enemies keep their own damage events, and deathblows use `OnDeathblowImpact`. This replaces the former `OnBossAttackResolved` and `OnEnemyHitResolved` events; the prototype's `PlayerVitals.AttackResolved` must be migrated to the resolver too.
+
 ### 4.3 Posture and deathblows
 
 Both the player and every enemy have a **posture meter** that fills toward a break.
@@ -147,12 +159,14 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 1. **Posture break:** posture reaches max while the current segment still has HP. The boss is broken for **2.5 s** and shows a deathblow prompt. If the player does not use the deathblow in time, the boss recovers, posture resets to 0, and she gets 1.0 s of armor. Damage dealt during this break still counts; if it reduces HP to 0, the break becomes a forced break.
 2. **Forced break (HP 0):** HP clamps at **0**. The boss immediately cancels her current attack and hitboxes, her posture is set to max, and she enters a forced break. The deathblow prompt appears at once and stays visible across the arena. **This break never times out.** The boss takes no further damage and cannot recover.
 
+**Deathblow timing:** The cut applies at **0.40 s (frame 24)**, the impact frame, through the hero's animation event `OnDeathblowImpact`. That event removes the HP segment (or kills the squad robot) exactly once and fires the 0.12 s hit-stop, camera shake and audio sting together. The animation continues from 0.40 s to **0.90 s (frame 54)** as follow-through and recovery. Player and target stay locked until 0.90 s. Ending the animation only releases the lock; it must not apply the cut. The prototype's call to `ReceiveDeathblow()` at 0.90 s must move to this impact event.
+
 **Deathblow result**
 - A deathblow removes the boss's **current health segment**, whether the break came from posture or from HP 0.
-- If segments remain: play a short phase transition, reset posture to 0, fill the next segment's HP, and give the boss 1.0 s of armor after the transition.
+- If segments remain: play a short phase transition (§8.1), reset posture to 0, fill the next segment's HP, and give the boss 1.0 s of armor after the transition.
 - If it was the **final segment**: the boss shuts down. **No boss, including the final boss, can die any other way.** Direct damage, reflected projectiles, Focus moves, hazards and falls only reduce HP and never kill a boss.
 - During a forced break, summoned adds stop attacking until the deathblow resolves. On the final deathblow they shut down too.
-- **Prompt and range:** normal deathblows require the player to be within 2.2 m. For a forced break, pressing Deathblow within 6.0 m dashes the hero to the boss; beyond that, an on-screen marker points to her. Only a fresh Deathblow press triggers it.
+- **Prompt and range:** normal deathblows require the player to be within 2.2 m. For a forced break, pressing Deathblow within 6.0 m dashes the hero to the boss in **0.12 s**, reading `deathblowApproachTime` from [`player-controller-tuning.md`](design/player-controller-tuning.md) §7.4, which owns player movement values; beyond that, an on-screen marker points to her. Only a fresh Deathblow press triggers it.
 - Every deathblow is stylized: a flash, a cut through armor or a core lock, sparks and a shutdown. No gore.
 
 **Robots:** squad robots can be shut down either by HP reaching 0 or by a deathblow while broken. The deathblow-only rule applies to bosses only.
@@ -203,6 +217,11 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 | `deathblow_range` | 2.2 m |
 | `forced_deathblow_range` | 6.0 m (hero dashes to boss) |
 | `deathblow_duration` | 0.9 s |
+| `deathblow_impact_time` | 0.40 s (frame 24), via `OnDeathblowImpact` |
+| `deathblowApproachTime` | 0.12 s, within the 0.90 s deathblow; owned by `player-controller-tuning.md` |
+| `boss_intro_first` | Boss #1: 5.33 s (4 bars, exactly 16/3 s); nameplate at 2.67 s |
+| `boss_intro_retry` | Boss #1: 2.67 s (2 bars, exactly 8/3 s); skippable after 0.5 s |
+| `boss_deathblow_and_phase_transition` | Boss #1: 2.67 s total (2 bars, exactly 8/3 s) from the start of a non-final deathblow to the next phase |
 | `spectacle_success_posture` | 40 |
 | `spectacle_fail_damage` | 35 |
 | `spectacle_assist_window` | 0.90 s (real time), after 2 consecutive misses |
@@ -286,7 +305,7 @@ For other bosses, use the same base multipliers on that attack's posture value: 
 
 **Trailer timing (calculated, assuming the next attack is scripted as Blade combo):** in Phase 1, perfect-parry the whole first blade combo (0 s, 0.50 s, 1.40 s; hit 3 is the delayed cut with 0.80 s startup), then the first hit of the next blade combo after 1.5 s stagger + 0.80 s neutral + 0.60 s startup. That is **4 perfect parries, 4.30 s of gameplay time** from first parry to break. In Phase 2, the first three are at 0 s, 0.45 s and 1.30 s (hit 3 startup 0.75 s), followed by 1.5 s stagger + 0.50 s neutral + 0.60 s startup = **3.90 s**. Add 0.30 s real time for the three earlier perfect-parry hit-stops if none overlap. The gap before the fourth parry is 2.90 s in Phase 1 and 2.60 s in Phase 2, both under the 3.0 s regeneration delay. Random AI or player positioning can make a normal playthrough longer; script the fourth attack for a trailer.
 
-**Audio and Unity (proposed):** emit `OnBossPostureChanged` with the resulting posture and maximum after every nonzero change. Use distinct sounds for a clean player hit, a blocked player hit, a normal parry, a perfect parry, a player guard, a hit on the player, and a posture break. If the boss blocks, play only the boss-block sound; if an attack is avoided, play no posture-impact sound. Store these values as per-move and per-hit data shared by all Duelist girls.
+**Audio and Unity (proposed):** emit `OnBossPostureChanged` with the resulting posture and maximum after every nonzero change. Use distinct sounds for a clean player hit, a blocked player hit, a normal parry, a perfect parry, a player guard, a hit on the player, and a posture break. Enemy attacks contacting the player play their parry, guard and hit audio and VFX only from `OnParryResolved` (§4.2). If the boss blocks, play only the boss-block sound; if an attack is avoided, play no posture-impact sound. Store these values as per-move and per-hit data shared by all Duelist girls.
 
 <!-- posture-matrix:end -->
 
@@ -620,7 +639,7 @@ General boss rules:
 - Bosses use the shared posture and deathblow system (§4.3). **Every boss dies only to a deathblow on her final health segment.**
 - HP, posture, phase count and gear belong to the **sector slot**. The girl determines appearance, weapon, VFX tint and banter.
 - Every boss has at least one clearly telegraphed **parry opportunity** per combo string, and at least one **red-glow unparryable** attack to force dodges. Telegraphs are always **white (parryable)** or **red (unparryable)**; personal colors never replace them.
-- Phase transitions happen after a deathblow removes a non-final segment: short invulnerable animation + the girl's phase-change line.
+- Phase transitions happen after a deathblow removes a non-final segment: short invulnerable animation + the girl's phase-change line. The timed sequence for Boss #1 is in §8.1. **(proposed)** Use the same durations for the other bosses as a default, checking their own music tempos and the Sector 3 Titan growth before locking their Timelines.
 - Checkpoints at the printer just before each boss gate, and at the boss gate itself for boss retries.
 - Defeat: stylized shutdown (sparks, lights dimming, kneeling), no gore. Drop **boss gear** + scrap.
 - Arenas are wide and open, with clear space for dashes. Weapons within an archetype share the same hitbox dimensions.
@@ -641,6 +660,17 @@ General boss rules:
 | Leaping overhead cut | 2 | Jumps high, shadow under landing point | Dodge away | 22 | 30 |
 
 - **Phase 2:** adds thrust flurry and leaping overhead cut; attacks chain slightly faster, personal VFX intensify.
+**Intro and phase-transition timing (Boss #1)**
+
+- Boss #1 music is **180 BPM, 4/4**: one beat = 1/3 s ≈ 0.333 s, and **one bar = 4 × 60 / 180 = 4/3 s ≈ 1.333 s**. **2.67 s is two bars** (exactly 8/3 s) and **5.33 s is four bars** (exactly 16/3 s). Store the exact fractions; do not accumulate rounded values. At 60 FPS these are exactly 160 and 320 frames.
+- **First intro:** **5.33 s (4 bars)**. The nameplate slams onto the screen at **2.67 s**, the downbeat of **bar 3**. Phase 1 music and combat start at 5.33 s, the next downbeat.
+- **Retry intro:** **2.67 s (2 bars)**, skippable after the first **0.5 s**, without repeating the intro line.
+- **Intro invulnerability:** both fighters take no damage for the whole intro: 5.33 s on first encounter or 2.67 s on retry, ending early only if the intro is skipped.
+- **Phase transition:** **2.67 s (2 bars)** from the start of the non-final deathblow to Phase 2, trimmed from 2.9 s (formerly 0.9 s + 2.0 s). The deathblow occupies 0–0.90 s, with its impact at 0.40 s; the phase-transition animation starts when the deathblow lock ends and fills the rest of the 2.67 s.
+- **Transition invulnerability and armor:** both fighters are invulnerable for the full 2.67 s and no boss hitboxes are active. The **1.0 s armor starts at 2.67 s**, when Phase 2 combat and its music begin, and ends at **3.67 s**.
+- **Music-synced clock (proposed):** drive intro and non-final deathblow/phase-transition sequences from a start time on the music clock, paused only by the pause menu. The 0.12 s deathblow hit-stop still freezes the characters at impact; keep the deathblow animation and lock at its own 0.90 s of animation time, then absorb that 0.12 s into the following phase-transition animation so Phase 2 still starts on the scheduled downbeat. The phase-transition animation therefore lasts about **1.65 s** with the standard hit-stop (1.77 s if no hit-stop occurs). Music stays at pitch 1 during hit-stop.
+- **Audio follow-up:** the current music direction has a 2-bar (2.67 s) intro sting. Use it for retries and extend it to 4 bars for the first intro, with an accent at the nameplate slam.
+
 - **Parry payoff:** 3 perfect parries in a row stagger her for 1.5 s (free hits). See §4.6 for every posture value.
 - **Gear drop:** **Sector 1 mobility core** → blueprint: **Twin Thrusters** (+1 air dash charge).
 
@@ -686,8 +716,8 @@ General boss rules:
 1. Telegraph: 1.2 s wind-up, audio rumble, fist glow in the girl's color with a white parry flash at the end.
 2. When the fist starts moving toward the player, time drops to **0.20×** for up to **0.60 s real time** (≈0.12 s game time). Music muffles. Cinemachine blends to a low side angle that frames the hero, the katana and the incoming fist.
 3. A **parry prompt** appears on the unscaled UI. Use the normal parry input.
-4. A fresh parry press anywhere during the **0.60 s unscaled real-time** prompt = **spectacle parry** (overrides the normal parry window and ignores the spam penalty): huge white-gold spark burst, shockwave ring, camera kick, the fist is knocked aside, the boss staggers and takes **40 posture damage**. Slow-mo ends with a short 0.15 s real-time ramp back to normal speed. If this fills her posture, she breaks normally (§4.3).
-5. No parry = full hit (35 damage, 50 posture) and knockback; slow-mo ends.
+4. A fresh parry press anywhere during the **0.60 s unscaled real-time** prompt = **spectacle parry** (resolved by `ParryResolver`, which fires `OnParryResolved` with `Perfect`; it overrides the normal parry window and ignores the spam penalty): huge white-gold spark burst, shockwave ring, camera kick, the fist is knocked aside, the boss staggers and takes **40 posture damage**. Slow-mo ends with a short 0.15 s real-time ramp back to normal speed. If this fills her posture, she breaks normally (§4.3).
+5. No parry = full hit (35 damage, 50 posture) and knockback; `ParryResolver` fires `OnParryResolved` with `Hit`; slow-mo ends.
 6. If the boss reaches 0 HP during the wind-up, cancel the giant punch and enter the forced break immediately. The giant punch never replaces or triggers the final kill by itself. Every Sector 3 fight still ends with the player's deathblow.
 7. Assist option (settings): if the player misses the spectacle parry twice in a row, slow-mo and the prompt last **0.90 s unscaled real time**.
 8. On player death, scene change or interruption, restore normal time scale and gameplay camera.
@@ -713,6 +743,40 @@ General boss rules:
 - **Deathblow placement:** the engine kneels and exposes its core at hero height when broken, so the same deathblow rules and ranges apply.
 - **Ending:** final deathblow opens the core; the chosen girl is freed.
 
+**Cradle Chamber arena (proposed)**
+
+| Element | Layout |
+|---|---|
+| Floor | Circular, **40 m diameter** (radius 20 m), flat. Walls rise at the rim. No pits or hazards |
+| Axis | Cradle at **0°** (back); entry at **180°** (front) |
+| Operator plinths | **5** plinths at a radius of **16 m** from center, evenly spaced **72°** apart: plinth 1 at **180°** (front, between the entry and center), then plinth 2 at **108°**, plinth 3 at **36°**, plinth 4 at **324°** and plinth 5 at **252°**. The 36° and 324° plinths flank the cradle. Each base is an octagon **4 m across and 1 m tall**, with solid collision, usable as cover from missiles. Above it is a non-colliding hologram cylinder **2 m in diameter and 2.4 m tall**, containing a life-size operator hologram |
+| Operators | Fill plinths 1 → 5 in roster order from `RunLineup.operatorIds`. **Target build:** 4 operators light plinths 1–4; plinth 5 stays dark. **MVP:** all 5 are lit. These are the five operator marker positions in §7.4 |
+| Cradle | **8 m wide × 6 m deep** on a **1 m dais**, recessed into a back-wall alcove so its front face sits at the rim (**20 m** from center) and takes no floor space. Arch **10 m tall**. Stays closed during the fight and opens on the final deathblow |
+| Engine start | Docked in front of the cradle at a radius of **12 m** on the **0°** axis; steps to center when the fight starts |
+| Entry | Doorway **6 m wide × 6 m tall** at **180°** in the rim wall; seals behind the player. The boss-gate checkpoint sits just outside it; retries start there, as with other bosses |
+| Ceiling | Dome, **24 m** high at center and **16 m** at the rim wall, leaving headroom for the engine (proposed ~12 m tall) and the giant-punch slow-mo camera |
+
+Dimensions are snapped to the **2 m module**; the 1 m plinth and dais heights are half a module. Circular and 72° positions follow the exact angles above, with those angles taking priority over grid snapping.
+
+Top view (sketch, not to scale):
+
+```text
+                 [ CRADLE 0° ]
+            .-'''-------------'''.-
+        .'       4           3       '.
+      .'              E                '.
+     /                                   \
+     |                 +                 |
+     \                                   /
+      '.       5               2       .'
+        '.                             .'
+          '-..          1          ..-'
+              ''----[ ENTRY ]----''
+                     outside: checkpoint
+
+E = engine start; + = center; 1–5 = operator plinths.
+```
+
 ### 8.5 Stretch Sector 4 (optional)
 
 - Insert an optional sector before the Crown Spire. Use the extra boss's existing archetype; draw her uniformly from the run's final-engine operator list (§7.2), and leave the remaining three rivals as final-engine operators. This needs no new moveset and still draws only from the unpicked girls.
@@ -727,12 +791,42 @@ Faceless combat-doll robots, clearly adult-proportioned, fully armored plating, 
 
 | Type | Role | HP | Posture | Behavior | Drops (scrap) |
 |---|---|---|---|---|---|
-| **R-1 Striker** | Basic melee | 40 | 40 | 2-hit slash string, parryable; slow | 8 |
-| **R-2 Lancer** | Reach melee | 50 | 50 | Long thrust (parry), occasional red-glow lunging stab | 10 |
+| **R-1 Striker** | Basic melee | 40 | 40 | 2-hit slash string, parryable; slow. From S2 onward, adds a delayed white cut and a red low sweep **(proposed)** | 8 |
+| **R-2 Lancer** | Reach melee | 50 | 50 | Long thrust (parry), occasional red-glow lunging stab; only the second Lancer in S3 cloaks **(proposed)** | 10 |
 | **R-3 Gunner** | Ranged | 30 | 30 | Aimed shots with laser sight; perfect parry reflects | 10 |
 | **R-4 Bulwark** | Shield | 80 | 80 | Frontal shield blocks light attacks; shield bash (parry to break guard); heavy attack breaks shield | 15 |
 | **R-5 Drone** (stretch) | Flying harasser | 20 | 20 | Dives, drops small bombs | 6 |
 | **R-6 Captain** (target) | Elite leader | 120 | 90 | Striker moveset + 3-hit string + buffs nearby robots' posture recovery | 30 |
+
+**Art-name mapping for Sector 1 (proposed)**
+
+Art files are in `concept-art/placeholders/2027-01-01/robot-girls/`. Use the GDD names in gameplay, data and UI.
+
+| Name used here and in GDD | Data ID | Art folder file | Reason |
+|---|---|---|---|
+| **R-1 Striker** | `r1_striker` | `combat-android_r3_pick.jpg` (combat android) | Standard unit → basic melee |
+| **R-3 Gunner** | `r3_gunner` | `assault-robot_r3_pick.jpg` (assault) | Broad-shouldered unit → carbine and ranged pressure |
+| **R-2 Lancer** | `r2_lancer` | `infiltrator_final_r2v2.jpg` (infiltrator) | Flanker → reach attacks and the GDD Lancer's red moves |
+
+**Sector 1 enemy additions (proposed)**
+
+Copied from [`sector1-encounters-spec.md`](design/sector1-encounters-spec.md). **S1, S2 and S3 here are Sector 1's first, second and third squad fights**, not sectors. The tutorial uses the basic Striker pattern too.
+
+S1 Strikers use only the two-hit Slash string. From S2 onward, Strikers add these two moves. Do not use Low sweep twice in a row. Timings are at 60 FPS.
+
+| Attack (**proposed**) | Telegraph and tell | Startup / Active / Recovery | Range | Player response | HP damage | Posture damage | Cooldown |
+|---|---|---|---|---|---|---|---|
+| **Delayed cut** | **White.** Holds blade overhead, then downward cut; rising tone. S2 onward | 60f / 8f / 60f<br>1 / 0.133 / 1 s | 2.6 m, 80° arc | Wait, then parry | 12 | **Player:** perfect 0; normal 5; guard 12; hit 20<br>**Robot:** perfect 30; normal 20; guard/hit 0 | 240f (4.00 s) |
+| **Low sweep** | **Red.** Crouches, blade near floor; red ring and low alarm. S2 onward | 48f / 10f / 54f<br>0.8 / 0.167 / 0.9 s | 360°, radius 2.5 m; height 0–0.6 m | Dash sideways or jump | 12 | **Player:** 20 if hit, including parry/guard attempt<br>**Robot:** 0 | 300f (5.00 s) |
+
+**Lancer cloaking (proposed):** only the second Lancer in S3, Lancer B in wave 2, cloaks. Lancer A never cloaks and opens with Long thrust, followed by Lunging stab. Lancer B starts visible and cloaks after its first 3.0 s.
+
+1. After at least **3.0 s** visible and without a token, the Lancer may cloak while moving to a flank.
+2. Cloaking lasts up to **3.0 s**. The body becomes a distorted shimmer but retains a dotted cyan outline and a soft looping electronic warble. It is never fully invisible.
+3. A cloaked Lancer cannot attack or hold a token. Any player hit reveals it immediately.
+4. To attack, it first spends **24f (0.40 s)** becoming fully visible, with a rising synthetic chime. Only then may it request a token and begin a full white or red telegraph.
+5. Cooldown between cloaks: **6.0 s**. Only one robot may be cloaked at a time. Show the same off-screen cue if it reveals behind the camera.
+6. MVP has no Lancer and no cloaking.
 
 Refill drops: ~25% chance of HP refill (+30 HP) or Focus refill (+30) from any robot.
 
@@ -883,6 +977,7 @@ Target range after playtest tuning: **48–56 min**. If early playtests run long
   - Treat these assets as configuration. Keep current HP, posture and inventory in runtime objects, because editing ScriptableObject values during Editor play mode can persist after play mode ends.
 - **Spawning a boss:** instantiate the girl's prefab, attach her weapon to a named hand or focus socket, assign the archetype's Animator Controller, apply palette tints with a MaterialPropertyBlock or material variants, and initialize stats from SectorData. Enable the shared Titan module only in Sector 3.
 - **State and animation:** a C# state machine per fighter (Intro, Idle, Approach, Telegraph, Attack, Recovery, Broken, ForcedBroken, Deathblow, PhaseTransition, Shutdown) drives **Animator** states. Use Animator Controller sub-state machines for attack combos, and open/close hitboxes through Animation Events or the move data. Only the final-segment deathblow state may transition a boss to Shutdown. Store the saved run lineup separately from checkpoint combat state.
+- **Contact resolution:** the player-side `ParryResolver` emits the single `OnParryResolved` event defined in §4.2. Bosses and enemies subscribe for recoil and posture; audio and VFX subscribe only to that event for defensive contacts.
 - **Character and camera:** use Unity's Input System for keyboard and gamepad, CharacterController for the player, NavMeshAgent or direct steering for enemies, and Cinemachine for gameplay, lock-on and cutscene cameras. Use URP materials and Shader Graph for the toon look.
 - **Giant punch (Timeline + Cinemachine):** use one reusable set-piece controller. Bind the current girl, her fist target and the hero at runtime.
   1. The boss state machine starts the 1.2 s wind-up through the Animator.
@@ -945,5 +1040,7 @@ Target range after playtest tuning: **48–56 min**. If early playtests run long
 | Grok Bot (Jam Game & Boss Designer) | Player controller tuning spec (source of the v0.4 tuning decisions) and Boss #1 Duelist spec; alignment of the Boss #1 retry and combat rules with GDD v0.4 | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.4 revision: resolved nine controller tuning inconsistencies, updated tuning tables, checked jam playtime rules against repository documents and the public jam site, and added the changelog | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.4 and Boss #1 posture damage matrix, including proposed blocked-hit values and trailer timing calculations | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | Sector 1 enemy encounter spec, including proposed enemy moves, squad placements, scrap drops and the art-name mapping for robot-girl placeholders | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.5 revision and alignment of the Boss #1, player controller and Sector 1 encounter specs: deathblow and approach-dash timing, single parry event authority, music-synced intros and transitions, folded-in enemy updates, and the proposed Cradle Chamber arena | Jan 1, 2027 (America/Detroit) |
 
 Add these entries to `AI_DISCLOSURE.md` when the doc is committed.

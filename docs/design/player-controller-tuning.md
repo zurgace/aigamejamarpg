@@ -1,6 +1,6 @@
 # Player controller tuning targets — Unity URP
 
-> **Source of truth:** [GDD.md](GDD.md) v0.3. Values marked **GDD** are reused exactly. Every value or behavior marked **proposed** is an addition for this spec. **Derived** values are calculated from those rules. Frames are conversions at 60 FPS (1 frame = 16.667 ms); store seconds and do not round stored values. Times are scaled gameplay time unless marked **real time**. Base character unless a row says otherwise.
+> **Source of truth:** [GDD.md](../GDD.md) v0.5. Values marked **GDD** are reused exactly. Every value or behavior marked **proposed** is an addition for this spec. **Derived** values are calculated from those rules. Frames are conversions at 60 FPS (1 frame = 16.667 ms); store seconds and do not round stored values. Times are scaled gameplay time unless marked **real time**. Base character unless a row says otherwise.
 
 ## 1. Ground movement
 
@@ -221,6 +221,8 @@ The table rows are **GDD**, except dash avoidance (**proposed** application of i
 | Guard at 0 Focus | Guarding still works; Focus clamps at 0 | proposed |
 | Hit resolution order | Deathblow/respawn invulnerability → dash i-frames → parry/guard → full hit | proposed |
 
+Player-side `ParryResolver` decides every contact between an enemy attack and the player and fires one `OnParryResolved(result: Perfect|Normal|Guard|Hit, attacker, defender, attackId)` event (GDD §4.2). Bosses and enemies listen for recoil and posture. Audio and VFX hook only this event for defensive contacts.
+
 ### 7.3 Player posture
 
 | Event | Player posture | Source |
@@ -257,10 +259,11 @@ Deathblow input: **E** or **RB / R1**. Only a **fresh** Deathblow press triggers
 | Boss, forced break at 0 HP | **No timeout** | 6.0 m; hero dashes to boss. Beyond 6.0 m, marker points to boss | Removes current health segment; final segment shuts boss down |
 
 - The window table is **GDD**. If a normal boss break expires, the boss recovers, resets posture to 0 and gets 1.0 s armor. If damage reduces the boss to 0 HP during a normal break, it becomes a forced break (**GDD**).
-- Deathblow lasts **0.90 s**, and the player is **invulnerable** throughout (**GDD**). Only deathblow kills a boss.
+- Deathblow lasts **0.90 s**, and both the player and the target are **invulnerable and locked** throughout (**GDD**). Only deathblow kills a boss.
+- The cut applies at **0.40 s (frame 24)**, the impact frame, through the hero's animation event `OnDeathblowImpact`. That event removes the HP segment (or kills the squad robot) exactly once and fires the 0.12 s hit-stop, camera shake and audio sting together. The animation continues from 0.40 s to **0.90 s (frame 54)** as follow-through and recovery. Player and target stay locked until 0.90 s. Ending the animation only releases the lock; it must not apply the cut. The prototype's call to `ReceiveDeathblow()` at 0.90 s must move to this impact event. Boss #1's non-final deathblow also starts the 2.67 s music-synced phase sequence in GDD §8.1.
 - Never buffer a Deathblow press from before the prompt appears (**proposed** implementation of the fresh-press rule). If E is pressed near both a broken enemy and an interactable, deathblow takes priority (**proposed**).
 - Target selection: locked-on valid target first, otherwise nearest valid target. Range is horizontal distance between character centers, with a maximum vertical difference of 2.0 m (**proposed**).
-- Deathblow can start from idle, movement, air, guard or attack recovery; not from player stagger or another deathblow. Forced-break approach takes 0.12 s within the same 0.90 s total, ending 1.0 m from the boss (**proposed**).
+- Deathblow can start from idle, movement, air, guard or attack recovery; not from player stagger or another deathblow. Forced-break approach takes **0.12 s** within the same 0.90 s total, ending 1.0 m from the boss (**proposed**; `deathblowApproachTime` and `deathblowStandDistance`). This spec owns these player movement values; the boss spec reads them.
 
 ### 7.5 Hit-stop
 
@@ -561,6 +564,7 @@ public class CombatTuning : ScriptableObject
     public float deathblow_range = 2.2f;                     // GDD
     public float forced_deathblow_range = 6f;                // GDD
     public float deathblow_duration = 0.9f;                  // GDD
+    public float deathblow_impact_time = 0.40f;              // GDD; author the hero's OnDeathblowImpact event here
     public float deathblowVerticalRange = 2f;                // P
     public float deathblowApproachTime = 0.12f;              // P
     public float deathblowStandDistance = 1f;                // P
@@ -658,7 +662,7 @@ Use a C# state machine and one `CharacterController` movement call per simulatio
 | `Attack` | Light, heavy, aerial, plunge, dash strike; subphases Startup, Active, Recovery | Next attack, locomotion, `Dash`, `Parry`, `Deathblow` |
 | `Parry` | Parry press | `Guard` if held; locomotion if released and window ends |
 | `Guard` | Hold after parry window | `Idle`/`Run`/`JumpFall`, `Dash`, `Attack` |
-| `Deathblow` | Fresh press with valid target | Locomotion after 0.90 s |
+| `Deathblow` | Fresh press with valid target; impact at 0.40 s via `OnDeathblowImpact` | Unlocked after 0.90 s; no impact at the end |
 | `HitReact` | Player takes a hit; 0.20 s grounded / 0.15 s airborne (**proposed**) | Locomotion or `PostureBroken` |
 | `PostureBroken` | Player posture reaches max | Locomotion after 1.2 s |
 | `Slide` | Stretch only | `Run`, `JumpRise` |
@@ -692,6 +696,7 @@ Priority (**proposed**): `Dead` → `Respawn` → `PostureBroken` → `Deathblow
 | **Giant-punch spectacle parry** | **Unscaled real time** | Any fresh Parry press within **0.60 s real time** succeeds; **0.90 s** with assist. Overrides the normal window and ignores spam penalty (**proposed**) |
 | Movement, dash i-frames, cooldowns, wall-run, attacks, posture, deathblow windows | Scaled | Stay synchronized with character animation |
 | Parry spam and spam recovery | Scaled (proposed) | Same clock as normal parry |
+| Boss intro and music-synced phase sequence | Pause-aware music clock | GDD §8.1. The overall 2.67 s phase sequence includes the deathblow hit-stop; the deathblow itself still lasts 0.90 s of animation time |
 | Hit-stop | Unscaled, excluding pause | Hit-stop sets global `Time.timeScale = 0`; a scaled timer would never finish |
 | Input buffers | Scaled | Freeze during hitstop and pause |
 | Slow-mo ramp back | Unscaled | 0.15 s real time |

@@ -1,7 +1,7 @@
 # Boss #1 — Sector 1 Duelist Build Spec
 
-> **Engine:** Unity URP. **Source:** GDD v0.4, especially §4, §6, §7, §8.1 and §13. If this spec and GDD v0.4 disagree, the GDD wins.
-> **Values:** Unmarked numbers come from GDD v0.4. Values marked **proposed** are new implementation defaults. Whole tables or bullets marked **proposed** contain proposed values except where a value is identified as GDD.
+> **Engine:** Unity URP. **Source:** GDD v0.5, especially §4, §6, §7, §8.1 and §13. If this spec and GDD v0.5 disagree, the GDD wins.
+> **Values:** Unmarked numbers come from GDD v0.5. Values marked **proposed** are new implementation defaults. Whole tables or bullets marked **proposed** contain proposed values except where a value is identified as GDD.
 > **Scope:** One shared Duelist moveset for Lian, Kaede and Mireille. Lian is the worked example. Pacing budget: 5.5 min for the Sector 1 boss, including learning and retries (GDD §11).
 
 ## 1. Modular framework
@@ -107,6 +107,8 @@ Player posture is calculated from GDD percentages. Boss posture uses the same ba
 
 ### Perfect-parry recoil inside combos (**proposed resolution**)
 
+The boss starts these reactions and applies parry posture only by listening to `OnParryResolved`.
+
 - GDD §4.2 gives every perfect parry a 0.4 s (24f) attacker recoil. GDD §8.1 asks the player to parry each hit of a string. To satisfy both:
   - **Non-final hit:** close that hit's hitbox immediately. Play the 0.4 s recoil on an upper-body layer while the legs and root begin the next hit. The next hit still starts on its listed schedule.
   - **Final or single hit:** enter Recoil for 0.4 s. This counts as the first 0.4 s of recovery; the remaining recovery follows, so total recovery does not change.
@@ -179,7 +181,7 @@ For other bosses, use the same base multipliers on that attack's posture value: 
 
 **Trailer timing (calculated, assuming the next attack is scripted as Blade combo):** in Phase 1, perfect-parry the whole first blade combo (0 s, 0.50 s, 1.40 s; hit 3 is the delayed cut with 0.80 s startup), then the first hit of the next blade combo after 1.5 s stagger + 0.80 s neutral + 0.60 s startup. That is **4 perfect parries, 4.30 s of gameplay time** from first parry to break. In Phase 2, the first three are at 0 s, 0.45 s and 1.30 s (hit 3 startup 0.75 s), followed by 1.5 s stagger + 0.50 s neutral + 0.60 s startup = **3.90 s**. Add 0.30 s real time for the three earlier perfect-parry hit-stops if none overlap. The gap before the fourth parry is 2.90 s in Phase 1 and 2.60 s in Phase 2, both under the 3.0 s regeneration delay. Random AI or player positioning can make a normal playthrough longer; script the fourth attack for a trailer.
 
-**Audio and Unity (proposed):** emit `OnBossPostureChanged` with the resulting posture and maximum after every nonzero change. Use distinct sounds for a clean player hit, a blocked player hit, a normal parry, a perfect parry, a player guard, a hit on the player, and a posture break. If the boss blocks, play only the boss-block sound; if an attack is avoided, play no posture-impact sound. Store these values as per-move and per-hit data shared by all Duelist girls.
+**Audio and Unity (proposed):** emit `OnBossPostureChanged` with the resulting posture and maximum after every nonzero change. Enemy attacks contacting the player play their contact audio and VFX only from `OnParryResolved` (§10.3). Use distinct sounds for a clean player hit, a blocked player hit, a normal parry, a perfect parry, a player guard, a hit on the player, and a posture break. If the boss blocks, play only the boss-block sound; if an attack is avoided, play no posture-impact sound. Store these values as per-move and per-hit data shared by all Duelist girls.
 
 <!-- posture-matrix:end -->
 
@@ -270,15 +272,19 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
 
 ### 6.3 Phase transition event
 
+Boss #1 music is **180 BPM, 4/4**: one beat = 1/3 s ≈ 0.333 s, and **one bar = 4 × 60 / 180 = 4/3 s ≈ 1.333 s**. **2.67 s is two bars** (exactly 8/3 s) and **5.33 s is four bars** (exactly 16/3 s). Store the exact fractions; do not accumulate rounded values. At 60 FPS these are exactly 160 and 320 frames.
+
 | Item | Behavior |
 |---|---|
-| Duration (**proposed**) | 2.0 s (120f), starting when the 0.9 s deathblow ends |
-| Invulnerability | **Invulnerable for the whole transition** (GDD). No boss hitboxes |
+| Duration | **2.67 s total (exactly 8/3 s, 160f, 2 bars)**, measured from the **start of the non-final deathblow** to the start of Phase 2. This trims the former 2.9 s total. The deathblow and its lock take 0–0.90 s (plus its 0.12 s hit-stop); the **PhaseTransition Timeline is the remaining portion, ending at 2.67 s** |
+| Clock | Drive intro and non-final deathblow/phase-transition sequences from a start time on the music clock, paused only by the pause menu. The 0.12 s deathblow hit-stop still freezes the characters at impact; keep the deathblow animation and lock at its own 0.90 s of animation time, then absorb that 0.12 s into the following phase-transition animation so Phase 2 still starts on the scheduled downbeat. The phase-transition animation therefore lasts about **1.65 s** with the standard hit-stop (1.77 s if no hit-stop occurs). Music stays at pitch 1 during hit-stop. |
+| Invulnerability | **Invulnerable for the whole 2.67 s**, covering the deathblow and the transition, for both fighters. No boss hitboxes. Ends when Phase 2 starts |
 | Action (**proposed**) | Boss hops back 2.5 m toward the arena center, resets her stance and raises her weapon. Both fighters' damage is disabled; the player can move but cannot attack |
 | Banter slot | `phaseChange`. Lian: **"Keep your guard up. I won't ask twice."** Subtitle and portrait from the active girl's `GirlData` |
 | Arena change (**proposed**) | No new hazards and no geometry change. Perimeter lights switch to a brighter pulse; boss cosmetic VFX intensify. No Titan growth in Sector 1 |
 | Reset | Posture 0; segment 2 filled to 300 HP; perfect-parry counter 0; cooldowns cleared (**proposed** for counters and cooldowns) |
-| End | 1.0 s armor (GDD), then neutral spacing and the Phase 2 opener |
+| Music (**proposed**) | At the start of the non-final deathblow, begin a new two-bar transition section and fade out Phase 1 over one beat. The deathblow sting still plays immediately on `OnDeathblowImpact`. At 2.67 s, start Phase 2 music at its bar 1. Cancel the scheduled start on encounter reset |
+| End | At **2.67 s**, on the next two-bar downbeat: enable Phase 2, fire `OnPhaseChanged`, and start **1.0 s armor** (GDD), ending at **3.67 s**. Then neutral spacing and the Phase 2 opener |
 
 ## 7. Intro, deathblow and defeat
 
@@ -286,12 +292,17 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
 
 1. Player crosses the boss gate after the printer checkpoint. The gate closes, squad combat is disabled in the arena, and the encounter initializes from the saved lineup.
 2. Place the player at the entrance marker and Lian at the boss marker, **8 m apart**.
-3. Play a **3.5 s** shared intro Timeline, bound to the active girl: Lian walks forward on foot, plants the glaive and salutes by holding it upright. Show title card: **Lian — Sector 1**.
+3. On the first encounter, fade Sector 1 music out until its next downbeat (150 BPM; at most 1.6 s, outside the intro Timeline). On that downbeat, start the Duelist intro music and the shared intro Timeline together, bound to the active girl. **First-encounter Timeline: 5.33 s (exactly 16/3 s, 320f, 4 bars at 180 BPM).**
+   - **0–2.67 s (bars 1–2):** Lian walks forward on foot and plants the glaive.
+   - **2.67 s (exactly 8/3 s, downbeat of bar 3):** fire `OnBossNameplate` and slam the nameplate onto the screen: **Lian — Sector 1**.
+   - **2.67–5.33 s (bars 3–4):** Lian salutes by holding the glaive upright.
 4. Play `bossIntro`: **"You came all this way for {chosen}. Show me your discipline."** If the subtitle is still displayed when control returns, let it continue over gameplay.
-5. Blend to the lock-on Cinemachine camera over 0.4 s (included in the 3.5 s), enable combat and face both fighters toward each other.
-6. Intro is skippable after the first viewing, and on retry play a shortened **1.0 s** version without repeating the line.
-7. Both fighters take no damage during the intro.
-8. **Stretch only:** Lian may ride in on a mechanical horse and dismount. The fight itself still starts on foot. Default build uses the walking intro for every Duelist.
+5. Blend to the lock-on Cinemachine camera over the last **0.4 s** of the Timeline (first intro: 4.93–5.33 s; retry: 2.27–2.67 s). At the end, on the downbeat, enable combat, start Phase 1 music and face both fighters toward each other.
+6. The first intro is skippable only after the first viewing. On **retry**, play a shortened **2.67 s (exactly 8/3 s, 160f, 2 bars)** Timeline with the 2-bar intro sting, without repeating the line. Show the nameplate at the start of this short version (**proposed**). It becomes **skippable after the first 0.5 s**. Skipping places both fighters in their final poses and starts Phase 1 music and combat immediately, once, with a direct cut to the lock-on camera.
+7. Both fighters take no damage during the intro: **5.33 s** for the first encounter and **2.67 s** for a retry. A permitted skip ends this protection when combat starts.
+8. Intro Timelines use the pause-aware music clock, unaffected by hit-stop. Pause the music and Timeline together.
+9. **Audio follow-up:** reuse the existing 2-bar intro sting for retries. Audio needs a **4-bar** version for the first encounter, with an accent on the nameplate slam at 2.67 s and a drum fill into Phase 1 at 5.33 s.
+10. **Stretch only:** Lian may ride in on a mechanical horse and dismount. The fight itself still starts on foot. Default build uses the walking intro for every Duelist.
 
 ### 7.2 Break and deathblow
 
@@ -303,14 +314,15 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
    - Forced break: prompt is visible across the arena. Within **6.0 m**, pressing Deathblow dashes the hero to her. Beyond 6.0 m, an on-screen marker points toward her.
    - **Proposed:** normal-break prompt shows a draining ring; forced-break prompt has no timer.
 3. **Input.** Only a **fresh Deathblow press** after the prompt appears triggers it. Discard buffered or held input from before the break. If the player is dead, do not accept a deathblow.
-4. **Start.** Enter Deathblow. Lock the segment index, disable all combat hitboxes and make the hero invulnerable. Total duration **0.9 s (54f)**, including the approach dash.
+4. **Start.** Enter Deathblow. Lock the segment index, disable all combat hitboxes and make the hero invulnerable. Total duration **0.9 s (54f)**, including the approach dash. Both player and boss stay locked until this ends. For a non-final deathblow, also start the 2.67 s music-synced sequence in §6.3.
 5. **Cinematic (proposed staging).** Play the shared deathblow PlayableDirector, binding hero and active girl at runtime.
-   - **0–9f (0–0.15 s):** hero aligns to a point 1.2 m in front of the boss; for a forced break, this is the dash. Use a short trail.
-   - **9–24f (0.15–0.40 s):** side-angle Cinemachine shot. Hero cuts through the boss's armor lock; white-gold flash and sparks at **24f**.
+   - **0–0.12 s (0–7.2f):** hero aligns to a point in front of the boss; for a forced break, this is the **player's approach dash**. [`player-controller-tuning.md`](player-controller-tuning.md) §7.4 owns this movement: `deathblowApproachTime` = **0.12 s** and `deathblowStandDistance` = **1.0 m**. Use a short trail.
+   - **0.12–0.40 s (7.2–24f):** side-angle Cinemachine shot. At **24f (0.40 s)**, the hero's `OnDeathblowImpact` animation event fires the cut through the boss's armor lock, with white-gold flash and sparks.
    - **24–42f (0.40–0.70 s):** hero passes beside the boss; she buckles.
    - **42–54f (0.70–0.90 s):** hero sheathes; blend back to gameplay camera.
    - Use a low, stable camera with no more than one small Cinemachine Impulse at impact. Respect the game's camera-shake setting if present.
-6. **Remove segment.** At 24f, remove the locked current segment **exactly once**. Do not apply damage math to kill her.
+6. **Remove segment.** The cut applies at **0.40 s (frame 24)**, the impact frame, through the hero's animation event `OnDeathblowImpact`. That event removes the HP segment (or kills the squad robot) exactly once and fires the 0.12 s hit-stop, camera shake and audio sting together. The animation continues from 0.40 s to **0.90 s (frame 54)** as follow-through and recovery. Player and target stay locked until 0.90 s. Ending the animation only releases the lock; it must not apply the cut. The prototype's call to `ReceiveDeathblow()` at 0.90 s must move to this impact event. Only the hero's clip carries this animation event; the encounter controller forwards it once with the locked segment and `isFinal`. Do not apply damage math to kill her.
+   - Do not remove the segment or replay impact effects at 0.90 s.
    - **Segment 1:** play PhaseTransition (§6.3) after the deathblow ends.
    - **Segment 2:** play the final defeat sequence below.
 7. **Final kill.** Only a deathblow on the final segment can lead to Shutdown. Direct damage, reflected projectiles, Focus moves, hazards and falls only reduce HP to 0 and force a break.
@@ -358,7 +370,7 @@ All clips use the shared adult humanoid rig and one two-handed long-blade grip. 
 | Shared Duelist group | Clips | Count |
 |---|---|---|
 | Locomotion | Combat idle, forward walk, backward walk, strafe left, strafe right, run, backstep | 7 |
-| Intro | Walk-in is shared locomotion; intro salute | 1 |
+| Intro | Walk-in is shared locomotion; intro salute. Reuse for the 5.33 s first intro and 2.67 s retry intro | 1 |
 | Blade combo | Hit 1, hit 2, hit 3 (each includes its startup; hit 3 includes recovery) | 3 |
 | Dash charge | Startup, charge loop, recovery | 3 |
 | Low spinning sweep | Full move | 1 |
@@ -366,15 +378,15 @@ All clips use the shared adult humanoid rig and one two-handed long-blade grip. 
 | Leaping overhead cut | Crouch/jump, air loop, landing + recovery | 3 |
 | Reactions | Perfect-parry recoil, additive hit flinch, 3-perfect stagger | 3 |
 | Breaks | Break enter, broken loop, recover from break | 3 |
-| Deathblow and phases | Non-final deathblow victim, final deathblow victim, phase transition | 3 |
+| Deathblow and phases | Non-final deathblow victim, final deathblow victim (both 0.90 s), phase transition (fits the remainder of the 2.67 s sequence) | 3 |
 | Defeat | Kneel and power down, shutdown loop | 2 |
 | **Shared Duelist total** | | **32** |
-| Hero paired clips | Deathblow with approach, shared across Duelists | 1 |
+| Hero paired clips | Deathblow with approach, shared across Duelists; 0.90 s, approach ends at 0.12 s, `OnDeathblowImpact` at 0.40 s | 1 |
 
 | Lian-specific | Clips / assets | Count |
 |---|---|---|
 | Default intro override | Formal upright glaive salute; replaces shared intro salute | 1 |
-| Default phase override | Glaive flourish before raising guard; same 2.0 s duration | 1 |
+| Default phase override | Glaive flourish before raising guard; same duration as the PhaseTransition Timeline (§6.3) | 1 |
 | Facial poses | Stern/determined expression, defeated expression | 2 |
 | **Lian gameplay-build total** | | **4** |
 | Stretch horse entrance, separate | Lian ride-in, Lian dismount; horse run, horse stop, horse leave. Estimate only | 5 |
@@ -392,7 +404,7 @@ All clips use the shared adult humanoid rig and one two-handed long-blade grip. 
 |---|---|
 | `CombatTuning` | Existing parry windows, spam settings, posture fractions, regen delays, deathblow ranges and durations. Read these; do not duplicate them per move |
 | `SectorData` | `archetype`, `healthSegments = 2`, `hpPerSegment = 300`, `posturePerPhase = [100,100]`, `scrap = 80`, `blueprint = TwinThrusters`, `arenaScene` |
-| `BossArchetypeData` | `animatorController`, `moves: BossMoveData[]`, `phases: BossPhaseData[]`, movement speeds, spacing bands, anti-turtle settings, `perfectParryStaggerCount = 3`, `perfectParryStaggerSeconds = 1.5`, intro/deathblow/transition/defeat Timelines |
+| `BossArchetypeData` | `animatorController`, `moves: BossMoveData[]`, `phases: BossPhaseData[]`, movement speeds, spacing bands, anti-turtle settings, `perfectParryStaggerCount = 3`, `perfectParryStaggerSeconds = 1.5`, intro Timelines (first 16/3 s, retry 8/3 s)/deathblow (0.90 s)/transition (ends 8/3 s after non-final deathblow starts)/defeat Timelines |
 | `BossPhaseData` | Phase index, neutral interval frames, selection entries `{move, weight, minRange, maxRange, cooldownSeconds}`, cosmetic intensity |
 | `BossMoveData` | `id`, `animatorState`, `hits: BossHitData[]`, `linkRules`, tracking lock settings |
 | `BossHitData` | `startupFrames`, `startupFramesPhase2`, `activeFrames`, `recoveryFrames`, `parryable`, `damage`, `playerPosture`, `bossPosture`, hitbox shape/dimensions, forward displacement, telegraph SFX, VFX id |
@@ -418,12 +430,12 @@ All clips use the shared adult humanoid rig and one two-handed long-blade grip. 
 | Staggered | 1.5 s after 3 perfect parries → Idle |
 | Broken | Posture break; deathblow → Deathblow; HP 0 → ForcedBroken; timeout → Approach with armor |
 | ForcedBroken | HP 0; only exit is Deathblow (or encounter reset on player death) |
-| Deathblow | Lock inputs and resolve segment once → PhaseTransition or Shutdown |
-| PhaseTransition | Invulnerable 2.0 s → Idle with armor |
+| Deathblow | Lock both fighters; resolve segment once on `OnDeathblowImpact` at 0.40 s; unlock at 0.90 s → PhaseTransition or Shutdown |
+| PhaseTransition | Invulnerable until 2.67 s after the non-final deathblow started → Idle with 1.0 s armor |
 | Shutdown | Final segment removed; terminal |
 
 - Implement as a C# state machine driving Animator states.
-- **Single timing authority (proposed):** the combat clock in fixed 60 Hz steps opens and closes hitboxes from move data. Animation Events trigger cosmetic cues only. Use swept hit tests for Dash charge.
+- **Single timing authority (proposed):** the combat clock in fixed 60 Hz steps opens and closes hitboxes from move data. Animation Events trigger cosmetic cues only, **except the hero's `OnDeathblowImpact`**, which applies the deathblow at 0.40 s (§7.2). Use swept hit tests for Dash charge.
 - Breaks take priority over every combat state. Transition and deathblow states ignore incoming damage.
 - Reset: destroy/disable telegraphs and restore time through the central `TimeController`.
 
@@ -431,12 +443,14 @@ All clips use the shared adult humanoid rig and one two-handed long-blade grip. 
 
 | Event | Payload | Hook up |
 |---|---|---|
-| `OnBossIntroStarted` | girl id | Music start, title card, intro subtitle |
+| `OnBossIntroStarted` | girl id, isRetry | Music start, intro subtitle on first encounter; retry nameplate |
+| `OnBossNameplate` | girl id | First-intro nameplate slam at 2.67 s, downbeat of bar 3 |
 | `OnBossCombatStarted` | phase | Lock-on, HUD health and posture |
 | `OnTelegraphStarted` | move id, hit index, white/red, duration | White or red overlay, floor decal, chime or alarm, off-screen indicator |
 | `OnTelegraphFlash` | hit index | Pre-impact flash |
 | `OnHitboxChanged` | hit index, enabled | Weapon trail, swing audio; disable on break |
-| `OnBossAttackResolved` | hit index, result: perfect / normal / guard / hit / avoided | Impact VFX, parry ring, hitstop, camera impulse |
+| `OnParryResolved` | `result: Perfect, Normal, Guard or Hit`, attacker, defender, attackId | Emitted only by the player-side `ParryResolver`. Boss and player reactions; sole source for contact impact VFX, parry ring, hitstop, camera impulse and contact audio |
+| `OnBossParried` | attacker, defender, attackId | Optional internal, non-audio reaction hook, derived only from a `Perfect` or `Normal` `OnParryResolved`. Boss reacts directly to `OnParryResolved` by default. Audio and VFX must not subscribe here |
 | `OnBossHealthChanged` | segment, HP | HUD |
 | `OnBossPostureChanged` | posture, max | HUD |
 | `OnPerfectParryCountChanged` | count | Optional subtle HUD pips |
@@ -444,12 +458,14 @@ All clips use the shared adult humanoid rig and one two-handed long-blade grip. 
 | `OnBossBroken` | normal or forced | Break flash, deathblow prompt, marker |
 | `OnBossRecovered` | armor duration | Hide prompt, armor shimmer |
 | `OnDeathblowStarted` | segment, forced | Timeline, hide prompt |
-| `OnDeathblowImpact` | segment, isFinal | Flash, sparks, cut audio, Cinemachine Impulse |
-| `OnPhaseChanged` | new phase | Transition subtitle, intensified girl VFX, music layer |
+| `OnDeathblowImpact` | segment, isFinal | Hero animation event at **0.40 s (frame 24)**. Remove segment once; hit-stop, flash, sparks, deathblow audio sting, Cinemachine Impulse |
+| `OnPhaseTransitionStarted` | upcoming phase | Fires when PhaseTransition begins after the deathblow lock: transition subtitle, intensified girl VFX |
+| `OnPhaseChanged` | new phase | Fires at the **end** of the transition, 2.67 s after the non-final deathblow started: Phase 2 HUD; music already scheduled for this downbeat |
 | `OnBossShutdown` | girl id | Dimming lights, shutdown audio, defeat subtitle |
 | `OnBossRewardsGranted` | mobility core, scrap | Pickup VFX and UI |
 | `OnEncounterReset` | reason | Stop all boss audio/VFX and cinematics |
 
+- **Single contact authority:** a player-side `ParryResolver` decides the result of every parry, guard or hit contact between an enemy attack and the player, and fires a single `OnParryResolved(result: Perfect|Normal|Guard|Hit, attacker, defender, attackId)` event per contact. `attacker` is the boss or enemy (the shooter for a projectile), `defender` is the player, and `attackId` identifies the individual hit. The resolver first applies the player's damage, posture and Focus changes, then fires the event. Bosses and enemies listen to it and apply their own recoil and posture changes exactly once. Audio and VFX for these contacts hook only `OnParryResolved`; bosses and enemies do not fire their own parry audio event. A red attack that connects resolves as `Hit`. A dodge, jump or miss with no contact fires no contact event and plays no impact sound. The separate hits the player lands on enemies keep their own damage events, and deathblows use `OnDeathblowImpact`. This replaces the former `OnBossAttackResolved` and `OnEnemyHitResolved` events; the prototype's `PlayerVitals.AttackResolved` must be migrated to the resolver too.
 - Subscribe/unsubscribe with encounter lifetime. Emit each event once per occurrence.
 - Pause and time: use the central `TimeController`. Pause cinematics explicitly with the pause menu. Keep UI on unscaled time.
 
@@ -465,6 +481,9 @@ All clips use the shared adult humanoid rig and one two-handed long-blade grip. 
 - [ ] Hold guard and stay at range to verify anti-turtle attacks remain fully telegraphed.
 - [ ] Remove segment 1 both by posture break and by forced break. Repeat for segment 2. Confirm no other damage kills the boss.
 - [ ] Wait 30+ seconds in a forced break: prompt remains. Test deathblow ranges at 2.2 m and 6.0 m, and confirm held input does not trigger it.
+- [ ] Confirm each deathblow removes one segment and fires hit-stop, camera shake and audio at 0.40 s, with no second application at 0.90 s; both fighters unlock at 0.90 s.
+- [ ] Confirm the forced-break approach dash takes 0.12 s, and each parry plays exactly one sound.
+- [ ] Check music sync at 180 BPM: first intro 5.33 s with nameplate at 2.67 s; retry intro 2.67 s, skippable only after 0.5 s; non-final deathblow plus transition 2.67 s including hit-stop, followed by 1.0 s armor.
 - [ ] Die during an attack and during a forced break; retry restores full boss state and the same girl.
 - [ ] Confirm rewards are granted once, pause works during every cinematic, and time scale returns to 1.
 - [ ] Target (**proposed**): a completed active fight takes about 2.5–4 min for a first-time player. Tune HP and posture per sector only, never per girl.

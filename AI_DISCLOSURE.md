@@ -1580,3 +1580,4 @@ The third image is a previous draft. Reuse its consistent adult face, hair, armo
 Each panel is a head-and-shoulders portrait, front view, identical head angle, identical scale and identical placement. In all four panels place the glaive blade behind her on the viewer's left at exactly the same height and angle, with its tip at the same level as the gold hair clasp.
 Match the flat cel-shaded anime style of the second reference: clean thin dark outlines, crisp two-tone cel shading, no gradients. Plain uniform light grey background across the whole image. Fully clothed, livestream-safe, original character. No text, no labels, no panel borders, no watermark.
 ```
+- 2027-01-01: GDD v0.5 and Boss #1, player-controller and Sector 1 encounter specs revised by the Jam Game & Boss Designer Grok Bot (text drafted with AI, reviewed by the coordinator bot).

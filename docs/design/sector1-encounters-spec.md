@@ -1,6 +1,6 @@
 # Sector 1 Enemy Encounter Spec — Robot-Girl Squads
 
-> **Engine:** Unity URP. **Sources:** GDD v0.4 (`docs/GDD.md`, source of truth), `sector1-greybox-spec.md`, `player-controller-tuning.md`, `boss1-duelist-spec.md` and the robot-girl placeholder files on `claude-mode`.
+> **Engine:** Unity URP. **Sources:** GDD v0.5 (`docs/GDD.md`, source of truth), `sector1-greybox-spec.md`, `player-controller-tuning.md`, `boss1-duelist-spec.md` and the robot-girl placeholder files on `claude-mode`.
 > **Values:** Unmarked values come from those sources. **(proposed)** marks a new value or behavior. A table, subsection or bullet marked **proposed** applies that mark to everything in it except values identified as GDD or greybox. Posture results derived from GDD multipliers are shown in the proposed move tables.
 > **Content:** All three robot types are clearly adult, fully covered in opaque armor, and original. Defeats are stylized sparks, loose parts and shutdowns. No gore, no copyrighted characters, nothing from `zurgace/placeholder-mmo`.
 
@@ -47,7 +47,7 @@ This mapping keeps the GDD and greybox compositions. R-4 Bulwark, R-5 Drone and 
 - **(proposed)** Timings are 60 gameplay frames per second, scaled time. Each hit runs Startup → Active → Recovery. A non-final combo hit shows recovery **0f**: the next hit's startup begins immediately. Each hit damages the player at most once.
 - **(proposed)** Cooldowns start when the whole move ends or is interrupted. Recovery is the player's punish window.
 - **(proposed)** Track the player during startup until the final **12f (0.20 s)**, then lock direction. Red lunges and sweeps lock for the final **18f (0.30 s)**.
-- **(proposed)** Perfect parry recoil follows the Boss #1 rule: 0.4 s (GDD). On a non-final hit, close that hitbox and play recoil on the upper body while the next hit continues on schedule. On a final hit, recoil replaces the first 0.4 s of recovery. If the parry breaks posture, the break takes priority.
+- **(proposed)** Perfect parry recoil follows the Boss #1 rule and starts when the robot receives `OnParryResolved` from the player-side `ParryResolver`: 0.4 s (GDD). On a non-final hit, close that hitbox and play recoil on the upper body while the next hit continues on schedule. On a final hit, recoil replaces the first 0.4 s of recovery. If the parry breaks posture, the break takes priority.
 - Posture: for white attack posture P, perfect parry → player 0 / robot 1.5P; normal → player 0.25P / robot P; guard → player 0.60P / robot 0; hit → player P / robot 0. Avoided attacks give both sides 0. Keep fractions.
 
 ### 1.5 R-1 Striker moves
@@ -106,6 +106,7 @@ Player hits give the player 0 posture **(proposed, same as the boss matrix)**.
 - **Flinch (proposed):** a player hit interrupts a robot for **12f (0.20 s)** and cancels its attack, unless the robot is in the final 12f of startup or in active frames. After one light-hit interrupt, light attacks cause no flinch for **60f (1.00 s)**; Heavy and plunge still interrupt outside active frames. This limits permanent stun without adding armor.
 - **HP 0:** regular robots shut down immediately (GDD). The deathblow-only rule is for bosses.
 - **Posture break:** at max posture, the robot is broken for **3.0 s (180f)**. A fresh Deathblow press within **2.2 m** starts a **0.9 s (54f)** deathblow, during which the player is invulnerable. It kills that robot.
+- **Deathblow timing:** The cut applies at **0.40 s (frame 24)**, the impact frame, through the hero's animation event `OnDeathblowImpact`. That event removes the HP segment (or kills the squad robot) exactly once and fires the 0.12 s hit-stop, camera shake and audio sting together. The animation continues from 0.40 s to **0.90 s (frame 54)** as follow-through and recovery. Player and target stay locked until 0.90 s. Ending the animation only releases the lock; it must not apply the cut. The prototype's call to `ReceiveDeathblow()` at 0.90 s must move to this impact event. Place the event only on the hero's clip. Any approach alignment reads the 0.12 s `deathblowApproachTime` from [`player-controller-tuning.md`](player-controller-tuning.md) §7.4.
 - **(proposed)** Entering Broken cancels the attack, telegraphs and token immediately, reveals a cloaked Lancer, and removes hostile projectiles already fired by that robot. Damage during Broken still applies and can kill it. If the 3.0 s expires, posture resets to 0 and the robot returns to circling with no armor.
 - **(proposed)** Deathblow adds 0 posture. Both death methods give the same scrap. Play the GDD's stylized flash, cut and shutdown; no gore.
 
@@ -278,7 +279,7 @@ MVP has only Strikers and Gunners (GDD §12). Keep S1 and S2 as above, including
 - `EnemyMoveData`: `id`, `animatorState`, `minRange`, `maxRange`, `weight`, `cooldownFrames`, `enabledFromFight`, `lockBeforeActiveFrames`, `hits: EnemyHitData[]`.
 - `EnemyHitData`: `startupFrames`, `activeFrames`, `recoveryFrames`, `parryable`, `damage`, `postureDamage`, hitbox shape and dimensions, `forwardDistance`, projectile prefab/speed/lifetime, telegraph audio and VFX IDs.
 - Derive telegraph color from `parryable`. Read parry windows, posture multipliers and deathblow rules from `CombatTuning`. Runtime HP, posture, cooldowns and tokens stay on instances.
-- Use a fixed 60 Hz combat clock for hitboxes, as in the Boss #1 spec. Animation Events trigger cosmetic effects only. Use the central `TimeController`.
+- Use a fixed 60 Hz combat clock for hitboxes, as in the Boss #1 spec. Animation Events trigger cosmetic effects only, except the hero's `OnDeathblowImpact` at 0.40 s (§1.8). Use the central `TimeController`.
 - Apply cosmetic colors with MaterialPropertyBlock and keep telegraphs on a separate URP shader channel.
 
 ### 5.2 State machine
@@ -297,7 +298,7 @@ MVP has only Strikers and Gunners (GDD §12). Keep S1 and S2 as above, including
 | Recoil | 0.4 s perfect-parry reaction, handled as part of recovery or as upper-body layer |
 | Flinch | Interrupted attack; token released → WaitingForToken |
 | Broken | 3.0 s; deathblow → Deathblow; HP 0 → Shutdown; timeout → WaitingForToken |
-| Deathblow | Player finisher in progress → Shutdown |
+| Deathblow | Player finisher in progress; robot shuts down on `OnDeathblowImpact` at 0.40 s; player remains locked until 0.90 s → Shutdown |
 | Shutdown | Disable hitboxes, collider and agent; award drops once; terminal |
 
 HP 0 and posture break override every active state. Regular robots do not use the boss's ForcedBroken state.
@@ -325,22 +326,26 @@ HP 0 and posture break override every active state. Regular robots do not use th
 | `OnEnemySpawned` | enemy ID, slot ID, type | Registration, lock-on target |
 | `OnEnemyTelegraphStarted` | enemy ID, move ID, hit index, white/red, duration | Colored weapon/overlay, floor decal, chime or alarm, off-screen indicator |
 | `OnEnemyTelegraphFlash` | enemy ID, hit index | White pre-impact flash |
-| `OnEnemyHitResolved` | enemy ID, result | Parry ring, guard spark, player hit feedback |
-| `OnProjectileFired` / `OnProjectileEnded` | projectile ID, shooter ID, result | Shot sound, trail; impact or reflection VFX |
+| `OnParryResolved` | `result: Perfect, Normal, Guard or Hit`, attacker, defender, attackId | Emitted only by the player-side `ParryResolver`. Sole contact audio and VFX source: parry sound and ring, guard spark, player hit feedback, hit-stop |
+| `OnEnemyParried` | enemy ID, attackId | Optional internal, non-audio reaction hook derived only from a Perfect or Normal result. No audio or VFX; enemies listen directly to `OnParryResolved` by default |
+| `OnProjectileFired` / `OnProjectileEnded` | projectile ID, shooter ID, result | Shot sound and trail; stop the trail when the projectile ends. Contact sounds, parry and reflection VFX come only from `OnParryResolved` |
 | `OnEnemyDamaged` | enemy ID, HP, posture | `robot_enemy_hit_01..03`, sparks, HUD |
 | `OnEnemyCloakChanged` | enemy ID, cloaking/revealing/visible | Distortion material, dotted outline, warble loop, reveal chime |
 | `OnEnemyBroken` | enemy ID | `posture_break_01..02`, deathblow prompt |
-| `OnEnemyDeathblow` | enemy ID | `deathblow_finisher_01..02`, flash and sparks |
+| `OnDeathblowImpact` | segment, isFinal; target enemy | Hero animation event at **0.40 s (frame 24)**: kill once, hit-stop, camera shake, `deathblow_finisher_01..02`, flash and sparks |
 | `OnEnemyShutdown` | enemy ID, slot ID | `robot_enemy_destroy_01..02`, parts and dimming lights |
 | `OnEnemyReward` | slot ID, scrap, refill type | `scrap_pickup_01..03`, refill VFX, HUD |
 | `OnSquadCleared` | squad ID, scrap total | Barriers open, end music layer, release lock-on |
 | `OnSquadReset` | squad ID | Stop all squad audio, VFX, projectiles and indicators |
+
+**Single contact authority:** a player-side `ParryResolver` decides the result of every parry, guard or hit contact between an enemy attack and the player, and fires a single `OnParryResolved(result: Perfect|Normal|Guard|Hit, attacker, defender, attackId)` event per contact. `attacker` is the boss or enemy (the shooter for a projectile), `defender` is the player, and `attackId` identifies the individual hit. The resolver first applies the player's damage, posture and Focus changes, then fires the event. Bosses and enemies listen to it and apply their own recoil and posture changes exactly once. Audio and VFX for these contacts hook only `OnParryResolved`; bosses and enemies do not fire their own parry audio event. A red attack that connects resolves as `Hit`. A dodge, jump or miss with no contact fires no contact event and plays no impact sound. The separate hits the player lands on enemies keep their own damage events, and deathblows use `OnDeathblowImpact`. This replaces the former `OnBossAttackResolved` and `OnEnemyHitResolved` events; the prototype's `PlayerVitals.AttackResolved` must be migrated to the resolver too.
 
 Subscribe and unsubscribe with the encounter lifetime. Emit each event once. Existing audio files are in `audio/sfx/2027-01-01-set2/`; telegraph, cloak and spawn sounds need new clips.
 
 ## 6. Playtest checklist
 
 - [ ] From 10 m, testers distinguish Striker, Gunner and Lancer by silhouette, and never read the Gunner's crimson armor as a red telegraph.
+- [ ] Each defensive contact fires one `OnParryResolved` and one sound. A robot deathblow kills at 0.40 s and unlocks the player at 0.90 s.
 - [ ] S1 testers can parry both hits of a Slash string and perform a deathblow on a broken Striker.
 - [ ] S2 testers identify the red sweep and avoid it by dashing or jumping; parrying it fails.
 - [ ] Gunner shots are blocked by cover; perfect parries reflect them; normal parries and guards destroy them.
@@ -359,7 +364,7 @@ Subscribe and unsubscribe with the encounter lifetime. Emit each event once. Exi
 
 ## 7. Proposed changes to other documents
 
-- **GDD §9.1:** add the art mapping, and add the proposed Striker Delayed cut and red Low sweep from S2 onward, plus Lancer cloaking. Existing stats, compositions and scrap stay unchanged.
+- **Done in GDD v0.5 §9.1:** added the art mapping, the proposed Striker Delayed cut and red Low sweep from S2 onward, and Lancer cloaking. Values remain marked proposed. Existing stats, compositions and scrap stay unchanged.
 - **Greybox §5 and §12:** extend `SquadTrigger` to support waves while retaining its existing spawn positions and fields.
 - **Art:** add a short blade to the combat android, a carbine to the assault robot and a spear to the infiltrator.
 

@@ -1,9 +1,21 @@
-# [TITLE] — Game Design Document v0.6.8 (revised draft)
+# [TITLE] — Game Design Document v0.6.9 (revised draft)
 
 > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
+
+## Changelog v0.6.9 (Jan 1, 2027)
+
+- **Miyako — decided by Peter, relayed by coordinator, 1:37 PM ET:** Miyako (G9) is **added** and **pickable**. The intro becomes **pick 1 of 9**, with Miyako as the ninth portrait. Picking her skips Sector 4, with no replacement, and lights plinth 5 with **Kaede, Mireille, Rhea, Noa and Vela**. Her heal's curse damage **can kill**, with no 1 HP floor. HP stays **3 × 340** and posture **120 / 150 / 160** (§6.2, §6.5, §7.2).
+- **Placement — Peter's decision follows the recommendation:** Sector 3 post-boss printer → **Sector 4 Lantern Ward** → drop shaft to the Bottom. This replaces the earlier placement between Sector 2 and the Crown Spire (§7.2, §8.5, §11).
+- **Curse-death fairness cue (PROPOSED):** curse chartreuse **#B6FF3B** stack pips and count, a projected-damage overlay on the HP bar with a lethal warning at least **1.0 s** before the heal resolves, heal interrupt, perfect-parry strip, ward-lantern cleanse and a curse death-screen tip (§6.5).
+- **Story, comms and banter:** updated the opening, kidnapping, comm and ending lines for the ninth pick, and added Miyako's boss banter (§6.2, §6.3, §6.6).
+- **Progression and pacing:** with Sector 4 the main path ends at **1,129 XP/scrap**; a Miyako pick ends at **842**. Level 9 arrives at the second Sector 4 squad and level 10 at the third. Static run estimates: **32.9 min skilled / 52.6 min first-timer** when she is fought, **27.5 / 44.3** when she is picked (§10.5, §11).
+- **Cost:** Sector 4 and Miyako add about **6.0 person-days** for the pickable version, on top of the 21, plus about 0.3 for the fairness cue (§7.3).
+- **Unity, animation and AI log:** rechecked Unity read-only at **71f01fe** (§13.1); recorded clip totals, including two proposed Miyako additions (§14); closed the Miyako decisions in §15; added the AI log entry (§16).
+- Spec: [sector4-miyako-stretch-spec.md](sector4-miyako-stretch-spec.md) is now **APPROVED**; build handoff: [sector4-handoff.md](sector4-handoff.md).
+- AI tools: **Grok Bot**.
 
 ## Changelog v0.6.8 (Jan 1, 2027)
 
@@ -163,7 +175,7 @@
 | Topic | Decision in this draft |
 |---|---|
 | Core loop | Traverse a shattered megastructure → fight robot squads → collect scrap to level up → boss duel → steal and refit her gear → refine stolen abilities at a 3D printer → next sector. |
-| Boss count | **3 sector bosses + 1 shared final boss** per run in both MVP and Target. MVP uses a shortened Sector 2. Stretch adds a 4th sector slot. |
+| Boss count | **3 sector bosses + 1 shared final boss** per run in both MVP and Target. MVP uses a shortened Sector 2. Stretch adds a 4th sector slot: **Sector 4, the Lantern Ward**, with Miyako (G9), decided by Peter (v0.6.9). It is built after Target. |
 | 8-girl problem | **Modular boss framework with fixed slots.** Default Lian → Iris → Astra; the next girl in the picked girl's slot replaces her (§7). Estimated boss and main-cast cost before v0.6.1 additions: 25 person-days (MVP 18, previously). The shared final boss is the rivals' war engine, the Heptarch Engine. |
 | Giant-punch spectacle | **Owned by the Sector 3 slot (Crown Spire).** Whoever guards Sector 3 draws power from the spire's Titan Core, grows and throws the slow-mo giant punch. It happens for every pick, and the final boss repeats it. The core sits in her right gauntlet/bracer. |
 | Campaign direction | **Continuous descent:** Pairing Lounge → T0 tutorial lane → home-base printer room → Skybridge Causeway → Foundry Stacks (shortened in MVP) → inverted Crown Spire → the Bottom (Cradle Chamber). See §6.2. |
@@ -305,7 +317,7 @@ The existing reward spawn point is replaced by the gear itself during this beat;
 | Astra | **Astrolabe disc** and the remaining Titan armor plates | Annoyed: "That disc wasn't part of the calculation." |
 | Iris | Back thruster fins and armored ring launcher | Teasing: "Wow, you really took my thrusters." |
 | Vela | Prism lantern housing and hip turret rig | Annoyed: "Hey, that's mine! Do you know how many hours that took?" |
-| Miyako (optional) | Armored staff housing | Comedic: "Hey, that's mine! It's also medical equipment." |
+| Miyako (stretch Sector 4) | Armored staff housing | Comedic: "Hey, that's mine! It's also medical equipment." |
 
 The torn gear identifies the source of the new ability and appears as a modified attachment on the hero's equipment. The hero gains the ability immediately; there is no separate blueprint unlock. For Vela and Astra in Sector 3, any remaining Titan armor still shrinks with her; if a Titan component was already removed by an earlier step, do not recreate it for the tear.
 
@@ -782,9 +794,9 @@ Calculate reach without Twin Thrusters. Kaede's blink requires a target and cann
 | G6 | **Iris** | Airborne sky acrobat; playful and showy, taunting | **Sector 2 default boss (v0.6.1):** boomerang ring throws, thruster dive kick, ring trap; **no Titan phase** | Twin hovering rings | Sky blue and silver; short swept hair, small thruster fins |
 | G7 | **Vela** | Eccentric inventor and gravity caster; talkative nerd | Conductor slot (Sector 3): prism beams, gravity well and slam, turrets and drones, misfiring inventions; keeps the Titan phase | Prism lantern | Indigo `#2F55D4` and lime; round glasses, work apron over armor. When Vela holds Sector 3, her Sector 3 accents and the Titan Core tint are indigo `#2F55D4` |
 | G8 | **Mireille** | Ballet fencer; charming, teasing streak | Duelist slot (Sector 1): dance merged with fencing; pirouettes into rapier thrusts, rapier echoes, en garde riposte | Slender rapier | Plum and rose; wavy hair, tailored armored jacket |
-| G9 | **Miyako** (optional, stretch) | Staff healer; disagreeable and taunting | Optional ninth boss, **out of MVP** (§6.5) | Staff | **PROPOSED:** pale jade and white; long dark hair, layered healer robes over armor |
+| G9 | **Miyako** (stretch Sector 4, pickable) | Staff healer; disagreeable and taunting | Ninth boss in stretch Sector 4 and ninth pick, **out of MVP** (§6.5) | Staff | **PROPOSED:** pale jade and white; long dark hair, layered healer robes over armor |
 
-Names are placeholders for Peter and Elf to replace. G5–G8 fill the remaining roster slots from the team plan, and G9 is the optional stretch addition. v0.5.8: weapons no longer have to share one grip within a slot; Noa uses twin revolvers, and each girl's kit is in §6.4.
+Names are placeholders for Peter and Elf to replace. G5–G8 fill the remaining roster slots from the team plan, and G9 is Miyako, the stretch Sector 4 boss, who is also pickable (v0.6.9). v0.5.8: weapons no longer have to share one grip within a slot; Noa uses twin revolvers, and each girl's kit is in §6.4.
 
 ### 6.2 Beats
 
@@ -792,13 +804,14 @@ Names are placeholders for Peter and Elf to replace. G5–G8 fill the remaining 
 
 **Skipping (PROPOSED):** first views play in full; repeat views can be skipped by holding Enter / gamepad A (Cross) for 0.8 s. Seen flags persist across runs. Details are in [`cinematic-spec.md`](cinematic-spec.md) §7.
 
-**Opening flow (v0.5.7):** Title → Pairing Lounge (pick 1 of 8) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway. The tutorial lane and home-base printer room are cheap greybox content that teach the core verbs and add real play time (§11.1). The World blockout labels the lounge lift "home base / tutorial" and does not fix the order between them, so this flow uses the tutorial first. Both new areas sit below the lounge and above Sector 1.
+**Opening flow (v0.5.7; pick 1 of 9 from v0.6.9):** Title → Pairing Lounge (pick 1 of 9) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway. The tutorial lane and home-base printer room are cheap greybox content that teach the core verbs and add real play time (§11.1). The World blockout labels the lounge lift "home base / tutorial" and does not fix the order between them, so this flow uses the tutorial first. Both new areas sit below the lounge and above Sector 1.
 
 **Naming:** **K1** remains the reusable **printer-room** ID from `sector1-greybox-spec.md` §4.7 and the World blockout. The tutorial lane is **T0**, so existing K1 references keep their meaning.
 
 1. **Setup.** Title → quick hero setup (6-swatch hair-colour picker, the only customization; §2.1). The hero arrives at the "Pairing Lounge" atop the megastructure in a **4 s** arrival shot.
-2. **Pick 1 of 8 (player-paced).** Eight portraits on a circular display. Hovering shows her name, fighting style and a one-line intro. Confirming plays a **5 s** short sweet scene: she smiles and says her personal line from §6.3. The run's fixed bosses are resolved from the chosen girl and locked in at confirmation (§7.2).
-3. **Kidnapping (26 s in MVP and Target).** The other seven surround the chosen girl. The **bosses assigned for this run** (three in both builds) step forward one at a time, in sector order, say their kidnapping line, and claim their sector with a shared sector-title card. The **remaining rivals** (four in both builds) close the capture drone around the chosen girl and take her to the bottom. The first of them, in roster order, says the shared operator line: "We'll take {chosen} down to the cradle. The rest of you, hold your sectors." The drone carries her down through the floor hatch as she calls out her personal abduction line (§6.3). The hero's katana drops from a wall rack. In Target, optional camera **C4** shows the hero's silent reaction from 24.2 to 26.0 s. Smash cut.
+2. **Pick 1 of 9 (player-paced; v0.6.9).** Nine portraits on a circular display: the eight main girls and **Miyako** as the ninth portrait and mark. Hovering shows her name, fighting style and a one-line intro. Confirming plays a **5 s** short sweet scene: she smiles and says her personal line from §6.3. The run's fixed bosses are resolved from the chosen girl and locked in at confirmation (§7.2). Skipping a main slot works as before: the next girl in that slot replaces the picked girl.
+   - **Miyako picked (v0.6.9):** no main-list girl is removed, so the default bosses are **Lian, Iris and Astra**. **Sector 4 is skipped, with no replacement**, because Miyako has no substitute. All eight main girls kidnap her.
+3. **Kidnapping (26 s in MVP and Target).** When a main girl is picked, the other seven main girls surround her, unchanged. When Miyako is picked, all eight main girls surround her. The **bosses assigned for this run** (three in both builds) step forward one at a time, in sector order, say their kidnapping line, and claim their sector with a shared sector-title card. The **remaining rivals** (four in both builds, or five when Miyako is picked) close the capture drone around the chosen girl and take her to the bottom. The first of them, in roster order, says the shared operator line: "We'll take {chosen} down to the cradle. The rest of you, hold your sectors." The drone carries her down through the floor hatch as she calls out her personal abduction line (§6.3). The hero's katana drops from a wall rack. In Target, optional camera **C4** shows the hero's silent reaction from 24.2 to 26.0 s. Smash cut.
    - **T0 tutorial lane → home-base printer room.** The hero arrives in T0 already holding the katana, completes the tutorial (§6.2.2), then inspects the printer in the home-base printer room (§10.3) and takes its downward lift to Sector 1.
 4. **Descent.** The hero goes steadily downward: **Pairing Lounge (top) → T0 tutorial lane → home-base printer room → Sector 1, Skybridge Causeway → Sector 2, Foundry Stacks (shortened in MVP) → Sector 3, inverted Crown Spire → the Bottom (final approach and Cradle Chamber)**. Both builds use this route. Each sector is guarded by the rival assigned to it for this run. She speaks through sector loudspeakers and during her boss intro (**boss banter**), always naming or referring to the chosen girl. Between sectors, one operator may send a single comm line; the game picks operators by cycling through the saved operator list.
 5. **Foreshadowing (subtle).** Between sectors, short comm messages from the kidnapped girl: sweet, but with one odd phrase each time ("I'm keeping track of how long you've been gone." / "Don't talk to them too much."). Optional: one sour note in the music-box motif.
@@ -807,7 +820,7 @@ Names are placeholders for Peter and Elf to replace. G5–G8 fill the remaining 
 8. **Mask slip (ending).** Lights shift to red. Close-up: her smile changes to a calm, possessive one. She says her personal mask-slip line (§6.3). Shared fallback line: "Now nobody else gets to choose. Not them. Not you." A soft ceramic-crack sound, the motif returns distorted, cut to black. Title card, credits.
    - Stream-safe: no violence shown, no gore, no explicit content. The threat is implied by expression, lighting and words.
 
-**Story consistency check (v0.6.1):** the other seven girls kidnap the chosen girl, and the hero descends through linear corridors to find her. This works for all eight picks. In Option B, the three assigned bosses hold the sectors and the other four unpicked girls operate the Heptarch Engine This applies to both MVP and Target. In Option A, every other girl is fought before the engine. The hero steals gear only from defeated rivals, never from the chosen girl. After the **Heptarch Engine** falls, the chosen girl is freed and performs the reunion and mask-slip ending. Miyako, if added, remains an optional ninth boss in Sector 4: she can have joined the other rivals without changing who was kidnapped. If Miyako is picked and made selectable, the eight main girls kidnap her. If she is added as a boss but not selected, she helps guard the descent and neither replaces a main-list boss nor changes the chosen girl's ending.
+**Story consistency check (v0.6.1):** the other seven girls kidnap the chosen girl, and the hero descends through linear corridors to find her. This works for all nine picks. In Option B, the three assigned bosses hold the sectors and the other four unpicked girls operate the Heptarch Engine This applies to both MVP and Target. In Option A, every other girl is fought before the engine. The hero steals gear only from defeated rivals, never from the chosen girl. After the **Heptarch Engine** falls, the chosen girl is freed and performs the reunion and mask-slip ending. Miyako is added and pickable (Peter, v0.6.9). When a main girl is picked, Miyako guards stretch Sector 4, the Lantern Ward, after the Sector 3 post-boss printer; she neither replaces a main-list boss nor changes the chosen girl's ending. When Miyako is picked, the eight main girls kidnap her, Sector 4 is skipped, and her reunion and mask-slip lines play at the ending.
 
 #### 6.2.1 Pairing Lounge layout, cameras and cutscene timing (v0.5.7)
 
@@ -842,7 +855,7 @@ The pick screen stays on C1. A screen overlay with eight selectable portrait but
 | Shot | Camera | Target time | MVP time |
 |---|---|---:|---:|
 | Arrival | C1 | 0–4 s (4 s) | same |
-| Pick 1 of 8 | C1 | Player-paced, budget 100 s | same |
+| Pick 1 of 9 (v0.6.9) | C1 | Player-paced, budget 100 s | same |
 | Sweet scene after confirmation | C1 | 5 s | same |
 | Kidnapping: seven surround her | C2 | 0–3 s | 0–3 s |
 | Bosses speak, 4 s each; sector card overlaps each line | C2 | 3–15 s (3 bosses) | same |
@@ -918,14 +931,17 @@ Each girl has **four personal lines**, used whenever she is one of the assigned 
 | Iris | "Come on, {chosen}, we're taking you downstairs!" | "{chosen} sends her love. Just kidding. I do!" | "New trick! Watch closely." | "Okay, okay! {chosen} said you'd be fun." |
 | Vela | "Capture prototype, mark seven. Activate!" | "Does {chosen} know you're testing my equipment without a permit?" | "Fascinating. Adding that to my notes." | "{chosen} designed half these locks herself. Odd, isn't it?" |
 | Mireille | "Darling {chosen}, you're coming with us." | "For {chosen}, you climb down the whole tower? How devoted." | "Mm. You're better than you look." | "Run along. She's been counting the minutes." |
+| Miyako (stretch Sector 4) | None needed; she is not a kidnapper when fought | "You look terrible. Let me fix that. Permanently." | "Stop squirming. This is for your own good." | "Fine. Go get {chosen}. Don't come crying to me when it hurts." |
+
+**Miyako lines (v0.6.9, PROPOSED):** optional Phase 3 line: "You're still standing? How annoying. Hold still." Gear-tear reaction (§2.2): "Hey, that's mine! It's also medical equipment." When Miyako is picked: sweet line "You picked me? ...Well. Stay close, then."; abduction "Well? Are you coming?"; reunion "You came all the way down for me. Now hold still; let me look."; mask slip "Doctor's orders. You're under my care indefinitely." (`cinematic-spec.md` §2.4, §3.2, §6.3).
 
 
 **Kaede optional combat banter (PROPOSED):** first perfect parry: **"Well timed."** First avoided Held Breath: **"You saw it coming. Good."** First non-final posture break: **"Then finish the exchange."** Each plays once per attempt.
 
 - **Sector context line:** at the start of the Sector 3 fight only, whichever girl guards it says: "The Titan Core answers to whoever guards this spire." No girl needs individual giant-growth lore.
-- **Between-sector operator comm:** after each sector boss, show one short comm from the next operator in the saved list, cycling in roster order: "You got past {defeated}? We're still waiting at the bottom." After the last sector boss, use: "That's the last sector. You'll find us at the bottom." The chosen girl's foreshadowing message follows. Her own messages never name a rival.
-- **Final engine banter (data-driven):** build all final-fight speakers from the saved `operatorIds` list: **the four unpicked girls who were not bosses this run** under Option B, in both MVP and Target. Never hard-code a speaker.
-  - **Intro:** operator 1 says "All seven of us built this. Let's see you break it."
+- **Between-sector operator comm:** after each sector boss, show one short comm from the next operator in the saved list, cycling in roster order: "You got past {defeated}? We're still waiting at the bottom." After the last sector boss, use: "That's the last sector. You'll find us at the bottom." **With Sector 4 (v0.6.9, PROPOSED):** after the Sector 3 boss, when Miyako is fought, the next operator says "She patches up everyone we break. Turn back while you still can." and the chosen girl says "Don't let her touch you. Please." At the Sector 4 entry the chosen girl says "She's only helping them. That's what she says." After Miyako's gear-tear the operator says "That's the last one before us. You'll find us at the bottom." and the chosen girl says "Almost here. I've kept your seat warm." When Miyako is picked, Sector 4 is skipped and the current comms stay. The chosen girl's foreshadowing message follows. Her own messages never name a rival.
+- **Final engine banter (data-driven):** build all final-fight speakers from the saved `operatorIds` list: **the four unpicked girls who were not bosses this run** under Option B, in both MVP and Target, or **five** when Miyako is picked (§7.2). Never hard-code a speaker.
+  - **Intro:** operator 1 says "All seven of us built this. Let's see you break it." When Miyako is picked, operator 1 says **"We built this together. Let's see you break it."** (`cinematic-spec.md` §11).
   - **Phase changes and mid-fight:** rotate through the operators in order. Each operator uses her own final-operator line from the table below. With four operators, use operators 2, 3 and 4 for the next three beats; cycle back to operator 1 if more banter is needed.
   - **Defeat:** silence, then the chosen girl's portrait and line: "You did it..."
 
@@ -955,7 +971,7 @@ Each girl has **four personal lines**, used whenever she is one of the assigned 
 
 If a personal ending line is missing, use the shared fallback: **"You came all the way down for me."** or **"Now nobody else gets to choose. Not them. Not you."**
 
-- **Dialogue budget (v0.6.6):** 8 girls × 4 boss lines = 32, plus 8 final-operator lines = 40. Add 8 girls × 4 chosen-girl lines (sweet scene, abduction, reunion, mask slip) = **32**, for **72 personal lines**. Kaede's 3 optional combat lines bring the total to **75**; other dedicated boss docs may add optional banter. Shared extras: 1 kidnapping operator line, 2 between-sector comm lines, 1 sector line and 2 final-fight lines (intro and chosen girl's defeat reaction), plus 2 shared ending fallback lines. The chosen girl's between-sector comm messages remain shared text shown with her portrait. MVP uses the same data; it can ship with the shared intro and one shared mid-fight line ("She's watching, you know.") if the personal operator lines are not wired yet. The protagonist adds no dialogue.
+- **Dialogue budget (v0.6.6):** 8 girls × 4 boss lines = 32, plus 8 final-operator lines = 40. Add 8 girls × 4 chosen-girl lines (sweet scene, abduction, reunion, mask slip) = **32**, for **72 personal lines**. Kaede's 3 optional combat lines bring the total to **75**. **v0.6.9:** Miyako adds 3 boss lines, 1 optional Phase 3 line and 4 chosen-girl lines (sweet, abduction, reunion, mask slip), plus the Sector 4 comm lines in this section; other dedicated boss docs may add optional banter. Shared extras: 1 kidnapping operator line, 2 between-sector comm lines, 1 sector line and 2 final-fight lines (intro and chosen girl's defeat reaction), plus 2 shared ending fallback lines. The chosen girl's between-sector comm messages remain shared text shown with her portrait. MVP uses the same data; it can ship with the shared intro and one shared mid-fight line ("She's watching, you know.") if the personal operator lines are not wired yet. The protagonist adds no dialogue.
 
 **Campaign connections (v0.5.3).** Sector-to-sector transfer details below are **(proposed)**.
 
@@ -983,23 +999,31 @@ Source: Peter's roster list, relayed Jan 1, 2027. The styles are locked. **Every
 | **Mireille** ([`boss-slot1-mireille.md`](boss-slot1-mireille.md)) | Ballet fencer: pirouettes flow into rapier thrusts | **Thrust flurry** and **pirouette cuts**. **Rapier echoes** repeat each hit of her **white thrust and pirouette attacks** **a fixed 0.40 s later**. Red attacks, her stance and her counter create no echoes. Perfect-parrying the **final echo** extends her recovery by **0.20 s**, unless that parry causes a stagger or break. Each echo is white and is parried on its own beat with a fresh press | **Leaping lunge**. **Rapier-echo volley**: three red echoes in a line, 0.40 s apart; dodge through or away | **Riposte (en garde counter stance):** the tell is a low en garde pose, blade tip level, held **1.2 s**, with a soft chime and **no telegraph color**, because it is not an attack. If the player hits her during the stance, the countered hit deals **no damage or posture** to her, and she counters with a white thrust (**0.40 s** startup) that can be parried. **Punish:** do not attack during the stance; when it ends she recovers for **0.8 s**, open to hits |
 | **Iris** | Airborne acrobat, playful taunting | **Boomerang ring throws**: rings fly out and return; both passes are white and parryable | **Thruster dive kick**: red landing circle, radius 3 m. **Ring trap**: a ring drops around the player, red circle radius 2.5 m, and closes after **1.2 s**; dash out | Taunts between strings are cosmetic. **Sector 2; no Titan phase.** Add a white capoeira-inspired spinning kick after a wall leap (**PROPOSED**) |
 | **Vela** | Gadget and gravity fighter built around turrets; talkative | **Prism beams**: straight white beams, parry or sidestep | **Gravity well**: red **#E0402F** circle, radius **4 m**. Warning **0.80 s**: center follows the player for 0.40 s, then locks. Pull lasts **1.0 s** at **2.5 m/s** in Phases 1–2 and **3.0 m/s** in Phase 3. The **gravity slam** follows in the same circle at **1.80 s**, hitting every height; dash out before the slam | **Turrets and drones:** up to 2 small turrets, 20 HP each, firing white bolts; turrets last 16 s. **Drones (Target):** none in Phase 1, **1** in Phase 2, **2** in Phase 3; **10 HP** each, hover at 1.3 m, last **12 s**, and fire white bolts (0.70 s warning) every 3.5 s. Only one gadget fires at a time, during Vela's recovery or idle. Gadgets drop no XP/scrap or refills. **Misfire opening:** every **12 s** one invention misfires and she spends **2.0 s** fixing it, open to hits. Indigo `#2F55D4` stays |
-| **Miyako** | Staff healer (§6.5) | Staff strikes | Curse bolts | Stretch only |
+| **Miyako** | Staff healer (§6.5) | Staff strikes | Curse bolts | Stretch Sector 4 |
 
 - **Kaede spectral blades:** none are present in the current docs, and none are added. Her kit uses only her own blade and teleport dashes.
 - **Echo timing and tempo:** 0.40 s is a fixed delay (v0.5.9). Sector 1 stays at 180 BPM, where one beat is 0.333 s; the echo is not tied to the beat unless Audio asks otherwise.
 
-### 6.5 Miyako (G9), optional ninth boss — stretch, out of MVP
+### 6.5 Miyako (G9), stretch Sector 4 boss and ninth pick — resolved (v0.6.9)
 
-- **Status:** optional stretch content. **Not in MVP.** Sector and tier are **PROPOSED**: a stretch ninth boss in the optional stretch Sector 4 slot, or a Sector 3 alternate only if Peter and Elf want one. Sector 4 is the recommendation because it does not disturb the three sector pools.
+- **Status — decided by Peter, relayed by coordinator, Jan 1, 2027, 1:37 PM ET:** Miyako is **added** and **pickable**. She is the boss of **stretch Sector 4, the Lantern Ward**, placed after the Sector 3 post-boss printer and before the drop shaft to the Bottom (§7.2, §8.5). She stays **out of MVP** and is built after Target. Full spec: [sector4-miyako-stretch-spec.md](sector4-miyako-stretch-spec.md) (APPROVED).
+- **Stats:** **3 × 340 HP**, posture **120 / 150 / 160**. Deathblow-only kill. Reward **120 XP/scrap** and **Lantern Exchange**.
 - **Kit (PROPOSED numbers):**
   - **Red curse bolts:** unparryable projectiles, 8 HP damage. Each hit applies **1 curse stack**. Maximum **3 stacks**. Stacks last **10 s**, refreshed by each new stack.
   - **Curse effect:** while the player has at least 1 stack, each of her **completed heals** damages the player for **6 HP per stack** (up to 18). A heal she does not complete deals nothing.
+  - **Curse damage can kill** (Peter: "she's the most malicious one"). There is **no 1 HP floor**. It ignores guard. The fairness cue below makes a curse death readable.
   - **White staff strikes:** parryable. Each **perfect parry strips 1 curse stack**; normal parries and guards do not.
-  - **Heal channel:** **2.5 s**, with a visible heal glow that is not white or red. **Any player hit interrupts** the channel.
-- **Effects if she is added (open decision):**
-  - **Pick-1-of-8 intro:** if she is selectable, the lounge becomes pick 1 of 9 and needs a ninth portrait and mark. If she is boss-only, the pick stays 1 of 8.
-  - **Fixed lineup:** the eight main lineups are unchanged if she is a fixed stretch Sector 4 boss. §7.2 describes the proposed lineup if she becomes pickable.
-  - **Heptarch operators:** unchanged if she is always a boss. If she is added but neither fought nor picked, she could become an operator, and the operator count could rise by one. The Cradle Chamber has five plinths, so five is the limit without a new plinth.
+  - **Heal channel:** **2.5 s** (2.0 s for the Phase 3 desperate heal), with a visible heal glow that is not white or red. **Any player hit interrupts** the channel.
+- **Death-by-curse fairness cue (v0.6.9, PROPOSED):**
+  - **Curse colour:** curse chartreuse **#B6FF3B** (hue 82°). It is not red #E0402F (attack telegraphs) or white #FFFFFF (parryable). Colour difference (CIE76 ΔE) from astral hand #00F0FF: 100; chosen-girl magenta #E83BD0: 178; printer purple #8E5BD8: 172; Vela indigo #2F55D4: 177; telegraph red: 122. Its nearest neighbours are cache gold #F2C94C (53) and Lancer gold #E8C35A (57), so curse pips also use a **hooked-barb icon**. The heal glow stays soft jade #7FE0B0. Elf owns the final colour.
+  - **Stack count:** three pip slots under the player's HP bar, filled in curse chartreuse, with a count ("Curse 1" to "Curse 3") and a 10 s timer ring.
+  - **Lethal-threshold warning:** while she channels a heal and curse damage (6 × stacks) is **at least the player's current HP**, a curse-chartreuse hatched **projected-damage overlay** covers the remaining HP on the HP bar and pulses, with a hooked-barb icon and "CURSE LETHAL". `miyako_curse_lethal_warning_01` plays and repeats every 0.5 s. The warning starts with the channel (2.5 s or 2.0 s lead). If the heal becomes lethal later in the channel, the warning starts at once, and **the heal cannot resolve until the warning has been visible for at least 1.0 s**. Non-lethal curse damage shows the overlay without the pulse, icon or sound.
+  - **Counters:** hit her during the channel to interrupt the heal; perfect-parry a white staff strike to strip 1 stack; dodge through a lit **ward lantern** to cleanse 1 stack. Two ward lanterns stand in her arena and light only while the player is cursed; each goes dark for 8 s after a cleanse. Curse bolts are red and unparryable, so parrying a bolt is not a counter.
+  - **Death-screen tip**, only after a curse kill: "Miyako's heal fed on your curse. Watch the chartreuse mark on your HP bar: if it covers your remaining HP, her heal will kill you. Hit her to break the heal, perfect-parry her staff strikes to strip a curse, or dodge through a lit ward lantern to cleanse one."
+- **Effects of the decision:**
+  - **Pick 1 of 9:** the lounge shows nine portraits, with Miyako as the ninth. Skipping a main slot works as before.
+  - **Fixed lineup:** the eight main lineups are unchanged when a main girl is picked. When Miyako is picked, no main-list girl is removed, the default bosses are Lian, Iris and Astra, and Sector 4 is skipped with no replacement (§7.2).
+  - **Heptarch operators:** **4** when a main girl is picked. **5** when Miyako is picked: Kaede, Mireille, Rhea, Noa and Vela, and plinth 5 lights. The Cradle Chamber has five plinths, so five is the limit without a new plinth.
 
 ### 6.6 Audio hooks per girl (v0.5.8, PROPOSED)
 
@@ -1013,7 +1037,7 @@ Source: Peter's roster list, relayed Jan 1, 2027. The styles are locked. **Every
 | Iris | Ring spin whir, boomerang return flutter, thruster burst, light taunt sting |
 | Vela | Prism chime, gravity hum, turret deploy clack, drone buzz, misfire sputter and wrench clank |
 | Mireille | Ballet shoe tap, rapier swish, echo shimmer when the echo is created, flash tick 0.20 s before impact, en garde stance chime, riposte ring |
-| Miyako | Staff knock, curse bolt hiss, rising tone per curse stack, heal chime that turns sour when it damages a marked player |
+| Miyako | Staff knock, curse bolt hiss, rising tone per curse stack, heal chime that turns sour when it damages a marked player. v0.6.9: lethal-curse warning `miyako_curse_lethal_warning_01`, curse kill `miyako_curse_kill_01`, ward lantern lit and cleanse `miyako_ward_lit_01`, `miyako_ward_cleanse_01` (§6.5) |
 
 
 **Audio decisions (v0.6.8):**
@@ -1105,19 +1129,20 @@ Resolve the lineup **once per run**, when the player confirms the chosen girl. T
 
 **MVP:** uses Slots 1, 2 and 3, then the Heptarch Engine, with the same lineup as Target. Sector 2 is shortened; Iris, or Rhea if Iris is picked, grants the acrobatics pack (§11, §15).
 
-**Miyako:** she is **not** in this ordered list. She remains an optional ninth boss in optional stretch Sector 4. Whether she is added and whether she can be picked remain open (§6.5). The intro stays **pick 1 of 8** unless she becomes pickable. **PROPOSED** handling if those decisions go ahead:
-- If Miyako is added but not pickable, the eight rows stay unchanged. She is fought in Sector 4 between Sector 2 and the Crown Spire, matching §8.5.
-- If Miyako is pickable and the player picks her, no main-list girl is removed: the default bosses are Lian, Iris and Astra, and Sector 4 is skipped. There would be five operators in both MVP and Target. Show only the first five as holograms and any sixth in the portrait strip.
+**Miyako (v0.6.9, decided by Peter):** she is **not** in this ordered list. She is **added** and **pickable**, and she is the boss of stretch **Sector 4, the Lantern Ward**. The route becomes **Sector 3 post-boss printer → Sector 4 Lantern Ward → drop shaft to the Bottom** (§8.5). The intro is **pick 1 of 9**.
+- **Main girl picked:** the eight rows stay unchanged, and Miyako is fought in Sector 4.
+- **Miyako picked:** no main-list girl is removed: the default bosses are Lian, Iris and Astra, and **Sector 4 is skipped, with no replacement**. There are **five operators** in both MVP and Target, and plinth 5 lights.
+- Resolve Sector 4 once per run with the rest of the lineup and save it. If Sector 4 or Miyako is not ready when a run starts, skip Sector 4 for that run and save the result.
 
 **Heptarch operators:** in Option B, every **unpicked girl who was not a boss**, in ordered-list order, operates the engine in her normal outfit: **4 in both MVP and Target**. In Option A, every unpicked girl has been fought; the **first five defeated girls in fight order** appear as holograms in their gear-stripped plug suits, and the other defeated girls speak through the portrait strip (**PROPOSED**). The chosen girl never operates the engine. The **Heptarch Engine remains the final boss**.
 
 **Operator order on plinths and for speakers (v0.6.7, PROPOSED):** use the roster order above, **Lian → Kaede → Mireille → Iris → Rhea → Noa → Astra → Vela**, keeping only the girls who are operators in this run. Do not sort by girl ID. Save this order in `RunLineup.operatorIds`.
 
-- **Plinths:** `operatorIds[0]` → **P1**, `operatorIds[1]` → **P2**, `operatorIds[2]` → **P3**, `operatorIds[3]` → **P4**. **P5 stays dark** for all eight normal picks, in both MVP and Target. The portrait strip uses the same order.
+- **Plinths:** `operatorIds[0]` → **P1**, `operatorIds[1]` → **P2**, `operatorIds[2]` → **P3**, `operatorIds[3]` → **P4**. **P5 stays dark** for all eight main-girl picks, in both MVP and Target. When Miyako is picked, `operatorIds[4]` → **P5**, which lights (v0.6.9). The portrait strip uses the same order.
 - **Speakers:** use the same list. **P1** speaks the final intro, **P2** speaks the Phase 2 transition and the MVP mid-fight line, and **P3** speaks the Phase 3 transition. Target assists rotate from P1 through P4; the assisting operator speaks her assist line. Extra lines cycle from P1 again. Between-sector operator comms cycle through the same list.
 - Example: picking Rhea gives **P1 Kaede, P2 Mireille, P3 Noa, P4 Vela**, with P5 dark. Retries and reloads keep the saved order.
 - If an interim fallback changes a boss, rebuild the operator list from the actual bosses when the run starts, using this same order.
-- **Miyako:** she is never an operator unless she is picked. Fighting her as the optional Sector 4 boss does not add her to the operators or change them. If she becomes pickable and the player picks her, five main-roster girls remain as operators and P5 lights. She herself is the chosen girl, so she still does not appear as a hologram; the five remaining girls are placed in the same roster order.
+- **Miyako (v0.6.9):** she is never an operator. Fighting her in Sector 4 does not add her to the operators or change them. When the player picks her, five main-roster girls remain as operators, **Kaede, Mireille, Rhea, Noa and Vela**, and P5 lights. She herself is the chosen girl, so she still does not appear as a hologram; the five remaining girls are placed in the same roster order.
 - **Unity flag — fixed in code:** at `9490059`, `LineupRoller.Roll()` sorted operators by `GirlData.order`, which follows girl IDs. Since **`bf13ad8`**, `LineupRoller.OrderOperators()` sorts by roster order, and `CradleChamberBootstrap` applies that order to saved lineups too. The same four girls remain operators.
 - Build and test details: [`heptarch-build-order.md`](heptarch-build-order.md) §2.
 
@@ -1132,7 +1157,7 @@ Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes 
 | Option | Fights in a run | Time breakdown | Total |
 |---|---|---|---:|
 | **A. Every remaining girl** | **7 girl bosses + Heptarch Engine = 8 fights**. With eight girls and one picked, eight girl bosses would require adding Miyako | Intro 7 + 7 × 5.5 (1.0 corridor, 1.0 robot mob, 3.0 short boss fight, 0.5 printer) = 38.5 + final approach 2.0 + Heptarch 6 + ending 2.5 | **56 min** |
-| **A with optional Miyako** | 8 girl bosses + Heptarch = 9, or 7 + Heptarch if Miyako is picked | Add one 5.5 min encounter to Option A | **61.5 min** |
+| **A with Miyako** (historical comparison) | 8 girl bosses + Heptarch = 9, or 7 + Heptarch if Miyako is picked | Add one 5.5 min encounter to Option A | **61.5 min** |
 | **B. Target** | **3 girl bosses + Heptarch Engine = 4 fights**; 4 other girls are reserves and operators | Existing §11 route | **54.5 min** |
 | **B. MVP** | **3 girl bosses + Heptarch Engine = 4 fights**; 4 other girls are reserves and operators | §11 route with shortened Sector 2 | **51 min** |
 
@@ -1185,7 +1210,9 @@ Rough estimates in person-days, to be checked after the vertical slice. They cov
 | Shared final boss, including data-driven operator banter and portraits | 3.5 | 2.5 |
 | **Total** | **25 person-days** | **21 person-days — full scope, no cuts (Peter, Jan 1)** |
 
-These are the previous estimates; stolen abilities, level-ups and the acrobatics pack need an additional estimate. Final-boss portraits reuse the existing selection-screen portraits.
+These are the previous estimates; stolen abilities, level-ups and the acrobatics pack need an additional estimate.
+
+**Stretch Sector 4 and Miyako (v0.6.9, PROPOSED):** about **6.0 person-days** for the pickable version, **on top of the 21**: greybox and skip path 1.00, squads 0.25, controller, curse and heal 1.50, Lantern Exchange 0.40, presentation 0.90, animation 0.50, audio 0.25, pick 1 of 9, skip, operators and plinth 5 0.60, banter 0.30, QA 0.30. The curse-death fairness cue adds about **0.3**. See [sector4-miyako-stretch-spec.md](sector4-miyako-stretch-spec.md) §7.5. Final-boss portraits reuse the existing selection-screen portraits.
 
 Target asset count: **1 shared humanoid rig, 3 archetype Animator Controllers, 8 girl prefabs, 8 weapons, 1 giant-growth module, 1 final boss**. Iris reuses the Conductor controller as a base for her own clips. MVP builds 3 archetype controllers (Duelist, Brawler and Conductor); Iris uses her own clips on the Conductor base.
 
@@ -1196,7 +1223,7 @@ Target asset count: **1 shared humanoid rig, 3 archetype Animator Controllers, 8
 ### 7.4 Kidnapping, final fight and ending
 
 - **Kidnapping:** timing, cameras and the drone's downward exit are in §6.2.1. One Timeline sequence with binding slots for the chosen girl, the active sector bosses and the operators. At runtime, read the saved lineup and bind each slot from `GirlData`. The assigned bosses speak their kidnapping lines in sector order, followed by a title card naming that sector. The operators activate the capture drone.
-- **MVP kidnapping:** the same Timeline builder uses three boss slots and four operator slots. Build the operator holograms and positions from the list length rather than from fixed character tracks; provide five operator marker positions and show only the ones needed.
+- **MVP kidnapping:** the same Timeline builder uses three boss slots and four operator slots, or five operator slots when Miyako is picked (v0.6.9). Build the operator holograms and positions from the list length rather than from fixed character tracks; provide five operator marker positions and show only the ones needed.
 - **Final fight:** always the **Heptarch Engine**, a large war machine built by the rivals. Its mechanics are identical for every pick and lineup.
 - **Final-boss portraits and holograms:** under Option B, operators were not boss fights in this run, so they wear their normal personality outfits (§2.3). A `FinalOperatorPanel` reads `RunLineup.operatorIds`, looks up each `GirlData`, and spawns one portrait in a horizontal UI layout and one hologram at the arena's operator markers. Tint the engine's accent lights with those girls' colors; this is cosmetic only. Highlight the current speaker's portrait while her subtitle is shown.
 - **Final-fight dialogue:** the subtitle controller receives a speaker ID from the operator rotation and displays that girl's name, portrait and line. If a personal line is missing, show the shared fallback line "She's watching, you know." with the same speaker, and log a warning in development builds.
@@ -1215,10 +1242,10 @@ There are **8 lineups** in Target and **8** in MVP, one per pick.
 | Chosen-girl scenes | All **8** picks: hair colour, selection, sweet scene, kidnapping, reunion and ending | Manual or PlayMode with debug jumps |
 | Boss encounters | Each girl once in her own sector: **8** target boss tests. Use the debug override for girls that Option B does not normally assign | Manual playthrough of each fight |
 | Replacement | Pick Lian, Iris and Astra; confirm Kaede, Rhea and Vela replace them. Pick Iris and confirm Rhea grants the acrobatics pack plus Foundry Piston | Automated + manual |
-| Final-boss operators | Check every operator's name, portrait, hologram and line. Check 4 operators in both Target and MVP | Force lineups and jump to final arena |
+| Final-boss operators | Check every operator's name, portrait, hologram and line. Check 4 operators in both Target and MVP, and 5 with plinth 5 lit when Miyako is picked (v0.6.9) | Force lineups and jump to final arena |
 | Persistence | The same pick reproduces the same lineup; death and reload keep it, along with levels and stolen abilities | Automated + manual |
 
-- **Manual minimum:** roughly **8 chosen-girl scene checks + 8 boss fights + 2–3 final-arena checks**, using debug jumps. Do **two complete first-to-end playthroughs**, one with Iris picked and one with another girl, and at least one full MVP playthrough.
+- **Manual minimum:** roughly **9 chosen-girl scene checks + 9 boss fights, including Miyako, + 2–3 final-arena checks**, using debug jumps. Do **two complete first-to-end playthroughs**, one with Iris picked and one with another girl, and at least one full MVP playthrough.
 - Add one lineup to the release checklist in which the longest girl name is used in {chosen}, to check subtitle wrapping.
 
 ### 7.6 Previous alternatives
@@ -1488,9 +1515,9 @@ Top view (sketch, not to scale):
 E = engine start; + = center; 1–5 = operator plinths.
 ```
 
-### 8.5 Stretch Sector 4 (optional)
+### 8.5 Stretch Sector 4 — Lantern Ward (v0.6.9)
 
-- Insert an optional sector before the Crown Spire. **PROPOSED:** this is Miyako's optional Sector 4 if she is added (§6.5). She is not in the main ordered list and does not change the main-slot lineup or its operators. The **Heptarch Engine remains the final boss**. Miyako grants **Lantern Exchange** on defeat.
+- **Decided by Peter (v0.6.9):** insert stretch Sector 4, the **Lantern Ward**, **after the Sector 3 post-boss printer and before the drop shaft to the Bottom**. It is Miyako's sector (§6.5) and is skipped, with no replacement, when Miyako is picked. The earlier placement before the Crown Spire was not chosen. She is not in the main ordered list and does not change the main-slot lineup or its operators. The **Heptarch Engine remains the final boss**. Miyako grants **Lantern Exchange** on defeat.
 
 ### 8.6 Sector 2–3 environmental hazards (proposed)
 
@@ -1631,7 +1658,7 @@ Rules: at most 2 robots attack at once (attack tokens); others circle. Off-scree
 
 - XP/scrap and levels are kept on death.
 - **Collecting and refining:** the astral left hand collects scrap and tech-part fragments (§2.1), which immediately become XP. "Tech parts" is a cosmetic term, not a second currency. The printer refines stolen abilities using free charges granted by defeated sector bosses. Printer locations are unchanged.
-- **Opening flow:** Title → Pairing Lounge (pick 1 of 8) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway. The home-base printer is used after T0 and before Sector 1.
+- **Opening flow:** Title → Pairing Lounge (pick 1 of 9) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway. The home-base printer is used after T0 and before Sector 1.
 - **Home-base starter cache (v0.5.8, adopted):** one gold **#F2C94C** cache at local **(−4, 0, 3)** in the home-base printer room only, with **30 XP/scrap**. Cache body **0.8 × 0.8 × 0.8 m** (World's PROPOSED size, adopted). It is collected automatically within 1 m and does not reset on death or scene load. It adds **30 XP** and does not yet cause a level-up. The home-base printer shows how stolen abilities will be refined; the player interacts once to unlock the exit. The T0 training Striker drops no XP/scrap.
 - **Sector 1:** in both builds, main-path robot drops give **78 XP/scrap**, plus **30** from squad clears = **108**. Optional detours add up to **65 XP/scrap**, and the boss gives **80 XP/scrap**.
 - Printers: the home base after T0 and before Sector 1, and one checkpoint before each boss gate (and after each boss). No other printer room has a scrap cache.
@@ -1654,7 +1681,7 @@ After the **final deathblow**, the hero's astral hand takes the defeated girl's 
 | **Astra** | **Pocket Astrolabe** | A hand-sized copy of her disc floats beside the astral hand and fires one straight lance, 12 m long, piercing up to 3 enemies. The hero does **not** grow giant | Equipped ability slot | 7 s | 26 / 24 per enemy | No hero telegraph. Enemies cannot parry it. A Bulwark's shield blocks the lance and stops it | Target; next priority after MVP |
 | **Iris** | **Wheelstep Rhythm** | Capoeira-inspired kick style: two flowing spinning kicks around the hero, 2.5 m radius, up to 4 enemies. The second kick lands **0.30 s** after the first. First startup 0.15 s. Also grants the slot-2 acrobatics pack when she fills slot 2 | Equipped ability slot | 6 s | 14 / 12, plus 16 / 18 (total 30 / 30) per enemy | No hero telegraph. Enemies cannot parry it. The first kick is blocked by a Bulwark's frontal shield; the second breaks that shield | **MVP** |
 | **Vela** | **Field Prism** | Deploy one small turret at the hero's position for **6 s**. It fires at the nearest visible enemy within 10 m once per second (6 shots). Maximum one turret. It has 20 HP and does not draw mandatory boss attacks | Equipped ability slot | 10 s from deployment | 4 / 3 per shot (total 24 / 18) | No hero telegraph. Enemies cannot parry its shots. A Bulwark's frontal shield blocks them | Target; next priority after MVP |
-| **Miyako** (optional) | **Lantern Exchange** | Restore up to **15 HP** and mark the nearest visible enemy within 8 m. The mark deals damage once per second for 3 s. Healing is limited to **45 HP per boss encounter**; the curse still works after that | Equipped ability slot | 12 s | Curse 5 / 4 per tick × 3 (total 15 / 12) | No hero telegraph. Enemies cannot parry the curse. Healing begins only if the 0.30 s startup completes; taking a hit during startup cancels the use without starting the cooldown | Stretch |
+| **Miyako** (stretch Sector 4) | **Lantern Exchange** | Restore up to **15 HP** and mark the nearest visible enemy within 8 m. The mark deals damage once per second for 3 s. Healing is limited to **45 HP per boss encounter**; the curse still works after that | Equipped ability slot | 12 s | Curse 5 / 4 per tick × 3 (total 15 / 12) | No hero telegraph. Enemies cannot parry the curse. Healing begins only if the 0.30 s startup completes; taking a hit during startup cancels the use without starting the cooldown | Stretch |
 | **Slot 1 — Lian, Kaede or Mireille** | **Double jump** | One extra jump in the air, 1.6 m (§5.1). Visual effect follows the defeated girl's gear | Space / A in air | Once per airtime | — / — | No combat i-frames | **MVP** |
 | **Slot 2 — Iris, Rhea or Noa** | **Acrobatics pack** | Wall run, wall jump, cliff dive and mid-air self-catch (§5.1). Rhea or Noa grant the same traversal, flavoured by their gear, but give their own signature ability instead of Iris's kicks | Move into marked wall; Jump during wall run; Left Ctrl / L3 in air to dive; Jump to self-catch | Wall run 1.6 s; self-catch once per airtime | — / — | No combat i-frames. Self-catch negates fall damage | **MVP** |
 
@@ -1686,7 +1713,7 @@ The starter quick draw uses **V / D-pad Right**, which is separate from all thre
 - Against the **Heptarch Engine**, all stolen abilities deal **60% HP damage and 50% posture damage**. The engine cannot be pulled, blinked through or interrupted by them. Ability damage from all sources is capped at **90 HP per Heptarch health segment** (25% of 360); after the cap, abilities deal no HP damage until the next segment. They obey the same cap at upgraded levels.
 - Abilities cannot damage operator holograms. Vela's turret is destroyed during each Heptarch phase transition.
 - Cooldowns do not reset between Heptarch phases. Clear active projectiles, echoes and turrets on death, and reset cooldowns when a retry starts. Acquired abilities and upgrade levels are kept on death.
-- Test every possible trio once in automated validation, and play the Heptarch with at least three different trios, including one with Miyako if she ships.
+- Test every possible trio once in automated validation, and play the Heptarch with at least three different trios, including one with Miyako (stretch Sector 4, v0.6.9).
 
 #### Printer upgrades and former boss gear (v0.6.1, PROPOSED)
 
@@ -1707,7 +1734,7 @@ The starter quick draw uses **V / D-pad Right**, which is separate from all thre
 | Astra | Astrolabe disc mesh, lance VFX, sound | Shrink the disc to hand size; do not reuse Titan growth |
 | Iris | Thruster VFX, ring flutter sound, acrobatic spin | Hero capoeira-inspired spinning kicks with sky-blue thruster traces; reuse her thruster effect for wall runs and self-catches |
 | Vela | Turret or lantern mesh, bolt VFX, sound | Friendly turret; remove enemy white/red telegraph overlays from its bolts |
-| Miyako | Curse and heal VFX, sound | Recolour the curse so it is not red, which remains an enemy warning |
+| Miyako | Curse and heal VFX, sound | Curse uses curse chartreuse #B6FF3B and heal uses soft jade #7FE0B0 (PROPOSED), so the curse is not red, which remains an enemy warning, or white, which means parryable (§6.5) |
 
 ### 10.3 Printer UI
 
@@ -1717,7 +1744,7 @@ The starter quick draw uses **V / D-pad Right**, which is separate from all thre
 - Printing: 2 s printer animation (optional skip), whir SFX, stat change shown. **PROPOSED (v0.5.9):** the 3D/resin printer shows the hero holding the astral left hand over the printer while it reshapes the selected stolen gear, without feeding or deducting collected scrap; the duration is unchanged.
 - Controller and keyboard navigable. Show **level, XP/scrap total and XP bar, and free refinement charges** top-right. There is no separate scrap balance or price display.
 
-**Printer room and interaction (v0.5.7):** reuse the K1 printer-room blockout for the home base and every later printer. Local origin is the centre of the K1 entrance at floor level. K1 is **14 × 16 m** (X −7 to 7, Z 0–16), with an **8 m** ceiling. Opening flow: Title → Pairing Lounge (pick 1 of 8) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway.
+**Printer room and interaction (v0.5.7):** reuse the K1 printer-room blockout for the home base and every later printer. Local origin is the centre of the K1 entrance at floor level. K1 is **14 × 16 m** (X −7 to 7, Z 0–16), with an **8 m** ceiling. Opening flow: Title → Pairing Lounge (pick 1 of 9) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway.
 - **K1 entry:** **4 m wide**, centred at (0, 0, 0), on the 2 m module. Height **4 m (proposed)**. K1 exit is **6 × 6 m** at (0, 0, 16). CP1 trigger spans Z = 2; respawn (0, 0, 4).
 - **Home-base exit (v0.5.8, adopted):** replace K2 and the boss gate with a **6 × 6 m** downward transfer lift, **centred on X = 0**, occupying **X −3 to 3, Z 16 to 22**, centre **(0, 0, 19)**. It travels **12 m** down at **4 m/s**, so **3.0 s**, then fades to Sector 1 CP0. It unlocks after the first printer interaction: inspect the printer; no XP/scrap is spent. The lift is 8 m beyond the printer interaction point U (−1, 0, 8) along Z, well outside the 2 m interaction radius, and 16 m from the 4 × 4 m K1 entry at (0, 0, 0), so neither overlaps it. The cache at (−4, 0, 3) is clear of the lift and the entry. Leave the pre-boss K1 rooms connected to K2 and their boss gates.
 - **Printer:** 4 × 4 m footprint (X −6 to −2, Z 6–10), 6 m tall, centre (−4, 0, 8), facing +X. Interaction point U = **(−1, 0, 8)**, facing −X; set `Printer.interactionPoint` to U.
@@ -1756,7 +1783,7 @@ Rejected: Option 2, which would have kept XP and spendable scrap as separate cur
 | Sector 1 boss | **80**, plus double jump and her stolen ability |
 | Sector 2 boss | **100**, plus acrobatics and her stolen ability |
 | Sector 3 boss | **120**, plus her stolen ability |
-| Optional Miyako, Sector 4 | **120**, plus Lantern Exchange; stretch |
+| Miyako, stretch Sector 4 | **120**, plus Lantern Exchange; stretch |
 | Heptarch Engine | 0; leads to the ending |
 | Home-base starter cache | 30, existing one-time cache |
 | Optional traversal cache | 25–40, existing |
@@ -1847,7 +1874,20 @@ MVP Sector 2 uses two squads: **S1 = 44 + 15 clear = 59**, reaching **277 XP/scr
 **Route rules:**
 - The main Target route has **three Sector 1 squads**. If the two-squad variant is used, add the missing 38 XP to the Sector 1 boss reward or to the second squad, so the player still reaches level 3 before Boss #1.
 - Optional caches can grant a level slightly early. Sector 1's two optional caches total 65; collecting both still leaves the player below level 5 before Boss #1. Collecting all three optional caches before boss 2 reaches level 6 just before that boss; see the level 3–6 unlocks above. Air attacks always also require double jump. No traversal power unlocks from levels.
-- **MVP includes shortened Sector 2.** MVP Sector 1 gives 108 XP/scrap, Sector 2 gives 59 + 68 = 127, and Sector 3 gives 45 + 64 + 53 = 162. Each sector's squad total matches Target, as do the boss and final-approach rewards. Both builds end at **842 XP/scrap**. There is no MVP transition award. Both builds grant the acrobatics pack after slot 2.
+- **MVP includes shortened Sector 2.** MVP Sector 1 gives 108 XP/scrap, Sector 2 gives 59 + 68 = 127, and Sector 3 gives 45 + 64 + 53 = 162. Each sector's squad total matches Target, as do the boss and final-approach rewards. Both builds end at **842 XP/scrap**. There is no MVP transition award.
+
+**Stretch Sector 4 (v0.6.9, PROPOSED):** thresholds are unchanged. Main path, no optional caches.
+
+| Run point | Added XP/scrap | Total | Level |
+|---|---:|---:|---|
+| After Sector 3 boss | 120 | **727** | 8 |
+| Sector 4 squad 1 | 50 | 777 | 8 |
+| Sector 4 squad 2 | 51 | 828 | **9** |
+| Sector 4 squad 3 | 66 | 894 | **10** |
+| Miyako | 120 | **1,014** | 10 |
+| Final approach, 2 squads | 115 | **1,129** | 10 |
+
+With Sector 4, **level 9 arrives at the second Sector 4 squad and level 10 at the third**, and the run ends at **1,129**. When Miyako is picked, Sector 4 is skipped and the run ends at **842**, as today. Levels stay 1–10. Both builds grant the acrobatics pack after slot 2.
 - **Option A:** use the same level thresholds and scale each reward by **842 / (sum of that route's main-path rewards)**, or award fixed checkpoint XP. Prefer this simpler version: each of the 7 short girl fights gives **40 XP**, and the 7 squads before them each give a fixed **70 XP** total including robot drops (490), plus home-base 30 = **800**; add **42 XP** across the final approach = **842**. Slot rewards still come from the first and second fights.
 - At level 10, further scrap still triggers the intake VFX but grants no additional level or spendable currency.
 
@@ -1855,13 +1895,13 @@ MVP Sector 2 uses two squads: **S1 = 44 + 15 clear = 59**, reaching **277 XP/scr
 
 ## 11. Pacing: 45–60 min target
 
-**Full flow for MVP and Target:** Title → Pairing Lounge (pick 1 of 8) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway → Sector 2 Foundry Stacks (shortened in MVP) → Sector 3 Crown Spire → final approach → Heptarch Engine → ending. Segments 1, 2 and 2a are the **intro segment, 7 min** in total (§6.2.1).
+**Full flow for MVP and Target:** Title → Pairing Lounge (pick 1 of 9) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway → Sector 2 Foundry Stacks (shortened in MVP) → Sector 3 Crown Spire → final approach → Heptarch Engine → ending. **With stretch Sector 4 (v0.6.9):** Sector 3 Crown Spire → Sector 3 post-boss printer → **Sector 4 Lantern Ward** → drop shaft to the Bottom → final approach. Sector 4 is skipped when Miyako is picked. Segments 1, 2 and 2a are the **intro segment, 7 min** in total (§6.2.1).
 
 First-run estimates include learning, deaths and retries. **Every pick and its fixed lineup uses the same timeline**: bosses in a given sector share health, phases and rewards, so changing the lineup does not change the expected length. Boss banter (intro, phase change, defeat) plays during combat or scripted moments and needs no extra dialogue time.
 
 | # | Segment | Content | Minutes |
 |---|---|---|---|
-| 1 | Pairing Lounge intro | Title, hero setup, arrival (4 s), pick 1 of 8, sweet scene (5 s), kidnapping by the other seven (26 s in both builds) | 3 |
+| 1 | Pairing Lounge intro | Title, hero setup, arrival (4 s), pick 1 of 9, sweet scene (5 s), kidnapping by the other seven, or by all eight when Miyako is picked (26 s in both builds) | 3 |
 | 2 | T0 tutorial lane | Run, single jump, air dash, 1 training Striker (white parry, red dodge, posture, deathblow), quick draw | 3 |
 | 2a | Home-base printer room | Collect 30 XP/scrap, inspect printer, lift down to Sector 1 | 1 |
 | 3 | Sector 1 traversal | Skybridge lane, single jumps and air dashes, 1 optional cache | 2.5 |
@@ -1916,6 +1956,18 @@ Compared with QA's current estimates, the MVP first-run plan is **51 − 33 = 18
 | **Total** | **5 + 7 + 7 + 7.5 + 5.5 + 2 = 34** | **5 + 7 + 5 + 7.5 + 5.5 + 2 = 32** |
 
 These fast-run estimates are design estimates for the completed planned routes, separate from QA's current 20.5 min skilled estimate. If playtests fall under 30, add the stretch Sector 4 (~8 min) rather than padding.
+
+**Stretch Sector 4 run estimates (v0.6.9):** static estimates from `fifteen-minute-check.md`, not timed runs. Sector 4 adds about **+5.4 min skilled** and **+8.3 min first-timer**.
+
+| Route | Skilled (min) | First-timer (min) |
+|---|---:|---:|
+| Without Sector 4 | 27.5 | 44.3 |
+| **Main girl picked: Miyako fought** | **32.9** | **52.6** |
+| **Miyako picked** (Sector 4 skipped) | **27.5** | **44.3** |
+
+- Official [FAQ](https://joinaigamejam.com/#/faq): "Provide at least 15 minutes of gameplay with a clear start and finish." Every route above clears it on these estimates.
+- The **30+ minute** floor and **45–60 minute** target are our own, not jam rules. When Miyako is fought, the skilled estimate is 2.9 min above the floor and the first-timer estimate is inside the target. A Miyako pick stays 2.5 min short of the floor on the skilled estimate.
+- The `e7719e4` squad locks and later-wave robots may add time, about +1.0 skilled / +1.5 first-timer; these numbers are not adjusted for that.
 
 ### 11.1 Path to 15 minutes (v0.5.7)
 
@@ -1991,7 +2043,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 - 45–60 min playtime (**our own target**); estimated first run **54.5 min**; estimated boss and main-cast build cost **25 person-days**.
 
 ### Stretch
-- Optional Sector 4 (Miyako); allow girls to use additional archetypes.
+- **Sector 4, the Lantern Ward (Miyako, added and pickable; Peter, v0.6.9)**, built after Target; allow girls to use additional archetypes.
 - Lian's mechanical horse as a Sector 1 entrance for Lian only (confirmed: her fight stays on foot).
 - R-5 Drone; slide; boss rush / replay mode; hair-color picker polish; difficulty assist options; unique signature move per girl.
 
@@ -2049,7 +2101,7 @@ This list is based on the `claude-mode` build as of Jan 1, 2027.
 | 7 | Data and UI | Add to `GirlData`: signature `gearId`, gear socket, removable-gear renderers, plug-suit mesh or materials, and the optional gear-tear reaction line. Save `gearStripped` and `seenGearTear`. Keep the printer's "Salvaged from {girl}" label. Update QA and test references to the salvage gauntlet |
 | 8 | **Starter kit — playtest priority** | Reuse existing light, heavy, single jump, dash and parry/guard from 4f55c04. Add fixed forward steps and **Reversed Tide** on **V / D-pad Right**. Set dash i-frames to **0.00–0.20 s**. Keep cooldown 0.45 s from dash start and deathblow approach 0.12 s. Lock all non-starter moves at level 1 (§4.7) |
 | 9 | **BossSlotResolver** | Replace the lineup roller with `BossSlotResolver` and an ordered `BossRoster` list: **Lian, Kaede, Mireille, Iris, Rhea, Noa, Astra, Vela**. Resolve by `GirlData.bossSlot`. Remove seed display from results and pause screens. Keep saved `RunLineup` |
-| 10 | **GirlData and slots** | Add `bossSlot`, `isOptionalSector4`, `stolenAbility`, hero attachment socket and `unlockedAbilityPrefab`. Set Iris to slot 2, Rhea and Noa to slot 2, Astra and Vela to slot 3. Resolve Titan growth from the **sector slot**, not from Iris's fighting style. Do not renumber the existing `FightingStyle` enum; Iris may retain Conductor as her animation base while `bossSlot = 2` |
+| 10 | **GirlData and slots** | Add `bossSlot`, `isOptionalSector4` (Miyako, G9, stretch Sector 4; v0.6.9), `stolenAbility`, hero attachment socket and `unlockedAbilityPrefab`. Set Iris to slot 2, Rhea and Noa to slot 2, Astra and Vela to slot 3. Resolve Titan growth from the **sector slot**, not from Iris's fighting style. Do not renumber the existing `FightingStyle` enum; Iris may retain Conductor as her animation base while `bossSlot = 2` |
 | 11 | **Ability system** | Add an ability inventory and controller with cooldowns, passive traversal slots, one MVP active slot and three Target active slots. Bind **F / RT, R / LT, C / D-pad Down**. Add `OnAbilityAcquired(abilityId, girlId, slot)` and `OnAbilityUsed(abilityId, slot)`. The 1.30 s gear-tear point attaches the stolen gear to the hero and grants abilities instead of unlocking a blueprint. Keep the implemented order in `GearTearSequence.Acquire()`: **abilities first** (slot traversal, then signature ability), **then scrap credit**, **then `OnBossGearAcquired(bossId, gearId)`** and `OnBossRewardsGranted` (§2.2). Add the missing Sector 3 abilities. Make all grants idempotent by boss ID |
 | 12 | **Ability slot UI** | Show equipped signature abilities, cooldown sweeps and key/gamepad prompts. Show passive traversal unlocks in a small notification and in the pause menu. Empty MVP slots are hidden |
 | 13 | **Traversal** | Add saved `DoubleJumpUnlocked` and `AcrobaticsUnlocked`, false by default. Existing wall run and wall jump in `ThirdPersonPlayerController.cs` must check `AcrobaticsUnlocked`. Add double jump, cliff dive, self-catch and marked hard-landing damage. IDs: `DoubleJump`, `WallRun`, `WallJump`, `CliffDiveSelfCatch`. Update greybox routes |
@@ -2084,9 +2136,23 @@ This list is based on the `claude-mode` build as of Jan 1, 2027.
 | 40 | **Heavy input (v0.6.8)** | Implement §3. Until `3edf250`, `KatanaCombatController.BufferInputs()` queued a Heavy whenever the button was held while idle, so holding Heavy **auto-repeated**. **Removed in `4fd6905`**, which fires Heavy on press below level 4 and on release from level 4. Keep holding from auto-repeating at every level, and verify it in a playtest |
 | 41 | **Phase-transition stinger (v0.6.8)** | Route all stingers to `SFX/Stingers`; done in `e7719e4`. The Music bus contains only `Music_Sector` and `Music_Boss`. **Open:** align the 2.667 s `phase_transition_stinger_01` offset with `DuelistBossController`, which at `4774a77` still starts its full 8/3 s transition timer when `PhaseTransition` begins, after the deathblow lock. Both must measure from the start of the non-final deathblow (§6.6) |
 
-#### Current integration status — `4774a77` (v0.6.8)
+#### Current integration status — `71f01fe` (v0.6.9)
 
-Checked read-only on `claude-mode` at **`4774a77`**; Unity was not run for this check. "Fixed" means fixed in code and still subject to playtesting.
+Checked read-only on `claude-mode` at **`71f01fe`** (Jan 1, 2027, 1:40 PM ET); Unity was not run for this check. "Fixed" means fixed in code and still subject to playtesting. The previous `4774a77` table is kept below.
+
+| Known issue | Status at `71f01fe` | Commit | Evidence and remaining work |
+|---|---|---|---|
+| Mireille assigned as boss spawns Lian | **Fixed in code** | `a7c3375` | `GreyboxArenaBootstrap.EnsureDuelist()` now spawns Mireille for `G8` |
+| Vela runs Astra's fight | **Fixed in code** | `30a075d` | Vela has her own Conductor moveset |
+| Follow-up warnings for Iris and the Heptarch | **Fixed in code** | `e5cbc73` | Warnings added before Iris and Heptarch follow-up hits |
+| Sector 2 Target HP missing | **Fixed in code** | `ab10d47` | Target health stored beside the MVP value |
+| Noa debug spawn and availability checks | **Fixed in code** | `43227fb` | Debug spawn and Sector 2 availability checks added |
+| Sector 3 signature abilities not granted | **Fixed in code** | `b5ecd6c` | `GearTearSequence` grants and fires the Sector 3 abilities |
+| Phase-transition timer and stinger offset differ | **Fixed in code** | `629bd34` | Sector 1 transition and stinger measured from the deathblow press |
+| Hide ending subtitles | **Added in code** | `db595cb` | Capture toggle added |
+| **Sector 4 and Miyako** | **Not built** | Checked `71f01fe` | No Sector 4 scene, no Miyako controller, no G9 `GirlData`; `BossRoster.asset` lists the main girls. `FlowScene.cs` still shows "Pick 1 of 8". `Sector3Flow` loads `Cradle_Chamber` after Sector 3. `CradleChamberBootstrap.BuildPlinths()` already lights plinth 5 when `pickedId == "G9"`, but G9 cannot be picked. Build order: [sector4-handoff.md](sector4-handoff.md) |
+
+#### Previous integration status — `4774a77` (v0.6.8)
 
 | Known issue | Status at `4774a77` | Commit | Evidence and remaining work |
 |---|---|---|---|
@@ -2136,7 +2202,7 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 ---
 ## 14. Art direction notes (for Elf and art bots)
 
-- **Animation clip list (v0.6.8):** [animation-clip-list.md](animation-clip-list.md) lists **271 clips** for the hero and bosses: **213 new** clips to author, **57** that can be adapted (36 derived from other clips and 21 from the existing hero mockup), and **1** already in Unity. Deliver in priority order from P0 to P4; the fifteen starting P0 clips support the first friends playtest. The eight level 3–6 hero clips are also listed in §10.5.
+- **Animation clip list (v0.6.8):** [animation-clip-list.md](animation-clip-list.md) lists **271 clips** for the hero and bosses: **213 new** clips to author, **57** that can be adapted (36 derived from other clips and 21 from the existing hero mockup), and **1** already in Unity. **v0.6.9:** Miyako owns **5** of these (3 new, 2 adapted), plus the hero ability `hero_ability_lantern_exchange`. Because she is pickable, `miyako_sweet` and `miyako_reunion` are needed. The approved spec proposes two more Miyako clips, `miyako_lantern_burst` (adapted or placeholder) and `miyako_intro` (placeholder OK); if both are added, the list becomes **273**. The hero parkour clips added to Unity in `71f01fe` are not yet reflected in the list. Deliver in priority order from P0 to P4; the fifteen starting P0 clips support the first friends playtest. The eight level 3–6 hero clips are also listed in §10.5.
 
 - Style: stylized 3D anime, clean silhouettes, not chibi, not photoreal. Unity URP toon materials.
 - Palette: cool cyan/steel city, magenta **`#E83BD0`** (**PROPOSED**) / crimson accents for the chosen girl (magenta is reserved for her), white-gold parry sparks, red for danger telegraphs and the ending.
@@ -2174,7 +2240,7 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 | 11 | Internal floor 30+ min, target 45–60 min | **Corrected:** 20–33 min was QA's current run estimate (about 20.5 min skilled, about 33 min first clear), not a Peter target | **Closed as a design conflict.** Keep the 30+ min floor and 45–60 min target and the encounter-based level curve. New design estimates: **51 min MVP**, **54.5 min Target**. Continue measuring playtests because QA's current estimate is shorter |
 | 12 | Scrap was previously spent at the printer | Level-up progression | **Closed — decided (v0.6.2): Option 1.** Scrap is XP; printer refinements are free. Option 2, separate XP and scrap, was rejected. `OnScrapIntake` feeds XP except for `BossGear` |
 | 13 | Existing controller docs and some level descriptions allow aerial attacks, dash strike and wall run from the start | Starter kit must be minimal | Lock those moves behind levels or boss steals. Keep air dash as the airborne form of the starter dodge because existing early 8 m gaps require it. If Peter wants no air dash at the start, convert those early gaps to stepping platforms |
-| 14 | Earlier notes in this revision could have been read as changing the final boss | **Correction:** Heptarch Engine remains the final boss | **Closed.** Miyako remains an optional ninth boss in optional stretch Sector 4; adding her and making her pickable remain open (§6.5) |
+| 14 | Earlier notes in this revision could have been read as changing the final boss | **Correction:** Heptarch Engine remains the final boss | **Closed.** The Heptarch Engine remains the final boss. **v0.6.9:** Miyako is added and pickable as the stretch Sector 4 boss (§6.5) |
 | 15 | Existing falls into voids already respawn the hero; ordinary landings had no separate fall damage | Slot 2 adds cliff dive and self-catch | Add fall damage only to new marked hard-landing floors after slot 2. Keep earlier drops and scripted shafts safe |
 | 16 | Boss retries use the existing retry intro after returning to CP2 | Death screen and instant retry from `mapping.md` | Return control at CP2 within 1.5 s, maximum 2.0 s; automatically skip an already viewed retry intro when re-entering the arena |
 | 17 | Iris has only a fight summary in GDD §6.4 and §8.2 and a short subsection in `boss-sector2-rhea.md` §1.2 | Iris is now the default slot 2 boss in MVP | **Closed (v0.6.3):** written as [`boss-sector2-iris.md`](boss-sector2-iris.md), the default slot 2 spec. `boss-sector2-rhea.md` is now **Rhea only**; Noa has [`boss-slot2-noa.md`](boss-slot2-noa.md) (v0.6.6) |
@@ -2182,7 +2248,7 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 
 ### For Peter (REX MODE)
 
-0. **v0.5.8 open decisions:** fixed vs random boss assignment: **closed, fixed slots with replacement (v0.6.1)**; the full personality mapping; whether Miyako (G9) is added, and whether she is selectable (§6.5); Boss #1 tempo: closed in v0.5.9 (Sector 1 stays at 180 BPM). Music production ownership is still open between Peter and Elf.
+0. **v0.5.8 open decisions:** fixed vs random boss assignment: **closed, fixed slots with replacement (v0.6.1)**; the full personality mapping; whether Miyako (G9) is added, and whether she is selectable: **closed, added and pickable (Peter, 1:37 PM ET, v0.6.9)** (§6.5); Boss #1 tempo: closed in v0.5.9 (Sector 1 stays at 180 BPM). Music production ownership is still open between Peter and Elf.
 1. **Boss count:** **closed (v0.6.2):** 3 sector bosses + final in both MVP and Target, with a shortened Sector 2 in MVP.
 2. **Focus meter:** optional remaining target feature; the starter Reversed Tide quick draw uses a cooldown (§4.7).
 3. **Double jump vs air dash:** **closed for v0.6.1:** air dash is part of the starter dodge; double jump unlocks after slot 1.
@@ -2230,3 +2296,4 @@ Add these entries to `AI_DISCLOSURE.md` when the doc is committed.
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.6 revision; Sector 2 and Sector 3 encounter specs; cinematic spec; Kaede, Vela, Mireille and Noa boss specs | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.7 revision: Rhea unique-kit refresh, Lian sweep timing fix, Heptarch operator order and level 9/10 clarification, based on a read-only check of commit 9490059 | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.8 revision and player-controller tuning corrections: Heavy input, level 3–6 unlocks, boss and audio updates, trailer ending and capture option, based on a read-only check of commit 4774a77 | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | Approved revision of the Sector 4 Miyako stretch spec, curse-death fairness cue, GDD v0.6.9 revision folding in Peter's Miyako decisions, and Sector 4 handoff, based on a read-only check of commit 71f01fe | Jan 1, 2027 (America/Detroit) |

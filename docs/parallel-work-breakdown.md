@@ -1,4 +1,4 @@
-# Parallel Work Breakdown — GDD v0.6.6
+# Parallel Work Breakdown — GDD v0.6.7
 
 *Written with Grok Bot, Jan 1, 2027 (America/Detroit). Schedule dates are **PROPOSED**.*
 
@@ -12,7 +12,7 @@
 | Lian 3D | **In progress.** Her outfit and plug suit are in 3D cleanup, per the coordinator; no final Lian mesh is committed at `45da707` |
 | Sector 1 and Sector 2 environments | **Committed.** Skybridge kit v2 (`57153dc`) and Foundry kit (`45da707`). Skybox images for all three sectors also exist under `concept-art/world/2027-01-01/skyboxes/` |
 | Sector 2, Iris and acrobatics | **Playable at `45da707`; QA pending.** Sector 1 leads to Sector 2, and Iris's gear-tear grants wall run, wall jump and cliff-dive self-catch. Iris still uses a capsule in the checked code |
-| Rhea and Noa | **Stub.** Both reuse Iris's fight through `IrisBossController`. A separate mismatch exists: picking Rhea spawns Noa instead of Iris in `Sector2FoundryBootstrap.ResolveGirl()` |
+| Rhea and Noa | **Stub.** Both reuse Iris's fight through `IrisBossController`. The spawn bug that gave Rhea's picker Noa instead of Iris is **fixed in code since `eb4072c`, pending a playtest**; picking Rhea now gives Iris |
 | Audio and concepts | Shared combat, robot, Lian, Astra, Titan and Brawler SFX already exist, as do concept turnarounds for the cast. Iris-specific SFX were not found in the checked audio files |
 
 ## Owners
@@ -142,11 +142,14 @@ Hero and Lian concept work are removed from the active queue; support Lian's cle
 
 #### Unity agent
 
-1. Run the full playable route and fix M1 blockers found in QA of `45da707`. Read the saved lineup in `Sector2FoundryBootstrap.ResolveGirl()`, so picking Rhea gives Iris. **Depends on:** `integration-checklist.md`.
-2. Connect or verify the remaining Sector 3 → Astra → final approach → Heptarch Engine → ending route, and make every substitute stub safe for all eight picks.
-3. Finish full default movesets for Lian, Iris, Astra and Heptarch; Titan giant punch; stolen abilities and printer. Add the Target override for slot 2 health: `Sector2.asset` currently stores the MVP value, 280.
+1. Run the full playable route and fix M1 blockers found in QA of `45da707`. **Fixed in code since `eb4072c`, pending a playtest:** `Sector2FoundryBootstrap.ResolveGirl()` now reads the saved lineup, so picking Rhea gives Iris. **Depends on:** `integration-checklist.md`.
+2. Connect or verify the remaining Sector 3 → Astra → final approach → Heptarch Engine → ending route, and make every substitute stub safe for all eight picks. **Depends on:** [`heptarch-build-order.md`](heptarch-build-order.md).
+   - **Unity fix — Heptarch twin blades:** parrying the twin blades must add engine posture: 27 perfect, 18 normal per hit.
+   - **Unity fix — plinths:** keep P5 dark in MVP; the current code shows a fifth hologram. Order P1–P4 and their speakers by the GDD §7.2 roster order, not girl ID.
+   - **Unity fix — final approach:** restore both final-approach squads and the printer. Players currently arrive at the final boss at level 8 instead of 10.
+3. Finish full default movesets for Lian (including the decided **0.80 s** red low spinning sweep), Iris, Astra and Heptarch; Titan giant punch; stolen abilities and printer. Add the Target override for slot 2 health: `Sector2.asset` currently stores the MVP value, 280.
 4. Swap in Lian's cleaned model, then Iris and robots, as they arrive. This can run in parallel with other Unity work.
-5. Replace substitute stubs: Kaede, Rhea and Vela, then Mireille and Noa. **Depends on:** M2 defaults and each fight spec.
+5. Replace substitute stubs: Kaede, Rhea and Vela, then Mireille and Noa. For Rhea, follow the **Build readiness** order in [`boss-sector2-rhea.md`](boss-sector2-rhea.md). **Depends on:** M2 defaults and each fight spec.
 6. Kidnapping and mask-slip ending for all eight girls. **Depends on:** `cinematic-spec.md` (done), portraits or models.
    - **Unity fix — kidnapping:** `PairingLoungeBootstrap` still runs the old **22 s, two-boss** kidnapping. Replace it with the **26 s, three-boss** timeline and bind all three bosses from the saved lineup.
    - **Unity fix — ending:** `EndingBeat` starts about **0.9 s late**, at the end of the final deathblow lock. Start its clock when the final deathblow starts.
@@ -164,7 +167,7 @@ Hero and Lian concept work are removed from the active queue; support Lian's cle
 
 #### Peter
 
-1. Review QA of the current build, including the Rhea-pick lineup mismatch, and approve M1. **Depends on:** Unity agent's full-run test.
+1. Review QA of the current build, including the playtest of the fixed Rhea-pick lineup (Iris must fight), and approve M1. **Depends on:** Unity agent's full-run test.
 2. Review system changes: lineup, double jump and acrobatics, and scrap-as-XP progression. **Depends on:** integrated builds.
 3. Agree music ownership with Elf. **Proposed:** decide by Jan 8; no other lane waits for this.
 4. Play and approve M2, M3 and M4.
@@ -187,7 +190,7 @@ Substitutes are needed only when the player picks the default girl of that slot.
 | Order | Girl | Slot chain | Current status | Target date (PROPOSED) |
 |---:|---|---|---|---|
 | 1 | **Kaede** | Lian → **Kaede** → Mireille | Spec **done**: `boss-slot1-kaede.md`; needs its unique Unity kit (`KaedeArchetype.asset`) | Jan 11 |
-| 2 | **Rhea** | Iris → **Rhea** → Noa | Spec done: `boss-sector2-rhea.md` (Rhea only). Unity uses **Iris's fight as a stub** | Jan 11 |
+| 2 | **Rhea** | Iris → **Rhea** → Noa | Unique-kit spec refreshed for v0.6.7: `boss-sector2-rhea.md` (Rhea only), with build readiness and replacement order. Unity uses **Iris's fight as a stub** | Jan 11 |
 | 3 | **Vela** | Astra → **Vela** | Spec **done**: `boss-slot3-vela.md`; needs its unique Unity kit | Jan 11 |
 | 4 | **Mireille** | Second reserve in slot 1 | Spec **done**: [`boss-slot1-mireille.md`](boss-slot1-mireille.md); needs its unique Unity kit (`MireilleArchetype.asset`) | Jan 15 |
 | 5 | **Noa** | Second reserve in slot 2 | Spec **done**: [`boss-slot2-noa.md`](boss-slot2-noa.md); needs its unique Unity gun-kata kit. Unity uses **Iris's fight as a stub** | Jan 15 |
@@ -242,7 +245,7 @@ The cinematic spec and the Kaede, Vela, Mireille and Noa documents are done and 
 | **Music owner is undecided** between Peter and Elf | Keep music on hold. Ask for a decision by Jan 8. Ship with SFX, ambience and subtitles if still undecided. No gameplay timing depends on music |
 | **Unity cloud agents editing the same files** | Give each agent separate scenes or data files. One agent or Peter owns `GameFlow`, `RunState`, `LineupRoller` and Build Settings. Integrate small changes daily |
 | **Art approval waiting on Elf** | Send review batches, continue with placeholder art, and let the next independent task start while waiting |
-| **Sector 2 is playable but QA is pending; substitutes use stubs** | Run `integration-checklist.md` before approving M1. Fix the Sector 2 boss selection so picking Rhea gives Iris. Keep current stubs playable until unique kits replace them |
+| **Sector 2 is playable but QA is pending; substitutes use stubs** | Run `integration-checklist.md` before approving M1. Playtest the Rhea pick: the spawn bug is **fixed in code since `eb4072c`, pending a playtest**; picking Rhea must give Iris. Keep current stubs playable until unique kits replace them |
 | **Breaking the complete run during integration** | Run an end-to-end smoke test after every integration. Peter reverts or holds a change that prevents reaching the ending |
 | **Titan and Heptarch spectacle taking longer than expected** | Build one shared giant-punch sequence for Astra and the Heptarch Engine, first with placeholders |
 | **Run length shorter than 30 minutes** | Measure a first-time playtest at M2 and again at M3. Add the existing encounters or traversal back only through design decisions; the removed extra MVP squads stay removed |

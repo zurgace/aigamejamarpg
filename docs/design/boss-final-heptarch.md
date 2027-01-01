@@ -4,7 +4,8 @@
 
 > **Updated for GDD v0.6.2 (Grok Bot, Jan 1, 2027):** scrap is XP, printer refinements are free, and both MVP and Target include Sector 2 and the acrobatics pack.
 
-> **Engine:** Unity URP. **Source:** GDD v0.5.7, especially §4, §6.2, §6.3, §7.2, §7.4, §8, §8.4, §9.1, §10.1, §11, §12, §13 and §14. If this spec and GDD v0.5.7 disagree, the GDD wins.
+> **Engine:** Unity URP. **Source:** GDD v0.6.7, especially §4, §6.2, §6.3, §7.2, §7.4, §8, §8.4, §9.1, §10.1, §11, §12, §13 and §14. If this spec and GDD v0.6.7 disagree, the GDD wins.
+> **Implementation plan:** [`heptarch-build-order.md`](heptarch-build-order.md) lists the gaps in the current Unity build and the order for closing them.
 > **Values:** Unmarked numbers come from GDD v0.5.7. Values marked **proposed** are new implementation defaults. Whole tables or bullets marked **proposed** contain proposed values except where a value is identified as GDD.
 > **Scope:** The shared final boss, fought in the Cradle Chamber at the Bottom. It is the same fight for every pick and lineup (GDD §7.4). This doc covers the **MVP simplified version** (GDD §12: "Simplified Heptarch Engine final boss, reusing the giant-punch sequence") and the **target version** ("Full Heptarch Engine"). Pacing budget: 6 min for the final boss and 2.5 min for the ending, including learning and retries (GDD §11).
 > **Jam rules:** the only jam requirement quoted here is the official FAQ's "Provide at least 15 minutes of gameplay with a clear start and finish." The final boss and ending are what give the run its clear finish.
@@ -34,7 +35,7 @@ The MVP keeps the three segments, the deathblow-only kill, the arena and the gia
 | Engine attacks | Twin blade combo, Laser sweep, Charge, Core overdrive punch (single) | Adds Missile volley, Summon 2 adds, Double core overdrive punch |
 | Giant punch | One Core overdrive punch in Phase 3, reusing the §8.3 / §13 set-piece controller | Phase 3 single punch, plus a Double core overdrive punch after the first successful spectacle parry or after 20 s |
 | Adds | None | 2 robot adds once in Phase 2 (Striker + Gunner) |
-| Operators | **5** holograms, idle loops, portraits and banter only. No assist attacks | **4** holograms, plus archetype-keyed assist attacks (§6.4) |
+| Operators | **4** holograms on plinths P1–P4, idle loops, portraits and banter only; **P5 stays dark**. No assist attacks | **4** holograms, plus archetype-keyed assist attacks (§6.4) |
 | Banter | Shared intro line and one shared mid-fight line "She's watching, you know." (GDD §6.3 MVP allowance) | Personal final-operator lines, rotated |
 | Music timing | Proposed 140 BPM values (§7.1); a plain timer is acceptable if the final track is not ready | Music-synced |
 | Ending | Shared reunion + mask-slip Timeline; the existing `Ending` text card is the fallback (§11) | Full Timeline with cameras |
@@ -234,7 +235,7 @@ See §7.1 for the music grid. Each transition lasts **4 bars (6.86 s at proposed
 **Tint:** assists use the operator's palette as a quiet cosmetic layer; the white or red telegraph stays primary. Vela's assists use indigo `#2F55D4`. Magenta stays reserved for the chosen girl, who is never an operator.
 - **Plinths:** assists come from the hologram, not the base. Standing on a plinth gives no protection (GDD §8.4).
 
-**Banter hooks (slot-based, GDD §6.3).** Speakers come from the saved operator list; never hard-code a speaker. Each hook is keyed by slot index, and the line comes from that slot's girl.
+**Banter hooks (slot-based, GDD §6.3).** Speakers come from the saved operator list in GDD §7.2 order, the same order used for plinths P1–P4; never hard-code a speaker. Each hook is keyed by slot index, and the line comes from that slot's girl.
 
 | Hook | When | Speaker | Line |
 |---|---|---|---|
@@ -452,7 +453,7 @@ One shared ending Timeline (GDD §7.4), binding the chosen girl's existing prefa
 
 ### Conflicts and notes found
 - **Plinth color:** World modeler notes say purple `#8E5BD8` marks the operator plinths and holograms, but GDD §14 reserves purple for interaction. Plinths are not interactable. **Proposed:** use a neutral steel or cyan hologram tint, with each operator's own palette; Elf to decide.
-- **Name:** "Heptarch" means rule of seven, matching the intro line "All seven of us built this." The operators are 4 or 5, which is fine because the line refers to the seven rivals who built it.
+- **Name:** "Heptarch" means rule of seven, matching the intro line "All seven of us built this." Every normal pick has **4** operators, on P1–P4 in GDD §7.2 order, which is fine because the line refers to the seven rivals who built it. Only the hypothetical case in which Miyako is picked gives 5 operators.
 - Arena numbers in the brief match GDD v0.5.7 §8.4.
 
 ## 14. Fixed boss assignment (decided, GDD v0.6.1)

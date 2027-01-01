@@ -1,30 +1,92 @@
-# Boss #2 — Sector 2 Foundry: Rhea, Slot 2 Substitute for Iris — Build Spec
+# Boss #2 — Sector 2 Foundry: Rhea, Slot 2 First Substitute — Unique Kit
 
-> **Updated for GDD v0.6.2 (Grok Bot, Jan 1, 2027):** scrap is XP, printer refinements are free, and both MVP and Target include Sector 2 and the acrobatics pack.
+> **GDD v0.6.7 (Grok Bot, Jan 1, 2027):** this is Rhea's own fight. **Iris** is the default slot 2 boss ([boss-sector2-iris.md](boss-sector2-iris.md)). **Rhea fights when the player picks Iris.** Noa is the second substitute and has her own fight ([boss-slot2-noa.md](boss-slot2-noa.md)). If this spec and the current GDD disagree, the GDD wins.
+> **Engine:** Unity URP. **Values:** decided values are labelled. Earlier implementation defaults marked **proposed** remain tuning values; every new value in this revision is **PROPOSED**. Unity names below were checked read-only against `claude-mode` at `9490059`.
+> **Builds:** both MVP and Target include this fight. MVP uses the shortened route in [sector2-greybox-spec.md](sector2-greybox-spec.md). Boss pacing budget: **5.5 min Target / 4.0 min MVP (PROPOSED)**, including learning and retries (GDD §11). Full scope, no cuts.
+> **XP/scrap:** scrap is XP (**1 scrap = 1 XP**). Defeating Rhea gives **100 XP/scrap**, once. Printer refinements are free.
 
-> **Engine:** Unity URP. **Source:** GDD v0.5.5, especially §4, §6, §7, §8.2, §8.6 and §13. If this spec and GDD v0.5.5 disagree, the GDD wins.
-> **Values:** Unmarked numbers come from GDD v0.5.5. Values marked **proposed** are new implementation defaults. Whole tables or bullets marked **proposed** contain proposed values except where a value is identified as GDD. Steam-vent values are reused exactly from GDD §8.6, where that section marks them proposed.
-> **Updated for GDD v0.5.9:** §13 defines Rhea's jazz timing. Fixed-second intro and transition timings are in §6.3 and §7.1.
-> **Scope (GDD v0.6.6):** this document is the **slot 2 substitute build spec for Rhea only**. Noa has her own spec, [`boss-slot2-noa.md`](boss-slot2-noa.md). **Iris is the default Sector 2 boss**. Rhea replaces Iris if the player picks Iris; Noa is the next reserve (§1.2). §1.2 retains only a short Iris summary; her dedicated spec, `boss-sector2-iris.md`, is the default slot 2 spec (GDD §8.2).
-> **Builds:** Sector 2 is in **both MVP and Target**; MVP uses the shortened route in `sector2-greybox-spec.md`. Boss pacing budget: **5.5 min Target / 4.0 min MVP (PROPOSED)**, including learning and retries (GDD §11). Where this document's arena description differs from `sector2-greybox-spec.md` §5, use that greybox layout.
-> **XP/scrap:** scrap is XP (**1 scrap = 1 XP**). `OnScrapIntake` credits the slot 2 boss reward of **100 XP/scrap**. Printer refinements are free.
+## Build readiness
 
-## 1. Modular framework
+**BUILD-READY** means the rules are settled enough to code and test now; it does not mean the code already exists. **NEEDS ART** means the logic can be built, but its finished look needs new or adapted art or animation; use the listed fallback meanwhile. **OPEN** means a decision or unresolved question remains.
+
+| Part | Status | Current build at `9490059` and what to do |
+|---|---|---|
+| Stats | **BUILD-READY** | **2 × 280 HP MVP / 2 × 360 HP Target (decided)**, posture 120. `Resources/Boss/Sector2.asset` has 280; add selection of 360 for Target (§2) |
+| Piston jab → hook | **NEEDS ART** | New two-hit punch animation; temporary: Lian's thrust flurry with Rhea's hands, or the tinted capsule. White, minimum 20f after variants |
+| Piston uppercut | **NEEDS ART** | New uppercut; temporary: Lian's blade combo 3 delayed cut, retimed. White, minimum 0.80 s |
+| Ground slam | **NEEDS ART** | New two-fist slam; temporary: Lian's leaping overhead landing or Iris's overhead ring-trap pose, retimed. Red, minimum 0.90 s |
+| Grab and toss | **NEEDS ART** | New Rhea and paired hero clips; temporary: Lian's dash-charge startup pose and a procedural lift. Red, minimum 0.80 s |
+| Charging shoulder ram | **BUILD-READY** | Reuse Lian's three dash-charge clips with fist guard and Rhea's shoulder lead. Red, minimum 0.90 s |
+| Overdrive flurry | **NEEDS ART** | New punches; reuse Rhea's jab mirrored for the repeated hits. White, minimum 20f |
+| Vent burst | **NEEDS ART** | New kneeling furnace burst; temporary: Lian's break-enter pose, held, with the red floor circle. Red, minimum 0.80 s |
+| Armor | **BUILD-READY** | Rules in §12.1. The stub only has the separate 1.0 s armor, which ignores all posture; implement Rhea's move-based super armor separately |
+| Swing timing and stop-time | **BUILD-READY** | §13. Reuse attack clips and hold the cocked pose. Add the stop-time events, which do not exist yet |
+| Phase transition | **NEEDS ART** | Timing is ready: 3.00 s total. The stub transitions after 1.2 s following the deathblow. Reuse Lian's transition, retimed, until Rhea's furnace transition exists |
+| Arena use | **BUILD-READY** | Shared 28 m Foundry arena from `sector2-greybox-spec.md` §5. Floor, walls, platforms and vent sockets are placed by `Sector2FoundryBootstrap.BuildArena()`; add Rhea's navigation and active Phase 2 vents (§8) |
+| Gear-tear | **NEEDS ART** | Logic is in `Game.Flow.GearTearSequence` and already grants the right rewards for `G2`. Needs Rhea's two detachable pile-driver gauntlets, furnace armor plates and full-coverage stripped state. The usable Foundry Piston hero attack still has to be coded (§7.3) |
+| Character model | **NEEDS ART** | The stub is a tinted capsule. Needs Rhea's adult character model |
+| Banter | **BUILD-READY** | All four lines and the gear-tear reaction are already in `Resources/Girls/Rhea.asset`. Show intro and phase-change subtitles; play the rest through `GearTearSequence`. Subtitles are sufficient |
+| Audio events | **BUILD-READY** | Existing events and additions are listed in §10.3. `PrototypeAudio` already plays generic telegraph, swing, contact and armored-hit sounds. Rhea-specific piston and furnace sounds can replace them later |
+| Music | **OPEN** | Peter and Elf still need to decide who owns music production. Any existing Sector 2 music, or silence, works meanwhile; 160 BPM is only an ambience target |
+
+### Stub-replacement order for Unity
+
+After every step, run a fight from start through both deathblows, the gear-tear and the exit, and test one retry. Keep Iris and Noa on `IrisBossController`; only `G2` changes controller.
+
+1. **Make the existing Sector 2 fight finishable.** At `9490059`, the deathblow candidate scan in `KatanaCombatController` includes test dummies, `DuelistBossController`, `ConductorBossController`, `HeptarchBossController` and squad robots, but not `IrisBossController`. Add Sector 2 deathblow discovery for both controllers, and connect parries through `ParryResolver.OnParryResolved` as `DuelistBossController` does. Introduce a shared interface, **`ISector2Boss` (PROPOSED)**, and move the lookups in `Sector2Flow`, `ThirdPersonPlayerController`, `ThirdPersonCameraRig` and `DeathScreen` to it. This step leaves the Iris stub fighting as before.
+2. **Create Rhea's data and controller, unspawned.** Add `Resources/Boss/RheaArchetype.asset` and `RheaBossController` (§10.1). Copy the stub's intro, break, deathblow, transition, shutdown and retry behavior. Confirm MVP and Target HP.
+3. **Switch `G2` to a minimal Rhea kit.** In `Sector2FoundryBootstrap.SpawnBoss()`, spawn `RheaBossController` only when `ResolveGirl(run).id == "G2"`. Start with straight **Piston jab → hook** and **Grab and toss**, enabled in **both phases** during this interim stage, on the existing capsule or shared rig. Keep all existing gear-tear rewards. Put the switch behind a debug flag, and spawn the old stub if the new asset is missing, so the change can be reverted. Never attach both controllers to one object.
+4. **Verify and finish the rewards.** Confirm the acrobatics pack, 100 XP/scrap and `FoundryPiston` event, including skip and reload. Implement the usable **Foundry Piston** hero attack. Until that attack exists, the acrobatics pack still lets the player continue.
+5. **Add the remaining Phase 1 attacks and armor.** Add **Piston uppercut** and **Ground slam**, then enable super armor for every move already present.
+6. **Add the Phase 2 attacks.** Add **Charging shoulder ram**, **Overdrive flurry** and **Vent burst**, with their armor, then enable §5 weights, links and anti-turtle. Restrict interim move availability to the phases in §4.
+7. **Add arena behavior.** Enable platform routing, wall and platform stops for the ram, and the Phase 2 steam vents.
+8. **Set Rhea's intro and transition timing.** Change the stub's placeholder timings to Rhea's 6.00 s / 3.00 s / 3.00 s sequences and add her banter subtitles.
+9. **Enable swing timing, then stop-time.** Keep the first string of each phase straight. Run the fairness validation in §13.2.
+10. **Swap in final presentation.** Attach Rhea's model, gauntlets, final animations, stripped state, VFX and Rhea-specific audio. Remove the debug fallback only after the full run passes.
+
+### Animation clip list — details in §9
+
+Reuse the shared adult humanoid rig through an Animator Override Controller. The clip names below describe clips in the Lian and Iris specs; at `9490059` no standalone boss `.anim` files were found, only the protagonist controllers, and the Sector 2 stub is a capsule. Until a source clip exists, use the capsule and floor telegraphs.
+
+| Rhea clip | Source | New clips |
+|---|---|---:|
+| Combat idle, forward walk, backward walk, strafe left/right, run, backstep | Shared locomotion used by Lian and Iris; lower the stance slightly | 0 |
+| Intro: walk-in, ignite furnace, knock gauntlets together | Walk-in reused; new furnace ignition and gauntlet clash | 1 |
+| Piston jab | New; temporary: Lian's repeated thrust | 1 |
+| Hook | New; temporary: Lian's blade combo 2 reverse slash | 1 |
+| Piston uppercut | New; reuse its cocked pose for the stop-time hold | 1 |
+| Ground slam | New | 1 |
+| Grab and toss: startup and miss recovery; successful lift and toss | New | 2 |
+| Charging shoulder ram: startup, charge loop, recovery | Lian's dash charge, retimed, with both fists held to her chest | 0 |
+| Overdrive flurry: first punch, repeated punch, final delayed punch | Reuse Rhea's jab, mirrored for alternating hits; final punch new, and its cocked pose serves as the stop-time hold | 1 |
+| Vent burst | New | 1 |
+| Perfect-parry recoil, additive hit flinch, 3-perfect stagger | Lian's shared reactions | 0 |
+| Break enter, broken loop, recover from break | Lian's shared breaks, also used by Iris | 0 |
+| Non-final and final deathblow victim | Lian's two victim clips, also used by Iris | 0 |
+| Phase transition | New: hop back, open furnace core, vent and raise fists; temporary: Lian's transition, retimed | 1 |
+| Kneel and power down, shutdown loop | Lian's defeat clips, also used by Iris | 0 |
+| Hero deathblow | Shared hero deathblow | 0 |
+| Hero grabbed and tossed | New | 1 |
+| Gear-tear reaction | Reuse Rhea's broken loop or final deathblow pose, then kneel; no new clip required | 0 |
+| Facial poses: confident grin, defeated expression | Shared facial blend shapes, as for Iris | 0 |
+| **Total** | | **12** |
+
+## 1. Rhea framework
 
 | Layer | Data | What it holds for Rhea |
 |---|---|---|
-| Sector stats and rewards | `SectorData` for Sector 2 | HP, segments, posture, scrap, slot acrobatics reward |
-| Fighting style | `BossArchetypeData` → `BossMoveData[]` | Brawler attacks, timing, hitboxes, damage, AI, telegraph colors |
-| Girl presentation | `GirlData` → Rhea | Model, gauntlets and furnace core, palette, cosmetic VFX/audio, portraits, banter |
+| Sector stats and rewards | `SectorData` → `Resources/Boss/Sector2.asset` | HP, segments, posture, scrap, slot acrobatics reward |
+| Fighting style | `BossArchetypeData` → new `Resources/Boss/RheaArchetype.asset` (**PROPOSED**) | Rhea's attacks, timing, hitboxes, damage, AI and telegraph colors |
+| Girl presentation | `GirlData` → `Resources/Girls/Rhea.asset` | Rhea `G2`, palette, gear and banter |
+| Roster | `BossRoster` → `Resources/Boss/BossRoster.asset` | `girls` and `activeSectors` |
 
-- Spawn the Sector 2 boss resolved by `BossSlotResolver`: **Iris → Rhea → Noa**, skipping the picked girl. Retries and reloads keep the saved girl.
-- Keep Rhea's presentation in `GirlData`, separate from the Brawler moveset. Presentation data cannot change gameplay timings, hitboxes, damage or telegraph colors (GDD §7.1).
+- There is no Iris archetype asset and no Rhea archetype asset at `9490059`. `IrisBossController` hard-codes its moves; its comment says Rhea and Noa reuse Iris's slot fight until their own kits land. Existing archetype assets are `Boss/DuelistArchetype` and `Boss/KaedeArchetype`.
+- Keep Rhea's presentation separate from her gameplay. Presentation data cannot change gameplay timings, hitboxes, damage or telegraph colors (GDD §7.1).
 - Rhea is a clearly adult original woman on the shared adult humanoid rig: a forge-brawler powerhouse who is loud and loves a good fight. Original design only. No gore: damage and shutdown show sparks, broken armor parts and dimming lights. Livestream-safe throughout.
 - Rhea's silhouette is built around her furnace chest core and hydraulic pile-driver gauntlets. She has visible cropped copper hair and wears a heavy plated exosuit. **She must not resemble Senator Armstrong:** she is not bald, wears no suit, and has no political imagery, symbols, slogans or borrowed catchphrases.
-- GDD §6.1 names the palette colors but gives no hex values for Rhea or Noa. The named colors below are from §6.1; every palette and VFX hex in §1.1 and §1.3 is **proposed**.
+- GDD §6.1 names Rhea's palette colors but gives no hex values. Palette and VFX hex values below are **PROPOSED**.
 
 ### 1.1 Rhea presentation
-
 | Field | Rhea (G2) |
 |---|---|
 | Weapon | Hydraulic pile-driver gauntlets + furnace chest core |
@@ -45,41 +107,26 @@
 
 - Rhea's orange is kept toward yellow-orange (hue about 35°, versus about 6° for red `#E0402F`). She uses neither interaction purple `#8E5BD8` nor the chosen girl's magenta.
 - Rhea's gauntlets must not cover the fist or core telegraph overlays.
+- The current `Resources/Girls/Rhea.asset` uses darker brown and orange placeholder colors. Set its `palettePrimary` and `paletteAccent` to the palette above when final art is attached (**PROPOSED**).
 
-### 1.2 Fixed boss assignment (decided, GDD v0.6.1)
+### 1.2 Fixed boss assignment (decided)
 
-Peter decided on fixed boss slots with replacement. Default run: **Lian → Iris → Astra → Heptarch Engine**.
+The boss order is fixed: **Lian → Iris → Astra → Heptarch Engine**. Slot 2 is **Iris → Rhea → Noa**.
 
-| Slot 2 chain | Reward |
+| Condition | Slot 2 boss |
 |---|---|
-| **Iris** (default) | Acrobatics pack + **Wheelstep Rhythm**, a capoeira-inspired kick style |
-| **Rhea** (if Iris is picked) | Acrobatics pack flavoured as Rhea's furnace vents + **Foundry Piston** |
-| **Noa** (next reserve) | Acrobatics pack flavoured as Noa's rig stabilizers + **Catchline Draw** |
+| Picked girl is Iris | **Rhea** |
+| Picked girl is Iris, and Rhea is unavailable under the interim fallback (GDD §7.2) | Noa, from [boss-slot2-noa.md](boss-slot2-noa.md) |
+| Picked girl is anyone other than Iris, including Rhea | Iris |
 
-The acrobatics pack is **wall run, wall jump, cliff dive and mid-air self-catch**. It always comes from slot 2. Rhea and Noa remain Sector 2 reserves. Picking Rhea keeps Iris. Noa fills slot 2 when Iris is picked and Rhea is unavailable; she can also appear in Option A or through the debug override.
-
-#### Iris — default Sector 2 fight, interim summary only (PROPOSED)
-
-- **Presentation:** adult airborne acrobat; sky blue and silver (**PROPOSED** sky blue `#6FB7E8`, silver `#C8CDD4`); twin hovering rings and back thruster fins. Gear label: **"Salvaged from Iris"**.
-- **Stats:** Sector 2 slot stats, **2 × 360 HP**, posture **120**, **100 XP/scrap**. **No Titan phase.** MVP health for every slot 2 boss: **2 × 280 HP** (**decided by Peter, Jan 1**); Target is **2 × 360 HP**.
-- **Phase 1:** white boomerang ring throws, both passes parryable; red thruster dive kick with a 3 m landing circle.
-- **Phase 2:** add the red ring trap (2.5 m radius, closes after 1.2 s) and a white capoeira-inspired spinning kick launched from a perimeter wall. Iris lands within melee reach after aerial attacks.
-- **Banter:** intro "{chosen} sends her love. Just kidding. I do!"; phase change "New trick! Watch closely."; defeat "Okay, okay! {chosen} said you'd be fun."
-- **Defeat:** gear-tear starts at **0.90 s** after the final deathblow begins, with no Titan shrink (GDD §2.2).
-- **Arena (PROPOSED):** keep the 28 m Foundry floor and open central 16 m. Add four **8 m × 6 m** marked perimeter wall panels and two **4 × 4 m**, **1 m** high side platforms with ramps. Iris demonstrates leaps from these walls; the player unlocks wall movement only after defeating her. Keep vents, entrance and exit clear. Rhea and Noa use the same arena.
-- **Route before the arena (PROPOSED):** see `sector2-greybox-spec.md`. Sector 2 requires double jump for at least one **12 m level gap** and offers an optional **5 m** high cache platform. It must not require wall run, wall jump or cliff dive.
-- Load the saved lineup; there is no seed display. Eight picks give eight lineups for QA.
-
-### 1.3 Noa (moved)
-
-**v0.6.6:** Noa no longer reuses Rhea's fight. Her presentation and gun-kata are in [`boss-slot2-noa.md`](boss-slot2-noa.md).
+A new run saves its lineup. Retries and reloads keep the same girl. There is no Titan phase in Rhea's fight.
 
 ## 2. Stats
 
 | Stat | Value |
 |---|---|
 | Health segments | **2** |
-| HP per segment | **360** in Target (Phase 1 and Phase 2), nominal total 720. **MVP: 280 (decided by Peter, Jan 1)**, nominal total 560; a deathblow removes whatever remains in the current segment |
+| HP per segment | **Decided: 2 × 280 HP in MVP / 2 × 360 HP in Target.** Target: **360** per segment (Phase 1 and Phase 2), nominal total 720. **MVP: 280**, nominal total 560; a deathblow removes whatever remains in the current segment |
 | Posture max | **120** in both phases; fills toward a break |
 | Posture regen | **6/s**, starting after **3.0 s (180f)** without gaining posture |
 | Low-HP regen | **3/s** (×0.5) while current segment HP is **below 30%**, i.e. below 108 HP in Target or **84 HP in MVP**. At exactly that threshold, still 6/s |
@@ -88,7 +135,7 @@ The acrobatics pack is **wall run, wall jump, cliff dive and mid-air self-catch*
 | Posture break | 2.5 s (150f); timeout resets posture to 0 and grants 1.0 s (60f) armor |
 | Forced break | At HP 0: clamp HP, cancel attack and hitboxes, set posture to 120, show deathblow prompt. **No timeout** |
 | Movement speed (**proposed**) | Strafe/walk 2.5 m/s; approach run 6.0 m/s; turn rate 420°/s |
-| Armor (**proposed definition**, same as Boss #1) | 1.0 s. No flinch and no 3-perfect stagger; posture gain is ignored. HP damage still applies, and reaching 0 HP still forces a break |
+| Separate armor after transition or break timeout (**proposed**, same as Boss #1) | 1.0 s. No flinch and no 3-perfect stagger; posture gain is ignored. HP damage still applies, and reaching 0 HP still forces a break |
 
 Player (base): 100 HP, 100 posture. Player posture recovers at 15/s after 1.5 s without gaining posture. At 100, the player is staggered for 1.2 s. The hit that causes the break deals its own HP damage normally. The next hit that deals HP damage gets +25%, consuming the vulnerability; a perfect or normal parry does not consume it. Unused vulnerability expires 2.0 s after the stagger ends. Ignore posture gain during stagger; posture resets to 0 when the 1.2 s stagger ends.
 
@@ -130,13 +177,13 @@ Upgrades apply on top, and Phase 2 overdrive multiplies the resulting posture da
 - **Spam penalty:** each press within 0.30 s of the previous press, including exactly 0.30 s, shortens the total window opened by that repeated press by 30%, minimum 0.08 s. The window recovers after 0.60 s without pressing. A press more than 0.30 s but less than 0.60 s after the previous one keeps the existing penalty without adding another. These timers use scaled gameplay time.
   - Total window: 0.20 → 0.14 → 0.098 → 0.08 s.
   - Scale both sub-windows by the same factor, keeping perfect at half of the total. At the minimum, perfect is 0–0.04 s (inclusive) and normal is >0.04–0.08 s.
-- **Telegraphs (existing design, GDD v0.5.5 §8 and §9.1):** white `#FFFFFF` = parryable, red `#E0402F` = unparryable, must dodge or jump. Only the per-attack colour assignments below marked proposed are new. Red telegraphs are visible at least **0.5 s before impact**. All red startups below are at least 0.8 s and show red from their first frame. Purple `#8E5BD8` is for interaction only and is never a telegraph.
+- **Telegraphs (GDD §4.2, §8 and §9.1):** white `#FFFFFF` = parryable, red `#E0402F` = unparryable, must dodge or jump. **Fairness floor:** white warnings last at least **0.33 s (20f)** and red warnings at least **0.80 s (48f)** before impact, including every §13 variant, linked attack and anti-turtle attack. All attacks show their color from the first frame. Purple `#8E5BD8` is for interaction only and is never a telegraph.
 
 ### 3.1 Attack warnings (**proposed** presentation, except the GDD minimums and colors above)
 
-- **Start:** on startup frame 0 of every hit, including each follow-up hit, fire `OnEnemyAttackStarted(bossId, attackId, telegraphColor)`. Show the colored overlay on the boss's fists and core, the matching floor decal, and an icon above the boss. Play the primary warning audio on the same frame.
+- **Start:** on startup frame 0 of every hit, including each follow-up hit, fire `CombatEvents.RaiseEnemyAttackStarted(gameObject, attackId, telegraphColor)`. Show the colored overlay on the boss's fists and core, the matching floor decal, and an icon above the boss. Play the primary warning audio on the same frame.
 - **White:** `#FFFFFF`, diamond icon, bright chime (`telegraph_white`). Delayed white attacks (Piston uppercut and Overdrive flurry 4) use the rising `telegraph_white_long`. The primary audio lead equals the chosen startup. Base values: shortest is 26f (0.43 s) for Overdrive flurry 2–3, and the longest white startup is 54f (0.90 s). With Rhea's §13 variants, white startups range from 20f (0.33 s) to 90f (1.50 s); adjust the warning audio to the chosen startup without delaying its start.
-- **Red:** `#E0402F`, triangular icon, low two-note alarm (`telegraph_red`). The hard minimum is **30f (0.50 s)** of visible and audible warning before impact. Build minimum for this Brawler is **48f (0.80 s)**; linked and anti-turtle red attacks use the same full startup. Grabs are always red.
+- **Red:** `#E0402F`, triangular icon, low two-note alarm (`telegraph_red`). The hard minimum is **48f (0.80 s)** of visible and audible warning before impact; linked and anti-turtle red attacks use the same full startup. Grabs are always red.
 - **Pre-impact flash:** on every white hit, `OnTelegraphFlash` fires **12f (0.20 s)** before impact with a sharp white flash. An optional quieter white chime may play here. Red attacks may flash their triangle at the same lead, but do not play a white chime.
 - **Cosmetic layers:** girl-colored trails and the hydraulic hiss are quieter layers on the same event and never replace the primary cue. The telegraph overrides the core color without blending (GDD §9.1). Rhea's orange glow must not appear as a floor outline.
 - **Off-screen:** add an edge-of-screen indicator with the same color and icon if the boss is off-screen, and play that warning in 2D. Telegraph audio is never ducked.
@@ -144,9 +191,9 @@ Upgrades apply on top, and Phase 2 overdrive multiplies the resulting posture da
 - **Clock and fairness:** warning timers use scaled gameplay time and pause with the game. Do not shorten startup to align an attack with music, and never change a hit's color after it starts.
 - **Steam vents:** separate red floor outlines with inward-filling triangles and a rising hiss, **72f (1.20 s)** before the steam becomes active (§8.1).
 
-## 4. Shared attack table
+## 4. Rhea's attack table
 
-The startup values below are **base values**. For Rhea, apply the §13 variants at startup frame 0. Active and recovery times do not change.
+The startup values below are **base values**. Apply the §13 variants at startup frame 0. Active and recovery times do not change.
 
 HP damage, player posture and base tells come from GDD §8.2, except for the **proposed** Piston uppercut. Ground slam startup is also GDD (0.9 s), and Vent burst requires the player to stay beyond 3 m. Parry windows are GDD. **All other timing, audio cues, ranges, shapes and follow-ups in this table are proposed.** Boss posture is calculated from the GDD attack posture values. The GDD colors only Grab and toss and Charging shoulder ram explicitly as red; **proposed:** Piston jab → hook, Piston uppercut and Overdrive flurry are white, and Ground slam and Vent burst are red, matching their listed responses.
 
@@ -171,17 +218,17 @@ Overdrive boss values below include ×1.2. Keep fractional values; do not round.
 - During startup, the boss turns toward the player until the last **12f (0.20 s)** before the active frames, except the grab and ram noted below. After lock, direction is fixed.
 - Combo follow-up hits track only up to 45° per hit during their startup, then lock for the final 6f (0.10 s).
 - Forward steps occur evenly over the active frames, using swept movement. Clamp every movement to the arena boundary, keeping the boss root within **13.4 m** of the center.
-- **Ground slam:** the inner circle is centered on the boss and shows the whole outer 6.0 m ring during startup. The marker stays centered on her; she does not step. Inner hitbox is active for the first **6f (0.10 s)**. The shockwave runs for all **24f (0.40 s)**, expanding linearly from 2.5 m to 6.0 m. Use a swept radial test. The inner hit and shockwave share one hit record, so a player takes 28 HP and 40 posture at most once. A player whose feet are above 0.6 m clears the shockwave. Player jump height is 2.2 m; a jump does not clear the inner hit.
-- **Grab and toss:** tracks for the first 30f, then locks for the final **18f (0.30 s)**. She steps 1.2 m during those final 18f; this replaces the default active-frame step for this move. On capture, close the hitbox and resolve 30 HP and 20 posture once through `OnParryResolved`. Lift the player and toss them over **30f (0.50 s)**, releasing them **3.0 m** from the boss along her forward direction, clamped inside the arena. The toss deals no additional damage and is followed by the normal 66f recovery. If the landing point is inside a steam vent, release the player 3.0 m from the boss toward the arena center instead. If no player is captured, go directly to recovery.
+- **Ground slam:** the inner circle is centered on the boss and shows the whole outer 6.0 m ring during startup. The marker stays centered on her; she does not step. Inner hitbox is active for the first **6f (0.10 s)**. The shockwave runs for all **24f (0.40 s)**, expanding linearly from 2.5 m to 6.0 m. Use a swept radial test. The inner hit and shockwave share one hit record, so a player takes 28 HP and 40 posture at most once. A player whose feet are above 0.6 m clears the shockwave. Player jump height is 2.2 m; a jump does not clear the inner hit. **(PROPOSED)** Heights for the inner hit and shockwave are measured from the floor under Rhea. A hero standing on a 1 m platform clears the 0.6 m shockwave of a slam made on the arena floor.
+- **Grab and toss:** tracks for the first 30f, then locks for the final **18f (0.30 s)**. She steps 1.2 m during those final 18f; this replaces the default active-frame step for this move. On capture, close the hitbox and resolve 30 HP and 20 posture once through `PlayerVitals.ReceiveAttack()`, which emits `ParryResolver.OnParryResolved`. Lift the player and toss them over **30f (0.50 s)**, releasing them **3.0 m** from the boss along her forward direction, clamped inside the arena. The toss deals no additional damage and is followed by the normal 66f recovery. If the landing point is inside a steam vent, outside the arena, or blocked by a platform side, release the player on clear floor toward the arena center instead. Never release the player inside a wall or platform. If no player is captured, go directly to recovery.
 - If the boss is broken during the toss, or either fighter dies, release the player immediately on the floor without further damage.
-- **Charging shoulder ram:** lane follows the player for the first 36f, then locks for the final **18f (0.30 s)**. She travels along that lane during the 24 active frames, stopping at the arena boundary. The ram is 2.6 m high, above the 2.2 m basic jump, so the player must dodge sideways.
+- **Charging shoulder ram:** lane follows the player for the first 36f, then locks for the final **18f (0.30 s)**. She travels along that lane during the 24 active frames, stopping at the arena boundary, a wall panel or a platform side or ramp (§8). Clip the displayed locked lane at that stopping point. The ram is 2.6 m high, above the 2.2 m basic jump, so the player must dodge sideways.
 - **Vent burst:** centered on the boss and fixed in place. The player at exactly 3.0 m is hit; beyond 3.0 m is safe. Jumping does not clear its 3.0 m height.
 - **Gap between combo impacts (base values; see §13.2 for variants):** Piston jab → hook is 42f (0.70 s) in Phase 1 and 39f (0.65 s) in Phase 2. Overdrive hits 1→2 and 2→3 are 30f (0.50 s) apart; hit 3→4 is 58f (≈0.97 s). These exceed the 0.30 s spam threshold when the player parries close to each impact.
 - Dodge (GDD): 5.0 m in 0.18 s, cooldown 0.45 s starting at dash start, i-frames 0.00–0.20 s (protection continues for 0.02 s after dash movement ends at 0.18 s).
 
 ### Perfect-parry recoil inside combos (**proposed resolution**)
 
-The boss starts these reactions and applies parry posture only by listening to `OnParryResolved`.
+The boss starts these reactions and applies parry posture only by listening to `ParryResolver.OnParryResolved`.
 
 - GDD §4.2 gives every perfect parry a 0.4 s (24f) attacker recoil. GDD §8.2 asks the player to parry each hit of a string. To satisfy both:
   - **Non-final hit:** close that hit's hitbox immediately. Play the 0.4 s recoil on an upper-body layer while the legs and root begin the next hit. The next hit still starts on its listed schedule.
@@ -190,7 +237,7 @@ The boss starts these reactions and applies parry posture only by listening to `
 
 <!-- posture-matrix:start -->
 
-### 4.1 Posture damage matrix — player and Sector 2 Brawler
+### 4.1 Posture damage matrix — player and Rhea
 
 Posture starts at **0** and fills toward a break. Values are per hit, for base characters without upgrades. **(proposed)** marks new values or behavior. Keep fractional values; do not round. Apply upgrades afterward; overdrive then applies in Phase 2.
 
@@ -207,13 +254,13 @@ Posture starts at **0** and fills toward a break. Values are per hit, for base c
 | Dash strike | P1 10; P2 12 | P1 5; P2 6 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** |
 | Iaido Draw (stretch) | P1 40; P2 48 | P1 20; P2 24 **(proposed)** | 0 **(proposed)** | 0 **(proposed)** |
 
-**Proposed:** a boss block reduces the player's posture damage to 50% before overdrive and prevents HP damage. The Brawler's current AI has no blocking state, so this defines blocked hits without changing attack selection. If a boss block is added to her AI, add its animation and audio then. Deathblow removes the current segment and adds 0 posture damage **(proposed)**. During armor, all posture gain to the boss is 0.
+**Proposed:** a boss block reduces the player's posture damage to 50% before overdrive and prevents HP damage. Rhea's current AI has no blocking state, so this defines blocked hits without changing attack selection. If a boss block is added to her AI, add its animation and audio then. Deathblow removes the current segment and adds 0 posture damage **(proposed)**. During Rhea's super armor, player attacks deal 50% posture damage and parries deal full posture damage (§12.1). During the separate 1.0 s armor after a transition or break timeout, all posture gain is 0.
 
-**(a, continued) Player parries on the Brawler, and (b) Brawler attacks on the player**
+**(a, continued) Player parries on Rhea, and (b) Rhea attacks on the player**
 
 All boss-posture calculations below use the GDD multipliers; the Piston uppercut itself is **proposed**. Phase 2 values include overdrive.
 
-| Brawler attack (each hit) | Normal parry → boss | Perfect parry → boss | Boss if guarded or hit lands | Guarded → player | Normal parry → player | Perfect parry → player | Hit lands → player | Avoided → both |
+| Rhea attack (each hit) | Normal parry → boss | Perfect parry → boss | Boss if guarded or hit lands | Guarded → player | Normal parry → player | Perfect parry → player | Hit lands → player | Avoided → both |
 |---|---|---|---|---|---|---|---|---|
 | Piston jab → hook 1 — piston jab (phase 1) | 25 | 37.5 | 0 | 15 | 6.25 | 0 | 25 | 0 |
 | Piston jab → hook 1 — piston jab (phase 2) | 30 | 45 | 0 | 15 | 6.25 | 0 | 25 | 0 |
@@ -233,10 +280,10 @@ Red attacks cannot be guarded or parried: a parry attempt or guard counts as a f
 
 **(c) Regeneration and breaks**
 
-| Rule | Player | Sector 2 Brawler |
+| Rule | Player | Rhea |
 |---|---|---|
 | Maximum posture | 100 | 120 in both phases |
-| Regeneration in combat | 15/s | 6/s at current-segment HP ≥108 (30% of 360); 3/s below 108 |
+| Regeneration in combat | 15/s | 6/s at current-segment HP ≥30% (108 in Target, 84 in MVP); 3/s below 30% |
 | Regeneration out of combat | 30/s (×2); out of combat after 4.0 s with no active encounter and no damage or posture dealt or received **(proposed definition)** | Boss fight is always in combat; 6/s or 3/s as above **(proposed)** |
 | Delay before regeneration | 1.5 s after last posture gain | 3.0 s after last posture gain |
 | What restarts the delay | Any posture gain >0; perfect parries and avoided attacks do not restart it **(proposed)** | Any posture gain >0, including a blocked player hit **(proposed clarification)** |
@@ -248,7 +295,7 @@ Red attacks cannot be guarded or parried: a parry attempt or guard counts as a f
 | Forced break at HP 0 | Player dies at 0 HP; no forced-break state | Set posture to 120 immediately; no timeout, lasts until deathblow; regeneration 0 |
 | Timer clock | Scaled gameplay time | Scaled gameplay time |
 
-**Clean perfect parries to break a fresh Brawler** (posture meter at 0, no other damage, no armor, no regeneration):
+**Clean perfect parries to break a fresh Rhea** (posture meter at 0, no other damage, no armor, no regeneration):
 
 | Sequence | Boss posture progression | Count to reach 120 |
 |---|---|---|
@@ -260,7 +307,7 @@ Red attacks cannot be guarded or parried: a parry attempt or guard counts as a f
 
 **Scripted timing (calculated):** in Phase 1, perfect-parry the jab and hook (0 s, 0.70 s). The hook's recovery is 1.00 s, followed by the combo's 1.20 s cooldown (longer than the 0.90 s neutral interval) and the next jab's 0.70 s startup: **3 perfect parries, 3.60 s of gameplay time**. In Phase 2: 0.65 s + 1.00 s recovery + 0.80 s cooldown + 0.70 s = **3.15 s**. Add 0.20 s real time for the two earlier perfect-parry hit-stops if none overlap. The gap before the third parry is 2.90 s in Phase 1 and 2.50 s in Phase 2, both under the 3.0 s regeneration delay. Random AI or player positioning can make a normal playthrough longer.
 
-**Audio and Unity (proposed):** emit `OnBossPostureChanged` with the resulting posture and maximum after every nonzero change. Enemy attacks contacting the player play their contact audio and VFX only from `OnParryResolved` (§10.3). Player attacks on the boss emit `OnPlayerAttackResolved`. Use distinct sounds for a clean player hit, a blocked player hit, an armored hit, a normal parry, a perfect parry, a player guard, a hit on the player, and a posture break. If the boss blocks, play only the boss-block sound; if an attack is avoided, play no posture-impact sound. Store these values as per-move and per-hit data in Rhea's Brawler archetype.
+**Audio and Unity (proposed):** emit `OnBossPostureChanged` with the resulting posture and maximum after every nonzero change. Enemy attacks contacting the player play their contact audio and VFX only from `OnParryResolved` (§10.3). Player attacks on the boss emit `OnPlayerAttackResolved`. Use distinct sounds for a clean player hit, a blocked player hit, an armored hit, a normal parry, a perfect parry, a player guard, a hit on the player, and a posture break. If the boss blocks, play only the boss-block sound; if an attack is avoided, play no posture-impact sound. Store these values as per-move and per-hit data in Rhea archetype.
 
 <!-- posture-matrix:end -->
 
@@ -277,10 +324,11 @@ Distance is measured horizontally between the centers of the two character roots
 | Mid | 2.6–5.0 m | Walk in, or use an attack valid at that distance |
 | Far | 5.0 m+ | Run toward the player, or use Charging shoulder ram in Phase 2 |
 
-- Strafe for a short neutral interval before each attack: **Phase 1: 54f (0.90 s); Phase 2: 36f (0.60 s)**. If no attack is valid, keep repositioning and recheck every 10f.
+- Strafe for a short neutral interval before each attack: **Phase 1: 54f (0.90 s); Phase 2: 36f (0.60 s)** as base values; use the §13.1 ranges when swing timing is enabled. If no attack is valid, keep repositioning and recheck every 10f.
 - Reverse strafe direction every 1.0–2.0 s. Near the arena edge (within 2 m), strafe toward the center.
 - First attack of each phase: if the player is within 3.0 m, use **Piston jab → hook**; otherwise approach until it is valid. This gives a readable white opener.
-- The Brawler summons no adds.
+- Rhea summons no adds.
+- Approach and strafe on the NavMesh, going around P1 and P2 unless the hero is on a platform (§8).
 
 ### 5.2 Selection weights and cooldowns
 
@@ -323,7 +371,7 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
 | Posture break | 150f / 2.50 s (GDD) | Deathblow available |
 | Forced break | Until deathblow (GDD) | Deathblow available |
 
-- Player attacks do **not** interrupt an active boss move or its recovery, except when they cause a posture break or HP 0. Show a small additive flinch and play hit feedback only. Rhea also has super armor on the moves in §12.1, separate from the 1.0 s armor after a phase transition or a normal break timeout; Noa has no super armor.
+- Player attacks do **not** interrupt an active boss move or its recovery, except when they cause a posture break or HP 0. Show a small additive flinch and play hit feedback only. Rhea also has super armor on the moves in §12.1, separate from the 1.0 s armor after a phase transition or a normal break timeout.
 - Ground slam, Grab and toss and Charging shoulder ram leave her exposed; do not let her cancel recovery into another attack.
 
 ### 5.5 Anti-turtle
@@ -336,7 +384,7 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
 
 ### 5.6 Steam-vent behavior
 
-- The Brawler **does not exploit** the steam vents. Her selection weights do not depend on whether the player is in a vent, she cannot trigger or extend a vent, and her attacks do not push the player toward one. Grab and toss avoids releasing the player into a vent (§4).
+- Rhea **does not exploit** the steam vents. Her selection weights do not depend on whether the player is in a vent, she cannot trigger or extend a vent, and her attacks do not push the player toward one. Grab and toss avoids releasing the player into a vent (§4).
 - The boss is **immune** to steam vents and can walk or charge across them.
 - During Idle and Approach in Phase 2, she steers around vents that are warning or active, and if standing in one she moves toward the center, so her silhouette and telegraphs stay readable. This does not alter an attack already started.
 - While the vents are in their **warning** state, filter red moves out of selection, links and anti-turtle. Select a white move or reposition. This reduces overlapping red warnings. If a red move has already started, the vent controller delays its new warning instead (GDD §8.6).
@@ -351,7 +399,7 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
 
 ### 6.2 Three perfect parries in a row
 
-- **3 perfect parries in a row → stagger for 1.5 s (90f), free hits** (GDD §8.1; **proposed:** reuse this rule for the Brawler).
+- **3 perfect parries in a row → stagger for 1.5 s (90f), free hits** (GDD §8.1; **proposed:** reuse this rule for Rhea).
 - **Proposed counting rules:**
   - Count consecutive perfect parries across moves and across the gap between moves.
   - A normal parry, guard or received hit, including steam-vent damage, resets the count to 0.
@@ -379,7 +427,7 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
 | Action (**proposed**) | Boss hops back 2.0 m toward the arena center, opens her core or vents and raises both fists. Both fighters' damage is disabled; the player can move but cannot attack |
 | Banter slot | `phaseChange`. Rhea: **"Still standing? Good. I hate short fights."** Subtitle and portrait from Rhea's `GirlData` |
 | Arena change | Steam vents are safe throughout the transition and remain disabled until `OnPhaseChanged`. No geometry change. Boss cosmetic VFX intensify. No Titan growth in Sector 2 |
-| Reset | Posture 0; segment 2 filled to 360 HP; perfect-parry counter 0; cooldowns cleared (**proposed** for counters and cooldowns) |
+| Reset | Posture 0; segment 2 filled to **280 HP in MVP / 360 HP in Target (decided)**; perfect-parry counter 0; cooldowns cleared (**proposed** for counters and cooldowns) |
 | Music (**proposed**) | At the **start** of the non-final deathblow, not on impact, begin a new 3.00 s transition section and fade out Phase 1 over 0.375 s. The deathblow sting still plays immediately on `OnDeathblowImpact` at 0.40 s. At 3.00 s, start Phase 2 music. Cancel the scheduled start on encounter reset |
 | End | At **3.00 s**: enable Phase 2, fire `OnPhaseChanged`, and start **1.0 s armor** (GDD), ending at **4.00 s**. Then neutral spacing and the Phase 2 opener |
 
@@ -387,15 +435,15 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
 
 ### 7.1 Intro (**proposed** staging)
 
-1. Player crosses the boss gate after the printer checkpoint. The gate closes, squad combat is disabled in the arena, and the encounter initializes with Rhea.
+1. Player crosses the boss gate from the CP2 vestibule. The gate closes, squad combat is disabled in the arena, and the encounter initializes with Rhea.
 2. Place the player at the entrance marker **(0, 0, −6)** and Rhea at the boss marker **(0, 0, 2)**, **8 m apart**.
-3. On the first encounter, fade Sector 2 music out over **fixed 0.50 s** (outside the intro Timeline). Then start the Brawler intro music and the shared intro Timeline together, bound to Rhea. **First-encounter Timeline: fixed 6.00 s (360f).** Fire `OnBossIntroStarted` at the start.
+3. On the first encounter, fade Sector 2 music out over **fixed 0.50 s** (outside the intro Timeline). Then start Rhea's intro music and the shared intro Timeline together, bound to Rhea. **First-encounter Timeline: fixed 6.00 s (360f).** Fire `OnBossIntroStarted` at the start.
    - **0–3.00 s:** Rhea walks forward and her furnace core builds to a glow.
    - **3.00 s (180f):** fire `OnBossNameplate` and slam the nameplate onto the screen: **Rhea — Sector 2**.
    - **3.00–6.00 s:** Rhea knocks her gauntlets together and takes her fighting stance.
 4. Play `bossIntro`: **"Built anything for {chosen}? Let's test it."** If the subtitle is still displayed when control returns, let it continue over gameplay.
 5. Blend to the lock-on Cinemachine camera over the last **0.4 s** of the Timeline (first intro: 5.60–6.00 s; retry: 2.60–3.00 s). At the end of the fixed duration, enable combat, start Phase 1 music and face both fighters toward each other.
-6. The first intro is skippable only after the first viewing. On **retry**, play a shortened **fixed 3.00 s (180f)** Timeline with the 3.00 s retry intro sting, without repeating the line. Show the nameplate at the start of this short version. It becomes **skippable after the first 0.5 s**. Skipping places both fighters in their final poses and starts Phase 1 music and combat immediately, once, with a direct cut to the lock-on camera.
+6. Follow [cinematic-spec.md](cinematic-spec.md) §5 for intro cameras. The first intro is skippable only after the first viewing. On **retry**, play a shortened **fixed 3.00 s (180f)** Timeline with the 3.00 s retry intro sting, without repeating the line. Show the nameplate at the start of this short version. It becomes **skippable after the first 0.5 s**. Skipping places both fighters in their final poses and starts Phase 1 music and combat immediately, once, with a direct cut to the lock-on camera.
 7. Both fighters take no damage during the intro: **6.00 s** for the first encounter and **3.00 s** for a retry. A permitted skip ends this protection when combat starts.
 8. Intro Timelines use the pause-aware fixed-seconds timer, unaffected by hit-stop. Pause the music and Timeline together.
 9. **Audio follow-up (v0.5.9):** music production is on hold while Peter and Elf decide who owns it. Later, create a loose swing track for Rhea with a 160 BPM timing target (**PROPOSED**), a **6.00 s** first-intro sting with an accent on the nameplate slam at 3.00 s and a drum fill into Phase 1 at 6.00 s, a **3.00 s** retry intro, and a **3.00 s** phase transition. If Audio chooses another tempo, fit the music to these fixed gameplay seconds.
@@ -410,7 +458,7 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
    - Forced break: prompt is visible across the arena. Within **6.0 m**, pressing Deathblow dashes the hero to her. Beyond 6.0 m, an on-screen marker points toward her.
    - **Proposed:** normal-break prompt shows a draining ring; forced-break prompt has no timer.
 3. **Input.** Only a **fresh Deathblow press** after the prompt appears triggers it. Discard buffered or held input from before the break. If the player is dead, do not accept a deathblow.
-4. **Start.** Enter Deathblow. Lock the segment index, disable all combat hitboxes and make the hero invulnerable. Total duration **0.9 s (54f)**, including the approach dash. Both player and boss stay locked until this ends. For a non-final deathblow, also start the 3.00 s music-synced sequence in §6.3.
+4. **Start.** Enter Deathblow. Lock the segment index, disable all combat hitboxes and make the hero invulnerable. Total duration **0.9 s (54f)**, including the approach dash. Both player and boss stay locked until this ends. For a non-final deathblow, also start the 3.00 s fixed-seconds transition sequence in §6.3.
 5. **Cinematic (proposed staging).** Play the shared deathblow PlayableDirector, binding hero and Rhea at runtime.
    - **0–0.12 s (0–7.2f):** hero aligns to a point in front of the boss; for a forced break, this is the **player's approach dash**. [`player-controller-tuning.md`](player-controller-tuning.md) §7.4 owns this movement: `deathblowApproachTime` = **0.12 s** and `deathblowStandDistance` = **1.0 m**. Use a short trail.
    - **0.12–0.40 s (7.2–24f):** side-angle Cinemachine shot. At **24f (0.40 s)**, the hero's `OnDeathblowImpact` animation event fires the cut through Rhea's furnace-core lock, with white-gold flash and sparks.
@@ -427,37 +475,48 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
 
 ### 7.3 Defeat and gear (**proposed** staging)
 
-1. Final deathblow moves the boss to **Shutdown**. Disable AI and all hitboxes. Shut down any remaining hostile effects, including both steam vents.
-2. **v0.6.0:** after the final deathblow lock ends at **0.90 s**, play the **2.5 s** gear-tear beat in GDD §2.2, which replaces the previous 2.5 s defeat Timeline. Her furnace core dims. Afterwards she is in her full-coverage plug suit with her signature gear removed (GDD §2.3) and kneels. No gore.
-3. Play `defeat`: **"Fine. Take the scrap. Ask her what she promised us."**
-4. **v0.6.0:** award the following rewards once through the GDD §2.2 gear-tear timeline (0.90 s tear, 1.30 s acquisition), without spawning a second collectable. The previous fallback spawn point was 1.5 m in front of her, clamped inside the arena:
-   - **v0.6.1:** refit the defeated girl's gear onto the hero immediately → **acrobatics pack** + Iris **Wheelstep Rhythm**, Rhea **Foundry Piston**, or Noa **Catchline Draw**. No printing cost. Label: **"Salvaged from {girl}"**.
-   - **100 XP/scrap**.
-5. **Proposed collection:** auto-collect rewards when the defeat sequence ends, so the player cannot leave without them. Write `claimed_gear` and scrap to run state idempotently.
-6. Open the exit to the post-boss printer and create the post-boss checkpoint. Restore time scale and gameplay camera. Then show the shared operator comm and the chosen girl's foreshadowing message (GDD §6.3). After the printer, the hero takes the downward transfer lift to the **Crown Anchor** at the top of the inverted Crown Spire.
+1. Final deathblow moves Rhea to **Shutdown**. Disable AI and all hitboxes. Shut down any remaining hostile effects, including both steam vents. There is no Titan shrink.
+2. After the final deathblow lock ends at **0.90 s**, `Sector2Flow` calls `GearTearSequence.Ensure().Begin("sector2", "G2", girl, transform, 100, "sector2_boss", null)`. This plays the **2.5 s** gear-tear beat in GDD §2.2. Pass `SectorData.scrap` only while it remains 100.
+3. The hero's astral left hand tears off Rhea's **pile-driver gauntlets**, together with her furnace armor plates. At the tear frame (**0.90 s** into the beat), both gauntlets and the armor plates break away as mechanical parts and sparks. Rhea changes to her opaque, full-coverage plug suit (GDD §2.3). No gore. Frame the hand and the gear.
+4. At **1.00 s** into the beat, show `gearTearReaction`: **"Hey! Those were finally calibrated!"** At **1.80 s**, show `defeat`: **"Fine. Take the scrap. Ask her what she promised us."**
+5. At **1.30 s** into the beat, grant these rewards once and write them to run state. The gauntlets are refitted to the hero immediately, with furnace vents as the visual flavour. Label: **"Salvaged from Rhea"**. No printing cost and no second collectable:
+   - **Slot 2 acrobatics pack:** wall run, wall jump, cliff dive and mid-air self-catch.
+   - **Foundry Piston**, Rhea's signature ability from GDD §10.2: a **2 m** straight punch with the astral left hand; startup **0.25 s**; **super armor for 0.60 s** from the start, during which the hero takes full HP damage and 50% posture damage but does not flinch; red attacks still damage him. Equipped ability slot; cooldown **8 s**; **30 damage / 40 posture**. No hero telegraph; enemies cannot parry it; it breaks a Bulwark's shield. **MVP and Target.**
+   - **100 XP/scrap**, credited once by `RunState.CreditScrap("sector2_boss", 100)`.
+6. Open the exit to the post-boss printer and create the **CP3** checkpoint. Restore time scale and gameplay camera, then show the operator comm and the chosen girl's foreshadowing message (GDD §6.3). The player may try the arena walls before leaving for the post-boss printer, the acrobatics teaching route and Sector 3.
 
-**v0.6.0 events (PROPOSED):** `OnBossGearTearStarted(bossId, gearId)`, `OnBossGearTear(bossId, gearId)` at the tear frame, `OnBossStrippedState(bossId, stripped)`, `OnBossGearAcquired(bossId, gearId)` and `OnBossGearTearEnded(bossId, skipped)`. Timings, skipping and framing follow GDD §2.2. The gear-tear beat never runs after a non-final deathblow.
+| Time into gear-tear | Unity event and Rhea payload |
+|---|---|
+| 0.00 s | `CombatEvents.OnBossGearTearStarted("G2", "pile_driver_gauntlets")` |
+| 0.90 s | `OnBossGearTear("G2", "pile_driver_gauntlets")` → `OnBossStrippedState("G2", true)` → `OnScrapIntake("pile_driver_gauntlets", 1, "BossGear")`. The `BossGear` event is visual and adds no XP |
+| 1.30 s | Credit 100 XP/scrap → `OnAbilityAcquired("WallRun", "G2", 2)`, `OnAbilityAcquired("WallJump", "G2", 2)`, `OnAbilityAcquired("CliffDiveSelfCatch", "G2", 2)`, then `OnAbilityAcquired("FoundryPiston", "G2", 2)` → `OnScrapIntake("sector2_boss", 100, "Enemy")` → `OnBossGearAcquired("G2", "pile_driver_gauntlets")` → `OnBossRewardsGranted("G2", 100)` |
+| 2.50 s | `OnBossGearTearEnded("G2", skipped)` |
+
+- **XP:** scrap is XP, **1 scrap = 1 XP**. Credit the reward only through `GearTearSequence`; visual scrap fragments and duplicate events grant nothing.
+- **Current gap at `9490059`:** `OnAbilityAcquired` fires `FoundryPiston`, and `RunState.UnlockAcrobatics()` unlocks traversal, but no script reads or implements a usable Foundry Piston attack. Save the ability and implement the hero attack before marking Rhea complete.
+- Skipping and recovery follow GDD §2.2 and use the existing `GearTearSequence.RecoverAndAdvance()` path. Each reward is granted exactly once. The gear-tear never runs after a non-final deathblow.
 
 ### 7.4 Player death and retry
 
-- Respawn at the **boss gate checkpoint**. Keep scrap.
-- Reset the boss completely: both segments **360 HP in Target / 280 HP in MVP (decided by Peter, Jan 1)**, posture 0, Phase 1, the same resolved slot 2 girl, no rewards. Both steam vents are disabled and dark. **Proposed:** clear all AI counters, cooldowns, held grabs, telegraphs and time effects. Restore her normal fight outfit and signature gear.
+- Respawn at the **CP2 boss gate checkpoint**, 2 m before the boss gate: Z **160** in Target, Z **130** in MVP. Keep collected XP/scrap.
+- Reset the boss completely: both segments **360 HP in Target / 280 HP in MVP (decided by Peter, Jan 1)**, posture 0, Phase 1, the same resolved slot 2 girl, no rewards. Both steam vents are disabled and dark. **Proposed:** clear all AI counters, cooldowns, held grabs, telegraphs, stop-time holds and time effects. Restore her normal fight outfit and signature gear.
 
 ## 8. Arena requirements (**proposed**)
 
+Use the shared Foundry arena in [sector2-greybox-spec.md](sector2-greybox-spec.md) §5; that layout wins if anything differs. Iris, Rhea and Noa fight in the same geometry. Coordinates below are arena-local: add **(0, 0, 178)** in Target or **(0, 0, 148)** in MVP.
+
 | Item | Requirement |
 |---|---|
-| Layout | Open circular platform, **28 m diameter** (14 m radius, GDD), built on the **2 m module**, flat floor. Keep the central **16 m** free of obstacles; place the four perimeter wall panels and two low platforms as in `sector2-greybox-spec.md` §5. Origin at arena center; +Z toward the exit at 0°, +X to the right when facing the exit |
-| Entries | Entry at **180°**, (0, 0, −14), from the Foundry Stacks boss gate; exit at **0°**, (0, 0, 14), opening after defeat (GDD §8.2, proposed there). Doorways 6 m wide. Player start **(0, 0, −6)**; boss start **(0, 0, 2)**, 8 m apart. Boss retries start at the **boss gate checkpoint** outside the entry |
-| Edges | Physical gold and charcoal curb plus invisible collision wall, 4 m high. No pit falls during this fight |
+| Layout | Circular floor, **28 m diameter** (14 m radius). Central **16 m** stays flat and empty |
+| Entries | Entry at **180°**, (0, 0, −14); exit at **0°**, (0, 0, 14), opening after defeat. Both 6 m wide. Hero starts at **(0, 0, −6)**; Rhea starts at **(0, 0, 2)**, 8 m apart. Boss retries start at **CP2** |
+| Walls | Four perimeter wall panels, each **8 m long × 6 m high**, tangent to the edge at **30°, 150°, 210°, 330°**: centres **(±7.00, 0, ±12.12)**. Their 0.5 m thickness is outside the circle, with flush aprons between the floor and walls |
+| Platforms | Two **4 × 4 m** platforms, **1 m** high: P1 at **55°**, **(9.01, 0, 6.31)**; P2 at **235°**, **(−9.01, 0, −6.31)**. Each has a **2 m wide × 4 m long** ramp toward the nearer entrance or exit. Bake platforms and ramps into the NavMesh |
+| Edges | Physical gold and charcoal curb plus invisible collision wall. No pit falls during this fight |
 | Hazards | **Steam vents in Phase 2 only** (§8.1). No molten pits, other damaging floor or adds. Background furnaces stay outside the walkable area |
-| Cover | **None** beyond the two low side platforms. Platforms and perimeter decoration must not hide telegraphs |
-| Wall-run | Iris demonstrates wall movement during the fight. The player unlocks wall run and wall jump after defeating the slot 2 boss and can then practice on the perimeter walls |
-| Traversal | Enough open space for several 5 m player dashes and a 10 m boss charge |
-| Lighting | Warm, even light on a neutral floor so white and red telegraphs are readable. Avoid strong emissive red or orange floor decoration |
-| Camera | Third-person orbit, **4.5 m** behind, with collision pull-in; lock-on releases only beyond **30 m** (`lockOnReleaseDistance`, GDD v0.5.6; larger than the 28 m arena). Base FOV 70. Use a shared Cinemachine Target Group during deathblows |
-| Camera clearance | Keep cutscene camera positions inside the arena; choose the side with more free space. Ceiling **at least 12 m**, or open (GDD) |
-| Reset | Encounter controller resets gate, boss, vents, pickups and camera on retry |
+| Visibility | Walls and platforms must not hide telegraphs. Fade a wall if it blocks the camera |
+| Lighting | Warm, even light on a neutral floor. Avoid strong emissive red or orange floor decoration |
+| Camera | Third-person orbit, **4.5 m** behind, with collision pull-in; lock-on releases only beyond **30 m**. Base FOV 70. Keep cutscene cameras inside the arena. Ceiling **at least 12 m**, or open |
+| Reset | Reset gate, Rhea, vents and camera on retry |
 
 ### 8.1 Steam vents
 
@@ -476,66 +535,79 @@ Values in this table are reused exactly from GDD §8.6.
 
 - Without interruption, first warning is at 3.0 s, first steam at 4.2–5.2 s, idle at 5.2–8.2 s, and the next warning at 8.2 s after Phase 2 starts.
 - The vents cannot be parried or guarded; leave the area or use dash i-frames. Jumping alone does not clear their 3 m height.
-- Vents never start a warning while any slot 2 boss, including Iris, Rhea or Noa, is telegraphing or performing a red attack; delay the warning until that attack ends. **Proposed:** "performing" includes the red move's recovery and the toss; the delayed warning starts on the first tick after that move ends or is interrupted, and the rest of the cycle shifts with it.
-- If the Brawler breaks or enters a transition, cancel any warning or active burst immediately and turn the vents safe. Keep them safe for the duration of the break or transition. After a normal break, restart their cycle with **3.0 s idle**. Disable them on the final deathblow and reset them on retry.
+- Vents never start a warning while Rhea is telegraphing or performing a red attack; delay the warning until that attack ends. **Proposed:** "performing" includes the red move's recovery and the toss; the delayed warning starts on the first tick after that move ends or is interrupted, and the rest of the cycle shifts with it.
+- If Rhea breaks or enters a transition, cancel any warning or active burst immediately and turn the vents safe. Keep them safe for the duration of the break or transition. After a normal break, restart their cycle with **3.0 s idle**. Disable them on the final deathblow and reset them on retry.
 - **Proposed additional states:** a 3-perfect stagger does not cancel the vents, because GDD §8.6 names only breaks and transitions. If the player dies, disable the vents immediately. Vent timers use scaled gameplay time and pause during pause and hit-stop.
 - **Proposed:** damage occurs on the first active tick when the player is inside, or on entering during the active period. If the player avoids it with i-frames during one tick and is still inside without i-frames later in the same active period, the vent deals its one hit then.
 
+### 8.2 Rhea's use of the arena (**PROPOSED**)
+
+- **Floor:** Rhea fights mainly on the central floor. She swings toward the hero but does not leap between walls or stand on walls.
+- **Walls:** before the fight ends, the hero can only double-jump, dash and jump onto the low platforms. The cyan wall markings preview wall run. After Rhea's gear-tear, the hero may practise on these walls.
+- **Charging shoulder ram:** if the path to the hero crosses a platform or its ramp, choose another valid move or walk around it. Once the ram locks, stop Rhea at the first wall panel, platform side, ramp or arena edge, and disable her charge hitbox. Play her normal **72f (1.20 s)** recovery, with a burst of sparks; no extra damage or stun.
+- **Hero on a platform:** if the hero stays on P1 or P2 for less than **2.0 s**, Rhea moves toward the base of that platform's ramp and attacks only if the hero is in range. After **2.0 s**, she walks up the ramp and fights on that platform, so it is not a permanent safe spot. When the hero returns to the floor, Rhea follows back down by the ramp. Measure hitbox heights from the floor directly under Rhea.
+- **Melee movement:** sweep every forward step and grab step; stop before a platform side or wall rather than clipping through it.
+- **Telegraphs:** project floor decals onto the floor, ramps and platform tops so they remain readable.
+- **Transition:** the 2.0 m hop toward the centre is swept; Rhea ends on the NavMesh.
+
 ## 9. Animation list (**proposed**)
 
-All clips use the shared adult humanoid rig and one two-fist grip. Author attacks with separate timing segments or let the runtime warp each segment to move data. Counts are planning estimates.
+The **Build readiness** animation table at the top is Rhea's clip list: **12 new clips (PROPOSED)**, plus reused Lian, Iris and hero clips. The full scope remains; only temporary playback uses fallback clips while final ones are made.
 
-| Shared Brawler group | Clips | Count |
-|---|---|---|
-| Locomotion | Combat idle, forward walk, backward walk, strafe left, strafe right, run, backstep | 7 |
-| Intro | Walk-in is shared locomotion; intro fist clash. Reuse for the 6.00 s first intro and 3.00 s retry intro | 1 |
-| Piston jab → hook | Jab, hook (each includes its startup; hook includes recovery) | 2 |
-| Piston uppercut | Full move | 1 |
-| Ground slam | Full move | 1 |
-| Grab and toss | Arms-open startup and capture/miss recovery; successful lift and toss | 2 |
-| Charging shoulder ram | Startup, charge loop, recovery | 3 |
-| Overdrive flurry | First punch, repeated punch (hits 2–3, alternate by mirroring), final delayed punch + recovery | 3 |
-| Vent burst | Full move | 1 |
-| Reactions | Perfect-parry recoil, additive hit flinch, 3-perfect stagger | 3 |
-| Breaks | Break enter, broken loop, recover from break | 3 |
-| Deathblow and phases | Non-final deathblow victim, final deathblow victim (both 0.90 s), phase transition (fits the remainder of the 3.00 s sequence) | 3 |
-| Defeat | Kneel and power down, shutdown loop | 2 |
-| **Shared Brawler total** | | **32** |
-| Hero paired clips | Deathblow with approach; reuse Boss #1's hero clip; 0.90 s, approach ends at 0.12 s, `OnDeathblowImpact` at 0.40 s | 1 reused |
-| Hero grabbed | Grabbed, lifted and tossed, then recover; 30f toss plus a short landing | 1 |
-
-| Rhea-specific | Clips / assets | Count |
-|---|---|---|
-| Default intro override | Furnace ignition and gauntlet clash; replaces shared intro fist clash | 1 |
-| Default phase override | Furnace core opens and vents before raising fists; same duration as the PhaseTransition Timeline (§6.3) | 1 |
-| Facial poses | Loud/confident grin, defeated expression | 2 |
-| **Rhea gameplay-build total** | | **4** |
-
-- **Animation budget:** 32 shared Brawler clips + 1 reused hero deathblow + 1 hero grabbed clip + 4 Rhea-specific clips/poses = **38**, of which 37 are new. Noa's separate animation needs are in [`boss-slot2-noa.md`](boss-slot2-noa.md).
-- **Cut order:** drop both Rhea-specific body animations and use the shared ones; drop backward walk and one strafe (mirror the other), or use a reduced blend tree; drop the proposed Piston uppercut and its clip. Facial poses can be blend shapes.
-- Rhea props: two hydraulic pile-driver gauntlets fitted to the shared hand sockets, plus furnace core, orange embers and steam. Noa uses her own gun rig; see §1.3.
-- Keep hair and armor attachments as secondary motion. Check that they do not cover the fists or core during telegraphs.
+- All clips use the shared adult humanoid rig. Author attacks with separate timing segments or let the runtime warp each segment to move data. Reused clips must land on the active frames in §4 and §13.
+- Give each stop-time clip a hold pose. Swing variants use the existing body tells in §13.1 through additive offsets.
+- Hero deathblow: reuse Lian's hero clip; 0.90 s, approach ends at 0.12 s, `OnDeathblowImpact` at 0.40 s.
+- Hero grabbed: lifted and tossed over 30f, then a short landing.
+- Rhea props: two hydraulic pile-driver gauntlets on `Weapon_L` and `Weapon_R`, plus furnace core, orange embers and steam. Both gauntlets and the furnace armor plates must detach during the gear-tear.
+- Keep hair and armor attachments as secondary motion. They must not cover the fists or core during telegraphs.
+- If any reused source clip is still missing, keep the gameplay timing and show the white or red floor telegraph.
 
 ## 10. Unity implementation notes
 
-### 10.1 ScriptableObjects (**proposed** fields; asset types follow GDD §13)
+### 10.1 ScriptableObjects and current Unity classes
 
-| Asset | Fields |
+Checked at `claude-mode` `9490059`. Paths are under `Assets/_Game/`.
+
+| Existing asset or class | Use for Rhea |
 |---|---|
-| `CombatTuning` | Existing parry windows, spam settings, posture fractions, regen delays, deathblow ranges and durations. Read these; do not duplicate them per move |
-| `SectorData` | `archetype = Brawler`, `arenaDiameter = 28`, `healthSegments = 2`, `hpPerSegment = 360`, `posturePerPhase = [120,120]`, `scrap = 100`, `slotReward = AcrobaticsPack`, plus `GirlData.stolenAbility`, `arenaScene`, `lockOnReleaseDistance = 30`, `deathblowAnchor = boss center`, `hazards = [FD2]` |
-| `BossArchetypeData` | `animatorController`, `moves: BossMoveData[]`, `phases: BossPhaseData[]`, movement speeds, spacing bands, anti-turtle settings, `perfectParryStaggerCount = 3`, `perfectParryStaggerSeconds = 1.5`, `musicBpm = 160`, intro Timelines (first 6 s, retry 3 s)/deathblow (0.90 s)/transition (ends 3 s after non-final deathblow starts)/defeat Timelines |
-| `BossPhaseData` | Phase index, neutral interval frames, selection entries `{move, weight, minRange, maxRange, cooldownSeconds}`, cosmetic intensity, `postureTakenMultiplier` (Phase 1: 1.0; Phase 2: 1.2) |
-| `BossMoveData` | `id`, `animatorState`, `hits: BossHitData[]`, `linkRules`, tracking lock settings |
-| `BossHitData` | `startupFrames`, `startupFramesPhase2`, `activeFrames`, `recoveryFrames`, `parryable`, `damage`, `playerPosture`, `bossPosture`, hitbox shape/dimensions, forward displacement, telegraph SFX, VFX id. Additional: `sharedHitGroup` for Ground slam, expanding-ring settings, and `isGrab` with toss duration and distance |
-| `HazardData` | `id = FD2`, active phase 2, damage 10, posture 15, area 4 × 4 m, height 3 m, centers (±10, 0, 0), `initialDelay = 3.0`, `warning = 1.2`, `active = 1.0`, `idle = 3.0`, delay while boss performs a red attack |
-| `GirlData` | `id`, `order`, display name, `style`, character prefab, weapon prefab, `weaponSocket`, optional second weapon socket for the left fist, palette, cosmetic trail/VFX, cosmetic audio, portraits, `kidnapping`, `bossIntro`, `phaseChange`, `defeat`, `finalOperator`, optional Animator Override Controller |
+| `Scripts/Greybox/Sector2FoundryBootstrap.cs` | `ResolveGirl(RunState run)` reads the saved `sector2` lineup entry, accepting it if it is not the chosen girl; otherwise it calls `BossSlotResolver.Resolve("sector2", ...)`. At this commit, picking Iris resolves to Rhea and picking Rhea resolves to Iris. Keep this selection. `SpawnBoss()` currently creates a capsule named `Rhea_Slot2` and attaches `IrisBossController` for every girl |
+| `Scripts/Flow/BossSlotResolver.cs` | `Slot2 = { "G6", "G2", "G4" }`: Iris, Rhea, Noa |
+| `Scripts/Bosses/IrisBossController.cs` | Stub for Rhea's kit. `Configure(SectorData sector, GirlData girl, Transform player, Vector3 arenaCenter)` sets it up. Its moves are hardcoded: Boomerang, Cartwheel, Dive, WallKick and RingTrap. Its recovery is clamped to 1.10–1.30 s. Do not edit Iris's moves to make Rhea |
+| `Resources/Boss/Sector2.asset` (`SectorData`) | Shared by all slot 2 girls: `id = sector2`, `style = Conductor` (2), `healthSegments = 2`, `hpPerSegment = 280`, `posturePerPhase = [120,120]`, `scrap = 100`, `blueprint = AcrobaticsPack`, `lockOnReleaseDistance = 30`, `arenaDiameter = 28`. Leave the shared sector's `style` unchanged and read Rhea's style from her archetype or `GirlData` |
+| `Resources/Girls/Rhea.asset` (`GirlData`) | `id = G2`, `style = Brawler` (1), `gearId = pile_driver_gauntlets`, `gearSocket = SignatureGear`, banter fields, `overridesGameplayTimings = 0`. Keep cosmetic data from changing timings |
+| `Resources/Boss/BossRoster.asset` (`BossRoster`) | Roster of girls and active sectors |
+| `Resources/Boss/Sector2Kit.asset` (`Sector2KitCatalog`) | Arena and level kit |
+| `Scripts/Data/BossArchetypeData.cs` | Existing data classes. New asset **`Resources/Boss/RheaArchetype.asset` (PROPOSED)** uses `FightingStyle.Brawler`, `moves: BossMoveData[]` and `aiWeights: BossAiWeight[]` |
+| `Scripts/Flow/Sector2Flow.cs` | Detects boss shutdown and starts `GearTearSequence`. Currently finds only `IrisBossController` |
+| `Scripts/Flow/GearTearSequence.cs` | Shared gear-tear and rewards; keep one owner for all rewards |
 
-- Derive telegraph color from `parryable`: true → white `#FFFFFF`, false → red `#E0402F`.
-- Store base posture values in `BossHitData`; apply the phase multiplier once when posture is dealt.
+**New controller (PROPOSED):** `Game.Bosses.RheaBossController : MonoBehaviour, ICombatTarget, IDeathblowTarget`. Iris's methods are private and not virtual, so write a separate controller or extract a shared Sector 2 base. Expose the same `Configure` arguments plus the archetype, and the same public state used by the camera, HUD and retry: `Girl`, `IsAlive`, `Phase`, `Segment`, `Hp`, `MaxHp`, `Posture`, `MaxPosture`, `DisplayName`, `IsArmored`, `RetryEncounter()` and `OnBossPostureChanged`.
+
+**Shared lookup (PROPOSED):** add `ISector2Boss` to both controllers. Update `Sector2Flow.Update()`, `ThirdPersonPlayerController` retry, `ThirdPersonCameraRig` lock-on and `DeathScreen` to accept either. Also update `KatanaCombatController`:
+- its deathblow candidate scan must include Sector 2 bosses;
+- its armored-hit result must include Rhea's `IsArmored`, otherwise an armored hit is reported as `PlayerAttackResult.Hit`;
+- `OnDeathblowImpact()` currently reads segment and final-deathblow data only from Duelist, Conductor and Heptarch controllers; add the Sector 2 bosses to `DeathblowFeedback`.
+
+**Data mapping:**
+
+| Asset | Existing fields | Rhea settings |
+|---|---|---|
+| `BossArchetypeData` | `style`, `moves`, `aiWeights`, `walkSpeed`, `runSpeed`, `turnRate`, `phase1NeutralSeconds`, `phase2NeutralSeconds`, `perfectParryStaggerCount`, `perfectParryStaggerSeconds`, `postureBreakSeconds`, `armorSeconds`, `phaseTransitionSeconds`, `postureMax`, `postureRegenPerSecond`, `postureRegenDelay`, `lowHpRegenMultiplier`, `lowHpThreshold` | `Brawler`; speeds 2.5 / 6.0 m/s; turn 420°/s; neutral 0.90 / 0.60 s; 3 perfect parries → 1.5 s; break 2.5 s; separate armor 1.0 s; posture 120; regen 6/s after 3 s; ×0.5 below 30%. The 3.00 s transition includes the deathblow (§6.3) |
+| `BossMoveData` | `id`, `displayName`, `minPhase`, `hits`, `proposedTimings` | One entry per move in §5.2 |
+| `BossHitData` | `id`, `startupFrames`, `startupFramesPhase2`, `activeFrames`, `recoveryFrames`, `parryable`, `damage`, `playerPosture`, `bossPostureOnNormalParry`, `bossPostureOnPerfectParry`, `shape`, `range`, `arcDegrees`, `width`, `heightMin`, `heightMax`, `forwardStep` | Fill from §4. Hook: `startupFrames = 36`, `startupFramesPhase2 = 33`. Use `BossHitShape` `Arc`, `Line`, `Circle` or `Charge`; Ground slam and Vent burst use `Circle` |
+| `BossAiWeight` | `moveId`, `minRange`, `maxRange`, `phase1Weight`, `phase2Weight`, `phase1Cooldown`, `phase2Cooldown`, `proposed` | Fill from §5.2 |
+| `CombatTuning` | Existing combat tuning | Read shared parry windows, spam settings and deathblow ranges and durations |
+
+**Fields to add (PROPOSED):**
+- `BossHitData`: `superArmor`, `timingVariants`, `stopTimeAllowed`, `trackLockFrames`, `sharedHitGroup` for Ground slam, outer shockwave settings, and grab/toss settings.
+- `BossArchetypeData` or `RheaBossController`: jazz timing enabled only for Rhea; `musicBpm = 160` as ambience; intro, transition and defeat presentation. Share one FD2 vent controller with Iris if possible (§8.1).
+- Target HP: select **360** per segment in Target and **280** in MVP for every slot 2 boss. Do not overwrite the shared `Sector2` asset at runtime.
+
+- Derive telegraph color from `parryable`: true → `TelegraphKind.WhiteParryable` and white `#FFFFFF`, false → `TelegraphKind.RedUnparryable` and red `#E0402F`.
+- Store base posture values; apply the phase multiplier once when posture is dealt.
 - Runtime boss instance stores current HP, posture, segment, phase, state, counters and cooldowns. Never write runtime state into ScriptableObjects.
-- On spawn, attach both weapons, apply the palette with a MaterialPropertyBlock, and keep telegraph materials on a separate renderer or shader channel so girl tints cannot recolor them.
-- **Validation (Editor):** every red startup ≥ 30f, and ≥ 48f for this Brawler; every phase has at least one white and one red attack; Rhea's presentation does not alter move data; every resolved Rhea white startup ≥ 20f after §13 variants; only final deathblow can shut down the boss; exactly two steam vents, active only in Phase 2.
+- On spawn, attach both gauntlets and apply the palette with a MaterialPropertyBlock. Keep telegraph materials on a separate renderer or shader channel. `GearTearSequence.EnsureGear()` looks for a **direct child** named `SignatureGear`; keep that child as the tear target and also hide both hand gauntlets and furnace armor plates on `OnBossStrippedState`.
+- **Validation (Editor):** every resolved white startup ≥ **20f** and every resolved red startup ≥ **48f**; every phase has at least one white and one red attack; Rhea's presentation does not alter move data; only the final deathblow can shut down the boss; exactly two steam vents, active only in Phase 2.
 
 ### 10.2 State machine
 
@@ -560,61 +632,73 @@ All clips use the shared adult humanoid rig and one two-fist grip. Author attack
 - Implement as a C# state machine driving Animator states.
 - **Single timing authority (proposed):** the combat clock in fixed 60 Hz steps opens and closes hitboxes from move data. Animation Events trigger cosmetic cues only, **except the hero's `OnDeathblowImpact`**, which applies the deathblow at 0.40 s (§7.2). Use swept hit tests for Charging shoulder ram, Grab and toss and the Ground slam shockwave.
 - Breaks take priority over every combat state. Transition and deathblow states ignore incoming damage.
-- Reset: destroy/disable telegraphs, release any grab and restore time through the central `TimeController`.
+- Reset: destroy/disable telegraphs, release any grab, cancel any stop-time hold, restore music and restore normal time scale. No central `TimeController` class exists at `9490059`; use the existing `PauseMenu.IsPaused` and gameplay clock.
 
 ### 10.3 Events for audio, VFX, UI and camera
 
+Checked against `9490059`. **Existing** events are declared in that build. **Not in build** means the event must be added with the listed proposed payload, or the behavior driven directly by `RheaBossController`. Subscribe to `PrototypeAudio`'s existing generic sounds until Rhea-specific sounds are ready.
+
 | Event | Status | Payload | Hook up |
 |---|---|---|---|
-| `OnBossIntroStarted` | Existing | girl id, isRetry | Music start, intro subtitle on first encounter; retry nameplate at start |
-| `OnBossNameplate` | Existing | girl id | First-intro nameplate slam at 3.00 s |
-| `OnBossCombatStarted` | Existing | phase | Lock-on, HUD health and posture |
-| `OnEnemyAttackStarted` | Existing, v0.5.3 | `bossId`, `attackId`, `telegraphColor` | Startup frame 0, once per hit: white or red overlay, floor decal, primary chime or alarm, cosmetic hiss, off-screen indicator. Do not also play these from `OnTelegraphStarted` |
-| `OnTelegraphStarted` | Existing, legacy visual hook | move id, hit index, white/red, duration | Compatibility only if Boss #1's controller still emits it. Do not subscribe Brawler audio or a second telegraph display to it |
-| `OnTelegraphFlash` | Existing | hit index | Pre-impact flash, 12f before impact; optional quiet white chime |
-| `OnEnemyAttackActive` | Existing, v0.5.3 | `bossId`, `attackId` | First active frame, once per hit: piston punch, ram, slam, grab whoosh or burst sound. Ground-slam shockwave VFX also starts here |
-| `OnHitboxChanged` | Existing | hit index, enabled | Weapon trail on/off; disable on break. No duplicate swing audio |
-| `OnParryResolved` | Existing | `result: Perfect, Normal, Guard or Hit`, attacker, defender, attackId | Emitted only by the player-side `ParryResolver`. Boss and player reactions; sole source for contact impact VFX, parry ring, hitstop, camera impulse and contact audio |
-| `OnBossParried` | Existing | attacker, defender, attackId | Optional internal, non-audio reaction hook, derived only from a `Perfect` or `Normal` `OnParryResolved`. Boss reacts directly to `OnParryResolved` by default. Audio and VFX must not subscribe here |
-| `OnPlayerAttackResolved` | Existing, v0.5.3 | `result: Hit, Blocked or Armored`, target, attackId | Player hit on boss: `Hit` → `katana_hit` (heavy: `katana_hit_02`); `Blocked` → `enemy_block`; `Armored` → `enemy_armored_hit`. Deathblows use only `OnDeathblowImpact` |
-| `OnBossHealthChanged` | Existing | segment, HP | HUD |
-| `OnBossPostureChanged` | Existing | posture, max | HUD; always send max 120 |
-| `OnPerfectParryCountChanged` | Existing | count | Optional subtle HUD pips |
-| `OnBossStaggered` | Existing | duration | Stagger audio and sparks |
-| `OnBossBroken` | Existing | normal or forced | Break flash, deathblow prompt, marker; cancel steam vents |
-| `OnBossRecovered` | Existing | armor duration | Hide prompt, armor shimmer; restart vents with 3.0 s idle |
-| `OnDeathblowStarted` | Existing | segment, forced | Timeline, hide prompt, approach-dash sound; **starts the phase-transition music section immediately for a non-final deathblow** |
-| `OnDeathblowImpact` | Existing | segment, isFinal | Hero animation event at **0.40 s (frame 24)**. Remove segment once; hit-stop, flash, sparks, deathblow audio sting, Cinemachine Impulse |
-| `OnPhaseTransitionStarted` | Existing | upcoming phase | Fires when PhaseTransition begins after the deathblow lock: transition subtitle, intensified girl VFX. Does not restart transition music |
-| `OnPhaseChanged` | Existing | new phase | Fires at the **end** of the transition, 3.00 s after the non-final deathblow started: Phase 2 HUD, 1.0 s armor, enable overdrive, start vent delay timer; music scheduled to start at this fixed time |
-| `OnBossStopTimeStart` | **New (PROPOSED)** | `bossId`, `attackId`, `holdSeconds`, `telegraphColor` | §13.3: hold pose, telegraph pulse, drop music |
-| `OnBossStopTimeRelease` | **New (PROPOSED)** | `bossId`, `attackId`, `cancelled`, `secondsToImpact` | §13.3: white glow peak and audio tick, restore music; if cancelled, restore music and clear VFX only |
-| `OnBossTimingVariant` | **New (PROPOSED), optional** | `bossId`, `attackId`, `variant`, `startupSeconds` | §13.1: select body animation. Does not replace `OnEnemyAttackStarted` |
-| `OnBossShutdown` | Existing | girl id | Dimming lights, shutdown audio, defeat subtitle; disable vents |
-| `OnBossRewardsGranted` | Existing | armor core, scrap | Same event as Boss #1, passing the Sector 2 armor core. Pickup VFX and UI |
-| `OnEncounterReset` | Existing | reason | Stop all boss audio/VFX and cinematics; clear vents and grabs |
-| `OnHazardStateChanged` | **New (proposed)** | `hazardId`, `state: Disabled, Idle, Warning or Active`, cycle index | One event for both steam vents together. Warning: red outline and rising hiss. Active: steam burst loop. Idle or Disabled: stop loop and clear outline. Cancellation fades the hiss or loop |
-| `OnBossGrabChanged` | **New (proposed)** | `bossId`, `playerId`, `state: Captured, Released` | Visual attachment for the lift and toss, and the landing puff. Capture damage and contact audio still come only from `OnParryResolved` |
+| `OnBossIntroStarted` | Not in build (PROPOSED) | girl id, isRetry | Music start, intro subtitle on first encounter; retry nameplate at start |
+| `OnBossNameplate` | Not in build (PROPOSED) | girl id | First-intro nameplate slam at 3.00 s |
+| `OnBossCombatStarted` | Not in build (PROPOSED) | phase | Lock-on, HUD health and posture |
+| `OnEnemyAttackStarted` | Existing: `CombatEvents` | `GameObject enemy, int attackId, TelegraphKind telegraphColor` | Startup frame 0, once per hit, through `CombatEvents.RaiseEnemyAttackStarted`: white or red overlay, floor decal, primary chime or alarm, cosmetic hiss, off-screen indicator |
+| `OnTelegraphFlash` | Not in build (PROPOSED) | hit index | Pre-impact flash, 12f before impact; optional quiet white chime |
+| `OnEnemyAttackActive` | Existing: `CombatEvents` | `GameObject enemy, int attackId` | First active frame, once per hit: piston punch, ram, slam, grab whoosh or burst sound. Ground-slam shockwave VFX also starts here |
+| `OnHitboxChanged` | Not in build (PROPOSED) | hit index, enabled | Weapon trail on/off; disable on break. No duplicate swing audio |
+| `OnParryResolved` | Existing: `ParryResolver` | `ContactResult result, GameObject attacker, GameObject defender, int attackId`; `Perfect, Normal, Guard, Hit` | Emitted only by the player-side `ParryResolver`. Boss and player reactions; sole source for contact impact VFX, parry ring, hitstop, camera impulse and contact audio |
+| `OnBossParried` | Existing: `DuelistBossController` only | `GameObject, GameObject, int` | Do not subscribe Rhea audio or VFX here; use `OnParryResolved` |
+| `OnPlayerAttackResolved` | Existing: `CombatEvents` | `PlayerAttackResult result, GameObject target, int attackId`; `Hit, Blocked, Armored` | Player hit on boss: `Hit` → `katana_hit` (heavy: `katana_hit_02`); `Blocked` → `enemy_block`; `Armored` → `enemy_armored_hit`. Deathblows use only `OnDeathblowImpact` |
+| `OnBossHealthChanged` | Not in build (PROPOSED) | segment, HP | HUD |
+| `OnBossPostureChanged` | Existing: `IrisBossController`; add to Rhea | `float posture, float max` | HUD; always send max 120 |
+| `OnPerfectParryCountChanged` | Not in build (PROPOSED) | count | Optional subtle HUD pips |
+| `OnBossStaggered` | Not in build (PROPOSED) | duration | Stagger audio and sparks |
+| `OnBossBroken` | Not in build (PROPOSED) | normal or forced | Break flash, deathblow prompt, marker; cancel steam vents |
+| `OnBossRecovered` | Not in build (PROPOSED) | armor duration | Hide prompt, armor shimmer; restart vents with 3.0 s idle |
+| `OnDeathblowImpact` | Existing: `DeathblowFeedback`; also `KatanaCombatController.OnDeathblowImpact()` | `int segment, bool isFinal` | Hero animation event at **0.40 s (frame 24)**. Remove segment once; hit-stop, flash, sparks, deathblow audio sting, Cinemachine Impulse |
+| `OnPhaseTransitionStarted` | Not in build (PROPOSED) | upcoming phase | Fires when PhaseTransition begins after the deathblow lock: transition subtitle, intensified girl VFX. Does not restart transition music |
+| `OnPhaseChanged` | Not in build (PROPOSED) | new phase | Fires at the **end** of the transition, 3.00 s after the non-final deathblow started: Phase 2 HUD, 1.0 s armor, enable overdrive, start vent delay timer; music scheduled to start at this fixed time |
+| `OnBossStopTimeStart` | Not in build (PROPOSED) | `bossId`, `attackId`, `holdSeconds`, `telegraphColor` | §13.3: hold pose, telegraph pulse, drop music |
+| `OnBossStopTimeRelease` | Not in build (PROPOSED) | `bossId`, `attackId`, `cancelled`, `secondsToImpact` | §13.3: white glow peak and audio tick, restore music; if cancelled, restore music and clear VFX only |
+| `OnBossTimingVariant` | Not in build (PROPOSED) | `bossId`, `attackId`, `variant`, `startupSeconds` | §13.1: select body animation. Does not replace `OnEnemyAttackStarted` |
+| `OnBossShutdown` | Not in build (PROPOSED) | girl id | Dimming lights, shutdown audio, defeat subtitle; disable vents |
+| `OnBossRewardsGranted` | Existing: `CombatEvents` | `string bossId, int scrap` | Fired only by `GearTearSequence` as `('G2', 100)`. Pickup VFX and UI; does not credit XP again |
+| `OnEncounterReset` | Not in build (PROPOSED) | reason | Stop all boss audio/VFX and cinematics; clear vents and grabs |
+| `OnHazardStateChanged` | Not in build (PROPOSED) | `hazardId`, `state: Disabled, Idle, Warning or Active`, cycle index | One event for both steam vents together. Warning: red outline and rising hiss. Active: steam burst loop. Idle or Disabled: stop loop and clear outline. Cancellation fades the hiss or loop |
+| `OnBossGrabChanged` | Not in build (PROPOSED) | `bossId`, `playerId`, `state: Captured, Released` | Visual attachment for the lift and toss, and the landing puff. Capture damage and contact audio still come only from `OnParryResolved` |
+| `KatanaCombatController.DeathblowStarted` | Existing | `IDeathblowTarget target` | Deathblow start: hide prompt and start the non-final transition music. Use this instead of the former `OnDeathblowStarted` |
+| `CombatEvents.OnScrapIntake` | Existing | `string sourceId, int amount, string kind` | Gear and scrap intake. The reward details are in §7.3 |
+| `CombatEvents.OnAbilityAcquired` | Existing | `string abilityId, string girlId, int slot` | Three acrobatics notifications, `WallRun`, `WallJump` and `CliffDiveSelfCatch`, followed by `FoundryPiston` (§7.3) |
+
+Gear-tear events are listed in §7.3. For each hit, generate one ID with `CombatEvents.NextAttackId()` and use it for `OnEnemyAttackStarted`, `AttackInfo.AttackId`, `OnEnemyAttackActive` and contact. The current Iris stub passes a constant `1` and does not emit `OnEnemyAttackActive` for its attacks; Rhea must emit both events for every hit.
+
+
 
 - **Single contact authority:** a player-side `ParryResolver` decides the result of every parry, guard or hit contact between an enemy attack and the player, and fires a single `OnParryResolved(result: Perfect|Normal|Guard|Hit, attacker, defender, attackId)` event per contact. `attacker` is the boss or enemy, `defender` is the player, and `attackId` identifies the individual hit. The resolver first applies the player's damage, posture and Focus changes, then fires the event. Bosses and enemies listen to it and apply their own recoil and posture changes exactly once. Audio and VFX for these contacts hook only `OnParryResolved`; bosses and enemies do not fire their own parry audio event. A red attack that connects resolves as `Hit`. A dodge, jump or miss with no contact fires no contact event and plays no impact sound. The separate hits the player lands on enemies use `OnPlayerAttackResolved`, and deathblows use `OnDeathblowImpact`. Do not use the removed `OnBossAttackResolved` and `OnEnemyHitResolved` events.
+- Rhea subscribes to `ParryResolver.OnParryResolved` like `DuelistBossController`, applies posture only when the attacker is Rhea, and does not also apply posture for the same contact through `NotifyParried()`. At `9490059`, `IrisBossController.NotifyParried()` exists, but no call into Iris's subscription was found; verify parry posture on the stub first.
 - **Proposed:** steam-vent damage also goes through `ParryResolver` as one `OnParryResolved` with result `Hit`, the vent controller as `attacker`, and an `attackId` unique to that cycle. The boss ignores this event. Use `player_damage` for that contact, without a boss recoil or posture change.
 - Player low-HP heartbeat starts when player HP is **≤ 30%** of max (≤ 30 of 100 base) and stops when HP rises above 30%. It uses the existing player-health audio hook; no new boss event.
 - Subscribe/unsubscribe with encounter lifetime. Emit each event once per occurrence.
-- Pause and time: use the central `TimeController`. Pause cinematics explicitly with the pause menu. Keep UI on unscaled time.
+- Pause and time: pause gameplay and cinematics with `PauseMenu.IsPaused`. Keep UI on unscaled time.
+
 
 ## 11. Tuning and playtest checklist
 
 - [ ] Greybox the fight with Rhea.
-- [ ] Confirm Rhea appears for every pick other than Rhea; test the Rhea-picked case once §1.2 is decided.
+- [ ] Confirm Rhea appears in slot 2 when Iris is picked, and Iris appears when Rhea or any other girl except Iris is picked. Retries keep the same girl.
 - [ ] Verify every hit at 60 FPS against the table, and check that timing stays consistent at lower render rates.
 - [ ] Verify perfect (0–0.10 s), normal (>0.10–0.20 s), guard and spam-shortened parries, including exact boundaries and attacks from behind.
-- [ ] Check that every red attack shows its warning for at least 0.80 s, and that white and red warnings start with their audio on frame 0.
-- [ ] Check that Rhea's furnace orange is distinguishable from red telegraphs, that Noa's ivory and white telegraphs are distinguishable, and that purple appears only on interaction prompts.
+- [ ] Check every attack and variant: white warnings last at least 0.33 s (20f), red warnings at least 0.80 s (48f), and white and red warnings start with their audio on frame 0.
+- [ ] Check that Rhea's furnace orange is distinguishable from red telegraphs, and that purple appears only on interaction prompts.
 - [ ] Check camera and movement: jumping clears only the ground-slam shockwave; the slam damages at most once; side dodge avoids the ram; grab captures only inside its wedge; moving beyond 3 m avoids Vent burst.
 - [ ] Break the boss during a toss and confirm the player is released without extra damage. Confirm tosses never release the player outside the arena or into a vent.
 - [ ] Check 3 consecutive perfect parries on Overdrive flurry cause a 1.5 s stagger; a normal parry between them resets the count. Check that a third perfect parry that fills posture causes a break instead.
-- [ ] Check Phase 2 overdrive multiplies all posture damage taken by 1.2, while armor still ignores posture.
-- [ ] Check armor and posture regen at 108 HP and below, and that no posture regenerates during breaks.
+- [ ] Check Phase 2 overdrive multiplies posture damage taken by 1.2; super armor halves player-attack posture damage, while the separate 1.0 s armor ignores posture.
+- [ ] Check armor and posture regen around 108 HP in Target and 84 HP in MVP, and that no posture regenerates during breaks.
+- [ ] Fight near both platforms and all four walls: Rhea's ram stops or routes around platforms, she reaches a hero who stays on a platform, and tosses release the hero on clear floor.
+- [ ] Defeat Rhea: tear off her pile-driver gauntlets, receive the acrobatics pack, a usable Foundry Piston and exactly 100 XP/scrap, including when skipping.
+- [ ] Run Iris's fight after each replacement step to confirm her stub changes did not alter her kit.
 - [ ] Hold guard and stay at range to verify anti-turtle attacks remain fully telegraphed.
 - [ ] Confirm vents are inactive in Phase 1. In Phase 2, check first warning at 3.0 s and the 1.2 / 1.0 / 3.0 s cycle, 10 HP / 15 posture once per cycle, delays during red attacks, cancellation on breaks, and restart after 3.0 s idle.
 - [ ] Confirm lock-on never releases anywhere inside the 28 m arena (release distance 30 m).
@@ -635,7 +719,7 @@ Telegraphs keep the existing design: white `#FFFFFF` = parryable, red `#E0402F` 
 
 ### 12.1 Rhea super armor
 
-Rhea has big HP, trades hits and has super armor: she absorbs hits and hits back. Slot stats stay 2 × 360 HP and posture 120.
+Rhea has big HP, trades hits and has super armor: she absorbs hits and hits back. Slot stats stay **2 × 280 HP in MVP / 2 × 360 HP in Target (decided)** and posture 120.
 
 | Rule | Value |
 |---|---|
@@ -646,13 +730,9 @@ Rhea has big HP, trades hits and has super armor: she absorbs hits and hits back
 | Bypasses armor | Hits during her recovery; deathblows |
 | Separate armor | The 1.0 s armor after a transition or break timeout still ignores all posture gain |
 
-### 12.2 Noa gun-kata kit (moved)
-
-**v0.6.6:** see [`boss-slot2-noa.md`](boss-slot2-noa.md).
-
 ## 13. Rhea jazz timing (GDD v0.5.9)
 
-Rhea's fight should feel **loose and jazzy**. **Her attacks are not locked to the beat.** The music may keep a **160 BPM swing groove** for ambience (**PROPOSED**), but the player reads attack timing from her animation and telegraph. Music production is on hold while Peter and Elf decide who owns it, so 160 BPM is a timing target, not a final track. **All new values in this section are PROPOSED.** This section applies to Rhea only; Noa keeps her own kit (§12.2).
+Rhea's fight should feel **loose and jazzy**. **Her attacks are not locked to the beat.** The music may keep a **160 BPM swing groove** for ambience (**PROPOSED**), but the player reads attack timing from her animation and telegraph. Music production is on hold while Peter and Elf decide who owns it, so 160 BPM is a timing target, not a final track. **All new values in this section are PROPOSED.** This section applies to Rhea only.
 
 ### 13.1 Swing variants
 
@@ -683,18 +763,34 @@ At startup frame 0, the dedicated combat RNG rolls one variant and fixes that hi
 If a rolled variant is not allowed for a hit, use **straight** for that hit.
 
 - Every attack shows **white `#FFFFFF` (parryable)** or **red `#E0402F` (unparryable)** at **startup frame 0** through `OnEnemyAttackStarted`, including every follow-up hit (existing design, GDD §8 top and §9.1). If the optional `OnBossTimingVariant` is used, fire it on the same frame before `OnEnemyAttackStarted`. The colour never changes after it starts.
-- **Minimum readable startup:** white hits **20f = 0.333 s**, the fastest white attack in Boss #1 (`boss1-duelist-spec.md` §4, Thrust flurry 2–4). Red hits keep the Brawler minimum of **48f (0.80 s)**, above the GDD minimum of 0.50 s. Measure from the telegraph's first frame to the hit's active frames, including stop-time attacks.
+- **Minimum readable startup (GDD §4.2):** white hits **20f = 0.333 s**; red hits **48f (0.80 s)**. Measure from the telegraph's first frame to the hit's active frames, including stop-time attacks.
 - `OnTelegraphFlash` still fires **0.20 s before the actual impact**, except during a stop-time attack, which uses the release cue in §13.3.
 - **Combo gaps:** keep at least **24f (0.40 s)** between consecutive combo impacts, measured from the start of one hit's active frames to the start of the next. If a variant would make the gap shorter, lengthen the next startup to meet it.
 - At most **one delayed swing or stop-time hold per string**. Never use rushed swings on **two consecutive hits**. If a roll breaks either rule, use straight.
 - **Weights:** Phase 1: straight **50%**, swung **25%**, delayed **20%**, rushed **5%**. Phase 2: straight **30%**, swung **30%**, delayed **25%**, rushed **15%**. Both phases use the same minimums.
-- The first string of each phase is entirely **straight**, so the player can learn the base timing.
+- The first string of each phase is entirely **straight**, with no stop-time hold (**PROPOSED** clarification), so the player can learn the base timing.
 - Tracking keeps the existing lock durations, measured backward from the **actual** active frames: final 12f by default, final 6f for combo follow-ups, final 18f for grab and ram. Ground slam keeps its existing fixed-position behaviour.
 - Reuse existing attack clips and warp only the startup segment, adding the body tells above. Active frames, recovery, damage, hitboxes and parry windows stay the same. If a perfect-parry upper-body recoil overlaps the next hit, the next hit's telegraph still fires on time. Arena steam vents are environmental hazards and do not use these variants.
 
+**Fairness check (v0.6.7):** every attack complies.
+
+| Attack or hazard | Color | Shortest warning across all variants and phases | Result |
+|---|---|---|---|
+| Piston jab | White | 0.45 s (27f) | Pass |
+| Hook, Phase 1 | White | 0.35 s (21f) | Pass |
+| Hook, Phase 2 | White | 0.333 s (20f) | Pass |
+| Piston uppercut; Overdrive flurry 4 | White | 0.80 s; stop-time 1.00–1.50 s | Pass |
+| Overdrive flurry 1 | White | 0.45 s (27f) | Pass |
+| Overdrive flurry 2–3 | White | 0.333 s (20f) | Pass |
+| Ground slam; Charging shoulder ram | Red | 0.90 s (54f) | Pass |
+| Grab and toss; Vent burst | Red | 0.80 s (48f) | Pass |
+| Arena steam vents | Red | 1.20 s (72f) | Pass |
+
+Linked and anti-turtle attacks reuse these moves and their full warnings. The toss adds no damage.
+
 ### 13.3 Stop-time before the big super-armor punch
 
-The big super-armor punches are the **Piston uppercut** (Phases 1 and 2) and **Overdrive flurry 4** (Phase 2). At that hit's startup, roll **50%** for a stop-time hold before rolling other variants. If the string already used a delayed swing, do not use stop-time. Stop-time replaces the other variants for that hit.
+The big super-armor punches are the **Piston uppercut** (Phases 1 and 2) and **Overdrive flurry 4** (Phase 2). At that hit's startup, after the first straight string of each phase, roll **50%** for a stop-time hold before rolling other variants. If the string already used a delayed swing, do not use stop-time. Stop-time replaces the other variants for that hit.
 
 | Time | Action |
 |---|---|
@@ -711,7 +807,7 @@ The big super-armor punches are the **Piston uppercut** (Phases 1 and 2) and **O
 
 ### 13.4 Data
 
-Add to `BossHitData`: `timingVariants` (allowed variants) and `stopTimeAllowed`. Enable jazz timing for Rhea through a per-girl gameplay override, separate from cosmetic presentation data, and leave it off for Noa. Keep `musicBpm = 160` as an ambience target only. Events are listed in §10.3.
+Add to `BossHitData`: `timingVariants` (allowed variants) and `stopTimeAllowed`. Enable jazz timing only in Rhea's `Boss/RheaArchetype` asset, separate from cosmetic presentation data. Keep `musicBpm = 160` as an ambience target only. Events are listed in §10.3.
 
 **Checklist:**
 - [ ] Rhea's attack timing distribution is the same with music playing, muted or absent.
@@ -720,4 +816,4 @@ Add to `BossHitData`: `timingVariants` (allowed variants) and `stopTimeAllowed`.
 - [ ] Stop-time holds last 0.40–0.90 s; release glow and tick occur 0.30 s before impact; interruption restores music and cancels the punch.
 - [ ] Super armor values and events match §12.1 during every variant and stop-time.
 
-*Written with Grok Bot, Jan 1, 2027.*
+*Written with Grok Bot, Jan 1, 2027. Revised for GDD v0.6.7 with Grok Bot.*

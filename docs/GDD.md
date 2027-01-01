@@ -1,9 +1,17 @@
-# [TITLE] — Game Design Document v0.6.6 (revised draft)
+# [TITLE] — Game Design Document v0.6.7 (revised draft)
 
 > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
+
+## Changelog v0.6.7 (Jan 1, 2027)
+
+- **Lian's low spinning sweep — decided:** the red warning and startup are now **0.80 s (48f)**, up from 0.70 s (42f). Closed the fairness flag; Unity is changing the code (§4.2, §6.4, §8.1).
+- **Rhea:** refreshed [`boss-sector2-rhea.md`](boss-sector2-rhea.md) as Rhea's unique kit, with build readiness, the order for replacing her Iris stub, and animation reuse (§8.2).
+- **Heptarch operators and Unity:** linked [`heptarch-build-order.md`](heptarch-build-order.md). Defined operator order for plinths and speakers; MVP and Target both have four operators for every normal pick (§7.2, §8.4). Marked the Rhea spawn fix as pending a playtest and added Unity fixes (§13.1).
+- **Levels 9 and 10:** clarified which attacks receive the basic katana bonuses (§10.5). Updated the integration checklist and parallel work breakdown.
+- New values are **PROPOSED**. AI tools: **Grok Bot**.
 
 ## Changelog v0.6.6 (Jan 1, 2027)
 
@@ -361,7 +369,7 @@ Pressing Parry opens a parry window. Holding Parry after the window becomes **Gu
 Rules:
 - **Parry spam penalty:** each parry press within 0.30 s of the previous press, including exactly 0.30 s, shortens **the total parry window opened by that repeated press** by 30%, down to a minimum of **0.08 s**. The perfect window scales proportionally and remains half of the total: total windows go **0.20 → 0.14 → 0.098 → 0.08 s**, with perfect windows of 0.10 → 0.07 → 0.049 → 0.04 s. A press more than 0.30 s but less than 0.60 s after the previous one keeps the existing penalty without adding another. The full window recovers after **0.60 s** without pressing. The same inclusive boundary rule applies to shortened windows. Spam and recovery timers use scaled gameplay time.
 - **Unparryable attacks** show a **red glow** on the attacker for at least **0.80 s (48f)** before impact. White parryable attacks show at least **0.33 s (20f)** of warning. These minimums replace the former 0.50 s red warning (**PROPOSED**, v0.6.6). Red attacks must be dodged or jumped. Grabs are unparryable.
-  - **Compliance check (v0.6.6):** the robot attacks in [`sector1-encounters-spec.md`](sector1-encounters-spec.md), [`sector2-encounters-spec.md`](sector2-encounters-spec.md) and [`sector3-encounters-spec.md`](sector3-encounters-spec.md) meet both minimums; the shortest robot white warning is 0.50 s and the shortest red warning is 0.80 s. Kaede and Mireille comply. **Lian's red Low spinning sweep** in [`boss1-duelist-spec.md`](boss1-duelist-spec.md) §4 still has **0.70 s (42f)** and does not comply; extend it to at least **0.80 s (48f)** before locking the fight. Mireille's counter is now 0.40 s.
+  - **Compliance check (v0.6.7):** the robot attacks in [`sector1-encounters-spec.md`](sector1-encounters-spec.md), [`sector2-encounters-spec.md`](sector2-encounters-spec.md) and [`sector3-encounters-spec.md`](sector3-encounters-spec.md) meet both minimums; the shortest robot white warning is 0.50 s and the shortest red warning is 0.80 s. Kaede and Mireille comply. **Closed (v0.6.7):** Lian's red Low spinning sweep in [`boss1-duelist-spec.md`](boss1-duelist-spec.md) §4 is now **0.80 s (48f)**, as decided. Mireille's counter is now 0.40 s.
 - **Projectile parry:** projectiles can be parried; a perfect parry reflects them at the shooter.
 - Parry works in the air (target tier). Disabled in MVP.
 - **Giant-punch exception:** the spectacle parry uses unscaled real time: any fresh Parry press within **0.60 s** succeeds, or **0.90 s** with assist. It overrides the normal window and ignores the spam penalty (§8.3, §13).
@@ -933,11 +941,11 @@ Source: Peter's roster list, relayed Jan 1, 2027. The styles are locked. **Every
 
 | Girl | Kit | White (parry) | Red (dodge) | Openings and notes |
 |---|---|---|---|---|
-| **Rhea** | Heavy gauntlet brawler | Piston jab → hook, uppercut, overdrive flurry | Ground slam, grab and toss, shoulder ram, vent burst | **Super armor** on listed moves (§8.2). Big HP: the slot value of 2 × 360 stays |
+| **Rhea** | Heavy gauntlet brawler | Piston jab → hook, uppercut, overdrive flurry | Ground slam, grab and toss, shoulder ram, vent burst | **Super armor** on listed moves (§8.2). Slot HP: **2 × 280 MVP / 2 × 360 Target (decided)** |
 | **Noa** ([`boss-slot2-noa.md`](boss-slot2-noa.md)) | Twin-revolver gun-kata: pistol-whips, kicks, point-blank shots | **Quick-draw shots**: projectiles; a **perfect parry deflects** them back at her (GDD §4.2 projectile rule); a normal parry or guard destroys them | **Fan-the-hammer spray**: short cone, 6 m, 60°; dodge sideways. **Lasso yank**: pulls the player 4 m toward her; dodge sideways or dash with i-frames. The follow-up is a **white point-blank shot** (**0.70 s** warning), which can be parried and counts toward her **6-shot** reload | **Reload opening:** after a spray, or after 6 shots, she reloads for **1.5 s** and is open to hits. No super armor |
 | **Astra** | Unchanged Conductor | Energy bolt volley, energy lance | Pull wave | Titan growth unchanged |
 | **Kaede** ([`boss-slot1-kaede.md`](boss-slot1-kaede.md)) | Stoic iaido swordswoman, teleport dashes | **Quick-draw slashes**: narrower white cuts, **90–120°**, up to **3.0 m**, including a two-slash draw string in Phase 1 | **Delayed area slash**: she sheathes, a red circle of radius 3.5 m forms around her, and the slash lands after **1.0 s**; leave the circle | **Teleport dash:** shows a **0.30–0.40 s** warning (**0.40 s** in Phase 1; **0.30 s** in Phase 2, **0.40 s** for rear teleports), marking an indigo destination diamond. Then she vanishes and reappears up to 6 m away in **0.25 s**, with no hitbox; only after arrival does the full attack warning start. **No spectral blades** anywhere in her kit |
-| **Lian** | Proud general, crescent glaive, on foot | **Sweeping arcs**: wide glaive combo, 150° arcs, 4 m reach. **Spinning combo**: three white spins | **Charging thrust** (the slot's red dash charge, 0.8 s tell). **Spinning low sweep** (red, jump) | The horse stays a back-burner stretch entrance only; the fight is on foot |
+| **Lian** | Proud general, crescent glaive, on foot | **Sweeping arcs**: wide glaive combo, 150° arcs, 4 m reach. **Spinning combo**: three white spins | **Charging thrust** (the slot's red dash charge, 0.8 s tell). **Spinning low sweep** (red, **0.80 s** tell, jump) | The horse stays a back-burner stretch entrance only; the fight is on foot |
 | **Mireille** ([`boss-slot1-mireille.md`](boss-slot1-mireille.md)) | Ballet fencer: pirouettes flow into rapier thrusts | **Thrust flurry** and **pirouette cuts**. **Rapier echoes** repeat each hit of her **white thrust and pirouette attacks** **a fixed 0.40 s later**. Red attacks, her stance and her counter create no echoes. Perfect-parrying the **final echo** extends her recovery by **0.20 s**, unless that parry causes a stagger or break. Each echo is white and is parried on its own beat with a fresh press | **Leaping lunge**. **Rapier-echo volley**: three red echoes in a line, 0.40 s apart; dodge through or away | **Riposte (en garde counter stance):** the tell is a low en garde pose, blade tip level, held **1.2 s**, with a soft chime and **no telegraph color**, because it is not an attack. If the player hits her during the stance, the countered hit deals **no damage or posture** to her, and she counters with a white thrust (**0.40 s** startup) that can be parried. **Punish:** do not attack during the stance; when it ends she recovers for **0.8 s**, open to hits |
 | **Iris** | Airborne acrobat, playful taunting | **Boomerang ring throws**: rings fly out and return; both passes are white and parryable | **Thruster dive kick**: red landing circle, radius 3 m. **Ring trap**: a ring drops around the player, red circle radius 2.5 m, and closes after **1.2 s**; dash out | Taunts between strings are cosmetic. **Sector 2; no Titan phase.** Add a white capoeira-inspired spinning kick after a wall leap (**PROPOSED**) |
 | **Vela** | Gadget and gravity fighter built around turrets; talkative | **Prism beams**: straight white beams, parry or sidestep | **Gravity well**: red **#E0402F** circle, radius **4 m**. Warning **0.80 s**: center follows the player for 0.40 s, then locks. Pull lasts **1.0 s** at **2.5 m/s** in Phases 1–2 and **3.0 m/s** in Phase 3. The **gravity slam** follows in the same circle at **1.80 s**, hitting every height; dash out before the slam | **Turrets and drones:** up to 2 small turrets, 20 HP each, firing white bolts; turrets last 16 s. **Drones (Target):** none in Phase 1, **1** in Phase 2, **2** in Phase 3; **10 HP** each, hover at 1.3 m, last **12 s**, and fire white bolts (0.70 s warning) every 3.5 s. Only one gadget fires at a time, during Vela's recovery or idle. Gadgets drop no XP/scrap or refills. **Misfire opening:** every **12 s** one invention misfires and she spends **2.0 s** fixing it, open to hits. Indigo `#2F55D4` stays |
@@ -1046,6 +1054,16 @@ Resolve the lineup **once per run**, when the player confirms the chosen girl. T
 - If Miyako is pickable and the player picks her, no main-list girl is removed: the default bosses are Lian, Iris and Astra, and Sector 4 is skipped. There would be five operators in both MVP and Target. Show only the first five as holograms and any sixth in the portrait strip.
 
 **Heptarch operators:** in Option B, every **unpicked girl who was not a boss**, in ordered-list order, operates the engine in her normal outfit: **4 in both MVP and Target**. In Option A, every unpicked girl has been fought; the **first five defeated girls in fight order** appear as holograms in their gear-stripped plug suits, and the other defeated girls speak through the portrait strip (**PROPOSED**). The chosen girl never operates the engine. The **Heptarch Engine remains the final boss**.
+
+**Operator order on plinths and for speakers (v0.6.7, PROPOSED):** use the roster order above, **Lian → Kaede → Mireille → Iris → Rhea → Noa → Astra → Vela**, keeping only the girls who are operators in this run. Do not sort by girl ID. Save this order in `RunLineup.operatorIds`.
+
+- **Plinths:** `operatorIds[0]` → **P1**, `operatorIds[1]` → **P2**, `operatorIds[2]` → **P3**, `operatorIds[3]` → **P4**. **P5 stays dark** for all eight normal picks, in both MVP and Target. The portrait strip uses the same order.
+- **Speakers:** use the same list. **P1** speaks the final intro, **P2** speaks the Phase 2 transition and the MVP mid-fight line, and **P3** speaks the Phase 3 transition. Target assists rotate from P1 through P4; the assisting operator speaks her assist line. Extra lines cycle from P1 again. Between-sector operator comms cycle through the same list.
+- Example: picking Rhea gives **P1 Kaede, P2 Mireille, P3 Noa, P4 Vela**, with P5 dark. Retries and reloads keep the saved order.
+- If an interim fallback changes a boss, rebuild the operator list from the actual bosses when the run starts, using this same order.
+- **Miyako:** she is never an operator unless she is picked. Fighting her as the optional Sector 4 boss does not add her to the operators or change them. If she becomes pickable and the player picks her, five main-roster girls remain as operators and P5 lights. She herself is the chosen girl, so she still does not appear as a hologram; the five remaining girls are placed in the same roster order.
+- **Unity flag:** at `9490059`, `LineupRoller.Roll()` sorts operators by `GirlData.order`, which follows girl IDs G1–G8. Picking Rhea therefore puts Noa on P1 instead of Kaede. Change it to the roster order above without changing which girls are operators. **PROPOSED:** reorder existing saved operator lists on load, keeping the same girls.
+- Build and test details: [`heptarch-build-order.md`](heptarch-build-order.md) §2.
 
 #### Linear corridor progression (v0.6.1)
 
@@ -1187,7 +1205,7 @@ General boss rules:
 |---|---|---|---|---|---|
 | Blade combo (3 hits) | 1+ | Blade raised to the side | Parry each hit; last hit is slower and best for perfect parry | 12 ×3 | 20 ×3 |
 | Dash charge | 1+ | Low stance, weapon tip glows red, 0.8 s | Dodge sideways or jump | 25 | 35 |
-| Low spinning sweep | 1+ | Weapon lowered to ground level | Jump | 18 | 25 |
+| Low spinning sweep | 1+ | Weapon lowered to ground level; red **#E0402F**, **0.80 s (48f)** | Jump | 18 | 25 |
 | Thrust flurry (5 hits) | 2 | Weapon pulled back, tip glows | Parry rhythm; final thrust can be perfect-parried for big posture | 8 ×5 | 12 ×5 |
 | Leaping overhead cut | 2 | Jumps high, shadow under landing point | Dodge away | 22 | 30 |
 
@@ -1217,7 +1235,7 @@ General boss rules:
 
 - **Girls (v0.6.1):** **Iris** is the default Sector 2 boss. If Iris is picked, **Rhea** replaces her; **Noa** is the next reserve. Rhea keeps her hydraulic pile-driver gauntlets and Noa her twin revolvers (§7.2). Iris does not grow into a Titan.
 - **Iris fight (v0.6.3, PROPOSED):** full spec in [`boss-sector2-iris.md`](boss-sector2-iris.md). Phase 1: white boomerang rings, partly thrown from platform perches, the grounded Cobalt Cartwheel kick string, the red thruster dive kick and the white wall-kick rebound. Phase 2: add a second boomerang and the red ring trap. Parrying a ring sends it back to Iris. Every aerial move ends in a grounded recovery, and a posture break knocks her down. She is beatable with the grounded starter kit without the level 5 air attacks. **No Titan phase.** Use the Sector 2 health and posture below.
-- **Rhea fighting style:** [`boss-sector2-rhea.md`](boss-sector2-rhea.md). Original heavy powerhouse and industrial forge-brawler. She strikes with two heavy fist weapons; the glowing core, steam and shockwaves take her color, while telegraphs stay white or red. **Design guardrail:** no suits, political imagery or borrowed catchphrases; Rhea is an original woman whose silhouette is built around her fist weapons.
+- **Rhea fighting style:** [`boss-sector2-rhea.md`](boss-sector2-rhea.md), her own unique kit. Rhea is the slot 2 first substitute and fights when Iris is picked, in the shared 28 m Foundry arena. Tear off her pile-driver gauntlets to gain the acrobatics pack and **Foundry Piston**. The spec's **Build readiness** section gives Unity the order for replacing her Iris stub. Original heavy powerhouse and industrial forge-brawler. She strikes with two heavy fist weapons; the glowing core, steam and shockwaves take her color, while telegraphs stay white or red. **Design guardrail:** no suits, political imagery or borrowed catchphrases; Rhea is an original woman whose silhouette is built around her fist weapons.
 - **Noa fighting style:** [`boss-slot2-noa.md`](boss-slot2-noa.md). Close-range **twin-revolver gun-kata**, mostly grounded. White pistol-whips and roundhouse kicks lead into point-blank shots; perfect-parrying a white shot sends it back. Red fan-the-hammer spray and lasso yank must be dodged. She reloads for **1.5 s** after a spray or **6 shots**, giving the player an opening. Phase 2 adds paired white quick-draw shots. Target adds a wall kick, a longer close-quarters string and a sliding kick. No super armor and no Titan phase.
 - **Health:** 2 segments × 360 HP in Target; **MVP: 2 segments × 280 HP (decided by Peter, Jan 1)** (§11). **Posture:** 120.
 - **Teaches:** with Iris, parrying returning projectiles and dodging dive attacks; with Rhea, guarding against or dodging heavy hits and punishing long recoveries; with Noa, parrying close-range gun-kata and shots and punishing reloads. Show wall-run markings in the arena before the player receives that power.
@@ -1245,7 +1263,7 @@ General boss rules:
   - **Delayed swing (PROPOSED):** **+0.35 s ± 0.15 s** (+0.20 to +0.50 s). She leans back and visibly hitches in a cocked pose, then snaps forward.
   - **Rushed swing (PROPOSED):** **−0.20 s ± 0.05 s** (−0.25 to −0.15 s), clamped to the minimum below. She pitches her torso forward from the first frame.
   - Straight attacks keep the listed startup. Every attack shows white `#FFFFFF` or red `#E0402F` at startup frame 0 through `OnEnemyAttackStarted`, and the delay or rush shows in her body.
-  - **Minimum readable startup:** no white hit starts faster than **0.33 s** (20f), the fastest white startup in the Boss #1 spec. Red attacks keep the Brawler minimum of **0.80 s**.
+  - **Minimum readable startup:** no white hit starts faster than **0.33 s** (20f). Red attacks need at least **0.80 s** (48f). Every Rhea attack and timing variant meets both minimums (checked v0.6.7).
   - **Stop-time:** before her big super-armor punch (Piston uppercut, and Overdrive flurry 4 in Phase 2), she freezes in a held pose for a random **0.40–0.90 s**. The telegraph stays visible and pulses; on release the glow peaks and an audio tick plays. `OnBossStopTimeStart` fires when the hold begins and `OnBossStopTimeRelease` when she releases.
   - **Super armor unchanged:** 50% posture damage from player hits while armored, `OnPlayerAttackResolved(Armored)`, full parry posture, and recovery hits, posture breaks and the forced break getting through.
   - **Fixed seconds:** first intro **6.00 s** (nameplate 3.00 s), retry **3.00 s**, non-final deathblow plus transition **3.00 s**. These no longer depend on 160 BPM bars.
@@ -1323,6 +1341,8 @@ Each deathblow clears her gadgets; deployment restarts after her first attack in
 - **Gear drop:** **v0.6.1:** the defeated girl's gear → **Pocket Astrolabe** from Astra or **Field Prism** from Vela.
 
 ### 8.4 Final boss — the Heptarch Engine (The Bottom: Cradle Chamber)
+
+- **Implementation plan (v0.6.7):** [`heptarch-build-order.md`](heptarch-build-order.md) lists the current Unity gaps and the build order for the final boss.
 
 - **Archetype:** large four-armed war machine built by the rivals together, with a glowing core and operator comms. Shared by all picks and lineups; operator banter, portraits and holograms are generated from the run's saved operator list (§7.4).
 - **Health:** 3 segments × 360 HP. **Posture:** 150.
@@ -1681,6 +1701,24 @@ Levels **1–10**. Each level above 1 adds **+10 max HP** and **+5 max posture**
 | 9 | 780 | **+10% basic katana damage**, beyond the HP and posture increase |
 | 10 | 840 | **+10% basic katana posture damage** |
 
+**Level 9 and 10 bonuses (v0.6.7, PROPOSED):** level 9 adds **10% HP damage** and level 10 adds **10% posture damage** to every included attack below. Level 9 changes damage only; level 10 keeps that damage bonus and adds the posture bonus.
+
+| Attack | Receives level 9 and 10 bonuses | Level 10 values: damage / posture |
+|---|---|---|
+| Light 1 / Light 2 / Light 3 / Light 4 | **Yes** | 11 / 8.8; 11 / 8.8; 15.4 / 13.2; 17.6 / 15.4 |
+| Heavy (Rising Cut) | **Yes** | 27.5 / 33 |
+| Charged heavy | **Yes**, it is a variant of Heavy | 38.5 / 44 |
+| Dash strike | **Yes**, it is a Light attack during a dash | 13.2 / 11 |
+| Aerial light (each hit) | **Yes** | 8.8 / 6.6 |
+| Aerial plunge | **Yes** | 24.2 / 27.5 |
+| Reversed Tide | **No**; it has its own upgrades at levels 7 and 8 | 28 / 30 |
+| Parry → riposte | **No**; it is a separate counter | 18 / 22 |
+| Stolen boss abilities, Focus moves and stretch Iaido Draw | **No**; stolen abilities scale only through free refinement | Unchanged by these levels |
+| Posture from parries; reflected projectiles | **No** | Unchanged |
+| Deathblows | **No** | Still remove the current segment |
+
+Apply each bonus once to the base attack value, before target-specific modifiers such as super armor, and keep fractional values.
+
 **Charged heavy implementation:** before level 4, Heavy starts immediately on press. From level 4, Right mouse / Y charges while held and attacks on release: release before 0.60 s gives the normal heavy, and release at or after 0.60 s gives the charged heavy. The first playtest build keeps only the immediate normal heavy.
 
 #### Combined unlock timeline
@@ -1928,7 +1966,7 @@ This list is based on the `claude-mode` build as of Jan 1, 2027.
 | 21 | **Traversal previews and synergies** | Place gold cache markers, Sector 1 preview ledges and walls, and the gated optional caches in §4.8. Add the optional synergies through existing attack and ability controllers. Add animated button feedback and camera look-ahead |
 | 22 | **Sector 2 scene and flow** | Create `Assets/_Game/Scenes/Sector2_Foundry.unity` from `sector2-greybox-spec.md`, with the corridor, arena and post-boss teaching route. Add it to Build Settings. Connect **Sector1_Skybridge → Sector2_Foundry → Sector3_Approach** in both MVP and Target; retire the direct Sector 1 → Sector 3 MVP path and `Sector3_Placeholder` from the full MVP flow. Save at Sector 1 post-boss K1 and activate Sector 2 CP0 on arrival. The early §4.7 Sector 1-only playtest can still end after Boss #1 |
 | 23 | **Sector 2 variants and data** | Create `Assets/_Game/Resources/Boss/Sector2.asset` and a Sector 2 `SectorData` entry: **2 segments**, **360 HP per segment Target / 280 MVP (**decided by Peter, Jan 1**)**, posture **120**, `scrap` **100** XP/scrap, `lockOnReleaseDistance = 30`, `arenaDiameter = 28`, slot reward `AcrobaticsPack`. If one asset is shared, add an MVP health override rather than overwriting Target health. MVP removes the **30 m** Target-only section and S3; store encounter compositions and clear bonuses in squad data |
-| 24 | **Sector 2 bosses and acrobatics** | Set `BossSlotResolver` active slots to **1, 2, 3** in both builds. Build Iris as the default Sector 2 boss from `Girls/Iris.asset`, Rhea as substitute from `Girls/Rhea.asset`, and Noa from [`boss-slot2-noa.md`](boss-slot2-noa.md) as a separate gun-kata fight for Target or debug override, with Catchline Draw enabled whenever her kit is ready. **Fix `Sector2FoundryBootstrap.ResolveGirl()`**, which spawns Noa when the player picks Rhea: read the saved lineup and spawn Iris in that case. Create Iris's twin hovering rings and VFX, aerial and wall-launch clips, signature outer gear and gear-tear attachments, and hero Wall run, Wall jump, Cliff dive and self-catch clips. Enable acrobatics in MVP after the slot 2 steal |
+| 24 | **Sector 2 bosses and acrobatics** | Set `BossSlotResolver` active slots to **1, 2, 3** in both builds. Build Iris as the default Sector 2 boss from `Girls/Iris.asset`, Rhea as substitute from `Girls/Rhea.asset`, and Noa from [`boss-slot2-noa.md`](boss-slot2-noa.md) as a separate gun-kata fight for Target or debug override, with Catchline Draw enabled whenever her kit is ready. **Fixed in code since `eb4072c`, pending a playtest:** `Sector2FoundryBootstrap.ResolveGirl()` now reads the saved lineup, so picking Rhea gives Iris. Build Rhea's unique kit using the **Build readiness** order in [`boss-sector2-rhea.md`](boss-sector2-rhea.md). Create Iris's twin hovering rings and VFX, aerial and wall-launch clips, signature outer gear and gear-tear attachments, and hero Wall run, Wall jump, Cliff dive and self-catch clips. Enable acrobatics in MVP after the slot 2 steal |
 | 25 | **Foundry arena and greybox assets** | Reuse Sector 1 greybox prefabs, Striker and Gunner prefabs, K1 printer prefab and `ambience_foundry_loop.wav`. Add Foundry corridor materials, four **8 × 6 m** wall panels, two **4 × 4 m**, **1 m** platforms with ramps, two steam vents, fall volumes and checkpoints CP0–CP4 plus traversal checkpoints. Bake NavMesh across arena platforms and ramps. Existing concept art is in `concept-art/world/2027-01-01/sector2/` |
 | 26 | **Remove old MVP routes and update intro** | Remove the MVP acrobatics bypass geometry or switching for Sector 3 S3-A and S3-C; both builds use the gated route. Disable the former extra MVP squads now that Sector 2 ships (**decided by Peter, Jan 1**). Use the same **26 s** kidnapping Timeline and **3 bosses + 4 operators** in both builds; light Heptarch plinths 1–4 and leave plinth 5 dark in both |
 | 27 | **Required MVP acrobatics grant and gates (v0.6.3)** | Enable the slot 2 acrobatics pack through the Sector 2 boss gear-tear in MVP and Target. Fire `OnAbilityAcquired` for `WallRun`, `WallJump` and `CliffDiveSelfCatch`, gate the Sector 2 exit and Sector 3 routes on them, and remove any MVP bypass. Files and acceptance checks are below |
@@ -1937,9 +1975,15 @@ This list is based on the `claude-mode` build as of Jan 1, 2027.
 | 30 | **Cinematics (v0.6.6)** | Replace the 22 s, two-boss kidnapping in `PairingLoungeBootstrap` with the 26 s, three-boss sequence. Start the ending clock with the final deathblow; `EndingBeat` currently starts about **0.9 s** late. Show chosen girl and roster version on results ([`cinematic-spec.md`](cinematic-spec.md) §8) |
 | 31 | **Sector 2 and 3 encounters (v0.6.6)** | Implement waves and compositions from [`sector2-encounters-spec.md`](sector2-encounters-spec.md) and [`sector3-encounters-spec.md`](sector3-encounters-spec.md) |
 
+| 32 | **Rhea unique kit (v0.6.7)** | Create `Boss/RheaArchetype` and `RheaBossController`; follow the stub-replacement order in [`boss-sector2-rhea.md`](boss-sector2-rhea.md). First connect Sector 2 deathblows and parries for both Iris and Rhea, and implement the usable Foundry Piston |
+| 33 | **Lian low spinning sweep (v0.6.7)** | Set both `startupFrames` and `startupFramesPhase2` of `low_sweep` to **48**, in `Resources/Boss/DuelistArchetype.asset` and `DuelistContentFactory.cs`. Both were still 42 at `9490059` |
+| 34 | **Heptarch twin-blade parries (v0.6.7)** | Each parried Twin blade hit must add posture to the engine: **27** for a perfect parry and **18** for a normal parry. `HeptarchBossController` does not subscribe to `ParryResolver.OnParryResolved`, and its `NotifyParried()` is empty |
+| 35 | **Heptarch plinths and operator order (v0.6.7)** | Light P1–P4 only and leave **P5 dark** in MVP and Target for every normal pick. The current code shows a fifth hologram. Sort operators by the §7.2 roster order instead of girl ID, and use that order for speakers |
+| 36 | **Restore the final approach (v0.6.7)** | `Sector3Flow` currently goes from the Sector 3 boss straight to the Cradle Chamber, where a main-path player arrives with **727 XP/scrap, level 8**. Restore both final-approach squads (**54 + 61 = 115 XP/scrap**) and the printer before the finale, so the player arrives with **842 XP/scrap, level 10** |
+
 #### Current integration status — `45da707` (v0.6.5)
 
-Sector 2, Iris and the acrobatics grant are now playable, with QA pending. Run the full [`integration-checklist.md`](integration-checklist.md). Remaining items found in the code: `Sector2FoundryBootstrap.ResolveGirl()` spawns Noa when the player picks Rhea; it must use the saved lineup and spawn Iris. `Sector2.asset` stores 280 HP and still needs the Target value of 360 HP. Check the final-approach squads, because `Sector3Flow` loads the Cradle Chamber directly. The original requirements below remain the acceptance criteria.
+Sector 2, Iris and the acrobatics grant are now playable, with QA pending. Run the full [`integration-checklist.md`](integration-checklist.md). **Fixed in code since `eb4072c`, pending a playtest:** `Sector2FoundryBootstrap.ResolveGirl()` now reads the saved lineup, so picking Rhea gives Iris. Other remaining items found in the code: `Sector2.asset` stores 280 HP and still needs the Target value of 360 HP. Check the final-approach squads, because `Sector3Flow` loads the Cradle Chamber directly. The original requirements below remain the acceptance criteria.
 
 #### Iris and the acrobatics pack — Unity run #28 (v0.6.3)
 
@@ -2056,3 +2100,4 @@ Add these entries to `AI_DISCLOSURE.md` when the doc is committed.
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.4 revision: accepted MVP squad and health decisions, full-scope schedule update, and parallel work breakdown | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.5 revision: refreshed parallel work breakdown against commit 45da707, end-to-end integration checklist, and links to upcoming specs | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.6 revision; Sector 2 and Sector 3 encounter specs; cinematic spec; Kaede, Vela, Mireille and Noa boss specs | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.6.7 revision: Rhea unique-kit refresh, Lian sweep timing fix, Heptarch operator order and level 9/10 clarification, based on a read-only check of commit 9490059 | Jan 1, 2027 (America/Detroit) |

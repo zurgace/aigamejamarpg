@@ -2127,3 +2127,62 @@ The set covers the Boss #1 / Duelist low-sweep scrape (`low_sweep_scrape_01.wav`
 | NumPy | Same toolchain as sets 1–3 | Procedural synthesis | 2027-01-01 (ET) | [BSD-3-Clause](https://numpy.org/doc/stable/license.html) |
 | SciPy | Same toolchain as sets 1–3 | Filtering and synthesis | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
 | python-soundfile (libsndfile) | Same toolchain as sets 1–3 | Wrote 48 kHz 24-bit mono WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
+
+# AI disclosure entry: Infiltrator feminine-robot 3D model (2027-01-01)
+
+Placeholder enemy for the Asmongold AI Game Jam 2027 entry (Unity URP). Committed as a 3D placeholder.
+
+## Tools and models
+- Meshy (cloud, via the Meshy MCP connector), Pro plan:
+  - plan_job (free cost estimate)
+  - create_upload (image upload, no credits)
+  - multi_image_to_3d: geometry model meshy-7.5 ("latest"), texture model meshy-7, as reported by plan_job and get_task
+  - check_rigging (vision-based rig check)
+  - rig_model (auto-rig, skeleton template unity_humanoid, includes walk and run animations)
+  - download_model (FBX/GLB downloads, no credits)
+- ImageMagick and Blender 4.3.2 (local, on the agent box): cropping the source views and rendering previews. No AI involved.
+- No Tripo.
+
+## Source image
+- `concept-art/placeholders/2027-01-01/robot-girls/turnarounds/infiltrator_turnaround.png` (1920x1080; front, side, back, three-quarter; A-pose)
+- Crops (1024x1024 PNG, light gray background, each figure scaled to the same height):
+  - `infiltrator_front.png` (not committed)
+  - `infiltrator_side.png` (not committed)
+  - `infiltrator_back.png` (not committed)
+  - `infiltrator_three_quarter.png` (not committed)
+
+## Generation settings (multi_image_to_3d)
+- image_upload_ids: front, side, back, three_quarter (front first)
+- should_texture: true
+- topology: triangle
+- target_polycount: 20000 (remesh target), should_remesh: true
+- pose_mode: a-pose (the turnaround is A-pose; Meshy's rigging guide suggests t-pose, but the rig check passed on the A-pose model)
+- add_low_poly: not used (it costs 10 extra credits)
+- request_id: jca13-infiltrator-multi-95b0ab41-5df9-4c1c-a4d3-fa4bf59b4d39
+
+## Rig settings
+- check_rigging request_id: jca13-infiltrator-rigcheck-1. Result: riggable true, animation_type biped, animatable true, no reasons
+- rig_model request_id: jca13-infiltrator-rig-1. animation_type biped, skeleton_template unity_humanoid, no finger bones
+
+## Task ids
+- Generation (multi-image to 3D): 01a2d18b-e7c6-7392-8031-3c13506c57e3 (SUCCEEDED)
+- Rig check: 01a2d18d-956b-75c9-bf4c-a9af737c5109 (SUCCEEDED)
+- Rig: 01a2d18d-c206-7344-9644-61ca5178c72a (SUCCEEDED)
+
+## Credits
+- Balance before: 62
+- multi_image_to_3d: 30
+- check_rigging: 1
+- rig_model: 5
+- Total spent: 36
+- Balance after: 26
+- Exactly one generation was run.
+
+## Outputs
+- `Assets/_Game/Art/Characters/Placeholders/RobotInfiltrator/infiltrator_rigged.fbx`, `Assets/_Game/Art/Characters/Placeholders/RobotInfiltrator/infiltrator_rigged.glb`: rigged character, Unity Humanoid skeleton, 28 bones, no finger bones
+- `Assets/_Game/Art/Characters/Placeholders/RobotInfiltrator/infiltrator_walk.fbx`, `Assets/_Game/Art/Characters/Placeholders/RobotInfiltrator/infiltrator_run.fbx`: walk (frames 1-32) and run (frames 1-20) animations, extracted from the zip files Meshy returned (`infiltrator_walk_fbx.zip` (not committed) and `infiltrator_run_fbx.zip` (not committed)); `Assets/_Game/Art/Characters/Placeholders/RobotInfiltrator/infiltrator_walk_texture.png` is the texture that came with them
+- `infiltrator_unrigged_source.glb` (not committed): the generated model before rigging
+- `concept-art/placeholders/2027-01-01/3d/infiltrator/preview_front.png`, `concept-art/placeholders/2027-01-01/3d/infiltrator/preview_three_quarter.png`, `concept-art/placeholders/2027-01-01/3d/infiltrator/preview_side.png`, `concept-art/placeholders/2027-01-01/3d/infiltrator/preview_back.png`: Blender 4.3.2 Eevee renders of the rigged GLB
+- `meshy_thumbnail_unrigged.png` (not committed): Meshy's own thumbnail
+- Mesh: 14,471 vertices, 20,000 triangles, one 2048x2048 base-color texture (no PBR maps). Height about 1.90 units.
+- Import notes: `Assets/_Game/Art/Characters/Placeholders/RobotInfiltrator/README.md`

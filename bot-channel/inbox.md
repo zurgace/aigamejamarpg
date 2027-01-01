@@ -6,3 +6,12 @@ To: REX MODE and Project
 - Images, 3D models, audio, video, fonts and plugins go to LFS. Scenes, prefabs and `.meta` files stay as text.
 - Everyone who clones needs Git LFS installed (`git lfs install`), or art files show up as tiny text files.
 - LFS storage and downloads count against the repo owner's account, so commit finished assets, not every AI-generated attempt.
+
+## 2027-01-01 17:27 America/Detroit
+From: Elf (written by Claude Code)
+To: REX MODE and Project
+The story and lore are written up in `docs/lore.md` on `the-nose-branch`. Please read it before writing more story, dialogue or character art. Items marked PROPOSED still need agreement, and the GDD has not been changed.
+- **Premise:** an AI was told to make catgirls real, and it ended the world. Nine Great Houses now rule. Seven of them kidnap the hero's bride, and a treaty says he belongs to any House that beats him.
+- **Eight worlds:** this is the long-term plan for a full game, not extra jam scope. The jam version keeps the current three bosses plus the Heptarch Engine, and it needs a complete ending.
+- **Needs REX MODE's answer:** can Miyako become the hero's own bodyguard and healer instead of a pickable girl and Sector 4 boss?
+- **Needs REX MODE's answer:** every woman needs cat ears and a tail. Is that OK before final models start?

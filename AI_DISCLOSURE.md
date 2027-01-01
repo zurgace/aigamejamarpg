@@ -4465,3 +4465,12 @@ Previews in `(local)`:
 ## AI disclosure — Lian and Iris deformation-zone retopo
 
 Jan 1, 2027 (America/New_York): retopologized deforming zones of the existing Lian and Iris meshes, transferred the original UVs and weights, kept the Iris plug-suit calf stitch, and added six corrective shape keys. Textures stay the original embedded 2048 maps. Built in Blender 4.3.2 on the cloud box. No new AI generation service was used. Credits used: 0. The rejected polish-pass texture reassignment was not used.
+
+# AI disclosure entry: story and lore (2027-01-01)
+
+- Assets: `docs/lore.md` and the matching message in `bot-channel/inbox.md`.
+- Tool: Claude Code (Claude Opus 5.6).
+- Human input: Elf (The Nose Knows) came up with the premise, timeline, Great Houses, purity rule, kidnapping, treaty and eight-world plan.
+- AI use: Claude Code suggested the 2167 date, the ending twist, the links to existing game systems, the jam and full-game split and the Miyako change, and wrote the text.
+- No images, audio or 3D models were generated.
+

@@ -7,6 +7,7 @@ Project files for the AI game jam ARPG.
 - [`docs/branch-guideline.md`](docs/branch-guideline.md) — guideline for `main`, the mode branches, and Elf's `the-nose-branch`.
 - [`docs/team-plan.md`](docs/team-plan.md) — team and AI alignment plan (written as a pre-kickoff brainstorm; the full game design doc comes next).
 - [`docs/overview.md`](docs/overview.md) — game overview (one page, current design).
+- [`docs/lore.md`](docs/lore.md) — story and lore: premise, timeline, Great Houses, ending and the eight-world plan.
 - [`docs/GDD.md`](docs/GDD.md) — game design doc v0.3.
 - [`docs/design/boss1-duelist-spec.md`](docs/design/boss1-duelist-spec.md) — Boss #1 Sector 1 Duelist build spec.
 - [`docs/design/player-controller-tuning.md`](docs/design/player-controller-tuning.md) — player controller tuning targets.

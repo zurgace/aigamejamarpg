@@ -69,7 +69,8 @@ Checked against the official joinaigamejam.com FAQ and rules on Jan 1, 2027. Rec
 
 - [ ] Set a relevant genre, for example Action or Role Playing, whichever best describes the third-person action RPG. Record the choice: ______.
 - [ ] Add relevant tags, preferring itch.io's suggestions, up to 10. Candidate tags, to confirm against the final build: action, RPG, anime, 3D platformer, singleplayer. Record the final tags: ______.
-- [ ] Repository, store, and Steam links, and the AI disclosure, are entered **only in the private My entry form** on joinaigamejam.com. None appear in the public description, trailer, cover, or end cards, or in the itch.io page's extra links.
+- [ ] Repository, store, and Steam links, and the AI_DISCLOSURE.md text or link, are entered **only in the private My entry form** on joinaigamejam.com. None appear in the public description, trailer, cover, or end cards, or in the itch.io page's extra links.
+- [ ] **Required:** on the itch.io edit page, set itch's own **AI generation disclosure** setting to match `AI_DISCLOSURE.md`. Mark every category of AI-generated content the game uses (for example graphics, sound, text, code) and leave unused categories unmarked. This is a page setting, not description text. Recheck it whenever AI_DISCLOSURE.md changes.
 - [ ] **Paste the final `AI_DISCLOSURE.md` content into the disclosure field of the My entry form** on joinaigamejam.com. If the form separates tools into fields, transfer every tool and its use into those fields and make sure nothing is omitted.
 - [ ] In My entry, select every AI tool used and describe its use, including tools used for cover images and the trailer. Choose Other for any tool not listed.
 - [ ] The jam's privacy notice says approved disclosures can become public, so the pasted disclosure contains no personal or private information.

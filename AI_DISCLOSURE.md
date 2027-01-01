@@ -4051,3 +4051,17 @@ Revision 2027-01-01: removed robot_plasma_reflect_01 (all default plasma reflect
 | SciPy | 1.18.1 | Procedural synthesis and verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
 | python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
 | FFmpeg / ffprobe | 7.1.6-0+deb13u1 | Verified formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |
+
+## AI_DISCLOSURE Entry — Shared Synthwave Skybox & Floor Grid (2027-01-01)
+
+- **Assets**: `T_Synthwave_Skybox_1024.png`, `T_Synthwave_Skybox_512.png`, `T_Synthwave_Grid_Cyan_Albedo.png`, `T_Synthwave_Grid_Cyan_Emission.png`, `T_Synthwave_Grid_Cyan_CombatDim_Emission.png`, `T_Synthwave_Grid_Cyan_Decal_Alpha.png`, `T_Synthwave_Grid_CombatMask.png`.
+- **Tools used**: Procedural Python/Pillow texture generation script (`make_shared_assets.py`) written with an AI assistant (Grok Bot).
+- **Generative image / 3D models used**: None. All skybox gradients, retro sun, mountain silhouettes, and floor grid maps are 100% procedurally generated in code.
+- **License / ownership**: Original procedural assets created for Asmongold AI Game Jam 2027 (no third-party or `placeholder-mmo` assets reused).
+
+## AI_DISCLOSURE Entry — Sector 1 Skybridge Synthwave Retrofit (2027-01-01)
+
+- **Assets**: Recoloured `s1_kit_atlas_{albedo,emission,metallic,metallic_smoothness,roughness}.png`, updated `M_S1_KitAtlas.mat`, `s1_lighting_synthwave.json`, and before/after previews.
+- **Tools used**: Python/Pillow procedural atlas script (`make_sector_atlases.py`) and Blender 5.3.1 headless Cycles preview script (`render_s1_previews.py`) written with an AI assistant (Grok Bot).
+- **Generative image / 3D models used**: None.
+- **License / ownership**: Original procedural retrofit of Sector 1 Skybridge v2 kit for Asmongold AI Game Jam 2027.

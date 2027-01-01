@@ -1,0 +1,75 @@
+{
+  "sector": "Sector 1 — Skybridge (Synthwave Retrofit)",
+  "pipeline": "Unity URP 6000.7.1f1 — Baked Lighting (60 FPS Low/Medium on RTX 2070)",
+  "skybox_material": "Assets/_Game/Environment/Shared/Synthwave/M_Synthwave_Skybox.mat",
+  "skybox_rotation_deg": 0,
+  "palette_rules": {
+    "forbidden_light_colours": [
+      "pure white #FFFFFF (white telegraph)",
+      "telegraph red #E0402F (red telegraph)",
+      "purple #8E5BD8 (interactables only)"
+    ],
+    "base_mood": "Cool deep-indigo ambient over dark navy combat decks; low magenta/amber rim strictly off floors; cyan-dominant floor grid dimmed 70% inside squad pockets."
+  },
+  "directional_key": {
+    "mode": "Baked",
+    "color_hex": "#9E8EF2",
+    "intensity": 1.25,
+    "rotation_euler_deg": [
+      28,
+      -155,
+      0
+    ],
+    "shadow_strength": 0.68,
+    "note": "Cool indigo-violet key light keeps combat floors dark while rim-catching upper bevels."
+  },
+  "sunset_rim_accent": {
+    "mode": "Baked (optional low-angle rim)",
+    "color_hex": "#D68A52",
+    "intensity": 0.45,
+    "rotation_euler_deg": [
+      12,
+      180,
+      0
+    ],
+    "note": "Shallow 12-deg horizon rim from behind the sunset; grazes vertical walls/towers without flooding horizontal floors."
+  },
+  "ambient_environment": {
+    "mode": "Trilight",
+    "sky_color_hex": "#2B1B4E",
+    "equator_color_hex": "#3A225C",
+    "ground_color_hex": "#0D1022",
+    "intensity_multiplier": 0.85
+  },
+  "fog": {
+    "enabled": true,
+    "mode": "Linear",
+    "color_hex": "#1B1438",
+    "start_m": 55,
+    "end_m": 210
+  },
+  "post_processing_bloom": {
+    "high": {
+      "enabled": true,
+      "threshold": 1.05,
+      "intensity": 0.28,
+      "scatter": 0.55
+    },
+    "medium": {
+      "enabled": true,
+      "threshold": 1.08,
+      "intensity": 0.18,
+      "scatter": 0.5
+    },
+    "low": {
+      "enabled": false,
+      "threshold": 1,
+      "intensity": 0,
+      "note": "Bloom OFF fallback: cyan albedo strips + dark indigo floor retain >18:1 white and >4.4:1 red telegraph contrast."
+    }
+  },
+  "floor_grid_wiring": {
+    "traversal_lanes": "M_Synthwave_FloorGrid_Lit or Decal Opacity 0.70",
+    "squad_pockets_and_combat": "M_Synthwave_FloorGrid_CombatDim or Decal Opacity 0.25-0.30"
+  }
+}

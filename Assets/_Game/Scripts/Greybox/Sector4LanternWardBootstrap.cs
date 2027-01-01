@@ -284,6 +284,7 @@ namespace Game.Greybox
             var run = RunState.Instance;
             if (run != null && run.MiyakoDefeated)
                 controller.RestoreDefeat();
+            Game.Bosses.MiyakoVisual.TryAttach(boss);
         }
 
         void PlaceSquads(Transform player)

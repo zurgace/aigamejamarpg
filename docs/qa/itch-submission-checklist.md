@@ -22,7 +22,7 @@ Checked against the official joinaigamejam.com FAQ and rules on Jan 1, 2027. Rec
 
 - **Jan 26, 2027:** internal freeze (**team target**, not a jam rule). Lock the release candidate, ZIP, page copy, cover, screenshots, trailer, and disclosure. If anything changes afterward, record the change on the day it happens and retest it.
 - **Deadline:** submit by **Jan 28, 2027, 11:59 PM Central** (**Jan 29, 2027, 12:59 AM Eastern**). Prefer submitting on Jan 28 early in the day, as suggested in the jam compliance checklist, and finish the post-submission verification before the deadline.
-  - FAQ: "Once submissions open, link your accounts, confirm eligibility and submit your game with its trailer through My entry by January 28 at 11:59 PM Central."
+  - FAQ: "When submissions open, confirm eligibility and submit your game with its trailer through My entry by January 28 at 11:59 PM Central."
   - Submitting early and finishing verification before the deadline are team targets.
 
 ## Pricing and page type
@@ -31,22 +31,27 @@ Checked against the official joinaigamejam.com FAQ and rules on Jan 1, 2027. Rec
 - [ ] Create the page under the itch.io account that the team representative will link in My entry. The game is classified as a game project.
   - FAQ: "For itch.io entries only, the submitter links the publishing account." FAQ: "Use a public itch.io or Spawn game page dated January 1, 2027 or later."
 - [ ] Pricing is set to **No payments** (free). There is no paid price, minimum price, required donation, or paywall on the game or any file.
-  - FAQ: "For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page." FAQ: "On itch.io, publish the jam ZIP as your free main download. The scanner cannot accept files marked as demo uploads."
+  - FAQ: "Use one free standalone ZIP as the only upload hosted directly on your itch.io page." FAQ: "On itch.io, publish the jam ZIP as your free main download. The scanner cannot accept files marked as demo uploads."
 - [ ] **Kind of project** is **Downloadable**. **Team choice:** this entry uses only the Windows PC platform. In My entry, select the Windows PC platform for review.
-  - FAQ: "Target a Windows PC or web browser." FAQ: "For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page."
+  - FAQ: "Target a Windows PC or web browser." FAQ: "Use one free standalone ZIP as the only upload hosted directly on your itch.io page."
 - [ ] A signed-out visitor can download the game at no cost.
-  - FAQ: "Use a public itch.io or Spawn game page dated January 1, 2027 or later." FAQ: "For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page."
+  - FAQ: "Use a public itch.io or Spawn game page dated January 1, 2027 or later." FAQ: "Use one free standalone ZIP as the only upload hosted directly on your itch.io page."
 
 ## Windows ZIP
 
 - [ ] Upload exactly **one free standalone Windows ZIP** directly to itch.io. It is the only upload on the page. Remove previous uploads, demos, and external file links before submitting. Do not mark the file as a demo; the jam scanner does not accept demo uploads.
-  - FAQ: "For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page." FAQ: "No passwords, nested archives, disk images or file links." FAQ: "On itch.io, publish the jam ZIP as your free main download. The scanner cannot accept files marked as demo uploads."
+  - FAQ: "Use one free standalone ZIP as the only upload hosted directly on your itch.io page." FAQ: "No passwords, nested archives, disk images or file links." FAQ: "On itch.io, publish the jam ZIP as your free main download. The scanner cannot accept files marked as demo uploads."
 - [ ] The ZIP is at most **512 MiB** compressed (536,870,912 bytes) and **2 GiB** unpacked (2,147,483,648 bytes).
-  - FAQ: "Maximum 512 MiB compressed, 2 GiB unpacked, 10,000 entries and 512 MiB per file."
+  - FAQ: "Maximum 512 MiB compressed, 2 GiB unpacked, 512 MiB per file and 10,000 files and explicitly listed folders combined."
+- [ ] The ZIP holds at most **10,000 files and explicitly listed folders combined**. Count: files ______ + folder entries stored in the ZIP ______ = ______ (limit 10,000). Count script below.
+  - FAQ: "An itch.io ZIP can contain up to 10,000 files and explicitly listed folders combined. A folder that appears only in a file path adds nothing to the count. For example, 9,999 files plus one separately listed folder reach the limit."
+  - FAQ: "Maximum 512 MiB compressed, 2 GiB unpacked, 512 MiB per file and 10,000 files and explicitly listed folders combined." FAQ: "The jam scanner enforces these limits even if your itch.io account allows a larger upload."
+  - Competition rules, itch.io packaging: "Use stored or Deflate compression with up to 10,000 files and explicitly listed folders combined, 512 MiB per file and 200× expansion per file and overall."
+  - Estimate only, not measured: no Unity Windows build of this project exists on the box yet. A Unity 6 Windows Mono build of a project this size (14 scenes in the repo, 27 non-meta files under `Assets/_Game/Resources/`, no `StreamingAssets/`) is typically a few hundred files plus a few dozen explicitly listed folders, mostly `MonoBleedingEdge/` and `<Game>_Data/Managed/`. That is far below 10,000. Resources and scene assets are packed into `.assets` files, not stored one file per asset. Measure the real ZIP with the count script before submitting.
 - [ ] The ZIP contains no nested archives or disk images. Use the packaging checks in the Windows build checklist.
   - FAQ: "No passwords, nested archives, disk images or file links." FAQ: "The scanner does not reject those extensions alone. It also checks file contents. A nested archive or disk image can put a build on hold, even inside an engine export."
-- [ ] Also check the additional limits published by the jam: at most 10,000 entries, 512 MiB per file, stored or Deflate compression only, and no more than 200× expansion per file or overall. The ZIP is not password-protected.
-  - FAQ: "Maximum 512 MiB compressed, 2 GiB unpacked, 10,000 entries and 512 MiB per file. Use stored or Deflate compression. Maximum 200× expansion per file and overall. No passwords, nested archives, disk images or file links."
+- [ ] Also check the additional limits published by the jam: at most 10,000 files and explicitly listed folders combined, 512 MiB per file, stored or Deflate compression only, and no more than 200× expansion per file or overall. The ZIP is not password-protected.
+  - FAQ: "Maximum 512 MiB compressed, 2 GiB unpacked, 512 MiB per file and 10,000 files and explicitly listed folders combined. The jam scanner enforces these limits even if your itch.io account allows a larger upload. Use stored or Deflate. Up to 200× expansion per file and overall. No passwords, nested archives, disk images or file links."
 - [ ] Tag the upload as **Windows**, and do not tag it for platforms it does not support. The display name includes the release version.
   - Team procedure.
 - [ ] The extracted game starts without a bundled installer or a separate login. **Team target:** it also starts without the player installing extra software or separate runtimes.
@@ -56,14 +61,14 @@ Checked against the official joinaigamejam.com FAQ and rules on Jan 1, 2027. Rec
 ### Live download test
 
 - [ ] Open the live page while signed out or in a private window and download the Windows ZIP from that page.
-  - FAQ: "Use a public itch.io or Spawn game page dated January 1, 2027 or later." FAQ: "For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page."
+  - FAQ: "Use a public itch.io or Spawn game page dated January 1, 2027 or later." FAQ: "Use one free standalone ZIP as the only upload hosted directly on your itch.io page."
 - [ ] Compare the SHA-256 of the downloaded ZIP with the tested local ZIP.
   - FAQ: "With your permission, the scanner downloads the ZIP from itch.io, checks the pinned file, records its SHA-256 fingerprint, scans for threats and periodically checks for changes."
 - [ ] Extract the downloaded ZIP into a new, empty folder on Windows. Disconnect networking, launch the game, start a new game, play through a scene transition, save or reach a checkpoint, quit, and relaunch offline.
-  - FAQ: "For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page."
+  - FAQ: "Use one free standalone ZIP as the only upload hosted directly on your itch.io page."
   - Testing with networking disabled is a team procedure.
 - [ ] Repeat this test if the uploaded ZIP changes.
-  - FAQ: "Leave the reviewed ZIP unchanged."
+  - FAQ: "Keep the ZIP unchanged."
 
 | Field | Record |
 |---|---|
@@ -86,7 +91,7 @@ Checked against the official joinaigamejam.com FAQ and rules on Jan 1, 2027. Rec
   - FAQ: "A cover image is required. A YouTube thumbnail counts." FAQ: "Keep covers, thumbnails, footage, descriptions and end cards free of QR codes, download links, offsite directions and playtest requests."
   - [UNCONFIRMED, ask #submission-support] Does the jam automatically use the YouTube thumbnail if no separate cover is supplied? Separate official page, Competition rules (https://joinaigamejam.com/#/rules): "A cover image (the YouTube thumbnail can be used automatically) and a YouTube or Vimeo trailer lasting no more than 60 seconds, including at least 30 seconds of unedited gameplay in total." **Coordinator decision needed:** this is not an FAQ quote.
 - [ ] Every image passes the pre-jam art, likeness, original-content, and disclosure checks in the jam compliance checklist.
-  - FAQ: "Wait until the start to write a game design document (GDD), specify puzzle layouts, prepare implementation prompts, generate art or build a prototype. The same rule applies to work with AI." FAQ: "Create an original character inspired by Asmongold without using his name, likeness, voice or trademarks. That includes recognizable AI lookalikes and voice clones." FAQ: "Obtain permission for any other real person you include." FAQ: "A discontinued title is not permission to use its code, characters, maps, music, branding or other material. You need the rights to everything you include." FAQ: "Disclose every AI tool and how you used it, including ideas, brainstorming, autocomplete, debugging, code, art, audio, writing, cover images and trailers."
+  - FAQ: "Set aside earlier game design documents (GDDs), puzzle layouts, implementation prompts and AI mockups." FAQ: "Create an original character inspired by Asmongold without using his name, likeness, voice or trademarks. That includes recognizable AI lookalikes and voice clones." FAQ: "Obtain permission for any other real person you include." FAQ: "A discontinued title is not permission to use its code, characters, maps, music, branding or other material. You need the rights to everything you include." FAQ: "Disclose every AI tool and how you used it, including ideas, brainstorming, autocomplete, debugging, code, art, audio, writing, cover images and trailers."
 
 ## Description
 
@@ -132,10 +137,10 @@ Checked against the official joinaigamejam.com FAQ and rules on Jan 1, 2027. Rec
 - [ ] Set visibility to **Public**. Do not leave the page as Draft or set it to Restricted.
   - FAQ: "Use a public itch.io or Spawn game page dated January 1, 2027 or later."
 - [ ] Open the page while signed out. It is visible, the game is free, and access does not require a password, download key, or separate login.
-  - FAQ: "Use a public itch.io or Spawn game page dated January 1, 2027 or later." FAQ: "For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page." FAQ: "Provide a way to play the game without a bundled installer, webcam, VR headset or separate login." FAQ: "No passwords, nested archives, disk images or file links."
+  - FAQ: "Use a public itch.io or Spawn game page dated January 1, 2027 or later." FAQ: "Use one free standalone ZIP as the only upload hosted directly on your itch.io page." FAQ: "Provide a way to play the game without a bundled installer, webcam, VR headset or separate login." FAQ: "No passwords, nested archives, disk images or file links."
   - Checking access to the page as a signed-out visitor is a team test.
 - [ ] Keep the game free and the page accessible throughout the event.
-  - FAQ: "For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page."
+  - FAQ: "Use one free standalone ZIP as the only upload hosted directly on your itch.io page."
   - [UNCONFIRMED, ask #submission-support] Must every entry remain free, and must the public page remain accessible, throughout the event? The FAQ states this duration explicitly only for demos: "A demo must itself be a new, self-contained game with at least 15 minutes of gameplay, a clear beginning and ending, and a free playable build throughout the event." Separate official page, Competition rules (https://joinaigamejam.com/#/rules): "Keep the game free to play throughout the event, without a purchase or paid subscription." **Coordinator decision needed:** this is not an FAQ quote.
 
 ## Optional gifted-sub award
@@ -154,19 +159,19 @@ Checked against the official joinaigamejam.com FAQ and rules on Jan 1, 2027. Rec
 - [ ] The team representative links the itch.io publishing account in **My entry** on **joinaigamejam.com**.
   - FAQ: "Only the representative submits and, for itch.io entries, links the publishing account. The roster locks on first submission."
 - [ ] Submit through **My entry** by **Jan 28, 2027, 11:59 PM Central** (**Jan 29, 2027, 12:59 AM Eastern**). Saving a draft does not submit an entry.
-  - FAQ: "Once submissions open, link your accounts, confirm eligibility and submit your game with its trailer through My entry by January 28 at 11:59 PM Central." FAQ: "A draft does not enter your game."
+  - FAQ: "When submissions open, confirm eligibility and submit your game with its trailer through My entry by January 28 at 11:59 PM Central." FAQ: "It doesn’t reserve a spot, submit, scan or validate your game."
 - [ ] After submitting, add the jam verification code to the **public** itch.io description, then reopen My entry to check the verification. Recheck that the public description is still compliant.
   - FAQ: "For itch.io, link the publishing account and put the verification code from My entry in the public itch.io game description." FAQ: "Check it in My entry." FAQ: "Keep covers, thumbnails, footage, descriptions and end cards free of QR codes, download links, offsite directions and playtest requests."
   - [UNCONFIRMED, ask #submission-support] Must the itch.io verification code be added after submission? Separate official page, Competition rules (https://joinaigamejam.com/#/rules): "After submitting, put the verification code in your public itch.io game description or complete the Spawn proof check above." **Coordinator decision needed:** this is not an FAQ quote.
 - [ ] Reopen My entry and confirm the saved entry shows the correct game, trailer, cover, description, and disclosures. Check that the ZIP scan has no unresolved hold and that its fingerprint, if shown, matches the tested ZIP.
   - FAQ: "Organizers review the game, trailer and description before approval." FAQ: "With your permission, the scanner downloads the ZIP from itch.io, checks the pinned file, records its SHA-256 fingerprint, scans for threats and periodically checks for changes."
 - [ ] Take a **confirmation screenshot** of the submitted entry showing its status and the submitted title. If any update follows, take a new screenshot of the final version.
-  - FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files. Organizers may ask privately for evidence."
+  - FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files privately as you work."
 - [ ] Add a **dated record** to that day's work log with the actual submission time. Never backdate it. Keep confirmation screenshots private if they show personal information, and do not publish private team codes.
-  - FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files. Organizers may ask privately for evidence." FAQ: "Keep private files and credentials out of public chat." FAQ: "Never post sign-in codes or team codes."
+  - FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files privately as you work." FAQ: "Leave repository links, download links and files out of chat." FAQ: "Never post sign-in codes or team codes."
   - The daily work-log procedure and prohibition on backdating are team procedures.
 - [ ] Leave the submitted ZIP unchanged. Before the deadline, edit only the same game; resubmit a new itch.io ZIP for scanning and recheck the scan. After the deadline, contact the Administrator privately before changing anything.
-  - FAQ: "Leave the reviewed ZIP unchanged." FAQ: "Edit the same game in My entry by January 28 at 11:59 PM Central. The first submission locks your team, project and listings. Resubmit a new itch.io ZIP for scanning or repeat Spawn proof and review after edits. After the deadline, contact the Administrator privately before changing anything."
+  - FAQ: "Keep the ZIP unchanged." FAQ: "Edit the same game in My entry by January 28 at 11:59 PM Central. The first submission locks your team, project and listings. Resubmit a new itch.io ZIP for scanning or repeat Spawn proof and review after edits. After the deadline, contact the Administrator privately before changing anything."
 
 | Field | Record |
 |---|---|

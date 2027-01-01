@@ -8,7 +8,7 @@ Related checklists: [jam compliance checklist](docs/qa/jam-compliance-checklist.
 
 Checked against the official joinaigamejam.com FAQ and rules on Jan 1, 2027. The trailer must be hosted on **YouTube or Vimeo** and run **60 seconds or less** in total, including titles and credits. It must contain **at least 30 seconds of unedited gameplay**, which may be split across several unedited clips, for example two 15-second clips.
 
-> FAQ: "Keep the entire YouTube or Vimeo trailer, including titles and credits, at 60 seconds or less." FAQ: "Several unedited gameplay clips can add up to at least 30 seconds. For example, you can use two unedited 15-second clips." FAQ: "A YouTube or Vimeo trailer can run up to 60 seconds and must include at least 30 seconds of unedited gameplay across one or more clips."
+> FAQ: "Keep the entire YouTube or Vimeo trailer, including titles and credits, at 60 seconds or less." FAQ: "Several unedited gameplay clips can add up to at least 30 seconds. For example, two unedited 15-second clips in a 59-second trailer can qualify." FAQ: "A YouTube or Vimeo trailer can run up to 60 seconds and must include at least 30 seconds of unedited gameplay across one or more clips."
 
 > **Incorrect team-plan note:** `docs/team-plan.md` describes the trailer as 60 seconds or longer. That is wrong: the official maximum is **60 seconds** in total, including titles and credits.
 >
@@ -31,10 +31,10 @@ Checked against the official joinaigamejam.com FAQ and rules on Jan 1, 2027. The
 ## Unedited gameplay clips and length
 
 - [ ] Each counted gameplay clip is **unedited**. **Team criteria:** within such a clip there are no cuts, skipped time, speed changes, or inserted footage.
-  - FAQ: "Several unedited gameplay clips can add up to at least 30 seconds. For example, you can use two unedited 15-second clips."
+  - FAQ: "Several unedited gameplay clips can add up to at least 30 seconds. For example, two unedited 15-second clips in a 59-second trailer can qualify."
   - [UNCONFIRMED, ask #submission-support] What edits, if any, are allowed within a clip counted as unedited gameplay, such as speed changes, overlays, or audio edits?
 - [ ] The trailer may contain one gameplay clip or several, for example **two 15-second clips**. Cuts between separate clips are allowed.
-  - FAQ: "Several unedited gameplay clips can add up to at least 30 seconds. For example, you can use two unedited 15-second clips."
+  - FAQ: "Several unedited gameplay clips can add up to at least 30 seconds. For example, two unedited 15-second clips in a 59-second trailer can qualify."
 - [ ] Keep every original recording file unchanged. Compare each exported gameplay clip with its original recording, including audio, to confirm that the content is the same.
 - [ ] For each clip, record its start and end timestamps in the original file and in the final trailer. The durations should match. Log any trimming of material before or after the clip.
 - [ ] Check each recording's frame timestamps for gaps, jumps, or repeated segments, and watch every clip rather than relying only on metadata.
@@ -78,7 +78,7 @@ Metadata alone cannot prove that a video is uncut. Retain every original recordi
   - FAQ: "Keep covers, thumbnails, footage, descriptions and end cards free of QR codes, download links, offsite directions and playtest requests." FAQ: "Leave out URLs, QR codes, invitations to DM, store pages and instructions for finding or downloading the game."
   - [UNCONFIRMED, ask #submission-support] Are invitations to send a direct message prohibited in the description as well as in the trailer? Separate official page, Competition rules (https://joinaigamejam.com/#/rules): "Keep QR codes, offsite directions and requests to DM for a build out of trailers, descriptions, thumbnails, cover art, overlays and end cards." **Coordinator decision needed:** this is not an FAQ quote.
 - [ ] Submit the trailer through My entry. Keep game and store pages in the private entry form. The trailer contains no URLs; the public description, trailer, cover, thumbnails, and end cards contain no download links, offsite directions, or playtest asks. **Team policy:** keep repository links and the AI disclosure only in My entry, and keep every URL out of the public description, cover, thumbnails, and end cards.
-  - FAQ: "Once submissions open, link your accounts, confirm eligibility and submit your game with its trailer through My entry by January 28 at 11:59 PM Central." FAQ: "Keep game and store pages in the private entry form." FAQ: "You may add matching Steam, Epic Games Store and GOG product pages to either entry. Keep these links in the private entry form." FAQ: "Keep covers, thumbnails, footage, descriptions and end cards free of QR codes, download links, offsite directions and playtest requests." FAQ: "Leave out URLs, QR codes, invitations to DM, store pages and instructions for finding or downloading the game."
+  - FAQ: "When submissions open, confirm eligibility and submit your game with its trailer through My entry by January 28 at 11:59 PM Central." FAQ: "Keep game and store pages in the private entry form." FAQ: "You may add matching Steam, Epic Games Store and GOG product pages to either entry. Keep these links in the private entry form." FAQ: "Keep covers, thumbnails, footage, descriptions and end cards free of QR codes, download links, offsite directions and playtest requests." FAQ: "Leave out URLs, QR codes, invitations to DM, store pages and instructions for finding or downloading the game."
   - [UNCONFIRMED, ask #submission-support] Must repository links and the AI disclosure appear only in the private My entry form, and are all URLs prohibited in the public description, cover, thumbnails, and end cards? Separate official page, Competition rules (https://joinaigamejam.com/#/rules): "Title, developer or team name, team credits and a private contact. Keep links in the designated URL fields." **Coordinator decision needed:** this is not an FAQ quote.
 - [ ] Watch and listen to the final uploaded video once more, from the first frame through the end card.
 
@@ -99,7 +99,7 @@ Metadata alone cannot prove that a video is uncut. Retain every original recordi
 - [ ] Any AI tool used to create, edit, upscale, caption, or otherwise produce the trailer or its thumbnail is logged in `AI_DISCLOSURE.md`.
   - FAQ: "Disclose every AI tool and how you used it, including ideas, brainstorming, autocomplete, debugging, code, art, audio, writing, cover images and trailers."
 - [ ] The trailer contains none of the Dec 31, 2026 pre-jam art or derivatives of it. See the jam compliance checklist.
-  - FAQ: "Wait until the start to write a game design document (GDD), specify puzzle layouts, prepare implementation prompts, generate art or build a prototype. The same rule applies to work with AI." FAQ: "You cannot continue, polish, reskin or remaster a pre-jam prototype or release."
+  - FAQ: "Set aside earlier game design documents (GDDs), puzzle layouts, implementation prompts and AI mockups." FAQ: "You cannot continue or remake a pre-jam prototype, even if it was never published."
   - [UNCONFIRMED, ask #submission-support] May trailer footage or art be derived from game-specific pre-jam art?
 - [ ] The current sound files and any placeholder audio used in the recorded build are identified in the table below.
 
@@ -154,7 +154,7 @@ The official FAQ names only **YouTube or Vimeo** as trailer hosts. The other set
 
 Fill this in for each recording on the day of capture, using actual times. Never backdate or relabel a recording. If a correction is needed, add a new dated entry. Also add this capture to that day's work log.
 
-> FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files. Organizers may ask privately for evidence."
+> FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files privately as you work."
 
 > Recording on the day of capture and the correction procedure are team procedures.
 

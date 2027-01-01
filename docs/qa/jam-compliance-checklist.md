@@ -22,7 +22,7 @@ Sourcing, Jan 1, 2027: FAQ quotes come from https://joinaigamejam.com/#/faq. Ite
 
 Before submitting, read the current rules on joinaigamejam.com and record any requirement that this checklist does not cover. This checklist does not add jam rules of its own.
 
-> FAQ: "Check #announcements and #rules for updates."
+> FAQ: "Check #announcements and #rules."
 
 ## AI tools and licensed assets
 
@@ -59,13 +59,13 @@ Before submitting, read the current rules on joinaigamejam.com and record any re
 ## Dated work records
 
 - [ ] A work record exists with dated entries starting **Jan 1, 2027**, and each day's work is recorded on the day it happened.
-  - FAQ: "Start game-specific work on or after January 1, 2027 at 12:00 AM Central Time." FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files. Organizers may ask privately for evidence."
+  - FAQ: "Start game-specific work on or after January 1, 2027 at 12:00 AM Central Time." FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files privately as you work."
   - Updating the record every day is a team procedure.
 - [ ] Each entry says what changed, who or which tool did it, and the relevant commit, asset, or build.
-  - FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files."
+  - FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files privately as you work."
   - The fields listed here are a team procedure.
 - [ ] No commit, work record, or asset record is backdated. No pre-jam work has been relabeled, renamed, or moved to appear as if it was made during the jam.
-  - FAQ: "Start game-specific work on or after January 1, 2027 at 12:00 AM Central Time." FAQ: "You cannot continue, polish, reskin or remaster a pre-jam prototype or release." FAQ: "Moving an old project to a new repository or listing cannot prove when work began."
+  - FAQ: "Start game-specific work on or after January 1, 2027 at 12:00 AM Central Time." FAQ: "You cannot continue or remake a pre-jam prototype, even if it was never published." FAQ: "A new repository or listing alone cannot prove when work began."
   - Checking and prohibiting backdated records is a team procedure.
 - [ ] Check `git log --format='%h %ad %cd %s' --date=iso` on the release branch. Author and commit dates for jam work are on or after Jan 1, 2027, and any unusual date has an honest explanation in the work record.
   - FAQ: "Start game-specific work on or after January 1, 2027 at 12:00 AM Central Time."
@@ -73,29 +73,29 @@ Before submitting, read the current rules on joinaigamejam.com and record any re
 - [ ] If an earlier record needs correction, add a new dated entry explaining the correction instead of rewriting the original date.
   - Team procedure for correcting records.
 - [ ] Keep screenshots, build records, and generation notes with their actual dates.
-  - FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files. Organizers may ask privately for evidence."
+  - FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files privately as you work."
 
 ## Pre-jam Dec 31, 2026 style-test art
 
 The Dec 31, 2026 style-test art was under `concept-art/style-tests/2026-12-31/` and was removed in commit `4787640` (PR #3). It remains in git history, and older branches or older copies may still contain it.
 
-> FAQ: "Wait until the start to write a game design document (GDD), specify puzzle layouts, prepare implementation prompts, generate art or build a prototype. The same rule applies to work with AI." FAQ: "You cannot continue, polish, reskin or remaster a pre-jam prototype or release."
+> FAQ: "Set aside earlier game design documents (GDDs), puzzle layouts, implementation prompts and AI mockups." FAQ: "You cannot continue or remake a pre-jam prototype, even if it was never published."
 
 > [UNCONFIRMED, ask #submission-support] Does unused pre-jam game-specific art that remains only in git history affect eligibility?
 
 - [ ] `git ls-tree -r --name-only HEAD` on the release branch and on `main` shows nothing under `concept-art/style-tests/2026-12-31/`.
-  - FAQ: "Wait until January 1 to write a game design document, make a prototype or create game-specific assets."
+  - FAQ: "Set aside old designs and AI mockups."
 - [ ] Before merging or cherry-picking from `claude-mode`, `google-mode`, `grunt-mode`, or `the-nose-branch`, inspect the diff for added or restored copies of the Dec 31 art.
-  - FAQ: "Wait until the start to write a game design document (GDD), specify puzzle layouts, prepare implementation prompts, generate art or build a prototype. The same rule applies to work with AI."
+  - FAQ: "Set aside earlier game design documents (GDDs), puzzle layouts, implementation prompts and AI mockups."
 - [ ] Compare every image and other binary asset in the release branch, using file hashes, against the files removed in `4787640`. No identical copy exists under another name or folder.
-  - FAQ: "Wait until the start to write a game design document (GDD), specify puzzle layouts, prepare implementation prompts, generate art or build a prototype. The same rule applies to work with AI."
+  - FAQ: "Set aside earlier game design documents (GDDs), puzzle layouts, implementation prompts and AI mockups."
 - [ ] Visually check shipped art, the trailer, and the cover for edited or derived versions of the Dec 31 images, such as cropped, recolored, or upscaled copies.
-  - FAQ: "Wait until the start to write a game design document (GDD), specify puzzle layouts, prepare implementation prompts, generate art or build a prototype. The same rule applies to work with AI."
+  - FAQ: "Set aside earlier game design documents (GDDs), puzzle layouts, implementation prompts and AI mockups."
   - [UNCONFIRMED, ask #submission-support] May art created during the jam be derived from game-specific art made before January 1?
 - [ ] Review the Unity build's included assets and the final ZIP or Unity asset report to confirm none of the Dec 31 art was packed into the game.
-  - FAQ: "Wait until January 1 to write a game design document, make a prototype or create game-specific assets."
+  - FAQ: "Set aside old designs and AI mockups."
 - [ ] New art is supported by records dated Jan 1, 2027 or later.
-  - FAQ: "Start game-specific work on or after January 1, 2027 at 12:00 AM Central Time." FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files. Organizers may ask privately for evidence."
+  - FAQ: "Start game-specific work on or after January 1, 2027 at 12:00 AM Central Time." FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files privately as you work."
 
 To list the removed files and their git blob hashes:
 
@@ -145,7 +145,7 @@ Check the trailer (including spoken and on-screen text), the cover image, and th
 - [ ] The full trailer, hosted on YouTube or Vimeo, is **60 seconds or less**, including titles and credits.
   - FAQ: "Keep the entire YouTube or Vimeo trailer, including titles and credits, at 60 seconds or less."
 - [ ] The trailer contains **at least 30 seconds of unedited gameplay**, in one clip or several unedited clips, for example two 15-second clips. Logos and credits are separate from those clips.
-  - FAQ: "A YouTube or Vimeo trailer can run up to 60 seconds and must include at least 30 seconds of unedited gameplay across one or more clips." FAQ: "Several unedited gameplay clips can add up to at least 30 seconds. For example, you can use two unedited 15-second clips." FAQ: "Keep logos and credits separate from the unedited gameplay clips."
+  - FAQ: "A YouTube or Vimeo trailer can run up to 60 seconds and must include at least 30 seconds of unedited gameplay across one or more clips." FAQ: "Several unedited gameplay clips can add up to at least 30 seconds. For example, two unedited 15-second clips in a 59-second trailer can qualify." FAQ: "Keep logos and credits separate from the unedited gameplay clips."
 - [ ] The public description, trailer, cover, thumbnails, and end cards contain no download links, offsite directions, or playtest asks. **Team policy:** keep all other URLs out of the public description, cover, thumbnails, and end cards as well.
   - The trailer FAQ lists URLs as excluded from trailers — FAQ: "Keep covers, thumbnails, footage, descriptions and end cards free of QR codes, download links, offsite directions and playtest requests." FAQ: "Leave out URLs, QR codes, invitations to DM, store pages and instructions for finding or downloading the game."
   - [UNCONFIRMED, ask #submission-support] Are all URLs prohibited in the description, cover, thumbnails, and end cards, or only download links and offsite directions?
@@ -172,7 +172,7 @@ The jam minimum is **15 minutes** of gameplay with a clear beginning and ending.
 - [ ] The run reaches the ending without using debug commands, skipping required content, or encountering a blocking bug.
   - Team procedure.
 - [ ] Save the recording with the date, build commit, and ZIP SHA-256. If later changes alter levels, combat, or pacing, repeat the timed run on the new build.
-  - FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files. Organizers may ask privately for evidence."
+  - FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files privately as you work."
   - The recording format and repeat-test conditions are team procedures.
 
 - Recording file:
@@ -186,16 +186,16 @@ The jam minimum is **15 minutes** of gameplay with a clear beginning and ending.
 - [ ] The itch.io page is **Public**.
   - FAQ: "Use a public itch.io or Spawn game page dated January 1, 2027 or later."
 - [ ] The game is on itch.io as a free download. No price or minimum payment is required.
-  - FAQ: "For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page." FAQ: "On itch.io, publish the jam ZIP as your free main download. The scanner cannot accept files marked as demo uploads."
+  - FAQ: "Use one free standalone ZIP as the only upload hosted directly on your itch.io page." FAQ: "On itch.io, publish the jam ZIP as your free main download. The scanner cannot accept files marked as demo uploads."
 - [ ] The Windows x86_64 ZIP uploaded to itch.io is the exact tested ZIP. Compare its identity or download it again and compare its SHA-256.
-  - FAQ: "With your permission, the scanner downloads the ZIP from itch.io, checks the pinned file, records its SHA-256 fingerprint, scans for threats and periodically checks for changes." FAQ: "Leave the reviewed ZIP unchanged."
+  - FAQ: "With your permission, the scanner downloads the ZIP from itch.io, checks the pinned file, records its SHA-256 fingerprint, scans for threats and periodically checks for changes." FAQ: "Keep the ZIP unchanged."
 - [ ] The upload is marked as a Windows download, and it can be downloaded from the public page.
   - FAQ: "Use a public itch.io or Spawn game page dated January 1, 2027 or later." FAQ: "On itch.io, publish the jam ZIP as your free main download. The scanner cannot accept files marked as demo uploads."
   - The Windows upload tag is a team procedure.
 - [ ] The Windows ZIP is the only upload on the itch.io page. **Team choice:** release only a Windows PC build for this entry.
-  - FAQ: "For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page." FAQ: "Target a Windows PC or web browser."
+  - FAQ: "Use one free standalone ZIP as the only upload hosted directly on your itch.io page." FAQ: "Target a Windows PC or web browser."
 - [ ] Publish the page and open it while signed out or in a private window. The page is accessible and the game downloads at no cost.
-  - FAQ: "Use a public itch.io or Spawn game page dated January 1, 2027 or later." FAQ: "For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page."
+  - FAQ: "Use a public itch.io or Spawn game page dated January 1, 2027 or later." FAQ: "Use one free standalone ZIP as the only upload hosted directly on your itch.io page."
 - [ ] Required credits and license attributions appear on the page or in the game, as those licenses require.
   - FAQ: "Credit third-party assets and disclose substantial reuse of earlier code or assets."
 
@@ -204,16 +204,16 @@ The jam minimum is **15 minutes** of gameplay with a clear beginning and ending.
 - [ ] The suggested internal freeze has been observed, or any change after the freeze is recorded and retested.
 - [ ] The final Windows build checklist and this compliance checklist are complete for the submitted build.
 - [ ] Submit the entry through **My entry** on **joinaigamejam.com** by **Jan 28, 2027, 11:59 PM Central** (**Jan 29, 2027, 12:59 AM Eastern**).
-  - FAQ: "Once submissions open, link your accounts, confirm eligibility and submit your game with its trailer through My entry by January 28 at 11:59 PM Central."
+  - FAQ: "When submissions open, confirm eligibility and submit your game with its trailer through My entry by January 28 at 11:59 PM Central."
 - [ ] After submitting, add the jam verification code to the **public** itch.io description and check it in My entry.
   - FAQ: "For itch.io, link the publishing account and put the verification code from My entry in the public itch.io game description." FAQ: "Check it in My entry."
   - [UNCONFIRMED, ask #submission-support] Must the itch.io verification code be added after submission? Separate official page, Competition rules (https://joinaigamejam.com/#/rules) says: "After submitting, put the verification code in your public itch.io game description or complete the Spawn proof check above." **Coordinator decision needed:** this is not an FAQ quote.
 - [ ] After submitting, reopen My entry and confirm the submission is saved, with the correct itch.io page, trailer, cover, and description.
-  - FAQ: "Once submissions open, link your accounts, confirm eligibility and submit your game with its trailer through My entry by January 28 at 11:59 PM Central." FAQ: "A cover image is required. A YouTube thumbnail counts." FAQ: "Organizers review the game, trailer and description before approval."
+  - FAQ: "When submissions open, confirm eligibility and submit your game with its trailer through My entry by January 28 at 11:59 PM Central." FAQ: "A cover image is required. A YouTube thumbnail counts." FAQ: "Organizers review the game, trailer and description before approval."
 - [ ] Optional: Twitch is not required unless the team enters the gifted-sub award. Only if entering that award, register an eligible channel in My entry when submitting. Otherwise mark N/A.
-  - FAQ: "Twitch is optional for creators unless registering a Twitch channel for the gifted-sub award." FAQ: "Register separately when submitting if you want to compete for gifted subscriptions."
+  - FAQ: "Twitch is optional for creators unless registering a Twitch channel for the gifted-sub award." FAQ: "Register one eligible Twitch, Kick or YouTube channel when you submit if you want to compete for that award."
 - [ ] Save a dated screenshot or other confirmation of the successful submission in the work record.
-  - FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files. Organizers may ask privately for evidence."
+  - FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files privately as you work."
 
 - Submitted at (actual time and zone):
 - Confirmation saved at:

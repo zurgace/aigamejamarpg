@@ -22,7 +22,7 @@ During a sprint that excludes Peter's PCs, prepare builds in the cloud and sched
 - [ ] Install any missing tools on CachyOS with `sudo pacman -S mangohud obs-studio unzip umu-launcher`. Add `wine` only if using Wine directly.
 - [ ] Check the ZIP's SHA-256 against the value recorded when the build was packaged. Stop if they differ.
 - [ ] Extract the ZIP into a new, empty folder. Do not extract over an earlier build.
-  - FAQ: "For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page."
+  - FAQ: "Use one free standalone ZIP as the only upload hosted directly on your itch.io page."
 - [ ] Use one dedicated Proton or Wine prefix for this game. For a first-run or final release-candidate test, start with a fresh prefix so there are no old saves or PlayerPrefs. Back up any existing saves first.
 - [ ] Close other GPU-heavy applications. Leave the PC on its normal power settings, and record any change between sessions.
 - [ ] Test a short OBS recording and a short MangoHud capture before starting the full session.
@@ -91,7 +91,7 @@ Change the logging key if it conflicts with a game control. Quote the Steam valu
 ## 2. What to capture
 
 - [ ] **OBS recording of the full session.** Start OBS before launching the game and stop it after the final quit. Record game video and game audio, with notifications off and the microphone muted unless needed. Use MKV and the NVIDIA hardware encoder if available, and remux a copy only if needed. The uninterrupted full-run recording is the timed-run proof for the [jam compliance checklist](docs/qa/jam-compliance-checklist.md). Keep the original file. If any clip is later used in the trailer, check it against the [trailer compliance checklist](trailer-compliance-checklist.md), including hiding the MangoHud overlay.
-  - FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files. Organizers may ask privately for evidence."
+  - FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files privately as you work."
   - Recording every session in full for the timed run is a team procedure.
 - [ ] **Session notes log.** Write each event as it happens, with the actual clock time, time zone, and OBS video offset. Take the clock time from `date`. Don't fill in estimated times afterward without marking them as estimates.
 - [ ] **Screenshots.** Take a screenshot of each bug and name it with the session ID and bug ID, for example `2027-01-01-2070-01_BUG-001_01.png`.
@@ -234,7 +234,7 @@ If later changes affect levels, combat, or pacing, repeat the full run. Finish a
 
 After each session, file the bugs below, add the session to that day's work log, and store the files as described in the [development records checklist](dev-records-checklist.md).
 
-> FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files. Organizers may ask privately for evidence."
+> FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files privately as you work."
 
 ## 5. Bug report template
 

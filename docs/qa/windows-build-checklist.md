@@ -31,21 +31,26 @@ Mark optional or unimplemented optional features **N/A** and write down why. **T
 
 **Team choice:** the game ships on one platform only, Windows PC. Upload one free standalone ZIP; that ZIP is the only upload on the itch.io page.
 
-> FAQ: "For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page." FAQ: "Target a Windows PC or web browser."
+> FAQ: "Use one free standalone ZIP as the only upload hosted directly on your itch.io page." FAQ: "Target a Windows PC or web browser."
 
 - [ ] The ZIP contains the game `.exe`, its matching `*_Data` folder, and every runtime file Unity produced beside it, such as `UnityPlayer.dll`, `MonoBleedingEdge/`, or `GameAssembly.dll` and `*_Data/il2cpp_data` where applicable.
-  - FAQ: "For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page."
+  - FAQ: "Use one free standalone ZIP as the only upload hosted directly on your itch.io page."
   - The listed Unity files are a team packaging check.
 - [ ] The `.exe` is at the root of the ZIP or in a single top-level folder. Record its relative path: ______.
 - [ ] No folder named `*_BurstDebugInformation_DoNotShip` is present anywhere in the ZIP.
 - [ ] No folder named `*_BackUpThisFolder_ButDontShipItWithYourGame` is present anywhere in the ZIP.
 - [ ] The ZIP excludes Unity project folders (`Library/`, `Temp/`, `Logs/`, `UserSettings/`), source files, crash logs, and local secrets such as `.env` files.
-  - FAQ: "Keep private files and credentials out of public chat." FAQ: "Never post files, credentials or keys."
+  - FAQ: "Leave repository links, download links and files out of chat." FAQ: "Never post files, credentials or keys."
   - Excluding project folders and logs is a team procedure.
 - [ ] The compressed ZIP is at most **512 MiB** (536,870,912 bytes). Measured size: ______.
-  - FAQ: "Maximum 512 MiB compressed, 2 GiB unpacked, 10,000 entries and 512 MiB per file."
+  - FAQ: "Maximum 512 MiB compressed, 2 GiB unpacked, 512 MiB per file and 10,000 files and explicitly listed folders combined."
 - [ ] The sum of the uncompressed sizes of all files in the ZIP is at most **2 GiB** (2,147,483,648 bytes). Measured size: ______.
-  - FAQ: "Maximum 512 MiB compressed, 2 GiB unpacked, 10,000 entries and 512 MiB per file."
+  - FAQ: "Maximum 512 MiB compressed, 2 GiB unpacked, 512 MiB per file and 10,000 files and explicitly listed folders combined."
+- [ ] The ZIP holds at most **10,000 files and explicitly listed folders combined**. Count: files ______ + folder entries stored in the ZIP ______ = ______ (limit 10,000). Count script below.
+  - FAQ: "An itch.io ZIP can contain up to 10,000 files and explicitly listed folders combined. A folder that appears only in a file path adds nothing to the count. For example, 9,999 files plus one separately listed folder reach the limit."
+  - FAQ: "Maximum 512 MiB compressed, 2 GiB unpacked, 512 MiB per file and 10,000 files and explicitly listed folders combined." FAQ: "The jam scanner enforces these limits even if your itch.io account allows a larger upload."
+  - Competition rules, itch.io packaging: "Use stored or Deflate compression with up to 10,000 files and explicitly listed folders combined, 512 MiB per file and 200× expansion per file and overall."
+  - Estimate only, not measured: no Unity Windows build of this project exists on the box yet. A Unity 6 Windows Mono build of a project this size (14 scenes in the repo, 27 non-meta files under `Assets/_Game/Resources/`, no `StreamingAssets/`) is typically a few hundred files plus a few dozen explicitly listed folders, mostly `MonoBleedingEdge/` and `<Game>_Data/Managed/`. That is far below 10,000. Resources and scene assets are packed into `.assets` files, not stored one file per asset. Measure the real ZIP with the count script before submitting.
 - [ ] The ZIP contains no nested archives (for example `.zip`, `.7z`, `.rar`, `.tar`, `.gz`, `.tgz`, `.bz2`, `.xz`) and no disk images (for example `.iso`, `.img`, `.vhd`, `.vhdx`, `.dmg`). Check by file contents as well as extensions, in case an archive was renamed.
   - FAQ: "No passwords, nested archives, disk images or file links." FAQ: "The scanner does not reject those extensions alone. It also checks file contents. A nested archive or disk image can put a build on hold, even inside an engine export."
 - [ ] The ZIP passes an integrity test, such as `unzip -t game.zip`, and all listed paths extract without errors.
@@ -63,21 +68,27 @@ with zipfile.ZipFile(path) as z:
     unpacked = sum(i.file_size for i in z.infolist())
     print(f"compressed: {packed} bytes ({packed / 2**20:.2f} MiB), limit 512 MiB")
     print(f"unpacked:   {unpacked} bytes ({unpacked / 2**30:.3f} GiB), limit 2 GiB")
-    for i in z.infolist():
-        print(i.filename)
+    names = [i.filename for i in z.infolist()]
+    folders = sum(1 for n in names if n.endswith("/"))
+    files = len(names) - folders
+    biggest = max((i.file_size for i in z.infolist()), default=0)
+    print(f"files: {files}, explicitly listed folders: {folders}, combined: {files + folders}, limit 10,000")
+    print(f"largest file: {biggest} bytes ({biggest / 2**20:.2f} MiB), limit 512 MiB")
+    for n in names:
+        print(n)
     print("integrity:", z.testzip() or "OK")
-    sys.exit(0 if packed <= 512 * 2**20 and unpacked <= 2 * 2**30 else 1)
+    sys.exit(0 if packed <= 512 * 2**20 and unpacked <= 2 * 2**30 and files + folders <= 10000 and biggest <= 512 * 2**20 else 1)
 PY
 ```
 
-> FAQ: "Maximum 512 MiB compressed, 2 GiB unpacked, 10,000 entries and 512 MiB per file."
+> FAQ: "Maximum 512 MiB compressed, 2 GiB unpacked, 512 MiB per file and 10,000 files and explicitly listed folders combined."
 
-> The script above checks only total compressed and unpacked size.
+> The script above checks compressed size, unpacked size, the largest file, and the count of files plus explicitly listed folders.
 
 ## Extract, first launch, and offline play
 
 - [ ] Extract the final ZIP into a new, empty folder. Launch the game by running its `.exe` from that folder, without Unity installed and without copying any extra files into it.
-  - FAQ: "For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page."
+  - FAQ: "Use one free standalone ZIP as the only upload hosted directly on your itch.io page."
 - [ ] Do a first launch on a clean Windows 10 or Windows 11 x64 machine or VM: no previous saves, registry PlayerPrefs, or game data for this game, and no Unity editor. Record the Windows version.
 - [ ] First launch reaches the start screen. Record any Windows SmartScreen prompt, missing DLL error, or request to install a runtime, and the exact steps needed to get past it.
 - [ ] **Team target:** the extracted game runs **without installing extra software or runtimes**. If the first launch needs an extra runtime, record that dependency and fix the build before submission. The game also provides a way to play without a bundled installer or separate login.
@@ -163,4 +174,4 @@ Before testing, record the hardware, driver, resolution, V-Sync and frame-cap se
 ## Sign-off
 
 - [ ] Record the tested commit, ZIP SHA-256, test date, and any remaining bugs in that day's work record.
-  - FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files. Organizers may ask privately for evidence."
+  - FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files privately as you work."

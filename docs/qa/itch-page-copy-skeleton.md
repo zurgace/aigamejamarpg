@@ -68,7 +68,7 @@ All characters are adults. The game uses stylized, non-gory violence, with robot
 1. Extract the entire ZIP file into a folder.
 2. Run **[TODO: game executable name]**.
 
-> *Drafting note, remove before publishing:* FAQ: "For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page." FAQ: "Include minimum specs, controls and setup instructions."
+> *Drafting note, remove before publishing:* FAQ: "Use one free standalone ZIP as the only upload hosted directly on your itch.io page." FAQ: "Include minimum specs, controls and setup instructions."
 
 ## Minimum specs and performance
 

@@ -1291,13 +1291,13 @@ FAQ snapshot `sources/faq-2027-01-01.md`:
 
 > Provide a way to play the game without a bundled installer, webcam, VR headset or separate login. Describe that option and its controls in the entry instructions. Never post files, credentials or keys. Do not ask anyone to disable security tools or grant unnecessary permissions. Open #submission-support.
 
-> Spawn entries need no ZIP. For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page. Maximum 512 MiB compressed, 2 GiB unpacked, 10,000 entries and 512 MiB per file. Use stored or Deflate compression. Maximum 200× expansion per file and overall. No passwords, nested archives, disk images or file links. Include a playable export for browser games. Leave the reviewed ZIP unchanged. The jam retrieves the ZIP from itch.io. You don’t have to select or upload a local file.
+> Spawn entries need no ZIP. Use one free standalone ZIP as the only upload hosted directly on your itch.io page. Maximum 512 MiB compressed, 2 GiB unpacked, 512 MiB per file and 10,000 files and explicitly listed folders combined. The jam scanner enforces these limits even if your itch.io account allows a larger upload. Use stored or Deflate. Up to 200× expansion per file and overall. No passwords, nested archives, disk images or file links. Include any browser export. Keep the ZIP unchanged. The jam retrieves the ZIP from itch.io. You don’t have to select or upload a local file.
 
 > Do not solicit downloads or playtesting from jam members.
 
 > Do not ask jam members to playtest.
 
-Call: the itch.io upload must be one standalone ZIP. An Inno Setup installer `.exe` as that upload is not a ZIP, so it does not meet "one free standalone ZIP the only upload". An installer `.exe` inside the ZIP is a bundled installer, and the FAQ requires a way to play without a bundled installer. Whether an installer `.exe` inside the ZIP also counts as a nested archive or a disk image is not stated. [UNCONFIRMED, ask #submission-support]. The jam ZIP should be the plain Windows build folder (exe, UnityCrashHandler64.exe, and the data folder), zipped once. The installer and the portable ZIP are friend-only conveniences, and they should not be uploaded to the jam itch.io page.
+Call: the itch.io upload must be one standalone ZIP. An Inno Setup installer `.exe` as that upload is not a ZIP, so it does not meet "one free standalone ZIP as the only upload". An installer `.exe` inside the ZIP is a bundled installer, and the FAQ requires a way to play without a bundled installer. Whether an installer `.exe` inside the ZIP also counts as a nested archive or a disk image is not stated. [UNCONFIRMED, ask #submission-support]. The jam ZIP should be the plain Windows build folder (exe, UnityCrashHandler64.exe, and the data folder), zipped once. The installer and the portable ZIP are friend-only conveniences, and they should not be uploaded to the jam itch.io page.
 
 The portable ZIP contains the build folder, `PLAY - double click me.bat`, and `HOW TO PLAY.txt`. It does not contain the installer. It is still a friend build, not automatically the jam ZIP, because the jam ZIP should be the plain build folder. Whether the extra .bat and text file are allowed inside the jam ZIP is not stated. [UNCONFIRMED, ask #submission-support]. Safer to leave them out of the jam ZIP.
 
@@ -1804,12 +1804,12 @@ Docs only: docs/trailer/trailer-beat-sheet.md. No assets or build files.
 - No QR code, download direction or playtest request in the beat sheet. The only URL is the internal FAQ citation, marked as not for the trailer.
 
 FAQ, quoted exactly from sources/faq-2027-01-01.md:
-- "Yes. Several unedited gameplay clips can add up to at least 30 seconds. For example, you can use two unedited 15-second clips. Keep the entire YouTube or Vimeo trailer, including titles and credits, at 60 seconds or less."
+- "Yes. Several unedited gameplay clips can add up to at least 30 seconds. For example, two unedited 15-second clips in a 59-second trailer can qualify. Keep the entire YouTube or Vimeo trailer, including titles and credits, at 60 seconds or less."
 - "A YouTube or Vimeo trailer can run up to 60 seconds and must include at least 30 seconds of unedited gameplay across one or more clips."
 - "Use names or artwork you have permission to show. Keep logos and credits separate from the unedited gameplay clips. Leave out URLs, QR codes, invitations to DM, store pages and instructions for finding or downloading the game. The public votes on footage alone."
 - "Keep covers, thumbnails, footage, descriptions and end cards free of QR codes, download links, offsite directions and playtest requests."
 
-The beat sheet quotes the splice answer as "For example, two unedited 15-second clips in a 59-second trailer can qualify." That is not the saved FAQ wording. The meaning is close, but the quote should be corrected.
+The beat sheet quotes the splice answer as "For example, two unedited 15-second clips in a 59-second trailer can qualify." Update Jan 1, 2027, 1:58 PM ET: that wording now matches the live FAQ answer verbatim (sources/faq-2027-01-01-pm.md). The rendered FAQ page adds the link text "Clean a trailer link before sharing it." after the answer.
 
 Not covered by the FAQ, so [UNCONFIRMED, ask #submission-support]: what "unedited" allows inside a counted clip (cuts between clips, overlays, speed changes, colour grading), whether in-engine slow motion counts, whether replaced music or reinforced SFX affects the count, and whether short captions over gameplay are allowed. Q23 and Q24 (e4515ea) already ask the first two.
 

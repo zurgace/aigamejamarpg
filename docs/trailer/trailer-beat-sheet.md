@@ -14,7 +14,11 @@ Revised v2, Jan 1, 2027. For the audio and trailer producer. Based on GDD v0.6.7
 
 ## 1. What counts as unedited gameplay
 
-The official FAQ (https://joinaigamejam.com/#/faq, checked Jan 1, 2027) says: "Yes. Several unedited gameplay clips can add up to at least 30 seconds. For example, two unedited 15-second clips in a 59-second trailer can qualify."
+The official FAQ (https://joinaigamejam.com/#/faq, checked Jan 1, 2027) says: "Yes. Several unedited gameplay clips can add up to at least 30 seconds. For example, two unedited 15-second clips in a 59-second trailer can qualify. Keep the entire YouTube or Vimeo trailer, including titles and credits, at 60 seconds or less. A 63-second trailer is too long."
+
+(Answer to "Can I splice shorter clips to make up the 30 seconds of unedited gameplay?", re-checked verbatim against the live FAQ at 1:58 PM ET, Jan 1, 2027; quote ends at "too long." per the coordinator's community.js source check.)
+
+**[UNCONFIRMED]** Whether replaced music, reinforced SFX, or captions over gameplay affect whether a clip still counts as unedited. The FAQ does not address any of the three; check Discord #submission-support.
 
 The FAQ does not define "unedited" further. The following production definition is **unconfirmed; check Discord #submission-support**:
 
@@ -141,7 +145,7 @@ Each backup replaces its beat at the same duration. Backups for counted beats mu
 Source checked Jan 1, 2027: https://joinaigamejam.com/ (FAQ, plus the site's competition rules and submission text). The URL is an internal citation and must not appear in the trailer.
 
 - [ ] **Host and gameplay minimum — FAQ:** "A YouTube or Vimeo trailer can run up to 60 seconds and must include at least 30 seconds of unedited gameplay across one or more clips." Plan: YouTube or Vimeo, 36.00 s unedited gameplay.
-- [ ] **Separate clips — FAQ:** "Yes. Several unedited gameplay clips can add up to at least 30 seconds. For example, two unedited 15-second clips in a 59-second trailer can qualify."
+- [ ] **Separate clips — FAQ:** "Yes. Several unedited gameplay clips can add up to at least 30 seconds. For example, two unedited 15-second clips in a 59-second trailer can qualify. Keep the entire YouTube or Vimeo trailer, including titles and credits, at 60 seconds or less. A 63-second trailer is too long."
 - [ ] **Maximum length — FAQ:** "Keep the entire YouTube or Vimeo trailer, including titles and credits, at 60 seconds or less." Plan: 58.00 s. Measure both the export and the uploaded video.
 - [ ] **Competition rules:** "The trailer must run no longer than 60 seconds and include at least 30 seconds of unedited gameplay. Several unedited clips can count."
 - [ ] **URLs, QR codes, calls to action and branding — FAQ:** "Use names or artwork you have permission to show. Keep logos and credits separate from the unedited gameplay clips. Leave out URLs, QR codes, invitations to DM, store pages and instructions for finding or downloading the game. The public votes on footage alone."

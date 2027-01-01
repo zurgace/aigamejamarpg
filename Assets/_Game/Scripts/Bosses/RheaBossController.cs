@@ -30,6 +30,9 @@ namespace Game.Bosses
         public float MaxPosture => 120f;
         public string DisplayName => _girl != null ? _girl.displayName : "Rhea";
         public string CurrentHitId => _hitId;
+        public string LastBanter { get; private set; } = "";
+        public bool NameplateVisible { get; private set; }
+        bool _introSeen;
 
         enum State { Intro, Idle, Attack, Recovery, Broken, ForcedBroken, Deathblow, Transition, Shutdown }
         enum Move { None, JabHook, Grab, Uppercut, Slam, Ram, Flurry, Vent }
@@ -80,6 +83,7 @@ namespace Game.Bosses
 
         public void RetryEncounter()
         {
+            _introSeen = true;
             transform.position = _arenaCenter + new Vector3(0f, 0.9f, 2f);
             ResetEncounter();
         }
@@ -93,6 +97,8 @@ namespace Game.Bosses
             _armorTimer = 0f;
             _state = State.Intro;
             _timer = 0f;
+            NameplateVisible = _introSeen;
+            LastBanter = _introSeen ? "" : (_girl != null ? _girl.bossIntro : "");
             _move = Move.None;
             _hitId = null;
             CurrentTelegraph = TelegraphKind.None;
@@ -144,8 +150,13 @@ namespace Game.Bosses
             switch (_state)
             {
                 case State.Intro:
-                    if (_timer >= 2.67f)
+                    NameplateVisible = _introSeen || _timer >= 3f;
+                    if (_timer >= (_introSeen ? 3f : 6f))
+                    {
+                        _introSeen = true;
+                        NameplateVisible = false;
                         EnterIdle();
+                    }
                     break;
                 case State.Idle:
                     FacePlayer();
@@ -180,7 +191,7 @@ namespace Game.Bosses
                     }
                     break;
                 case State.Transition:
-                    if (_timer >= 1.2f)
+                    if (_timer >= 2.10f)
                     {
                         _armorTimer = 1f;
                         EnterIdle();
@@ -542,6 +553,8 @@ namespace Game.Bosses
             LastDeathblowWasFinal = _segment >= (_sector != null ? _sector.healthSegments : 2);
             _pendingShutdown = LastDeathblowWasFinal;
             _pendingTransition = !LastDeathblowWasFinal;
+            if (LastDeathblowWasFinal)
+                LastBanter = _girl != null ? _girl.defeat : "";
         }
 
         public void EndDeathblowLock()
@@ -559,6 +572,7 @@ namespace Game.Bosses
                 _posture = 0f;
                 _state = State.Transition;
                 _timer = 0f;
+                LastBanter = _girl != null ? _girl.phaseChange : "";
             }
         }
 

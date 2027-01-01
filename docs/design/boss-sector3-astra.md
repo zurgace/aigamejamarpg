@@ -1,5 +1,7 @@
 # Boss #3 — Sector 3 Conductor + Titan Build Spec (Astra)
 
+> **Updated for GDD v0.6.2 (Grok Bot, Jan 1, 2027):** scrap is XP, printer refinements are free, and both MVP and Target include Sector 2 and the acrobatics pack.
+
 > **Engine:** Unity URP. **Source:** GDD v0.5.8 (updated from v0.5.5 in the v0.5.8 pass), especially §4, §5, §6, §7, §8.3, §8.6 and §13. If this spec and GDD v0.5.5 disagree, the GDD wins.
 > **Values:** Unmarked numbers come from GDD v0.5.5. Values marked **proposed** are new implementation defaults. Whole tables or bullets marked **proposed** contain proposed values except where a value is identified as GDD. Energy-ring values are reused exactly from GDD §8.6, where that section marks them proposed.
 > **Scope:** One shared Conductor moveset plus the shared Titan growth module. **Astra is the default Sector 3 boss** (GDD v0.6.1; §12). Vela replaces her if Astra is picked and is covered in §1.2. Iris has moved to Sector 2 and has no Titan phase. Sector 3 is in both the target build and MVP (GDD §7.2, §12). Pacing budget: 6.5 min for the Sector 3 boss, including learning and retries (GDD §11).
@@ -415,7 +417,7 @@ Growth transitions use **4 bars instead of Boss #1's 2**, because the deathblow 
 3. **v0.6.0:** at **2.10 s** from the final deathblow start, after the shrink ends at **0.90 + 1.2 s**, play the **2.5 s** gear-tear beat in GDD §2.2. The same applies to Vela. It replaces the previous defeat beat and returns to the gameplay camera during its final 0.5 s. She ends in her full-coverage plug suit with her signature gear removed (GDD §2.3). During it, play `defeat`: **"She told us exactly when you'd arrive..."** (at 1.80 s into the gear-tear beat).
 4. **v0.6.0:** award the following rewards once through the GDD §2.2 gear-tear timeline (0.90 s tear, 1.30 s acquisition), without spawning a second collectable. The previous fallback spawn point was 1.5 m in front of her, clamped inside the arena:
    - **v0.6.1:** refit the defeated girl's gear onto the hero immediately → Astra **Pocket Astrolabe** or Vela **Field Prism**. No printing cost. Label: **"Salvaged from {girl}"**.
-   - **120 scrap**.
+   - **120 XP/scrap**.
 5. Auto-collect rewards when the defeat sequence ends (**proposed**, as Boss #1).
 6. Open the exit arch and create the post-boss checkpoint. The exit leads across a short bridge to the post-boss printer, then the 8 m × 8 m drop shaft to the Bottom (GDD §6.2). Show the operator comm "That's the last sector. You'll find us at the bottom." and the chosen girl's foreshadowing message.
 

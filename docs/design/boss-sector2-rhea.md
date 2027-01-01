@@ -1,9 +1,13 @@
-# Boss #2 — Sector 2 Foundry (Iris; Rhea and Noa replacements) Build Spec
+# Boss #2 — Sector 2 Foundry: Rhea and Noa, Slot 2 Substitutes for Iris — Build Spec
+
+> **Updated for GDD v0.6.2 (Grok Bot, Jan 1, 2027):** scrap is XP, printer refinements are free, and both MVP and Target include Sector 2 and the acrobatics pack.
 
 > **Engine:** Unity URP. **Source:** GDD v0.5.5, especially §4, §6, §7, §8.2, §8.6 and §13. If this spec and GDD v0.5.5 disagree, the GDD wins.
 > **Values:** Unmarked numbers come from GDD v0.5.5. Values marked **proposed** are new implementation defaults. Whole tables or bullets marked **proposed** contain proposed values except where a value is identified as GDD. Steam-vent values are reused exactly from GDD §8.6, where that section marks them proposed.
 > **Updated for GDD v0.5.9:** §13 defines Rhea's jazz timing. Fixed-second intro and transition timings are in §6.3 and §7.1.
-> **Scope (GDD v0.6.1):** **Iris is the default Sector 2 boss**. Rhea replaces Iris if the player picks Iris; Noa is the next reserve (§1.2). The rest of this document retains Rhea's detailed Brawler fight, whose timing is unchanged. Sector 2 is part of the target build; MVP skips it (GDD §7.2, §12). Pacing budget: 5.5 min for the Sector 2 boss, including learning and retries (GDD §11).
+> **Scope (GDD v0.6.2):** this document is the **slot 2 substitute build spec for Rhea and Noa**. **Iris is the default Sector 2 boss**. Rhea replaces Iris if the player picks Iris; Noa is the next reserve (§1.2). §1.2 retains only a short Iris summary; her dedicated spec, `boss-sector2-iris.md`, is the next document to write (GDD §15).
+> **Builds:** Sector 2 is in **both MVP and Target**; MVP uses the shortened route in `sector2-greybox-spec.md`. Boss pacing budget: **5.5 min Target / 4.0 min MVP (PROPOSED)**, including learning and retries (GDD §11). Where this document's arena description differs from `sector2-greybox-spec.md` §5, use that greybox layout.
+> **XP/scrap:** scrap is XP (**1 XP/scrap = 1 XP**). `OnScrapIntake` credits the slot 2 boss reward of **100 XP/scrap**. Printer refinements are free.
 
 ## 1. Modular framework
 
@@ -54,16 +58,16 @@ Peter decided on fixed boss slots with replacement. Default run: **Lian → Iris
 
 The acrobatics pack is **wall run, wall jump, cliff dive and mid-air self-catch**. It always comes from slot 2. Rhea and Noa remain together as Sector 2 reserves; Noa appears in Option A or through the debug override under the normal one-pick rule.
 
-#### Iris — default Sector 2 fight (PROPOSED)
+#### Iris — default Sector 2 fight, interim summary only (PROPOSED)
 
 - **Presentation:** adult airborne acrobat; sky blue and silver (**PROPOSED** sky blue `#6FB7E8`, silver `#C8CDD4`); twin hovering rings and back thruster fins. Gear label: **"Salvaged from Iris"**.
-- **Stats:** Sector 2 slot stats, **2 × 360 HP**, posture **120**, scrap **100**. **No Titan phase.**
+- **Stats:** Sector 2 slot stats, **2 × 360 HP**, posture **120**, **100 XP/scrap**. **No Titan phase.** PROPOSED MVP health for every slot 2 boss: **2 × 280 HP**.
 - **Phase 1:** white boomerang ring throws, both passes parryable; red thruster dive kick with a 3 m landing circle.
 - **Phase 2:** add the red ring trap (2.5 m radius, closes after 1.2 s) and a white capoeira-inspired spinning kick launched from a perimeter wall. Iris lands within melee reach after aerial attacks.
 - **Banter:** intro "{chosen} sends her love. Just kidding. I do!"; phase change "New trick! Watch closely."; defeat "Okay, okay! {chosen} said you'd be fun."
 - **Defeat:** gear-tear starts at **0.90 s** after the final deathblow begins, with no Titan shrink (GDD §2.2).
 - **Arena (PROPOSED):** keep the 28 m Foundry floor and open central 16 m. Add four **8 m × 6 m** marked perimeter wall panels and two **4 × 4 m**, **1 m** high side platforms with ramps. Iris demonstrates leaps from these walls; the player unlocks wall movement only after defeating her. Keep vents, entrance and exit clear. Rhea and Noa use the same arena.
-- **Route before the arena (PROPOSED):** Sector 2 requires double jump for at least one **12 m level gap** and offers an optional **5 m** high cache platform. It must not require wall run, wall jump or cliff dive.
+- **Route before the arena (PROPOSED):** see `sector2-greybox-spec.md`. Sector 2 requires double jump for at least one **12 m level gap** and offers an optional **5 m** high cache platform. It must not require wall run, wall jump or cliff dive.
 - Load the saved lineup; there is no seed display. Eight picks give eight lineups for QA.
 
 ### 1.3 Archetype reuse: Noa (optional override)
@@ -88,10 +92,10 @@ Noa (G4) can reuse this entire Brawler fight with cosmetic overrides only. She i
 | Stat | Value |
 |---|---|
 | Health segments | **2** |
-| HP per segment | **360** (Phase 1 and Phase 2). Nominal total 720; a deathblow removes whatever remains in the current segment |
+| HP per segment | **360** in Target (Phase 1 and Phase 2), nominal total 720. **PROPOSED MVP: 280**, nominal total 560; a deathblow removes whatever remains in the current segment |
 | Posture max | **120** in both phases; fills toward a break |
 | Posture regen | **6/s**, starting after **3.0 s (180f)** without gaining posture |
-| Low-HP regen | **3/s** (×0.5) while current segment HP is **below 30%**, i.e. below 108 HP. At exactly 108 HP, still 6/s |
+| Low-HP regen | **3/s** (×0.5) while current segment HP is **below 30%**, i.e. below 108 HP in Target or **84 HP in MVP**. At exactly that threshold, still 6/s |
 | Regen paused | For 3.0 s after any posture gain; never regenerates while Broken or ForcedBroken. **Proposed:** also paused during Deathblow, PhaseTransition, Intro and after player death |
 | Overdrive | All of Phase 2: the boss takes **+20% posture damage** (×1.2). **Proposed:** applies to player attacks, parries and blocked player hits; does not change damage or posture given to the player. Move damage remains as listed |
 | Posture break | 2.5 s (150f); timeout resets posture to 0 and grants 1.0 s (60f) armor |
@@ -441,7 +445,7 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
 3. Play `defeat`: **"Fine. Take the scrap. Ask her what she promised us."**
 4. **v0.6.0:** award the following rewards once through the GDD §2.2 gear-tear timeline (0.90 s tear, 1.30 s acquisition), without spawning a second collectable. The previous fallback spawn point was 1.5 m in front of her, clamped inside the arena:
    - **v0.6.1:** refit the defeated girl's gear onto the hero immediately → **acrobatics pack** + Iris **Wheelstep Rhythm**, Rhea **Foundry Piston**, or Noa **Catchline Draw**. No printing cost. Label: **"Salvaged from {girl}"**.
-   - **100 scrap**.
+   - **100 XP/scrap**.
 5. **Proposed collection:** auto-collect rewards when the defeat sequence ends, so the player cannot leave without them. Write `claimed_gear` and scrap to run state idempotently.
 6. Open the exit to the post-boss printer and create the post-boss checkpoint. Restore time scale and gameplay camera. Then show the shared operator comm and the chosen girl's foreshadowing message (GDD §6.3). After the printer, the hero takes the downward transfer lift to the **Crown Anchor** at the top of the inverted Crown Spire.
 
@@ -450,18 +454,18 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
 ### 7.4 Player death and retry
 
 - Respawn at the **boss gate checkpoint**. Keep scrap.
-- Reset the boss completely: both segments 360 HP, posture 0, Phase 1, Rhea again, no rewards. Both steam vents are disabled and dark. **Proposed:** clear all AI counters, cooldowns, held grabs, telegraphs and time effects. Restore her normal fight outfit and signature gear.
+- Reset the boss completely: both segments **360 HP in Target / 280 HP in MVP (PROPOSED)**, posture 0, Phase 1, the same resolved slot 2 girl, no rewards. Both steam vents are disabled and dark. **Proposed:** clear all AI counters, cooldowns, held grabs, telegraphs and time effects. Restore her normal fight outfit and signature gear.
 
 ## 8. Arena requirements (**proposed**)
 
 | Item | Requirement |
 |---|---|
-| Layout | Open circular platform, **28 m diameter** (14 m radius, GDD), built on the **2 m module**, flat floor. Keep the whole floor free of obstacles. Origin at arena center; +Z toward the exit at 0°, +X to the right when facing the exit |
+| Layout | Open circular platform, **28 m diameter** (14 m radius, GDD), built on the **2 m module**, flat floor. Keep the central **16 m** free of obstacles; place the four perimeter wall panels and two low platforms as in `sector2-greybox-spec.md` §5. Origin at arena center; +Z toward the exit at 0°, +X to the right when facing the exit |
 | Entries | Entry at **180°**, (0, 0, −14), from the Foundry Stacks boss gate; exit at **0°**, (0, 0, 14), opening after defeat (GDD §8.2, proposed there). Doorways 6 m wide. Player start **(0, 0, −6)**; boss start **(0, 0, 2)**, 8 m apart. Boss retries start at the **boss gate checkpoint** outside the entry |
 | Edges | Physical gold and charcoal curb plus invisible collision wall, 4 m high. No pit falls during this fight |
 | Hazards | **Steam vents in Phase 2 only** (§8.1). No molten pits, other damaging floor or adds. Background furnaces stay outside the walkable area |
-| Cover | **None.** Perimeter decoration must not hide telegraphs |
-| Wall-run | Not required. If the perimeter allows wall-running, keep the floor fully reachable |
+| Cover | **None** beyond the two low side platforms. Platforms and perimeter decoration must not hide telegraphs |
+| Wall-run | Iris demonstrates wall movement during the fight. The player unlocks wall run and wall jump after defeating the slot 2 boss and can then practice on the perimeter walls |
 | Traversal | Enough open space for several 5 m player dashes and a 10 m boss charge |
 | Lighting | Warm, even light on a neutral floor so white and red telegraphs are readable. Avoid strong emissive red or orange floor decoration |
 | Camera | Third-person orbit, **4.5 m** behind, with collision pull-in; lock-on releases only beyond **30 m** (`lockOnReleaseDistance`, GDD v0.5.6; larger than the 28 m arena). Base FOV 70. Use a shared Cinemachine Target Group during deathblows |
@@ -485,7 +489,7 @@ Values in this table are reused exactly from GDD §8.6.
 
 - Without interruption, first warning is at 3.0 s, first steam at 4.2–5.2 s, idle at 5.2–8.2 s, and the next warning at 8.2 s after Phase 2 starts.
 - The vents cannot be parried or guarded; leave the area or use dash i-frames. Jumping alone does not clear their 3 m height.
-- Vents never start a warning while the Brawler is telegraphing or performing a red attack; delay the warning until that attack ends. **Proposed:** "performing" includes the red move's recovery and the toss; the delayed warning starts on the first tick after that move ends or is interrupted, and the rest of the cycle shifts with it.
+- Vents never start a warning while any slot 2 boss, including Iris, Rhea or Noa, is telegraphing or performing a red attack; delay the warning until that attack ends. **Proposed:** "performing" includes the red move's recovery and the toss; the delayed warning starts on the first tick after that move ends or is interrupted, and the rest of the cycle shifts with it.
 - If the Brawler breaks or enters a transition, cancel any warning or active burst immediately and turn the vents safe. Keep them safe for the duration of the break or transition. After a normal break, restart their cycle with **3.0 s idle**. Disable them on the final deathblow and reset them on retry.
 - **Proposed additional states:** a 3-perfect stagger does not cancel the vents, because GDD §8.6 names only breaks and transitions. If the player dies, disable the vents immediately. Vent timers use scaled gameplay time and pause during pause and hit-stop.
 - **Proposed:** damage occurs on the first active tick when the player is inside, or on entering during the active period. If the player avoids it with i-frames during one tick and is still inside without i-frames later in the same active period, the vent deals its one hit then.

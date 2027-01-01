@@ -1,8 +1,10 @@
 # Sector 3 Greybox Layout Spec — Inverted Crown Spire Descent to the Titan Arena
 
+> **Updated for GDD v0.6.2 (Grok Bot, Jan 1, 2027):** scrap is XP, printer refinements are free, and both MVP and Target include Sector 2 and the acrobatics pack.
+
 *Unity URP · Sources: GDD v0.5.8 (`GDD.md`, source of truth), `boss-sector3-astra.md`, `sector1-greybox-spec.md` (template and reused K1/K2 printer checkpoint), `player-controller-tuning.md`, and the World Artist's Sector 3 blockout (`concept-art/world/2027-01-01/sector3/blockout/LEGEND.md`, `make_sector3_blockout.py`). Level geometry not fixed by these sources is **PROPOSED**. All characters are clearly adult and the content is livestream-safe.*
 
-**Summary:** Sector 3 is the **inverted Crown Spire**, a descent. From the Crown Anchor the hero rides a **12 m** transfer lift down, then spirals down **three tiers of 100 m and 16 m each (300 m, 48 m down)** to the tip at **Y = −48**. The tip holds the MVP squad S4, the pre-boss printer, the **48 m Titan arena** (lock-on 52 m, no hazards) and the exit to the post-boss printer and drop shaft. The drop shaft falls **32 m** to the Bottom's final approach. First-run target **5.5 min** before the boss: 2.5 min traversal + 3 min squads (GDD §11, segments 11–12). **Boss retries start at CP2, the boss-gate checkpoint**, in the last 4 m of K2.
+**Summary:** Sector 3 is the **inverted Crown Spire**, a descent. From the Crown Anchor the hero rides a **12 m** transfer lift down, then spirals down **three tiers of 100 m and 16 m each (300 m, 48 m down)** to the tip at **Y = −48**. The tip holds the former S4 deck, now an open passage, the pre-boss printer, the **48 m Titan arena** (lock-on 52 m, no hazards) and the exit to the post-boss printer and drop shaft. The drop shaft falls **32 m** to the Bottom's final approach. First-run target **5.5 min** before the boss: 2.5 min traversal + 3 min squads (GDD §11, segments 11–12). **Boss retries start at CP2, the boss-gate checkpoint**, in the last 4 m of K2.
 
 ## 1. Coordinates and measurement
 
@@ -15,7 +17,7 @@
 
 ## 2. Shared movement assumptions and derived gaps
 
-Baseline: run 8.0 m/s, jump height 2.2 m, apex 0.38 s, downward gravity 45 m/s², one air dash of 5.0 m (GDD §5, controller tuning). **v0.6.1:** §15 adds traversal gates. Target requires double jump and the slot-2 acrobatics pack. MVP requires double jump and keeps a bypass for acrobatics because MVP skips Sector 2. No grind rail is required.
+Baseline: run 8.0 m/s, jump height 2.2 m, apex 0.38 s, downward gravity 45 m/s², one air dash of 5.0 m (GDD §5, controller tuning). **v0.6.1:** §15 adds traversal gates. **Both MVP and Target** require double jump and the slot-2 acrobatics pack. No grind rail is required.
 
 Downward-landing reach: `J = 8 × (0.38 + √(2 × (2.2 − ΔY) / 45))`; `A = J + 5`.
 
@@ -38,7 +40,7 @@ Every gap is straight and 4 m wide, with at least 6 m of flat deck before and af
 | Per-tier descent | One 8 m CR2 lift, two 2 m ramps (8 m long, 14.0°), one 4 m and one 8 m downward jump | **Adopted.** Replaces the earlier art-note idea of two lifts and a wall-run per tier |
 | Energy rings | R1 tier 1, route 18–30, Y = −8; R2 tier 3, route 214–226, Y = −40; outer bypass | **Adopted** (§6) |
 | Squad decks | S1 18 × 18, S2 20 × 20, S3 22 × 22, S4 20 × 20 at the tip | **Adopted** |
-| MVP squad mixes | S1 3 Strikers; S2 2 Strikers + 1 Gunner; S3 2 Gunners + 2 Strikers; S4 2 Strikers + 2 Gunners | **Adopted** (§5) |
+| MVP squad mixes | S1 3 Strikers + 1 Gunner; S2 3 Strikers + 3 Gunners; S3 4 Strikers + 1 Gunner | **PROPOSED v0.6.2** (§5) |
 | Checkpoints C1–C3 | End of each tier | **Adopted** (§7) |
 | Printer checkpoint | K1 14 × 16, K2 6 × 10 | **Adopted**, with K1 entry 4 m wide and 2 m printer interaction radius (GDD v0.5.7) |
 | Vestibule | Last 4 m of K2 = F9 vestibule | **Adopted** (§8) |
@@ -46,8 +48,8 @@ Every gap is straight and 4 m wide, with at least 6 m of flat deck before and af
 | Exit side | 90° (+X), CR10 6 × 6 m arch | **Adopted** |
 | Post-boss printer | K1 without K2 | **Adopted** |
 | Drop to the Bottom | Depth not defined | **Defined here: 32 m (PROPOSED)** (§9) |
-| S4 in Target | Remove or bypass | **Corrected:** keep S4 in both builds, disabled in Target (**PROPOSED**), so the route geometry is identical |
-| Boss asset | Scrap 90, posture 100/100/100 at the time of the plan | **Corrected:** `Sector3.asset` on `claude-mode` now has scrap **120** and posture **100 / 140 / 160** |
+| S4 deck | Remove or bypass | **v0.6.2:** keep the deck in both builds as open passage; disable S4 enemies and barriers in both (**PROPOSED**), so the route geometry is identical |
+| Boss asset | Scrap 90, posture 100/100/100 at the time of the plan | **Corrected:** `Sector3.asset` on `claude-mode` now has **120 XP/scrap** and posture **100 / 140 / 160** |
 
 ## 4. Route layout
 
@@ -55,7 +57,7 @@ Every gap is straight and 4 m wide, with at least 6 m of flat deck before and af
 
 | Element | Size (m) | Y | Notes |
 |---|---|---|---|
-| Transfer lift | 6 × 6 platform | +12 → 0 | **12 m** drop (**PROPOSED**, adopted). Arrives from the previous sector's post-boss printer (Sector 1 in MVP, Sector 2 in Target). Speed **4 m/s (PROPOSED)**, so 3.0 s |
+| Transfer lift | 6 × 6 platform | +12 → 0 | **12 m** drop (**PROPOSED**, adopted). Arrives from the previous sector's post-boss printer (Sector 2 Foundry in both MVP and Target, after its acrobatics exit route). Speed **4 m/s (PROPOSED)**, so 3.0 s |
 | Crown Anchor deck | 12 × 12 | 0 | Exit through the **6 × 6 m** gate (GDD §6.2) |
 | Connector | 4 × 12 | 0 | From the spire axis out to route 0 |
 | CP0 | — | 0 | Sector-start checkpoint at the start of the spiral, route 0 + 2 m (**PROPOSED**) |
@@ -113,7 +115,7 @@ Route elements, adopted from World's table. Coordinates are rounded to 0.01 m.
 
 | Element | Route (m) | Width × length (m) | Y | Start centre (X, Y, Z) | Heading (°) |
 |---|---|---|---|---|---:|
-| **S4 squad** (MVP extra squad) | 300–320 | 20 × 20 | −48 | (23.81, −48, 3.00) | 0.0 |
+| **Former S4 deck** (open passage) | 300–320 | 20 × 20 | −48 | (23.81, −48, 3.00) | 0.0 |
 | Link | 320–324 | 4 × 4 | −48 | (23.81, −48, 23.00) | 0.0 |
 | K1 pre-boss printer room | 324–340 | 14 × 16 | −48 | (23.81, −48, 27.00) | 0.0 |
 | K2 approach corridor (last 4 m = vestibule) | 340–350 | 6 × 10 | −48 | (23.81, −48, 43.00) | 0.0 |
@@ -123,7 +125,7 @@ Route elements, adopted from World's table. Coordinates are rounded to 0.01 m.
 | Link | 422–426 | 4 × 4 | −48 | (71.81, −48, 77.00) | 90.0 |
 | Drop shaft | 426–434 | 8 × 8 | −48 | (75.81, −48, 77.00) | 90.0 |
 
-- **Target build:** S4's enemies and barriers are disabled and its deck stays open passage (**PROPOSED**). The geometry does not change between builds.
+- **Both builds:** S4's enemies and barriers are disabled and its deck stays open passage (**PROPOSED**). The geometry does not change between builds.
 - K1 local coordinates (origin at the centre of the K1 entrance): CP1 trigger at local Z = 2, respawn (0, 0, 4), printer (−4, 0, 8) facing +X, **4 m** wide entry, **2 m** printer interaction radius around (−1, 0, 8), ceiling 8 m. Sector position = local + (23.81, −48, 27).
 - K1 has **no scrap cache**; only the home-base printer room has one (GDD §10.1).
 
@@ -131,17 +133,17 @@ Route elements, adopted from World's table. Coordinates are rounded to 0.01 m.
 
 Squad rules follow Sector 1: trigger 2 m inside the entrance, barriers close, **0.8 s** spawn warning (PROPOSED), at most **2 robots attack at once**, clear all robots to reopen. Cleared squads stay cleared; scrap is never dropped twice.
 
-| Squad | Deck | Target composition (GDD §9.2) | Target scrap | MVP composition (adopted from World) | MVP scrap |
+| Squad | Deck | Target composition | Target XP/scrap drops | MVP composition (PROPOSED) | MVP XP/scrap drops |
 |---|---|---|---:|---|---:|
-| **S1** tier 1, Y = −14 | 18 × 18 | 1× Bulwark + 2× Lancer | 15 + 10 + 10 = **35** | **3× Striker** | 24 |
-| **S2** tier 2, Y = −30 | 20 × 20 | 1× Captain + 3× Striker | 30 + 24 = **54** | **2× Striker + 1× Gunner** | 16 + 10 = 26 |
-| **S3** tier 3, Y = −46 | 22 × 22 | 2× Gunner + 1× Bulwark + 1× Striker | 20 + 15 + 8 = **43** | **2× Gunner + 2× Striker** | 20 + 16 = 36 |
-| **S4** tip, Y = −48 | 20 × 20 | Disabled (open passage) | 0 | **2× Striker + 2× Gunner** | 16 + 20 = 36 |
-| **Squad total** | | | **132** | | **122** |
+| **S1** tier 1, Y = −14 | 18 × 18 | 1× Bulwark + 2× Lancer | 15 + 10 + 10 = **35** | **3× Striker + 1× Gunner** | 24 + 10 = **34** |
+| **S2** tier 2, Y = −30 | 20 × 20 | 1× Captain + 3× Striker | 30 + 24 = **54** | **3× Striker + 3× Gunner** | 24 + 30 = **54** |
+| **S3** tier 3, Y = −46 | 22 × 22 | 2× Gunner + 1× Bulwark + 1× Striker | 20 + 15 + 8 = **43** | **4× Striker + 1× Gunner** | 32 + 10 = **42** |
+| **S4** tip, Y = −48 | 20 × 20 | Disabled (open passage) | 0 | Disabled (open passage) | 0 |
+| **Squad drops** | | | **132** | | **130** |
 
 - MVP uses only **R-1 Striker** (visor teal-cyan `#1FC79A`) and **R-3 Gunner** (visor cyan-blue `#25AEF5`), because MVP has only those two robot types (GDD §12).
 - **Target keeps the Lancer** (R-2, visor gold `#E8C35A`), the Bulwark and the Captain, which are Target-tier robot types (GDD §12). No Sector 3 Lancer cloaks (**PROPOSED**); cloaking stays a Sector 1 S3 feature.
-- **Spawn points (PROPOSED)**, local to each deck with +Z toward the exit: reuse the Sector 1 layouts. S1 as Sector 1 S1: Strikers at (−4, +2), (0, +4), (4, +2) from the deck centre. S2 as Sector 1 S2, with the Gunner on a 6 × 4 m raised deck (+1 m). S3 MVP: Gunners on the two +1 m side pads, Strikers in the centre. S4 as Sector 1 S2 plus one Gunner.
+- **Spawn points (PROPOSED)**, local to each deck with +Z toward the exit: reuse the Sector 1 layouts. S1 as Sector 1 S1: Strikers at (−4, +2), (0, +4), (4, +2) from the deck centre. S2 as Sector 1 S2, with the Gunner on a 6 × 4 m raised deck (+1 m). For v0.6.2 MVP spawns, use coordinates relative to the deck centre: S1 Strikers (−4, +2), (0, +2), (+4, +2), Gunner (0, +6); S2 Strikers (−4, +2), (0, +2), (+4, +2), Gunners (−6, +8), (0, +8), (+6, +8); S3 Gunner (−6, +8), Strikers (−6, +2), (−2, +2), (+2, +2), (+6, +2). S4 has no spawns.
 - Cover: B5 barricades 4 × 1 × 2 m. Perimeter barriers 1 m tall with invisible collision to 4 m.
 
 ## 6. Energy rings (traversal only)
@@ -204,27 +206,27 @@ Arena-local coordinates; sector position = local + (23.81, −48, 77).
 
 **Drop to the Bottom (PROPOSED):** the 8 × 8 m shaft lip is at Y = −48. The hero drops **32 m** to the Bottom's final-approach floor at **Y = −80**. The drop is controlled: fade, braking field, no fall damage (GDD §6.2). 32 m is twice the 16 m tier drop and keeps the Bottom clearly below the tip. The Cradle Chamber is entered later from the final approach through its vestibule (Z −20 to −24, door at (0, −20)); its ceiling is 24 m at the centre and 16 m at the rim (GDD §8.4). The final approach layout is not part of this spec.
 
-## 10. Scrap
+## 10. XP/scrap
 
-The **120** in `Sector3.asset` is the **Sector 3 boss reward** (GDD §10.1), not the whole sector's scrap. Squad drops and caches are additional.
+**Decided:** 1 XP/scrap = 1 XP. The **120** in `Sector3.asset` is the **Sector 3 boss reward** and credits **120 XP** through `OnScrapIntake` (GDD §10.1), not the whole sector's XP/scrap. Squad drops, clear bonuses and caches are additional.
 
-| Source | Target | MVP |
+| Source XP/scrap | Target | MVP |
 |---|---:|---:|
-| S1 | 35 | 24 |
-| S2 | 54 | 26 |
-| S3 | 43 | 36 |
-| S4 | 0 (disabled) | 36 |
-| **Squad drops** | **132** | **122** |
+| S1: drops + clear bonus | 35 + 10 = **45** | 34 + 11 = **45** |
+| S2: drops + clear bonus | 54 + 10 = **64** | 54 + 10 = **64** |
+| S3: drops + clear bonus | 43 + 10 = **53** | 42 + 11 = **53** |
+| S4 | 0 (disabled) | 0 (disabled) |
+| **Squad total including clear bonuses** | **162** | **162** |
 | O3 tier 2 cache, optional (**PROPOSED**, 30) | 30 | 30 |
 | O4 tier 3 bypass cache, optional (**PROPOSED**, 35) | 35 | 35 |
-| **Before boss, main path** | **132** | **122** |
-| **Before boss, with both caches** | **197** | **187** |
-| **Sector 3 boss** | **120** | **120** |
-| **Sector 3 total, main path** | **252** | **242** |
-| **Sector 3 total, with caches** | **317** | **307** |
+| **Before boss, main path** | **162** | **162** |
+| **Before boss, with both caches** | **227** | **227** |
+| **Sector 3 boss (`Sector3.asset`)** | **120** | **120** |
+| **Sector 3 total, main path** | **282** | **282** |
+| **Sector 3 total, with caches** | **347** | **347** |
 
-- **Cache placement (PROPOSED):** O3 on a 4 × 4 m side ledge off the tier 2 lane at route 116–132, reached by a 4 m jump. O4 at the far end of the R2 bypass on tier 3, so taking the safe bypass rewards the player. Both persist once collected.
-- Boss scrap is granted once on defeat, with the Titan Core fragment.
+- **Cache placement (PROPOSED):** O3 on a 4 × 4 m side ledge off the tier 2 lane at route 116–132, reached by a 4 m jump; move its access as described in §15. O4 at the far end of the R2 energy-ring bypass on tier 3, so taking the safe bypass rewards the player. Both persist once collected.
+- Boss XP/scrap is granted once on defeat, with the Titan Core fragment.
 
 ## 11. Camera notes (PROPOSED)
 
@@ -246,7 +248,7 @@ Use the Sector 1 greybox palette (§10 there), plus World's Sector 3 material sw
 Sector3_CrownSpire
 ├── Environment (TransferLift, CrownAnchor, Tier1, Tier2, Tier3, Tip)
 ├── Traversal (Lifts_L1..L3, EnergyRings_R1_R2, Bypasses, DropShaft)
-├── Encounters (SquadTrigger_S1..S3, S4 [MVP enabled, Target disabled])
+├── Encounters (SquadTrigger_S1..S3, S4 [disabled in both builds])
 ├── Pickups (Cache_O3, Cache_O4)
 ├── Checkpoints (CP0, C1, C2, C3, CP1, CP2, CP3)
 ├── FallVolumes
@@ -264,11 +266,11 @@ Sector3_CrownSpire
 
 - [ ] All sizes, gaps and drops are on the 2 m module, except +1 m combat pads; lanes are 4 m wide.
 - [ ] Descend all three tiers in Target using double jump, wall run, wall jump and cliff dive with self-catch; verify that each gate blocks a player missing its required move.
-- [ ] Descend the MVP route with double jump and the acrobatics bypass.
+- [ ] Descend both the MVP and Target routes with double jump, wall run, wall jump, cliff dive and self-catch.
 - [ ] Each tier drops exactly 16 m; the tip is at Y = −48.
 - [ ] Cross R1 and R2 through the timed cycle and through the bypass.
 - [ ] No energy ring exists in the Titan arena.
-- [ ] Trigger each squad in MVP and Target mixes; check scrap totals in §10.
+- [ ] Trigger each squad in MVP and Target mixes; check XP/scrap totals in §10.
 - [ ] Die before the arena and respawn at the last of CP0, C1, C2, C3 or CP1.
 - [ ] Enter the arena and confirm every boss death respawns at **CP2** in the last 4 m of K2.
 - [ ] Lock-on holds anywhere in the 48 m arena.
@@ -289,12 +291,12 @@ These replacements preserve route endpoints, the **16 m** descent per tier and t
 
 - O3 is currently off the tier 2 lane at route 116–132. Move O3's access to C2 or to the landing at route **128–132**, retaining its original 4 m access jump, unless using it as S3-E.
 - Disable ledge grabbing on the faces of divider walls and gate side walls so the player cannot bypass a gate. Do not add intermediate platforms to Target gates.
-- **MVP:** enable restore geometry for S3-A and S3-C matching §§2–4: L1 remains a lift, and tier 3 retains its original 4 m and 8 m jumps. Keep S3-B because MVP still grants double jump after slot 1. The rest of the MVP route can retain its existing geometry.
+- **Both builds (v0.6.2):** use S3-A, S3-B and S3-C. **Remove the former MVP acrobatics bypass**; MVP receives the acrobatics pack from the slot 2 boss before entering Sector 3. The local bypasses around R1 and R2 energy rings remain.
 - Keep the existing post-boss **32 m** scripted drop shaft safe; it does not require self-catch.
-- **Scrap:** keep §10 amounts. Under GDD §10.5 Option 1, add **10 XP per cleared squad**: Target squads give **45 + 64 + 53 = 162 XP**; MVP squads give **34 + 36 + 46 + 46 = 162 XP**. The boss reward in `Sector3.asset` remains **120**. Under Option 2, these squad bonuses apply only to separate XP.
+- **XP/scrap:** §10 includes squad-clear bonuses. MVP and Target squads each give **45 + 64 + 53 = 162 XP/scrap**. The boss reward in `Sector3.asset` remains **120 XP/scrap**.
 
 ## 16. v0.6.1 optional wall-run cache (PROPOSED)
 
-Add optional **S3-F**, a **30 XP-scrap** gold cache on a **4 × 4 m** side platform off the **tier 3 C3 checkpoint (route 294–300, Y = −48)**. Separate it from C3 by a **16 m** level gap with a marked wall along the side, requiring wall run. Provide return wall segments for the trip back. Disable this branch in MVP, where acrobatics are not granted. Show its gold marker from C3. All optional side routes show the cache before entry and leave the main corridor unchanged (GDD §4.8).
+Add optional **S3-F**, a **30 XP-scrap** gold cache on a **4 × 4 m** side platform off the **tier 3 C3 checkpoint (route 294–300, Y = −48)**. Separate it from C3 by a **16 m** level gap with a marked wall along the side, requiring wall run. Provide return wall segments for the trip back. Enable this optional branch in Target; **PROPOSED:** keep it omitted from MVP to limit optional content. The required acrobatics gates are present in both builds. Show its gold marker from C3. All optional side routes show the cache before entry and leave the main corridor unchanged (GDD §4.8).
 
 *Written with Grok Bot, Jan 1, 2027.*

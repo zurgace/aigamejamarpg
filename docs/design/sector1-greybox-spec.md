@@ -1,5 +1,7 @@
 # Sector 1 Greybox Layout Spec — Skybridge Causeway to Boss Gate
 
+> **Updated for GDD v0.6.2 (Grok Bot, Jan 1, 2027):** scrap is XP, printer refinements are free, and both MVP and Target include Sector 2 and the acrobatics pack.
+
 *Unity URP · Sources: GDD v0.3 (`GDD.md`, source of truth), `overview-2027-01-01.md`, `player-controller-tuning.md`, and the World Artist's Sector 1 kit. Level geometry not specified by these sources is proposed. All characters are clearly adult and the content is livestream-safe.*
 
 **Summary:** **648 m** horizontal length from Sector 1 start to the boss gate, descending **26 m**. First-run target **5.0 min**: 2.5 min traversal + 2.5 min squad combat. The 24 m boss arena lies beyond the gate. **Boss retries start at the boss gate checkpoint, CP2**, directly outside the boss gate.
@@ -267,7 +269,7 @@ S3---+   [ceiling Y=-16 ========================================================
 | **O2: tunnel cache** | T7, right edge X = +4, Y = −26 | **4 m** jump → **O2a**, X 8 to 12, Z 586–590 (4 × 4 m) → **8 m** air-dash jump → **O2b**, X 20 to 24, Z 586–590 (4 × 4 m). Both Y = −26 | Same route back to T7 | **35**, at (22, −26, 588) |
 
 - O2 occupies a side alcove **X = 6 to 26, Z = 582–594**, with the same ceiling and coolant heights as the main tunnel.
-- Both detours are static. Mark their entrances with green edge strips and a visible gold cache. Each cache is inside the GDD's **25–40 scrap** range.
+- Both detours are static. Mark their entrances with green edge strips and a visible gold cache. Each cache is inside the GDD's **25–40 XP/scrap** range.
 
 ### 4.7 Beat 12 — Printer checkpoint and boss gate
 
@@ -298,13 +300,13 @@ Arena floors are at **Y = −10**. Arenas are centered on **X = 0**. Each trigge
 - All spawn positions are within the **25 m** lock-on range of their trigger.
 - **Persistence (proposed):** cleared squads stay cleared. If the player dies mid-fight, the uncleared squad resets; robots already killed in that squad do not drop scrap again.
 - **Two-squad variant:** disable S3's enemies and barriers, leaving its deck as open passage.
-- **MVP:** replace S3 with **2× Gunner + 1× Striker** (proposed substitution; MVP has only Strikers and Gunners). Add the GDD's extra MVP squad as **S4**: **2× Striker + 1× Gunner** (proposed), in a **20 × 20 m** arena inserted between T9 and K1 at **Z = 622–642, Y = −26**. Shift the printer room, corridor, boss gate and boss arena **+20 m** along Z when S4 is enabled. Use the same cover layout as S2, translated to S4. Allow **+1.5 min**.
+- **MVP:** replace S3 with **2× Gunner + 1× Striker** (proposed substitution; MVP has only Strikers and Gunners). **v0.6.2:** disable and omit the former extra MVP squad **S4**. Both builds use the same three squads and the same printer and boss-gate coordinates.
 
 ## 6. Scrap totals
 
 The GDD economy defines scrap from robots, optional caches and bosses. Main-path scrap therefore comes from squad drops; there are no extra loose pickups.
 
-| Source | Main path | Detours | Total |
+| Source | Main path XP/scrap | Detour XP/scrap | Total XP/scrap |
 |---|---:|---:|---:|
 | S1: 3 × Striker (8) | 24 | — | 24 |
 | S2: 2 × Striker (8) + 1 × Gunner (10) | 26 | — | 26 |
@@ -316,7 +318,7 @@ The GDD economy defines scrap from robots, optional caches and bosses. Main-path
 | **After boss** | **158** | **65** | **223** |
 
 - **Two-squad variant:** remove S3 → **50** main-path scrap before the boss, or **115** with both detours.
-- **MVP:** S3 substitution keeps 28 scrap; S4 adds **26** → **104** main-path scrap before the boss, or **169** with both detours.
+- **MVP:** S3 substitution gives the same **78 XP/scrap** from main-path robot drops before the boss, or **143** with both detours.
 - Tutorial scrap carried in from before Sector 1 is additional and not counted here.
 - Scrap persists through death. Collected caches stay collected. Robot refills remain the GDD's ~25% chance and are not counted as scrap.
 
@@ -357,12 +359,12 @@ The GDD economy defines scrap from robots, optional caches and bosses. Main-path
 4. D1 drop → T1–T9 tunnels → CP1 printer → CP2 boss gate checkpoint.
 
 **Optional**
-- O1 floating cache (**30 scrap**) and O2 tunnel cache (**35 scrap**).
+- O1 floating cache (**30 XP/scrap**) and O2 tunnel cache (**35 XP/scrap**).
 - Practice boarding a car in C2.
 - Using Lane 2 or Lane 3 cars during the highway crossing.
 - Using the printer before entering the boss gate.
 
-MVP-only S4 is required only in the MVP build.
+Both builds follow the same Sector 1 critical path; the former MVP-only S4 is removed.
 
 ## 10. Greybox colors and materials
 
@@ -413,7 +415,7 @@ Sector1_Skybridge
 │   ├── MovingPlatforms
 │   ├── WallRunSurfaces
 │   └── Traffic (CarLane_C2, CarLane_C3C4, CarLane_C5; one lane per child)
-├── Encounters (SquadTrigger_S1..S3, optional S4)
+├── Encounters (SquadTrigger_S1..S3)
 ├── Pickups
 ├── Checkpoints
 ├── FallVolumes
@@ -467,11 +469,11 @@ Store shared movement and level tuning in ScriptableObjects; keep collected pick
 - [ ] Test fall recovery in each section and death at CP0 and CP1.
 - [ ] Test boss gate entry and confirm every boss death respawns the player at **CP2, the boss gate checkpoint**.
 
-## 15. v0.6.1 progression and next sector
+## 15. Progression and next sector
 
-- Under recommended GDD §10.5 Option 1, keep all scrap amounts above and add **10 XP per cleared squad**. Sector 1 main path: S1 **34**, S2 **36**, S3 **38**, total **108**, plus boss **80**. Optional caches remain **65**. Under Option 2, keep the existing scrap totals as spendable scrap and award the same progression values as separate XP.
+- **Decided:** scrap is XP. Keep all amounts above as **XP/scrap** and add **10 XP/scrap per cleared squad**. Sector 1 main path in both builds: S1 **34**, S2 **36**, S3 **38**, total **108**, plus boss **80**. Optional caches remain **65**. `OnScrapIntake` feeds XP.
 - Defeating the Sector 1 boss grants **double jump + her signature ability**. Default Lian; Kaede replaces Lian if Lian is picked.
-- **World changes after Sector 1 (PROPOSED):** there is no separate Sector 2 greybox document. Build one **12 m level gap** with no runnable wall in Sector 2, and one optional **5 m** high cache platform. These require double jump. Do not require acrobatics before boss slot 2.
+- **World changes after Sector 1:** in both MVP and Target, the Sector 1 post-boss K1 leads to **Sector2_Foundry CP0**. Build that route from `sector2-greybox-spec.md`: **260 m Target / 230 m MVP**, with a **12 m** level double-jump gap and an optional **5 m** high cache platform.
 
 ## 16. v0.6.1 side routes and previews (PROPOSED)
 

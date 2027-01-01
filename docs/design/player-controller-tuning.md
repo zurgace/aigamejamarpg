@@ -1,5 +1,7 @@
 # Player controller tuning targets — Unity URP
 
+> **Updated for GDD v0.6.2 (Grok Bot, Jan 1, 2027):** scrap is XP, printer refinements are free, and both MVP and Target include Sector 2 and the acrobatics pack.
+
 > **Source of truth:** [GDD.md](../GDD.md) v0.6.1. Values marked **GDD** are reused exactly. Every value or behavior marked **proposed** is an addition for this spec. **Derived** values are calculated from those rules. Frames are conversions at 60 FPS (1 frame = 16.667 ms); store seconds and do not round stored values. Times are scaled gameplay time unless marked **real time**. Base character unless a row says otherwise.
 
 ## 1. Ground movement
@@ -45,7 +47,7 @@
 | Ceiling hit | Set positive vertical velocity to 0 | proposed |
 | Landing | No landing recovery lock; buffered jump or movement starts immediately | proposed |
 
-**v0.6.1:** start with single jump + air dash in every build. Whoever fills **boss slot 1** grants double jump, in both MVP and Target. Whoever fills **boss slot 2** grants wall run, wall jump, cliff dive and self-catch. Grind rails remain Target tier. See GDD §5.1.
+**v0.6.1:** start with single jump + air dash in every build. Whoever fills **boss slot 1** grants double jump, in both MVP and Target. Whoever fills **boss slot 2**, in both MVP and Target, grants wall run, wall jump, cliff dive and self-catch. Grind rails remain Target tier. See GDD §5.1.
 
 ## 3. Dash / dodge
 
@@ -311,8 +313,14 @@ Status below refers to **Unity commit 4f55c04**. New or changed values are **PRO
 
 - [ ] **Starter kit:** single jump, three-hit light string, one heavy, Reversed Tide quick draw, dodge dash with i-frames, and unchanged parry/guard. All other moves start locked.
 - [ ] **T0 tutorial lane:** teach single jump, jump + air dash, light and heavy attacks, quick draw, dodge and parry. Replace the former tutorial wall-run gap with the single-jump route in §6.2.2.
-- [ ] **Sector 1 mobs:** at least S1 and S2 (Strikers and Gunners), dropping scrap. Add a basic XP bar and levels 2–3 if time allows; otherwise keep only the starter kit in this first friends build.
+- [ ] **Sector 1 mobs:** at least S1 and S2 (Strikers and Gunners), dropping XP/scrap. Add a basic XP bar and levels 2–3 if time allows; otherwise keep only the starter kit in this first friends build.
 - [ ] **Boss #1:** Lian in the Skybridge arena, with the gear-tear on defeat. Show the double jump and her stolen ability if implemented; end on a short completion card that returns to the title.
+
+The first four items are the **minimum first friends playtest: introduce the starter kit, then play Sector 1 only**. Build and test those first. The following items are later checks for the full MVP, not prerequisites for that first playtest:
+
+- [ ] **Sector 2 transition and route:** Sector 1 post-boss K1 → Sector 2 CP0; two Striker/Gunner squads; 12 m double-jump gap and fall recovery; wall-run preview.
+- [ ] **Boss #2:** Iris, plus Rhea when Iris is picked; free printer refinement and the Sector 2 exit teaching wall run, wall jump, cliff dive and self-catch.
+- [ ] **Sector 3 and ending:** connect to Sector 3, use the acrobatics gates in Sector 3, and reach the Heptarch Engine and ending. Record the full run time.
 
 ## 8. Camera
 
@@ -432,7 +440,7 @@ public class MovementTuning : ScriptableObject
     public float jumpReleaseVelocityMultiplier = 0.5f; // GDD
     public float coyoteTime = 0.12f;               // GDD
     public float jumpBuffer = 0.12f;               // GDD
-    public bool doubleJumpEnabled = true;          // disable for MVP
+    public bool doubleJumpEnabled = true;          // enabled in MVP and Target; gated by the slot unlock
     public float doubleJumpHeightFraction = 0.85f; // GDD
     public float airAcceleration = 24f;            // P
     public float airCounterAcceleration = 30f;     // P
@@ -450,7 +458,7 @@ public class MovementTuning : ScriptableObject
     public int twinThrustersAirDashCharges = 2;    // GDD
 
     [Header("Wall-run")]
-    public bool wallRunEnabled = true;             // disable for MVP
+    public bool wallRunEnabled = true;             // enabled in MVP and Target; gated by the slot unlock
     public float wallRunSpeed = 8.5f;              // GDD
     public float wallRunMaxDuration = 1.6f;        // GDD
     public float wallRunMinEntrySpeed = 4.5f;      // P
@@ -830,6 +838,6 @@ Traversal powers come only from boss steals and are **permanently available in p
 | After boss 1, Sector 2 | Add double jump | At least one **12 m level gap**, beyond jump + air dash (**10.54 m**) and within jump + double jump + air dash (**13.92 m**), with no wall | A **5 m** raised cache platform, beyond jump + ledge grab (**4.2 m**) and within jump + double jump + ledge grab (**5.8 m**) |
 | After boss 2, Sector 3 and final approach | Add wall run, wall jump, cliff dive and self-catch | A **20 m** wall-run gap, a wall-jump crossing, and an **8 m** cliff dive + self-catch | Raised or side caches using wall run or a second dive |
 
-Calculate reach without Twin Thrusters. Kaede's blink requires a target and cannot cross traversal gates. Before boss 2, keep drops safe. The MVP skips Sector 2 and keeps its existing Sector 3 bypass route without acrobatics; double-jump gating still applies to MVP Sector 3.
+Calculate reach without Twin Thrusters. Kaede's blink requires a target and cannot cross traversal gates. Before boss 2, keep drops safe. **Both MVP and Target include Sector 2** (`sector2-greybox-spec.md`). The post-boss Sector 2 exit teaches the acrobatics pack; Sector 3 requires double jump and acrobatics in both builds.
 
 *Written with Grok Bot, Jan 1, 2027.*

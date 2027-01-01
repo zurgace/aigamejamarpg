@@ -1,5 +1,7 @@
 # Boss #1 — Sector 1 Duelist Build Spec
 
+> **Updated for GDD v0.6.2 (Grok Bot, Jan 1, 2027):** scrap is XP, printer refinements are free, and both MVP and Target include Sector 2 and the acrobatics pack.
+
 > **GDD v0.6.1:** fixed boss order **Lian → Iris → Astra → Heptarch Engine**, with replacement chains in GDD §7.2. The hero starts with the minimal kit in GDD §4.7; dash strike, air attacks and other extra moves unlock through levels or boss steals (GDD §10.5). Robots still drop scrap.
 
 > **Engine:** Unity URP. **Source:** GDD v0.5, especially §4, §6, §7, §8.1 and §13. If this spec and GDD v0.5 disagree, the GDD wins.
@@ -338,7 +340,7 @@ Boss #1 music is **180 BPM, 4/4**: one beat = 1/3 s ≈ 0.333 s, and **one bar =
 3. Play `defeat`: **"Go on. But ask her how she knew you'd win."**
 4. **v0.6.0:** award the following rewards once through the GDD §2.2 gear-tear timeline (0.90 s tear, 1.30 s acquisition), without spawning a second collectable. The previous fallback spawn point was 1.5 m in front of her, clamped inside the arena:
    - **v0.6.1:** refit the defeated girl's gear onto the hero immediately → **double jump + her signature ability**: Lian **Command Sweep**, Kaede **Foldstep Draw**, or Mireille **Second Step**. No printing cost. Label: **"Salvaged from {girl}"**.
-   - **80 scrap**.
+   - **80 XP/scrap**.
 5. **Proposed collection:** auto-collect rewards when the defeat sequence ends, so the player cannot leave without them. Write `claimed_gear` and scrap to run state idempotently.
 6. Open the exit to the post-boss printer and create the post-boss checkpoint. Restore time scale and gameplay camera. Then show the shared operator comm and the chosen girl's foreshadowing message (GDD §6.3).
 

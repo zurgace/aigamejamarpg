@@ -1,5 +1,7 @@
 # Final Boss — Heptarch Engine Build Spec (Cradle Chamber)
 
+> **Updated for GDD v0.6.2 (Grok Bot, Jan 1, 2027):** scrap is XP, printer refinements are free, and both MVP and Target include Sector 2 and the acrobatics pack.
+
 > **Engine:** Unity URP. **Source:** GDD v0.5.7, especially §4, §6.2, §6.3, §7.2, §7.4, §8, §8.4, §9.1, §10.1, §11, §12, §13 and §14. If this spec and GDD v0.5.7 disagree, the GDD wins.
 > **Values:** Unmarked numbers come from GDD v0.5.7. Values marked **proposed** are new implementation defaults. Whole tables or bullets marked **proposed** contain proposed values except where a value is identified as GDD.
 > **Scope:** The shared final boss, fought in the Cradle Chamber at the Bottom. It is the same fight for every pick and lineup (GDD §7.4). This doc covers the **MVP simplified version** (GDD §12: "Simplified Heptarch Engine final boss, reusing the giant-punch sequence") and the **target version** ("Full Heptarch Engine"). Pacing budget: 6 min for the final boss and 2.5 min for the ending, including learning and retries (GDD §11).
@@ -11,12 +13,12 @@
 |---|---|---|
 | Final-slot stats and arena | `SectorData` for the final slot (**proposed** asset use) | 3 × 360 HP, posture 150, 40 m arena, `lockOnReleaseDistance` 44 m, core `deathblowAnchor` |
 | Engine moveset | `BossArchetypeData` (Heptarch) → `BossMoveData[]` | Attacks, timing, hitboxes, damage, AI, telegraph colors. Identical for every pick |
-| Operators | Saved `RunLineup.operatorIds` (GDD §7.2, §7.4) | 4 in the target build, 5 in MVP. Drive holograms, portraits, banter and (target) assist attacks |
+| Operators | Saved `RunLineup.operatorIds` (GDD §7.2, §7.4) | 4 in both MVP and Target. Drive holograms, portraits, banter and (target) assist attacks |
 | Chosen girl | Saved `RunLineup.pickedId` | Appears only in the ending, inside the cradle |
 
 - **Archetype (GDD §8.4):** a large four-armed war machine built by the rivals together, with a glowing core and operator comms. Proposed height about 12 m (GDD §8.4, proposed there), footprint about 8 m (World modeler notes).
 - **Design goal (GDD §8.4):** a remix of everything learned: strings to parry, red-glow charges to dodge, and one giant-punch callback using the same slow-mo sequence.
-- **Operators (GDD §6.2 beat 6, §7.2):** the unpicked rivals not assigned as sector bosses this run operate the engine under Option B as holograms on the plinths: **4 in the target build, 5 in the MVP**. They are never the chosen girl.
+- **Operators (GDD §6.2 beat 6, §7.2):** the unpicked rivals not assigned as sector bosses this run operate the engine under Option B as holograms on the plinths: **4 in both MVP and Target**. They are never the chosen girl.
 - **Death (GDD §4.3, §8):** the engine dies only to a deathblow on its final segment. HP 0 forces a posture break. Deathblow impact at **0.40 s** (`OnDeathblowImpact`); both sides stay locked until **0.90 s**.
 - **Content:** original design only, no real people or existing characters, quotes or catchphrases. Outfits are personality-based and Twitch-streamable. Midriff, shoulders, shorts and tasteful cleavage are fine; no nudity, no sheer or see-through clothing, and all characters are clearly adult (GDD §14). Damage is sparks, armor parts and dimming lights, with no gore. Livestream-safe throughout.
 
@@ -35,7 +37,7 @@ The MVP keeps the three segments, the deathblow-only kill, the arena and the gia
 | Music timing | Proposed 140 BPM values (§7.1); a plain timer is acceptable if the final track is not ready | Music-synced |
 | Ending | Shared reunion + mask-slip Timeline; the existing `Ending` text card is the fallback (§11) | Full Timeline with cameras |
 
-**MVP build order (proposed):** (1) engine greybox with posture, breaks and core-down deathblow; (2) Twin blade combo and Laser sweep; (3) Charge; (4) Core overdrive punch bound to the existing giant-punch controller; (5) phase transitions; (6) 5 static operator holograms and shared banter; (7) ending hand-off.
+**MVP build order (proposed):** (1) engine greybox with posture, breaks and core-down deathblow; (2) Twin blade combo and Laser sweep; (3) Charge; (4) Core overdrive punch bound to the existing giant-punch controller; (5) phase transitions; (6) 4 static operator holograms and shared banter; (7) ending hand-off.
 
 ### 1.2 Target version
 
@@ -55,7 +57,7 @@ Everything in MVP, plus Missile volley (parry to reflect, including into adds), 
 | Lock-on | `lockOnReleaseDistance` **44 m**, reacquisition **44 m** (**proposed**), measured horizontally to the engine root |
 | Movement (**proposed**) | Walk 3.5 m/s, turn 180°/s. Repositions rarely; reach comes from arm length |
 | Body collider (**proposed**) | 8 m diameter capsule matching the footprint |
-| Rewards | None listed: GDD §10.1 gives the final boss scrap "—" and §10.2 lists no final stolen ability. The fight hands off to the ending |
+| Rewards | None listed: GDD §10.1 gives the final boss XP/scrap "—" and §10.2 lists no final stolen ability. The fight hands off to the ending |
 
 Player (base): 100 HP, 100 posture. Player posture recovers at 15/s after 1.5 s without gaining posture. At 100, the player is staggered for 1.2 s (GDD §4.3).
 
@@ -211,7 +213,7 @@ See §7.1 for the music grid. Each transition lasts **4 bars (6.86 s at proposed
 
 ### 6.4 Operator holograms
 
-**Placement (GDD §8.4):** fill plinths 1 → 5 in roster order from `RunLineup.operatorIds`. Target: 4 operators light plinths 1–4 and plinth 5 stays dark. MVP: all 5 are lit. Holograms are 2 m diameter × 2 m tall, non-colliding, life-size.
+**Placement (GDD §8.4):** fill plinths 1 → 5 in roster order from `RunLineup.operatorIds`. MVP and Target: 4 operators light plinths 1–4 and plinth 5 stays dark. Holograms are 2 m diameter × 2 m tall, non-colliding, life-size.
 
 **MVP:** holograms play idle loops and flicker while speaking. They never attack. Portraits in a horizontal UI strip highlight the current speaker (GDD §7.4).
 
@@ -242,7 +244,7 @@ See §7.1 for the music grid. Each transition lasts **4 bars (6.86 s at proposed
 | `finalExtra` | If more beats are needed | Cycle back to operator 1 | Her `finalOperator` line |
 | `finalDefeat` | After the final deathblow | Silence, then chosen girl | "You did it..." |
 
-With 5 MVP operators the same rotation applies; operators 4 and 5 speak only if extra beats are needed. Missing personal lines fall back to "She's watching, you know." (GDD §7.4).
+With 4 operators, both builds use the same rotation; operator 4 speaks only if extra beats are needed. Missing personal lines fall back to "She's watching, you know." (GDD §7.4).
 
 | Girl | Archetype | `finalOperator` line (GDD §6.3) |
 |---|---|---|
@@ -421,7 +423,7 @@ One shared ending Timeline (GDD §7.4), binding the chosen girl's existing prefa
 - [ ] Twin blade combo: four white hits, hit 4 delayed; Laser sweep and Charge red with ≥ 1.0 s warning and floor decals.
 - [ ] Core overdrive punch reuses the giant-punch controller: 0.20× slow-mo, 0.60 s prompt, 0.90 s assist, 40 posture on success.
 - [ ] Plinths are standable and give no protection; holograms never collide.
-- [ ] MVP lights 5 plinths; target lights 4 and leaves plinth 5 dark.
+- [ ] MVP and Target light 4 plinths and leave plinth 5 dark.
 - [ ] Target: assists keyed by archetype, never overlapping red engine telegraphs; reflected assists never kill.
 - [ ] Banter speakers always come from `RunLineup.operatorIds`.
 - [ ] Lock-on holds anywhere in the 40 m chamber (44 m).
@@ -455,7 +457,7 @@ One shared ending Timeline (GDD §7.4), binding the chosen girl's existing prefa
 The **Heptarch Engine remains the final boss** for every pick. Its stats, moves and arena are unchanged. Miyako remains an optional ninth boss in optional stretch Sector 4.
 
 - **Default lineup:** Lian → Iris → Astra → Heptarch Engine. If the player picks one of these girls, the next girl in that slot replaces her (GDD §7.2).
-- **Operators, Option B:** the unpicked rivals who are not sector bosses: **4 in Target, 5 in MVP**. Build plinths from the saved list length.
+- **Operators, Option B:** the unpicked rivals who are not sector bosses: **4 in both MVP and Target**. Build plinths from the saved list length.
 - **Operators, Option A:** the first five defeated girls appear as holograms in their gear-stripped plug suits; the others appear in the portrait strip (**PROPOSED**).
 - **Ability balance (PROPOSED):** stolen abilities deal **60% HP damage and 50% posture damage** to the engine, capped at **90 HP per health segment**. See GDD §10.2.
 - The results screen shows the chosen girl and roster version instead of a lineup seed. The ending always uses the chosen girl.

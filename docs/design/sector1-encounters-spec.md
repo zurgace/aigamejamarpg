@@ -1,12 +1,14 @@
 # Sector 1 Enemy Encounter Spec — Robot-Girl Squads
 
+> **Updated for GDD v0.6.2 (Grok Bot, Jan 1, 2027):** scrap is XP, printer refinements are free, and both MVP and Target include Sector 2 and the acrobatics pack.
+
 > **GDD v0.6.1:** fixed boss order **Lian → Iris → Astra → Heptarch Engine**, with replacement chains in GDD §7.2. The hero starts with the minimal kit in GDD §4.7; dash strike, air attacks and other extra moves unlock through levels or boss steals (GDD §10.5). Robots still drop scrap.
 
 > **Engine:** Unity URP. **Sources:** GDD v0.5 (`docs/GDD.md`, source of truth), `sector1-greybox-spec.md`, `player-controller-tuning.md`, `boss1-duelist-spec.md` and the robot-girl placeholder files on `claude-mode`.
 > **Values:** Unmarked values come from those sources. **(proposed)** marks a new value or behavior. A table, subsection or bullet marked **proposed** applies that mark to everything in it except values identified as GDD or greybox. Posture results derived from GDD multipliers are shown in the proposed move tables.
 > **Content:** All three robot types are clearly adult, fully covered in opaque armor, and original. Defeats are stylized sparks, loose parts and shutdowns. No gore, no copyrighted characters, nothing from `zurgace/placeholder-mmo`.
 
-**Summary:** three fights, 9 robots, **45 + 50 + 55 = 150 s** of squad combat within Sector 1's 5.0 min. Main-path scrap before the boss is **78**; the optional caches add 30 and 35.
+**Summary:** three fights, 9 robots, **45 + 50 + 55 = 150 s** of squad combat within Sector 1's 5.0 min. Main-path XP/scrap from robot drops before the boss is **78**; the optional caches add 30 and 35 XP/scrap, and three squad clears add **30**.
 
 ## 1. Archetypes
 
@@ -32,7 +34,7 @@ This mapping keeps the GDD and greybox compositions. R-4 Bulwark, R-5 Drone and 
 
 ### 1.3 Stats
 
-| Type | HP | Posture | Approach speed **(proposed)** | Circle speed **(proposed)** | Aggro range **(proposed)** | Scrap |
+| Type | HP | Posture | Approach speed **(proposed)** | Circle speed **(proposed)** | Aggro range **(proposed)** | XP/scrap |
 |---|---:|---:|---:|---:|---:|---:|
 | R-1 Striker | 40 | 40 | 3.5 m/s | 2.0 m/s | 25 m | 8 |
 | R-3 Gunner | 30 | 30 | 3.8 m/s | 2.5 m/s | 25 m | 10 |
@@ -77,7 +79,7 @@ This mapping keeps the GDD and greybox compositions. R-4 Bulwark, R-5 Drone and 
 - **(proposed)** Aimed shot and twin shots: aim locks 12f before firing; the projectile does not home. Twin-shot firings are **36f (0.60 s)** apart. Both shots share one token.
 - Projectiles can be parried; a perfect parry reflects them at the shooter (GDD). A normal parry or guard destroys the projectile (controller spec).
 - **(proposed)** A reflected projectile travels at **18 m/s** toward its shooter, deals **2× its HP damage** to that Gunner, and deals no additional posture damage beyond the perfect-parry posture. If the shooter is already down, the reflected projectile disappears. Reflected projectiles can kill a Gunner at 0 HP.
-- **(proposed)** Twin shot is enabled in S3 and MVP S4 only. Carbine shove is used only when the player is within 2.0 m.
+- **(proposed)** Twin shot is enabled in S3 only. Carbine shove is used only when the player is within 2.0 m.
 
 The Gunner token is held from telegraph until its last projectile ends, so projectiles still count toward the two-attacker limit **(proposed)**.
 
@@ -190,7 +192,7 @@ The GDD Lancer does not cloak; this adds cloaking only to the second Lancer in S
 | 2 | Striker A down | Striker B: (−4, 10) | (−4, 360) | 8 |
 | 2 | Same | Striker C: (4, 10) | (4, 360) | 8 |
 
-- **Fight scrap: 24.** Cumulative: 24.
+- **Fight XP/scrap from robot drops: 24.** Cumulative: 24.
 - **(proposed)** Fallback points: (−4, 16), (4, 16), (0, 6). The last point, (0, 6), is clear of both cover blocks.
 - **(proposed)** Non-blocking hint on wave 1: "White attack: parry. Face the attacker." On first posture break: "Press Deathblow." Hide hints after the player succeeds once.
 
@@ -206,7 +208,7 @@ The GDD Lancer does not cloak; this adds cloaking only to the second Lancer in S
 | 2 | Striker A down | Striker B: (4, 8) | (4, 436) | 8 |
 | 2 | Same | Gunner A: (0, 16), Y −9 | (0, 444) | 10 |
 
-- **Fight scrap: 26.** Cumulative: 50.
+- **Fight XP/scrap from robot drops: 26.** Cumulative: 50.
 - **(proposed)** Striker A opens with Low sweep. Hint: "Red attack: dash sideways or jump. Cannot parry." If Striker A dies before showing a red attack, Striker B opens with Low sweep instead.
 - **(proposed)** Gunner A opens with Aimed shot. Hint: "White shot: parry. A perfect parry sends it back. Barricades block shots."
 - **(proposed)** Fallback points: (8, 14), (8, 10), (2, 4). Keep fallbacks clear of the side ramp.
@@ -223,25 +225,28 @@ The GDD Lancer does not cloak; this adds cloaking only to the second Lancer in S
 | 1 | Same | Striker A: (0, 16) | (0, 492) | 8 |
 | 2 | First wave-1 enemy down | Lancer B: (4, 12) | (4, 488) | 10 |
 
-- **Fight scrap: 28.** Cumulative: 78.
+- **Fight XP/scrap from robot drops: 28.** Cumulative: 78.
 - **(proposed)** Lancer A never cloaks and opens with Long thrust, followed by Lunging stab. Lancer B starts visible and cloaks after its first 3.0 s, following §2.3.
 - **(proposed)** Fallback points: (−8, 12), (8, 12), (0, 14).
 
-### 3.4 Scrap and persistence
+### 3.4 XP/scrap and persistence
 
-| Fight | Target main path | MVP main path |
+**Decided:** 1 XP/scrap = 1 XP. `OnScrapIntake` credits every collected unit to XP.
+
+| Fight | Target main path XP/scrap | MVP main path XP/scrap |
 |---|---:|---:|
 | S1 | 3 × 8 = **24** | **24** |
 | S2 | 8 + 8 + 10 = **26** | **26** |
 | S3 | 10 + 8 + 10 = **28** | Striker 8 + Gunner 10 + Gunner 10 = **28** |
-| S4 (MVP only) | — | 8 + 8 + 10 = **26** |
-| **Main path before boss** | **78** | **104** |
+| **Robot drops before boss** | **78** | **78** |
+| Squad-clear bonuses | 3 × 10 = **30** | **30** |
+| **Main path before boss, including clears** | **108** | **108** |
 | O1 floating cache | 30 | 30 |
 | O2 tunnel cache | 35 | 35 |
-| **With both caches** | **143** | **169** |
+| **With both caches and clear bonuses** | **173** | **173** |
 | Sector 1 boss, additional | 80 | 80 |
 
-- No clear bonuses, wave bonuses or loose scrap. Two-squad variant: disable S3 enemies and barriers, leaving **50** main-path scrap, or **115** with both caches.
+- No wave bonuses or loose scrap. Each cleared squad grants **10 XP/scrap**. Two-squad variant: disable S3 enemies and barriers, leaving **50** robot-drop XP/scrap plus **20** clear bonuses, or **135** with both caches; compensate as in GDD §10.5.
 - **(proposed)** Credit scrap automatically on each shutdown and show a small scrap VFX, so nothing is lost behind a closed gate.
 - Refills remain the GDD's ~25% chance of HP +30 or Focus +30. **(proposed)** Split successful refills 50/50 between HP and Focus.
 - Cleared squads stay cleared. Scrap is kept on death. If the player dies mid-fight, the uncleared squad resets and already killed robots do not drop scrap again (greybox).
@@ -259,7 +264,7 @@ The GDD Lancer does not cloak; this adds cloaking only to the second Lancer in S
 | Boss #1 | 1 boss | — | Faster combos and longer strings; the same white/red language |
 
 - S1–S3 damage stays below Boss #1's heaviest attacks: max squad hit **16 HP** versus the Duelist's **25 HP** Dash charge, and max red squad posture **24** versus **35**.
-- Between S3 and Boss #1, the tunnel is a combat-free break, followed by the printer. The player can spend the 78 main-path scrap there, plus any cache and tutorial scrap.
+- Between S3 and Boss #1, the tunnel is a combat-free break, followed by the printer. The player has already received the **108** main-path XP/scrap there, plus any cache and home-base XP/scrap, and can review stolen gear and levels at the printer.
 - The boss intro disables squad combat. Clear all squad tokens, projectiles and indicators when the last squad ends.
 - **Pacing risk (proposed tuning):** the GDD HP values are low. For example, Light 1 + Light 2 + Light 3 deal 34 HP and 28 posture, and a Heavy deals 30 posture. First-time players may clear these fights in well under 45–55 s. Keep GDD stats for the first playtest. If median fight times are under 30 s, test **1.5× HP and 1.25× posture** for Sector 1 robots (**proposed**: Striker 60 HP / 50 posture, Gunner 45 HP / 37.5 posture, Lancer 75 HP / 62.5 posture). Do not enable those multipliers by default.
 
@@ -267,18 +272,15 @@ The GDD Lancer does not cloak; this adds cloaking only to the second Lancer in S
 
 MVP has only Strikers and Gunners (GDD §12). Keep S1 and S2 as above, including the proposed Striker Low sweep so MVP still teaches red attacks. Aerial parry is disabled in MVP; all red attacks remain avoidable by dashing.
 
-| Fight | Composition by wave **(proposed waves)** | Spawns, local (x, z) → world (X, Z) | Target | Scrap |
+| Fight | Composition by wave **(proposed waves)** | Spawns, local (x, z) → world (X, Z) | Target | XP/scrap |
 |---|---|---|---:|---:|
 | S1 | Same as target | Same as target | 45 s | 24 |
 | S2 | Same as target | Same as target | 50 s | 26 |
 | S3 | Wave 1: Striker A + Gunner A, on arena trigger. Wave 2: Gunner B, when the first wave-1 enemy is down | Striker A (0, 16) → (0, 492); Gunner A (−4, 12) → (−4, 488); Gunner B (4, 12) → (4, 488) | 55 s | 8 + 10 + 10 = **28** |
-| S4 | Wave 1: Striker A, on arena trigger Z 624. Wave 2: Striker B + Gunner A, when Striker A is down | Striker A (−4, 8) → (−4, 630); Striker B (4, 8) → (4, 630); Gunner A (0, 16) → (0, 638) | **55 s combat (proposed)**, within greybox +1.5 min allowance | 8 + 8 + 10 = **26** |
 
-- S4 is the extra MVP squad: **20 × 20 m**, Z 622–642, Y −26, between T9 and K1. The greybox shifts the printer room, corridor, boss gate and boss arena by +20 m.
-- S4 copies S2 cover: world (−6, 628), (6, 628), (−6, 636); raised deck at (0, 638), Y −25. **(proposed)** Use S2's local fallback points.
-- **(proposed)** S4 is the MVP mixed test: 2 attackers, 30f gap, Twin shot enabled. S4 Striker A opens with Slash string rather than forcing a red attack. Flanking follows S3 rules.
+- **v0.6.2:** the former extra MVP squad **S4** is removed. Both builds keep the original printer and boss-gate coordinates.
 - **(proposed)** In MVP S3, Gunners may move up to the raised pads at local (−6, 18) and (6, 18) after spawning.
-- MVP combat target: 45 + 50 + 55 + 55 = **205 s**, compared with 150 s in the target build. The remaining 35 s of the greybox's 90 s allowance covers traversal and rest around the inserted arena **(proposed split)**.
+- MVP combat target: 45 + 50 + 55 = **150 s**, the same as the Target build.
 
 ## 5. Unity notes **(proposed)**
 
@@ -330,7 +332,7 @@ HP 0 and posture break override every active state. Regular robots do not use th
 
 ### 5.4 Spawn trigger prefabs
 
-- Extend the existing greybox **`SquadTrigger`** prefab (`SquadTrigger_S1..S3`, optional S4). Keep `squadId`, `composition`, `mvpComposition`, `spawnPoints`, `entryBarrier`, `exitBarrier`, `spawnDelay = 0.8`, `maxAttackers = 2`, `persistCleared = true`. Add `encounterData`, `squadDirector`, `fallbackSpawnPoints`, `arenaBounds`, `buildTier`.
+- Extend the existing greybox **`SquadTrigger`** prefab (`SquadTrigger_S1..S3`). Keep `squadId`, `composition`, `mvpComposition`, `spawnPoints`, `entryBarrier`, `exitBarrier`, `spawnDelay = 0.8`, `maxAttackers = 2`, `persistCleared = true`. Add `encounterData`, `squadDirector`, `fallbackSpawnPoints`, `arenaBounds`, `buildTier`.
 - BoxCollider trigger: full arena width, **2 m deep**, centered 2 m inside the entrance. Respond only to the player. Latch on first activation.
 - Child **`EnemySpawnPoint`** prefab: `spawnPointId`, `snapModule = 2`, `isRaisedPad`, `warningVfx`, fallback list. Editor validation snaps X/Z to 2 m and checks NavMesh, arena bounds and overlaps with cover.
 - Reactivate nothing after a cleared encounter. On player death, destroy active enemies and projectiles, clear tokens, reopen barriers and rebuild from saved slot state when the player returns. Save killed slot IDs and cleared encounter IDs in run state.
@@ -376,12 +378,12 @@ Subscribe and unsubscribe with the encounter lifetime. Emit each event once. Exi
 - [ ] Active attackers never exceed the per-wave cap or the hard limit of 2, including projectile flight and wave overlap.
 - [ ] All enemies spawn on valid NavMesh, clear of cover and the player; fallback points work when the player camps a spawn point.
 - [ ] Gates stay closed between waves and open after the final enemy dies.
-- [ ] Target scrap is exactly **24 / 26 / 28 = 78**; caches add **30 + 35**. MVP scrap is **24 / 26 / 28 / 26 = 104**.
+- [ ] In both Target and MVP, robot drops are exactly **24 / 26 / 28 = 78 XP/scrap**; squad clears add **30** and caches add **30 + 35**. Confirm that `OnScrapIntake` increases XP by these amounts.
 - [ ] Dying mid-fight preserves scrap and does not duplicate drops or reopen a cleared squad.
 - [ ] Robot HP 0 shuts it down immediately; robots recover after an unused 3.0 s posture break.
 - [ ] Record median fight times against **45 / 50 / 55 s** and total Sector 1 time against **5 min**. Apply the §4 tuning only if needed.
 - [ ] Testers carry the same white/red reading into Boss #1.
-- [ ] Run the MVP through S4 and confirm the shifted printer and boss gate work.
+- [ ] Run both MVP and Target through S1–S3 and confirm the same printer and boss-gate coordinates, then reach Sector 2 from the post-boss K1.
 - [ ] All characters and finishers remain clearly adult and livestream-safe.
 
 ## 7. Proposed changes to other documents

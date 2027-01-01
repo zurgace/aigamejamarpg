@@ -3288,3 +3288,8 @@ Placeholder faceless protagonist for the Asmongold AI Game Jam 2027 entry (Unity
   - Coordinator reference mapping (the coordinator reference mapping) summarizing public gamedev tip threads (`@cryptowluha`, `@gognaa`, `@boilerplatedev`); original implementations written from scratch with no copied assets or prompts.
 
 - **v2 note:** v2 was generated procedurally on the shared Linux box only, from the v1 scripts. No generative 3D tools, no external assets, no work on Peter's PCs. The Unity drop-in keeps the existing `.meta` GUIDs and URP material remaps.
+
+# AI disclosure: Tripo paid-plan rights and Windows playtest pipeline (2027-01-01)
+
+- Tripo AI (paid plan) was used to generate the protagonist 3D model; under Tripo's terms, rights in paid content belong to the user.
+- The Windows build pipeline (`.github/workflows/build-windows.yml`) and installer scripts (`installer/setup.iss`, portable play helper) were written with AI assistance (Grok Bot / Grok Build cloud agent).

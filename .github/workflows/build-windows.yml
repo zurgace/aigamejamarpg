@@ -1,0 +1,218 @@
+# Manual Windows playtest build. Trigger from Actions > Build Windows playtest > Run workflow.
+# No push trigger: Unity + Git LFS runs are expensive.
+#
+# GameCI image note (checked 2027-01-01):
+#   unity-builder@v4 defaults containerRegistryImageVersion to "3".
+#   Docker Hub has no ubuntu-6000.7.1f1-windows-mono-3 tag.
+#   The matching published image is unityci/editor:ubuntu-6000.7.1f1-windows-mono-4
+#   so this workflow pins containerRegistryImageVersion: "4".
+#   Product name in ProjectSettings is "AI Game Jam ARPG" (not a placeholder).
+# GitHub only registers workflow_dispatch after this file exists on the default branch (main).
+
+name: Build Windows playtest
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GAME_PRODUCT_NAME: AI Game Jam ARPG
+  GAME_COMPANY_NAME: Green Hills
+  UNITY_VERSION: 6000.7.1f1
+
+jobs:
+  build:
+    name: Unity Windows build
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      build_name: ${{ env.GAME_PRODUCT_NAME }}
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL || true
+          sudo docker image prune --all --force || true
+          df -h
+
+      - name: Check Unity secrets
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          if [ -z "$UNITY_EMAIL" ] || [ -z "$UNITY_PASSWORD" ]; then
+            echo "Missing UNITY_EMAIL or UNITY_PASSWORD. Add them in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Checkout with Git LFS
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Cache Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-StandaloneWindows64-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-StandaloneWindows64-
+
+      - name: Build StandaloneWindows64
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: StandaloneWindows64
+          unityVersion: 6000.7.1f1
+          containerRegistryImageVersion: "4"
+          buildName: AI Game Jam ARPG
+          buildsPath: build
+
+      - name: Confirm player files
+        run: |
+          set -euo pipefail
+          BUILD_DIR="build/StandaloneWindows64"
+          test -d "$BUILD_DIR"
+          EXE="$BUILD_DIR/${GAME_PRODUCT_NAME}.exe"
+          if [ ! -f "$EXE" ]; then
+            echo "Expected $EXE"
+            find build -maxdepth 4 -type f | head -n 100
+            exit 1
+          fi
+          if [ ! -f "$BUILD_DIR/UnityCrashHandler64.exe" ]; then
+            echo "UnityCrashHandler64.exe is missing from the build folder."
+            find "$BUILD_DIR" -maxdepth 2 -type f | head -n 100
+            exit 1
+          fi
+          find "$BUILD_DIR" -type d \( -name '*_BurstDebugInformation_DoNotShip' -o -name '*_BackUpThisFolder_ButDontShipItWithYourGame' \) -prune -exec rm -rf {} +
+          ls -la "$BUILD_DIR"
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-build
+          path: build/StandaloneWindows64
+          if-no-files-found: error
+          retention-days: 14
+
+  package:
+    name: Installer and portable ZIP
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout installer scripts
+        uses: actions/checkout@v4
+
+      - name: Download Windows build
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-build
+          path: build/StandaloneWindows64
+
+      - name: Locate Inno Setup
+        id: iscc
+        shell: pwsh
+        run: |
+          $candidates = @(
+            "C:\Program Files (x86)\Inno Setup 6\ISCC.exe",
+            "C:\Program Files\Inno Setup 6\ISCC.exe"
+          )
+          $iscc = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            Write-Host "Inno Setup not found; installing with Chocolatey."
+            choco install innosetup -y --no-progress
+            $iscc = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          }
+          if (-not $iscc) {
+            throw "ISCC.exe was not found after install."
+          }
+          Write-Host "Using $iscc"
+          "path=$iscc" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $buildDir = (Resolve-Path "build/StandaloneWindows64").Path
+          $outDir = Join-Path (Get-Location) "dist"
+          New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+          $exe = Join-Path $buildDir "$env:GAME_PRODUCT_NAME.exe"
+          if (-not (Test-Path $exe)) { throw "Missing $exe" }
+          if (-not (Test-Path (Join-Path $buildDir "UnityCrashHandler64.exe"))) {
+            throw "Missing UnityCrashHandler64.exe"
+          }
+          $icon = Get-ChildItem -Path "Assets","installer" -Recurse -Include *.ico -ErrorAction SilentlyContinue |
+            Select-Object -First 1
+          $isccArgs = @(
+            "/DBuildDir=$buildDir",
+            "/DOutputDir=$outDir",
+            "/DMyAppVersion=0.1.${{ github.run_number }}",
+            "installer\setup.iss"
+          )
+          if ($icon) {
+            $isccArgs = @("/DSetupIconFile=$($icon.FullName)") + $isccArgs
+            Write-Host "Using icon $($icon.FullName)"
+          } else {
+            Write-Host "No .ico in the project; installer uses the default icon."
+          }
+          & "${{ steps.iscc.outputs.path }}" @isccArgs
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit $LASTEXITCODE" }
+          Get-ChildItem $outDir
+
+      - name: Build portable ZIP
+        shell: pwsh
+        run: |
+          $stage = Join-Path (Get-Location) "portable-stage"
+          $gameDir = Join-Path $stage $env:GAME_PRODUCT_NAME
+          if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+          New-Item -ItemType Directory -Force -Path $gameDir | Out-Null
+          Copy-Item -Path "build/StandaloneWindows64\*" -Destination $gameDir -Recurse -Force
+          Copy-Item -Path "installer\PLAY - double click me.bat" -Destination (Join-Path $stage "PLAY - double click me.bat") -Force
+          Copy-Item -Path "docs\playtest\HOW-TO-PLAY-WINDOWS.md" -Destination (Join-Path $stage "HOW TO PLAY.txt") -Force
+          $zip = Join-Path (Get-Location) "dist\$($env:GAME_PRODUCT_NAME)-Portable.zip"
+          if (Test-Path $zip) { Remove-Item $zip -Force }
+          Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $zip -CompressionLevel Optimal
+          Get-Item $zip
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: dist/AI Game Jam ARPG-Setup.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload portable ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-portable-zip
+          path: dist/AI Game Jam ARPG-Portable.zip
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Create draft GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "playtest-${{ github.run_number }}"
+          $setup = "dist/AI Game Jam ARPG-Setup.exe"
+          $zip = "dist/AI Game Jam ARPG-Portable.zip"
+          $notes = @"
+          Private friend playtest build. This release stays a draft.
+
+          Download AI Game Jam ARPG-Setup.exe, then follow HOW-TO-PLAY-WINDOWS.md.
+          If the installer will not run, use AI Game Jam ARPG-Portable.zip and double-click "PLAY - double click me.bat".
+
+          Built from commit ${{ github.sha }} on ${{ github.ref_name }}.
+          "@
+          gh release create $tag "$setup" "$zip" `
+            --draft `
+            --prerelease `
+            --title "Playtest ${{ github.run_number }}" `
+            --notes $notes `
+            --target "${{ github.sha }}"

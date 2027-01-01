@@ -6,6 +6,10 @@
 *.hlsl text
 *.cginc text
 
+# Windows playtest helpers
+*.bat text eol=crlf
+*.iss text eol=crlf
+
 # Unity text files: keep line endings identical on every PC
 *.meta text eol=lf
 *.unity text eol=lf

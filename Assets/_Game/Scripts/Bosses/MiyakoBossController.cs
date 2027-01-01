@@ -100,6 +100,7 @@ namespace Game.Bosses
 
         public void RestoreDefeat()
         {
+            ClearBolts();
             _state = State.Shutdown;
             _hp = 0f;
             LastDeathblowWasFinal = true;
@@ -124,16 +125,28 @@ namespace Game.Bosses
             _deathblowApplied = false;
             _pendingTransition = false;
             _pendingShutdown = false;
+            ClearBolts();
         }
 
         void OnEnable()
         {
             CombatRegistry.Register(this);
+            ParryResolver.OnParryResolved += HandleParryResolved;
         }
 
         void OnDisable()
         {
             CombatRegistry.Unregister(this);
+            ParryResolver.OnParryResolved -= HandleParryResolved;
+            ClearBolts();
+        }
+
+        void HandleParryResolved(ContactResult result, GameObject attacker, GameObject defender, int attackId)
+        {
+            if (attacker != gameObject)
+                return;
+            if (result == ContactResult.Perfect || result == ContactResult.Normal)
+                NotifyParried(result == ContactResult.Perfect ? ParryResult.Perfect : ParryResult.Normal, defender);
         }
 
         void Update()
@@ -182,6 +195,8 @@ namespace Game.Bosses
                 }
                 return;
             }
+            if (_state == State.Deathblow || _state == State.Shutdown)
+                return;
             if (_healCooldown > 0f)
                 _healCooldown -= Time.deltaTime;
             TickBolts(Time.deltaTime);
@@ -233,7 +248,8 @@ namespace Game.Bosses
             _attackId = CombatEvents.NextAttackId();
             bool red = move == Move.Bolt || move == Move.BoltPair || move == Move.Burst || move == Move.Fan;
             bool white = move == Move.Staff || move == Move.Sweep || move == Move.Wave;
-            CurrentTelegraph = red ? TelegraphKind.RedUnparryable : white ? TelegraphKind.WhiteParryable : TelegraphKind.None;
+            bool heal = move == Move.Heal || move == Move.DesperateHeal;
+            CurrentTelegraph = red ? TelegraphKind.RedUnparryable : white ? TelegraphKind.WhiteParryable : heal ? TelegraphKind.HealGlow : TelegraphKind.None;
             if (CurrentTelegraph != TelegraphKind.None)
                 CombatEvents.RaiseEnemyAttackStarted(gameObject, _attackId, CurrentTelegraph);
             _lastWasRed = red;
@@ -288,8 +304,8 @@ namespace Game.Bosses
                         CombatEvents.RaiseEnemyAttackActive(gameObject, _attackId);
                         if (_player != null && Vector3.Distance(Flat(transform.position), Flat(_player.position)) <= 4f)
                         {
-                            _playerVitals?.ReceiveAttack(CurseHit(18f, 24f));
-                            _playerVitals?.AddCurseStack();
+                            if (_playerVitals != null && _playerVitals.TryReceiveHit(CurseHit(18f, 24f)))
+                                _playerVitals.AddCurseStack();
                         }
                     }
                     if (_timer >= 1.20f)
@@ -448,8 +464,8 @@ namespace Game.Bosses
                 });
                 return;
             }
-            _playerVitals.ReceiveAttack(CurseHit(8f, 12f));
-            _playerVitals.AddCurseStack();
+            if (_playerVitals.TryReceiveHit(CurseHit(8f, 12f)))
+                _playerVitals.AddCurseStack();
         }
 
         AttackInfo CurseHit(float damage, float posture)
@@ -531,6 +547,7 @@ namespace Game.Bosses
             _deathblowApplied = false;
             _timer = 0f;
             CurrentTelegraph = TelegraphKind.None;
+            ClearBolts();
         }
 
         public void ReceiveDeathblow(GameObject attacker)
@@ -554,6 +571,7 @@ namespace Game.Bosses
             {
                 _pendingShutdown = false;
                 _state = State.Shutdown;
+                ClearBolts();
                 return;
             }
             if (!_pendingTransition)
@@ -575,6 +593,7 @@ namespace Game.Bosses
             _breakElapsed = 0f;
             CurrentTelegraph = TelegraphKind.None;
             _perfectCount = 0;
+            ClearBolts();
         }
 
         void EnterForcedBreak()
@@ -583,6 +602,17 @@ namespace Game.Bosses
             _state = State.ForcedBroken;
             _breakElapsed = 0f;
             CurrentTelegraph = TelegraphKind.None;
+            ClearBolts();
+        }
+
+        void ClearBolts()
+        {
+            for (int i = 0; i < _bolts.Count; i++)
+            {
+                if (_bolts[i] != null)
+                    Destroy(_bolts[i].gameObject);
+            }
+            _bolts.Clear();
         }
 
         void EnterIdle()

@@ -72,38 +72,39 @@ namespace Game.UI
         void OnGUI()
         {
             const int width = 280;
-            GUI.Box(new Rect(16, 16, width, 168), "Prototype");
+            GUI.Box(new Rect(16, 16, width, 184), "Prototype");
 
             if (player != null)
             {
                 Color hpColor = new Color(0.75f, 0.2f, 0.22f);
-                var miyako = FindAnyObjectByType<Game.Bosses.MiyakoBossController>();
+                var miyako = FindMiyako();
                 if (Game.Flow.CurseCueSettings.TemporaryLethalFlash && miyako != null && miyako.LethalHealWarning && Mathf.PingPong(Time.unscaledTime * 4f, 1f) > 0.45f)
                     hpColor = new Color(0.714f, 1f, 0.231f);
                 DrawBar(28, 44, width - 24, 16, player.Hp / Mathf.Max(1f, player.MaxHp), hpColor, $"HP {player.Hp:0}/{player.MaxHp:0}");
-                DrawBar(28, 68, width - 24, 16, player.Posture / Mathf.Max(1f, player.MaxPosture), new Color(0.85f, 0.7f, 0.2f), $"Posture {player.Posture:0}/{player.MaxPosture:0}");
+                DrawCursePips(28, 62, player.CurseStacks);
+                DrawBar(28, 78, width - 24, 16, player.Posture / Mathf.Max(1f, player.MaxPosture), new Color(0.85f, 0.7f, 0.2f), $"Posture {player.Posture:0}/{player.MaxPosture:0}");
                 var progress = Game.Flow.RunState.Ensure();
-                GUI.Label(new Rect(28, 90, width - 24, 20), $"Lv {progress.Level}  XP {progress.Xp}  Scrap {progress.Scrap}");
+                GUI.Label(new Rect(28, 100, width - 24, 20), $"Lv {progress.Level}  XP {progress.Xp}  Scrap {progress.Scrap}");
                 if (!string.IsNullOrEmpty(_levelToast) && Time.unscaledTime < _levelToastUntil)
                     GUI.Label(new Rect(Screen.width * 0.5f - 220, 84, 440, 28), _levelToast);
                 if (combat != null && combat.RiposteWindowOpen)
                     GUI.Label(new Rect(Screen.width * 0.5f - 120, 168, 240, 24), "BACKCURRENT");
                 if (player.IsStaggered)
-                    GUI.Label(new Rect(28, 110, width - 24, 20), "STAGGERED");
+                    GUI.Label(new Rect(28, 120, width - 24, 20), "STAGGERED");
             }
 
             if (motor != null)
             {
                 string state = motor.IsWallRunning ? "Wall-run" : motor.IsDashing ? "Dash" : motor.IsGrounded ? "Ground" : "Air";
-                GUI.Label(new Rect(28, 130, width - 24, 20), $"{state}  air-dash {motor.AirDashChargesRemaining}");
+                GUI.Label(new Rect(28, 140, width - 24, 20), $"{state}  air-dash {motor.AirDashChargesRemaining}");
             }
 
             if (combat != null)
             {
-                GUI.Label(new Rect(28, 150, width - 24, 20), combat.LastCombatEvent);
+                GUI.Label(new Rect(28, 160, width - 24, 20), combat.LastCombatEvent);
                 var runAbility = Game.Flow.RunState.Instance;
                 if (runAbility != null && runAbility.SignatureAbility == "LanternExchange")
-                    GUI.Label(new Rect(28, 168, width - 24, 20), "Lantern Exchange");
+                    GUI.Label(new Rect(28, 176, width - 24, 20), "Lantern Exchange");
                 if (combat.DeathblowPromptVisible)
                 {
                     var style = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };
@@ -172,6 +173,30 @@ namespace Game.UI
                 GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "WHITE  —  PARRY");
             else if (boss.CurrentTelegraph == TelegraphKind.RedUnparryable)
                 GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "RED  —  DODGE / JUMP");
+            else if (boss.CurrentTelegraph == TelegraphKind.HealGlow)
+                GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "JADE  —  INTERRUPT");
+        }
+
+        static Game.Bosses.MiyakoBossController FindMiyako()
+        {
+            var bosses = CombatRegistry.BossHuds;
+            for (int i = 0; i < bosses.Count; i++)
+            {
+                if (bosses[i] is Game.Bosses.MiyakoBossController miyako && CombatRegistry.IsLive(miyako))
+                    return miyako;
+            }
+            return null;
+        }
+
+        static void DrawCursePips(float x, float y, int stacks)
+        {
+            Color old = GUI.color;
+            for (int i = 0; i < 3; i++)
+            {
+                GUI.color = i < stacks ? new Color(0.714f, 1f, 0.231f) : new Color(0.22f, 0.24f, 0.22f);
+                GUI.DrawTexture(new Rect(x + i * 18f, y, 14f, 12f), Texture2D.whiteTexture);
+            }
+            GUI.color = old;
         }
 
         static void DrawBar(float x, float y, float w, float h, float fill, Color color, string label)

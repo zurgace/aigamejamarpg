@@ -6,7 +6,8 @@ namespace Game.Combat
     {
         None = 0,
         WhiteParryable = 1,
-        RedUnparryable = 2
+        RedUnparryable = 2,
+        HealGlow = 3
     }
 
     public enum ParryResult

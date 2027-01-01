@@ -181,14 +181,20 @@ namespace Game.Player
 
         public void ReceiveAttack(in AttackInfo attack)
         {
+            TryReceiveHit(attack);
+        }
+
+        public bool TryReceiveHit(in AttackInfo attack)
+        {
             // A dodge, i-frame or miss is not a contact, so it fires no OnParryResolved.
             if (!IsAlive || IsInvulnerable)
-                return;
+                return false;
 
             ParryResult result = ParryResult.Hit;
             if (_combat != null)
                 result = _combat.EvaluateIncomingAttack(attack);
 
+            bool landed = false;
             switch (result)
             {
                 case ParryResult.Perfect:
@@ -202,7 +208,7 @@ namespace Game.Player
                     AddPosture(attack.PostureDamage * tuning.guardPlayerPostureFrac);
                     break;
                 case ParryResult.Dodged:
-                    return;
+                    return false;
                 default:
                     float damage = attack.Damage;
                     if (IsStaggered)
@@ -210,11 +216,13 @@ namespace Game.Player
                     _hp = Mathf.Max(0f, _hp - damage);
                     AddPosture(HasSuperArmor ? attack.PostureDamage * 0.5f : attack.PostureDamage);
                     result = ParryResult.Hit;
+                    landed = true;
                     break;
             }
 
             int attackId = attack.AttackId != 0 ? attack.AttackId : (_resolver != null ? _resolver.NextAttackId() : 0);
             _resolver?.Emit(ParryResolver.FromParry(result), attack.Attacker, gameObject, attackId);
+            return landed;
         }
 
         public void RestoreLevelGain(float amount)

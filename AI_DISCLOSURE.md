@@ -814,3 +814,16 @@ Edit the reference image of this original adult feminine matte black-and-gold in
 
 - 2027-01-01: The round-1 robot-girl picks were replaced by these revised picks; the round-1 files remain in git history.
 - 2027-01-01: docs/GDD.md updated to v0.4 and docs/design/boss1-duelist-spec.md updated, both by Grok Bot (AI; Jam Game & Boss Designer).
+
+## Added 2027-01-01: sector ambience loops
+
+Five original procedural stereo ambience loops in audio/ambience/2027-01-01/: skybridge, foundry, Crown Spire, printer hub and boss arena pre-fight drone. No third-party samples, voices, Suno or other AI music tools were used.
+
+| Tool | Version / model | What it produced | Date | License / terms link |
+| --- | --- | --- | --- | --- |
+| Grok Bot (AI) | Not shown | make_ambience_2027-01-01.py, five ambience loops and README.md in audio/ambience/2027-01-01/ | 2027-01-01 (ET) | [Verify official terms before submission](https://x.ai/legal/terms-of-service) |
+| Python | 3.13.5 | Ran synthesis and verification scripts | 2027-01-01 (ET) | [PSF License](https://docs.python.org/3/license.html) |
+| NumPy | 2.6.0 | Procedural synthesis | 2027-01-01 (ET) | [BSD-3-Clause](https://numpy.org/doc/stable/license.html) |
+| SciPy | 1.18.1 | Filtering and verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
+| python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit stereo WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
+| FFmpeg / ffprobe | 7.1.6 | Measured loudness and true peak; verified formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |

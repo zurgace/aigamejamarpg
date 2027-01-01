@@ -34,6 +34,7 @@ namespace Game.Player
         float _dashCooldownTimer;
         float _dashTimer;
         float _dashIFrameTimer = -1f;
+        float _respawnIFrameTimer;
         float _preDashVerticalVelocity;
         Vector3 _preDashPlanarVelocity;
         Vector3 _dashDirection;
@@ -70,6 +71,7 @@ namespace Game.Player
             UpdateGrounded();
             UpdateTimers(dt);
             TickDashIFrames(dt);
+            TickRespawnIFrames(dt);
             ApplyCapsuleFromTuning();
 
             if (_vitals != null && !_vitals.IsAlive)
@@ -408,11 +410,22 @@ namespace Game.Player
             Respawned?.Invoke();
             _vitals?.ResetVitals();
             _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Respawn, true);
+            _respawnIFrameTimer = 1.0f;
+
+            GetComponent<KatanaCombatController>()?.ResetForRetry();
+            FindAnyObjectByType<ThirdPersonCameraRig>()?.ResetForRetry();
 
             var boss = FindAnyObjectByType<Game.Bosses.DuelistBossController>();
             boss?.RetryEncounter();
+        }
 
-            _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Respawn, false);
+        void TickRespawnIFrames(float dt)
+        {
+            if (_respawnIFrameTimer <= 0f)
+                return;
+            _respawnIFrameTimer -= dt;
+            if (_respawnIFrameTimer <= 0f)
+                _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Respawn, false);
         }
 
         void MoveToCheckpoint()

@@ -31,6 +31,19 @@ namespace Game.Player
         float _shakeTime;
         float _shakeAmplitude;
 
+        public void ResetForRetry()
+        {
+            _lockTarget = null;
+            _shakeTime = 0f;
+            if (followTarget != null && _pivot != null)
+            {
+                _yaw = followTarget.eulerAngles.y;
+                _pitch = 12f;
+                _pivot.position = followTarget.position + Vector3.up * 1.4f;
+                _pivot.rotation = Quaternion.Euler(_pitch, _yaw, 0f);
+            }
+        }
+
         public void Shake(float amplitude, float seconds)
         {
             _shakeAmplitude = amplitude;

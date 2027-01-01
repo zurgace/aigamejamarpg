@@ -485,6 +485,21 @@ namespace Game.Player
             _comboIndex = 0;
         }
 
+        public void ResetForRetry()
+        {
+            CancelCombat();
+            _queuedLight = false;
+            _queuedHeavy = false;
+            _comboBufferTimer = 0f;
+            _parryPressedLatched = false;
+            _deathblowPressedLatched = false;
+            _lightPressedLatched = false;
+            _heavyPressedLatched = false;
+            _windowScale = 1f;
+            CurrentDeathblowTarget = null;
+            DeathblowPromptVisible = false;
+        }
+
         void CancelCombat()
         {
             CancelAttack();

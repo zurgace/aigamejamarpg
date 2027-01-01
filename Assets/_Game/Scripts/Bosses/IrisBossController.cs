@@ -26,7 +26,7 @@ namespace Game.Bosses
         public int Phase => _phase;
         public int Segment => _segment;
         public float Hp => _hp;
-        public float MaxHp => _sector != null ? _sector.hpPerSegment : 280f;
+        public float MaxHp => _sector != null ? _sector.HpPerSegment : 280f;
         public float Posture => _posture;
         public float MaxPosture => 120f;
         public string DisplayName => _girl != null ? _girl.displayName : "Iris";

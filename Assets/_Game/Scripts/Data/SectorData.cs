@@ -9,6 +9,9 @@ namespace Game.Data
         public FightingStyle style = FightingStyle.Duelist;
         public int healthSegments = 2;
         public float hpPerSegment = 300f;
+        public float mvpHpPerSegment;
+
+        public float HpPerSegment => mvpHpPerSegment > 0f && !Game.Flow.BuildProfile.Target ? mvpHpPerSegment : hpPerSegment;
         public float[] posturePerPhase = { 100f, 100f };
         public int scrap = 80;
         public string blueprint = "TwinThrusters";

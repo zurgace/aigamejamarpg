@@ -15,7 +15,8 @@ MonoBehaviour:
   id: sector2
   style: 2
   healthSegments: 2
-  hpPerSegment: 280
+  hpPerSegment: 360
+  mvpHpPerSegment: 280
   posturePerPhase:
   - 120
   - 120

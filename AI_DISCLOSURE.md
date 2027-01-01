@@ -554,3 +554,13 @@ Skybox and horizon panorama for Sector 3, the Crown Spire, the highest and most 
 
 ## Checks
 - Every image was viewed. No people remain in any kept image, and there are no vehicles, brands, logos or text.
+
+## Added 2027-01-01: design specs
+
+Written from GDD v0.3; values marked 'proposed' are not final.
+
+| File | Tool | Version | Date | Terms |
+| --- | --- | --- | --- | --- |
+| `docs/design/boss1-duelist-spec.md` | Grok Bot (AI; Jam Game & Boss Designer) | not shown | 2027-01-01 (ET) | https://x.ai/legal/terms-of-service |
+| `docs/design/player-controller-tuning.md` | Grok Bot (AI; Jam Game & Boss Designer) | not shown | 2027-01-01 (ET) | https://x.ai/legal/terms-of-service |
+| `docs/design/sector1-greybox-spec.md` | Grok Bot (AI; Jam Game & Boss Designer) | not shown | 2027-01-01 (ET) | https://x.ai/legal/terms-of-service |

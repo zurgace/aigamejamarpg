@@ -8,6 +8,9 @@ Project files for the AI game jam ARPG.
 - [`docs/team-plan.md`](docs/team-plan.md) — team and AI alignment plan (written as a pre-kickoff brainstorm; the full game design doc comes next).
 - [`docs/overview.md`](docs/overview.md) — game overview (one page, current design).
 - [`docs/GDD.md`](docs/GDD.md) — game design doc v0.3.
+- [`docs/design/boss1-duelist-spec.md`](docs/design/boss1-duelist-spec.md) — Boss #1 Sector 1 Duelist build spec.
+- [`docs/design/player-controller-tuning.md`](docs/design/player-controller-tuning.md) — player controller tuning targets.
+- [`docs/design/sector1-greybox-spec.md`](docs/design/sector1-greybox-spec.md) — Sector 1 greybox layout spec.
 - [`docs/unity-setup.md`](docs/unity-setup.md) — Unity 6.7 LTS project setup, controls, and what still needs the editor.
 - [QA checklists](docs/qa/) — first-open smoke test, Windows build, and jam compliance.
 - [`docs/trailer/`](docs/trailer/) — trailer plan (53.6 s, within the jam's 60-second cap).

@@ -16,9 +16,10 @@ namespace Game.Greybox
             Game.Combat.CombatClock.Ensure();
             Game.Audio.PrototypeAudio.Ensure();
             GreyboxPlay.EnsureLight();
-            GreyboxPlay.CylinderFloor("TitanArena", 48f, new Color(0.23f, 0.24f, 0.28f));
-            GreyboxPlay.RingWalls("TitanWall_", 24f, 8f);
-            var cr8 = GreyboxPlay.Box("CR8_TitanCoreHousing", new Vector3(0f, 2f, 26f), new Vector3(4f, 4f, 4f), new Color(0.95f, 0.90f, 0.85f));
+            BuildArenaKit();
+            var cr8 = GameObject.Find("s3_cr8_titan_core_housing");
+            if (cr8 == null)
+                cr8 = GreyboxPlay.Box("CR8_TitanCoreHousing", new Vector3(0f, 2f, 26f), new Vector3(4f, 4f, 4f), new Color(0.95f, 0.90f, 0.85f));
 
             var run = RunState.Ensure();
             Vector3 spawn = new Vector3(0f, 0.9f, -18f);
@@ -35,6 +36,81 @@ namespace Game.Greybox
                 new GameObject("TitanCameraFraming").AddComponent<Game.Player.TitanCameraFraming>();
             if (FindAnyObjectByType<Sector3Flow>() == null)
                 new GameObject("Sector3Flow").AddComponent<Sector3Flow>();
+        }
+
+        void BuildArenaKit()
+        {
+            var kit = Resources.Load<Sector3KitCatalog>("Boss/Sector3Kit");
+            PlaceArena(kit, "s3_arena_floor_half_48m", Vector3.zero, 0f);
+            PlaceArena(kit, "s3_arena_floor_half_48m", Vector3.zero, 180f);
+            for (int k = 0; k < 12; k++)
+            {
+                float angle = 30f * k + 15f;
+                if (angle == 165f || angle == 195f || angle == 75f || angle == 105f)
+                    continue;
+                PlaceArena(kit, "s3_cr7_perimeter_30deg", Vector3.zero, angle - 90f);
+            }
+            PlaceArena(kit, "s3_cr8_titan_core_housing", new Vector3(0f, 0f, 24f), 0f);
+            PlaceArena(kit, "s3_c23_boss_gate_6x6", new Vector3(0f, 0f, -24f), 180f);
+            PlaceArena(kit, "s3_cr10_exit_arch_6x6", new Vector3(24f, 0f, 0f), 90f);
+            PlaceArena(kit, "s3_printer_4x4", new Vector3(32f, 0f, 4f), 90f);
+            PrinterStation.Create("sector3_postboss", new Vector3(32f, 0f, 4f), new Vector3(32f, 0.9f, 2f), 3);
+            SealOpening(180f);
+            SealOpening(90f);
+            for (int i = 0; i < 24; i++)
+            {
+                float angle = i * 15f;
+                if (NearDoor(angle, 180f) || NearDoor(angle, 90f))
+                    continue;
+                float rad = angle * Mathf.Deg2Rad;
+                var wall = GreyboxPlay.Box("ArenaSeal_" + i, new Vector3(Mathf.Sin(rad) * 24f, 4f, Mathf.Cos(rad) * 24f), new Vector3(6.4f, 8f, 0.4f), Color.black);
+                wall.transform.rotation = Quaternion.Euler(0f, angle, 0f);
+                var renderer = wall.GetComponent<Renderer>();
+                if (renderer != null)
+                    renderer.enabled = false;
+            }
+        }
+
+        static bool NearDoor(float angle, float door)
+        {
+            float delta = Mathf.Abs(Mathf.DeltaAngle(angle, door));
+            return delta < 8f;
+        }
+
+        static void SealOpening(float door)
+        {
+            for (int side = -1; side <= 1; side += 2)
+            {
+                float angle = door + side * 16f;
+                float rad = angle * Mathf.Deg2Rad;
+                var wall = GreyboxPlay.Box("ArenaDoorSeal", new Vector3(Mathf.Sin(rad) * 24f, 4f, Mathf.Cos(rad) * 24f), new Vector3(8f, 8f, 0.4f), Color.black);
+                wall.transform.rotation = Quaternion.Euler(0f, angle, 0f);
+                var renderer = wall.GetComponent<Renderer>();
+                if (renderer != null)
+                    renderer.enabled = false;
+            }
+        }
+
+        static void PlaceArena(Sector3KitCatalog kit, string piece, Vector3 position, float yaw)
+        {
+            GameObject prefab = kit != null ? kit.Find(piece) : null;
+            if (prefab == null)
+            {
+                GreyboxPlay.Box(piece, position, new Vector3(8f, 0.5f, 8f), new Color(0.35f, 0.38f, 0.42f));
+                return;
+            }
+            var go = Instantiate(prefab, position, Quaternion.Euler(0f, yaw, 0f));
+            go.name = piece;
+            foreach (var filter in go.GetComponentsInChildren<MeshFilter>())
+            {
+                if (filter.name.IndexOf("COL", System.StringComparison.OrdinalIgnoreCase) < 0)
+                    continue;
+                var renderer = filter.GetComponent<Renderer>();
+                if (renderer != null)
+                    renderer.enabled = false;
+                var meshCollider = filter.gameObject.AddComponent<MeshCollider>();
+                meshCollider.sharedMesh = filter.sharedMesh;
+            }
         }
 
         void EnsureConductor(Transform player, Transform cr8)

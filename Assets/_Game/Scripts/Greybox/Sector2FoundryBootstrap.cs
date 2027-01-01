@@ -68,7 +68,7 @@ namespace Game.Greybox
 
             if (run.InRun && run.AcrobaticsUnlocked && player.transform.position.z >= 228f && player.transform.position.y < -6f)
             {
-                run.SetCheckpoint("S3_Start", GameFlow.Sector3Scene, new Vector3(23.96f, 0.9f, 1.41f));
+                run.SetCheckpoint("S3_Start", GameFlow.Sector3Scene, new Vector3(0f, 12.9f, 0f));
                 GameFlow.Load(GameFlow.Sector3Scene);
             }
         }

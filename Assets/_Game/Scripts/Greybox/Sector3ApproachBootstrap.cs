@@ -7,24 +7,57 @@ using UnityEngine;
 namespace Game.Greybox
 {
     /// <summary>
-    /// Crown Spire descent greybox from the World Artist legend: three 16 m tiers,
-    /// energy rings on tiers 1 and 3, K1/K2 printer checkpoint, then the Titan gate.
+    /// Crown Spire approach from the Sector 3 kit. S3-A and S3-C use resolved
+    /// straight gates rather than the preview joints.
     /// </summary>
     public class Sector3ApproachBootstrap : MonoBehaviour
     {
+        Sector3KitCatalog _kit;
+
+        static readonly float[] RouteKeys =
+        {
+            0, 8, 12, 18, 30, 34, 42, 46, 54, 62, 68, 86, 94,
+            100, 106, 110, 116, 132, 140, 144, 152, 160, 166, 186, 194,
+            200, 204, 208, 214, 226, 230, 238, 242, 250, 258, 264, 286, 294
+        };
+
+        static readonly Vector3[] RoutePos =
+        {
+            new Vector3(23.96f, 0f, 1.41f), new Vector3(22.16f, 0f, 9.21f), new Vector3(20.33f, -8f, 12.76f),
+            new Vector3(16.53f, -8f, 17.40f), new Vector3(6.04f, -8f, 23.23f), new Vector3(2.09f, -8f, 23.91f),
+            new Vector3(-5.88f, -10f, 23.27f), new Vector3(-9.66f, -12f, 21.97f), new Vector3(-16.35f, -12f, 17.57f),
+            new Vector3(-21.21f, -14f, 11.22f), new Vector3(-23.33f, -14f, 5.61f), new Vector3(-20.67f, -14f, -12.19f),
+            new Vector3(-15.52f, -16f, -18.31f), new Vector3(-10.49f, -16f, -21.59f), new Vector3(-4.81f, -16f, -23.51f),
+            new Vector3(-0.84f, -24f, -23.99f), new Vector3(5.14f, -24f, -23.44f), new Vector3(18.73f, -24f, -15.00f),
+            new Vector3(22.62f, -26f, -8.01f), new Vector3(23.64f, -28f, -4.15f), new Vector3(23.69f, -28f, 3.85f),
+            new Vector3(21.11f, -30f, 11.43f), new Vector3(17.61f, -30f, 16.30f), new Vector3(-0.85f, -30f, 23.98f),
+            new Vector3(-8.69f, -32f, 22.37f), new Vector3(-13.97f, -32f, 19.52f), new Vector3(-17.01f, -32f, 16.93f),
+            new Vector3(-19.59f, -40f, 13.87f), new Vector3(-22.42f, -40f, 8.57f), new Vector3(-23.76f, -40f, -3.35f),
+            new Vector3(-22.88f, -40f, -7.25f), new Vector3(-19.22f, -42f, -14.37f), new Vector3(-16.57f, -44f, -17.36f),
+            new Vector3(-9.94f, -44f, -21.84f), new Vector3(-2.21f, -46f, -23.90f), new Vector3(3.78f, -46f, -23.70f),
+            new Vector3(21.50f, -46f, -10.66f), new Vector3(23.81f, -48f, -3.00f)
+        };
+
+        static readonly float[] RouteHeading =
+        {
+            347.0f, 332.7f, 320.7f, 299.0f, 279.8f, 265.4f, 251.0f, 236.7f, 217.5f, 200.7f, 171.5f, 139.9f, 123.1f,
+            108.7f, 96.8f, 84.8f, 58.2f, 29.1f, 14.7f, 0.4f, 341.2f, 324.4f, 292.6f, 258.4f, 241.6f,
+            229.6f, 220.1f, 208.1f, 186.5f, 167.2f, 152.8f, 138.4f, 124.1f, 104.9f, 88.1f, 53.6f, 16.8f, 0.0f
+        };
+
         void Awake()
         {
             Game.Combat.CombatClock.Ensure();
             Game.Audio.PrototypeAudio.Ensure();
             GreyboxPlay.EnsureLight();
+            _kit = Resources.Load<Sector3KitCatalog>("Boss/Sector3Kit");
             BuildRoute();
             var run = RunState.Ensure();
-            Vector3 start = new Vector3(23.96f, 0.9f, 1.41f);
-            Vector3 spawn = start;
+            Vector3 spawn = new Vector3(0f, 12.9f, 0f);
             if (run.InRun)
             {
                 if (!run.HasCheckpoint(GameFlow.Sector3Scene))
-                    run.SetCheckpoint("S3_Start", GameFlow.Sector3Scene, start);
+                    run.SetCheckpoint("S3_Start", GameFlow.Sector3Scene, spawn);
                 run.UseCheckpointForScene(GameFlow.Sector3Scene);
                 spawn = run.CheckpointPosition;
             }
@@ -58,175 +91,343 @@ namespace Game.Greybox
             GUI.Label(new Rect(Screen.width * 0.5f - 280f, 84f, 560f, 28f), chosen + ": \"Don't talk to them too much.\"");
         }
 
-        // Kill plane sits 6-8 m below the lowest walkable floor before the next checkpoint.
-        // Start to C1: lowest floor Y -16, plane -24.
-        // C1 to C2: T2_DashLand and S2_Deck at Y -30, C2 at Y -32, plane -38.
-        // C2 to C3: T3_DashLand and S3_Deck at Y -46, C3 at Y -48, plane -54.
-        // C3 and the tip: lowest floor Y -48, plane -60.
         static float FallPlane(string checkpointId)
         {
             switch (checkpointId)
             {
-                case "C1": return -38f;
-                case "C2": return -54f;
+                case "C1": return -28f;
+                case "C2": return -44f;
                 case "C3":
                 case "S3_CP1":
                 case "S3_GATE":
                     return -60f;
-                default: return -24f;
+                default: return -28f;
             }
         }
 
         void BuildRoute()
         {
-            Color lane = new Color(0.78f, 0.80f, 0.82f);
-            Color ringDeck = new Color(0.11f, 0.16f, 0.29f);
-            Color squad = new Color(0.49f, 0.50f, 0.53f);
-            Color printer = new Color(0.11f, 0.16f, 0.29f);
+            PlaceCentre("s3_transfer_lift_6x6", new Vector3(0f, 12f, 0f), 0f, true, true);
+            PlaceCentre("s3_crown_anchor_deck_12x12", Vector3.zero, 0f);
+            Vector3 route0 = At(0f);
+            float connectorYaw = Mathf.Atan2(route0.x, route0.z) * Mathf.Rad2Deg;
+            Vector3 mid = route0 * 0.5f;
+            mid.y = 0f;
+            PlaceEntry("s3_connector_4x12", Vector3.zero, connectorYaw);
+            PlaceEntry("s3_connector_4x12", mid, connectorYaw);
+            PlaceEntry("s3_anchor_gate_6x6", mid, connectorYaw);
+            NoLedge(GameObject.Find("s3_anchor_gate_6x6"));
 
-            TransferLift();
-            Deck("CrownAnchor", 0f, 0f, 0f, 12f, 12f, 0f, lane);
-            Deck("AnchorConnector", 12f, 0f, 0f, 4f, 12f, 90f, lane);
-            Deck("T1_Start", 23.96f, 0f, 1.41f, 4f, 8f, 347f, lane);
-            Deck("S3_A_HardFloor", 20.33f, -8f, 12.76f, 6f, 8f, 320.7f, lane);
-            var dive = new GameObject("S3_A_DiveEdge");
-            dive.transform.position = new Vector3(22.16f, 0.2f, 9.21f);
-            var diveBox = dive.AddComponent<BoxCollider>();
-            diveBox.isTrigger = true;
-            diveBox.size = new Vector3(6f, 2f, 2f);
-            dive.AddComponent<DiveEdge>();
-            var hard = new GameObject("S3_A_HardLanding");
-            hard.transform.position = new Vector3(20.33f, -8f, 12.76f);
-            hard.AddComponent<HardLandingMarker>();
-            Deck("T1_Land", 20.33f, -8f, 12.76f, 4f, 6f, 320.7f, lane);
-            Deck("R1_Deck", 16.53f, -8f, 17.4f, 12f, 12f, 299f, ringDeck);
-            Deck("R1_Bypass", 16.53f + 8f, -8f, 17.4f, 4f, 12f, 299f, lane);
-            Ring("S3_Ring_T1", new Vector3(16.53f, -7.95f, 17.4f));
-            Deck("T1_Merge", 6.04f, -8f, 23.23f, 4f, 4f, 279.8f, lane);
-            Ramp("T1_Ramp", 2.09f, -8f, 23.91f, -10f, 265.4f);
-            Deck("T1_JumpLand", -9.66f, -12f, 21.97f, 4f, 8f, 236.7f, lane);
-            Deck("T1_DashLand", -21.21f, -14f, 11.22f, 4f, 6f, 200.7f, lane);
-            Deck("S1_Deck", -23.33f, -14f, 5.61f, 18f, 18f, 171.5f, squad);
-            Ramp("T1_EndRamp", -20.67f, -14f, -12.19f, -16f, 139.9f);
-            Deck("C1", -15.52f, -16f, -18.31f, 4f, 6f, 123.1f, lane);
-            Checkpoint("C1", new Vector3(-15.52f, -15.1f, -18.31f), new Vector3(-15.52f, -15f, -18.31f));
+            PlaceEntry("s3_s3a_dive_takeoff_4x6", At(0f), Heading(0f));
+            Vector3 diveEdge = At(0f) + Forward(Heading(0f)) * 6f;
+            Dive("S3_A_DiveEdge", diveEdge + Vector3.up * 0.2f);
+            Vector3 hardEntry = diveEdge;
+            hardEntry.y = -8f;
+            PlaceEntry("s3_s3a_hard_floor_6x8", hardEntry, Heading(0f));
+            Hard("S3_A_HardLanding", hardEntry + Forward(Heading(0f)) * 4f);
+            Vector3 landEntry = hardEntry + Forward(Heading(0f)) * 8f;
+            PlaceEntry("s3_lane_4x4", landEntry, Heading(0f));
+            Join(landEntry + Forward(Heading(0f)) * 4f, At(18f), -8f);
 
-            Deck("T2_LaneA", -10.49f, -16f, -21.59f, 4f, 6f, 108.7f, lane);
-            Lift("L2", -4.81f, -16f, -23.51f, -24f);
-            Deck("T2_Land", -0.84f, -24f, -23.99f, 4f, 6f, 84.8f, lane);
-            Deck("T2_LaneB", 5.14f, -24f, -23.44f, 4f, 16f, 58.2f, lane);
-            Ramp("T2_Ramp", 18.73f, -24f, -15f, -26f, 29.1f);
-            Deck("T2_JumpLand", 23.64f, -28f, -4.15f, 4f, 8f, 0.4f, lane);
-            Deck("T2_DashLand", 21.11f, -30f, 11.43f, 4f, 6f, 324.4f, lane);
-            Deck("S2_Deck", 17.61f, -30f, 16.3f, 20f, 20f, 292.6f, squad);
-            Ramp("T2_EndRamp", -0.85f, -30f, 23.98f, -32f, 258.4f);
-            Deck("C2", -8.69f, -32f, 22.37f, 4f, 6f, 241.6f, lane);
-            Checkpoint("C2", new Vector3(-8.69f, -31.1f, 22.37f), new Vector3(-8.69f, -31f, 22.37f));
+            PlaceRing(18f, "S3_R1");
+            Put("s3_lane_4x4", 30f);
+            Put("s3_ramp_descend_4x8", 34f);
+            Put("s3_jump_landing_4x8", 46f);
+            Put("s3_jump_landing_4x6", 62f);
+            Put("s3_squad_deck_18x18", 68f);
+            Put("s3_ramp_descend_4x8", 86f);
+            Put("s3_lane_4x6", 94f);
+            CheckpointPad(94f);
+            Checkpoint("C1", At(94f, 3f) + Vector3.up * 0.9f, At(94f, 3f) + Vector3.up);
 
-            Deck("T3_Lane", -13.97f, -32f, 19.52f, 4f, 4f, 229.6f, lane);
-            WallRunGate();
-            Deck("T3_Land", -19.59f, -40f, 13.87f, 4f, 6f, 208.1f, lane);
-            Deck("R2_Deck", -22.42f, -40f, 8.57f, 12f, 12f, 186.5f, ringDeck);
-            Deck("R2_Bypass", -22.42f - 8f, -40f, 8.57f, 4f, 12f, 186.5f, lane);
-            Ring("S3_Ring_T3", new Vector3(-22.42f, -39.95f, 8.57f));
-            Deck("T3_Merge", -23.76f, -40f, -3.35f, 4f, 4f, 167.2f, lane);
-            Ramp("T3_Ramp", -22.88f, -40f, -7.25f, -42f, 152.8f);
-            Deck("T3_JumpLand", -16.57f, -44f, -17.36f, 4f, 8f, 124.1f, lane);
-            Deck("T3_DashLand", -2.21f, -46f, -23.9f, 4f, 6f, 88.1f, lane);
-            Deck("S3_Deck", 3.78f, -46f, -23.7f, 22f, 22f, 53.6f, squad);
-            Ramp("T3_EndRamp", 21.5f, -46f, -10.66f, -48f, 16.8f);
-            Deck("C3", 23.81f, -48f, -3f, 4f, 6f, 0f, lane);
-            Checkpoint("C3", new Vector3(23.81f, -47.1f, -3f), new Vector3(23.81f, -47f, -3f));
+            Put("s3_lane_4x6", 100f);
+            Lift("L2", 106f, -24f);
+            Put("s3_s3b_takeoff_4x6", 110f);
+            Put("s3_s3b_landing_4x4", 116f, 12f);
+            Put("s3_ramp_descend_4x8", 132f);
+            Put("s3_jump_landing_4x8", 144f);
+            Put("s3_jump_landing_4x6", 160f);
+            Put("s3_squad_deck_20x20", 166f);
+            Put("s3_ramp_descend_4x8", 186f);
+            Put("s3_lane_4x6", 194f);
+            CheckpointPad(194f);
+            Checkpoint("C2", At(194f, 3f) + Vector3.up * 0.9f, At(194f, 3f) + Vector3.up);
+            PlaceCentre("s3_cache_platform_4x4", At(194f, 3f, -27f, 7f), Heading(194f));
 
-            Deck("S4_Deck", 23.81f, -48f, 3f, 20f, 20f, 0f, squad);
-            Deck("Tip_Link", 23.81f, -48f, 23f, 4f, 4f, 0f, lane);
-            Deck("K1", 23.81f, -48f, 35f, 14f, 16f, 0f, printer);
-            Deck("K2", 23.81f, -48f, 48f, 6f, 10f, 0f, printer);
-            PrinterStation.Create("sector3_preboss", new Vector3(19.81f, -48f, 35f), new Vector3(22.81f, -47.1f, 35f), 3);
-            Checkpoint("S3_CP1", new Vector3(23.81f, -47.1f, 31f), new Vector3(23.81f, -47f, 29f));
+            Put("s3_lane_4x4", 200f);
+            Lift("L3", 204f, -40f);
+            Put("s3_lane_4x6", 208f);
+            PlaceRing(214f, "S3_R2");
+            float outward = Outward(214f);
+            PlaceCentre("s3_cache_platform_4x4", At(214f, 12f, null, outward * 12f), Heading(214f));
+            Put("s3_lane_4x4", 226f);
+            Put("s3_s3c_takeoff_ramp_4x8", 230f);
+            BuildS3C();
+            Put("s3_squad_deck_22x22", 264f);
+            BuildS3D();
+            Put("s3_ramp_descend_4x8", 286f);
+            Put("s3_lane_4x6", 294f);
+            CheckpointPad(294f);
+            Checkpoint("C3", At(294f, 3f) + Vector3.up * 0.9f, At(294f, 3f) + Vector3.up);
+            if (BuildProfile.Target)
+                BuildS3F();
+
+            const float x = 23.81f;
+            const float y = -48f;
+            PlaceEntry("s3_squad_deck_20x20", new Vector3(x, y, 3f), 0f);
+            PlaceEntry("s3_lane_4x4", new Vector3(x, y, 23f), 0f);
+            PlaceEntry("s3_k1_printer_room_14x16", new Vector3(x, y, 27f), 0f);
+            PlaceCentre("s3_printer_4x4", new Vector3(x - 4f, y, 35f), 0f);
+            PrinterStation.Create("sector3_preboss", new Vector3(x - 4f, y, 35f), new Vector3(x - 1f, y + 0.9f, 35f), 3);
+            Checkpoint("S3_CP1", new Vector3(x, y + 0.9f, 31f), new Vector3(x, y + 1f, 29f));
+            PlaceEntry("s3_k2_corridor_6x10", new Vector3(x, y, 43f), 0f);
+            Checkpoint("S3_GATE", new Vector3(x, y + 0.9f, 51f), new Vector3(x, y + 1f, 51f));
+            PlaceEntry("s3_c23_boss_gate_6x6", new Vector3(x, y, 53f), 0f);
+            NoLedge(GameObject.Find("s3_c23_boss_gate_6x6"));
             Gate();
-            Checkpoint("S3_Start", new Vector3(23.96f, 0.9f, 1.41f), new Vector3(23.96f, 1f, 1.41f));
+            Checkpoint("S3_Start", new Vector3(0f, 12.9f, 0f), At(0f, 2f) + Vector3.up);
+            CheckpointPad(0f, 2f);
+
+            PlaceCentre("s3_cr1_spire_segment_t1", Vector3.zero, 0f, false);
+            PlaceCentre("s3_cr1_spire_segment_t2", new Vector3(0f, -16f, 0f), 0f, false);
+            PlaceCentre("s3_cr1_spire_segment_t3", new Vector3(0f, -32f, 0f), 0f, false);
+            PlaceCentre("s3_bg_underside_slab", new Vector3(0f, 14f, 0f), 0f, false);
+            PlaceCentre("s3_bg_support_fins", new Vector3(0f, 14f, 0f), 0f, false);
+        }
+
+        void BuildS3C()
+        {
+            float heading = 138.4f;
+            Vector3 gapStart = At(238f);
+            var left = PlaceEntry("s3_s3c_wall_left_10m", gapStart + Forward(heading) - Right(heading) * 2f, heading, true, true);
+            left.transform.localScale = new Vector3(-1f, 1f, 1f);
+            NoLedge(left);
+            var right = PlaceEntry("s3_s3c_wall_right_15m", gapStart + Forward(heading) * 7f + Right(heading) * 2f, heading, true, true);
+            NoLedge(right);
+            var divider = PlaceEntry("s3_s3c_divider_left_2m", gapStart + Forward(heading) * 11f, heading);
+            NoLedge(divider);
+            Vector3 landing = gapStart + Forward(heading) * 22f;
+            landing.y = -46f;
+            PlaceEntry("s3_s3c_landing_4x4", landing, heading);
+            Join(landing + Forward(heading) * 4f, At(264f), -46f);
+        }
+
+        void BuildS3D()
+        {
+            Vector3 side = At(264f, 4f, -46f, 15f);
+            PlaceCentre("s3_lane_4x4", side, Heading(264f));
+            var ramp = GreyboxPlay.Box("S3_D_Access", side + Right(Heading(264f)) * 4f + Vector3.up * 4f, new Vector3(4f, 0.4f, 8.5f), new Color(0.35f, 0.55f, 0.42f));
+            ramp.transform.rotation = Quaternion.Euler(-45f, Heading(264f) + 90f, 0f);
+            Vector3 dive = At(264f, 4f, -38f, 15f);
+            PlaceCentre("s3_s3d_dive_platform_4x4", dive, Heading(264f));
+            Dive("S3_D_DiveEdge", dive + Forward(Heading(264f)) * 2f + Vector3.up * 0.2f);
+            Vector3 cache = dive + Forward(Heading(264f)) * 4f;
+            cache.y = -46f;
+            PlaceCentre("s3_cache_platform_4x4", cache, Heading(264f));
+            Hard("S3_D_HardLanding", cache);
+        }
+
+        void BuildS3F()
+        {
+            NoLedge(PlaceEntry("s3_s3f_wall_16m", At(294f, 5.6f, null, 2f), Heading(294f) + 90f, true, true));
+            NoLedge(PlaceEntry("s3_s3f_wall_16m", At(294f, 0.4f, null, 18f), Heading(294f) - 90f, true, true));
+            PlaceCentre("s3_cache_platform_4x4", At(294f, 3f, null, 20f), Heading(294f));
+        }
+
+        void PlaceRing(float route, string id)
+        {
+            Put("s3_ring_deck_12x12", route);
+            float outward = Outward(route);
+            Put("s3_ring_bypass_4x12", route, 0f, null, outward * 8f);
+            Diagonal(At(route), At(route, 0f, null, outward * 8f));
+            Diagonal(At(route, 12f, null, outward * 8f), At(route, 12f));
+            Ring(id, At(route, 6f) + Vector3.up * 0.05f);
+        }
+
+        void Join(Vector3 from, Vector3 to, float y)
+        {
+            Vector3 delta = to - from;
+            delta.y = 0f;
+            float dist = delta.magnitude;
+            if (dist < 0.4f)
+                return;
+            float yaw = Mathf.Atan2(delta.x, delta.z) * Mathf.Rad2Deg;
+            Vector3 dir = delta / dist;
+            float placed = 0f;
+            while (placed < dist - 0.2f)
+            {
+                string piece = dist - placed >= 6f ? "s3_lane_4x6" : "s3_lane_4x4";
+                float length = piece == "s3_lane_4x6" ? 6f : 4f;
+                Vector3 entry = from + dir * placed;
+                entry.y = y;
+                PlaceEntry(piece, entry, yaw);
+                placed += Mathf.Min(length, dist - placed + 0.2f);
+            }
+        }
+
+        void Diagonal(Vector3 from, Vector3 to)
+        {
+            Vector3 delta = to - from;
+            PlaceEntry("s3_bypass_wedge_4x3", from, Mathf.Atan2(delta.x, delta.z) * Mathf.Rad2Deg);
         }
 
         void PlaceSquads(Transform player)
         {
             var run = RunState.Ensure();
-            PlaceSquad("S3_S1", 1, player, new Vector3(-23.33f, -13f, 5.61f), new Vector3(18f, 4f, 2f), SquadTrigger.BuildS3MvpS1("S3_S1", new Vector3(-23.33f, -14f, 5.61f)), run.SquadCleared("S3_S1"), -23.33f, -14f, 5.61f, 18f, 171.5f, 3);
-            PlaceSquad("S3_S2", 2, player, new Vector3(17.61f, -29f, 16.3f), new Vector3(20f, 4f, 2f), SquadTrigger.BuildS3MvpS2("S3_S2", new Vector3(17.61f, -30f, 16.3f)), run.SquadCleared("S3_S2"), 17.61f, -30f, 16.3f, 20f, 292.6f, 2);
-            PlaceSquad("S3_S3", 2, player, new Vector3(3.78f, -45f, -23.7f), new Vector3(22f, 4f, 2f), SquadTrigger.BuildS3MvpS3("S3_S3", new Vector3(3.78f, -46f, -23.7f)), run.SquadCleared("S3_S3"), 3.78f, -46f, -23.7f, 22f, 53.6f, 3);
+            PlaceSquad("S3_S1", 1, player, Centre(68f, 18f), SquadTrigger.BuildS3MvpS1("S3_S1", Centre(68f, 18f)), run.SquadCleared("S3_S1"), 18f, Heading(68f), 3);
+            PlaceSquad("S3_S2", 2, player, Centre(166f, 20f), SquadTrigger.BuildS3MvpS2("S3_S2", Centre(166f, 20f)), run.SquadCleared("S3_S2"), 20f, Heading(166f), 2);
+            PlaceSquad("S3_S3", 2, player, Centre(264f, 22f), SquadTrigger.BuildS3MvpS3("S3_S3", Centre(264f, 22f)), run.SquadCleared("S3_S3"), 22f, Heading(264f), 3);
+            Barricades(Centre(68f, 18f), Heading(68f), 18f);
+            Barricades(Centre(166f, 20f), Heading(166f), 20f);
+            Barricades(Centre(264f, 22f), Heading(264f), 22f);
         }
 
-        static void PlaceSquad(string id, int fight, Transform player, Vector3 trigger, Vector3 size, SquadWave[] waves, bool cleared, float x, float y, float z, float width, float heading, int bonus)
+        void Barricades(Vector3 centre, float heading, float width)
+        {
+            PlaceCentre("s3_b5_barricade_4x2", centre + Right(heading) * 6f - Forward(heading) * 4f, heading);
+            PlaceCentre("s3_b5_barricade_4x2", centre - Right(heading) * 6f - Forward(heading) * 4f, heading);
+            PlaceEntry("s3_combat_pad_6x4x1", centre + Forward(heading) * 2f, heading);
+            for (int i = 0; i < 4; i++)
+            {
+                float yaw = heading + i * 90f;
+                var wall = GreyboxPlay.Box("SquadSeal", centre + Forward(yaw) * (width * 0.5f) + Vector3.up * 2f, new Vector3(width, 4f, 0.3f), new Color(0.3f, 0.32f, 0.34f));
+                wall.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+                var renderer = wall.GetComponent<Renderer>();
+                if (renderer != null)
+                    renderer.enabled = false;
+            }
+        }
+
+        static void PlaceSquad(string id, int fight, Transform player, Vector3 centre, SquadWave[] waves, bool cleared, float width, float heading, int bonus)
         {
             if (cleared)
                 return;
             var go = new GameObject("SquadTrigger_" + id);
             var squad = go.AddComponent<SquadTrigger>();
-            squad.Configure(id, fight, player, trigger, size, waves);
+            squad.Configure(id, fight, player, centre + Vector3.up, new Vector3(width, 4f, 2f), waves);
             squad.ClearBonusXp = bonus;
             Quaternion rot = Quaternion.Euler(0f, heading, 0f);
             Vector3 forward = rot * Vector3.forward;
             float half = width * 0.5f;
-            var entry = GreyboxPlay.Box(id + "_EntryBarrier", new Vector3(x, y + 2f, z) - forward * half, new Vector3(width, 4f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
-            var exit = GreyboxPlay.Box(id + "_ExitBarrier", new Vector3(x, y + 2f, z) + forward * half, new Vector3(width, 4f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
+            var entry = GreyboxPlay.Box(id + "_EntryBarrier", centre + Vector3.up * 2f - forward * half, new Vector3(width, 4f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
+            var exit = GreyboxPlay.Box(id + "_ExitBarrier", centre + Vector3.up * 2f + forward * half, new Vector3(width, 4f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
             entry.transform.rotation = rot;
             exit.transform.rotation = rot;
             squad.SetBarriers(entry, exit);
         }
 
-        static void Deck(string name, float x, float y, float z, float width, float length, float heading, Color color)
+        void Put(string piece, float route, float along = 0f, float? y = null, float lat = 0f)
         {
-            var go = GreyboxPlay.Box(name, new Vector3(x, y - 0.25f, z), new Vector3(width, 0.5f, length), color);
-            go.transform.rotation = Quaternion.Euler(0f, heading, 0f);
+            PlaceEntry(piece, At(route, along, y, lat), Heading(route));
         }
 
-        static void Ramp(string name, float x, float y, float z, float endY, float heading)
+        void CheckpointPad(float route, float along = 3f)
         {
-            var go = GreyboxPlay.Box(name, new Vector3(x, (y + endY) * 0.5f - 0.25f, z), new Vector3(4f, 0.5f, 8.2f), new Color(0.84f, 0.67f, 0.59f));
-            float drop = y - endY;
-            go.transform.rotation = Quaternion.Euler(Mathf.Atan2(drop, 8f) * Mathf.Rad2Deg, heading, 0f);
+            PlaceCentre("s3_checkpoint_pad_2x2", At(route, along), Heading(route));
         }
 
-        static void WallRunGate()
+        GameObject PlaceEntry(string piece, Vector3 entry, float yaw, bool collide = true, bool wallRun = false)
         {
-            // Gap from T3_Lane (Y -32) to T3_Land (Y -40). Walls sit 4 m apart so a tangent wall jump reaches the far wall.
-            var left = GreyboxPlay.Box("S3_C_WallLeft", new Vector3(-15.2f, -32f, 17.4f), new Vector3(0.5f, 10f, 8f), new Color(0.13f, 0.78f, 0.85f));
-            left.layer = 8;
-            left.tag = "WallRunnable";
-            var right = GreyboxPlay.Box("S3_C_WallRight", new Vector3(-18.7f, -34f, 15.2f), new Vector3(0.5f, 10f, 8f), new Color(0.13f, 0.78f, 0.85f));
-            right.layer = 8;
-            right.tag = "WallRunnable";
-            Deck("S3_C_Land", -19.59f, -40f, 13.87f, 4f, 6f, 208.1f, new Color(0.78f, 0.80f, 0.82f));
+            return Place(piece, entry, yaw, collide, wallRun);
         }
 
-        static void Lift(string name, float x, float y, float z, float bottomY)
+        GameObject PlaceCentre(string piece, Vector3 centre, float yaw, bool collide = true, bool lift = false)
         {
-            var go = GreyboxPlay.Box(name, new Vector3(x, y - 0.25f, z), new Vector3(4f, 0.5f, 4f), new Color(0.16f, 0.47f, 0.82f));
+            var go = Place(piece, centre, yaw, collide, false);
+            if (lift)
+                ArmLift(go, true, 0f);
+            return go;
+        }
+
+        GameObject Place(string piece, Vector3 position, float yaw, bool collide, bool wallRun)
+        {
+            GameObject prefab = _kit != null ? _kit.Find(piece) : null;
+            GameObject go;
+            if (prefab != null)
+            {
+                go = Instantiate(prefab, position, Quaternion.Euler(0f, yaw, 0f));
+                go.name = piece;
+                PrepareColliders(go, collide);
+            }
+            else
+            {
+                go = GreyboxPlay.Box(piece, position + Vector3.down * 0.25f, Fallback(piece), new Color(0.45f, 0.48f, 0.52f));
+                go.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+                if (!collide)
+                    go.GetComponent<Collider>().enabled = false;
+            }
+            if (wallRun)
+            {
+                go.layer = 8;
+                go.tag = "WallRunnable";
+            }
+            return go;
+        }
+
+        static Vector3 Fallback(string piece)
+        {
+            if (piece.Contains("squad_deck_18")) return new Vector3(18f, 0.5f, 18f);
+            if (piece.Contains("squad_deck_20")) return new Vector3(20f, 0.5f, 20f);
+            if (piece.Contains("squad_deck_22")) return new Vector3(22f, 0.5f, 22f);
+            if (piece.Contains("ring_deck") || piece.Contains("crown_anchor")) return new Vector3(12f, 0.5f, 12f);
+            if (piece.Contains("connector")) return new Vector3(4f, 0.5f, 12f);
+            if (piece.Contains("k1_printer")) return new Vector3(14f, 0.5f, 16f);
+            if (piece.Contains("wall")) return new Vector3(0.5f, 8f, 10f);
+            return new Vector3(4f, 0.5f, 6f);
+        }
+
+        static void PrepareColliders(GameObject root, bool collide)
+        {
+            bool foundCol = false;
+            foreach (var filter in root.GetComponentsInChildren<MeshFilter>())
+            {
+                if (filter.name.IndexOf("COL", System.StringComparison.OrdinalIgnoreCase) < 0)
+                    continue;
+                foundCol = true;
+                var renderer = filter.GetComponent<Renderer>();
+                if (renderer != null)
+                    renderer.enabled = false;
+                if (!collide)
+                    continue;
+                var meshCollider = filter.GetComponent<MeshCollider>();
+                if (meshCollider == null)
+                    meshCollider = filter.gameObject.AddComponent<MeshCollider>();
+                meshCollider.sharedMesh = filter.sharedMesh;
+            }
+            if (!foundCol && collide && root.GetComponentInChildren<Collider>() == null)
+                root.AddComponent<BoxCollider>();
+        }
+
+        void Lift(string name, float route, float bottomY)
+        {
+            var go = PlaceEntry("s3_cr2_lift_4x4", At(route), Heading(route));
+            go.name = name;
+            ArmLift(go, false, bottomY);
+        }
+
+        static void ArmLift(GameObject go, bool transfer, float bottomY)
+        {
             var mover = go.AddComponent<MovingDeck>();
             mover.axis = Vector3.down;
-            mover.amplitude = Mathf.Abs(bottomY - y) * 0.5f;
-            mover.period = 7f;
             mover.shuttle = true;
-            mover.hold = 1.5f;
-            mover.travel = 2f;
-        }
-
-        static void TransferLift()
-        {
-            var go = GreyboxPlay.Box("TransferLift", new Vector3(0f, 11.75f, -6f), new Vector3(6f, 0.5f, 6f), new Color(0.16f, 0.47f, 0.82f));
-            var mover = go.AddComponent<MovingDeck>();
-            mover.axis = Vector3.down;
-            mover.amplitude = 6f;
-            mover.period = 12f;
-            mover.shuttle = true;
-            mover.hold = 2f;
-            mover.travel = 3f;
+            if (transfer)
+            {
+                mover.amplitude = 6f;
+                mover.period = 6f;
+                mover.hold = 2f;
+                mover.travel = 3f;
+            }
+            else
+            {
+                mover.amplitude = Mathf.Abs(bottomY - go.transform.position.y) * 0.5f;
+                mover.period = 4f;
+                mover.hold = 1.5f;
+                mover.travel = 2f;
+            }
         }
 
         static void Checkpoint(string id, Vector3 respawn, Vector3 trigger)
         {
-            var marker = GreyboxPlay.Box(id, trigger + Vector3.up * 0.6f, new Vector3(1.2f, 1.2f, 1.2f), new Color(0.56f, 0.36f, 0.85f));
-            marker.GetComponent<Collider>().isTrigger = true;
             var go = new GameObject(id + "_Trigger");
             go.transform.position = trigger;
             var box = go.AddComponent<BoxCollider>();
@@ -238,22 +439,19 @@ namespace Game.Greybox
             cp.sceneName = GameFlow.Sector3Scene;
         }
 
-        static void Ring(string name, Vector3 position)
+        static void Ring(string id, Vector3 position)
         {
             var go = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            go.name = name;
+            go.name = id;
             go.transform.position = position;
             go.transform.localScale = new Vector3(8f, 0.04f, 8f);
             go.GetComponent<Collider>().isTrigger = true;
             go.GetComponent<Renderer>().material.color = new Color(0.14f, 0.14f, 0.16f);
-            var ring = go.AddComponent<EnergyRing>();
-            ring.ringId = name;
+            go.AddComponent<EnergyRing>().ringId = id;
         }
 
         static void Gate()
         {
-            var gate = GreyboxPlay.Box("BossGate", new Vector3(23.81f, -45f, 53f), new Vector3(6f, 6f, 0.6f), new Color(0.56f, 0.36f, 0.85f));
-            gate.GetComponent<Collider>().isTrigger = true;
             var go = new GameObject("BossGate_Trigger");
             go.transform.position = new Vector3(23.81f, -46f, 52f);
             var box = go.AddComponent<BoxCollider>();
@@ -263,7 +461,66 @@ namespace Game.Greybox
             bossGate.destinationScene = GameFlow.Sector3ArenaScene;
             bossGate.checkpointId = "S3_GATE";
             bossGate.checkpointScene = GameFlow.Sector3Scene;
-            bossGate.checkpointPosition = new Vector3(23.81f, -47.1f, 50f);
+            bossGate.checkpointPosition = new Vector3(23.81f, -47.1f, 51f);
         }
+
+        static void Dive(string name, Vector3 position)
+        {
+            var dive = new GameObject(name);
+            dive.transform.position = position;
+            var box = dive.AddComponent<BoxCollider>();
+            box.isTrigger = true;
+            box.size = new Vector3(6f, 2f, 2f);
+            dive.AddComponent<DiveEdge>();
+        }
+
+        static void Hard(string name, Vector3 position)
+        {
+            var hard = new GameObject(name);
+            hard.transform.position = position;
+            hard.AddComponent<HardLandingMarker>();
+        }
+
+        static void NoLedge(GameObject go)
+        {
+            if (go != null)
+                go.tag = "NoLedgeGrab";
+        }
+
+        static Vector3 Centre(float route, float length) => At(route, length * 0.5f);
+
+        static float Outward(float route)
+        {
+            Vector3 p = At(route);
+            float h = Heading(route) * Mathf.Deg2Rad;
+            return (p.x * Mathf.Cos(h) - p.z * Mathf.Sin(h)) > 0f ? 1f : -1f;
+        }
+
+        static Vector3 At(float route, float along = 0f, float? y = null, float lat = 0f)
+        {
+            int i = Index(route);
+            float h = RouteHeading[i] * Mathf.Deg2Rad;
+            Vector3 forward = new Vector3(Mathf.Sin(h), 0f, Mathf.Cos(h));
+            Vector3 right = new Vector3(Mathf.Cos(h), 0f, -Mathf.Sin(h));
+            Vector3 result = RoutePos[i] + forward * along + right * lat;
+            if (y.HasValue)
+                result.y = y.Value;
+            return result;
+        }
+
+        static float Heading(float route) => RouteHeading[Index(route)];
+
+        static int Index(float route)
+        {
+            for (int i = 0; i < RouteKeys.Length; i++)
+            {
+                if (Mathf.Abs(RouteKeys[i] - route) < 0.01f)
+                    return i;
+            }
+            return 0;
+        }
+
+        static Vector3 Forward(float heading) => Quaternion.Euler(0f, heading, 0f) * Vector3.forward;
+        static Vector3 Right(float heading) => Quaternion.Euler(0f, heading, 0f) * Vector3.right;
     }
 }

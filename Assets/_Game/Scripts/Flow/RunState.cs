@@ -324,7 +324,7 @@ namespace Game.Flow
             else if (scene == GameFlow.Sector2Scene)
                 CheckpointPosition = new Vector3(0f, 0.9f, 4f);
             else if (scene == GameFlow.Sector3Scene)
-                CheckpointPosition = new Vector3(23.96f, 0.9f, 1.41f);
+                CheckpointPosition = new Vector3(0f, 12.9f, 0f);
             else if (scene == GameFlow.Sector3ArenaScene)
                 CheckpointPosition = new Vector3(0f, 0.9f, -18f);
             else if (scene == GameFlow.Sector4Scene)

@@ -7,8 +7,8 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: M_S2_KitAtlas
-    second: {fileID: 2100000, guid: 03a67860b902411b930701aa2c3c96e4, type: 2}
+      name: M_S3_KitAtlas
+    second: {fileID: 2100000, guid: 4c8e2a91b7d0465fa1c3e8b0d5f62917, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0

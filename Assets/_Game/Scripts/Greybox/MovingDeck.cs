@@ -77,13 +77,27 @@ namespace Game.Greybox
             if (player == null)
                 return;
             Vector3 p = player.transform.position;
-            Vector3 local = p - transform.position;
-            if (Mathf.Abs(local.x) > transform.localScale.x * 0.5f + 0.4f)
-                return;
-            if (Mathf.Abs(local.z) > transform.localScale.z * 0.5f + 0.4f)
-                return;
-            if (p.y < transform.position.y || p.y > transform.position.y + 2.2f)
-                return;
+            var col = GetComponentInChildren<Collider>();
+            if (col != null)
+            {
+                Bounds bounds = col.bounds;
+                if (p.x < bounds.min.x - 0.4f || p.x > bounds.max.x + 0.4f)
+                    return;
+                if (p.z < bounds.min.z - 0.4f || p.z > bounds.max.z + 0.4f)
+                    return;
+                if (p.y < bounds.max.y - 0.2f || p.y > bounds.max.y + 2.2f)
+                    return;
+            }
+            else
+            {
+                Vector3 local = p - transform.position;
+                if (Mathf.Abs(local.x) > transform.localScale.x * 0.5f + 0.4f)
+                    return;
+                if (Mathf.Abs(local.z) > transform.localScale.z * 0.5f + 0.4f)
+                    return;
+                if (p.y < transform.position.y || p.y > transform.position.y + 2.2f)
+                    return;
+            }
             player.GetComponent<CharacterController>().Move(delta);
         }
     }

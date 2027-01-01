@@ -114,10 +114,13 @@ namespace Game.Greybox
             Lanes(8f, 16f);
             Place("s2_squad_deck_18x18", new Vector3(0f, 0f, 25f));
             Barriers(25f);
+            GreyboxPlay.Box("S2_RestApproach", new Vector3(0f, -0.25f, 40.4f), new Vector3(8f, 0.5f, 12.8f), new Color(0.42f, 0.40f, 0.38f));
             RestCheckpoint.Create("s2_rest", "S2-RC", new Vector3(0f, 0f, 48f), GameFlow.Sector2Scene);
+            GreyboxPlay.Box("S2_RestExit", new Vector3(0f, -0.25f, 57.6f), new Vector3(8f, 0.5f, 16.8f), new Color(0.42f, 0.40f, 0.38f));
             Place("s2_squad_deck_20x20", new Vector3(0f, 0f, 76f));
             Barriers(76f);
             Lanes(86f, 94f);
+            GreyboxPlay.Box("S2_QuestApproach", new Vector3(0f, -0.25f, 98f), new Vector3(8f, 0.5f, 8f), new Color(0.42f, 0.40f, 0.38f));
             BuildJumpQuest();
             Place("s2_k1_printer_room_14x16", new Vector3(0f, 0f, 206f));
             PlacePrinter("s2_c20_printer_4x4", new Vector3(-4f, 0f, 214f));

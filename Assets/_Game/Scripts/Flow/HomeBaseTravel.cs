@@ -107,6 +107,7 @@ namespace Game.Flow
                 return;
             }
 
+            PlayerResources.ClearTraversalFlags();
             PrinterStation.FinishOrClearPending();
             station.Close();
             var combat = motor.GetComponent<KatanaCombatController>();

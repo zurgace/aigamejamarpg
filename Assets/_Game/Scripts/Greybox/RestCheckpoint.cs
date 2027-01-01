@@ -16,6 +16,7 @@ namespace Game.Greybox
         public string sceneName;
         bool _open;
         Transform _player;
+        PrinterStation _station;
 
         public static RestCheckpoint Create(string restId, string checkpointId, Vector3 center, string sceneName)
         {
@@ -48,7 +49,10 @@ namespace Game.Greybox
             motor?.SetCheckpoint(respawn);
             var vitals = motor != null ? motor.GetComponent<PlayerVitals>() : null;
             if (vitals != null)
+            {
                 vitals.Heal(vitals.MaxHp);
+                vitals.ResetPosture();
+            }
             motor?.GetComponent<PlayerResources>()?.RefillAll();
             Game.UI.CombatHud.ShowPrompt("Rested");
         }
@@ -76,8 +80,9 @@ namespace Game.Greybox
             GUI.Label(new Rect(60, 70, 280, 22), "HP, mana and stamina restored.");
             if (GUI.Button(new Rect(60, 110, 140, 32), "Home base"))
             {
-                var station = PrinterStation.Create(restId, transform.position + Vector3.left * 3f, transform.position, 1);
-                HomeBaseTravel.Ensure().GoToBase(station);
+                if (_station == null)
+                    _station = PrinterStation.Create(restId, transform.position + Vector3.left * 3f, respawn, 1);
+                HomeBaseTravel.Ensure().GoToBase(_station);
                 _open = false;
             }
             if (GUI.Button(new Rect(210, 110, 100, 32), "Close"))

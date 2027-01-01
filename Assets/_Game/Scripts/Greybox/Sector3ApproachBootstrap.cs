@@ -278,23 +278,28 @@ namespace Game.Greybox
         void PlaceSquads(Transform player)
         {
             var run = RunState.Ensure();
-            PlaceSquad("S3_S1", 1, player, new Vector3(40f, 4f, 20f), SquadTrigger.BuildS3MvpS1("S3_S1", new Vector3(40f, 0f, 20f)), run.SquadCleared("S3_S1"), 18f, 0f, 3);
-            PlaceSquad("S3_S2", 2, player, new Vector3(40f, 4f, 120f), SquadTrigger.BuildS3MvpS2("S3_S2", new Vector3(40f, 0f, 120f)), run.SquadCleared("S3_S2"), 20f, 0f, 2);
-            PlaceSquad("S3_S3", 2, player, new Vector3(40f, 4f, 150f), SquadTrigger.BuildS3MvpS3("S3_S3", new Vector3(40f, 0f, 150f)), run.SquadCleared("S3_S3"), 22f, 0f, 3);
+            PlaceSquad("S3_S1", 1, player, new Vector3(40f, 0f, 20f), SquadTrigger.BuildS3MvpS1("S3_S1", new Vector3(40f, 0f, 20f)), run.SquadCleared("S3_S1"), 18f, 0f, 3);
+            PlaceSquad("S3_S2", 2, player, new Vector3(40f, 0f, 120f), SquadTrigger.BuildS3MvpS2("S3_S2", new Vector3(40f, 0f, 120f)), run.SquadCleared("S3_S2"), 20f, 0f, 2);
+            PlaceSquad("S3_S3", 2, player, new Vector3(40f, 0f, 150f), SquadTrigger.BuildS3MvpS3("S3_S3", new Vector3(40f, 0f, 150f)), run.SquadCleared("S3_S3"), 22f, 0f, 3);
         }
 
         void BuildHalls()
         {
             GreyboxPlay.Box("S3_HallLink", new Vector3(20f, -0.25f, 0f), new Vector3(40f, 0.5f, 6f), new Color(0.35f, 0.38f, 0.42f));
             GreyboxPlay.Box("S3_HallA", new Vector3(40f, -0.25f, 40f), new Vector3(18f, 0.5f, 80f), new Color(0.35f, 0.38f, 0.42f));
+            GreyboxPlay.Box("S3_RestDeck", new Vector3(40f, -0.25f, 85f), new Vector3(18f, 0.5f, 10f), new Color(0.35f, 0.38f, 0.42f));
             RestCheckpoint.Create("s3_rest", "S3-RC", new Vector3(40f, 0f, 86f), GameFlow.Sector3Scene);
             GreyboxPlay.Box("S3_HallB", new Vector3(40f, -0.25f, 135f), new Vector3(20f, 0.5f, 90f), new Color(0.35f, 0.38f, 0.42f));
+            Vector3 hallEnd = new Vector3(40f, 0f, 180f);
             Vector3 spiral = At(0f);
-            GreyboxPlay.Box("S3_HallToSpiral", (new Vector3(40f, 0f, 180f) + spiral) * 0.5f + Vector3.down * 0.25f, new Vector3(8f, 0.5f, Vector3.Distance(new Vector3(40f, 0f, 180f), spiral)), new Color(0.35f, 0.38f, 0.42f));
-            JumpQuestStart.Place("S3-JQ", spiral + Vector3.up, false);
+            Vector3 delta = spiral - hallEnd;
+            var link = GreyboxPlay.Box("S3_HallToSpiral", (hallEnd + spiral) * 0.5f + Vector3.down * 0.25f, new Vector3(8f, 0.5f, delta.magnitude), new Color(0.35f, 0.38f, 0.42f));
+            link.transform.rotation = Quaternion.LookRotation(delta.normalized, Vector3.up);
+            JumpQuestStart.Place("S3-JQ", hallEnd + Vector3.up, false);
+            JumpQuestExit.Place("S3-JQ-Exit", At(294f) + Vector3.up);
             Checkpoint("S3-RC", new Vector3(40f, 0.9f, 86f), new Vector3(40f, 1f, 86f));
-            Checkpoint("S3-JQ", spiral + Vector3.up * 0.9f, spiral + Vector3.up);
-            RequiredTraversal.Place("S3_Required_Dive", At(0f) + Vector3.up, new Vector3(6f, 4f, 6f), "cliff_dive");
+            Checkpoint("S3-JQ", hallEnd + Vector3.up * 0.9f, hallEnd + Vector3.up);
+            RequiredTraversal.Place("S3_Required_Dive", spiral + Vector3.up, new Vector3(6f, 4f, 6f), "cliff_dive");
             LandingPad.Place("S3_Land_C1", At(94f) + Vector3.up, new Vector3(6f, 3f, 6f));
         }
 

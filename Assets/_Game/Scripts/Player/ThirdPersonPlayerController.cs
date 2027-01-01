@@ -614,6 +614,7 @@ namespace Game.Player
             }
 
             MoveToCheckpoint();
+            Game.Player.PlayerResources.ClearTraversalFlags();
             GetComponent<Game.Player.PlayerResources>()?.RefillAll();
             var katana = GetComponentInChildren<KatanaVisibility>(true);
             if (katana != null) katana.ResetToSheathed();
@@ -629,6 +630,7 @@ namespace Game.Player
         void RetryAfterDeath()
         {
             MoveToCheckpoint();
+            Game.Player.PlayerResources.ClearTraversalFlags();
             Game.Enemies.SquadTrigger.ResetActiveSquads();
             Respawned?.Invoke();
             _vitals?.ResetVitals();

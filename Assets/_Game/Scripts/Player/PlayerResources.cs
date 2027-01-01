@@ -12,6 +12,12 @@ namespace Game.Player
         public static bool WallRunTrial { get; set; }
         public static bool InJumpQuest { get; set; }
 
+        public static void ClearTraversalFlags()
+        {
+            WallRunTrial = false;
+            InJumpQuest = false;
+        }
+
         ResourceTuning _tuning;
         float _mana;
         float _stamina;

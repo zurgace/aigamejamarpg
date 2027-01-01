@@ -177,6 +177,7 @@ namespace Game.Flow
             ChosenId = chosen.id;
             ChosenName = chosen.displayName;
             InRun = true;
+            Game.Player.PlayerResources.ClearTraversalFlags();
             Game.Enemies.FodderRoster.ResetRun();
             Scrap = 0;
             Level = 1;
@@ -215,6 +216,7 @@ namespace Game.Flow
         public void ClearRun()
         {
             InRun = false;
+            Game.Player.PlayerResources.ClearTraversalFlags();
             ChosenId = null;
             ChosenName = null;
             Lineup = null;
@@ -594,6 +596,8 @@ namespace Game.Flow
             CasterTier = 0;
             _ownedAbilities.Clear();
             _abilityLevels.Clear();
+            for (int i = 0; i < _equippedSlots.Length; i++)
+                _equippedSlots[i] = null;
             _defeatedSectors.Clear();
             ClearReturnAnchor();
             HasStoredResources = false;

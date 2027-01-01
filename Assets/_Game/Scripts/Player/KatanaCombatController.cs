@@ -534,6 +534,11 @@ namespace Game.Player
         readonly System.Collections.Generic.Dictionary<string, float> _abilityCooldowns = new System.Collections.Generic.Dictionary<string, float>();
         float _abilityGap;
         string _activeAbility;
+        bool _abilityHitLanded;
+        public float AbilityGap => _abilityGap;
+        public string ActiveAbility => _activeAbility;
+        public float QuickDrawBuffer => _quickDrawBuffer;
+        public bool HasTurret => _turret != null;
 
         void TryStartSignature()
         {
@@ -556,28 +561,68 @@ namespace Game.Player
         void StartAbility(string id, int slot)
         {
             if (_abilityGap > 0f || !string.IsNullOrEmpty(_activeAbility))
-                return;
-            if (_abilityCooldowns.TryGetValue(id, out float left) && left > 0f)
-                return;
-            _quickDrawBuffer = 0.20f;
-            switch (id)
             {
-                case "FoundryPiston": TryStartFoundryPiston(); break;
-                case "PocketAstrolabe": TryStartPocketAstrolabe(); break;
-                case "FieldPrism": TryStartFieldPrism(); break;
-                case "LanternExchange": TryStartLanternExchange(); break;
-                case "CommandSweep": TryStartCommandSweep(); break;
-                case "WheelstepRhythm": TryStartWheelstep(); break;
-                case "FoldstepDraw": TryStartFoldstep(); break;
-                case "SecondStep": TryStartSecondStep(); break;
-                case "CatchlineDraw": TryStartCatchline(); break;
-                default:
-                    LastCombatEvent = "Ability not built";
-                    return;
+                RefuseAbility();
+                return;
+            }
+            if (_abilityCooldowns.TryGetValue(id, out float left) && left > 0f)
+            {
+                RefuseAbility();
+                return;
+            }
+            _quickDrawBuffer = 0.20f;
+            bool started = id switch
+            {
+                "FoundryPiston" => TryStartFoundryPiston(),
+                "PocketAstrolabe" => TryStartPocketAstrolabe(),
+                "FieldPrism" => TryStartFieldPrism(),
+                "LanternExchange" => TryStartLanternExchange(),
+                "CommandSweep" => TryStartCommandSweep(),
+                "WheelstepRhythm" => TryStartWheelstep(),
+                "FoldstepDraw" => TryStartFoldstep(),
+                "SecondStep" => TryStartSecondStep(),
+                "CatchlineDraw" => TryStartCatchline(),
+                _ => false
+            };
+            if (!started)
+            {
+                _quickDrawBuffer = 0f;
+                RefuseAbility();
+                return;
             }
             _abilityGap = 0.75f;
             _activeAbility = id;
+            _abilityHitLanded = false;
             Game.Combat.CombatEvents.RaiseAbilityUsed(id, slot);
+        }
+
+        void RefuseAbility()
+        {
+            LastCombatEvent = "Ability refused";
+            PlayRefusalClick();
+        }
+
+        void PlayRefusalClick()
+        {
+            var source = GetComponent<AudioSource>();
+            if (source == null)
+                source = gameObject.AddComponent<AudioSource>();
+            source.PlayOneShot(RefusalClip(), 0.35f);
+        }
+
+        static AudioClip _refusalClip;
+
+        static AudioClip RefusalClip()
+        {
+            if (_refusalClip != null)
+                return _refusalClip;
+            const int samples = 800;
+            _refusalClip = AudioClip.Create("AbilityRefusal", samples, 1, 22050, false);
+            var data = new float[samples];
+            for (int i = 0; i < samples; i++)
+                data[i] = Mathf.Sin(i * 0.9f) * (1f - i / (float)samples) * 0.4f;
+            _refusalClip.SetData(data, 0);
+            return _refusalClip;
         }
 
         void TickAbilityClocks(float dt)
@@ -613,16 +658,17 @@ namespace Game.Player
             }
         }
 
-        void TryStartLanternExchange()
+        bool TryStartLanternExchange()
         {
             if (_quickDrawBuffer <= 0f || _lanternCooldown > 0f || _lanternStartup > 0f || _phase != AttackPhase.Idle)
-                return;
+                return false;
             if (!SpendSignatureMana("LanternExchange"))
-                return;
+                return false;
             _quickDrawBuffer = 0f;
             _lanternStartup = 0.30f;
             _lanternHpAtStart = _vitals != null ? _vitals.Hp : 0f;
             LastCombatEvent = "Lantern Exchange";
+            return true;
         }
 
         void TickLanternExchange(float dt)
@@ -693,14 +739,14 @@ namespace Game.Player
             _lanternTick = 0f;
         }
 
-        void TryStartFoundryPiston()
+        bool TryStartFoundryPiston()
         {
             if (_quickDrawBuffer <= 0f || Cooling("FoundryPiston") || _phase != AttackPhase.Idle)
-                return;
+                return false;
             if (_motor != null && !_motor.IsGrounded)
-                return;
+                return false;
             if (!SpendSignatureMana("FoundryPiston"))
-                return;
+                return false;
             _quickDrawBuffer = 0f;
             _abilityCooldowns["FoundryPiston"] = 8f;
             _pistonCooldown = 8f;
@@ -709,6 +755,7 @@ namespace Game.Player
             _pistonHit = false;
             _vitals?.BeginSuperArmor(0.60f);
             LastCombatEvent = "Foundry Piston";
+            return true;
         }
 
         void TickFoundryPiston(float dt)
@@ -727,18 +774,18 @@ namespace Game.Player
             }
         }
 
-        void TryStartPocketAstrolabe()
+        bool TryStartPocketAstrolabe()
         {
             if (_quickDrawBuffer <= 0f || Cooling("PocketAstrolabe") || _phase != AttackPhase.Idle)
-                return;
+                return false;
             if (!SpendSignatureMana("PocketAstrolabe"))
-                return;
+                return false;
             _quickDrawBuffer = 0f;
             _abilityCooldowns["PocketAstrolabe"] = 7f;
             _astroPhase = 1;
             _astroTimer = 0f;
             LastCombatEvent = "Pocket Astrolabe";
-            return;
+            return true;
             Vector3 origin = transform.position + Vector3.up * 1.1f;
             var hits = Physics.SphereCastAll(origin, 0.45f, transform.forward, 12f, hitMask, QueryTriggerInteraction.Ignore);
             int struck = 0;
@@ -766,12 +813,12 @@ namespace Game.Player
             }
         }
 
-        void TryStartFieldPrism()
+        bool TryStartFieldPrism()
         {
             if (_quickDrawBuffer <= 0f || Cooling("FieldPrism") || _phase != AttackPhase.Idle)
-                return;
+                return false;
             if (!SpendSignatureMana("FieldPrism"))
-                return;
+                return false;
             _quickDrawBuffer = 0f;
             _abilityCooldowns["FieldPrism"] = 10f;
             LastCombatEvent = "Field Prism";
@@ -784,7 +831,7 @@ namespace Game.Player
             var prism = _turret.AddComponent<FieldPrismTurret>();
             prism.owner = this;
             prism.scale = AbilityScale();
-            return;
+            return true;
             ICombatTarget nearest = null;
             float best = 10f;
             var targets = CombatRegistry.DeathblowTargets;
@@ -801,7 +848,7 @@ namespace Game.Player
                 }
             }
             if (nearest == null)
-                return;
+                return true;
             for (int shot = 0; shot < 6; shot++)
             {
                 nearest.ReceiveAttack(new AttackInfo
@@ -1388,6 +1435,20 @@ namespace Game.Player
             return scale;
         }
 
+        public void DebugStartAbility(string id, int slot)
+        {
+            StartAbility(id, slot);
+        }
+
+        public void DebugArmRetryState()
+        {
+            _abilityGap = 0.75f;
+            _activeAbility = "FieldPrism";
+            _abilityCooldowns["FieldPrism"] = 4f;
+            _abilityBuffers[0] = 0.2f;
+            _turret = new GameObject("FieldPrismTurret");
+        }
+
         public void ResetForRetry()
         {
             CancelCombat();
@@ -1422,6 +1483,40 @@ namespace Game.Player
             _lanternStartup = 0f;
             _lanternMark = null;
             _lanternMarkLeft = 0f;
+            RefundInterruptedAbility();
+            _abilityCooldowns.Clear();
+            _abilityGap = 0f;
+            _activeAbility = null;
+            _abilityHitLanded = false;
+            for (int i = 0; i < _abilityBuffers.Length; i++)
+                _abilityBuffers[i] = 0f;
+            _sweepPhase = 0;
+            _sweepTimer = 0f;
+            _wheelPhase = 0;
+            _wheelTimer = 0f;
+            _foldTimer = 0f;
+            _secondTimer = 0f;
+            _secondEcho = false;
+            _secondTarget = null;
+            _catchTimer = 0f;
+            _catchTarget = null;
+            _astroPhase = 0;
+            _astroTimer = 0f;
+            _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Dash, false);
+            if (_turret != null)
+            {
+                Destroy(_turret);
+                _turret = null;
+            }
+        }
+
+        void RefundInterruptedAbility()
+        {
+            if (string.IsNullOrEmpty(_activeAbility) || _abilityHitLanded)
+                return;
+            var resources = GetComponent<Game.Player.PlayerResources>();
+            float fraction = resources != null ? resources.Tuning().cancelRefundFraction : 0.5f;
+            RefundSignatureMana(_activeAbility, fraction);
         }
 
         void CancelCombat()
@@ -1450,83 +1545,94 @@ namespace Game.Player
         int _astroPhase;
         GameObject _turret;
 
-        void TryStartCommandSweep()
+        bool TryStartCommandSweep()
         {
             if (_quickDrawBuffer <= 0f || Cooling("CommandSweep") || _phase != AttackPhase.Idle)
-                return;
+                return false;
             if (!SpendSignatureMana("CommandSweep"))
-                return;
+                return false;
             _quickDrawBuffer = 0f;
             _abilityCooldowns["CommandSweep"] = 6f;
             _sweepPhase = 1;
             _sweepTimer = 0f;
             LastCombatEvent = "Command Sweep";
+            return true;
         }
 
-        void TryStartWheelstep()
+        bool TryStartWheelstep()
         {
             if (_quickDrawBuffer <= 0f || Cooling("WheelstepRhythm") || _phase != AttackPhase.Idle)
-                return;
+                return false;
             if (!SpendSignatureMana("WheelstepRhythm"))
-                return;
+                return false;
             _quickDrawBuffer = 0f;
             _abilityCooldowns["WheelstepRhythm"] = 6f;
             _wheelPhase = 1;
             _wheelTimer = 0f;
             LastCombatEvent = "Wheelstep Rhythm";
+            return true;
         }
 
-        void TryStartFoldstep()
+        bool TryStartFoldstep()
         {
             if (_quickDrawBuffer <= 0f || Cooling("FoldstepDraw") || _phase != AttackPhase.Idle)
-                return;
+                return false;
             var target = NearestVisible(5f);
             if (target == null)
             {
-                LastCombatEvent = "Ability not built";
-                return;
+                LastCombatEvent = "No target";
+                return false;
             }
             if (!SpendSignatureMana("FoldstepDraw"))
-                return;
+                return false;
             _quickDrawBuffer = 0f;
             _abilityCooldowns["FoldstepDraw"] = 7f;
             Vector3 behind = target.Transform.position - target.Transform.forward * 1.2f;
             if (!Physics.Raycast(behind + Vector3.up * 2f, Vector3.down, 4f))
                 behind = transform.position;
+            var controller = GetComponent<CharacterController>();
+            if (controller != null)
+                controller.enabled = false;
             transform.position = behind;
+            if (controller != null)
+                controller.enabled = true;
             _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Dash, true);
             _foldTimer = 0.15f;
             LastCombatEvent = "Foldstep Draw";
             HitOne(target, 28f, 30f);
+            _abilityHitLanded = true;
+            return true;
         }
 
-        void TryStartSecondStep()
+        bool TryStartSecondStep()
         {
             if (_quickDrawBuffer <= 0f || Cooling("SecondStep") || _phase != AttackPhase.Idle)
-                return;
+                return false;
             if (!SpendSignatureMana("SecondStep"))
-                return;
+                return false;
             _quickDrawBuffer = 0f;
             _abilityCooldowns["SecondStep"] = 6f;
             _secondTimer = 0.15f;
             _secondEcho = false;
             _secondTarget = NearestVisible(3f);
             LastCombatEvent = "Second Step";
+            return true;
         }
 
-        void TryStartCatchline()
+        bool TryStartCatchline()
         {
             if (_quickDrawBuffer <= 0f || Cooling("CatchlineDraw") || _phase != AttackPhase.Idle)
-                return;
+                return false;
             _catchTarget = NearestVisible(10f);
             if (_catchTarget == null)
-                return;
+                return false;
             if (!SpendSignatureMana("CatchlineDraw"))
-                return;
+                return false;
             _quickDrawBuffer = 0f;
             _abilityCooldowns["CatchlineDraw"] = 7f;
             _catchTimer = 0.15f;
             LastCombatEvent = "Catchline Draw";
+            return true;
         }
 
         bool Cooling(string id)
@@ -1627,16 +1733,18 @@ namespace Game.Player
         {
             Collider[] hits = Physics.OverlapSphere(transform.position + Vector3.up, radius, hitMask, QueryTriggerInteraction.Ignore);
             int count = 0;
+            var seen = new System.Collections.Generic.HashSet<ICombatTarget>();
             foreach (var hit in hits)
             {
                 var target = hit.GetComponentInParent<ICombatTarget>();
-                if (target == null || !target.IsAlive || target.Transform == transform)
+                if (target == null || !target.IsAlive || target.Transform == transform || !seen.Add(target))
                     continue;
                 Vector3 to = target.Transform.position - transform.position;
                 to.y = 0f;
                 if (arc < 359f && Vector3.Angle(transform.forward, to) > arc * 0.5f)
                     continue;
                 HitOne(target, damage, posture);
+                _abilityHitLanded = true;
                 count++;
                 if (count >= max)
                     break;
@@ -1682,12 +1790,14 @@ namespace Game.Player
             Vector3 origin = transform.position + Vector3.up * 1.1f;
             var hits = Physics.SphereCastAll(origin, 0.45f, transform.forward, 12f, hitMask, QueryTriggerInteraction.Ignore);
             int struck = 0;
+            var seen = new System.Collections.Generic.HashSet<ICombatTarget>();
             foreach (var hit in hits)
             {
                 var target = hit.collider.GetComponentInParent<ICombatTarget>();
-                if (target == null || !target.IsAlive || target.Transform == transform)
+                if (target == null || !target.IsAlive || target.Transform == transform || !seen.Add(target))
                     continue;
                 HitOne(target, 26f, 24f);
+                _abilityHitLanded = true;
                 struck++;
                 if (struck >= 3)
                     break;

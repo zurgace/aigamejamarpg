@@ -34,7 +34,7 @@ namespace Game.Greybox
             Deck("S1", 74f, 92f, 18f, -10f);
             Deck("C3", 92f, 110f, 24f, -10f);
             Deck("C4", 134f, 152f, 24f, -10f);
-            Deck("S2", 152f, 172f, 20f, -10f);
+            Deck("S2", 152f, 173.5f, 20f, -10f);
             Lane("Lane1_C2", -6f, 40f, 72f, 6f, -10f);
             Lane("Lane1_Gap", -6f, 96f, 148f, 6f, -10f);
             Cover("S1_Cover_L", -6f, 80f, -10f);
@@ -45,7 +45,7 @@ namespace Game.Greybox
             Cover("S2_Cover_L2", -6f, 166f, -10f);
             Pad("S2_Gunner", 0f, 168f, -9f, 6f, 4f);
             RestCheckpoint.Create("s1_rest", "S1-RC", new Vector3(0f, -10f, 184f), GameFlow.Sector1Scene);
-            Deck("RestDeck", 178f, 190f, 12f, -10f);
+            Deck("RestDeck", 176.5f, 190f, 12f, -10f);
             Deck("C5", 190f, 218f, 24f, -10f);
             Deck("S3", 218f, 240f, 22f, -10f);
             Lane("Lane2_C5", 0f, 192f, 216f, 8f, -10f);
@@ -56,8 +56,8 @@ namespace Game.Greybox
             Pad("S3_Pad_L", -6f, 236f, -9f, 4f, 4f);
             Pad("S3_Pad_R", 6f, 236f, -9f, 4f, 4f);
             Ramp("D1", 240f, 252f, 8f, -10f, -24f);
-            Deck("DropDeck", 252f, 260f, 8f, -24f);
-            Ramp("LiftToQuest", 260f, 284f, 8f, -24f, 0f);
+            Deck("DropDeck", 252f, 258f, 8f, -24f);
+            Ramp("LiftToQuest", 248f, 284f, 8f, -24f, 0f);
 
             const float q = 284f;
             Deck("A1", q + 0f, q + 48f, 12f, 0f);
@@ -78,7 +78,8 @@ namespace Game.Greybox
             Deck("W1", q + 208f, q + 218f, 8f, -4f);
             Deck("W2", q + 230f, q + 240f, 8f, -4f);
             Deck("W3", q + 252f, q + 264f, 8f, -4f);
-            Ramp("R1", q + 264f, q + 304f, 12f, -4f, -10f);
+            Ramp("R1", q + 264f, q + 274f, 12f, -4f, -10f);
+            JumpQuestExit.Place("S1-JQ-Exit", new Vector3(0f, -9f, q + 280f));
             JumpQuestStart.Place("S1-JQ", new Vector3(0f, 1f, q + 2f), false);
             RequiredTraversal.Place("S1_Required_Dash", new Vector3(0f, 1f, q + 96f), new Vector3(8f, 4f, 8f), "air_dash");
             LandingPad.Place("S1_Land_M1", new Vector3(0f, -1.5f, q + 114f), new Vector3(8f, 3f, 8f));
@@ -95,7 +96,7 @@ namespace Game.Greybox
             Deck("T9", t + 104f, t + 116f, 8f, -26f);
             Deck("K1", t + 116f, t + 132f, 14f, -26f);
             Deck("K2", t + 132f, t + 142f, 6f, -26f);
-            Ramp("QuestToTunnel", q + 304f, t, 12f, -10f, -24f);
+            Ramp("QuestToTunnel", q + 274f, t, 12f, -10f, -24f);
 
             Deck("O1a", q + 152f, q + 158f, 6f, -2f, -11f);
             Deck("O1b", q + 152f, q + 158f, 6f, -2f, -25f);
@@ -115,7 +116,7 @@ namespace Game.Greybox
             var glow = GameObject.Find("PrinterGlow");
             if (glow != null)
                 glow.SetActive(false);
-            HeroPropVisual.Place("hp_printer_core", new Vector3(-4f, -26f, 630f), -90f, true);
+            HeroPropVisual.Place("hp_printer_core", new Vector3(-4f, -26f, t + 124f), -90f, true);
             Gate();
             HeroPropVisual.Place("hp_boss_gate_seal", new Vector3(0f, -20f, 729.5f), 0f, false);
             BackWall();

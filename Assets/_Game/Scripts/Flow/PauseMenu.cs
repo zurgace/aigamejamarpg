@@ -185,7 +185,7 @@ namespace Game.Flow
                 Cursor.lockState = CursorLockMode.Locked;
                 Cursor.visible = false;
             }
-            SetGameplayEnabled(true);
+            SetGameplayEnabled(!GearTearSequence.IsPlaying);
             FlowEvents.RaisePauseChanged(false);
         }
 

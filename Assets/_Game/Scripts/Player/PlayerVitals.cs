@@ -21,7 +21,8 @@ namespace Game.Player
             Deathblow = 1 << 1,
             Respawn = 1 << 2,
             Intro = 1 << 3,
-            PhaseTransition = 1 << 4
+            PhaseTransition = 1 << 4,
+            GearTear = 1 << 5
         }
         public bool IsStaggered { get; private set; }
         public bool IsGuarding { get; set; }

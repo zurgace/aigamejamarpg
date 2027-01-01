@@ -33,6 +33,8 @@ namespace Game.Flow
         Vector3 _cameraPos;
         Quaternion _cameraRot;
         bool _cameraSaved;
+        bool _blending;
+        float _blend;
 
         public static GearTearSequence Ensure()
         {
@@ -57,9 +59,10 @@ namespace Game.Flow
             _scrapSlot = scrapSlot;
             _nextScene = nextScene;
             _time = 0f;
-            RunState.Ensure().BeginGearTear(sectorId);
+            RunState.Ensure().BeginGearTear(sectorId, _bossId, _gearId, scrap, scrapSlot, nextScene);
             EnsureGear();
             LockPlayer(true);
+            SetBeatInvulnerable(true);
             SaveCamera();
             CombatEvents.RaiseBossGearTearStarted(_bossId, _gearId);
         }
@@ -68,6 +71,12 @@ namespace Game.Flow
         {
             if (!_started || _ended || PauseMenu.IsPaused)
                 return;
+
+            if (_blending)
+            {
+                TickBlend();
+                return;
+            }
 
             _time += Time.unscaledDeltaTime;
             FrameCamera();
@@ -124,19 +133,38 @@ namespace Game.Flow
 
         void Finish(bool skipped)
         {
-            if (_ended)
+            if (_ended || _blending)
                 return;
             if (!_torn)
                 Tear();
             if (!_acquired)
                 Acquire(!skipped);
-            _ended = true;
-            IsPlaying = false;
             var run = RunState.Ensure();
             run.MarkGearTearSeen(_bossId);
             run.ClearPendingGearTear();
             CombatEvents.RaiseBossGearTearEnded(_bossId, skipped);
+            _blending = true;
+            _blend = 0f;
+            var rig = FindAnyObjectByType<ThirdPersonCameraRig>();
+            if (rig != null)
+                rig.enabled = true;
+        }
+
+        void TickBlend()
+        {
+            _blend += Time.unscaledDeltaTime;
+            if (_camera != null && _cameraSaved)
+            {
+                float u = Mathf.Clamp01(_blend / 0.5f);
+                _camera.transform.position = Vector3.Lerp(_camera.transform.position, _cameraPos, u);
+                _camera.transform.rotation = Quaternion.Slerp(_camera.transform.rotation, _cameraRot, u);
+            }
+            if (_blend < 0.5f)
+                return;
+            _ended = true;
+            IsPlaying = false;
             RestoreCamera();
+            SetBeatInvulnerable(false);
             LockPlayer(false);
             if (!string.IsNullOrEmpty(_nextScene))
                 GameFlow.Load(_nextScene);
@@ -144,9 +172,20 @@ namespace Game.Flow
 
         public void RecoverAndAdvance()
         {
-            if (_ended)
+            if (_ended || _started)
+                return;
+            var run = RunState.Ensure();
+            if (string.IsNullOrEmpty(run.PendingGearTearSector))
                 return;
             _started = true;
+            IsPlaying = true;
+            _sectorId = run.PendingGearTearSector;
+            _bossId = string.IsNullOrEmpty(run.PendingGearTearBossId) ? _sectorId : run.PendingGearTearBossId;
+            _gearId = string.IsNullOrEmpty(run.PendingGearTearId) ? _sectorId + "_gear" : run.PendingGearTearId;
+            _scrap = run.PendingGearTearScrap;
+            _scrapSlot = run.PendingGearTearScrapSlot;
+            _nextScene = run.PendingGearTearScene;
+            _girl = run.FindGirl(_bossId);
             if (!_torn)
                 Tear();
             Acquire(false);
@@ -219,6 +258,12 @@ namespace Game.Flow
                 _camera.transform.position = _cameraPos;
                 _camera.transform.rotation = _cameraRot;
             }
+        }
+
+        static void SetBeatInvulnerable(bool locked)
+        {
+            var vitals = FindAnyObjectByType<PlayerVitals>();
+            vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.GearTear, locked);
         }
 
         static void LockPlayer(bool locked)

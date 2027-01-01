@@ -274,6 +274,7 @@ namespace Game.Bosses
                 {
                     transform.localScale = Vector3.one;
                     _state = State.Shutdown;
+                    ClearShots();
                     SetTitanVisible(false);
                     SetPlayerLock(false);
                     ApplyPalette();
@@ -371,9 +372,15 @@ namespace Game.Bosses
             TickCooldowns(dt);
             if (_armorTimer > 0f)
                 _armorTimer -= dt;
+            if (_state == State.Shutdown)
+            {
+                ClearShots();
+                return;
+            }
+
             TickShots(dt);
 
-            if (!IsAlive || _state == State.Intro || _state == State.Transition || _state == State.Deathblow || _state == State.Shrink || _state == State.Shutdown)
+            if (!IsAlive || _state == State.Intro || _state == State.Transition || _state == State.Deathblow || _state == State.Shrink)
                 return;
 
             if (_state == State.Broken || _state == State.ForcedBroken)

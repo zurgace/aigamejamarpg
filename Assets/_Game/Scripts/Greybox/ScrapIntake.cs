@@ -50,6 +50,23 @@ namespace Game.Greybox
         float _life;
         float _age;
         LineRenderer _thread;
+        static Material _threadMaterial;
+
+        static Material ThreadMaterial()
+        {
+            if (_threadMaterial != null)
+                return _threadMaterial;
+            var source = Game.Data.GameAssets.Floor();
+            if (source != null)
+                _threadMaterial = source;
+            else
+            {
+                var shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Sprites/Default");
+                if (shader != null)
+                    _threadMaterial = new Material(shader);
+            }
+            return _threadMaterial;
+        }
 
         public void Begin(Transform palm, Vector3 fallback, float seconds)
         {
@@ -61,7 +78,7 @@ namespace Game.Greybox
             _thread.positionCount = 2;
             _thread.startWidth = 0.025f;
             _thread.endWidth = 0.01f;
-            _thread.material = new Material(Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Sprites/Default"));
+            _thread.sharedMaterial = ThreadMaterial();
             _thread.startColor = new Color(0f, 0.941f, 1f, 0.9f);
             _thread.endColor = new Color(0.75f, 0.95f, 1f, 0.4f);
         }

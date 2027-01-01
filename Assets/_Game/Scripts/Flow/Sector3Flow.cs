@@ -19,6 +19,7 @@ namespace Game.Flow
 
             if (run.PendingGearTearSector == "sector3" && !_started)
             {
+                _started = true;
                 GearTearSequence.Ensure().RecoverAndAdvance();
                 return;
             }

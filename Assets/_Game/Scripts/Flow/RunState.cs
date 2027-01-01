@@ -182,9 +182,13 @@ namespace Game.Flow
                 case "CP0": return 0;
                 case "CP1": return 1;
                 case "CP2": return 2;
-                case "S3_CP": return 0;
-                case "S3_GATE": return 1;
-                case "S3_ARENA": return 2;
+                case "S3_Start": return 0;
+                case "C1": return 1;
+                case "C2": return 2;
+                case "C3": return 3;
+                case "S3_CP1": return 4;
+                case "S3_GATE": return 5;
+                case "S3_ARENA": return 6;
                 case "T0": return 0;
                 case "T0_Combat": return 1;
                 case "K1": return 0;

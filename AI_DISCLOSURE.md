@@ -4086,3 +4086,158 @@ Revision 2027-01-01: removed robot_plasma_reflect_01 (all default plasma reflect
 - **Tools used**: Grok Bot (Cursor) wrote and edited the C# scripts from `docs/design/home-base-unity-brief-step1.md`.
 - **Generative image / 3D models used**: None.
 - **License / ownership**: Original implementation for Asmongold AI Game Jam 2027.
+
+# 2027-01-01: Non-human fodder robot turnarounds (PLACEHOLDERS)
+
+**Placeholder art.** These are placeholder concept turnarounds for four new non-human fodder robot enemies (dog, bear, spider, knight). Elf owns the final robot art; these sheets are not final designs.
+
+Peter's request: "let's build some more non-human robots now, to add as additional fodder to fight. im thinking: dog bear spider knight (male)".
+
+| Robot | Role | Glow / visor colour | Chosen source | Final |
+|---|---|---|---|---|
+| Robot dog | fast pack hunter, lean quadruped | Striker teal #1FC79A | pass 3, then a non-generative scale composite | `(local)` |
+| Robot bear | heavy bruiser, bulky quadruped | Gunner cyan-blue #25AEF5 | pass 1 | `(local)` |
+| Robot spider | eight-legged skitterer | Lancer gold #E8C35A | pass 4 | `(local)` |
+| Robot knight (male-coded) | humanoid mechanical knight, sword and kite shield | Striker teal #1FC79A | pass 6 | `(local)` |
+
+All finals are 1280×720 PNG, plain light grey background, no text. Views: front, side, back, three-quarter, plus a small ~1.7 m human silhouette for scale. Quadrupeds and the spider are in a neutral standing pose. The knight is in an A-pose, sword in the right hand, shield on the left forearm, helm with a visor slit, no human face.
+
+## Tools and licensed assets
+
+- Grok Bot built-in cloud image generation (GenerateImage, Grok Imagine): all generated artwork. The tool does not expose seeds.
+- Python with Pillow and NumPy: copied attempts, made inspection crops, converted chosen passes to PNG, normalized plain backgrounds toward light grey (239,239,239), and built the dog scale composite described below. No redrawing of the generated designs.
+- Reference images: earlier placeholder robot-girl turnarounds and visor sheets from this project. The spider pass 4 was generated without the earlier spider references, because those kept pulling the design toward six legs. No third-party art assets were added.
+- No jobs were run on Peter's PCs. No Tripo or Meshy was used for these sheets. Nothing was committed to git. Nothing from zurgace/placeholder-mmo was used.
+
+## Passes
+
+| Sheet | Generations | Cap | Chosen |
+|---|---|---|---|
+| Dog | 3 | 7 | pass 3, scaled in a composite |
+| Bear | 1 | 7 | pass 1 |
+| Spider | 4 | 7 | pass 4 |
+| Knight | 7 | 7 | pass 6 (pass 7 was not chosen) |
+
+Dog scale fix: generation would not shrink the dog relative to the human silhouette. The pass 3 dog figures were scaled to 0.60 and placed on the same ground line, keeping the original silhouette. This is a layout scale fix, not a redraw. Shoulder height is about 0.79 m against the 1.7 m figure.
+
+## Known leftovers
+
+- Dog: the side and three-quarter views face left. The silhouette is a plain grey human shape.
+- Bear: cyan-blue eyes and a few cyan accent panels. No white or red glow.
+- Spider: gold eyes and gold accent panels. Leg count reads as eight (side shows four near legs; front and back show the large legs plus small front pedipalps), but the exact count is easier to misread at sheet scale.
+- Knight: on the back view, the back-view sword overlaps the three-quarter-view sword in the gap between those two figures, so the pair can look like crossed swords. Each view has one sword. Pass 7 tried to separate them and failed, and was not chosen. The knight is slightly off a strict A-pose because of the sword and shield.
+
+3D placeholder models, if built, are disclosed separately under the 3D handoff.
+
+# AI disclosure — fodder robot placeholder 3D models
+
+Status: PLACEHOLDERS. Elf owns final robot art. These are not final game assets.
+Date: Jan 1, 2027 (America/Detroit).
+Project: Peter Youn, Asmongold AI Game Jam 2027, repo zurgace/aigamejamarpg.
+Source sheets: (local) (disclosed separately in that folder's AI_DISCLOSURE_entry.md).
+
+## Tools
+
+- Tripo, via the user-tripo connector, on Peter's paid Tripo plan. Rights in Tripo-generated content belong to Peter.
+- Blender 4.3.2 on the shared box: inspection, uniform scaling, FBX/GLB re-export, and preview renders. No geometry was remodelled.
+- Python / Pillow: source-view crops and the knight front-crop repair described below.
+- No jobs were run on Peter's PCs. Nothing from zurgace/placeholder-mmo was used. Nothing was committed to git.
+
+## Tripo operations
+
+Tripo did not report a credit balance or a per-task credit cost, so no credit amounts are listed here.
+
+### Image uploads (11)
+
+Upload grants plus PUT of the cleaned view crops. All 11 uploads succeeded.
+
+| Crop | Object key |
+|---|---|
+| dog front | creation/up/img/2814749767807684/270101/01a2d314-e732-73bf-9566-a721694c91b8/in.png |
+| dog side | creation/up/img/2814749767807684/270101/01a2d314-f16e-75cd-a4c6-b693e3e71a04/in.png |
+| dog back | creation/up/img/2814749767807684/270101/01a2d314-fbab-7546-bbea-069b280c7a4e/in.png |
+| bear front | creation/up/img/2814749767807684/270101/01a2d315-0706-7769-beee-93182ddb565b/in.png |
+| bear side | creation/up/img/2814749767807684/270101/01a2d315-1297-7682-9a10-fe685b0f2866/in.png |
+| bear back | creation/up/img/2814749767807684/270101/01a2d315-1ccd-7ccb-873c-99c81d38bea0/in.png |
+| spider front | creation/up/img/2814749767807684/270101/01a2d315-2b48-79d9-b1a2-a8c14763e5e2/in.png |
+| spider side | creation/up/img/2814749767807684/270101/01a2d315-34ca-77c0-8f48-7b988eeebaa1/in.png |
+| spider back | creation/up/img/2814749767807684/270101/01a2d315-3f7b-7745-91ad-6f5d42ce7164/in.png |
+| knight front | creation/up/img/2814749767807684/270101/01a2d315-4a1b-79e4-b663-a41db99c8a7f/in.png |
+| knight side | creation/up/img/2814749767807684/270101/01a2d315-5440-7845-8fb2-3343fa3abe38/in.png |
+
+### Multiview generations (4)
+
+One generation per robot. HD family, model version v3.5-20261108, textured, PBR, texture quality standard. All succeeded. None was regenerated.
+
+| Robot | Task id | Face limit | Views | Idempotency key |
+|---|---|---|---|---|
+| Dog | 01a2d315-6dfd-7b4a-8877-a81c6cdd2934 | 8000 | front, left (side), back | jca23-dog-mv-20270101-1 |
+| Bear | 01a2d315-767a-7ace-b36d-4def5a486f8a | 10000 | front, left (side), back | jca23-bear-mv-20270101-1 |
+| Spider | 01a2d315-7e4a-7769-b69c-068a46dbce92 | 8000 | front, left (side), back | jca23-spider-mv-20270101-1 |
+| Knight | 01a2d315-882c-7498-ba6e-b5bad19d419b | 12000 | front, left (side) only | jca23-knight-mv-20270101-1 |
+
+Side crops face left, so they were passed as the left view.
+
+Knight back view was not uploaded. The back-view sword overlaps the neighbouring three-quarter sword on the sheet, and cleanup attempts either erased the back sword or left the neighbour blade crossing it. The knight was generated from the repaired front crop and the clean side crop.
+
+Knight front crop repair, before upload: the clipped shield was restored and a stray triangle at the lower right was painted out. This was a local crop repair, not a new generation.
+
+### Rigs (4)
+
+One rig each. Rig model version v3.0-20260909, spec unity. All succeeded.
+
+| Robot | Topology | Task id | Bones |
+|---|---|---|---|
+| Dog | quadruped | 01a2d317-4656-74cb-9917-2d39e054cba0 | 24 |
+| Bear | quadruped | 01a2d317-4b7a-7d05-bb6e-61c2c7ac5654 | 28 |
+| Spider | octopod | 01a2d317-510e-719c-97f1-662faf570c35 | 30 |
+| Knight | biped | 01a2d317-5666-7df6-a3d1-0867383f08dd | 67, including fingers |
+
+Tripo offers an octopod rig, so the spider was rigged rather than left unrigged.
+
+### Exports (8)
+
+One GLB and one FBX of each rigged model. FBX preset blender, textures embedded. All succeeded. The staged files were then uniformly scaled in Blender and re-exported locally; that step did not call Tripo.
+
+| Robot | GLB task id | FBX task id |
+|---|---|---|
+| Dog | 01a2d318-7370-78e5-b5a1-2280ace1a65c | 01a2d318-785d-7655-a622-36fe5e5a3df4 |
+| Bear | 01a2d318-7f33-7225-9d89-651709030d23 | 01a2d318-8429-7ddd-ae03-8db4b97152b1 |
+| Spider | 01a2d318-8b37-7734-a095-a71edf34730a | 01a2d318-907f-7c93-ab65-428f1f899416 |
+| Knight | 01a2d318-9670-78e9-8d5a-27ebfff21441 | 01a2d318-9acd-7a25-a5f4-df2dc7af5c38 |
+
+## Blender checks (4.3.2, staged FBX)
+
+| Robot | Tris | Target | Bones | Size XYZ (m) | Scale check | Non-manifold edges |
+|---|---|---|---|---|---|---|
+| Dog | 7822 | ~8000 | 24 | 1.2821 × 0.3715 × 1.0459 | shoulder ≈ 0.80 m; ear tips 1.046 m | 0 |
+| Bear | 9816 | ~10000 | 28 | 1.9425 × 1.3919 × 1.5999 | shoulder / hump ≈ 1.60 m | 0 |
+| Spider | 7706 | ~8000 | 30 | 1.1942 × 1.5000 × 0.6504 | across = 1.50 m | 0 |
+| Knight | 11966 | ~12000 | 67 | 0.8859 × 1.3400 × 2.0000 | height = 2.00 m | 0 |
+
+Textures are embedded 2048 maps: base colour, metallic, normal, roughness. All four models face +X.
+
+GLB mesh-only bounds match the scaled FBX bounds. Importing a GLB into Blender also creates an Icosphere bone custom-shape helper, which is excluded from those bounds. GLB import also reports non-manifold edges on quantized / split vertices; the FBX imports are the clean geometry check (0 non-manifold edges, no loose vertices).
+
+## Glow check
+
+Visor colours: dog Striker teal #1FC79A, bear Gunner cyan-blue #25AEF5, spider Lancer gold #E8C35A, knight Striker teal #1FC79A.
+
+Rendered front, side and back views show those colours on the eyes, visor slit and chest core. No white glow and no red glow. Bright near-white pixels in the base-colour maps are metallic highlights on the knight sword and armour, not emissive white.
+
+## Rig quality
+
+Placeholder rigs only. The dog quadruped is usable as a placeholder. The bear hierarchy is irregular: Spine_0 is parented under a limb chain, and some bones sit off the expected joints. The spider octopod hierarchy and bone names are mixed. The knight biped has 67 bones including fingers; the FBX mesh has 65 vertex groups. Expect cleanup before production animation.
+
+## Files
+
+Staged in (local)
+
+- dog_fodder_placeholder.fbx, dog_fodder_placeholder.glb
+- bear_fodder_placeholder.fbx, bear_fodder_placeholder.glb
+- spider_fodder_placeholder.fbx, spider_fodder_placeholder.glb
+- knight_fodder_placeholder.fbx, knight_fodder_placeholder.glb
+
+Previews in (local)
+
+- {dog,bear,spider,knight}_{front,side,back}.png

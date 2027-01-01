@@ -15,6 +15,12 @@ namespace Game.Flow
         public string ChosenName { get; private set; }
         public RunLineup Lineup { get; private set; }
         public string CheckpointScene { get; private set; } = GameFlow.Sector1Scene;
+        public string CheckpointId { get; private set; } = "CP0";
+        public Vector3 CheckpointPosition { get; private set; } = new Vector3(0f, 0.9f, 2f);
+        public int Scrap { get; private set; }
+        readonly System.Collections.Generic.HashSet<string> _creditedSlots = new System.Collections.Generic.HashSet<string>();
+        readonly System.Collections.Generic.HashSet<string> _clearedSquads = new System.Collections.Generic.HashSet<string>();
+        readonly System.Collections.Generic.HashSet<string> _collectedCaches = new System.Collections.Generic.HashSet<string>();
 
         BossRoster _roster;
 
@@ -76,7 +82,11 @@ namespace Game.Flow
             ChosenId = chosen.id;
             ChosenName = chosen.displayName;
             InRun = true;
-            CheckpointScene = GameFlow.Sector1Scene;
+            Scrap = 0;
+            _creditedSlots.Clear();
+            _clearedSquads.Clear();
+            _collectedCaches.Clear();
+            SetCheckpoint("CP0", GameFlow.Sector1Scene, new Vector3(0f, 0.9f, 2f));
             FlowEvents.RaiseGirlSelected(chosen.id);
         }
 
@@ -86,8 +96,45 @@ namespace Game.Flow
             ChosenId = null;
             ChosenName = null;
             Lineup = null;
-            CheckpointScene = GameFlow.Sector1Scene;
+            Scrap = 0;
+            _creditedSlots.Clear();
+            _clearedSquads.Clear();
+            _collectedCaches.Clear();
+            SetCheckpoint("CP0", GameFlow.Sector1Scene, new Vector3(0f, 0.9f, 2f));
         }
+
+        public void SetCheckpoint(string id, string scene, Vector3 position)
+        {
+            CheckpointId = id;
+            CheckpointScene = scene;
+            CheckpointPosition = position;
+        }
+
+        public bool CreditScrap(string slotId, int amount)
+        {
+            if (string.IsNullOrEmpty(slotId) || amount <= 0 || !_creditedSlots.Add(slotId))
+                return false;
+            Scrap += amount;
+            return true;
+        }
+
+        public bool CollectCache(string cacheId, int amount)
+        {
+            if (!_collectedCaches.Add(cacheId))
+                return false;
+            Scrap += amount;
+            return true;
+        }
+
+        public bool CacheCollected(string cacheId) => _collectedCaches.Contains(cacheId);
+
+        public void MarkSquadCleared(string squadId)
+        {
+            if (!string.IsNullOrEmpty(squadId))
+                _clearedSquads.Add(squadId);
+        }
+
+        public bool SquadCleared(string squadId) => _clearedSquads.Contains(squadId);
 
         public string BossNameForSector(string sectorId)
         {

@@ -35,7 +35,9 @@ namespace Game.Greybox
             else
                 DisableTestDummy();
             EnsureDuelist(player.transform);
-            EnsureSquads(player.transform);
+            var run = Game.Flow.RunState.Instance;
+            if (run == null || !run.InRun)
+                EnsureSquads(player.transform);
             EnsureHud(player);
             EnsureCamera(player);
         }

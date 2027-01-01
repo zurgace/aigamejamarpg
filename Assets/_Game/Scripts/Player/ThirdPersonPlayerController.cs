@@ -44,11 +44,22 @@ namespace Game.Player
         Vector3 _wallRunDirection;
         bool _jumpCutApplied;
         Vector3 _spawnPosition;
+        float _fallRespawnY = float.NaN;
 
         public void Configure(MovementTuning movementTuning, Transform cam)
         {
             tuning = movementTuning;
             cameraTransform = cam;
+        }
+
+        public void SetCheckpoint(Vector3 position)
+        {
+            _spawnPosition = position;
+        }
+
+        public void SetFallRespawnY(float y)
+        {
+            _fallRespawnY = y;
         }
 
         void Awake()
@@ -109,7 +120,8 @@ namespace Game.Player
             MoveController(dt);
             FaceMoveDirection(dt);
 
-            if (transform.position.y < tuning.fallRespawnY)
+            float fallY = float.IsNaN(_fallRespawnY) ? tuning.fallRespawnY : _fallRespawnY;
+            if (transform.position.y < fallY)
                 Respawn();
         }
 
@@ -414,6 +426,14 @@ namespace Game.Player
 
             GetComponent<KatanaCombatController>()?.ResetForRetry();
             FindAnyObjectByType<ThirdPersonCameraRig>()?.ResetForRetry();
+
+            var run = Game.Flow.RunState.Instance;
+            if (run != null && run.InRun && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == Game.Flow.GameFlow.BossScene)
+            {
+                run.SetCheckpoint("CP2", Game.Flow.GameFlow.Sector1Scene, new Vector3(0f, -25.1f, 646f));
+                Game.Flow.GameFlow.Load(Game.Flow.GameFlow.Sector1Scene);
+                return;
+            }
 
             var boss = FindAnyObjectByType<Game.Bosses.DuelistBossController>();
             boss?.RetryEncounter();

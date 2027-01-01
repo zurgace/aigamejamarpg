@@ -14,10 +14,17 @@ namespace Game.Flow
             Game.Audio.FlowAudio.Ensure();
 
             string scene = SceneManager.GetActiveScene().name;
-            if (scene == GameFlow.Sector1Scene)
+            if (scene == GameFlow.BossScene)
             {
                 if (UnityEngine.Object.FindAnyObjectByType<Sector1Flow>() == null)
                     new GameObject("Sector1Flow").AddComponent<Sector1Flow>();
+                return;
+            }
+
+            if (scene == GameFlow.Sector1Scene)
+            {
+                if (UnityEngine.Object.FindAnyObjectByType<Game.Greybox.Sector1SkybridgeBootstrap>() == null)
+                    new GameObject("Sector1SkybridgeBootstrap").AddComponent<Game.Greybox.Sector1SkybridgeBootstrap>();
                 return;
             }
 

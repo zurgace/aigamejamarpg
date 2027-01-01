@@ -116,7 +116,9 @@ namespace Game.Enemies
             if (robot == null || _killedSlots.Contains(robot.SlotId))
                 return;
             _killedSlots.Add(robot.SlotId);
-            ScrapAwarded += robot.Data != null ? robot.Data.scrap : 0;
+            int scrap = robot.Data != null ? robot.Data.scrap : 0;
+            ScrapAwarded += scrap;
+            Game.Flow.RunState.Ensure().CreditScrap(robot.SlotId, scrap);
             Hint = "Press Deathblow.";
         }
 
@@ -140,7 +142,8 @@ namespace Game.Enemies
             {
                 Cleared = true;
                 Active = false;
-                Hint = $"{SquadId} cleared. Scrap {ScrapAwarded}.";
+                Game.Flow.RunState.Ensure().MarkSquadCleared(SquadId);
+                Hint = $"{SquadId} cleared. Scrap {Game.Flow.RunState.Ensure().Scrap}.";
             }
         }
 

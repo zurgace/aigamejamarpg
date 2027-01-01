@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/_Game/Scenes/Opening.unity
     guid: ff0d4410da37496592fe338f865ac1ba
   - enabled: 1
+    path: Assets/_Game/Scenes/Sector1_Skybridge.unity
+    guid: e70601276d3046ab83e776f67fe2293f
+  - enabled: 1
     path: Assets/_Game/Scenes/Greybox_Arena.unity
     guid: afc0e5e10cdf18196693b492bfa36f88
   - enabled: 1

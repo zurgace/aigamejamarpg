@@ -40,7 +40,7 @@ namespace Game.UI
             {
                 DrawBar(28, 44, width - 24, 16, player.Hp / Mathf.Max(1f, player.MaxHp), new Color(0.75f, 0.2f, 0.22f), $"HP {player.Hp:0}/{player.MaxHp:0}");
                 DrawBar(28, 68, width - 24, 16, player.Posture / Mathf.Max(1f, player.MaxPosture), new Color(0.85f, 0.7f, 0.2f), $"Posture {player.Posture:0}/{player.MaxPosture:0}");
-                GUI.Label(new Rect(28, 90, width - 24, 20), $"Focus {player.Focus:0}");
+                GUI.Label(new Rect(28, 90, width - 24, 20), $"Focus {player.Focus:0}   Scrap {Game.Flow.RunState.Ensure().Scrap}");
                 if (player.IsStaggered)
                     GUI.Label(new Rect(28, 110, width - 24, 20), "STAGGERED");
             }

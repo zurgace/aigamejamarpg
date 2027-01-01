@@ -1184,3 +1184,174 @@ Left figure: true left side profile, facing left. A-pose seen from the side: the
 Right figure: three-quarter view turned about 45 degrees toward the viewer's left, a true three-quarter turn. One shoulder is closer and larger, the other shoulder is partly turned away, the chest is seen at an angle, and the head is turned 45 degrees so the visor is seen at an angle, not straight on. A-pose, arms angled about 35 degrees down from horizontal, away from the body. Both hands show five clearly separated fingers.
 Design: glossy white shell panels, matte black panels, dark grey mechanical joints, white chest shell, dark grey midsection, white limbs, flat armoured feet. Clean thin dark outlines, crisp two-tone cel shading, no text, no logos.
 - 2027-01-01: docs/design/sector1-encounters-spec.md (Grok Bot, Jam Game & Boss Designer) and docs/audio/unity-audio-integration.md (Grok Bot, Jam Audio & Trailer Producer), planning docs written by AI.
+
+# 2027-01-01: Feminine robot turnaround sheets
+
+Tool: Grok Bot built-in cloud image generation (GenerateImage). ImageMagick was used only to crop views, match backgrounds, scale figures to one height, align sole baselines, and assemble the sheets. Nothing was committed.
+
+## References
+
+- Combat: `concept-art/placeholders/2027-01-01/robot-girls/combat-android_r3_pick.jpg`
+- Assault: `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_r3_pick.jpg`
+- Infiltrator: `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_final_r2v2.jpg`
+
+## Passes
+
+- Combat: 5 of 7. Final assembled from pass 3 front, back and three-quarter, plus the pass 4 side view.
+- Assault: 3 of 7. Final assembled from pass 1 front, back and three-quarter, plus the pass 3 side view.
+- Infiltrator: 5 of 7. Final assembled from the pass 5 front, the pass 3 side view, and pass 1 back and three-quarter.
+
+Generation attempts named below are kept outside the repository.
+
+## Finals
+
+- `concept-art/placeholders/2027-01-01/robot-girls/turnarounds/combat_turnaround.png`
+- `concept-art/placeholders/2027-01-01/robot-girls/turnarounds/assault_turnaround.png`
+- `concept-art/placeholders/2027-01-01/robot-girls/turnarounds/infiltrator_turnaround.png`
+
+Assembly: each chosen view was cropped, its background shifted to light grey (239,239,239), scaled so the figure height matches, and placed on one sole baseline on a 1920x1080 canvas.
+
+## Remaining differences
+
+- Combat: thighs and hips are fuller than a slim figure but still slimmer than the approved combat pick. Front-view feet read as lower heels than the side-view heels.
+- Assault: the side-view arm is angled down and behind the body rather than straight out to the side. The cable ponytail hangs down the back in the side and back views.
+- Infiltrator: the side-view arm is angled down and behind the body. The replacement front view shows high heels, but they are taller and thinner than the heels in the side and three-quarter views.
+
+## Generation log
+
+### Pass 1 — combat — `combat_pass1_sheet.jpg`
+
+References:
+- `concept-art/placeholders/2027-01-01/robot-girls/combat-android_r3_pick.jpg`
+
+Prompt:
+
+Character turnaround model sheet of the original adult feminine white-and-black combat android from the reference: a bob-shaped white helmet with a glossy black face visor and one thin cyan horizontal line, glossy white shell panels with black joint panels, white heel-shaped mechanical feet, thick thighs and full rounded hips. Preserve the reference design exactly: helmet, colours, panel lines, heel feet and body proportions, including the shoulder width, chest, waist, thick thighs and full hips. Every view uses the exact same neutral rigging A-pose: standing upright, both arms straight and angled about 40 degrees down and away from the torso, elbows straight, both hands open and empty with five clearly separated fingers, feet shoulder-width apart, head facing the same direction as the body. Do not put a hand on the hip. Do not let an arm hang straight down or reach forward. A single wide orthographic character turnaround sheet showing the same character four times, side by side from left to right: 1) front view facing the viewer, 2) left-facing side view in true profile, 3) back view, 4) three-quarter view turned about 45 degrees toward the viewer's left. All four figures are the same scale, standing on one shared ground line, with the tops of the heads, the waists, the knees and the soles aligned at the same heights. Orthographic, no perspective, no floor shadow. Plain light grey background. Clean thin dark outlines and crisp two-tone cel shading. Fully covered opaque robotic armour, no human skin, no anatomical detail, livestream-safe. No weapons, no text, no labels, no logos.
+
+### Pass 1 — assault — `assault_pass1_sheet.jpg`
+
+References:
+- `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_r3_pick.jpg`
+
+Prompt:
+
+Character turnaround model sheet of the original adult feminine grey-and-crimson assault robot from the reference: a crimson masked head, moderate crimson shoulder armour, grey and crimson shell panels, blocky crimson-and-grey heel feet, thick thighs and full rounded hips, and a long mechanical cable ponytail in crimson and grey. Preserve the reference design exactly: helmet, colours, panel lines, heel feet and body proportions, including the shoulder width, chest, waist, thick thighs and full hips. Every view uses the exact same neutral rigging A-pose: standing upright, both arms straight and angled about 40 degrees down and away from the torso, elbows straight, both hands open and empty with five clearly separated fingers, feet shoulder-width apart, head facing the same direction as the body. Do not put a hand on the hip. Do not let an arm hang straight down or reach forward. A single wide orthographic character turnaround sheet showing the same character four times, side by side from left to right: 1) front view facing the viewer, 2) left-facing side view in true profile, 3) back view, 4) three-quarter view turned about 45 degrees toward the viewer's left. All four figures are the same scale, standing on one shared ground line, with the tops of the heads, the waists, the knees and the soles aligned at the same heights. Orthographic, no perspective, no floor shadow. Plain light grey background. Clean thin dark outlines and crisp two-tone cel shading. Fully covered opaque robotic armour, no human skin, no anatomical detail, livestream-safe. No weapons, no text, no labels, no logos. In the side view and the back view, the cable ponytail hangs straight down the back of the head and along the back.
+
+### Pass 1 — infiltrator — `infiltrator_pass1_sheet.jpg`
+
+References:
+- `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_final_r2v2.jpg`
+
+Prompt:
+
+Character turnaround model sheet of the original adult feminine matte black-and-gold infiltrator android from the reference: a black mask-like face plate with gold edging and two small swept-back head fins, matte black shell panels with thin gold seam lines, black high-heel mechanical feet with gold trim, thick thighs and full rounded hips. Preserve the reference design exactly: helmet, colours, panel lines, heel feet and body proportions, including the shoulder width, chest, waist, thick thighs and full hips. Every view uses the exact same neutral rigging A-pose: standing upright, both arms straight and angled about 40 degrees down and away from the torso, elbows straight, both hands open and empty with five clearly separated fingers, feet shoulder-width apart, head facing the same direction as the body. Do not put a hand on the hip. Do not let an arm hang straight down or reach forward. A single wide orthographic character turnaround sheet showing the same character four times, side by side from left to right: 1) front view facing the viewer, 2) left-facing side view in true profile, 3) back view, 4) three-quarter view turned about 45 degrees toward the viewer's left. All four figures are the same scale, standing on one shared ground line, with the tops of the heads, the waists, the knees and the soles aligned at the same heights. Orthographic, no perspective, no floor shadow. Plain light grey background. Clean thin dark outlines and crisp two-tone cel shading. Fully covered opaque robotic armour, no human skin, no anatomical detail, livestream-safe. No weapons, no text, no labels, no logos.
+
+### Pass 2 — combat — `combat_pass2_side.jpg`
+
+References:
+- `concept-art/placeholders/2027-01-01/robot-girls/combat-android_r3_pick.jpg`
+- `attempts/combat_pass1_sheet.jpg`
+
+Prompt:
+
+Single full-body orthographic LEFT-FACING SIDE VIEW, true profile, of the original adult feminine white-and-black combat android from the reference: a bob-shaped white helmet with a glossy black face visor and one thin cyan horizontal line, glossy white shell panels with black joint panels, white heel-shaped mechanical feet, thick thighs and full rounded hips. The first reference is the approved design; the second is the current turnaround sheet, whose side view is wrong because the arm hangs straight down. Draw only this one side view, facing left. Neutral rigging A-pose: the near arm is straight and angled about 40 degrees downward and outward, clearly separated from the torso, so there is a visible gap between the arm and the body. The arm must not hang straight down and must not reach forward. The hand is open and empty with separated fingers, pointing down and outward. Feet together in profile, standing on the heel-shaped mechanical feet. Preserve helmet, colours, panel lines, heel feet, thick thighs and full hips. Plain light grey background, clean thin dark outlines, crisp two-tone cel shading. Entire character visible from head to feet. Fully covered opaque robotic armour, no human skin, no anatomical detail, livestream-safe. No weapons, no text, no logos.
+
+### Pass 2 — assault — `assault_pass2_side.jpg`
+
+References:
+- `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_r3_pick.jpg`
+- `attempts/assault_pass1_sheet.jpg`
+
+Prompt:
+
+Single full-body orthographic LEFT-FACING SIDE VIEW, true profile, of the original adult feminine grey-and-crimson assault robot from the reference: a crimson masked head, moderate crimson shoulder armour, grey and crimson shell panels, blocky crimson-and-grey heel feet, thick thighs and full rounded hips, and a long mechanical cable ponytail in crimson and grey. The first reference is the approved design; the second is the current turnaround sheet, whose side view is wrong because the arm hangs straight down. Draw only this one side view, facing left. Neutral rigging A-pose: the near arm is straight and angled about 40 degrees downward and outward, clearly separated from the torso, so there is a visible gap between the arm and the body. The arm must not hang straight down and must not reach forward. The hand is open and empty with separated fingers, pointing down and outward. Feet together in profile, standing on the heel-shaped mechanical feet. Preserve helmet, colours, panel lines, heel feet, thick thighs and full hips. Plain light grey background, clean thin dark outlines, crisp two-tone cel shading. Entire character visible from head to feet. Fully covered opaque robotic armour, no human skin, no anatomical detail, livestream-safe. No weapons, no text, no logos. The cable ponytail hangs straight down the back of the head, behind the torso.
+
+### Pass 2 — infiltrator — `infiltrator_pass2_side.jpg`
+
+References:
+- `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_final_r2v2.jpg`
+- `attempts/infiltrator_pass1_sheet.jpg`
+
+Prompt:
+
+Single full-body orthographic LEFT-FACING SIDE VIEW, true profile, of the original adult feminine matte black-and-gold infiltrator android from the reference: a black mask-like face plate with gold edging and two small swept-back head fins, matte black shell panels with thin gold seam lines, black high-heel mechanical feet with gold trim, thick thighs and full rounded hips. The first reference is the approved design; the second is the current turnaround sheet, whose side view is wrong because the arm hangs straight down. Draw only this one side view, facing left. Neutral rigging A-pose: the near arm is straight and angled about 40 degrees downward and outward, clearly separated from the torso, so there is a visible gap between the arm and the body. The arm must not hang straight down and must not reach forward. The hand is open and empty with separated fingers, pointing down and outward. Feet together in profile, standing on the heel-shaped mechanical feet. Preserve helmet, colours, panel lines, heel feet, thick thighs and full hips. Plain light grey background, clean thin dark outlines, crisp two-tone cel shading. Entire character visible from head to feet. Fully covered opaque robotic armour, no human skin, no anatomical detail, livestream-safe. No weapons, no text, no logos.
+
+### Pass 3 — combat — `combat_pass3_sheet.jpg`
+
+References:
+- `concept-art/placeholders/2027-01-01/robot-girls/combat-android_r3_pick.jpg`
+- `attempts/combat_pass2_side.jpg`
+
+Prompt:
+
+Character turnaround model sheet of the original adult feminine white-and-black combat android from the reference: a bob-shaped white helmet with a glossy black face visor and one thin cyan horizontal line, glossy white shell panels with black joint panels, white heel-shaped mechanical feet, thick thighs and full rounded hips. Copy the approved body proportions from the first reference exactly: thick full thighs, wide full rounded hips, and the same shoulder width, chest and waist. The previous sheet made the thighs and hips too slim; do not slim them. Preserve helmet, colours, panel lines and high-heel mechanical feet. The second reference shows the correct side-view arm angle. Every view uses the exact same neutral rigging A-pose: standing upright, both arms straight and angled about 40 degrees down and away from the torso, elbows straight, both hands open and empty with five clearly separated fingers, feet shoulder-width apart, head facing the same direction as the body. Do not put a hand on the hip. Do not let an arm hang straight down or reach forward. In the side view, the near arm must be angled about 40 degrees down and backward away from the torso, with a visible gap between the arm and the hip, not hanging straight down. A single wide orthographic character turnaround sheet showing the same character four times, side by side from left to right: 1) front view facing the viewer, 2) left-facing side view in true profile, 3) back view, 4) three-quarter view turned about 45 degrees toward the viewer's left. All four figures are the same scale, standing on one shared ground line, with the tops of the heads, the waists, the knees and the soles aligned at the same heights. Orthographic, no perspective, no floor shadow. Plain light grey background. Clean thin dark outlines and crisp two-tone cel shading. Fully covered opaque robotic armour, no human skin, no anatomical detail, livestream-safe. No weapons, no text, no labels, no logos.
+
+### Pass 3 — assault — `assault_pass3_side.jpg`
+
+References:
+- `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_r3_pick.jpg`
+- `attempts/combat_pass2_side.jpg`
+
+Prompt:
+
+Single full-body orthographic TRUE LEFT PROFILE of the original adult feminine grey-and-crimson assault robot from the reference: a crimson masked head, moderate crimson shoulder armour, grey and crimson shell panels, blocky crimson-and-grey heel feet, thick thighs and full rounded hips, and a long mechanical cable ponytail in crimson and grey. Only one character. The body faces exactly left, a flat side silhouette. Show only the near arm; the far arm is hidden behind the body. The near arm is straight and angled about 40 degrees downward and backward, away from the torso, with a clear gap between the arm and the hip. Do not draw a second arm reaching forward. Do not let the arm hang straight down. The hand is open and empty with separated fingers. The cable ponytail hangs straight down the back. Preserve colours, panel lines, block heel feet, thick thighs and full hips. The second reference is a pose guide for the side-view arm angle only; do not copy its white colour scheme. Plain light grey background, clean thin dark outlines, crisp two-tone cel shading. Entire character visible. Fully covered opaque robotic armour, no human skin, no anatomical detail, livestream-safe. No weapons, no text, no logos.
+
+### Pass 3 — infiltrator — `infiltrator_pass3_side.jpg`
+
+References:
+- `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_final_r2v2.jpg`
+- `attempts/combat_pass2_side.jpg`
+
+Prompt:
+
+Single full-body orthographic TRUE LEFT PROFILE of the original adult feminine matte black-and-gold infiltrator android from the reference: a black mask-like face plate with gold edging and two small swept-back head fins, matte black shell panels with thin gold seam lines, black high-heel mechanical feet with gold trim, thick thighs and full rounded hips. Only one character. The body faces exactly left, a flat side silhouette. Show only the near arm; the far arm is hidden behind the body. The near arm is straight and angled about 40 degrees downward and backward, away from the torso, with a clear gap between the arm and the hip. Do not draw a second arm reaching forward. Do not let the arm hang straight down. The hand is open and empty with separated fingers. Preserve the black mask, gold seams, black high-heel feet, thick thighs and full hips. The second reference is a pose guide for the side-view arm angle only; do not copy its white colour scheme. Plain light grey background, clean thin dark outlines, crisp two-tone cel shading. Entire character visible. Fully covered opaque robotic armour, no human skin, no anatomical detail, livestream-safe. No weapons, no text, no logos.
+
+### Pass 4 — combat — `combat_pass4_side.jpg`
+
+References:
+- `concept-art/placeholders/2027-01-01/robot-girls/combat-android_r3_pick.jpg`
+- `attempts/combat_pass2_side.jpg`
+
+Prompt:
+
+Single full-body orthographic TRUE LEFT PROFILE of the original adult feminine white-and-black combat android from the first reference. Only one character, body facing exactly left. Copy the approved proportions from the first reference: thick full thighs, full rounded hips and rear hip plating, same waist, chest and shoulders. Do not make the legs slim. The bob-shaped white helmet, glossy black visor with one cyan line, glossy white shell and black joint panels, and white high-heel mechanical feet must match the first reference. Show only the near arm; hide the far arm behind the body. The near arm is straight and angled about 40 degrees downward and backward, away from the torso, with a clear gap between the arm and the hip. Do not let the arm hang straight down and do not reach forward. Open empty hand with separated fingers. The second reference is only a pose guide for that arm angle. Plain light grey background, clean thin dark outlines, crisp two-tone cel shading. Entire character visible from head to feet. Fully covered opaque robotic armour, no human skin, no anatomical detail, livestream-safe. No weapons, no text, no logos.
+
+### Pass 5 — combat — `combat_pass5_sheet.jpg`
+
+References:
+- `concept-art/placeholders/2027-01-01/robot-girls/combat-android_r3_pick.jpg`
+- `attempts/combat_pass3_sheet.jpg`
+- `attempts/combat_pass4_side.jpg`
+
+Prompt:
+
+Character turnaround sheet, one wide 16:9 image, four orthographic views of the SAME original adult feminine white-and-black combat android, left to right: front, true left-facing side profile, back, three-quarter view at about 45 degrees. Plain light grey background, clean thin dark outlines, crisp two-tone cel shading, no text.
+Every view uses the identical neutral A-pose: both arms straight and angled about 40 degrees downward and away from the body, clear gaps between arms and hips, empty open hands with five separated fingers, feet shoulder-width apart. No hand on hip.
+CRITICAL for the side profile: the visible near arm must be angled downward and backward away from the hip, exactly like the side-profile pose guide in the third reference. It must NOT hang straight down beside the body.
+CRITICAL proportions from the first reference: very thick full thighs, wide full hips and full rear hip plating, while keeping the same shoulders, chest and waist as the first reference. Do not slim the thighs.
+Match the first reference design: smooth white bob helmet, glossy black visor with one thin cyan line, glossy white armour shells, black joint and hip panels, white high-heel mechanical feet. Fully covered opaque robotic armour, no human skin, no anatomical detail, livestream-safe. Same scale in all four views, with the tops of the heads, waists, knees and soles aligned. Entire figures visible, evenly spaced, no overlap.
+
+### Pass 4 — infiltrator — `infiltrator_pass4_front.jpg`
+
+References:
+- `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_final_r2v2.jpg`
+- `attempts/infiltrator_pass3_side.jpg`
+
+Prompt:
+
+Single full-body orthographic FRONT view of the original adult feminine black-and-gold infiltrator android from the first reference. Only one character, facing the camera straight on. Neutral A-pose: both arms straight and angled about 40 degrees downward and away from the body, clear gaps between the arms and the hips, empty open hands with five separated fingers, feet shoulder-width apart. No hand on the hip.
+Match the first reference exactly: black helmet with gold trim and the swept fin, matte black armour with thin gold panel lines, thick thighs, full hips, same shoulders, chest and waist. The feet must be black high-heel shoes with a clearly raised stiletto heel and a visible gap under the arch, matching the high heels in the first reference and in the side-view reference. Do not draw flat boots or low block heels.
+Plain light grey background, clean thin outlines, crisp cel shading. Entire character visible from head to feet. Fully covered opaque robotic armour, no human skin, no anatomical detail, livestream-safe. No weapons, no text, no logos.
+
+### Pass 5 — infiltrator — `infiltrator_pass5_front.jpg`
+
+References:
+- `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_final_r2v2.jpg`
+- `attempts/infiltrator_pass1_sheet.jpg`
+
+Prompt:
+
+Orthographic FRONT view, straight-on, of one original adult feminine black-and-gold android from the reference. Neutral A-pose for a model sheet: both arms straight, angled about 40 degrees down and away from the torso, empty hands, five separated fingers, feet shoulder-width apart. No hand on the hip.
+Design lock: black helmet with gold lines and a swept rear fin, matte black armour, thin gold panel lines, thick thighs, full hips.
+FOOTWEAR IS THE POINT OF THIS IMAGE: the character wears black stiletto high heels. From the front, each foot is a pointed black shoe raised on a tall thin heel, the heel is clearly visible behind and below the shoe, and there is open space under the arch between the toe and the heel. The ankle is narrow. Do NOT draw flat boots, ankle boots, or shoes whose soles sit flat on the ground.
+Plain light grey background, clean cel shading, full body visible head to toe. Fully covered opaque armour, no skin, no anatomical detail, livestream-safe, no text.

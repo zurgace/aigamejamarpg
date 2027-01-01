@@ -29,7 +29,8 @@ namespace Game.Greybox
                 spawn = run.CheckpointPosition;
             }
             var player = GreyboxPlay.EnsurePlayer(spawn);
-            player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(FallPlane(spawn.y));
+            string checkpointId = run.InRun ? run.CheckpointId : "S3_Start";
+            player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(FallPlane(checkpointId));
             PlaceSquads(player.transform);
             GreyboxPlay.EnsureHud(player);
             GreyboxPlay.EnsureCamera(player);
@@ -43,17 +44,27 @@ namespace Game.Greybox
             if (player == null)
                 return;
             var run = RunState.Instance;
-            float anchor = run != null && run.InRun ? run.CheckpointPosition.y : player.transform.position.y;
-            player.SetFallRespawnY(FallPlane(anchor));
+            string checkpointId = run != null && run.InRun ? run.CheckpointId : "S3_Start";
+            player.SetFallRespawnY(FallPlane(checkpointId));
         }
 
-        static float FallPlane(float y)
+        // Kill plane sits 6-8 m below the lowest walkable floor before the next checkpoint.
+        // Start to C1: lowest floor Y -16, plane -24.
+        // C1 to C2: T2_DashLand and S2_Deck at Y -30, C2 at Y -32, plane -38.
+        // C2 to C3: T3_DashLand and S3_Deck at Y -46, C3 at Y -48, plane -54.
+        // C3 and the tip: lowest floor Y -48, plane -60.
+        static float FallPlane(string checkpointId)
         {
-            if (y > -16f)
-                return -28f;
-            if (y > -32f)
-                return -44f;
-            return -60f;
+            switch (checkpointId)
+            {
+                case "C1": return -38f;
+                case "C2": return -54f;
+                case "C3":
+                case "S3_CP1":
+                case "S3_GATE":
+                    return -60f;
+                default: return -24f;
+            }
         }
 
         void BuildRoute()

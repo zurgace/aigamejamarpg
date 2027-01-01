@@ -1,10 +1,10 @@
 # Unity URP first-open smoke test
 
-> For Peter on CachyOS (Arch Linux). Local corrected copy matching the game at `85ec5d6` or later. This copy is not committed.
+> For Peter on CachyOS (Arch Linux). Local corrected copy matching the game at `9e89e8d` or later. This copy is not committed.
 
 - Tester:
 - Test date (actual):
-- Branch and commit: `claude-mode` @ `85ec5d6` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
+- Branch and commit: `claude-mode` @ `9e89e8d` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
 - Unity version: **6000.7.1f1** (Unity 6.7 LTS, changeset `d6f3d73be958`), from `ProjectSettings/ProjectVersion.txt`
 - Machine: CachyOS (Arch Linux). No Windows PC is confirmed for this test.
 - Result / bugs:
@@ -69,7 +69,7 @@ chmod +x UnityHub-x86_64.AppImage
 
 - [ ] `m_EditorVersion` is `6000.7.1f1`, and Help > About Unity shows the same version. Unity does not offer to upgrade the project. After opening and closing, `ProjectVersion.txt` is unchanged.
 - [ ] The checkout follows `docs/unity-setup.md` without undocumented manual steps. Note any step that differs. That setup doc still says only "Windows Build Support" and does not say Mono, and it does not mention Arch.
-- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file under `Assets/` has a corresponding asset. At `85ec5d6`, all 390 `.meta` files under `Assets/` have unique GUIDs, with no missing or orphaned `.meta` files there.
+- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file under `Assets/` has a corresponding asset. At `9e89e8d`, all 391 `.meta` files under `Assets/` have unique GUIDs, with no missing or orphaned `.meta` files there.
 - [ ] `.gitignore` covers `Library/`, `Temp/`, `Logs/`, and `UserSettings/` at the repository root. `git check-ignore -v Library Temp Logs UserSettings` confirms they are ignored.
 - [ ] `git ls-files` lists no tracked files inside `Library/`, `Temp/`, `Logs/`, or `UserSettings/`.
 - [ ] After the first import, `git status` shows no unexplained changes. `Packages/packages-lock.json` now lists `com.unity.splines` 2.9.2, plus `com.unity.mathematics` 1.4.0 and `com.unity.settings-manager` 2.1.2. Cinemachine 6.7.0's lock entry specifies splines 2.8.4, and the resolved splines version is 2.9.2. If the lock file still changes, record the package and version Unity added or changed. Do not commit that change during this read-only check; just record it.
@@ -131,7 +131,7 @@ Do this pass before the separate arena tests. Open **`Assets/_Game/Scenes/Title.
 
 Expected route: **Title → pick → Opening (Pairing Lounge cutscene and kidnapping) → Tutorial (T0) → HomeBase_Printer → Sector1_Skybridge (CP0, S1, S2, S3, CP1, printer, purple gate, CP2) → Greybox_Arena (Lian) → Sector3_Approach (Crown Spire: three tiers, S3_S1 to S3_S4, C1 to C3, printer, S3_GATE) → Sector3_Arena (Astra Titan) → Cradle_Chamber (Heptarch Engine) → 18 s ending beat → Ending and credits → Title**. The Sector 3 and Final placeholder cards are no longer in the route.
 
-> This checklist was written from a static review of `85ec5d6`. Unity was not run. At that commit the static review expects three blockers: on the first entry to Sector3_Approach the player spawns at (0, 0.9, −6), off the start deck; the Sector 3 fall plane follows the player down, so a fall never respawns; and a death in Cradle_Chamber respawns the player at (0, 0.9, −22), outside the 20 m floor. If one of these happens, record it with the commit, and use the Editor shortcut below only to continue a diagnostic pass. A run that needed a shortcut is not a passing run.
+> This checklist was written from a static review of `9e89e8d`. Unity was not run. The three re-review 10 blockers are fixed in code, but the static review expects one new blocker: in Crown Spire, after checkpoint C1 the fall plane stays at Y −28, and after C2 it stays at Y −44. The tier 2 decks T2_DashLand and S2_Deck (floor Y −30) and the tier 3 decks T3_DashLand and S3_Deck (floor Y −46) are below those planes, so standing on them respawns the player at the checkpoint, over and over. If this happens, record it with the commit, and use the Editor shortcut below only to continue a diagnostic pass. A run that needed a shortcut is not a passing run.
 
 > **Moving the player for a shortcut:** in Play Mode, press Unity's **Pause** button (the Editor toolbar pause, not Esc), select **Player**, and set Transform Position in the Inspector. Place the player 2–3 m before a trigger and walk forward into it. Only use shortcuts for the separate diagnostic tests; the timed run must be played without them.
 
@@ -139,9 +139,9 @@ Expected route: **Title → pick → Opening (Pairing Lounge cutscene and kidnap
 
 - [ ] The title card **Pairing Lounge** appears with **Start** and **Quit**. The cursor is visible and unlocked. No checkpoint sound plays on Title.
 - [ ] Click **Start**. Opening shows **Pick 1 of 8**: Lian, Rhea, Astra, Noa, Kaede, Iris, Vela, and Mireille. Hovering over a girl plays a hover sound. **Confirm** is disabled until a girl is selected.
-- [ ] Select a girl other than Lian, for example **Rhea**, and click **Confirm**. The 3D Pairing Lounge cutscene starts: a 5 s sweet scene, then the 22 s MVP kidnapping. Record whether the chosen girl's name appears anywhere. The old kidnapping card is no longer shown, so note where the run seed is visible, if anywhere.
-- [ ] Let the cutscene finish without input. It loads **Tutorial** and the player stands at T0, (0, 0.9, 2).
-- [ ] In a separate run, press any key except Esc during the cutscene. It skips to Tutorial. Repeat with gamepad **A**. Then press gamepad **Start** during the cutscene: record whether it skips, opens the pause menu, or both. Press **Esc** during the cutscene: the pause menu should open and the cutscene should not skip. Resume and confirm the cutscene continues.
+- [ ] Select a girl other than Lian, for example **Rhea**, and click **Confirm**. The 3D Pairing Lounge cutscene starts: a 5 s sweet scene, then the 22 s MVP kidnapping. The chosen girl's name appears in the cutscene lines.
+- [ ] Let the cutscene finish without input. The **Kidnapping** card appears, naming the chosen girl and showing **Run seed** as eight hexadecimal characters. Write down the seed: __________. Click **Continue** or press confirm. **Tutorial** loads and the player stands at T0, (0, 0.9, 2).
+- [ ] In a separate run, press any key except Esc during the cutscene. It skips to the Kidnapping card. Repeat with gamepad **A**. Then press gamepad **Start** during the cutscene: the pause menu should open and the cutscene should not skip. Press **Esc** during the cutscene: the pause menu should open and the cutscene should not skip. Resume and confirm the cutscene continues.
 
 ### Keyboard and gamepad menus
 
@@ -160,7 +160,7 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] Fight the training Striker at Z 42 through the white-parry and red-dodge lessons. The Striker drops no scrap.
 - [ ] Die or fall in the tutorial. The player respawns at the last tutorial checkpoint (T0 or T0_Combat at Z 34). Record whether the training Striker resets.
 - [ ] Wall-run the wall on the right of the 12 m gap at Z 60–72 and land on Z 72–80.
-- [ ] Reach Z 78. HomeBase_Printer loads. In a separate run, walk to Z 78 without doing the lessons or defeating the Striker; record whether the exit still opens.
+- [ ] Reach Z 78. HomeBase_Printer loads. In a separate run, walk to Z 78 without doing the lessons or defeating the Striker; the exit should stay closed and show "Finish the white parry, red dodge, and training Striker."
 
 ### Home-base printer
 
@@ -169,7 +169,7 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] Open the printer with **E** or gamepad **RB** before collecting scrap, and try to buy the cheapest upgrade (30 scrap). **Not enough scrap.** appears. Close it with Esc; the pause menu should not open on the same press.
 - [ ] Collect the starter cache: Scrap 30. Buy one level-1 upgrade for 30. The print completes and Scrap is 0.
 - [ ] While the printer is open, press movement, attack, dash, and jump. The player does not move or attack. Press Esc or gamepad Start: the printer closes and the game does not pause. Walk out of range while it is open: it closes.
-- [ ] Stand next to the closed printer and try a deathblow on a target. Record whether the deathblow is blocked while merely in range.
+- [ ] Stand next to the closed printer and try a deathblow on a target. The deathblow should not be blocked while the printer is closed.
 - [ ] Start a print, then leave the room or reload before it finishes. The upgrade is still granted.
 - [ ] After any upgrade, the lift turns cyan. Walk onto it at Z 19. Sector1_Skybridge loads at CP0, (0, 0.9, 2), with the same scrap and upgrades.
 
@@ -190,7 +190,7 @@ Do this before starting the main run, or afterward as a separate run.
 
 - [ ] Trigger S1, S2, and S3. Robots stand on the floor (about Y −9 to −10 on the upper deck, Y −24 below), not about 10 m above it. Melee attacks hit them.
 - [ ] Lock on to a robot with the lock-on button. The camera targets it.
-- [ ] Clear each squad and collect its scrap. Walk along the edge of each squad deck and record whether a squad can be passed without fighting.
+- [ ] Clear each squad and collect its scrap. Barriers close the squad deck while the squad is active and open when it is cleared. Record whether a squad can be passed without fighting, for example by jumping or dashing around a barrier.
 - [ ] Die during a squad. After respawn the squad is back at its first wave, and scrap already credited is not given twice.
 - [ ] Fall off the bridge during a squad. The player respawns at the last checkpoint, loses 10% HP, and the squad resets.
 
@@ -217,12 +217,14 @@ Do this before starting the main run, or afterward as a separate run.
 
 ### Crown Spire descent (Sector3_Approach)
 
-- [ ] On first entry, the player stands on **T1_Start** at about (23.96, 0.9, 1.41). **Expected failure at `85ec5d6`:** the player appears at (0, 0.9, −6), off the deck, and falls. Record the position.
-- [ ] Walk off a deck. The player should respawn at the last checkpoint and lose 10% HP. **Expected failure:** the fall plane moves down with the player, so the player keeps falling. Record it.
-- [ ] Ride lift **L1** from Y 0 to Y −8, **L2** from −16 to −24, and **L3** from −32 to −40. Each holds at the top, travels down, holds at the bottom, and returns. Record whether a lift snaps back to the top instead of holding at the bottom (its cycle is 7 s but its period is 4 s).
+- [ ] On first entry, the player stands on **T1_Start** at about (23.96, 0.9, 1.41). Record the position.
+- [ ] Walk off a deck on tier 1. The player should respawn at the last checkpoint and lose 10% HP.
+- [ ] Continue past C1 to **T2_DashLand** and **S2_Deck** (floor Y −30), before C2. **Expected failure at `9e89e8d`:** the player respawns at C1 as soon as they stand there, because the fall plane is Y −28. Record it.
+- [ ] Continue past C2 to **T3_DashLand** and **S3_Deck** (floor Y −46), before C3. **Expected failure at `9e89e8d`:** the player respawns at C2, because the fall plane is Y −44. Record it.
+- [ ] Ride lift **L1** from Y 0 to Y −8, **L2** from −16 to −24, and **L3** from −32 to −40. Each holds at the top, travels down, holds at the bottom, and returns. Each lift should hold about 1.5 s at the bottom before returning.
 - [ ] On tiers 1 and 3, cross the energy ring deck or take the side bypass. A ring deals 10 damage once per cycle. Its set 7 sounds play: warning, spawn, active loop.
 - [ ] Take the ramps and the 4 m and 8 m jumps on each tier. Each landing is 2 m lower.
-- [ ] Fight squads S3_S1, S3_S2, S3_S3, and S3_S4. Robots stand on the deck. Record whether a squad can be bypassed.
+- [ ] Fight squads S3_S1, S3_S2, S3_S3, and S3_S4. Robots stand on the deck. Barriers close the deck during the fight. Record whether a squad can be bypassed.
 - [ ] Touch C1, C2, C3, and S3_CP1. Walk back to an earlier checkpoint and fall; respawn should stay at the later one.
 - [ ] At the tip, use the printer on K1. It shares the run wallet.
 - [ ] Enter the gate at Z 52–53. Sector3_Arena loads.
@@ -232,15 +234,15 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] The player stands at (0, 0.9, −18). The Conductor is the Sector 3 girl drawn for this run (Astra, Iris, or Vela). Lock-on targets her.
 - [ ] Fight three segments of 320 HP. After each non-final deathblow the Titan grows over about 2.4 s. Set 7 Titan sounds play.
 - [ ] In Phase 3, the giant punch slows time to 0.2 for the parry window. Pause during the slow motion and resume: the slow motion returns, and afterward time returns to normal speed.
-- [ ] Hit the exposed core and gauntlet. Record whether hits on the exposed core damage the boss.
+- [ ] Hit the exposed core and gauntlet. Hits on the exposed core and gauntlet should damage the boss.
 - [ ] Die to the Titan. The player returns to Sector3_Approach at S3_GATE, (23.81, −47.1, 50), on the K2 deck. Re-enter the gate: the Titan is back at Phase 1, full HP, normal size, and normal time.
 - [ ] About 2.5 s after the Titan shuts down, Cradle_Chamber loads. Pause during that delay and record whether it advances early.
 
 ### Heptarch Engine (Cradle_Chamber)
 
 - [ ] The player stands at (0, 0.9, −17.5) on the 40 m floor. Five plinths with holograms stand around the room. The engine is at (0, 6, 12).
-- [ ] Lock on to the engine. Fight three segments of 360 HP. The core is exposed after each break; deathblows remove segments. Record whether hits on the exposed core damage the boss.
-- [ ] Die to the engine. **Expected failure at `85ec5d6`:** the player respawns at (0, 0.9, −22), outside the floor, and falls, then respawns there again. Record it. The engine should reset to Phase 1 with full HP and normal time.
+- [ ] Lock on to the engine. Fight three segments of 360 HP. The core is exposed after each break; deathblows remove segments. Hits on the exposed core should damage the boss.
+- [ ] Die to the engine. The player should respawn at (0, 0.9, −17.5), on the floor. The engine should reset to Phase 1 with full HP and normal time.
 - [ ] Walk off the floor edge. Record where the player respawns.
 - [ ] Win with the final deathblow. The 18 s ending beat starts: the cradle opens at 2.5 s, the chosen girl appears at 4.5 s, the light shifts red at 12 s, and the screen fades to black in the last 0.4 s. Then **Ending** loads.
 - [ ] Pause during the ending beat. It stops, and continues after resume.

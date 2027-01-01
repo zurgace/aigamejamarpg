@@ -287,7 +287,7 @@ namespace Game.Greybox
             PlaceCentre("s3_b5_barricade_4x2", centre + Right(heading) * 6f - Forward(heading) * 4f, heading);
             PlaceCentre("s3_b5_barricade_4x2", centre - Right(heading) * 6f - Forward(heading) * 4f, heading);
             PlaceEntry("s3_combat_pad_6x4x1", centre + Forward(heading) * 2f, heading);
-            for (int i = 0; i < 4; i++)
+            for (int i = 1; i < 4; i += 2)
             {
                 float yaw = heading + i * 90f;
                 var wall = GreyboxPlay.Box("SquadSeal", centre + Forward(yaw) * (width * 0.5f) + Vector3.up * 2f, new Vector3(width, 4f, 0.3f), new Color(0.3f, 0.32f, 0.34f));
@@ -413,16 +413,16 @@ namespace Game.Greybox
             if (transfer)
             {
                 mover.amplitude = 6f;
-                mover.period = 6f;
                 mover.hold = 2f;
                 mover.travel = 3f;
+                mover.period = (mover.hold + mover.travel) * 2f;
             }
             else
             {
                 mover.amplitude = Mathf.Abs(bottomY - go.transform.position.y) * 0.5f;
-                mover.period = 4f;
                 mover.hold = 1.5f;
                 mover.travel = 2f;
+                mover.period = (mover.hold + mover.travel) * 2f;
             }
         }
 

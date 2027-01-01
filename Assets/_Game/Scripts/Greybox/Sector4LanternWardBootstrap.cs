@@ -302,13 +302,21 @@ namespace Game.Greybox
 
         void PlaceSquad(string id, Transform player, Vector3 trigger, Game.Enemies.SquadWave[] waves, bool cleared, int bonus, float width, float entryZ, float exitZ, float floorY)
         {
+            int entryIndex = id == "S4_S1" ? 0 : id == "S4_S2" ? 2 : 4;
             if (cleared)
+            {
+                var clearedEntry = FindLock(entryIndex);
+                var clearedExit = FindLock(entryIndex + 1);
+                if (clearedEntry != null)
+                    clearedEntry.SetActive(false);
+                if (clearedExit != null)
+                    clearedExit.SetActive(false);
                 return;
+            }
             var go = new GameObject("SquadTrigger_" + id);
             var squad = go.AddComponent<Game.Enemies.SquadTrigger>();
             squad.Configure(id, 1, player, trigger, new Vector3(width, 6f, 3f), waves);
             squad.ClearBonusXp = bonus;
-            int entryIndex = id == "S4_S1" ? 0 : id == "S4_S2" ? 2 : 4;
             var entry = FindLock(entryIndex) ?? GreyboxPlay.Box(id + "_EntryBarrier", new Vector3(0f, floorY + 4f, entryZ), new Vector3(width, 8f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
             var exit = FindLock(entryIndex + 1) ?? GreyboxPlay.Box(id + "_ExitBarrier", new Vector3(0f, floorY + 4f, exitZ), new Vector3(width, 8f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
             squad.SetBarriers(entry, exit);

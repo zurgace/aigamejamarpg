@@ -169,7 +169,11 @@ namespace Game.Audio
             if (change == CloakChange.Cloaking)
                 Play(_bank.lancerCloakIn, 1f, 1f);
             else if (change == CloakChange.Revealing)
-                Play(_bank.lancerCloakOut, 1f, 1f);
+            {
+                var robot = enemy != null ? enemy.GetComponent<SquadRobot>() : null;
+                bool fromHit = robot != null && robot.RevealCausedByHit;
+                Play(fromHit ? _bank.lancerCloakBreak : _bank.lancerCloakOut, 1f, 1f);
+            }
             else if (change == CloakChange.ForcedReveal)
                 Play(_bank.lancerCloakBreak, 1f, 1f);
         }

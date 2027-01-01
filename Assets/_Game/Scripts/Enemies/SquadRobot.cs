@@ -44,6 +44,7 @@ namespace Game.Enemies
         }
         public bool HoldsToken { get; private set; }
         public bool IsCloaked => State == RobotState.Cloaked;
+        public bool RevealCausedByHit { get; private set; }
         public int FightIndex { get; private set; } = 1;
         public bool ForceRedOpener { get; set; }
         public bool CanCloakThisInstance { get; set; }
@@ -306,7 +307,7 @@ namespace Game.Enemies
             MoveNeutral(HorizontalDistance());
             SetTint(new Color(0.2f, 0.8f, 0.9f, 0.35f));
             if (_frame <= 0)
-                BeginReveal();
+                BeginReveal(false);
         }
 
         void TickMove()
@@ -613,9 +614,10 @@ namespace Game.Enemies
             CombatEvents.RaiseEnemyCloakChanged(gameObject, CloakChange.Cloaking);
         }
 
-        void BeginReveal()
+        void BeginReveal(bool fromHit)
         {
             State = RobotState.Reveal;
+            RevealCausedByHit = fromHit;
             _frame = Data.revealFrames;
             _cloakCooldown = Mathf.RoundToInt(Data.cloakCooldown * 60f);
             _visibleFrames = 0;
@@ -630,12 +632,12 @@ namespace Game.Enemies
                 return;
             if (State != RobotState.Cloaked)
                 return;
-            BeginReveal();
+            BeginReveal(true);
         }
 
         void TryFlinch()
         {
-            if (State == RobotState.Attack || State == RobotState.Broken || State == RobotState.Spawning)
+            if (State == RobotState.Attack || State == RobotState.Broken || State == RobotState.Spawning || State == RobotState.Reveal)
                 return;
             if (State == RobotState.Telegraph && CurrentHit() != null && _frame <= 12)
                 return;

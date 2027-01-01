@@ -45,6 +45,8 @@
 
 ### 1.2 Archetype reuse: Vela (shorter override list)
 
+**v0.6.6:** Vela's dedicated fight spec is [`boss-slot3-vela.md`](boss-slot3-vela.md). Use it for her own attacks, gravity well and gadget escalation across all three Titan phases; this document remains the source for the shared Titan module and giant punch.
+
 **v0.6.1:** Vela keeps the Sector 3 slot, stats, Titan growth and giant punch when she replaces Astra, and uses her own Phase 1 kit (GDD §6.4): white prism beams; red gravity well and slam; turrets and drones; misfire openings. The shared table in §4 is Astra's kit. Giant phases stay shared by Astra and Vela. Iris's Sector 2 fight is in `boss-sector2-rhea.md` §1.2.
 
 
@@ -118,7 +120,7 @@ Upgrades apply on top. The Sector 3 girl's stolen ability is acquired after this
 - **Boundary:** `0 ≤ elapsed ≤ 0.10` = perfect; `0.10 < elapsed ≤ 0.20` = normal; `elapsed > 0.20` = guard if held. Exactly 0.10 s is perfect; exactly 0.20 s is normal.
 - Parry covers a **140° frontal arc**. Attacks from behind cannot be parried. **Proposed:** for a projectile, the arc is measured toward the projectile at contact.
 - **Spam penalty:** each press within 0.30 s of the previous press, including exactly 0.30 s, shortens the total window opened by that repeated press by 30%, minimum 0.08 s. The window recovers after 0.60 s without pressing. Total window: 0.20 → 0.14 → 0.098 → 0.08 s.
-- **Telegraphs (existing design, GDD v0.5.5 §8 and §9.1):** white `#FFFFFF` = parryable, red `#E0402F` = unparryable, must dodge or jump (also §13). Only the per-attack colour assignments marked proposed are new. Red telegraphs are visible at least **0.5 s before impact**. Purple `#8E5BD8` is for interaction only and is never a telegraph.
+- **Telegraphs (existing design, GDD v0.5.5 §8 and §9.1):** white `#FFFFFF` = parryable, red `#E0402F` = unparryable, must dodge or jump (also §13). Only the per-attack colour assignments marked proposed are new. White telegraphs are visible at least **0.33 s** and red telegraphs at least **0.80 s** before impact (GDD §4.2). Purple `#8E5BD8` is for interaction only and is never a telegraph.
 - **Giant-punch exception:** the spectacle parry uses unscaled real time: any fresh Parry press within **0.60 s** succeeds, or **0.90 s** with assist. It overrides the normal window and ignores the spam penalty (GDD §4.2).
 - **Projectile parry (GDD §4.2):** projectiles can be parried; a perfect parry reflects them at the shooter. **Proposed (as the Sector 1 encounters spec):** a normal parry or guard destroys the projectile. A reflected projectile travels at **18 m/s** toward the shooter's hurtbox, deals **2× its HP damage** (bolt 24, lance 36) and no extra posture beyond the perfect-parry posture already given. A reflected projectile that reduces her HP to 0 forces a break; it never kills her (GDD §4.3).
 - **Windows at giant scale:** parry, guard, dodge and i-frame windows stay the same in time in every phase. Only distances, hitbox sizes and telegraph presentation scale (§6.4).

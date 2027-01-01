@@ -1,4 +1,4 @@
-# Schedule Check — MVP Boss and Main-Cast Work (GDD v0.6.4)
+# Schedule Check — MVP Boss and Main-Cast Work (GDD v0.6.6)
 
 *Written and revised with Grok Bot, Jan 1, 2027. Milestone dates are **PROPOSED**.*
 
@@ -39,9 +39,9 @@ From GDD §7.3. No credit has been deducted for existing prototypes, because the
 |---:|---|---:|---|
 | 1 | **One portrait per girl in MVP.** Reuse the selection portrait for banter and final operators; defer the second portrait or extra facial set | **0.50** presentation day | All eight girls remain selectable and appear in the kidnapping and ending |
 | 2 | **Make the Sector 2 substitutes palette and kit swaps.** Rhea uses the shared Brawler kit without unique intro or phase clips. Noa reuses Rhea's fight with her own palette and props; defer Noa's unique gun-kata | **0.75** archetype day | Picking Iris still gives a complete Rhea fight that grants the acrobatics pack |
-| 3 | **Defer Vela's turrets.** In MVP, Vela reuses Astra's Conductor move data with indigo effects | **0.50** archetype day + **0.25** weapon day | Vela remains fightable when Astra is picked and keeps the Titan phase |
+| 3 | **Disable only Vela's turret module.** Set `enableTurrets = false` in MVP. Vela keeps her own beams, gravity well, wrench strike, misfires and rewards | **Turret-module work only; savings not re-estimated (PROPOSED; formerly 0.75 day for replacing her whole kit)** | Vela keeps her own fight when Astra is picked, including all Titan phases. Drones and the hero's Field Prism have separate flags |
 | 4 | **Reduce unique animations.** Take more locomotion, reactions, break, deathblow and defeat clips from Lian's shared adult humanoid rig. Limit Iris to eight new MVP clips | **1.00** archetype day | Each girl keeps her own silhouette, hair, outfit and core kit |
-| | **Total if every fallback is used** | **3.00 days** | **18.00 days**, not the current plan |
+| | **Total if every fallback is used** | **2.25 days + the smaller Vela turret-module saving** | Still only a fallback list, not the current plan. The former 3.00-day saving and 18.00-day total included replacing Vela's whole kit |
 
 Never drop Sector 2, the slot 1 double jump, the slot 2 acrobatics pack, the Titan giant punch, the Heptarch Engine or the ending. Test a complete run after any fallback.
 

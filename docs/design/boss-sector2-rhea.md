@@ -1,11 +1,11 @@
-# Boss #2 — Sector 2 Foundry: Rhea and Noa, Slot 2 Substitutes for Iris — Build Spec
+# Boss #2 — Sector 2 Foundry: Rhea, Slot 2 Substitute for Iris — Build Spec
 
 > **Updated for GDD v0.6.2 (Grok Bot, Jan 1, 2027):** scrap is XP, printer refinements are free, and both MVP and Target include Sector 2 and the acrobatics pack.
 
 > **Engine:** Unity URP. **Source:** GDD v0.5.5, especially §4, §6, §7, §8.2, §8.6 and §13. If this spec and GDD v0.5.5 disagree, the GDD wins.
 > **Values:** Unmarked numbers come from GDD v0.5.5. Values marked **proposed** are new implementation defaults. Whole tables or bullets marked **proposed** contain proposed values except where a value is identified as GDD. Steam-vent values are reused exactly from GDD §8.6, where that section marks them proposed.
 > **Updated for GDD v0.5.9:** §13 defines Rhea's jazz timing. Fixed-second intro and transition timings are in §6.3 and §7.1.
-> **Scope (GDD v0.6.2):** this document is the **slot 2 substitute build spec for Rhea and Noa**. **Iris is the default Sector 2 boss**. Rhea replaces Iris if the player picks Iris; Noa is the next reserve (§1.2). §1.2 retains only a short Iris summary; her dedicated spec, `boss-sector2-iris.md`, is the default slot 2 spec (GDD §8.2).
+> **Scope (GDD v0.6.6):** this document is the **slot 2 substitute build spec for Rhea only**. Noa has her own spec, [`boss-slot2-noa.md`](boss-slot2-noa.md). **Iris is the default Sector 2 boss**. Rhea replaces Iris if the player picks Iris; Noa is the next reserve (§1.2). §1.2 retains only a short Iris summary; her dedicated spec, `boss-sector2-iris.md`, is the default slot 2 spec (GDD §8.2).
 > **Builds:** Sector 2 is in **both MVP and Target**; MVP uses the shortened route in `sector2-greybox-spec.md`. Boss pacing budget: **5.5 min Target / 4.0 min MVP (PROPOSED)**, including learning and retries (GDD §11). Where this document's arena description differs from `sector2-greybox-spec.md` §5, use that greybox layout.
 > **XP/scrap:** scrap is XP (**1 scrap = 1 XP**). `OnScrapIntake` credits the slot 2 boss reward of **100 XP/scrap**. Printer refinements are free.
 
@@ -56,7 +56,7 @@ Peter decided on fixed boss slots with replacement. Default run: **Lian → Iris
 | **Rhea** (if Iris is picked) | Acrobatics pack flavoured as Rhea's furnace vents + **Foundry Piston** |
 | **Noa** (next reserve) | Acrobatics pack flavoured as Noa's rig stabilizers + **Catchline Draw** |
 
-The acrobatics pack is **wall run, wall jump, cliff dive and mid-air self-catch**. It always comes from slot 2. Rhea and Noa remain together as Sector 2 reserves; Noa appears in Option A or through the debug override under the normal one-pick rule.
+The acrobatics pack is **wall run, wall jump, cliff dive and mid-air self-catch**. It always comes from slot 2. Rhea and Noa remain Sector 2 reserves. Picking Rhea keeps Iris. Noa fills slot 2 when Iris is picked and Rhea is unavailable; she can also appear in Option A or through the debug override.
 
 #### Iris — default Sector 2 fight, interim summary only (PROPOSED)
 
@@ -70,22 +70,9 @@ The acrobatics pack is **wall run, wall jump, cliff dive and mid-air self-catch*
 - **Route before the arena (PROPOSED):** see `sector2-greybox-spec.md`. Sector 2 requires double jump for at least one **12 m level gap** and offers an optional **5 m** high cache platform. It must not require wall run, wall jump or cliff dive.
 - Load the saved lineup; there is no seed display. Eight picks give eight lineups for QA.
 
-### 1.3 Archetype reuse: Noa (optional override)
+### 1.3 Noa (moved)
 
-Noa (G4) can reuse this entire Brawler fight with cosmetic overrides only. She is a clearly adult original woman, and her weapons share Rhea's hitboxes.
-
-| Field | Noa override |
-|---|---|
-| Archetype | American cowboy tomboy (v0.5.8); blunt, athletic, friendly trash talk |
-| Weapon | Twin revolvers (v0.5.8; formerly heavy round shield-fists). Gun-kata kit in §12.2 |
-| Palette (GDD §6.1) and look | Forest green `#2E6B4E` and matte ivory `#E8DFC8`; tied-back hair, armored athletic gear. **Proposed:** dark brown hair `#3B2A22` |
-| VFX and audio (**proposed**) | Green `#55C98A` pressure pulses and steam from forearm vents; compressed-air bursts and metallic disc clanks |
-| `kidnapping` | "Oh, come on. You picked {chosen}? Really?" |
-| `bossIntro` | "You picked {chosen}? You didn't even spar with me first!" |
-| `phaseChange` | "Okay, that one stung. Do it again." |
-| `defeat` | "Ha! Fair win. Weird that {chosen} wasn't even scared, though." |
-| `finalOperator` | "If I can't stop you myself, this thing will!" |
-| Nameplate and gear label | **Noa — Sector 2**; **"Salvaged from Noa"** |
+**v0.6.6:** Noa no longer reuses Rhea's fight. Her presentation and gun-kata are in [`boss-slot2-noa.md`](boss-slot2-noa.md).
 
 ## 2. Stats
 
@@ -524,9 +511,9 @@ All clips use the shared adult humanoid rig and one two-fist grip. Author attack
 | Facial poses | Loud/confident grin, defeated expression | 2 |
 | **Rhea gameplay-build total** | | **4** |
 
-- **Animation budget:** 32 shared Brawler clips + 1 reused hero deathblow + 1 hero grabbed clip + 4 Rhea-specific clips/poses = **38**, of which 37 are new. If the optional Noa override is built, she reuses the shared clips; four Noa-specific overrides would bring the total to **42**.
+- **Animation budget:** 32 shared Brawler clips + 1 reused hero deathblow + 1 hero grabbed clip + 4 Rhea-specific clips/poses = **38**, of which 37 are new. Noa's separate animation needs are in [`boss-slot2-noa.md`](boss-slot2-noa.md).
 - **Cut order:** drop both Rhea-specific body animations and use the shared ones; drop backward walk and one strafe (mirror the other), or use a reduced blend tree; drop the proposed Piston uppercut and its clip. Facial poses can be blend shapes.
-- Rhea props: two hydraulic pile-driver gauntlets fitted to the shared hand sockets, plus furnace core, orange embers and steam. Optional Noa reuse is listed in §1.3.
+- Rhea props: two hydraulic pile-driver gauntlets fitted to the shared hand sockets, plus furnace core, orange embers and steam. Noa uses her own gun rig; see §1.3.
 - Keep hair and armor attachments as secondary motion. Check that they do not cover the fists or core during telegraphs.
 
 ## 10. Unity implementation notes
@@ -617,7 +604,7 @@ All clips use the shared adult humanoid rig and one two-fist grip. Author attack
 
 ## 11. Tuning and playtest checklist
 
-- [ ] Greybox the fight with Rhea. If the optional Noa override is built, confirm the same timings, hitboxes and damage.
+- [ ] Greybox the fight with Rhea.
 - [ ] Confirm Rhea appears for every pick other than Rhea; test the Rhea-picked case once §1.2 is decided.
 - [ ] Verify every hit at 60 FPS against the table, and check that timing stays consistent at lower render rates.
 - [ ] Verify perfect (0–0.10 s), normal (>0.10–0.20 s), guard and spam-shortened parries, including exact boundaries and attacks from behind.
@@ -659,17 +646,9 @@ Rhea has big HP, trades hits and has super armor: she absorbs hits and hits back
 | Bypasses armor | Hits during her recovery; deathblows |
 | Separate armor | The 1.0 s armor after a transition or break timeout still ignores all posture gain |
 
-### 12.2 Noa gun-kata kit
+### 12.2 Noa gun-kata kit (moved)
 
-Noa stays force-paired with Rhea in the Sector 2 slot and keeps the slot stats, arena and rewards, but replaces the shared Brawler moveset and does not use super armor. §1.3's cosmetic-only override is superseded for moves.
-
-| Move | Telegraph | Response | Notes |
-|---|---|---|---|
-| Quick-draw shot | White | Perfect parry deflects it back; normal parry or guard destroys it | Projectile, GDD §4.2 |
-| Pistol-whip / kick string | White | Parry each hit | Close range |
-| Fan-the-hammer spray | Red | Dodge sideways | Cone 6 m, 60° |
-| Lasso yank | Red | Dodge sideways or dash with i-frames | Pulls the player 4 m, then a point-blank shot |
-| Reload | None | Hit her | 1.5 s opening after a spray or 6 shots |
+**v0.6.6:** see [`boss-slot2-noa.md`](boss-slot2-noa.md).
 
 ## 13. Rhea jazz timing (GDD v0.5.9)
 

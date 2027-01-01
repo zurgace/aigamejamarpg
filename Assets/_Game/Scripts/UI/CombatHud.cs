@@ -117,12 +117,11 @@ namespace Game.UI
                     GUI.Label(new Rect(Screen.width * 0.5f - 120, 80, 240, 28), "RED  —  DODGE / JUMP");
             }
 
-            foreach (var behaviour in FindObjectsByType<MonoBehaviour>())
+            var bosses = CombatRegistry.BossHuds;
+            for (int i = 0; i < bosses.Count; i++)
             {
-                if (behaviour == null || !behaviour.isActiveAndEnabled)
-                    continue;
-                var boss = behaviour as IBossHud;
-                if (boss == null || !boss.IsAlive)
+                var boss = bosses[i];
+                if (!CombatRegistry.IsLive(boss) || !boss.IsAlive)
                     continue;
                 DrawBoss(boss);
                 break;

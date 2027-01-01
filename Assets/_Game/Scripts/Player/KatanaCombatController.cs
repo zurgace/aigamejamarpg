@@ -801,12 +801,11 @@ namespace Game.Player
             DeathblowPromptVisible = false;
             float best = float.MaxValue;
             IDeathblowTarget chosen = null;
-            foreach (var behaviour in FindObjectsByType<MonoBehaviour>())
+            var targets = CombatRegistry.DeathblowTargets;
+            for (int i = 0; i < targets.Count; i++)
             {
-                if (behaviour == null || !behaviour.isActiveAndEnabled)
-                    continue;
-                var target = behaviour as IDeathblowTarget;
-                if (target == null)
+                var target = targets[i];
+                if (!CombatRegistry.IsLive(target))
                     continue;
                 float range = target.ForcedBreak ? 6.0f : tuning.deathblowRange;
                 ConsiderDeathblow(target, range, ref best, ref chosen);

@@ -226,11 +226,9 @@ namespace Game.Player
                     chosen = heptarch.transform;
                 }
             }
-            foreach (var behaviour in FindObjectsByType<MonoBehaviour>())
-            {
-                if (behaviour is Game.Combat.ISector2Boss sector2)
-                    ConsiderSector2(sector2, followTarget, ref best, ref chosen);
-            }
+            var sector2Bosses = Game.Combat.CombatRegistry.Sector2Bosses;
+            for (int i = 0; i < sector2Bosses.Count; i++)
+                ConsiderSector2(sector2Bosses[i], followTarget, ref best, ref chosen);
             foreach (var conductor in FindObjectsByType<Game.Bosses.ConductorBossController>())
             {
                 if (conductor == null || !conductor.IsAlive)

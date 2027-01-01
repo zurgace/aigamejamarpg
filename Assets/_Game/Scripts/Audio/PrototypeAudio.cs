@@ -208,10 +208,11 @@ namespace Game.Audio
                 ResetKatanaCombo();
 
             bool visible = false;
-            foreach (var behaviour in FindObjectsByType<MonoBehaviour>())
+            var bosses = Game.Combat.CombatRegistry.BossHuds;
+            for (int i = 0; i < bosses.Count; i++)
             {
-                var boss = behaviour as Game.Combat.IBossHud;
-                if (boss != null && boss.NameplateVisible)
+                var boss = bosses[i];
+                if (Game.Combat.CombatRegistry.IsLive(boss) && boss.NameplateVisible)
                 {
                     visible = true;
                     break;

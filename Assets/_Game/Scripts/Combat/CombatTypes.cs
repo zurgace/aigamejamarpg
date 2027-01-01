@@ -94,13 +94,65 @@ namespace Game.Combat
         void RetryEncounter();
     }
 
+    /// <summary>
+    /// Live combat targets. Bosses and enemies join in OnEnable and leave in OnDisable
+    /// so combat, HUD and lock-on never scan every MonoBehaviour.
+    /// </summary>
+    public static class CombatRegistry
+    {
+        static readonly System.Collections.Generic.List<IDeathblowTarget> Deathblow = new System.Collections.Generic.List<IDeathblowTarget>(16);
+        static readonly System.Collections.Generic.List<IBossHud> Bosses = new System.Collections.Generic.List<IBossHud>(8);
+        static readonly System.Collections.Generic.List<ISector2Boss> Sector2 = new System.Collections.Generic.List<ISector2Boss>(4);
+
+        public static System.Collections.Generic.IReadOnlyList<IDeathblowTarget> DeathblowTargets => Deathblow;
+        public static System.Collections.Generic.IReadOnlyList<IBossHud> BossHuds => Bosses;
+        public static System.Collections.Generic.IReadOnlyList<ISector2Boss> Sector2Bosses => Sector2;
+
+        public static void Register(MonoBehaviour behaviour)
+        {
+            if (behaviour is IDeathblowTarget deathblow)
+                Add(Deathblow, deathblow);
+            if (behaviour is IBossHud boss)
+                Add(Bosses, boss);
+            if (behaviour is ISector2Boss sector2)
+                Add(Sector2, sector2);
+        }
+
+        public static void Unregister(MonoBehaviour behaviour)
+        {
+            if (behaviour is IDeathblowTarget deathblow)
+                Deathblow.Remove(deathblow);
+            if (behaviour is IBossHud boss)
+                Bosses.Remove(boss);
+            if (behaviour is ISector2Boss sector2)
+                Sector2.Remove(sector2);
+        }
+
+        public static bool IsLive(object target)
+        {
+            if (target == null)
+                return false;
+            if (target is Object unityObject)
+                return unityObject != null;
+            return true;
+        }
+
+        static void Add<T>(System.Collections.Generic.List<T> list, T item)
+        {
+            if (!list.Contains(item))
+                list.Add(item);
+        }
+    }
+
     public static class Sector2BossLookup
     {
         public static ISector2Boss Find()
         {
-            foreach (var behaviour in Object.FindObjectsByType<MonoBehaviour>())
+            var bosses = CombatRegistry.Sector2Bosses;
+            for (int i = 0; i < bosses.Count; i++)
             {
-                if (behaviour is ISector2Boss boss)
+                var boss = bosses[i];
+                if (CombatRegistry.IsLive(boss))
                     return boss;
             }
             return null;

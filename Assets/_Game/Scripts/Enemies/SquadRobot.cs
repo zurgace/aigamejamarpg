@@ -91,11 +91,13 @@ namespace Game.Enemies
 
         void OnEnable()
         {
+            CombatRegistry.Register(this);
             ParryResolver.OnParryResolved += HandleParryResolved;
         }
 
         void OnDisable()
         {
+            CombatRegistry.Unregister(this);
             ParryResolver.OnParryResolved -= HandleParryResolved;
         }
 

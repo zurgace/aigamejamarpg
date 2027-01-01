@@ -3062,3 +3062,42 @@ Assembly, not a generation pass: each chosen jpg was saved as PNG, the backgroun
 - Vela: the lime-trimmed apron is gone, and the white crop top replaces the indigo bodysuit top. Her indigo stays a saturated blue-indigo, not a flat #2F55D4.
 - Astra: no physical lance, as before; the lance is treated as an energy effect.
 - Lian: the three-quarter boots now match the front heeled boots.
+
+## 2027-01-01: Protagonist turnaround v2, astral left hand
+
+- Date: 2027-01-01 (America/Detroit, ET).
+- Grok Bot built-in cloud image generation, GenerateImage. Five passes, all 16:9, returned as 1280x720 JPEG files. No seed was exposed.
+- No local image models and none of Peter's PCs were used.
+- Pillow on the agent box was used for inspection crops, a rough back-attachment guide, canvas extension, compositing the close-up inset and PNG conversion. These edits are not counted as generation passes.
+- No files from zurgace/placeholder-mmo were used. No third-party licensed assets were added.
+- Nothing was committed or sent by this task.
+
+### Final and references
+
+- Final: final/protagonist_turnaround_v2.png (1504x720). The four views are from revision pass 5; the open and grasping astral-hand inset is from revision pass 2, assembled with attempts/assemble_v2.py.
+- Previous final retained: final/protagonist_turnaround.png.
+- Primary reference: final/protagonist_turnaround.png. Later passes also used attempts from this revision. Exact reference lists and prompts are in prompts/turnaround_v2_p1.txt through prompts/turnaround_v2_p5.txt.
+
+### Design
+
+- Replaced the left mechanical salvage gauntlet with a slim, translucent-looking cyan-white astral hand and forearm containing faint constellation and rune lines.
+- The left sleeve ends just below the elbow at a charcoal tech cuff with two thin cyan rings.
+- The back view shows the katana scabbard connected to the waist belt by brown leather straps.
+
+### Pass log
+
+| Revision pass | Result |
+|---|---|
+| 1 | Added the astral hand. Shortened the right sleeve to bare skin; back-view straps did not connect to the scabbard. |
+| 2 | Restored the full right sleeve. Back-view straps remained disconnected, and the back and three-quarter views touched. Inset reused in the final. |
+| 3 | Used a rough attachment guide. Added an extra strap on the wrong side of the back; views still touched. |
+| 4 | Connected the back-view katana attachment to the belt. Back and three-quarter hands still overlapped. |
+| 5 | Selected for the four views. Separated all four figures and retained the astral hand and visible back-view belt attachment. |
+
+Total for this revision: 5 of 5 passes.
+
+### Remaining minor issues
+
+- In the side view, the leather holder covers the junction between the hilt and scabbard, making the upper katana slightly unclear.
+- The back-view leather straps are visible, but the katana attachment differs somewhat in shape between views.
+- The gap between the hands of the back and three-quarter views is small, although they no longer touch.

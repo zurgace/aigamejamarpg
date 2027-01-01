@@ -1904,3 +1904,199 @@ Trailer, music and Unity audio integration docs were updated to GDD v0.5 timing:
 | NumPy | Same toolchain as sets 1–2 | Procedural synthesis | 2027-01-01 (ET) | [BSD-3-Clause](https://numpy.org/doc/stable/license.html) |
 | SciPy | Same toolchain as sets 1–2 | Filtering and synthesis | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
 | python-soundfile (libsndfile) | Same toolchain as sets 1–2 | Wrote 48 kHz 24-bit mono WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
+
+# 2027-01-01: Robot enemy helmet-visor state sheets
+
+Placeholder visor state sheets for the three faceless robot enemy types. The robots' designs are faceless, so these sheets show gameplay states instead of facial expressions: Idle / Neutral, Alert / Aggro, Telegraph, and Hurt / Stunned.
+
+Nothing was committed to git. Nothing from zurgace/placeholder-mmo was used. Only final sheets should be considered for commit under Git LFS; keep attempts and working files out of the repository.
+
+Spec source: zurgace/aigamejamarpg, branch `claude-mode`, commit `d5aee08b1bf75b01d862b8e08568a1d6861b0fb7`, `docs/design/sector1-encounters-spec.md`.
+
+## Tools and licensed assets
+
+- Cloud GenerateImage: Grok Bot's built-in cloud image generator (Grok Imagine), used for all 6 generation passes. The tool does not expose seeds.
+- Python with Pillow and NumPy: cropped reference images, cropped and scaled portraits, composited the sheets, recolored the Striker and Lancer telegraph visors to make the small red variants, and created the Lancer cloak inset.
+- ImageMagick: added labels and exported PNG files. Assembly script: `attempts/assemble.py`.
+- DejaVu Sans Bold and DejaVu Sans: locally installed system fonts used for labels, distributed under the Bitstream Vera / DejaVu font license.
+- No third-party art assets were added. Reference images are earlier placeholder concepts for this project.
+
+## Finals and passes
+
+| Type | Passes used | Cap | Final | Source |
+|---|---|---|---|---|
+| R-1 Striker | 2 | 7 | `concept-art/placeholders/2027-01-01/robot-girls/visors/striker_visor.png` | `striker_pass2.jpg (not committed)` |
+| R-2 Lancer | 2 | 7 | `concept-art/placeholders/2027-01-01/robot-girls/visors/lancer_visor.png` | `lancer_pass2.jpg (not committed)` |
+| R-3 Gunner | 2 | 7 | `concept-art/placeholders/2027-01-01/robot-girls/visors/gunner_visor.png` | `gunner_pass2.jpg (not committed)` |
+
+## Color decisions
+
+- Line 27: Striker has a bob-shaped white helmet and a cyan visor.
+- Line 28: Gunner's crimson plating is cosmetic and matte and must never pulse or glow. Line 347 repeats this requirement.
+- Line 29: Lancer is matte black and gold with a mask face plate; its subtle cyan rim is not a telegraph.
+- Line 45: white means parryable; red means unparryable. Line 46 specifies the white diamond and related cues.
+- Lines 60 and 63: Striker's red Low sweep starts in S2. Lines 69–72: all Gunner attacks are white. Lines 86–88: Lancer has white and red attacks.
+- Lines 110 and 142–144: Lancer cloak is a shimmer with a dotted cyan outline; a cloaked Lancer cannot attack and must fully reveal before telegraphing. Entering Broken clears telegraphs.
+- The spec does not define base visor lights for the Lancer or Gunner. Their original masks are blank. Added gold visor light for the Lancer and cyan-blue visor light for the Gunner are proposed additions.
+- The Gunner sheet has no red telegraph variant because all of its listed attacks are parryable.
+
+## Notes on the finals
+
+- Helmet shapes are largely consistent, with small differences in seams, fins, trim and viewing angle between states.
+- Striker and Lancer alert poses turn the head as well as lowering it. Alert visor lines are brighter, but not dramatically thinner than idle lines.
+- Lancer hurt/stunned has interrupted gold trim on the helmet, which can look like damage.
+- Gunner hurt/stunned has a few small scratches on the helmet and a slight crack-like mark near the top right of the mask. Gunner shading is slightly more detailed than the hero sheet.
+- Lancer and Gunner visor lights are additions to their original blank masks.
+
+## Generation log
+
+### R-1 Striker — pass 1
+
+- Time: 01/01/2027, 08:57:44 AM EST
+- Aspect ratio: 4:3
+- Output: `striker_pass1.jpg (not committed)`
+- Result: Good helmet consistency. Idle and alert visors and posture nearly identical; hurt outer helmet tilts less than inner visor.
+- References:
+  - `striker_pick.png (not committed)`
+  - `concept-art/placeholders/2027-01-01/robot-girls/combat-android_r3_pick.jpg`
+  - `striker_turnaround.png (not committed)`
+  - `hero_expressions.png (not committed)`
+
+Prompt:
+
+> Create a gameplay helmet-visor state sheet of one original, clearly adult feminine faceless robot, wearing fully opaque armor. The first, second and third reference images show the approved character and her helmet; preserve that exact design. The fourth reference is only the rendering style and layout reference: do not copy the human man or his equipment.
+> The approved character is the white-and-black robot. Copy her exact helmet: a smooth rounded white helmet shaped like a short bob haircut, framing a large glossy black featureless face visor, with white pointed cheek plates at the lower left and right forming a small chin. A single gently curved horizontal cyan visor line crosses the middle of the black visor. Black segmented mechanical neck, white chest armor with black shoulder joints and inner shoulder panels, rounded white shoulder caps. Base visor color: cyan.
+>
+> Exactly four head-and-shoulders portraits of the same robot, arranged in a clean 2x2 grid. Crop at the upper chest just below the shoulders. All portraits are nearly frontal, with a very slight consistent three-quarter turn, at the same scale. The helmet itself is a rigid object: identical silhouette, size, shape, seams, trim and attachment position in every portrait. Only the visor light, head tilt and slight shoulder posture change. Absolutely no human face, eyes, nose, mouth, skin or organic hair.
+> - Top-left, idle/neutral: head level, shoulders relaxed and even. A dim, calm, continuous horizontal cyan visor line.
+> - Top-right, alert: head lowered slightly forward with chin tucked, shoulders squared and slightly raised and tense. The visor line is brighter cyan and narrowed to a thin sharp line.
+> - Bottom-left, telegraph: head level and focused, shoulders set forward for an attack. The entire visor line flashes bright white, with a small contained white glow limited to the visor line. Draw this portrait slightly smaller and toward the left side of its quadrant, leaving generous empty background on the right side of that quadrant for a small inset that will be added later.
+> - Bottom-right, hurt/stunned: head tilted clearly sideways about 20 degrees, one shoulder dropped and the other raised. The cyan visor line flickers and glitches into several broken, uneven, offset segments. No blood, no gore.
+>
+> Flat cel-shaded 2D anime game art matching the fourth reference: clean thin dark outlines, crisp two-tone cel shading, minimal flat highlights. No painterly rendering and no 3D render. Plain uniform light grey background, #e1e5e8. Leave wide empty gaps between all four portraits, and empty space above each head for labels to be added later. Every whole helmet and both shoulders must be visible, not touching the image edges or neighboring portraits. Livestream-safe. No weapons, no text, no labels, no borders, no watermark.
+
+### R-1 Striker — pass 2
+
+- Time: 01/01/2027, 08:58:12 AM EST
+- Aspect ratio: 4:3
+- Output: `striker_pass2.jpg (not committed)`
+- Result: Selected. Clearer alert posture and visor differences. Built-in labels removed during assembly.
+- References:
+  - `striker_pass1.jpg (not committed)`
+  - `striker_pick.png (not committed)`
+  - `hero_expressions.png (not committed)`
+
+Prompt:
+
+> Revise the first reference image, a four-panel gameplay visor state sheet of an original adult feminine faceless robot. Keep its character design, colors, clean 2x2 layout and flat cel-shaded anime style. The second reference is the original character design, and the third is only the rendering style reference. Do not include the human character.
+> The approved character is the white-and-black robot. Copy her exact helmet: a smooth rounded white helmet shaped like a short bob haircut, framing a large glossy black featureless face visor, with white pointed cheek plates at the lower left and right forming a small chin. A single gently curved horizontal cyan visor line crosses the middle of the black visor. Black segmented mechanical neck, white chest armor with black shoulder joints and inner shoulder panels, rounded white shoulder caps. Base visor color: cyan.
+>
+> The main problem to fix: the top-left idle and top-right alert portraits currently look almost identical. Make all four states clearly distinguishable. Use a consistent slight three-quarter view so forward head movement is visible, while keeping the visor readable.
+>
+> - Top-left IDLE: head upright and level, relaxed shoulders. The visor is a DIM, muted cyan continuous line with no glow.
+> - Top-right ALERT: the head is distinctly pitched downward and thrust slightly forward, chin tucked toward the chest; both shoulders are raised and hunched slightly forward in a tense aggressive posture. The visor is a very bright luminous cyan line, much thinner than the idle line, with a narrow intense shape. Do not just copy the idle pose.
+> - Bottom-left TELEGRAPH: focused forward head, shoulders squared and braced. The visor line flashes bright pure white with a contained white glow. Only the visor light is white; everything else retains its normal colors.
+> - Bottom-right HURT/STUNNED: the entire rigid helmet, including its outer shell, tilts sideways about 25 degrees and recoils backward. Shoulders are uneven, one raised and one dropped. The cyan visor line is clearly glitched: irregular broken dashes separated by large dark gaps, with offset flickering fragments. The helmet itself remains intact and undamaged; only its light glitches.
+>
+> Keep the exact same helmet shape, proportions, seams and trim across all four portraits. The helmet is one rigid piece. Each portrait is head and shoulders, cropped at the upper chest. No human facial features: no eyes, nose, mouth, skin or hair. Flat 2D cel-shaded anime illustration with clean dark linework and simple two-tone shading, like the third reference. Uniform plain light grey background #e1e5e8. Four equally sized portraits, well separated, with clear empty space above and beside them. Fully covered in opaque armor, livestream-safe. No text, labels, borders, icons, weapons or watermark.
+
+### R-2 Lancer — pass 1
+
+- Time: 01/01/2027, 08:57:44 AM EST
+- Aspect ratio: 4:3
+- Output: `lancer_pass1.jpg (not committed)`
+- Result: Good design. Alert posture subtle; hurt helmet is cracked while its visor remains mostly continuous; fins vary slightly.
+- References:
+  - `lancer_pick.png (not committed)`
+  - `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_final_r2v2.jpg`
+  - `lancer_turnaround.png (not committed)`
+  - `hero_expressions.png (not committed)`
+
+Prompt:
+
+> Create a gameplay helmet-visor state sheet of one original, clearly adult feminine faceless robot, wearing fully opaque armor. The first, second and third reference images show the approved character and her helmet; preserve that exact design. The fourth reference is only the rendering style and layout reference: do not copy the human man or his equipment.
+> The approved character is the black-and-gold robot. Copy her exact helmet: a sleek matte black tapered helmet with a pointed chin, two swept-back fin-like blades at the rear sides, thin gold trim forming a shallow V across the brow and running down the sides of the black mask. Her gold trim is non-emissive painted metal. Black neck, black shoulder armor with thin gold trim, black upper chest plates. Add only one thin horizontal visor indicator line across the black mask, just below the gold brow trim. Base visor color: soft muted gold, distinct from the gold armor trim. No cyan outline is needed in these portraits; she is fully visible and not cloaking.
+>
+> Exactly four head-and-shoulders portraits of the same robot, arranged in a clean 2x2 grid. Crop at the upper chest just below the shoulders. All portraits are nearly frontal, with a very slight consistent three-quarter turn, at the same scale. The helmet itself is a rigid object: identical silhouette, size, shape, seams, trim and attachment position in every portrait. Only the visor light, head tilt and slight shoulder posture change. Absolutely no human face, eyes, nose, mouth, skin or organic hair.
+> - Top-left, idle/neutral: head level, shoulders relaxed and even. A dim, calm, continuous horizontal gold visor line.
+> - Top-right, alert: head lowered slightly forward with chin tucked, shoulders squared and slightly raised and tense. The visor line is brighter gold and narrowed to a thin sharp line.
+> - Bottom-left, telegraph: head level and focused, shoulders set forward for an attack. The entire visor line flashes bright white, with a small contained white glow limited to the visor line. Draw this portrait slightly smaller and toward the left side of its quadrant, leaving generous empty background on the right side of that quadrant for a small inset that will be added later.
+> - Bottom-right, hurt/stunned: head tilted clearly sideways about 20 degrees, one shoulder dropped and the other raised. The gold visor line flickers and glitches into several broken, uneven, offset segments. No blood, no gore.
+>
+> Flat cel-shaded 2D anime game art matching the fourth reference: clean thin dark outlines, crisp two-tone cel shading, minimal flat highlights. No painterly rendering and no 3D render. Plain uniform light grey background, #e1e5e8. Leave wide empty gaps between all four portraits, and empty space above each head for labels to be added later. Every whole helmet and both shoulders must be visible, not touching the image edges or neighboring portraits. Livestream-safe. No weapons, no text, no labels, no borders, no watermark.
+
+### R-2 Lancer — pass 2
+
+- Time: 01/01/2027, 08:58:12 AM EST
+- Aspect ratio: 4:3
+- Output: `lancer_pass2.jpg (not committed)`
+- Result: Selected. Clearer alert and broken hurt visor. Some gold trim on the hurt helmet also appears interrupted.
+- References:
+  - `lancer_pass1.jpg (not committed)`
+  - `lancer_pick.png (not committed)`
+  - `hero_expressions.png (not committed)`
+
+Prompt:
+
+> Revise the first reference image, a four-panel gameplay visor state sheet of an original adult feminine faceless robot. Keep its character design, colors, clean 2x2 layout and flat cel-shaded anime style. The second reference is the original character design, and the third is only the rendering style reference. Do not include the human character.
+> The approved character is the black-and-gold robot. Copy her exact helmet: a sleek matte black tapered helmet with a pointed chin, two swept-back fin-like blades at the rear sides, thin gold trim forming a shallow V across the brow and running down the sides of the black mask. Her gold trim is non-emissive painted metal. Black neck, black shoulder armor with thin gold trim, black upper chest plates. Add only one thin horizontal visor indicator line across the black mask, just below the gold brow trim. Base visor color: soft muted gold, distinct from the gold armor trim. No cyan outline is needed in these portraits; she is fully visible and not cloaking.
+>
+> The main problem to fix: the top-left idle and top-right alert portraits currently look almost identical. Make all four states clearly distinguishable. Use a consistent slight three-quarter view so forward head movement is visible, while keeping the visor readable.
+>
+> - Top-left IDLE: head upright and level, relaxed shoulders. The visor is a DIM, muted gold continuous line with no glow.
+> - Top-right ALERT: the head is distinctly pitched downward and thrust slightly forward, chin tucked toward the chest; both shoulders are raised and hunched slightly forward in a tense aggressive posture. The visor is a very bright luminous gold line, much thinner than the idle line, with a narrow intense shape. Do not just copy the idle pose.
+> - Bottom-left TELEGRAPH: focused forward head, shoulders squared and braced. The visor line flashes bright pure white with a contained white glow. Only the visor light is white; everything else retains its normal colors.
+> - Bottom-right HURT/STUNNED: the entire rigid helmet, including its outer shell, tilts sideways about 25 degrees and recoils backward. Shoulders are uneven, one raised and one dropped. The gold visor line is clearly glitched: irregular broken dashes separated by large dark gaps, with offset flickering fragments. The helmet itself remains intact and undamaged; only its light glitches.
+>
+> Keep the exact same helmet shape, proportions, seams and trim across all four portraits. The helmet is one rigid piece. Each portrait is head and shoulders, cropped at the upper chest. No human facial features: no eyes, nose, mouth, skin or hair. Flat 2D cel-shaded anime illustration with clean dark linework and simple two-tone shading, like the third reference. Uniform plain light grey background #e1e5e8. Four equally sized portraits, well separated, with clear empty space above and beside them. Fully covered in opaque armor, livestream-safe. No text, labels, borders, icons, weapons or watermark.
+
+### R-3 Gunner — pass 1
+
+- Time: 01/01/2027, 08:57:44 AM EST
+- Aspect ratio: 4:3
+- Output: `gunner_pass1.jpg (not committed)`
+- Result: Good design and non-glowing crimson. Idle and alert nearly identical; rendering slightly more detailed than hero sheet.
+- References:
+  - `gunner_pick.png (not committed)`
+  - `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_r3_pick.jpg`
+  - `gunner_turnaround.png (not committed)`
+  - `hero_expressions.png (not committed)`
+
+Prompt:
+
+> Create a gameplay helmet-visor state sheet of one original, clearly adult feminine faceless robot, wearing fully opaque armor. The first, second and third reference images show the approved character and her helmet; preserve that exact design. The fourth reference is only the rendering style and layout reference: do not copy the human man or his equipment.
+> The approved character is the crimson-and-gunmetal robot. Copy her exact helmet: a smooth crimson teardrop-shaped full helmet with a pointed chin, a vertical center seam and two curved panel seams, gunmetal side plates over the ears, and a long high ponytail made of segmented dark grey and crimson mechanical cables. Large rounded crimson shoulder armor, gunmetal chest and neck. Add only one thin horizontal dark visor slit across the crimson mask, containing a single visor indicator line. Base visor color: muted cyan-blue. All crimson plating and crimson cables are matte and cosmetic and must NEVER glow, pulse or emit light, in any state. Do not use any red or crimson light anywhere.
+>
+> Exactly four head-and-shoulders portraits of the same robot, arranged in a clean 2x2 grid. Crop at the upper chest just below the shoulders. All portraits are nearly frontal, with a very slight consistent three-quarter turn, at the same scale. The helmet itself is a rigid object: identical silhouette, size, shape, seams, trim and attachment position in every portrait. Only the visor light, head tilt and slight shoulder posture change. Absolutely no human face, eyes, nose, mouth, skin or organic hair.
+> - Top-left, idle/neutral: head level, shoulders relaxed and even. A dim, calm, continuous horizontal cyan-blue visor line.
+> - Top-right, alert: head lowered slightly forward with chin tucked, shoulders squared and slightly raised and tense. The visor line is brighter cyan-blue and narrowed to a thin sharp line.
+> - Bottom-left, telegraph: head level and focused, shoulders set forward for an attack. The entire visor line flashes bright white, with a small contained white glow limited to the visor line. Draw this portrait slightly smaller and toward the left side of its quadrant, leaving generous empty background on the right side of that quadrant for a small inset that will be added later.
+> - Bottom-right, hurt/stunned: head tilted clearly sideways about 20 degrees, one shoulder dropped and the other raised. The cyan-blue visor line flickers and glitches into several broken, uneven, offset segments. No blood, no gore.
+>
+> Flat cel-shaded 2D anime game art matching the fourth reference: clean thin dark outlines, crisp two-tone cel shading, minimal flat highlights. No painterly rendering and no 3D render. Plain uniform light grey background, #e1e5e8. Leave wide empty gaps between all four portraits, and empty space above each head for labels to be added later. Every whole helmet and both shoulders must be visible, not touching the image edges or neighboring portraits. Livestream-safe. No weapons, no text, no labels, no borders, no watermark.
+
+### R-3 Gunner — pass 2
+
+- Time: 01/01/2027, 08:58:12 AM EST
+- Aspect ratio: 4:3
+- Output: `gunner_pass2.jpg (not committed)`
+- Result: Selected. Clearer alert posture. Crimson remains non-emissive.
+- References:
+  - `gunner_pass1.jpg (not committed)`
+  - `gunner_pick.png (not committed)`
+  - `hero_expressions.png (not committed)`
+
+Prompt:
+
+> Revise the first reference image, a four-panel gameplay visor state sheet of an original adult feminine faceless robot. Keep its character design, colors, clean 2x2 layout and flat cel-shaded anime style. The second reference is the original character design, and the third is only the rendering style reference. Do not include the human character.
+> The approved character is the crimson-and-gunmetal robot. Copy her exact helmet: a smooth crimson teardrop-shaped full helmet with a pointed chin, a vertical center seam and two curved panel seams, gunmetal side plates over the ears, and a long high ponytail made of segmented dark grey and crimson mechanical cables. Large rounded crimson shoulder armor, gunmetal chest and neck. Add only one thin horizontal dark visor slit across the crimson mask, containing a single visor indicator line. Base visor color: muted cyan-blue. All crimson plating and crimson cables are matte and cosmetic and must NEVER glow, pulse or emit light, in any state. Do not use any red or crimson light anywhere.
+>
+> The main problem to fix: the top-left idle and top-right alert portraits currently look almost identical. Make all four states clearly distinguishable. Use a consistent slight three-quarter view so forward head movement is visible, while keeping the visor readable.
+>
+> - Top-left IDLE: head upright and level, relaxed shoulders. The visor is a DIM, muted cyan-blue continuous line with no glow.
+> - Top-right ALERT: the head is distinctly pitched downward and thrust slightly forward, chin tucked toward the chest; both shoulders are raised and hunched slightly forward in a tense aggressive posture. The visor is a very bright luminous cyan-blue line, much thinner than the idle line, with a narrow intense shape. Do not just copy the idle pose.
+> - Bottom-left TELEGRAPH: focused forward head, shoulders squared and braced. The visor line flashes bright pure white with a contained white glow. Only the visor light is white; everything else retains its normal colors.
+> - Bottom-right HURT/STUNNED: the entire rigid helmet, including its outer shell, tilts sideways about 25 degrees and recoils backward. Shoulders are uneven, one raised and one dropped. The cyan-blue visor line is clearly glitched: irregular broken dashes separated by large dark gaps, with offset flickering fragments. The helmet itself remains intact and undamaged; only its light glitches.
+>
+> Keep the exact same helmet shape, proportions, seams and trim across all four portraits. The helmet is one rigid piece. Each portrait is head and shoulders, cropped at the upper chest. No human facial features: no eyes, nose, mouth, skin or hair. Flat 2D cel-shaded anime illustration with clean dark linework and simple two-tone shading, like the third reference. Uniform plain light grey background #e1e5e8. Four equally sized portraits, well separated, with clear empty space above and beside them. Fully covered in opaque armor, livestream-safe. No text, labels, borders, icons, weapons or watermark.
+

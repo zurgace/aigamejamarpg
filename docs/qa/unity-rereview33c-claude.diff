@@ -1,0 +1,420 @@
+diff --git a/Assets/_Game/Scripts/Bosses/ConductorBossController.cs b/Assets/_Game/Scripts/Bosses/ConductorBossController.cs
+index 9b1b363..2d57804 100644
+--- a/Assets/_Game/Scripts/Bosses/ConductorBossController.cs
++++ b/Assets/_Game/Scripts/Bosses/ConductorBossController.cs
+@@ -180,6 +180,12 @@ void BuildBody()
+ 
+         public void RetryEncounter()
+         {
++            var run = Game.Flow.RunState.Instance;
++            if (run != null && run.ConductorDefeated)
++            {
++                RestoreDefeat();
++                return;
++            }
+             _introSeen = true;
+             RestoreTime();
+             SetPlayerLock(false);
+@@ -188,6 +194,19 @@ public void RetryEncounter()
+             transform.localScale = Vector3.one;
+         }
+ 
++        public void RestoreDefeat()
++        {
++            RestoreTime();
++            SetPlayerLock(false);
++            ClearShots();
++            SetTitanVisible(false);
++            transform.localScale = Vector3.one;
++            _hp = 0f;
++            _state = State.Shutdown;
++            LastDeathblowWasFinal = true;
++            CurrentTelegraph = TelegraphKind.None;
++        }
++
+         public void ResetEncounter()
+         {
+             _phase = 1;
+@@ -283,6 +302,7 @@ void TickSequence(float unscaledDt)
+                 {
+                     transform.localScale = Vector3.one;
+                     _state = State.Shutdown;
++                    Game.Flow.RunState.Instance?.MarkConductorDefeated();
+                     ClearShots();
+                     SetTitanVisible(false);
+                     SetPlayerLock(false);
+diff --git a/Assets/_Game/Scripts/Bosses/DuelistBossController.cs b/Assets/_Game/Scripts/Bosses/DuelistBossController.cs
+index 7ed8f16..60cb097 100644
+--- a/Assets/_Game/Scripts/Bosses/DuelistBossController.cs
++++ b/Assets/_Game/Scripts/Bosses/DuelistBossController.cs
+@@ -380,6 +380,7 @@ public void EndDeathblowLock()
+             if (_pendingShutdown)
+             {
+                 _state = BossState.Shutdown;
++                Game.Flow.RunState.Instance?.MarkSector1BossDefeated();
+                 SetTint(new Color(0.12f, 0.12f, 0.13f));
+                 SetPlayerIntroLock(false);
+                 RaisePosture();
+@@ -401,6 +402,12 @@ public void EndDeathblowLock()
+ 
+         public void RetryEncounter()
+         {
++            var run = Game.Flow.RunState.Instance;
++            if (run != null && run.Sector1BossDefeated)
++            {
++                RestoreDefeat();
++                return;
++            }
+             _introSeen = true;
+             SetPlayerIntroLock(false);
+             if (_playerVitals != null)
+@@ -409,6 +416,15 @@ public void RetryEncounter()
+             transform.position = new Vector3(0f, 0.9f, 0f);
+         }
+ 
++        public void RestoreDefeat()
++        {
++            SetPlayerIntroLock(false);
++            _hp = 0f;
++            _state = BossState.Shutdown;
++            LastDeathblowWasFinal = true;
++            CurrentTelegraph = TelegraphKind.None;
++        }
++
+         public void ResetEncounter()
+         {
+             _phase = 1;
+diff --git a/Assets/_Game/Scripts/Bosses/IrisBossController.cs b/Assets/_Game/Scripts/Bosses/IrisBossController.cs
+index b850d92..37b6f35 100644
+--- a/Assets/_Game/Scripts/Bosses/IrisBossController.cs
++++ b/Assets/_Game/Scripts/Bosses/IrisBossController.cs
+@@ -97,11 +97,26 @@ public void Configure(SectorData sector, GirlData girl, Transform player, Vector
+ 
+         public void RetryEncounter()
+         {
++            var run = Game.Flow.RunState.Instance;
++            if (run != null && run.Sector2BossDefeated)
++            {
++                RestoreDefeat();
++                return;
++            }
+             ClearRing();
+             transform.position = _arenaCenter + new Vector3(0f, 0.9f, 2f);
+             ResetEncounter();
+         }
+ 
++        public void RestoreDefeat()
++        {
++            ClearRing();
++            _hp = 0f;
++            _state = State.Shutdown;
++            LastDeathblowWasFinal = true;
++            CurrentTelegraph = TelegraphKind.None;
++        }
++
+         void ResetEncounter()
+         {
+             _phase = 1;
+@@ -509,6 +524,7 @@ public void EndDeathblowLock()
+             if (_pendingShutdown)
+             {
+                 _state = State.Shutdown;
++                Game.Flow.RunState.Instance?.MarkSector2BossDefeated();
+                 return;
+             }
+             if (_pendingTransition)
+diff --git a/Assets/_Game/Scripts/Bosses/KaedeBossController.cs b/Assets/_Game/Scripts/Bosses/KaedeBossController.cs
+index 52eed06..451448c 100644
+--- a/Assets/_Game/Scripts/Bosses/KaedeBossController.cs
++++ b/Assets/_Game/Scripts/Bosses/KaedeBossController.cs
+@@ -62,10 +62,24 @@ public void Configure(GirlData girl, Transform player)
+ 
+         public void RetryEncounter()
+         {
++            var run = Game.Flow.RunState.Instance;
++            if (run != null && run.Sector1BossDefeated)
++            {
++                RestoreDefeat();
++                return;
++            }
+             transform.position = new Vector3(0f, 0.9f, 0f);
+             ResetEncounter();
+         }
+ 
++        public void RestoreDefeat()
++        {
++            _hp = 0f;
++            _state = State.Shutdown;
++            LastDeathblowWasFinal = true;
++            CurrentTelegraph = TelegraphKind.None;
++        }
++
+         void ResetEncounter()
+         {
+             _phase = 1;
+@@ -293,6 +307,7 @@ public void EndDeathblowLock()
+             if (_pendingShutdown)
+             {
+                 _state = State.Shutdown;
++                Game.Flow.RunState.Instance?.MarkSector1BossDefeated();
+                 return;
+             }
+             if (_pendingTransition)
+diff --git a/Assets/_Game/Scripts/Bosses/RheaBossController.cs b/Assets/_Game/Scripts/Bosses/RheaBossController.cs
+index 8a57edc..a04ca5d 100644
+--- a/Assets/_Game/Scripts/Bosses/RheaBossController.cs
++++ b/Assets/_Game/Scripts/Bosses/RheaBossController.cs
+@@ -88,11 +88,25 @@ public void Configure(BossArchetypeData archetype, SectorData sector, GirlData g
+ 
+         public void RetryEncounter()
+         {
++            var run = Game.Flow.RunState.Instance;
++            if (run != null && run.Sector2BossDefeated)
++            {
++                RestoreDefeat();
++                return;
++            }
+             _introSeen = true;
+             transform.position = _arenaCenter + new Vector3(0f, 0.9f, 2f);
+             ResetEncounter();
+         }
+ 
++        public void RestoreDefeat()
++        {
++            _hp = 0f;
++            _state = State.Shutdown;
++            LastDeathblowWasFinal = true;
++            CurrentTelegraph = TelegraphKind.None;
++        }
++
+         void ResetEncounter()
+         {
+             _phase = 1;
+@@ -587,6 +601,7 @@ public void EndDeathblowLock()
+             if (_pendingShutdown)
+             {
+                 _state = State.Shutdown;
++                Game.Flow.RunState.Instance?.MarkSector2BossDefeated();
+                 return;
+             }
+             if (_pendingTransition)
+diff --git a/Assets/_Game/Scripts/Flow/RunState.cs b/Assets/_Game/Scripts/Flow/RunState.cs
+index 4a0723d..be6ca9c 100644
+--- a/Assets/_Game/Scripts/Flow/RunState.cs
++++ b/Assets/_Game/Scripts/Flow/RunState.cs
+@@ -60,6 +60,9 @@ public class RunState : MonoBehaviour
+         public bool Sector1Blueprint { get; private set; }
+         public bool Sector4Enabled { get; private set; }
+         public bool MiyakoDefeated { get; private set; }
++        public bool ConductorDefeated { get; private set; }
++        public bool Sector1BossDefeated { get; private set; }
++        public bool Sector2BossDefeated { get; private set; }
+         public int RefinementCharges { get; private set; }
+         public string PendingUpgradeId { get; private set; }
+         readonly System.Collections.Generic.HashSet<string> _creditedSlots = new System.Collections.Generic.HashSet<string>();
+@@ -176,6 +179,9 @@ public void BeginRun(GirlData chosen)
+             TwinThrusters = 0;
+             Sector1Blueprint = true;
+             MiyakoDefeated = false;
++            ConductorDefeated = false;
++            Sector1BossDefeated = false;
++            Sector2BossDefeated = false;
+             RefinementCharges = 0;
+             _refinementBosses.Clear();
+             HairIndex = HairPalette.Load();
+@@ -214,6 +220,9 @@ public void ClearRun()
+             Sector1Blueprint = false;
+             Sector4Enabled = false;
+             MiyakoDefeated = false;
++            ConductorDefeated = false;
++            Sector1BossDefeated = false;
++            Sector2BossDefeated = false;
+             RefinementCharges = 0;
+             _refinementBosses.Clear();
+             PendingUpgradeId = null;
+@@ -627,6 +636,21 @@ public void MarkMiyakoDefeated()
+             MiyakoDefeated = true;
+         }
+ 
++        public void MarkConductorDefeated()
++        {
++            ConductorDefeated = true;
++        }
++
++        public void MarkSector1BossDefeated()
++        {
++            Sector1BossDefeated = true;
++        }
++
++        public void MarkSector2BossDefeated()
++        {
++            Sector2BossDefeated = true;
++        }
++
+         public void MarkGearTearSeen(string bossId)
+         {
+             if (string.IsNullOrEmpty(bossId))
+diff --git a/Assets/_Game/Scripts/Greybox/GreyboxArenaBootstrap.cs b/Assets/_Game/Scripts/Greybox/GreyboxArenaBootstrap.cs
+index c3fee99..e255e44 100644
+--- a/Assets/_Game/Scripts/Greybox/GreyboxArenaBootstrap.cs
++++ b/Assets/_Game/Scripts/Greybox/GreyboxArenaBootstrap.cs
+@@ -285,6 +285,8 @@ void EnsureDuelist(Transform player)
+                     ApplyMaterial(boss, dummyMaterial);
+                 var kaedeController = boss.AddComponent<Game.Bosses.KaedeBossController>();
+                 kaedeController.Configure(kaede, player);
++                if (run != null && run.Sector1BossDefeated)
++                    kaedeController.RestoreDefeat();
+                 if (boss.GetComponent<Renderer>() != null && kaede != null)
+                     boss.GetComponent<Renderer>().material.color = kaede.palettePrimary;
+                 return;
+@@ -304,6 +306,8 @@ void EnsureDuelist(Transform player)
+                 boss.GetComponent<Renderer>());
+             if (girl == null || girl.id == "G1")
+                 Game.Bosses.LianVisual.TryAttach(boss);
++            if (run != null && run.Sector1BossDefeated)
++                controller.RestoreDefeat();
+         }
+ 
+         static string ResolveSlot1(Game.Flow.RunState run)
+diff --git a/Assets/_Game/Scripts/Greybox/Sector2FoundryBootstrap.cs b/Assets/_Game/Scripts/Greybox/Sector2FoundryBootstrap.cs
+index cf810c8..c18f0b5 100644
+--- a/Assets/_Game/Scripts/Greybox/Sector2FoundryBootstrap.cs
++++ b/Assets/_Game/Scripts/Greybox/Sector2FoundryBootstrap.cs
+@@ -330,7 +330,7 @@ static void PlaceSquad(string id, Transform player, Vector3 trigger, SquadWave[]
+         void SpawnBoss(Transform player)
+         {
+             var run = RunState.Ensure();
+-            if (run.AcrobaticsUnlocked)
++            if (run.AcrobaticsUnlocked && !run.Sector2BossDefeated)
+                 return;
+             var girl = ResolveGirl(run);
+             if (DebugForceNoa && run.ChosenId != "G4")
+@@ -364,12 +364,16 @@ void SpawnBoss(Transform player)
+             {
+                 var rhea = boss.AddComponent<RheaBossController>();
+                 rhea.Configure(rheaKit, sector, girl, player, new Vector3(0f, 0f, 148f));
++                if (run.Sector2BossDefeated)
++                    rhea.RestoreDefeat();
+                 return;
+             }
+             var controller = boss.AddComponent<IrisBossController>();
+             controller.Configure(sector, girl, player, new Vector3(0f, 0f, 148f));
+             if (girl == null || girl.id == "G6")
+                 IrisVisual.TryAttach(boss);
++            if (run.Sector2BossDefeated)
++                controller.RestoreDefeat();
+         }
+ 
+         public static bool UseRheaController = true;
+diff --git a/Assets/_Game/Scripts/Greybox/Sector3ArenaBootstrap.cs b/Assets/_Game/Scripts/Greybox/Sector3ArenaBootstrap.cs
+index 35e34bb..b3bca5d 100644
+--- a/Assets/_Game/Scripts/Greybox/Sector3ArenaBootstrap.cs
++++ b/Assets/_Game/Scripts/Greybox/Sector3ArenaBootstrap.cs
+@@ -31,8 +31,9 @@ void Awake()
+                 spawn = run.ReturnPosition;
+             var player = GreyboxPlay.EnsurePlayer(spawn);
+             player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(-8f);
+-            if (!run.SectorDefeated("sector3"))
+-                EnsureConductor(player.transform, cr8.transform);
++            EnsureConductor(player.transform, cr8.transform);
++            if (run.ConductorDefeated || run.SectorDefeated("sector3"))
++                FindAnyObjectByType<ConductorBossController>()?.RestoreDefeat();
+             GreyboxPlay.EnsureHud(player);
+             GreyboxPlay.EnsureCamera(player);
+             if (FindAnyObjectByType<Game.Player.TitanCameraFraming>() == null)
+@@ -121,6 +122,34 @@ void PlaceExitBridge(Sector3KitCatalog kit)
+             WalkDeck("S3_ExitBridgeDeck", new Vector3(32f, -0.25f, 0f), new Vector3(16f, 0.5f, 4f));
+             // Printer sits beside the bridge; give it its own solid pad tied back to the deck.
+             WalkDeck("S3_PostBossPrinterPad", new Vector3(32f, -0.25f, 3f), new Vector3(6f, 0.5f, 6f));
++            OpenPrinterRail();
++        }
++
++        static void OpenPrinterRail()
++        {
++            // North rail sits on world +Z after the yaw-90 placement. Leave a gap
++            // beside the printer pad so the player can walk on without jumping.
++            foreach (var filter in FindObjectsByType<MeshFilter>())
++            {
++                if (filter == null || filter.name.IndexOf("s3_exit_bridge_4x8", System.StringComparison.Ordinal) < 0)
++                    continue;
++                if (filter.name.IndexOf("COL", System.StringComparison.OrdinalIgnoreCase) < 0)
++                    continue;
++                var meshCollider = filter.GetComponent<MeshCollider>();
++                if (meshCollider != null)
++                    meshCollider.enabled = false;
++            }
++            RailBox("S3_ExitRail_South", new Vector3(32f, 0.5f, -1.875f), new Vector3(16f, 1f, 0.25f));
++            RailBox("S3_ExitRail_NorthWest", new Vector3(26.5f, 0.5f, 1.875f), new Vector3(5f, 1f, 0.25f));
++            RailBox("S3_ExitRail_NorthEast", new Vector3(37.5f, 0.5f, 1.875f), new Vector3(5f, 1f, 0.25f));
++        }
++
++        static void RailBox(string name, Vector3 center, Vector3 size)
++        {
++            var rail = GreyboxPlay.Box(name, center, size, Color.black);
++            var renderer = rail.GetComponent<Renderer>();
++            if (renderer != null)
++                renderer.enabled = false;
+         }
+ 
+         static void WalkDeck(string name, Vector3 center, Vector3 size)
+diff --git a/Assets/_Game/Scripts/Player/ThirdPersonPlayerController.cs b/Assets/_Game/Scripts/Player/ThirdPersonPlayerController.cs
+index e19097a..9ba1627 100644
+--- a/Assets/_Game/Scripts/Player/ThirdPersonPlayerController.cs
++++ b/Assets/_Game/Scripts/Player/ThirdPersonPlayerController.cs
+@@ -623,18 +623,39 @@ void RetryAfterDeath()
+             string scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+             if (run != null && run.InRun && scene == Game.Flow.GameFlow.BossScene)
+             {
+-                FindAnyObjectByType<Game.Bosses.DuelistBossController>()?.RetryEncounter();
+-                FindAnyObjectByType<Game.Bosses.KaedeBossController>()?.RetryEncounter();
++                var duelist = FindAnyObjectByType<Game.Bosses.DuelistBossController>();
++                var kaede = FindAnyObjectByType<Game.Bosses.KaedeBossController>();
++                if (run.Sector1BossDefeated)
++                {
++                    duelist?.RestoreDefeat();
++                    kaede?.RestoreDefeat();
++                }
++                else
++                {
++                    duelist?.RetryEncounter();
++                    kaede?.RetryEncounter();
++                }
+                 return;
+             }
+             if (run != null && run.InRun && scene == Game.Flow.GameFlow.Sector2Scene)
+             {
+-                Game.Combat.Sector2BossLookup.Find()?.RetryEncounter();
++                var sector2 = Game.Combat.Sector2BossLookup.Find();
++                if (run.Sector2BossDefeated)
++                {
++                    FindAnyObjectByType<Game.Bosses.IrisBossController>()?.RestoreDefeat();
++                    FindAnyObjectByType<Game.Bosses.RheaBossController>()?.RestoreDefeat();
++                }
++                else
++                    sector2?.RetryEncounter();
+                 return;
+             }
+             if (run != null && run.InRun && scene == Game.Flow.GameFlow.Sector3ArenaScene)
+             {
+-                FindAnyObjectByType<Game.Bosses.ConductorBossController>()?.RetryEncounter();
++                var conductor = FindAnyObjectByType<Game.Bosses.ConductorBossController>();
++                if (run.ConductorDefeated)
++                    conductor?.RestoreDefeat();
++                else
++                    conductor?.RetryEncounter();
+                 return;
+             }
+             if (run != null && run.InRun && scene == Game.Flow.GameFlow.Sector4Scene)
+@@ -654,7 +675,11 @@ void RetryAfterDeath()
+ 
+             var boss = FindAnyObjectByType<Game.Bosses.DuelistBossController>();
+             boss?.RetryEncounter();
+-            FindAnyObjectByType<Game.Bosses.ConductorBossController>()?.RetryEncounter();
++            var retryConductor = FindAnyObjectByType<Game.Bosses.ConductorBossController>();
++            if (run != null && run.ConductorDefeated)
++                retryConductor?.RestoreDefeat();
++            else
++                retryConductor?.RetryEncounter();
+         }
+ 
+         void TickRespawnIFrames(float dt)

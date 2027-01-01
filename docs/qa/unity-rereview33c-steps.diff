@@ -1,0 +1,10 @@
+--- (local) 16:25:21.512700997 -0500
++++ (local) 16:25:21.512700997 -0500
+@@ -78,3 +78,7 @@
+ ## Re-review 33b recorded-run note
+ 
+ claude-mode 7d90599 is READY on static review (Jan 1, 2027). Printers now refine and equip stolen abilities and link to the home base; the four old printer upgrades are removed. FoldstepDraw, SecondStep, CommandSweep, CatchlineDraw and WheelstepRhythm still use Quick Draw, as they did before.
++
++## Re-review 33c recorded-run note
++
++claude-mode 4cb3f2e is READY on static review (Jan 1, 2027). Defeated bosses stay defeated after Retry and Restart Checkpoint, superseding the earlier refight note, and the Sector 3 printer pad is reachable on foot.

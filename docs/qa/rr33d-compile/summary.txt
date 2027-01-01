@@ -1,0 +1,10 @@
+GameCheckCompat exit 0
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.12
+EditorCheckCompat exit 0
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.17

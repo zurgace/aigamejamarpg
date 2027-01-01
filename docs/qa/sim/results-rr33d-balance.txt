@@ -1,0 +1,28 @@
+Sector 1: 2 x 300 HP; posture [100.0, 100.0]
+  player level 4, scale 1.0: 20 HP / 22 posture per hit; hits to break [5, 5]; hits to empty HP segment 15
+  player level 4, scale 1.2: 24 HP / 26.4 posture per hit; hits to break [4, 4]; hits to empty HP segment 13
+  player level 4, scale 1.4: 28 HP / 30.8 posture per hit; hits to break [4, 4]; hits to empty HP segment 11
+  player level 8, scale 1.0: 28 HP / 30 posture per hit; hits to break [4, 4]; hits to empty HP segment 11
+  player level 8, scale 1.2: 33.6 HP / 36 posture per hit; hits to break [3, 3]; hits to empty HP segment 9
+  player level 8, scale 1.4: 39.2 HP / 42 posture per hit; hits to break [3, 3]; hits to empty HP segment 8
+Sector 2: 2 x 280 HP; posture [120.0, 120.0]
+  player level 4, scale 1.0: 20 HP / 22 posture per hit; hits to break [6, 6]; hits to empty HP segment 14
+  player level 4, scale 1.2: 24 HP / 26.4 posture per hit; hits to break [5, 5]; hits to empty HP segment 12
+  player level 4, scale 1.4: 28 HP / 30.8 posture per hit; hits to break [4, 4]; hits to empty HP segment 10
+  player level 8, scale 1.0: 28 HP / 30 posture per hit; hits to break [4, 4]; hits to empty HP segment 10
+  player level 8, scale 1.2: 33.6 HP / 36 posture per hit; hits to break [4, 4]; hits to empty HP segment 9
+  player level 8, scale 1.4: 39.2 HP / 42 posture per hit; hits to break [3, 3]; hits to empty HP segment 8
+Sector 3: 3 x 320 HP; posture [100.0, 140.0, 160.0]
+  player level 4, scale 1.0: 20 HP / 22 posture per hit; hits to break [5, 7, 8]; hits to empty HP segment 16
+  player level 4, scale 1.2: 24 HP / 26.4 posture per hit; hits to break [4, 6, 7]; hits to empty HP segment 14
+  player level 4, scale 1.4: 28 HP / 30.8 posture per hit; hits to break [4, 5, 6]; hits to empty HP segment 12
+  player level 8, scale 1.0: 28 HP / 30 posture per hit; hits to break [4, 5, 6]; hits to empty HP segment 12
+  player level 8, scale 1.2: 33.6 HP / 36 posture per hit; hits to break [3, 4, 5]; hits to empty HP segment 10
+  player level 8, scale 1.4: 39.2 HP / 42 posture per hit; hits to break [3, 4, 4]; hits to empty HP segment 9
+Sector 4: 3 x 340 HP; posture [120.0, 150.0, 160.0]
+  player level 4, scale 1.0: 20 HP / 22 posture per hit; hits to break [6, 7, 8]; hits to empty HP segment 17
+  player level 4, scale 1.2: 24 HP / 26.4 posture per hit; hits to break [5, 6, 7]; hits to empty HP segment 15
+  player level 4, scale 1.4: 28 HP / 30.8 posture per hit; hits to break [4, 5, 6]; hits to empty HP segment 13
+  player level 8, scale 1.0: 28 HP / 30 posture per hit; hits to break [4, 5, 6]; hits to empty HP segment 13
+  player level 8, scale 1.2: 33.6 HP / 36 posture per hit; hits to break [4, 5, 5]; hits to empty HP segment 11
+  player level 8, scale 1.4: 39.2 HP / 42 posture per hit; hits to break [3, 4, 4]; hits to empty HP segment 9

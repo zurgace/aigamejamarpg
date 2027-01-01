@@ -2446,3 +2446,58 @@ A real timed playthrough by Peter is still needed as proof. This static estimate
 Not a regression. FoldstepDraw, SecondStep, CommandSweep, CatchlineDraw and WheelstepRhythm were never dedicated moves. At 45006d2 (`Player/KatanaCombatController.cs:500`), 4816ddd, 686cd99 and ab4bf66 (`:515`), and 7d90599 (`:544`), `TryStartSignature` handles only the implemented abilities and ends in `TryStartQuickDraw()`. There is no commit that replaced real implementations with a fallback. CatchlineDraw and WheelstepRhythm were added in 45da707, when the ability input called `TryStartQuickDraw()` directly (`KatanaCombatController.cs:128`); FoldstepDraw, SecondStep and CommandSweep were added in eb4072c. The dispatcher itself was added in 9a3813f with a Quick Draw default. Across 292 commits, these five names appear only where they are granted and in the new wallet test.
 
 `unity-rereview33b-claude.diff`, `unity-rereview33b-synthwave.diff`, `unity-rereview33b-homebase.diff`, `sim/results-rr33b-assets-claude.txt`, `sim/results-rr33b-signatures.txt`, `sim/results-rr33b-signature-history.txt`, `rr33b-compile/summary.txt`.
+
+## Re-review 33c
+
+*Jan 1, 2027, 4:25 PM EST. Static review only. claude-mode 7d90599..4cb3f2e. Nothing committed or pushed; nothing run on Peter's PCs.*
+
+**Standing checks:** all 7 bosses still register and subscribe to parries; deathblows still require broken and alive. Spawn height: 81 slots, 0 failures, unchanged.
+
+**b3cc1b3:** docs only. All 19 changed files are under `docs/qa/`.
+
+**Verdict: claude-mode 4cb3f2e is READY on static review.** No blockers found on the normal route.
+
+### 4cb3f2e — persistent boss defeats
+
+- a) Before defeat, Retry takes the previous reset path. Conductor, Duelist (Lian), Kaede, Iris and Rhea reset HP, posture, segment and phase. Fall respawn that leaves the player alive still only returns the player to the checkpoint and resets active squads, as before (`Player/ThirdPersonPlayerController.cs:588-603`). No dynamic boss arena lock was found to re-arm; squad gates reopen when cleared and reset if the squad is uncleared.
+- Flags are set only when the final segment reaches Shutdown: `Bosses/ConductorBossController.cs:305` (after the Titan shrink), `DuelistBossController.cs:383`, `KaedeBossController.cs:310`, `IrisBossController.cs:527`, `RheaBossController.cs:604`. Posture break and an intermediate deathblow do not set them.
+- b) Retry and scene reload restore the selected boss as Shutdown with 0 HP. Reloaded flows never see a live boss, so they do not replay the gear-tear (`Flow/Sector1Flow.cs:28-33`, `Sector2Flow.cs:25-28`, `Sector3Flow.cs:28-35`). An interrupted gear-tear is still recovered from the pending state. Printers are created once per scene load and do not grant boss rewards; boss scrap and refinement charges remain guarded by reward IDs. Sector 2 exit still depends on AcrobaticsUnlocked, and the Sector 3 exit allows a dead or absent Conductor.
+- c) Restart Checkpoint keeps the defeated state, which is the new intended behavior. BeginRun and ClearRun reset all three flags (`Flow/RunState.cs:182-184`, `:223-225`); Quit to title calls ClearRun. The flags are not written to PlayerPrefs.
+- d) Flags are per sector. The Sector 1 lineup creates either Kaede (G5) or the Duelist controller for Lian/Mireille; both write Sector1BossDefeated. The Sector 2 lineup creates either Rhea or Iris; both write Sector2BossDefeated. Each restored flag therefore matches the variant chosen again on reload.
+- e) Each final deathblow sets the pending shutdown, and ending the deathblow lock completes it.
+- Narrow edge case: Sector 1 advances automatically only through its gear-tear. `GearTearSequence.Finish` clears the pending state at 2.5 s, before the 0.5 s blend ends (`Flow/GearTearSequence.cs:181-207`). Restarting the Sector 1 boss scene in that blend, or after boss shutdown but before the flow starts the gear-tear, reloads a defeated Lian/Kaede and neither replays nor advances (`Flow/Sector1Flow.cs:22-33`), leaving the player in that arena. Sector 1 has no other exit from that arena.
+- Minor: Iris and Kaede reset do not clear `_pendingShutdown` (`Bosses/IrisBossController.cs:120-133`, `KaedeBossController.cs:83-93`). A later deathblow overwrites it, so this would matter only if a retry interrupted a final deathblow and a stray EndDeathblowLock followed. 4cb3f2e also has no AI_DISCLOSURE.md update.
+
+### Rail opening
+
+`Greybox/Sector3ArenaBootstrap.cs:128-144` disables both bridge collision meshes and creates box rails. South rail covers x 24..40 at z -2..-1.75. North rails cover x 24..29 and x 35..40. The opening exactly matches the printer pad, x 29..35, z 0..6, top y 0, which overlaps the bridge deck to z 2. All 4,941 support samples across x 29..35, z -2..6 are on solid floor. The outer west, east and north edges of the pad (x 29, x 35 for z > 2, and z 6) have no rails; walking off those falls, as before. The side passages beside the printer are 1 m wide, wider than the player's 0.70 m diameter. The original visible bridge rail is not cut, so the player walks through a visible rail; non-blocking visual mismatch.
+
+Rerun sim: walking and jumping east still reach x 36.02 grounded. The same printer approach ends at (32.83, 0.90, 1.65), 0.90 m from the standing spot, because the printer itself stops the player; from x 32 the player is 0.35 m from that spot. Walking north at x 29.4–29.5 and 34.5–34.6 enters the pad without jumping, and walking back returns to the bridge. Remaining rails stop the player outside the gap.
+
+Compatibility runtime and Editor builds: 0 errors.
+
+`unity-rereview33c-claude.diff`, `unity-rereview33c-docs.diff`, `sim/rr33c_s3_exit.py`, `sim/results-rr33c-s3-exit.txt`, `sim/results-rr33c-boss-claude.txt`, `sim/results-spawn-height-rr33c-claude.txt`.
+
+## Re-review 33d
+
+*Jan 1, 2027, 4:27 PM EST. Static review only. claude-mode 4cb3f2e..96dd68d. Nothing committed or pushed; nothing run on Peter's PCs.*
+
+**Standing checks:** all 7 bosses still register, handle parries and allow deathblows. Spawn height: 81 slots, 0 failures, unchanged.
+
+**2ec9a60:** docs only. All 16 changed files are under `docs/qa/`.
+
+**Verdict: claude-mode 96dd68d is READY on static review.** No blockers on the normal route; several claimed fixes are incomplete.
+
+- **Active squads:** `Enemies/SquadTrigger.cs:30-43` counts a squad only if it has latched, is not cleared in RunState, and its director is not cleared. This includes the 0.8 s spawn delay and excludes cleared squads. `Flow/HomeBaseTravel.cs:93` refuses travel in that case. **No UI feedback:** the refusal returns silently, and the Home base button remains enabled without a message (`Flow/PrinterStation.cs:174`).
+- **Load retries:** the counter resets for each new trip (`Flow/HomeBaseTravel.cs:150`). After the initial load and 3 fallback loads, each waiting up to 10 s, the loop stops and restores control (`:241-262`). **The final restore is incomplete** (`:264-277`). It places the player at `run.ReturnPosition`, the saved position near the printer or the standing spot, without checking that the current scene is `run.ReturnScene`. In the home base or another scene, those coordinates can put the player in the wrong place or over a gap. It sets the respawn checkpoint but does not restore vitals or cooldowns, restore the RunState checkpoint, or clear `HasReturnAnchor`. While that anchor remains set, `Greybox/RunCheckpoint.cs:18-20` ignores later checkpoints. RunState values such as XP and wallet are otherwise preserved. This path only occurs after repeated load timeouts.
+- **S3 maps:** `s3_kit_atlas_metallic.png.meta:10` and `s3_kit_atlas_roughness.png.meta:10` now have `sRGBTexture: 0`; GUIDs are unchanged.
+- **Quick Draw:** `Player/KatanaCombatController.cs:765-771` applies `FallbackSignatureScale` (`:1229-1246`), which matches only the five fallback signatures and returns the equipped ability's multiplier: 1.0, 1.2 or 1.4 (`Flow/RunState.cs:459-466`). Only the equipped ability counts, so refining several does not stack. At player level 8 and ability level 3, a hit is 39.2 HP and 42 posture, previously 28 and 30. Cooldown remains 3 s at level 7+ (4 s before). It breaks a 100-posture phase in 3 hits instead of 4, and empties 280 HP in 8 hits instead of 10. Every boss segment still requires a deathblow, so this does not trivialize a boss. Normal katana combos remain faster. Charge economy is unchanged: one charge per boss (`Flow/GearTearSequence.cs:123`), one charge per refinement, cap at level 3.
+- **Tests:** 3 new tests; runtime and Editor compatibility builds, including tests, compiled with 0 errors. Tests were not run in Unity.
+  - `HomeBaseWalletTests.cs:115-127` correctly checks duplicate `CreditScrap` and `CollectCache`. Its squad part only marks a squad cleared twice and never awards a squad-clear bonus.
+  - `:129-138`, `RetryKeepsWalletAndSpentBalance`, never calls Retry. It repeats the same assertions after spending, so it does not test Retry.
+  - `:140-152` calls `BeginRun` and correctly expects wallet, XP and owned abilities to reset. It depends on the project's BossRoster resource.
+- 96dd68d has no `AI_DISCLOSURE.md` update.
+
+**rr33c edge cases, still open:** the Sector 1 restart during the final gear-tear blend (`Flow/GearTearSequence.cs:181-207`, `Flow/Sector1Flow.cs:22-33`); the visible Sector 3 rail remains uncut (`Greybox/Sector3ArenaBootstrap.cs:128-144`); Iris and Kaede still do not clear `_pendingShutdown` on reset.
+
+`unity-rereview33d-claude.diff`, `unity-rereview33d-docs.diff`, `sim/rr33d_balance.py`, `sim/results-rr33d-balance.txt`, `rr33d-compile/summary.txt`.

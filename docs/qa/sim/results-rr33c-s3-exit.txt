@@ -1,0 +1,28 @@
+Sector 3 arena exit traversal, claude-mode 4cb3f2e
+S3_ExitBridgeDeck: x 24..40, y -0.5..0, z -2..2
+S3_PostBossPrinterPad: x 29..35, y -0.5..0, z 0..6
+S3_ExitRail_South: x 24..40, y 0..1, z -2..-1.75
+S3_ExitRail_NorthWest: x 24..29, y 0..1, z 1.75..2
+S3_ExitRail_NorthEast: x 35..40, y 0..1, z 1.75..2
+REACH | walk east on centerline pos=(36.02,0.90,0.00) min_y=0.90 dead=False grounded=True
+REACH | walk east, jump near edge pos=(36.02,0.90,0.00) min_y=0.90 dead=False grounded=True
+REACH | walk east offset z=1.4 pos=(36.02,0.90,1.40) min_y=0.90 dead=False grounded=True
+REACH | walk east offset z=-1.4 pos=(36.02,0.90,-1.40) min_y=0.90 dead=False grounded=True
+rr33 printer approach pos=(32.83,0.90,1.65) horizontal_to_standing_spot=0.90 radius=2.00 dead=False grounded=True
+walk north from x=26, stop on pad: pos=(26.00,0.90,1.40) to_standing_spot=6.03 dead=False grounded=True
+walk north from x=28.5, stop on pad: pos=(28.50,0.90,1.40) to_standing_spot=3.55 dead=False grounded=True
+walk north from x=29.4, stop on pad: pos=(29.40,0.90,3.02) to_standing_spot=2.79 dead=False grounded=True
+walk north from x=29.5, stop on pad: pos=(29.50,0.90,3.02) to_standing_spot=2.70 dead=False grounded=True
+walk north from x=32, stop on pad: pos=(32.00,0.90,1.65) to_standing_spot=0.35 dead=False grounded=True
+walk north from x=34.5, stop on pad: pos=(34.50,0.90,3.02) to_standing_spot=2.70 dead=False grounded=True
+walk north from x=34.6, stop on pad: pos=(34.60,0.90,3.02) to_standing_spot=2.79 dead=False grounded=True
+walk north from x=37, stop on pad: pos=(37.00,0.90,1.40) to_standing_spot=5.04 dead=False grounded=True
+walk north from x=39.5, stop on pad: pos=(39.50,0.90,1.40) to_standing_spot=7.52 dead=False grounded=True
+walk north through gap west side and continue off pad: pos=(29.50,-8.07,11.42) to_standing_spot=9.74 dead=True grounded=False
+walk outward off west pad edge: pos=(23.62,-8.07,3.00) to_standing_spot=8.44 dead=True grounded=False
+walk back south from west/east pad onto bridge (west): pos=(29.50,0.90,-0.02) to_standing_spot=3.21 dead=False grounded=True
+walk north through gap east side and continue off pad: pos=(34.50,-8.07,11.42) to_standing_spot=9.74 dead=True grounded=False
+walk outward off east pad edge: pos=(40.42,-8.07,3.00) to_standing_spot=8.48 dead=True grounded=False
+walk back south from west/east pad onto bridge (east): pos=(34.50,0.90,-0.02) to_standing_spot=3.21 dead=False grounded=True
+walk south into south rail: pos=(32.00,0.90,-1.40) to_standing_spot=3.40 dead=False grounded=True
+support samples across x 29..35, z -2..6: 4941; unsupported: 0

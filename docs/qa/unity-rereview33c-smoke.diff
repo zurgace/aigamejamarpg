@@ -1,0 +1,11 @@
+--- (local) 16:25:21.512700997 -0500
++++ (local) 16:25:21.512700997 -0500
+@@ -663,3 +663,8 @@
+ 
+ 1. At each linked printer, open Home base and return. Confirm position, HP, wallet and checkpoints, and that a defeated Conductor stays defeated.
+ 2. Equip and refine a stolen ability. Confirm the wallet matches XP before spending and does not double after Retry.
++
++## Re-review 33c checks (claude-mode 4cb3f2e, READY), Jan 1, 2027
++
++1. Die before defeating each boss and confirm Retry starts the full fight again. After defeating a Sector 2 or Sector 3 boss, die or restart the checkpoint and confirm the boss stays defeated and rewards are not repeated.
++2. Walk from the Sector 3 bridge through the rail opening at x 29–35 onto the printer pad and back.

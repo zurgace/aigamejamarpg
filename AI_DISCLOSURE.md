@@ -2650,3 +2650,102 @@ The first reference is a finished side-profile turnaround of a different woman. 
 The second reference is the character to draw. Draw HER design in that pose: clearly adult woman in her late twenties, serene gentle face in profile, long straight dark hair falling to the waist down her back, white kimono-cut wrap jacket with deep indigo trim, high closed collar, wide white kimono sleeve, indigo shoulder armour plate, wide indigo sash, hakama-style pleated wide indigo trousers, white tabi-style boots with indigo straps and a low heel. A sheathed curved sword hangs from the sash at her hip, behind the hanging sleeve line, and her hands do not touch it. Both hands are empty.
 Modest and fully covered. Clean flat cel-shaded anime style, clean thin dark outlines, two-tone cel shading. No text.
 
+## Iris and Vela placeholder turnarounds (2027-01-01)
+
+Cloud generation only, with Grok Bot's GenerateImage tool. No local Anima or Klein run, and nothing from zurgace/placeholder-mmo. Nothing was committed to GitHub. Previously accepted sheets were left unchanged.
+
+Peter's glam direction was applied from the first pass: knockout-attractive glamorous adult women in their mid-twenties, clear hourglass, narrower shoulders, wider hips, form-fitting outfits, fully covered and stream-safe, attractive through silhouette rather than skin. Iris is an outgoing Japanese gyaru. Vela is a hot nerd with round glasses.
+
+### Passes
+
+A pass is one GenerateImage call for that character. Cap 7 each.
+
+| Character | Passes used | Cap | Final |
+|---|---|---|---|
+| Iris (G6, Conductor, sky acrobat) | 3 of 7 | 7 | Pass 3, all four views, aligned to the shared baseline |
+| Vela (G7, Conductor, inventor) | 2 of 7 | 7 | Pass 1 front, back and three-quarter, plus the pass 2 side view, then a Pillow recolor of the indigo clothing |
+
+### Iris
+
+- Pass 1, full sheet, attempts/iris_pass1.jpg. Sky blue and silver flight suit, short swept hair, twin hovering rings, small thruster fins, high closed collar, hourglass. Smile was pleasant but not a big gyaru grin, skin was fair rather than tan-glam, and the side-view arm hung straight down. Not used as the final.
+- Pass 2, full-sheet edit, attempts/iris_pass2.jpg. Warm tan-glam complexion, styled lashes, brighter smile, feminine short swept sky-blue hair. Side-view arm corrected to A-pose, angled forward and down. Smile still smaller than requested. Not used as the final.
+- Pass 3, expression edit of pass 2, attempts/iris_pass3_smile.jpg. Bigger bright bubbly smile with teeth, styled lashes, tan-glam face, side-view A-pose kept. Used for all four views.
+- Assembly: attempts/iris_composite3.png, copied to concept-art/placeholders/2027-01-01/turnarounds/iris_turnaround.png. Pillow cut-outs, each figure scaled to height 644 and placed on sole baseline 676, canvas height 720, background [233, 233, 233]. Not a generation pass.
+
+### Vela
+
+- Pass 1, full sheet, attempts/vela_pass1.jpg. Round glasses, shy-smart cute face, long wavy dark hair, fitted indigo apron with lime trim and tie over fitted indigo armor, lime gloves, prism lantern, high closed collar. Side-view arm hung straight down. Front, back and three-quarter used.
+- Pass 2, side view, attempts/vela_pass2_side.jpg. References: vela_pass1.jpg and kaede_pass3_side.jpg as the arm-pose guide. One arm angled forward and down in A-pose, glasses, apron, lantern and long wavy hair kept. Used.
+- Assembly: attempts/vela_composite.png. Same baseline method as Iris.
+- Color pass, not a generation pass: the generated indigo clothing measured about #48498C, darker and duller than the locked indigo #2F55D4. Pillow shifted hue, saturation and value of the indigo clothing pixels only, leaving the dark hair, skin, lime accents and background. Apron median on the final is about #3759C9, close to #2F55D4. Saved as attempts/vela_recolor_d.png and copied to concept-art/placeholders/2027-01-01/turnarounds/vela_turnaround.png.
+
+### Final sheets
+
+- concept-art/placeholders/2027-01-01/turnarounds/iris_turnaround.png (1341x720)
+- concept-art/placeholders/2027-01-01/turnarounds/vela_turnaround.png (1430x720)
+
+### Leftover issues
+
+- Iris's twin hovering rings are clear in the front, back and three-quarter views. In the left profile they are not drawn, so the side view does not show the rings.
+- Iris's gyaru read is in the tan complexion, styled lashes and big smile. The makeup is glamorous but not heavily stylized.
+- Vela's indigo is close to #2F55D4 after the recolor, not an exact flat fill, because cel shading keeps a lighter and a darker tone.
+- Vela's side-view smile is small and closed, which fits the shy-smart read.
+
+## Prompts for Iris and Vela
+
+### Iris pass 1, full sheet (16:9)
+
+Character turnaround model sheet of one original adult woman, drawn in the same clean flat cel-shaded anime style as the style reference. One wide image with four full-body orthographic views side by side, evenly spaced with clear gaps, left to right: 1) front view facing the viewer, 2) left-facing side view in true profile, 3) back view, 4) three-quarter front view turned about 45 degrees. Same neutral A-pose in every view: standing upright, BOTH arms straight and angled about 35 degrees down from horizontal, out and away from the body, elbows straight, hands open and empty, feet apart. In the side view, both arms overlap in the same A-pose, angled forward and down, out and away from the hip, so the hand is held out in front of the thigh with clear background between the arm and the body; neither arm hangs straight down beside the body. All four figures are the same height, standing on one shared sole baseline. Orthographic, no perspective, no floor shadow.
+
+She is Iris, a sky acrobat and Conductor. A glamorous, knockout-attractive adult woman in her mid-twenties. Narrower shoulders, a clear hourglass with a slim cinched waist, wider hips, fuller thighs, long legs, moderate chest. Attractive through silhouette, not through skin.
+
+Personality must read in her face: an outgoing Japanese gyaru. Bubbly and flirty, a big bright cheerful smile, playful showy eyes, glamorous styled lashes, glossy lips, a warm golden tan-glam complexion, trendy flair. Beautiful adult face.
+
+Hair: short swept hair, feminine and glamorous, a stylish layered short cut swept to one side, sky-blue with silver highlights, ending around the jaw and nape. Not spiky, not a boy's cut, not a ponytail. In the back view the hair is the same short swept length.
+
+Outfit identical in every view, a fitted sky-acrobat flight suit, fully covered: a sleek form-fitting sky-blue bodysuit with silver panel lines, a high closed collar that covers the chest completely, long fitted sleeves, silver shoulder accents, fitted legs, and silver heeled ankle boots. Small silver thruster fins on the outer calves and a small pair of silver thruster fins on the upper back, visible in the back view. A short silver-trimmed sky-blue hip sash or short split overskirt that ends at the upper thigh, so the silhouette is an acrobat, not a long coat. Palette: bright saturated sky blue and polished silver. No hat, no glasses, no apron.
+
+Exactly two thin hovering rings, silver with a sky-blue glow, floating upright beside her, one near each shoulder, the same size in every view. They are her twin hovering rings, used as one projected focus. Hands empty.
+
+Clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, no gradients, no painterly texture. Saturated colours. Plain light grey background. No text, no labels, no logos. Fully clothed, opaque fabric, high closed coverage, no cleavage, no sheer fabric, nothing explicit. Livestream-safe. Original design, not a lookalike of any existing character.
+
+### Iris pass 2, full-sheet edit (reference: iris_pass1.jpg; 16:9)
+
+Edit the reference turnaround sheet. Keep the same four-view layout, the same sky-blue and silver flight suit, the high closed collar, the short hip panels, the silver boots, the small thruster fins, the twin hovering rings, the short swept hair, the hourglass body and the light grey background.
+Change her face and hair styling so she clearly reads as an outgoing Japanese gyaru in her mid-twenties: a warm golden tan complexion on her face, neck and hands, glamorous styled lashes with a defined upper lash line, glossy lips, playful flirty eyes, and a big bright bubbly smile, bigger and more cheerful than the reference. Trendy glam makeup, still stream-safe.
+Make her short swept hair more feminine and glamorous: soft layered sky-blue hair swept to one side with volume and a glossy silver streak, still short, ending at the jaw and nape. Not spiky.
+Also correct the side view: the side-view arm currently hangs straight down beside the thigh. In the left profile, both arms overlap so only ONE arm is visible, straight and angled forward and downward about 35 degrees below horizontal, with the open hand held out in front of the thigh and clear grey background between the arm and the body.
+Keep her fully covered, high collar, no cleavage. Same clean flat cel-shaded anime style. No text.
+
+### Iris pass 3, smile edit (reference: iris_pass2.jpg; 16:9)
+
+Edit this turnaround sheet. Keep the exact same four-view layout, poses, body, outfit, colors, rings, fins, hair shape and light grey background. Do not change the side-view arm: it must stay angled forward and down in A-pose, with the hand out in front of the thigh.
+
+Only strengthen her face so she reads as an outgoing Japanese gyaru in her mid-twenties:
+- a BIG bright bubbly smile, wider than the reference, cheerful and a little flirty, teeth visible in a happy grin, in the front view and the three-quarter view. The side profile keeps a bright cheerful smile.
+- glamorous gyaru lashes: longer, darker, clearly styled upper lashes with a defined lash line, playful eyes.
+- keep the warm golden tan-glam complexion already on her face and hands.
+- keep the short swept sky-blue hair feminine, soft and glamorous.
+
+Fully covered, high closed collar, no cleavage. Same clean flat cel-shaded anime style. No text.
+
+### Vela pass 1, full sheet (16:9)
+
+Character turnaround model sheet of one original adult woman, drawn in the same clean flat cel-shaded anime style as the style reference. One wide image with four full-body orthographic views side by side, evenly spaced with clear gaps, left to right: 1) front view facing the viewer, 2) left-facing side view in true profile, 3) back view, 4) three-quarter front view turned about 45 degrees. Same neutral A-pose in every view: standing upright, BOTH arms straight and angled about 35 degrees down from horizontal, out and away from the body, elbows straight, hands open and empty, feet apart. In the side view, both arms overlap in the same A-pose, angled forward and down, out and away from the hip, so the hand is held out in front of the thigh with clear background between the arm and the body; neither arm hangs straight down beside the body. All four figures are the same height, standing on one shared sole baseline. Orthographic, no perspective, no floor shadow.
+
+She is Vela, an eccentric inventor and gravity caster, a Conductor. A glamorous, knockout-attractive adult woman in her mid-twenties. Narrower shoulders, a clear hourglass with a slim cinched waist, wider hips, fuller thighs, long legs, moderate chest. Attractive through silhouette, not through skin.
+
+Personality must read in her face: a hot nerd. Round glasses, a shy-smart cute adult face, a small gentle clever smile, bright curious eyes behind the round lenses, a faint blush. Beautiful, not childish.
+
+Hair: long wavy hair, dark with indigo tones, falling past the shoulders to mid-back, soft waves. In the back view the hair is the same long wavy length.
+
+Outfit identical in every view: a fitted work apron worn over fitted armor. The armor is a sleek form-fitting indigo bodysuit, indigo #2F55D4, with a high closed collar that covers the chest completely, long fitted sleeves, and fitted armored legs. Over it, a fitted bib work apron in a slightly lighter indigo, cinched at the waist with a lime tie, with lime trim and a few small tool pockets, the apron skirt ending around the knees and following her hips. Lime #B6E23A accents on the apron trim, gloves cuffs and boot details. Indigo boots with lime trim and a low heel. Palette: deep indigo #2F55D4 and bright lime. No hat, no coat-dress, no hakama.
+
+Exactly one prism lantern, a small faceted crystal lantern with an indigo frame and a lime glow, floating beside her left shoulder, the same size in every view. Hands empty.
+
+Clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, no gradients, no painterly texture. Saturated colours. Plain light grey background. No text, no labels, no logos. Fully clothed, opaque fabric and armor, high closed coverage, no cleavage, no sheer fabric, nothing explicit. Livestream-safe. Original design, not a lookalike of any existing character.
+
+### Vela pass 2, side view (references: vela_pass1.jpg, kaede_pass3_side.jpg; 3:4)
+
+Redraw the first reference image as ONE full-body figure only: the same inventor woman in true left-facing side profile, facing left, on a plain light grey background. Correct her arm: in the first reference the side-view arm hangs straight down beside the apron. Both arms must be in the same A-pose. In a true side profile both arms overlap, so only ONE arm is visible: a straight arm angled forward and downward about 35 degrees below horizontal, elbow straight, with the open empty hand held out in front of the thigh, and clear grey background between that arm and the body. No arm hangs straight down. Use the second reference only as the arm-pose guide: its side-view arm angles forward and down in A-pose.
+Keep everything else exactly as the first reference: clearly adult woman in her mid-twenties, round glasses, shy-smart cute face with a small gentle smile, long wavy dark indigo hair to mid-back, fitted indigo work apron with lime trim and a lime waist tie over a fitted indigo armored bodysuit with a high closed collar, lime gloves, indigo boots with lime trim, one small prism lantern with an indigo frame and lime glow floating near her shoulder. Fully covered. Same clean flat cel-shaded anime style, clean thin dark outlines, two-tone cel shading. No text.

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "clip": "hero_respawn",
+  "fbx": "hero_respawn.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 10,
+  "duration": 0.3,
+  "events": [],
+  "metadata": {
+    "source": "p0/batch1/hero_land.fbx (Quaternius CC0 Jump_Land_Rig)",
+    "root": "inplace",
+    "postprocess": "retime",
+    "postprocess_input": "p0/batch1/hero_land.fbx",
+    "mirrored": false
+  },
+  "placeholder": true,
+  "note": "PLACEHOLDER: hero_land retimed from 0.200 s to 0.300 s."
+}

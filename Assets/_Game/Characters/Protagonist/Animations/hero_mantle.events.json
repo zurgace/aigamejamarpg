@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "clip": "hero_mantle",
+  "fbx": "hero_mantle.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 11,
+  "duration": 0.333333,
+  "events": [],
+  "metadata": {
+    "source": "ajian-motion/Motions/BVH/climb/LadderWalk.bvh",
+    "source_action": "LadderWalk",
+    "source_profile": "ajian",
+    "source_fps": 204.0,
+    "source_start": 297.0,
+    "source_end": 365.0,
+    "root": "vertical-only",
+    "mirror": false,
+    "scale": 0.9268531599683061,
+    "mapped_bones": 51,
+    "handedness_corrected": true
+  },
+  "placeholder": true,
+  "note": "PLACEHOLDER (partial): ladder top-out from Ajian LadderWalk, not a ledge mantle."
+}

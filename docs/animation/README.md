@@ -43,3 +43,25 @@ For the build lead, on a licensed machine:
 Known point: Blender names the exported take "Armature|Scene" (same as the existing hero idle import, whose meta uses takeName Armature|Scene). The script renames the clip to the file name.
 
 The script has not been compiled, because the box has no Unity editor or C# compiler with Unity assemblies.
+
+# P0 animation batch 2: remaining hero stock clips from free sources
+
+**All four clips in this batch are PLACEHOLDERS.** Each `.events.json` sidecar carries `"placeholder": true` and a `note`.
+
+Built Jan 1, 2027 on the box with Blender 4.3.2 headless. Target rig: protagonist_rigged.fbx (67 bones, Humanoid-compatible names). 30 fps, frames start at 1, seconds = (frame - 1) / 30. Root motion: none.
+
+| Clip | Source | Frames | Length | Loop | Notes |
+|---|---|---|---|---|---|
+| hero_mantle | Ajian LadderWalk.bvh frames 297-365, root vertical-only | 11 | 0.333 s | no | Partial placeholder: ladder top-out, not a ledge mantle. Target 0.35 s. |
+| hero_strafe_l | Ajian side.bvh frames 1-73, reversed then forward | 31 | 1.000 s | yes | Partial placeholder: side step out to the hero's left and back, in place. Not mirrored. |
+| hero_strafe_r | Ajian side.bvh frames 1-73, forward then reversed | 31 | 1.000 s | yes | Partial placeholder: side step out to the hero's right and back, in place. |
+| hero_respawn | hero_land retimed | 10 | 0.300 s | no | Placeholder. |
+
+Skipped: hero_ledge_hang and hero_strafe_b (Mixamo only, sign-in pending). Girl clips skipped (Lian's final rig is not ready).
+
+Each clip has .fbx, .events.json, .preview.png, .motion.csv and .motion.png. validation.json is the Blender-side check: all 4 pass (67 bones, 30 fps, 0 NaN, start frame 1, loop seams 0 m / 0 deg, hips horizontal drift 0).
+
+Unity import has not been run (no licensed editor on the box). Use the batch 1 editor script, Tools > P0 Import Check.
+
+
+Committed as placeholder clips. Previews and motion plots were left out.

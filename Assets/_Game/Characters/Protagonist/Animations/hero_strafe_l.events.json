@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "clip": "hero_strafe_l",
+  "fbx": "hero_strafe_l.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 31,
+  "duration": 1.0,
+  "events": [],
+  "metadata": {
+    "source": "ajian-motion/Motions/BVH/move/side.bvh",
+    "source_action": "side",
+    "source_start": 1,
+    "source_end": 73,
+    "root": "inplace",
+    "license": "MIT (Ajian)",
+    "note": "time-reversed first half; not mirrored",
+    "postprocess": "rev_fwd",
+    "postprocess_input": "p0/work2/side_step_src.fbx",
+    "mirrored": false
+  },
+  "placeholder": true,
+  "note": "PLACEHOLDER (partial): one side step out to the hero's left and back, in place. Not mirrored."
+}

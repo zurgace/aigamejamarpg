@@ -12,6 +12,7 @@ namespace Game.Greybox
     public class Sector4LanternWardBootstrap : MonoBehaviour
     {
         GameObject _exitBarrier;
+        GameObject _exitWall;
         bool _dropping;
         readonly GameObject[] _lanternPosts = new GameObject[4];
         string _comm = "";
@@ -63,6 +64,12 @@ namespace Game.Greybox
                 if (wall != null && wall.name.StartsWith("S4_Wall_"))
                     wall.position += new Vector3(0f, -50f, 182f);
             }
+            var entrance = GameObject.Find("S4_Wall_12");
+            if (entrance != null)
+                entrance.SetActive(false);
+            _exitWall = GameObject.Find("S4_Wall_0");
+            if (_exitWall != null)
+                _exitWall.SetActive(false);
             Deck("S4_ExitLane", 200f, 202f, 6f, -50f, lane);
             Deck("S4_PostBossPrinter", 202f, 218f, 14f, -50f, deck);
             Deck("S4_ShaftLip", 218f, 220f, 8f, -50f, lane);
@@ -97,19 +104,27 @@ namespace Game.Greybox
                 run.SetCheckpoint("S4_CP2", GameFlow.Sector4Scene, new Vector3(0f, -49.1f, 158f));
             var boss = FindAnyObjectByType<Game.Bosses.MiyakoBossController>();
             DimLanterns(boss);
-            bool open = boss != null && !boss.IsAlive && run.SeenGearTear("G9") && !GearTearSequence.IsPlaying;
+            bool defeated = run.MiyakoDefeated || (boss != null && !boss.IsAlive);
+            bool open = defeated && run.SeenGearTear("G9") && !GearTearSequence.IsPlaying;
             if (_exitBarrier != null)
                 _exitBarrier.SetActive(!open);
+            if (_exitWall != null)
+                _exitWall.SetActive(!open);
             if (open && player.transform.position.z >= 210f)
                 run.SetCheckpoint("S4_CP3", GameFlow.Sector4Scene, new Vector3(0f, -49.1f, 210f));
             if (open && !_dropping && player.transform.position.z >= 218.5f)
             {
                 _dropping = true;
                 player.BeginDropShaft();
+                var controller = player.GetComponent<CharacterController>();
+                if (controller != null)
+                    controller.enabled = false;
                 player.transform.position = new Vector3(0f, -49.1f, 222f);
+                if (controller != null)
+                    controller.enabled = true;
             }
-            if (_dropping && player.transform.position.y <= -81.1f)
-                GameFlow.Load(GameFlow.FinalScene);
+            if (!_dropping && player.transform.position.z < 218f)
+                _dropping = false;
         }
 
         void PlaceLanternPosts()
@@ -175,6 +190,12 @@ namespace Game.Greybox
                 tubeCollider.enabled = false;
             var landing = GreyboxPlay.Box("S4_ShaftLanding", new Vector3(0f, -82.25f, 222f), new Vector3(8f, 0.5f, 8f), new Color(0.24f, 0.28f, 0.26f));
             landing.name = "S4_ShaftLanding";
+            var bottom = new GameObject("S4_ShaftBottom");
+            bottom.transform.position = new Vector3(0f, -80.6f, 222f);
+            var trigger = bottom.AddComponent<BoxCollider>();
+            trigger.isTrigger = true;
+            trigger.size = new Vector3(7f, 3f, 7f);
+            bottom.AddComponent<Sector4ShaftBottom>();
         }
 
         void SpawnMiyako()
@@ -197,6 +218,9 @@ namespace Game.Greybox
             var player = FindAnyObjectByType<ThirdPersonPlayerController>();
             var controller = boss.AddComponent<Game.Bosses.MiyakoBossController>();
             controller.Configure(sector, girl, player != null ? player.transform : null, new Vector3(0f, -49.1f, 182f));
+            var run = RunState.Instance;
+            if (run != null && run.MiyakoDefeated)
+                controller.RestoreDefeat();
         }
 
         void PlaceSquads(Transform player)
@@ -237,6 +261,16 @@ namespace Game.Greybox
             checkpoint.checkpointId = id;
             checkpoint.respawn = respawn;
             checkpoint.sceneName = GameFlow.Sector4Scene;
+        }
+    }
+
+    public class Sector4ShaftBottom : MonoBehaviour
+    {
+        void OnTriggerEnter(Collider other)
+        {
+            if (other.GetComponentInParent<ThirdPersonPlayerController>() == null)
+                return;
+            GameFlow.Load(GameFlow.FinalScene);
         }
     }
 }

@@ -87,9 +87,24 @@ namespace Game.Bosses
 
         public void RetryEncounter()
         {
+            var run = Game.Flow.RunState.Instance;
+            if (run != null && run.MiyakoDefeated)
+            {
+                RestoreDefeat();
+                return;
+            }
             _introSeen = true;
             transform.position = _arenaCenter + new Vector3(0f, 0.9f, 0f);
             ResetEncounter();
+        }
+
+        public void RestoreDefeat()
+        {
+            _state = State.Shutdown;
+            _hp = 0f;
+            LastDeathblowWasFinal = true;
+            CurrentTelegraph = TelegraphKind.None;
+            LethalHealWarning = false;
         }
 
         void ResetEncounter()
@@ -527,7 +542,10 @@ namespace Game.Bosses
             _pendingShutdown = LastDeathblowWasFinal;
             _pendingTransition = !LastDeathblowWasFinal;
             if (LastDeathblowWasFinal)
+            {
                 LastBanter = _girl != null ? _girl.defeat : "";
+                Game.Flow.RunState.Instance?.MarkMiyakoDefeated();
+            }
         }
 
         public void EndDeathblowLock()

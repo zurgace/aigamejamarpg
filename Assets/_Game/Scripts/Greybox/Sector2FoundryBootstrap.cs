@@ -56,6 +56,16 @@ namespace Game.Greybox
             else
                 player.SetFallRespawnY(-20f);
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            var keyboard = UnityEngine.InputSystem.Keyboard.current;
+            if (keyboard != null && keyboard.f7Key.wasPressedThisFrame && run.ChosenId != "G4")
+            {
+                DebugForceNoa = true;
+                GameFlow.Load(GameFlow.Sector2Scene);
+                return;
+            }
+#endif
+
             if (run.InRun && run.AcrobaticsUnlocked && player.transform.position.z >= 228f && player.transform.position.y < -6f)
             {
                 run.SetCheckpoint("S3_Start", GameFlow.Sector3Scene, new Vector3(23.96f, 0.9f, 1.41f));
@@ -309,6 +319,11 @@ namespace Game.Greybox
             if (run.AcrobaticsUnlocked)
                 return;
             var girl = ResolveGirl(run);
+            if (DebugForceNoa && run.ChosenId != "G4")
+            {
+                run.OverrideSector2Boss("G4");
+                girl = Resources.Load<GirlData>("Girls/Noa");
+            }
             var sector = Resources.Load<SectorData>("Boss/Sector2");
             var boss = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             boss.name = girl != null ? girl.displayName + "_Slot2" : "Iris_Slot2";
@@ -329,6 +344,7 @@ namespace Game.Greybox
         }
 
         public static bool UseRheaController = true;
+        public static bool DebugForceNoa;
 
         static string Slot2Id(RunState run)
         {

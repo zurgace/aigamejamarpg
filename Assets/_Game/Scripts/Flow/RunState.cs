@@ -98,6 +98,31 @@ namespace Game.Flow
             return null;
         }
 
+        public bool OverrideSector2Boss(string bossId)
+        {
+            if (Lineup == null || string.IsNullOrEmpty(bossId) || bossId == ChosenId)
+                return false;
+            for (int i = 0; i < Lineup.sectorIds.Count; i++)
+            {
+                if (Lineup.sectorIds[i] != "sector2")
+                    continue;
+                Lineup.bossIds[i] = bossId;
+                Lineup.operatorIds.Clear();
+                if (_roster != null && _roster.girls != null)
+                {
+                    foreach (var girl in _roster.girls)
+                    {
+                        if (girl == null || girl.id == ChosenId || Lineup.bossIds.Contains(girl.id))
+                            continue;
+                        Lineup.operatorIds.Add(girl.id);
+                    }
+                }
+                LineupRoller.OrderOperators(Lineup);
+                return true;
+            }
+            return false;
+        }
+
         public void BeginRun(GirlData chosen)
         {
             if (chosen == null)

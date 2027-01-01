@@ -9,6 +9,9 @@ namespace Game.Flow
         public static readonly string[] Slot2 = { "G6", "G2", "G4" };
         public static readonly string[] Slot3 = { "G3", "G7" };
 
+        public static bool RheaAvailable = true;
+        public static bool NoaAvailable;
+
         public static string Resolve(string sectorId, string pickedId)
         {
             string[] chain = sectorId == "sector1" ? Slot1
@@ -17,6 +20,16 @@ namespace Game.Flow
                 : null;
             if (chain == null)
                 return null;
+            foreach (var id in chain)
+            {
+                if (id == pickedId)
+                    continue;
+                if (sectorId == "sector2" && id == "G2" && !RheaAvailable)
+                    continue;
+                if (sectorId == "sector2" && id == "G4" && !NoaAvailable)
+                    continue;
+                return id;
+            }
             foreach (var id in chain)
             {
                 if (id != pickedId)

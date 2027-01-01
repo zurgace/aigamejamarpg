@@ -77,7 +77,7 @@ namespace Game.Flow
             }
             else if (IsPaused)
             {
-                _focus = MenuNav.Move(_focus, 6);
+                _focus = MenuNav.Move(_focus, PauseButtonCount);
                 if (MenuNav.Confirm())
                     Activate(_focus);
             }
@@ -126,7 +126,7 @@ namespace Game.Flow
             const float width = 280f;
             float x = Screen.width * 0.5f - width * 0.5f;
             float y = Screen.height * 0.5f - 150f;
-            GUI.Box(new Rect(x, y, width, 340f), "Paused");
+            GUI.Box(new Rect(x, y, width, PauseButtonCount > 6 ? 380f : 340f), "Paused");
 
             var run = RunState.Instance;
             if (run != null && run.Lineup != null)
@@ -138,6 +138,21 @@ namespace Game.Flow
             DrawPauseButton(x, y + 178f, 3, "Quit game");
             DrawPauseButton(x, y + 218f, 4, "Settings");
             DrawPauseButton(x, y + 258f, 5, Game.Combat.GameFeel.ShakeEnabled ? "Shake: On" : "Shake: Off");
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            DrawPauseButton(x, y + 298f, 6, "Spawn Noa (debug)");
+#endif
+        }
+
+        static int PauseButtonCount
+        {
+            get
+            {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                return 7;
+#else
+                return 6;
+#endif
+            }
         }
 
         void DrawPauseButton(float x, float y, int index, string label)
@@ -165,6 +180,17 @@ namespace Game.Flow
                 case 5:
                     Game.Combat.GameFeel.ShakeEnabled = !Game.Combat.GameFeel.ShakeEnabled;
                     break;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                case 6:
+                    var run = RunState.Instance;
+                    if (run != null && run.ChosenId != "G4")
+                    {
+                        Game.Greybox.Sector2FoundryBootstrap.DebugForceNoa = true;
+                        Resume();
+                        GameFlow.Load(GameFlow.Sector2Scene);
+                    }
+                    break;
+#endif
             }
         }
 

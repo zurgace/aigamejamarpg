@@ -1,9 +1,16 @@
-# [TITLE] — Game Design Document v0.6.2 (revised draft)
+# [TITLE] — Game Design Document v0.6.3 (revised draft)
 
 > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
+
+## Changelog v0.6.3 (Jan 1, 2027)
+
+- **Iris boss spec:** added `boss-sector2-iris.md` for the default slot 2 boss, with two phases, no Titan phase, boomerang rings, wall-kick rebounds, platform perches and Cobalt Cartwheel kicks. Updated the short Iris summaries to match (§8.2, §15).
+- **Schedule check:** added `schedule-check.md`, breaking down 21 person-days against the Jan 28 deadline and proposing cuts to **18 person-days** (§7.3, §15).
+- **Unity acrobatics grant:** added an explicit instruction from the check of run #28, commit `18f59f5`, to grant acrobatics through the Sector 2 gear-tear in MVP and gate Sector 2 and Sector 3 on it (§13.1).
+- The v0.6.2 proposals remain **PROPOSED**: removal of the extra MVP squads, and MVP slot 2 health of **2 × 280 HP**.
 
 ## Changelog v0.6.2 (Jan 1, 2027)
 
@@ -1054,6 +1061,8 @@ These are the previous estimates; stolen abilities, level-ups and the acrobatics
 
 Target asset count: **1 shared humanoid rig, 3 archetype Animator Controllers, 8 girl prefabs, 8 weapons, 1 giant-growth module, 1 final boss**. Iris reuses the Conductor controller as a base for her own clips. MVP builds 3 archetype controllers (Duelist, Brawler and Conductor); Iris uses her own clips on the Conductor base.
 
+**Schedule check (v0.6.3, PROPOSED):** see [`schedule-check.md`](schedule-check.md). It proposes saving 3 person-days, from 21 to **18**, by reusing Lian's rig and animations, simplifying the Rhea/Noa substitute fights, deferring Vela's turrets and using one portrait per girl in MVP. The submission deadline is **Jan 28, 2027, 11:59 PM Central** (**Jan 29, 12:59 AM ET**).
+
 ### 7.4 Kidnapping, final fight and ending
 
 - **Kidnapping:** timing, cameras and the drone's downward exit are in §6.2.1. One Timeline sequence with binding slots for the chosen girl, the active sector bosses and the operators. At runtime, read the saved lineup and bind each slot from `GirlData`. The assigned bosses speak their kidnapping lines in sector order, followed by a title card naming that sector. The operators activate the capture drone.
@@ -1139,7 +1148,7 @@ General boss rules:
 ### 8.2 Sector 2 — Iris, with Rhea and Noa as replacements (Foundry Stacks)
 
 - **Girls (v0.6.1):** **Iris** is the default Sector 2 boss. If Iris is picked, **Rhea** replaces her; **Noa** is the next reserve. Rhea keeps her hydraulic pile-driver gauntlets and Noa her twin revolvers (§7.2). Iris does not grow into a Titan.
-- **Iris fight (v0.6.1, PROPOSED):** use Iris's locked kit from §6.4 in both phases. Phase 1: boomerang rings and the red thruster dive kick. Phase 2: add ring traps and a white capoeira-inspired spinning kick launched from a perimeter wall. She lands within melee reach after each aerial attack, giving the player an opening. Use the Sector 2 health and posture below.
+- **Iris fight (v0.6.3, PROPOSED):** full spec in [`boss-sector2-iris.md`](boss-sector2-iris.md). Phase 1: white boomerang rings, partly thrown from platform perches, the grounded Cobalt Cartwheel kick string, the red thruster dive kick and the white wall-kick rebound. Phase 2: add a second boomerang and the red ring trap. Parrying a ring sends it back to Iris. Every aerial move ends in a grounded recovery, and a posture break knocks her down. She is beatable with the grounded starter kit without the level 5 air attacks. **No Titan phase.** Use the Sector 2 health and posture below.
 - **Rhea and Noa fighting style:** original heavy powerhouse. Both strike with two heavy fist weapons; the glowing core, steam and shockwaves take the girl's color, while telegraphs stay white or red. Rhea remains the industrial forge-brawler. **Design guardrail:** no suits, political imagery or borrowed catchphrases; both girls are original women whose silhouettes are built around their fist weapons.
 - **Health:** 2 segments × 360 HP in Target; **PROPOSED MVP: 2 segments × 280 HP** (GDD §11). **Posture:** 120.
 - **Teaches:** with Iris, parrying returning projectiles and dodging dive attacks; with Rhea or Noa, guarding against or dodging heavy hits and punishing long recoveries. Show wall-run markings in the arena before the player receives that power.
@@ -1173,7 +1182,7 @@ General boss rules:
   - **Fixed seconds:** first intro **6.00 s** (nameplate 3.00 s), retry **3.00 s**, non-final deathblow plus transition **3.00 s**. These no longer depend on 160 BPM bars.
 - **Arena:** **28 m** circular floor (radius 14 m). Entry at 180° and exit at 0° **(proposed)**; ceiling at least 12 m or open. The only environmental hazard is the Phase 2 steam vents in §8.6.
 - **Foundry changes for Iris (v0.6.1, PROPOSED):** keep the central **16 m** flat and open. Add four marked perimeter wall panels, each **8 m long and 6 m high**, outside the main floor, and two **4 × 4 m** side platforms **1 m** high with ramps. Iris uses the walls for leaps; the player can watch the marked walls but cannot use wall run or wall jump until defeating her. Keep entry, exit and steam vents clear. The same arena works for Rhea and Noa. After the fight, unlock the perimeter walls for practice before leaving.
-- **Route (v0.6.2, PROPOSED):** `sector2-greybox-spec.md` defines a **260 m** Target corridor and a **230 m** MVP corridor. Target has three squads; MVP has two Striker/Gunner squads. Both require a **12 m** level double-jump gap. After the gear-tear and free printer refinement, both teach wall run, wall jump, cliff dive and self-catch before Sector 3. Iris currently has only the summary here and a short subsection in `boss-sector2-rhea.md`; a dedicated Iris boss spec is the next document (§15).
+- **Route (v0.6.2, PROPOSED):** `sector2-greybox-spec.md` defines a **260 m** Target corridor and a **230 m** MVP corridor. Target has three squads; MVP has two Striker/Gunner squads. Both require a **12 m** level double-jump gap. After the gear-tear and free printer refinement, both teach wall run, wall jump, cliff dive and self-catch before Sector 3. Iris's full fight is in `boss-sector2-iris.md`; `boss-sector2-rhea.md` covers the substitutes.
 
 **Gear drop (v0.6.1):** whoever fills slot 2 grants **wall run, wall jump, cliff dive and self-catch**. Iris also grants **Wheelstep Rhythm**; Rhea or Noa grant their own signature ability instead.
 
@@ -1800,7 +1809,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 - **Story state:** a runtime run-state object saved to JSON holds the `RunLineup` (roster version, picked girl, sector bosses, final operators, forced flag), `claimed_gear`, `totalXp`, `level`, traversal flags, abilities, ability levels and refinement charges. Save scrap only as `totalXp`; there is no separate spendable scrap balance.
 - **Greybox first:** capsule hero, primitive bosses, readable telegraph colors (white = parryable, red = unparryable). Build the vertical slice with one girl, then add a second girl of the same archetype to verify the modular framework before producing all eight.
 
-### 13.1 Unity changes for v0.6.0–v0.6.2 (PROPOSED)
+### 13.1 Unity changes for v0.6.0–v0.6.3 (PROPOSED)
 
 This list is based on the `claude-mode` build as of Jan 1, 2027.
 
@@ -1833,6 +1842,29 @@ This list is based on the `claude-mode` build as of Jan 1, 2027.
 | 24 | **Sector 2 bosses and acrobatics** | Set `BossSlotResolver` active slots to **1, 2, 3** in both builds. Build Iris as the default Sector 2 boss from `Girls/Iris.asset`, Rhea as substitute from `Girls/Rhea.asset`, and Noa for Target or debug override. Create Iris's twin hovering rings and VFX, aerial and wall-launch clips, signature outer gear and gear-tear attachments, and hero Wall run, Wall jump, Cliff dive and self-catch clips. Enable acrobatics in MVP after the slot 2 steal |
 | 25 | **Foundry arena and greybox assets** | Reuse Sector 1 greybox prefabs, Striker and Gunner prefabs, K1 printer prefab and `ambience_foundry_loop.wav`. Add Foundry corridor materials, four **8 × 6 m** wall panels, two **4 × 4 m**, **1 m** platforms with ramps, two steam vents, fall volumes and checkpoints CP0–CP4 plus traversal checkpoints. Bake NavMesh across arena platforms and ramps. Existing concept art is in `concept-art/world/2027-01-01/sector2/` |
 | 26 | **Remove old MVP routes and update intro** | Remove the MVP acrobatics bypass geometry or switching for Sector 3 S3-A and S3-C; both builds use the gated route. Disable the former extra MVP squads. Use the same **26 s** kidnapping Timeline and **3 bosses + 4 operators** in both builds; light Heptarch plinths 1–4 and leave plinth 5 dark in both |
+| 27 | **Required MVP acrobatics grant and gates (v0.6.3)** | Enable the slot 2 acrobatics pack through the Sector 2 boss gear-tear in MVP and Target. Fire `OnAbilityAcquired` for `WallRun`, `WallJump` and `CliffDiveSelfCatch`, gate the Sector 2 exit and Sector 3 routes on them, and remove any MVP bypass. Files and acceptance checks are below |
+
+#### Iris and the acrobatics pack — Unity run #28 (v0.6.3)
+
+Build Iris from `boss-sector2-iris.md`.
+
+Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter kit, boss gating and scrap-as-XP exist, but the MVP never grants the acrobatics pack. `GearTearSequence.Acquire()` already calls `RunState.UnlockAcrobatics()` when the sector is `"sector2"`, but nothing starts that sequence for Sector 2. `Sector1Flow.cs` sends the player directly to `GameFlow.Sector3Scene`, `LineupRoller.cs` excludes Sector 2, and `Assets/_Game/Resources/Boss/BossRoster.asset` has no Sector 2 entry in `activeSectors`.
+
+**Required in both MVP and Target:**
+
+1. **Connect Sector 2.** Create `Assets/_Game/Resources/Boss/Sector2.asset` (`id = sector2`) and add it between Sector 1 and Sector 3 in `BossRoster.asset` `activeSectors`. Replace the seeded draw in `Assets/_Game/Scripts/Flow/LineupRoller.cs` with the fixed slots in §7.2; slot 2 is Iris (**G6**, `Assets/_Game/Resources/Girls/Iris.asset`), then Rhea, then Noa, skipping the picked girl. Add `GameFlow.Sector2Scene = "Sector2_Foundry"` in `Assets/_Game/Scripts/Flow/GameFlow.cs` for `Assets/_Game/Scenes/Sector2_Foundry.unity`, and pass it as `nextScene` from `Assets/_Game/Scripts/Flow/Sector1Flow.cs` instead of `GameFlow.Sector3Scene`.
+2. **Enable the slot 2 acrobatics pack grant through the Sector 2 boss gear-tear.** On the final deathblow of the Sector 2 boss, Iris or her substitute, call `GearTearSequence.Begin("sector2", ...)` in `Assets/_Game/Scripts/Flow/GearTearSequence.cs` with **100 XP/scrap**. At **1.30 s**, `Acquire()` must call `RunState.UnlockAcrobatics()` and set `RunState.AcrobaticsUnlocked` in `Assets/_Game/Scripts/Flow/RunState.cs`. Add `OnAbilityAcquired(abilityId, girlId, slot)` to `Assets/_Game/Scripts/Combat/CombatEvents.cs`; it does not exist at this commit. After `OnBossGearAcquired`, fire, in order:
+   - `OnAbilityAcquired(WallRun, girlId, 2)` — wall run
+   - `OnAbilityAcquired(WallJump, girlId, 2)` — wall jump
+   - `OnAbilityAcquired(CliffDiveSelfCatch, girlId, 2)` — cliff dive and self-catch
+   - then the defeated boss's signature ability: **`WheelstepRhythm`** for Iris, **`FoundryPiston`** for Rhea or **`CatchlineDraw`** for Noa.
+
+   Skipping and `RecoverAndAdvance()` must grant the same abilities exactly once. Keep all three traversal abilities through death and scene loads, include them in any saved run, and clear them when a new run starts. Keep the existing `AcrobaticsUnlocked` checks for wall run and wall jump in `Assets/_Game/Scripts/Player/ThirdPersonPlayerController.cs`, implement cliff dive and self-catch there under the same flag, and grant `WheelstepRhythm` to the ability inventory when Iris is defeated.
+3. **Gate the Sector 2 exit.** In `Sector2_Foundry`, keep the post-boss route and **CP4** exit portal closed until `AcrobaticsUnlocked` is true. Build **G2** (wall run and wall jump) and **G3** (cliff dive and self-catch) from `sector2-greybox-spec.md` §6. CP4 may load `Sector3_Approach` only if the player has acquired all three abilities.
+4. **Gate the Sector 3 routes.** In `Assets/_Game/Scripts/Greybox/Sector3ApproachBootstrap.cs` and `GameFlow.cs`, require all three acrobatics abilities before a normal run can enter **S3-A** cliff dive and **S3-C** wall run and wall jump. S3-B continues to require double jump. Build these routes as specified in `sector3-greybox-spec.md`. If a check fails, keep the player before the gate; never auto-grant the pack to let the route continue.
+5. **Remove any MVP bypass.** Remove the Sector 1 → Sector 3 shortcut, including a previously saved `PendingGearTearScene` that would skip Sector 2, and remove every MVP route or switch that avoids the Sector 2 exit, S3-A or S3-C. Rework the existing lifts **L1** and **L3** in `Sector3ApproachBootstrap.BuildRoute()` where they allow skipping those required traversal gates. Remove `RunState.GrantMvpSector3Bonus()` and its call in `Sector3ApproachBootstrap.Awake()`: the **191 XP** compensation for skipping Sector 2 is replaced by scrap earned in Sector 2. The existing **`R1_Bypass`** and **`R2_Bypass`** decks only go around the energy rings and may remain, provided they cannot skip S3-A or S3-C.
+
+**Acceptance check:** in a fresh MVP run, confirm all three abilities are locked before the Sector 2 gear-tear and unlocked once afterwards; repeat for Iris picked → Rhea and for a skipped or recovered gear-tear. Before the grant, the Sector 2 exit and Sector 3 gated routes must be unavailable. After it, the player must be able to complete G2, G3, S3-A, S3-B and S3-C.
 
 ---
 ## 14. Art direction notes (for Elf and art bots)
@@ -1876,8 +1908,8 @@ This list is based on the `claude-mode` build as of Jan 1, 2027.
 | 14 | Earlier notes in this revision could have been read as changing the final boss | **Correction:** Heptarch Engine remains the final boss | **Closed.** Miyako remains an optional ninth boss in optional stretch Sector 4; adding her and making her pickable remain open (§6.5) |
 | 15 | Existing falls into voids already respawn the hero; ordinary landings had no separate fall damage | Slot 2 adds cliff dive and self-catch | Add fall damage only to new marked hard-landing floors after slot 2. Keep earlier drops and scripted shafts safe |
 | 16 | Boss retries use the existing retry intro after returning to CP2 | Death screen and instant retry from `mapping.md` | Return control at CP2 within 1.5 s, maximum 2.0 s; automatically skip an already viewed retry intro when re-entering the arena |
-| 17 | Iris has only a fight summary in GDD §6.4 and §8.2 and a short subsection in `boss-sector2-rhea.md` §1.2 | Iris is now the default slot 2 boss in MVP | **Open — next doc:** write `boss-sector2-iris.md` before finalizing the Iris fight. Cover move timing and hitboxes, phase patterns, wall and platform use, steam-vent interaction, animations, audio, death and retry, and Unity data. `boss-sector2-rhea.md` is the **slot 2 substitute** spec for Rhea and Noa |
-| 18 | Earlier MVP scope excluded the second sector and was estimated at 18 person-days | MVP now needs Iris, Rhea, acrobatics and Sector 2 | **Open — production check:** the revised boss and main-cast estimate is **21 person-days (PROPOSED)**. Confirm the added schedule and MVP slot 2 health before locking MVP scope |
+| 17 | Iris has only a fight summary in GDD §6.4 and §8.2 and a short subsection in `boss-sector2-rhea.md` §1.2 | Iris is now the default slot 2 boss in MVP | **Closed (v0.6.3):** written as [`boss-sector2-iris.md`](boss-sector2-iris.md), the default slot 2 spec. `boss-sector2-rhea.md` remains the **slot 2 substitute** spec for Rhea and Noa |
+| 18 | Earlier MVP scope excluded the second sector and was estimated at 18 person-days | MVP now needs Iris, Rhea, acrobatics and Sector 2 | **Open — awaiting decision (v0.6.3):** the current boss and main-cast estimate is **21 person-days (PROPOSED)**. [`schedule-check.md`](schedule-check.md) proposes cuts back to **18**. MVP slot 2 health remains **2 × 280 HP (PROPOSED)**, and removal of the extra MVP squads remains **PROPOSED** |
 
 ### For Peter (REX MODE)
 
@@ -1921,3 +1953,4 @@ This list is based on the `claude-mode` build as of Jan 1, 2027.
 Add these entries to `AI_DISCLOSURE.md` when the doc is committed.
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.1 revision: starter moveset, fixed boss lineup, stolen abilities, level progression, traversal gating and game feel | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.2 revision: scrap as XP, MVP shortened Sector 2, corrected run-time framing, and the new Sector 2 greybox spec | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.6.3 revision: Iris boss spec, boss and main-cast schedule check, and Unity acrobatics grant and gating instructions based on a read-only check of commit 18f59f5 | Jan 1, 2027 (America/Detroit) |

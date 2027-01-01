@@ -5,9 +5,9 @@
 > **Engine:** Unity URP. **Source:** GDD v0.5.5, especially §4, §6, §7, §8.2, §8.6 and §13. If this spec and GDD v0.5.5 disagree, the GDD wins.
 > **Values:** Unmarked numbers come from GDD v0.5.5. Values marked **proposed** are new implementation defaults. Whole tables or bullets marked **proposed** contain proposed values except where a value is identified as GDD. Steam-vent values are reused exactly from GDD §8.6, where that section marks them proposed.
 > **Updated for GDD v0.5.9:** §13 defines Rhea's jazz timing. Fixed-second intro and transition timings are in §6.3 and §7.1.
-> **Scope (GDD v0.6.2):** this document is the **slot 2 substitute build spec for Rhea and Noa**. **Iris is the default Sector 2 boss**. Rhea replaces Iris if the player picks Iris; Noa is the next reserve (§1.2). §1.2 retains only a short Iris summary; her dedicated spec, `boss-sector2-iris.md`, is the next document to write (GDD §15).
+> **Scope (GDD v0.6.2):** this document is the **slot 2 substitute build spec for Rhea and Noa**. **Iris is the default Sector 2 boss**. Rhea replaces Iris if the player picks Iris; Noa is the next reserve (§1.2). §1.2 retains only a short Iris summary; her dedicated spec, `boss-sector2-iris.md`, is the default slot 2 spec (GDD §8.2).
 > **Builds:** Sector 2 is in **both MVP and Target**; MVP uses the shortened route in `sector2-greybox-spec.md`. Boss pacing budget: **5.5 min Target / 4.0 min MVP (PROPOSED)**, including learning and retries (GDD §11). Where this document's arena description differs from `sector2-greybox-spec.md` §5, use that greybox layout.
-> **XP/scrap:** scrap is XP (**1 XP/scrap = 1 XP**). `OnScrapIntake` credits the slot 2 boss reward of **100 XP/scrap**. Printer refinements are free.
+> **XP/scrap:** scrap is XP (**1 scrap = 1 XP**). `OnScrapIntake` credits the slot 2 boss reward of **100 XP/scrap**. Printer refinements are free.
 
 ## 1. Modular framework
 

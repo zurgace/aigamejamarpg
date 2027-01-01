@@ -27,6 +27,11 @@ namespace Game.Flow
             }
         }
 
+        public static void SetTargetForTests(bool target)
+        {
+            _target = target;
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
         {

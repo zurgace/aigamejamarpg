@@ -199,7 +199,7 @@ Legend:
 - **L** = chakram Lancer; **LM** = magic Lancer.
 - **G0** = plasma-rifle Gunner using only the existing white Plasma bolt and shove; **L0** = chakram Lancer using only the existing close Lancer moves.
 - **B** = Bulwark; **C** = Captain.
-- **D** = R-7 Dog; **BR** = R-8 Bear; **WS** = R-9 Spider; **K** = R-10 Knight ([fodder-roster-spec.md](fodder-roster-spec.md)).
+- **D** = R-7 Dog; **BR** = R-8 Bear; **WS** = R-9 Spider; **K** = R-10 Knight; **BO** = R-11 Boar; **HK** = R-12 Hawk ([fodder-roster-spec.md](fodder-roster-spec.md)).
 - **/** separates wave 1 and wave 2. **Bold** marks the first appearance of a new threat.
 
 | Squad | MVP | Target | New threat and first-time hint |
@@ -209,16 +209,16 @@ Legend:
 | Sector 1, squad 2 (`S2`) | 1 S / 1 S + 1 G0 | 1 S / 1 S + 1 G0 | Existing red dodge and projectile reflection lessons |
 | Sector 1, squad 3 (`S3`) | 1 L0 + 1 S / 1 L0 (cloaking) + 1 S | 1 L0 + 1 S / 1 L0 (cloaking) | Existing Lancer and cloak lessons |
 | Sector 2, squad 1 | 2 S + **1 G** / 1 S + **1 D** + 1 G | 1 L0 + **1 G** / **1 D** | **Rifle beam:** "Red beam: leave the marked lane." Both: **Dog**, wave 2 |
-| Sector 2, squad 2 | 1 S + **1 BR** + 1 G / **1 SP** + 2 S + 1 G | 1 B / **1 SP** + 1 S | **Sidearm:** "White shots: parry each one. Perfect parries send them back." Target wave 1 keeps the existing Bulwark introduction. MVP: **Bear**, wave 1 |
+| Sector 2, squad 2 | 1 S + **1 BR** + 1 G / **1 SP** + 2 S + 1 G | 1 B / **1 SP** + **1 BO** | **Sidearm:** "White shots: parry each one. Perfect parries send them back." Target wave 1 keeps the existing Bulwark introduction. MVP: **Bear**, wave 1; Target: **Boar**, wave 2. |
 | Sector 2, squad 3 | Removed in MVP | 1 S + **1 GT** / **1 BR** + 1 G | **Twin pistols** (Target). Target: **Bear**, wave 2 |
 | Sector 3, squad 1 | **1 SH** + 1 S / 1 SP + **1 WS** + 1 S | 1 B + **1 L** / **1 LM** | MVP: **Heavy Striker.** Target: **Chakram** in wave 1, **magic** in wave 2. MVP: **Spider**, wave 2 |
-| Sector 3, squad 2 | 1 S + 1 G + **1 GT** / 1 SP + 1 S + **1 K** + 1 G | 1 C / **1 SH** + 1 S + 1 D | MVP: **Twin pistols:** "Four white shots: parry each or step out of line." Target wave 1 keeps the existing Captain introduction; **Heavy Striker** enters in wave 2. MVP: **Knight**, wave 2 |
-| Sector 3, squad 3 | 1 SP + 1 D + 1 G / 1 SH + 1 SP + 1 K | 1 B + **1 WS** / **1 K** + 1 GT | Target: **Spider**, wave 1; Target: **Knight**, wave 2; all other threats are known |
-| Sector 4, squad 1 | 1 SP + 1 D + 1 GT / 1 S + 1 SP + 1 WS | 1 WS + 1 LM + 1 G + 1 GT | None |
-| Sector 4, squad 2 | 1 SH + 1 G / 1 SP + 1 K + 1 GT | 1 B + 1 SH + 1 BR + 1 G | None |
-| Sector 4, squad 3 | 1 SP + 1 BR + 1 G / 1 SH + 1 SP + 1 S + 1 WS | 1 C + 1 SH + 1 K + 1 GT | None |
-| Final approach, squad 1 | 1 SH + 1 SP + 1 BR + 1 G + 1 GT / 1 S | 1 SH + 1 SP + 1 D + 1 WS + 1 GT | None |
-| Final approach, squad 2 | 1 SP + 1 SH + 1 WS + 1 GT + 1 G / 1 D | 1 SH + 1 K + 1 B + 1 GT + 1 G | None |
+| Sector 3, squad 2 | 1 S + 1 G + **1 GT** / 1 SP + 1 S + **1 K** + 1 G | 1 C / **1 SH** + **1 HK** + 1 D | MVP: **Twin pistols:** "Four white shots: parry each or step out of line." Target wave 1 keeps the existing Captain introduction; **Heavy Striker** enters in wave 2. MVP: **Knight**, wave 2; Target: **Hawk**, wave 2. |
+| Sector 3, squad 3 | **1 BO** + 1 D + 1 G / 1 SH + **1 HK** + 1 K | 1 B + **1 WS** / **1 K** + 1 GT | Target: **Spider**, wave 1; Target: **Knight**, wave 2; all of its earlier threats are known; MVP: **Boar**, wave 1; **Hawk**, wave 2. |
+| Sector 4, squad 1 | 1 SP + 1 D + 1 GT / 1 HK + 1 SP + 1 WS | 1 WS + 1 LM + 1 G + 1 GT | None |
+| Sector 4, squad 2 | 1 SH + 1 G / 1 SP + 1 K + 1 GT | 1 B + 1 BO + 1 BR + 1 G | None |
+| Sector 4, squad 3 | 1 SP + 1 BR + 1 G / 1 SH + 1 SP + 1 BO + 1 WS | 1 C + 1 SH + 1 HK + 1 GT | None |
+| Final approach, squad 1 | 1 SH + 1 SP + 1 BR + 1 G + 1 GT / 1 BO | 1 SH + 1 HK + 1 D + 1 WS + 1 GT | None |
+| Final approach, squad 2 | 1 HK + 1 SH + 1 WS + 1 GT + 1 G / 1 D | 1 BO + 1 K + 1 B + 1 GT + 1 G | None |
 
 Target Sector 4 and final-approach rows list totals because their source docs do not split those squads into waves. Every weapon type is introduced **by the end of Sector 3**, because picking Miyako skips Sector 4.
 
@@ -353,6 +353,23 @@ The Dog, Bear, Spider and Knight are separate robot types, not weapon loadouts. 
 
 The time estimates above include the arsenal and sector-structure changes and subtract the estimated savings from optional fodder deathblows; see [fodder-roster-spec.md](fodder-roster-spec.md) §6.5. Added run time is fine (**DECIDED (coordinator), open to change if Peter objects**). First-time hints are in [fodder-roster-spec.md](fodder-roster-spec.md) §6.3.
 
+### v0.7.6 addendum — Boar and Hawk (PROPOSED)
+
+R-11 Boar and R-12 Hawk are separate robot types, like the Dog, Bear, Spider and Knight, not weapon loadouts. The Boar (**BO**, 45 HP / 45 posture / 8 scrap) makes a **white** outbound pass and a **white** return pass, with a **red** Vent stamp. The Hawk (**HK**, 30 HP / 30 posture / 8 scrap) makes a **white** Talon dive and **white** Wing swipe, and a **red** Crashing stoop. Full rules: [fodder-roster-spec.md](fodder-roster-spec.md) §12.
+
+The compositions in §6 now include six swaps in MVP and six in Target. Both robots appear in MVP in **`S3-S3`**. Every swap keeps 8 scrap, and no clear bonus changes: XP/scrap remains **1,129 / 842**. Both die at 0 HP with no direct mana; an optional deathblow during a 3.0 s break gives **+15 mana**.
+
+Static estimates, not timed runs. Start from the unrounded v0.7.5 totals and use the same rates: **6.0 s skilled / 9.6 s first-timer per 40 HP** and **2 / 5 s** of learning per new threat. Add **1 / 2 s per Hawk** for waiting until it can be hit. The Boar adds no extra time beyond its HP. Robot counts are unchanged, so the v0.7.5 optional-deathblow saving is unchanged.
+
+| Build and route | Net HP | Time change, skilled / first-timer | v0.7.5, min | **v0.7.6, min** |
+|---|---:|---:|---:|---:|
+| MVP, Miyako fought | −15 | +4.8 / +12.4 s | 37.4 / 60.7 | **37.5 / 60.9** |
+| MVP, Miyako picked | −10 | +4.5 / +11.6 s | 31.2 / 51.0 | **31.3 / 51.2** |
+| Target, Miyako fought | −65 | −2.8 / +0.4 s | 37.5 / 60.7 | **37.4 / 60.7** |
+| Target, Miyako picked | −30 | +1.5 / +6.8 s | 31.3 / 51.0 | **31.3 / 51.1** |
+
+Check, MVP fought: −15 HP × 6.0 / 40 + 4 s learning + 3 s for Hawks = **+4.8 s** skilled; −15 × 9.6 / 40 + 10 + 6 = **+12.4 s** first-timer. Target saves more time because several swaps replace Heavy Strikers or a Knight. All picked-Miyako runs remain above our own 30-minute floor. First-timer runs with Miyako fought remain slightly above our own 45–60 minute target. These are our own targets, not jam rules.
+
 ## 10. Unity build order
 
 Add an optional loadout field to `SquadSlot` (`Enemies/SquadDirector.cs:231-239`), defaulting to the base weapon, and clone or load separate variant data rather than editing shared `EnemyData` instances (`SquadDirector.cs:172`). Select MVP or Target through `BuildProfile.Target` (`Flow/BuildProfile.cs:14`). All weapon props are placeholders until Elf approves final art.
@@ -403,3 +420,4 @@ Add an optional loadout field to `SquadSlot` (`Enemies/SquadDirector.cs:231-239`
 - Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: robot arsenal design and documentation. Add to `AI_DISCLOSURE.md` when committed.
 - Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: folded in the Dog, Bear, Spider and Knight fodder roster. Add to `AI_DISCLOSURE.md` when committed.
 - Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: updated fodder deaths and run-time estimates for GDD v0.7.5. Add to `AI_DISCLOSURE.md` when committed.
+- Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: v0.7.6 Boar and Hawk slot swaps and run-time estimates. Add to `AI_DISCLOSURE.md` when committed.

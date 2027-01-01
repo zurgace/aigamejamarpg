@@ -1,6 +1,7 @@
-# Fodder robot roster — Dog, Bear, Spider and Knight — PROPOSED tuning
+# Fodder robot roster — Dog, Bear, Spider, Knight, Boar and Hawk — PROPOSED tuning
 
 > **Status:** Peter requested four new non-human fodder robots for the hallways. **All new tuning, behaviour, squad placements, colours and animation priorities are PROPOSED** unless marked decided. **DECIDED (Peter, 4:48 PM ET, and the coordinator):** every fodder robot dies at 0 HP; its deathblow is an optional bonus. Only bosses are deathblow-only.
+> **v0.7.6 addendum:** R-11 Boar and R-12 Hawk are specified in §12. Their placeholder models are on `claude-mode` at `8fd54a9` under `Assets/_Game/Art/Characters/Placeholders/Fodder/Boar` and `.../Hawk`.
 > **Baseline:** `zurgace/aigamejamarpg`, `claude-mode` at **`f716ecc`**, read only. Death-handling code was rechecked at **`86fc257`**. Code paths are relative to `Assets/_Game/Scripts/`.
 > **Assets:** all four placeholders are already present in `Assets/_Game/Art/Characters/Placeholders/Fodder/`. Each folder's README ends with "Not wired into any scene." The GLB copies contain no animation clips.
 > **Content:** original archetypes, livestream-safe, no gore. The Knight is a fully armoured adult male robot with a closed helmet. Nothing comes from `zurgace/placeholder-mmo`. Elf owns final art.
@@ -14,6 +15,8 @@
 | **R-8 Bear** `r8_bear`, **BR** | Armoured tank. Holds the centre and rewards moving behind it | 60 | 60 | 8 | Approach 2.0 m/s, circle 1.2 m/s, turn 120°/s; prefers 2.0–2.8 m | 28-bone quadruped, Generic; 1.6 m tall |
 | **R-9 Spider** `r9_spider`, **WS** | Ranged harasser on hallway walls and ceilings; drops to the floor between volleys | 35 | 35 | 10 | Floor 4.0 m/s, climb 3.0 m/s, turn 360°/s; floor prefers 1.4–2.0 m | 30-bone octopod, Generic; GLB about 0.65 m tall × 1.19 m × 1.50 m |
 | **R-10 Knight** `r10_knight`, **K** | Shielded duelist. Blocks frontal light attacks, then opens during its own attacks | 50 | 50 | 8 | Approach 3.0 m/s, circle 1.8 m/s, turn 240°/s; prefers 1.8–2.4 m | 67-bone adult male biped, Humanoid; 2.0 m tall |
+| **R-11 Boar** `r11_boar`, **BO** | Momentum charger. Outbound and return white passes | 45 | 45 | 8 | Approach 3.5 m/s, circle 2.0 m/s, turn 200°/s; prefers 3–5 m | 23-bone quadruped, Generic; 1.0 m at the shoulder |
+| **R-12 Hawk** `r12_hawk`, **HK** | Flying diver. Hittable while diving and when landed | 30 | 30 | 8 | Fly 4.5 m/s at 2.6 m; prefers 4–6 m | 33-bone avian, Generic; 1.6 m wingspan |
 
 New type numbers start at R-7 because GDD §9.1 already uses R-1 to R-6. **B** is already the Bulwark in the arsenal tables, so the Bear is **BR**; **S** is the Striker, so the Spider is **WS**. Each robot drops the same scrap as the unit it replaces, except in Target S2-S1; see §6.4.
 
@@ -155,7 +158,7 @@ The following **disabled** option is kept as documentation only. **Do not build 
 
 ## 5. Breaks and deaths
 
-**DECIDED (Peter, 4:48 PM ET, and the coordinator):** every fodder robot dies at **0 HP**. This covers R-1–R-6, including Striker, Gunner, Lancer and all their arsenal variants, and R-7–R-10 Dog, Bear, Spider and Knight. A deathblow on a broken fodder robot is an **optional bonus** that kills it faster and looks flashier. Only **bosses** are deathblow-only: a boss at 0 HP still enters a forced break that never times out. Presentation details and the Bear's range below are **PROPOSED**.
+**DECIDED (Peter, 4:48 PM ET, and the coordinator):** every fodder robot dies at **0 HP**. This covers R-1–R-6, including Striker, Gunner, Lancer and all their arsenal variants, R-7–R-10 Dog, Bear, Spider and Knight, and R-11 Boar and R-12 Hawk (§12). A deathblow on a broken fodder robot is an **optional bonus** that kills it faster and looks flashier. Only **bosses** are deathblow-only: a boss at 0 HP still enters a forced break that never times out. Presentation details and the Bear's range below are **PROPOSED**.
 
 | State | Behaviour |
 |---|---|
@@ -183,6 +186,8 @@ Debris has no blocking collision and fades out **2.0 s** after death. No blood, 
 | **Bear** | 2.8 m | 1.6 m | Collapses forward; back plates hinge open to expose a central latch. Hero cuts the back latch. Back plates separate and slide off; the body settles flat |
 | **Spider** | 2.2 m | 1.2 m | On a wall or ceiling, fall harmlessly within **20f** to a safe floor point below or the nearest safe floor point. No damage on landing. Start the normal 3.0 s break window when it lands; the prompt appears only then. Legs fold inward; hero cuts the dorsal shell latch. The shell splits and the legs fold completely |
 | **Knight** | 2.2 m | 1.2 m | Drops to one knee; shield arm hangs down. Reuse the standard hero deathblow through the chest armour latch. Shield drops flat, chest plate separates, and the Knight shuts down kneeling |
+| **Boar** | 2.2 m | 1.3 m | Front legs buckle; neck latch exposed. See §12.6 |
+| **Hawk** | 2.2 m | 1.1 m | Falls harmlessly to the floor first; 3.0 s break starts on landing. See §12.6 |
 
 - Measure range horizontally to a floor-level anchor under the body centre, with maximum vertical difference 2.0 m. Use the existing 0.12 s approach. Fodder robots do not get the bosses' 6.0 m forced-break range.
 - For the Bear, the hero approaches from the **side or rear** if possible; otherwise use the nearest safe side. The hero stays outside walls and edges.
@@ -193,7 +198,7 @@ Debris has no blocking collision and fades out **2.0 s** after death. No blood, 
 | Kill | XP / scrap | Mana |
 |---|---:|---:|
 | Fodder robot reaches 0 HP | Its normal drop | **0** directly |
-| Bonus deathblow on any fodder robot (R-1–R-10) | Its normal drop; **no extra scrap** | **+15**, as in [resources-spec.md](resources-spec.md) §1.3 |
+| Bonus deathblow on any fodder robot (R-1–R-12) | Its normal drop; **no extra scrap** | **+15**, as in [resources-spec.md](resources-spec.md) §1.3 |
 | Boss segment deathblow | Existing boss rewards | **+15**, unchanged |
 
 **Yes, a fodder deathblow grants +15 mana**, once, at the 0.40 s cut, capped at max mana. Perfect parries still give **+6**. Both fodder kills roll the existing ~25% refill drop once. There is no bonus scrap, so XP/scrap remains **1,129 / 842**. Collect scrap with the existing astral-hand intake; do not use the boss gear-tear. These robots do not drain mana or stamina.
@@ -206,6 +211,8 @@ Keep T0 and all of Sector 1 unchanged, preserving the white, red and Lancer teac
 
 Each substitution keeps the existing squad ID, `slotId`, wave trigger, spawn position and wave sizes in both builds. The squad count and robot count do not change. At most one Bear, one Spider and one Knight appear in any squad.
 ### 6.1 Squad compositions
+
+The table below records the v0.7.4 roster substitutions. Apply the **v0.7.6 Boar and Hawk swaps in §12.7** after these. The current compositions for both builds are in §12.7 and [robot-arsenal-spec.md](robot-arsenal-spec.md) §6.
 
 Apply these substitutions to the current [robot-arsenal-spec.md](robot-arsenal-spec.md) §6 compositions. `/` separates waves. **Bold** in the resulting composition marks an introduction.
 
@@ -230,6 +237,7 @@ Per robot, in both builds unless noted:
 - **Bear:** Sector 2 hallway B (MVP `S2-S2`, introduction; Target `S2-S3`, introduction); Sector 4 (MVP `S4-S3`; Target `S4-S2`); final approach (MVP `FINAL_S1`).
 - **Spider:** Sector 3 (MVP `S3-S1` hallway A, introduction; Target `S3-S3` hallway B, introduction); Sector 4 (MVP `S4-S1` and `S4-S3`; Target `S4-S1`); final approach (MVP `FINAL_S2`; Target `FINAL_S1`).
 - **Knight:** Sector 3 hallway B (MVP `S3-S2`, introduction; Target `S3-S3`, introduction); Sector 4 (MVP `S4-S2`; Target `S4-S3`); final approach (Target `FINAL_S2`).
+- **Boar and Hawk (v0.7.6):** see §12.7. Both are introduced in MVP Sector 3 `S3-S3`; in Target, the Boar enters in `S2-S2` and the Hawk in `S3-S2`.
 
 ### 6.2 MVP slot mapping
 
@@ -287,6 +295,8 @@ Static estimates, not timed runs. All time values are skilled / first-timer. The
 **Added run time: DECIDED (coordinator), open to change if Peter objects.** The added run time of the four new robots is fine. A first-timer who fights Miyako remains slightly above our own 45–60 target; the skilled picked-Miyako run still clears our own 30-minute floor. Our own targets, not jam rules, are **30+ minutes** and **45–60 minutes**. If timed playtests run too long, restore the original robots in MVP `S4-S3` Bear slot and `FINAL_S1` Bear slot, and in Target `S4-S2` Bear slot; these are repeat appearances, so every robot is still introduced before Sector 4.
 
 Check, MVP fought: 71 × 0.5 × 1.02 = 36.2 s skilled; 71 × 0.5 × 1.52 = 54.0 s first-timer. The columns are calculated from unrounded v0.7.4 values.
+
+**v0.7.6:** the above records v0.7.5. Current estimates after adding the Boar and Hawk are in §12.8.
 
 ## 7. Lock-on and camera (PROPOSED)
 
@@ -435,6 +445,8 @@ Use the naming and P0–P4 tiers in [animation-clip-list.md](animation-clip-list
 - **0-HP death:** use the procedural mechanical break-apart in §5.1 for all four robots. No new animation clip is required, so the clip counts above are unchanged. The deathblow clips are used only for the optional bonus deathblow.
 - If a planned source clip is missing when integration starts, use the procedural fallback in the Unity brief.
 
+The v0.7.6 Boar and Hawk clips and rig cleanup are listed separately in §12.10–§12.11.
+
 ## 10. Unity notes
 
 See [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md) for build order, prefab and AI setup, acceptance tests and fallbacks.
@@ -451,7 +463,264 @@ See [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md) for build order
 1. **Proposal for Elf:** dim the Knight's visor and chest core and the Bear's and Dog's eyes to the colours in §8. **DECIDED (coordinator), open to change if Peter objects:** these go to Elf as proposals.
 2. Do the proposed silhouettes and mechanical break-apart pieces work with the final art?
 
+## 12. v0.7.6 addendum — R-11 Boar and R-12 Hawk (PROPOSED)
+
+Peter asked for a couple more mobs. This addendum adds two robots to the same hallway roster, including MVP. All new stats, timings, placements and colours are **PROPOSED**. Code references in this section are from `claude-mode` **`c485b09`**.
+
+**Assets:** the models were **not yet pushed** when this addendum started at **`c485b09`**. At **`8fd54a9`**, `Assets/_Game/Art/Characters/Placeholders/Fodder/Boar` and `.../Fodder/Hawk` each contain a placeholder FBX and README. Both READMEs say the models are not wired into squads yet and describe the same rig issues noted below. This spec uses the turnarounds, the staged FBX/GLB files and the previews. The staged GLBs contain no animation clips.
+
+| Robot / data ID | Role | HP | Posture | Scrap (XP) | Movement | Rig and size |
+|---|---|---:|---:|---:|---|---|
+| **R-11 Boar** `r11_boar`, **BO** | Momentum charger. Makes an outbound pass and a return pass; parrying the first pass cancels the second | 45 | 45 | 8 | Approach 3.5 m/s, circle 2.0 m/s, turn 200°/s; prefers 3–5 m | 23-bone quadruped, Generic; **1.0 m** at the shoulder; gold **#E8C35A** |
+| **R-12 Hawk** `r12_hawk`, **HK** | Flying diver. Fragile and out of reach in high flight; vulnerable while diving and after landing | 30 | 30 | 8 | Fly 4.5 m/s at **2.6 m** body height, turn 360°/s; prefers 4–6 m | 33-bone avian, Generic; **1.6 m** wingspan; cyan-blue **#25AEF5** |
+
+The Boar is a long, heavy graphite machine with a blocky front bumper. The Hawk has segmented metal wings and mechanical talons. Keep both original and mechanical. Neither has additional armour. Both follow §2 flinch, posture recovery and refill rules, with no flinch during their own active movement.
+
+### 12.1 Boar moveset and counters
+
+- At most one Boar per squad.
+- Open with **Pass 1 → Pass 2**, at 3–6 m. The first-ever Boar uses only this white pair for its first two attacks.
+- After that: at 0–2 m prefer **Bumper toss** or, from Sector 3, **Vent stamp**; at 3–7 m prefer Pass. Never use two Pass pairs in a row without another move or a **120f** wait.
+
+| Attack | Token | Telegraph and tell | Startup / Active / Recovery | Response | HP | P | Range and shape | Cooldown |
+|---|---|---|---|---|---:|---:|---|---|
+| **Pass 1** `boar_pass_1` | Normal | **White `#FFFFFF`.** Raises its head and lifts the bumper, then drops the bumper into line. Engine gives two rising pulses; white diamond. A white lane shows **two chevrons**: one forward, one smaller return chevron | 60 / 24 / 0f (1.00 s startup) | Parry to cancel the return pass, or dash sideways | 12 | 18 | Start 3–7 m; lane up to **8 × 1.2 m**; height 0–1.2 m | 240f |
+| **Pass 2** `boar_pass_2` | Same token | **White `#FFFFFF`.** Plants its hind feet and pivots in place; fresh white glint and chime. A separate white lane points back toward the player | 42 / 18 / 84f (0.70 s startup) | Parry again or dash sideways | 10 | 16 | Return lane up to **6 × 1.2 m**; height 0–1.2 m | Shared |
+| **Bumper toss** `boar_toss` | Normal | **White `#FFFFFF`.** Dips its snout; bumper turns white; white diamond | 42 / 6 / 54f (0.70 s startup) | Parry or dash sideways | 9 | 14 | Start 0–2.2 m; 70° arc, radius 2.5 m; no knock-up | 120f |
+| **Vent stamp** `boar_stamp` | Normal + red | **Red `#E0402F`.** Spreads all four feet and raises its back plates; red triangle. Fixed red circle around the Boar | 60 / 8 / 72f (1.00 s startup) | Walk or dash out of the circle | 13 | 20 | Start 0–2.5 m; radius **2.2 m**, height 0–2.0 m | 300f |
+
+- **Pass 1:** the lane follows the player until the final **24f**, then locks and becomes solid. The Boar runs through the locked player position and continues **2.0 m** beyond it, within the 8 m limit. The player's position when the lane locks determines the endpoint.
+- **Pass 2:** starts only if Pass 1 was not parried. The Boar turns during the 42f startup, tracks the player's position, and locks its return lane for the final **18f**. It stops at the locked position or at cover or an edge.
+- Parrying either pass cancels the rest of the move. The Boar slides to a stop within **0.5 m** in soft contact and staggers for **60f** after a perfect parry or **36f** after a normal parry. A posture break takes priority.
+- If a pass hits cover, the Boar stops, cancels any remaining pass and recovers for **90f**. If its path reaches the 1.0 m edge margin, it brakes there safely and may still start Pass 2 if a safe return lane exists.
+- Vent stamp is disabled in Sector 2, where Target introduces the Boar. If fewer than two safe exits remain outside its circle, do not use it.
+- No Boar attack displaces the player or damages other robots.
+
+**Difference from the other charges**
+| Robot | Warning and pose | Path | Answer |
+|---|---|---|---|
+| Dog — Low rush | **Red.** Flattens against the floor | Single narrow, low lane, 6 × 1.0 m, up to 0.6 m high | Jump or dash sideways |
+| Bear — Shoulder charge | **Red.** Lowers its head and scrapes a forefoot | Single broad lane, up to 8 × 1.8 m | Dash sideways; cannot parry |
+| Boar — Pass | **White pair.** Raises its head first, then lowers the bumper; double-chevron lane | Outbound pass through the player's position, pivot, then a separately telegraphed return pass | Parry Pass 1 to cancel Pass 2, or dodge each pass |
+
+**Counter:** stand where you can face it and parry Pass 1. A perfect parry of Pass 1 adds 27 posture; a perfect Pass 2 adds 24. Attack its side or rear during recovery. If Vent stamp shows red, leave the circle and hit the Boar during its recovery. A posture break always interrupts it.
+
+### 12.2 Hawk moveset and counters
+
+- At most **one Hawk per squad**. It fights only in hallway combat volumes.
+- **Cycle:** hover and circle on the far side of the hero, within 70° of the camera's forward direction → one dive → land and remain on the floor during recovery → optional **Wing swipe** → take off over **30f**. Takeoff is harmless.
+- After a dive, the Hawk stands on the floor or on an authored low perch no higher than **0.6 m**. If no low perch is nearby, land on the floor. No high or ceiling perches are needed.
+- The first-ever Hawk attack is **Talon dive**. Use alternating Talon dive and Crashing stoop when available; never use two Crashing stoops in a row.
+- If it has flown for **180f (3.0 s)** without starting an attack, land harmlessly over **30f** on a safe floor point **1.5–2.5 m** from the player and stay for **120f**. **When it is the last living robot in its squad**, it lands harmlessly and stays on the floor for the rest of the fight.
+
+| Attack | Token | Telegraph and tell | Startup / Active / Recovery | Response | HP | P | Range and shape | Cooldown |
+|---|---|---|---|---|---:|---:|---|---|
+| **Talon dive** `hawk_talon` | Normal | **White `#FFFFFF`.** Folds both wings into a narrow V and extends its talons; white diamond and white floor lane. Metallic screech under the white chime | 60 / 12 / 90f (1.00 s startup) | Face it and parry, or dash sideways | 10 | 16 | Start 3–7 m, airborne; lane up to **7 × 1.1 m**; approaching contact at height 0–2.0 m | 180f |
+| **Wing swipe** `hawk_wing` | Normal | **White `#FFFFFF`.** On the floor, opens its right wing; wing edge turns white; white diamond | 36 / 6 / 48f (0.60 s startup) | Parry or dash backward | 7 | 12 | Start 0–2.0 m; 100° arc, radius 2.2 m | 120f |
+| **Crashing stoop** `hawk_stoop` | Normal + red | **Red `#E0402F`.** Spreads both wings wide and holds them still at **3.0 m**; red triangle and fixed red circle at the player's position when the telegraph starts | 72 / 8 / 96f (1.20 s startup) | Walk or dash out of the circle | 14 | 22 | Start 0–8 m, airborne; circle radius **1.5 m**, height 0–2.5 m | 300f |
+
+- **Talon dive:** stay at flight height for the first **42f** while tracking the player. Lock the lane for the final **18f** and descend during those frames. The attack damages the player only during its 12 active frames. The player parries when the Hawk reaches the hero; the floor lane turns from dashed to solid at the lock.
+- After contact or a miss, the Hawk peels away **1.2 m to the side**, staying on the far side of the hero relative to the camera, and lands there. It never flies through the hero or toward the camera. If that side is unsafe, choose the other side.
+- A perfect parry of Talon dive grounds the Hawk for an additional **30f**, giving **120f** of recovery. A normal parry gives the standard **90f**. A posture break replaces recovery with the normal break.
+- **Crashing stoop:** the circle never moves after the first frame. Descend during the final **18f** of startup, and enable damage when it lands. Require at least two safe walkable exits 1 m outside the circle; otherwise use Talon dive or land harmlessly. Do not overlap a Lancer glyph.
+- No grab, carry, knockback or projectile.
+
+**Counter:** wait for the dive and parry Talon dive, then attack while the Hawk is on the floor. A perfect Talon dive parry adds 24 posture; one light attack or any further attack then breaks its 30 posture. Leave the red circle with the free ground dodge. Do not spend time trying to hit it during high flight.
+
+### 12.3 Tokens for both robots
+- Use §2.1 unchanged: at most two attackers, or one where the fight uses one. Every attack here is **melee**, so neither robot takes the ranged token.
+- Vent stamp and Crashing stoop atomically take a normal token and the single red slot. Hold the Boar's one token across both passes, including the gap between them, and through recovery.
+- Across overlapping squads, allow only **one travelling attack** among Boar Pass, Hawk Talon dive, Hawk Crashing stoop, Dog Pounce, Dog Low rush and Bear Shoulder charge. The second robot chooses a stationary attack or waits. This keeps crossing lanes readable.
+- Both opening attacks follow the first-appearance rule. The Hawk must be visible before it receives a token.
+
+### 12.4 Hawk reach, lock-on and camera
+**Katana reach:**
+- **High flight:** hovering, circling, takeoff and the early part of a dive windup. The Hawk cannot be hit by ground or aerial katana attacks, signature moves, area abilities or reflected shots. Disable its hurtbox; incoming damage and posture are ignored.
+- **Descending:** enable its hurtbox during the final **18f** of Talon dive and Crashing stoop startup, when its body descends from 2.6–3.0 m toward the floor. A ground attack can reach it once it is low enough; the final part of the descent is within reach.
+- **Active dive:** the hurtbox stays enabled throughout both dives' active frames.
+- **Landed or perched:** the hurtbox stays enabled while standing on the floor or a low perch, during Wing swipe, and while broken.
+- Enable no other hittable state. Damage is applied normally when the hurtbox is active; hitting does not make the Hawk invulnerable, and reaching 0 HP kills it immediately.
+
+**Lock-on:**
+- The Hawk's LockAnchor is its body centre. It can always be selected manually within 12 m, including in high flight.
+- Automatic acquisition and automatic switching after a kill prefer a hittable robot. Select a high-flying Hawk automatically only if no other live robot is available.
+- Use an **open, dark-outlined grey ring** while the Hawk is out of reach, and the normal lock reticle when it is hittable. Keep the same lock through dive, landing and takeoff.
+- Measure lock release distance on the ground projection, as in §7.
+
+**Camera:**
+- Airborne: distance **4.8–5.4 m**, pivot **1.55 m**, pitch **0–12°**, FOV **66°**. Look at a point between the hero and the Hawk, with the hero's feet and the floor telegraph taking priority.
+- Blend to floor framing over **0.25 s** as the Hawk descends: distance **4.2 m**, pivot **1.30 m**, pitch **20–24°**. Blend back on takeoff over **0.35 s**. Do not follow each wing flap.
+- With several enemies, keep the existing limits of 6.2 m and 78° FOV. Honour `camera-spec.md` §2.4.
+
+**Parry and dodge readability with the close camera:**
+- Start every dive from within **70°** of the camera's forward direction, with the Hawk fully in the safe frame. Otherwise reposition before taking a token.
+- Put the telegraph icon **0.5 m above** the Hawk, with a dark outline and a minimum size readable on screen, at least **40 px at 1080p**. Repeat a smaller matching icon at the hero's side of the floor telegraph, without covering the hero.
+- White dive: a narrow lane with an arrow and a **diamond**. Red stoop: a wide circle with a **triangle**. Outline both shapes in dark grey so they remain distinct on bright floors.
+- When the Hawk passes within 1.5 m of the camera or blocks the hero, fade only its body mesh to 30% opacity. Keep its telegraph icon and floor marker fully visible.
+- No camera shake at the start of a dive, no slow motion and no camera cut during dives. Lock-on turns the hero toward the Hawk for the white parry; without lock-on, the existing parry facing rules apply.
+- The red stoop always gives at least **1.20 s**, enough for the free ground dodge. Jumping does not avoid its 2.5 m height.
+
+### 12.5 Hallway and fall safety
+- Boar and Hawk spawn and fight **only in hallway combat decks**. Never place either in a jump quest, rest room, printer room or post-boss route. The Spider's disabled jump-quest option does not extend to them.
+- Before starting a Hawk dive, validate the entire flight path and its ground projection. The path must stay above continuous walkable floor on the **same hallway combat deck**, at least **1.5 m** from every open edge, and must not cross or end in a jump-quest gap. Boar paths keep the existing **1.0 m** edge margin.
+- Do not start an attack if the player is outside that deck, airborne, wall-running, grabbing a ledge or riding a lift, or if the player is within **1.5 m** of an open edge. The Hawk waits or lands on a safe point farther inside the deck.
+- If the player leaves the deck or enters a traversal move before contact, cancel the attack, remove its telegraph and release tokens. Cancel a Hawk's active movement too and return it harmlessly to a safe deck point.
+- Neither robot knocks back, pulls, grabs or carries the player. Death debris never causes damage.
+- Use existing fall recovery. If either robot is involved in a fall nevertheless, return the player to the **last safe platform with no fall damage**, refill stamina, clear that robot's attacks and grant **1.5 s** of protection from it. Other falls keep their existing rules.
+- Avoiding either robot never requires double jump, air dash or wall run. The free ground dodge or walking is always sufficient.
+
+### 12.6 Breaks and deaths
+The v0.7.5 rules in §5 apply to both robots.
+- **At 0 HP:** each dies immediately, gives its normal **8 XP/scrap**, and gives **0 direct mana**. The Boar's bumper and back plates separate and its legs fold. The Hawk's wing feathers separate into grey metal pieces, and its visual parts fall harmlessly to the safe floor below. No gore.
+- **Posture break:** lasts **3.0 s**. If the Hawk breaks in the air, it falls harmlessly within **20f** to a safe floor point and starts the 3.0 s window on landing.
+- **Optional bonus deathblow:** fresh E / RB, range **2.2 m**, hero stand distance **1.3 m** for the Boar and **1.1 m** for the Hawk. The cut remains at **0.40 s**, total **0.90 s**. It gives the same **8 XP/scrap** and **+15 mana**, once. No extra scrap.
+- Both keep the existing ~25% refill drop.
+### 12.7 Sectors and slot swaps
+Both robots are **proposed for MVP and Target**. In MVP, introduce the Boar in **Sector 3, `S3-S3`, wave 1**, and the Hawk in **wave 2** of the same squad. This is the only MVP squad before Sector 4 whose waves do not already introduce another threat. The player has already learned the Dog, Bear, Spider and Knight, and both new robots appear even if the player picks Miyako.
+
+In Target, every wave before Sector 4 already introduces a threat. Introduce the Boar in **Sector 2, `S2-S2`, wave 2**, after the sidearm Striker's introduction, and the Hawk in **Sector 3, `S3-S2`, wave 2**, after the Heavy Striker's introduction. In these two Target waves only, queue the two introductions: the existing threat makes its exclusive opening attack first; then keep other attackers waiting for **60f** while the new robot makes its own exclusive opening attack. Only one new attack runs at a time.
+
+Repeats:
+- **Boar:** MVP Sector 4 (`S4-S3`) and final approach (`FINAL_S1`); Target Sector 4 (`S4-S2`) and final approach (`FINAL_S2`).
+- **Hawk:** MVP Sector 4 (`S4-S1`) and final approach (`FINAL_S2`); Target Sector 4 (`S4-S3`) and final approach (`FINAL_S1`).
+- Neither appears in T0 or Sector 1.
+
+Apply these swaps **after** the v0.7.5 substitutions. Keep each slot ID, wave, spawn position and wave size.
+
+| Build | Squad | Wave | Existing slot ID | v0.7.5 robot | v0.7.6 robot | Scrap before → after |
+|---|---|---:|---|---|---|---:|
+| MVP | S3-S3 | 1 | `S3_S3_Striker_A` | sidearm Striker (SP) | Boar — introduction | 8 → 8 |
+| MVP | S3-S3 | 2 | `S3_S3_Striker_D` | sidearm Striker (SP) | Hawk — introduction | 8 → 8 |
+| MVP | S4-S1 | 2 | `S4_S1_Striker_C` | plain Striker (S) | Hawk | 8 → 8 |
+| MVP | S4-S3 | 2 | `S4_S3_Striker_E` | plain Striker (S) | Boar | 8 → 8 |
+| MVP | FINAL_S1 | 2 | `FINAL_S1_Striker_D` | plain Striker (S) | Boar | 8 → 8 |
+| MVP | FINAL_S2 | 1 | `FINAL_S2_Striker_A` | sidearm Striker (SP) | Hawk | 8 → 8 |
+| Target | S2-S2 | 2 | `S2_S2_Striker_B` | plain Striker (S) | Boar — introduction | 8 → 8 |
+| Target | S3-S2 | 2 | `S3_S2_Striker_B` | plain Striker (S) | Hawk — introduction | 8 → 8 |
+| Target | S4-S2 | — | `S4_S2_Striker_A` | Heavy Striker (SH) | Boar | 8 → 8 |
+| Target | S4-S3 | — | `S4_S3_Striker_B` | Knight (K) | Hawk | 8 → 8 |
+| Target | FINAL_S1 | — | `FINAL_S1_Striker_B` | sidearm Striker (SP) | Hawk | 8 → 8 |
+| Target | FINAL_S2 | — | `FINAL_S2_Striker_A` | Heavy Striker (SH) | Boar | 8 → 8 |
+
+**Composition, v0.7.5 → v0.7.6**
+| Squad | MVP | Target |
+|---|---|---|
+| S2-S2 | Unchanged | 1 B / **1 SP** + 1 S → 1 B / **1 SP** + **1 BO** |
+| S3-S2 | Unchanged | 1 C / **1 SH** + 1 S + 1 D → 1 C / **1 SH** + **1 HK** + 1 D |
+| S3-S3 | 1 SP + 1 D + 1 G / 1 SH + 1 SP + 1 K → **1 BO** + 1 D + 1 G / 1 SH + **1 HK** + 1 K | Unchanged |
+| S4-S1 | 1 SP + 1 D + 1 GT / 1 S + 1 SP + 1 WS → 1 SP + 1 D + 1 GT / 1 HK + 1 SP + 1 WS | Unchanged |
+| S4-S2 | Unchanged | 1 B + 1 SH + 1 BR + 1 G → 1 B + 1 BO + 1 BR + 1 G |
+| S4-S3 | 1 SP + 1 BR + 1 G / 1 SH + 1 SP + 1 S + 1 WS → 1 SP + 1 BR + 1 G / 1 SH + 1 SP + 1 BO + 1 WS | 1 C + 1 SH + 1 K + 1 GT → 1 C + 1 SH + 1 HK + 1 GT |
+| FINAL_S1 | 1 SH + 1 SP + 1 BR + 1 G + 1 GT / 1 S → 1 SH + 1 SP + 1 BR + 1 G + 1 GT / 1 BO | 1 SH + 1 SP + 1 D + 1 WS + 1 GT → 1 SH + 1 HK + 1 D + 1 WS + 1 GT |
+| FINAL_S2 | 1 SP + 1 SH + 1 WS + 1 GT + 1 G / 1 D → 1 HK + 1 SH + 1 WS + 1 GT + 1 G / 1 D | 1 SH + 1 K + 1 B + 1 GT + 1 G → 1 BO + 1 K + 1 B + 1 GT + 1 G |
+
+MVP slot IDs are verified in `Enemies/SquadTrigger.cs:177-190,266-340` at `c485b09`. Loadouts follow the existing rule that assigns the first slot of the matching archetype within a wave (robot-arsenal-spec.md §6). Target `S2-S2` and `S3-S2` IDs come from the Target wave tables in [sector2-encounters-spec.md](sector2-encounters-spec.md) §3.2 and [sector3-encounters-spec.md](sector3-encounters-spec.md) §3.2. The Target Sector 4 and final-approach IDs are **proposed**, numbering each archetype in listed order; verify them against those slots' actual robots and loadouts when building Target. Use separate MVP and Target mappings.
+
+**Totals:** all 12 swaps replace an 8-scrap robot with an 8-scrap robot. No clear bonus changes. XP/scrap remains **1,129** when Miyako is fought and **842** when she is picked, in both builds. If a Boar or Hawk is disabled, restore the v0.7.5 robot in that slot.
+
+Hints:
+- **Boar:** "Boar: parry its white first pass to stop the return."
+- **Hawk:** "Hawk: parry or dodge its dive, then strike while it is on the floor."
+- Boar lock-on and camera: LockAnchor **0.75 m** above the floor; distance **4.4 m**, pivot **1.35 m**, pitch **16–20°**, FOV **62°**. Put its reticle and telegraph icon 0.3 m above its back.
+
+### 12.8 Run-time impact
+Static estimates, not timed runs. Start from the unrounded v0.7.5 totals and use the same rates: **6.0 s skilled / 9.6 s first-timer per 40 HP** and **2 / 5 s** of learning per new threat. Add **1 / 2 s per Hawk** for waiting until it can be hit. The Boar adds no extra time beyond its HP. Robot counts are unchanged, so the v0.7.5 optional-deathblow saving is unchanged.
+
+| Build and route | Net HP | Time change, skilled / first-timer | v0.7.5, min | **v0.7.6, min** |
+|---|---:|---:|---:|---:|
+| MVP, Miyako fought | −15 | +4.8 / +12.4 s | 37.4 / 60.7 | **37.5 / 60.9** |
+| MVP, Miyako picked | −10 | +4.5 / +11.6 s | 31.2 / 51.0 | **31.3 / 51.2** |
+| Target, Miyako fought | −65 | −2.8 / +0.4 s | 37.5 / 60.7 | **37.4 / 60.7** |
+| Target, Miyako picked | −30 | +1.5 / +6.8 s | 31.3 / 51.0 | **31.3 / 51.1** |
+
+Check, MVP fought: −15 HP × 6.0 / 40 + 4 s learning + 3 s for Hawks = **+4.8 s** skilled; −15 × 9.6 / 40 + 10 + 6 = **+12.4 s** first-timer. Target saves more time because several swaps replace Heavy Strikers or a Knight. All picked-Miyako runs remain above our own 30-minute floor. First-timer runs with Miyako fought remain slightly above our own 45–60 minute target. These are our own targets, not jam rules.
+
+### 12.9 Colours
+**Flag: Hawk #25AEF5.** The nominal colour is only moderately close by CIE76: **ΔE 43.9** from astral cyan **#00F0FF** and **46.5** from mana HUD **#4F7CFF**, both above our proposed minimum of 30. Visually, however, it is a bright, saturated blue between those two hues. The Hawk's back preview shows glowing wing strips; sampled groups around **#68C8F8** are about **ΔE 30.8** from astral cyan, and bloom would bring them closer. This is the strongest reserved-colour conflict in the two new models.
+
+**Proposal for Elf:** make the Hawk's eyes and wing accents matte **slate blue #3F647D**, non-emissive. It is **ΔE 58.4** from astral cyan and **62.9** from mana HUD, and at least **58.4** from every reserved colour. Keep the body graphite **#3A3D42**. This also lets its white and red telegraphs stand out.
+
+**Boar:** #E8C35A is **ΔE 31.9** from stamina HUD **#FF9F1C**, and farther from the other reserved colours. It also repeats the Lancer's and Spider's gold. Optionally change only the Boar's eyes and small trim to non-emissive brass **#A88D52** (**ΔE 48.1** from stamina HUD), keeping its heavier silhouette distinct from the Spider. Both changes are proposals; Elf owns final art.
+
+Audio: the Boar has a low engine growl and heavy hoofbeats; the Hawk has metallic wing beats. Keep both under the standard telegraph sounds.
+
+### 12.10 Rig cleanup
+Clean both rigs **before** authoring or retargeting animation. Neither rig is ready for direct reuse.
+
+**Boar, 23 bones:**
+- Rename mixed names such as `tripo::…` and `bone_6`, `bone_8`–`bone_11` to a consistent left/right front/rear leg scheme, matching the cleaned Bear where possible.
+- `tripo::1_Left_Limb_0–2` is attached to `tripo::Root` at the rear and runs upward instead of down a leg. Keep it as a separate rear-plate or tail control if useful, or transfer its weights and remove it; do not map it to a leg.
+- The legs hang partly from `tripo::Spine_1` (`bone_8` and `bone_11` chains) and partly from `tripo::Root`. Parent each leg to the appropriate spine or pelvis bone without changing its bind pose.
+- Align head and leg joints, check the bumper and back-plate weights, and test both passes and the pivot. The model is 1.00 m high and 1.856 m long.
+
+**Hawk, 33 bones:**
+- Most wing and tail bones have generic names, `bone_2`–`bone_32`. Rename them as left and right wing, tail and leg chains.
+- The extra three-bone chain `bone_30 → bone_31 → bone_32` runs from `tripo::Root` along one wing. Transfer its weights to the main wing chain and remove it, or reparent it under that wing, so the two chains do not tear the feathers apart.
+- The FBX has **32 vertex groups for 33 bones**; confirm that the unweighted bone is the root or another non-deforming bone.
+- Check the parent links of the tail and legs, which currently start under `tripo::Root`, and attach them to the body if needed. Test full wing spread, folded dive, floor landing and folded broken pose. No wing may pass through the body. The model is 1.60 m across the wings.
+
+For both, apply transforms, correct the models' existing **+X** facing to the prefab's forward direction, set the Unity rig to **Generic**, and create a separate avatar. Add LockAnchor, hurtbox and deathblow anchors to the prefab.
+
+### 12.11 Animation clips
+All clips are in place with no root motion. **P0–P4** follow §9. Retargeted clips below are baked after cleaning the rigs and after their source clips exist.
+
+#### Boar
+
+| Clip / Animator state | Type | Source or motion | Tier | Availability |
+|---|---|---|---|---|
+| `robot_boar_idle` | REUSED-WITH-RETARGET | robot_bear_idle; lower the head slightly and slow the breathing | P1 | Bake after rig cleanup and source clip |
+| `robot_boar_run` | REUSED-WITH-RETARGET | robot_dog_run; shorten the stride; use for approach | P1 | Bake after rig cleanup and source clip |
+| `robot_boar_hit` | REUSED-WITH-RETARGET | robot_bear_hit; keep feet planted | P1 | Bake after rig cleanup and source clip |
+| `robot_boar_recoil` | REUSED-WITH-RETARGET | robot_bear_recoil; lift the bumper on recoil | P1 | Bake after rig cleanup and source clip |
+| `robot_boar_break_enter` | REUSED-WITH-RETARGET | robot_bear_break_enter; front legs buckle; keep bumper above floor | P1 | Bake after rig cleanup and source clip |
+| `robot_boar_break_loop` | REUSED-WITH-RETARGET | robot_bear_break_loop; expose the neck latch | P1 | Bake after rig cleanup and source clip |
+| `robot_boar_break_recover` | REUSED-WITH-RETARGET | robot_bear_break_recover; push back onto four feet | P1 | Bake after rig cleanup and source clip |
+| `robot_boar_deathblow` | REUSED-WITH-RETARGET | robot_bear_deathblow; keep the cut at 0.40 s | P1 | Bake after rig cleanup and source clip |
+| `robot_boar_toss` | REUSED-WITH-RETARGET | robot_dog_snap_1; replace the bite with dipping snout and lifting bumper | P2 | Bake after rig cleanup and source clip |
+| `robot_boar_pass_1` | UNIQUE — new | Raise head, lower bumper, run forward, skid | P1 | Modeler authors new clip |
+| `robot_boar_pass_2` | UNIQUE — new | Pivot on hind feet, return run, long skid | P1 | Modeler authors new clip |
+| `robot_boar_stamp` | UNIQUE — new | Spread feet, raise back plates, stamp with all four feet | P2 | Modeler authors new clip |
+
+#### Hawk
+
+| Clip / Animator state | Type | Source or motion | Tier | Availability |
+|---|---|---|---|---|
+| `robot_hawk_hit` | REUSED-WITH-RETARGET | robot_dog_hit; copy only body and head motion; author the wing response on the copied clip | P2 | Bake after rig cleanup and source clip |
+| `robot_hawk_recoil` | REUSED-WITH-RETARGET | robot_dog_recoil; copy body and head recoil; flare the wings | P2 | Bake after rig cleanup and source clip |
+| `robot_hawk_break_loop` | REUSED-WITH-RETARGET | robot_dog_break_loop; copy grounded body pose; fold wings and expose the back latch | P2 | Bake after rig cleanup and source clip |
+| `robot_hawk_deathblow` | REUSED-WITH-RETARGET | robot_dog_deathblow; adapt grounded body pose; keep the cut at 0.40 s and separate the wings | P1 | Bake after rig cleanup and source clip |
+| `robot_hawk_hover` | UNIQUE — new | Airborne flapping hover loop | P1 | Modeler authors new clip |
+| `robot_hawk_fly` | UNIQUE — new | Directional flight loop | P1 | Modeler authors new clip |
+| `robot_hawk_takeoff` | UNIQUE — new | Spring from floor into flight, 30f | P1 | Modeler authors new clip |
+| `robot_hawk_perched` | UNIQUE — new | Standing idle on floor or low perch | P1 | Modeler authors new clip |
+| `robot_hawk_talon` | UNIQUE — new | Fold wings, dive, peel aside, land | P1 | Modeler authors new clip |
+| `robot_hawk_wing_swipe` | UNIQUE — new | Open and swing right wing on the floor | P1 | Modeler authors new clip |
+| `robot_hawk_stoop` | UNIQUE — new | Spread wings and hold, descend, land hard | P1 | Modeler authors new clip |
+| `robot_hawk_break_enter` | UNIQUE — new | Drop from flight or collapse on floor | P1 | Modeler authors new clip |
+| `robot_hawk_break_recover` | UNIQUE — new | Rise from broken pose to standing | P2 | Modeler authors new clip |
+
+#### Hero
+
+| Clip / Animator state | Type | Source or motion | Tier | Availability |
+|---|---|---|---|---|
+| `hero_deathblow_low` | SHARED — reuse | Reuse the existing low hero deathblow for both Boar and Hawk without changes | P1 | Existing clip from §9 |
+
+| Character | Shared reuse | Reused with adaptation | New |
+|---|---|---|---|
+| Boar | 0 | 9 | 3 |
+| Hawk | 0 | 4 | 9 |
+| Hero additions | 1 | 0 | 0 |
+| **v0.7.6 total** | **1** | **13** | **12** |
+
+These clips are additional to §9. Procedural break-apart handles 0-HP death without another clip. Until clips exist, use procedural transforms on the whole model or on primitive fallbacks.
+
+### 12.12 Open questions
+1. **Peter:** are both robots required in MVP, as proposed here, or should the Hawk be Target-only?
+2. **Peter:** is introducing both MVP robots in the two waves of `S3-S3` acceptable? The alternative is to introduce one earlier in a wave that already introduces another threat, using the sequential Target introduction rule.
+3. **Elf:** approve or adjust the proposed Hawk accent **#3F647D** and optional Boar accent **#A88D52**.
+
 ## AI tools used
 
 - Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: fodder roster design, balance calculations and documentation. Add to `AI_DISCLOSURE.md` when these documents are committed. The placeholder models are already disclosed in the repository's `AI_DISCLOSURE.md` at `f716ecc`.
 - Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: updated fodder deaths to 0 HP, optional deathblows, coordinator decisions and run-time estimates for GDD v0.7.5. Add to `AI_DISCLOSURE.md` when committed.
+- Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: v0.7.6 Boar and Hawk roster addendum. Add to `AI_DISCLOSURE.md` when committed.

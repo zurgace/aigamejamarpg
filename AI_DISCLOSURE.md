@@ -4423,3 +4423,8 @@ Staged in `(local)`:
 Previews in `(local)`:
 
 - {boar,hawk}_{front,side,back}.png
+
+## AI disclosure — GDD v0.7.6 Boar and Hawk fodder
+
+- Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: v0.7.6 Boar and Hawk Unity addendum and roster docs copied into `docs/`.
+- Placeholder Boar and Hawk rigs were already disclosed at `8fd54a9`. This change wires those placeholders with procedural motion. No new generative assets.

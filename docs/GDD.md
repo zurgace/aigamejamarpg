@@ -1,9 +1,16 @@
-# [TITLE] — Game Design Document v0.7.5 (revised draft)
+# [TITLE] — Game Design Document v0.7.6 (revised draft)
 
 > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
+
+## Changelog v0.7.6 (Jan 1, 2027)
+
+- **More fodder robots (requested by Peter; tuning PROPOSED):** added R-11 Boar and R-12 Hawk in [fodder-roster-spec.md](fodder-roster-spec.md) §12 and [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md) §7, folded into §4.3, §9.1, §11 and [robot-arsenal-spec.md](robot-arsenal-spec.md). Both are proposed for MVP and Target. They follow the v0.7.5 death rules (§4.3).
+- **Placement:** six slot swaps in each build replace existing fodder robots. XP/scrap remains **1,129 / 842**.
+- **Run time:** revised estimates, skilled / first-timer: MVP **37.5 / 60.9** min with Miyako fought and **31.3 / 51.2** with Miyako picked; Target **37.4 / 60.7** and **31.3 / 51.1** (§11). The previous version is backed up in `backup-v075/GDD.md`.
+- AI tools: **Grok Bot**.
 
 ## Changelog v0.7.5 (Jan 1, 2027)
 
@@ -502,7 +509,7 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 - **Prompt and range:** normal deathblows require the player to be within 2.2 m (in Titan Phases 2–3, measured to the gauntlet core; §8.3). For a forced break, pressing Deathblow within 6.0 m dashes the hero to the boss in **0.12 s**, reading `deathblowApproachTime` from [`player-controller-tuning.md`](design/player-controller-tuning.md) §7.4, which owns player movement values; beyond that, an on-screen marker points to her. Only a fresh Deathblow press triggers it.
 - Every deathblow is stylized: a flash, a cut through armor or a core lock, sparks and a shutdown. No gore.
 
-**Robots — DECIDED (Peter, 4:48 PM ET, and the coordinator):** **every fodder robot dies immediately at 0 HP**, including R-1–R-6 Striker, Lancer, Gunner, Bulwark, Drone and Captain, all arsenal variants, and R-7–R-10 Dog, Bear, Spider and Knight. It breaks apart into mechanical plates, grey metal chips and warm-white sparks, with no gore. Fodder robots never enter a forced break.
+**Robots — DECIDED (Peter, 4:48 PM ET, and the coordinator):** **every fodder robot dies immediately at 0 HP**, including R-1–R-6 Striker, Lancer, Gunner, Bulwark, Drone and Captain, all arsenal variants, R-7–R-10 Dog, Bear, Spider and Knight, and R-11 Boar and R-12 Hawk. It breaks apart into mechanical plates, grey metal chips and warm-white sparks, with no gore. Fodder robots never enter a forced break.
 
 A **bonus deathblow** is optional while a fodder robot is in its 3.0 s posture break. The cut remains at **0.40 s** and the whole deathblow at **0.90 s**; it has the existing hit-stop and camera shake plus a larger spark burst. Both kills give the same scrap. A fodder deathblow gives **+15 mana**; death at 0 HP gives no direct mana. There is no bonus scrap ([fodder-roster-spec.md](fodder-roster-spec.md) §5; [resources-spec.md](resources-spec.md) §1.3). **Only bosses are deathblow-only.**
 
@@ -1661,6 +1668,8 @@ Faceless combat-doll robots, clearly adult-proportioned, fully armored plating, 
 | **R-8 Bear** (v0.7.4, PROPOSED) | Armoured tank | 60 | 60 | Frontal armour halves light attacks; white paw swipe and rearing slam; red shoulder charge | 8 |
 | **R-9 Spider** (v0.7.4, PROPOSED) | Wall and ceiling harasser | 35 | 35 | Hallway walls and ceilings; white filament bolt and foreleg stab; red drop. No displacement or stamina drain | 10 |
 | **R-10 Knight** (v0.7.4, PROPOSED) | Shielded duelist | 50 | 50 | Adult male armoured robot; shield blocks frontal light attacks; white two cuts and shield bash; red thrust | 8 |
+| **R-11 Boar** (v0.7.6, PROPOSED) | Momentum charger | 45 | 45 | White two-pass charge and bumper toss; red vent stamp from Sector 3 | 8 |
+| **R-12 Hawk** (v0.7.6, PROPOSED) | Flying diver | 30 | 30 | White talon dive and wing swipe; red crashing stoop. Hittable only while diving or landed; hallways only | 8 |
 
 #### Robot arsenal (v0.7.0, PROPOSED tuning)
 
@@ -1681,6 +1690,8 @@ Requested by Peter on Jan 1, 2027. Full frame data, squad placements, VFX/SFX, a
 #### Fodder robots (v0.7.4, PROPOSED tuning)
 
 Peter requested four new non-human fodder robots. Full movesets, timings, counters, deathblows, camera framing, colours and animation clips: [fodder-roster-spec.md](fodder-roster-spec.md). Build order and tests: [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md). They use the existing attack tokens and white **#FFFFFF** (≥0.33 s) and red **#E0402F** (≥0.80 s) telegraphs. All four are introduced in hallway squads before the end of Sector 3. All four are in MVP (**DECIDED (coordinator), open to change if Peter objects**). The Spider stays in hallways, and the jump-quest Spider is a documented but disabled option (**DECIDED (coordinator), open to change if Peter objects**). All four die at 0 HP like other fodder robots (§4.3). Placeholder models are in `Assets/_Game/Art/Characters/Placeholders/Fodder/`; the Bear and Spider rigs need cleanup before animation. Dimmer accent colours for the Knight's visor and chest core and the Bear's and Dog's eyes go to Elf as proposals, because the current colours are too close to astral cyan #00F0FF (**DECIDED (coordinator), open to change if Peter objects**). Elf owns final art.
+
+**v0.7.6 addendum (PROPOSED):** R-11 Boar and R-12 Hawk add two more hallway robots, proposed for MVP and Target ([fodder-roster-spec.md](fodder-roster-spec.md) §12). In MVP, introduce the Boar in `S3-S3` wave 1 and the Hawk in wave 2. In Target, introduce the Boar in `S2-S2` wave 2 and the Hawk in `S3-S2` wave 2. The Hawk never dives across jump-quest gaps or off hallway edges. Its current cyan-blue **#25AEF5** is visually close to astral cyan and mana HUD blue; matte slate blue **#3F647D** is proposed to Elf. Both placeholder models are in `Assets/_Game/Art/Characters/Placeholders/Fodder/Boar` and `.../Hawk` on `claude-mode` at **`8fd54a9`**, and are not yet wired into squads.
 
 **Robot visor base colors (proposed)**
 
@@ -2050,6 +2061,7 @@ Full spec: [home-base-spec.md](home-base-spec.md). Structure **decided by Peter,
 - Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** All four estimates clear it. The 30+ minute floor and 45–60 minute target are our own. First-timer runs with Miyako fought sit at about 60–61 min, at the top of our target.
 - XP/scrap unchanged: **1,129** fought, **842** picked.
 - **Fodder robots (v0.7.5, PROPOSED estimates):** with the substitutions and savings from making fodder deathblows optional ([fodder-roster-spec.md](fodder-roster-spec.md) §6.5), skilled / first-timer estimates are MVP **37.4 / 60.7** min with Miyako fought and **31.2 / 51.0** with Miyako picked; Target **37.5 / 60.7** and **31.3 / 51.0**. First-timer runs with Miyako fought remain slightly above our own 45–60 target. The added run time is fine (**DECIDED (coordinator), open to change if Peter objects**).
+- **Boar and Hawk (v0.7.6, PROPOSED estimates):** current skilled / first-timer estimates are MVP **37.5 / 60.9** min with Miyako fought and **31.3 / 51.2** with Miyako picked; Target **37.4 / 60.7** and **31.3 / 51.1** ([fodder-roster-spec.md](fodder-roster-spec.md) §12.8). First-timer runs with Miyako fought remain slightly above our own 45–60 target.
 
 **Full flow for MVP and Target:** Title → Pairing Lounge (pick 1 of 9) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway → Sector 2 Foundry Stacks (shortened in MVP) → Sector 3 Crown Spire → final approach → Heptarch Engine → ending. **With stretch Sector 4 (v0.6.9):** Sector 3 Crown Spire → Sector 3 post-boss printer → **Sector 4 Lantern Ward** → drop shaft to the Bottom → final approach. Sector 4 is skipped when Miyako is picked. Segments 1, 2 and 2a are the **intro segment, 7 min** in total (§6.2.1).
 
@@ -2474,6 +2486,10 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 6. Reversed Tide: cooldown 2.0 s, mana 15; level-7 reduction removed.
 7. Printers refill HP too, along with mana and stamina.
 
+**v0.7.6 Boar and Hawk questions — open:**
+1. Are both R-11 Boar and R-12 Hawk required in MVP, as proposed, or should the Hawk be Target-only?
+2. Is introducing both MVP robots in the two waves of `S3-S3` acceptable?
+
 **v0.7.4 fodder questions — closed in v0.7.5:**
 1. **Closed:** every fodder robot dies at 0 HP; fodder deathblows are optional bonuses. Only bosses are deathblow-only (§4.3). **DECIDED (Peter, 4:48 PM ET, and the coordinator).**
 2. **Closed:** the Spider stays hallway-only; the jump-quest Spider remains documented but disabled. **DECIDED (coordinator), open to change if Peter objects.**
@@ -2545,3 +2561,4 @@ Add these entries to `AI_DISCLOSURE.md` when the doc is committed.
 | Grok Bot (Jam Game & Boss Designer) | Hero home base spec and GDD patch: scrap wallet, base link, growth and trophies, printer and resin caster tiers, based on a read-only check of commit 71fb5d9 | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.7.4 fodder robot roster, Unity brief and coordinator decision updates, based on a read-only check of commit f716ecc | Jan 1, 2027 (America/New_York) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.7.5 fodder deaths at 0 HP, optional deathblows, coordinator decisions and revised run times, based on a read-only check of commit 86fc257 | Jan 1, 2027 (America/New_York) |
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.7.6 Boar and Hawk fodder addendum, based on staged art and a read-only check of commit c485b09 | Jan 1, 2027 (America/New_York) |

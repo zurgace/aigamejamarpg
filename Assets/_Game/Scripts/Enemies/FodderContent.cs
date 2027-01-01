@@ -11,7 +11,8 @@ namespace Game.Enemies
     {
         public static bool IsFodder(RobotKind kind)
         {
-            return kind == RobotKind.Dog || kind == RobotKind.Bear || kind == RobotKind.Spider || kind == RobotKind.Knight;
+            return kind == RobotKind.Dog || kind == RobotKind.Bear || kind == RobotKind.Spider || kind == RobotKind.Knight
+                || kind == RobotKind.Boar || kind == RobotKind.Hawk;
         }
 
         public static string ResourcePath(RobotKind kind)
@@ -22,6 +23,8 @@ namespace Game.Enemies
                 RobotKind.Bear => "Enemies/EnemyData_R8_Bear",
                 RobotKind.Spider => "Enemies/EnemyData_R9_Spider",
                 RobotKind.Knight => "Enemies/EnemyData_R10_Knight",
+                RobotKind.Boar => "Enemies/EnemyData_R11_Boar",
+                RobotKind.Hawk => "Enemies/EnemyData_R12_Hawk",
                 _ => null
             };
         }
@@ -34,6 +37,8 @@ namespace Game.Enemies
                 RobotKind.Bear => CreateBear(),
                 RobotKind.Spider => CreateSpider(),
                 RobotKind.Knight => CreateKnight(),
+                RobotKind.Boar => CreateBoar(),
+                RobotKind.Hawk => CreateHawk(),
                 _ => null
             };
         }
@@ -123,6 +128,51 @@ namespace Game.Enemies
                 Move("knight_thrust", "Line thrust", 3f, 5f, 300, true,
                     Hit("knight_thrust", 60, 12, 66, false, 14f, 20f, EnemyHitShape.Line, 5.5f, 0f, 0f, 0f, 2f, 1.1f))
             };
+            data.moves[2].lockBeforeActiveFrames = 18;
+            return data;
+        }
+
+        public static EnemyData CreateBoar()
+        {
+            var data = Base("EnemyData_R11_Boar", "r11_boar", "R-11 Boar", RobotKind.Boar, 45f, 45f, 8);
+            data.approachSpeed = 3.5f;
+            data.circleSpeed = 2f;
+            data.turnSpeed = 200f;
+            data.preferredMinDistance = 3f;
+            data.preferredMaxDistance = 5f;
+            data.moves = new[]
+            {
+                Move("boar_pass", "Charge pass", 3f, 7f, 240, false,
+                    Hit("boar_pass_1", 60, 24, 0, true, 12f, 18f, EnemyHitShape.Line, 8f, 0f, 8f, 0f, 1.2f, 1.2f),
+                    Hit("boar_pass_2", 42, 18, 84, true, 10f, 16f, EnemyHitShape.Line, 6f, 0f, 6f, 0f, 1.2f, 1.2f)),
+                Move("boar_toss", "Bumper toss", 0f, 2.2f, 120, false,
+                    Hit("boar_toss", 42, 6, 54, true, 9f, 14f, EnemyHitShape.Arc, 2.5f, 70f, 0f, 0f, 1.4f)),
+                Move("boar_stamp", "Vent stamp", 0f, 2.5f, 300, true,
+                    Hit("boar_stamp", 60, 8, 72, false, 13f, 20f, EnemyHitShape.Circle, 2.2f, 360f, 0f, 0f, 2f))
+            };
+            data.moves[0].lockBeforeActiveFrames = 24;
+            data.moves[2].lockBeforeActiveFrames = 18;
+            return data;
+        }
+
+        public static EnemyData CreateHawk()
+        {
+            var data = Base("EnemyData_R12_Hawk", "r12_hawk", "R-12 Hawk", RobotKind.Hawk, 30f, 30f, 8);
+            data.approachSpeed = 4.5f;
+            data.circleSpeed = 4.5f;
+            data.turnSpeed = 360f;
+            data.preferredMinDistance = 4f;
+            data.preferredMaxDistance = 6f;
+            data.moves = new[]
+            {
+                Move("hawk_talon", "Talon dive", 3f, 7f, 180, false,
+                    Hit("hawk_talon", 60, 12, 90, true, 10f, 16f, EnemyHitShape.Line, 7f, 0f, 7f, 0f, 2f, 1.1f)),
+                Move("hawk_wing", "Wing swipe", 0f, 2f, 120, false,
+                    Hit("hawk_wing", 36, 6, 48, true, 7f, 12f, EnemyHitShape.Arc, 2.2f, 100f, 0f, 0f, 1.6f)),
+                Move("hawk_stoop", "Crashing stoop", 0f, 8f, 300, true,
+                    Hit("hawk_stoop", 72, 8, 96, false, 14f, 22f, EnemyHitShape.Circle, 1.5f, 360f, 0f, 0f, 2.5f))
+            };
+            data.moves[0].lockBeforeActiveFrames = 18;
             data.moves[2].lockBeforeActiveFrames = 18;
             return data;
         }

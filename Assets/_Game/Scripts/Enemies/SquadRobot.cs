@@ -333,6 +333,8 @@ namespace Game.Enemies
                 return;
 
             bool last = _move.hits == null || _hitIndex >= _move.hits.Length - 1;
+            if (_fodder != null && _fodder.CancelChainOnParry())
+                last = true;
             if (last)
             {
                 State = RobotState.Recovery;
@@ -378,7 +380,8 @@ namespace Game.Enemies
 
         static bool FodderTravel(string moveId)
         {
-            return moveId == "dog_pounce" || moveId == "dog_low_rush" || moveId == "bear_charge" || moveId == "knight_thrust";
+            return moveId == "dog_pounce" || moveId == "dog_low_rush" || moveId == "bear_charge" || moveId == "knight_thrust"
+                || moveId == "boar_pass" || moveId == "hawk_talon" || moveId == "hawk_stoop";
         }
 
         static float FodderTravelDistance(string moveId)
@@ -389,6 +392,9 @@ namespace Game.Enemies
                 "dog_low_rush" => 6f,
                 "bear_charge" => 8f,
                 "knight_thrust" => 5.5f,
+                "boar_pass" => 8f,
+                "hawk_talon" => 7f,
+                "hawk_stoop" => 4f,
                 _ => 0f
             };
         }

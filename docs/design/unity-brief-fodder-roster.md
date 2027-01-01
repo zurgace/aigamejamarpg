@@ -104,7 +104,33 @@ Run at 30, 60 and 120 rendered FPS where timing is involved.
 - If a committed model deforms badly before rig cleanup, disable its skinning deformation by using a primitive assembly. Do not animate the Bear or Spider on their current hierarchies.
 - If the whole new enemy cannot be completed, restore that slot's original enemy. Never remove the slot or change its total scrap.
 
+## 7. v0.7.6 addendum — Boar and Hawk
+
+Build from [fodder-roster-spec.md](fodder-roster-spec.md) §12. Checked against `claude-mode` **`c485b09`**, which already contains the R-7–R-10 implementation. The Boar and Hawk placeholder models were subsequently pushed under `Assets/_Game/Art/Characters/Placeholders/Fodder/Boar` and `.../Hawk` and are present at **`8fd54a9`**. They are not yet wired into squads.
+
+| Step | Work | Done when | Fallback |
+|---|---|---|---|
+| **A1** | Add both data types and prefabs; clean both rigs before animation | Both spawn with their own stats and scale | Boar: graphite box body 1.86 m long, 1.0 m high, with bumper. Hawk: dark body with two hinged wings, 1.6 m span |
+| **A2** | Boar two-pass chain, Bumper toss and Vent stamp | Parrying Pass 1 cancels Pass 2; both passes stop before cover and edges | Whole-body procedural movement |
+| **A3** | Hawk flight, dives, landing, hurtbox switching and camera | Hawk is unreachable in high flight, reachable during dives and on the floor, and readable in the close camera | Use floor-only Hawk if flight is unavailable; keep the same stats |
+| **A4** | Apply the 12 swaps in roster §12.7 | Both robots appear in MVP and Target before Sector 4 on both routes; XP/scrap **1,129 / 842** | Disable either type to restore the v0.7.5 robots |
+
+1. **Data:** append `Boar = 7` and `Hawk = 8` to `RobotKind` (**`Data/EnemyData.cs:5-14`**). Add cases to `Enemies/FodderContent.cs:12-39`, `Enemies/EnemyContentFactory.cs:27,68` and the model switch in `Enemies/FodderBehaviour.cs:733` onward. Add enable flags and hints to `Enemies/FodderRoster.cs:38-43,80-86`.
+2. **Slots:** add build-specific replacements to `Enemies/FodderRoster.cs:122-169`. That mapping currently does not distinguish MVP and Target. For example, `:131` turns `S3_S2_Striker_B` into a Knight in both builds, while the roster gives Target `S3-S2` a Dog replacement elsewhere in that wave; Target's new Hawk uses `S3_S2_Striker_B`. Check and separate the Target mapping before adding these swaps. When a new type is disabled, return to the slot's **v0.7.5** robot.
+3. **Prefabs:** Boar movement capsule radius **0.45 m**, height **1.0 m**, plus a body hurtbox covering its length; Boar LockAnchor **0.75 m**. Hawk movement collider radius **0.35 m**, non-blocking, and body hurtbox radius **0.45 m**; LockAnchor at body centre. Keep Boar and Hawk on the existing enemy layer.
+4. **Hawk:** gate all damage in `Enemies/FodderBehaviour.cs:68` (`FilterIncoming`) as well as disabling the hurtbox, so area abilities cannot damage it in high flight. Drive flight through `FodderBehaviour`; do not let floor navigation snap it to the ground during flight. Use roster §12.4–§12.5 for camera and edge checks.
+5. **Death:** reuse `Enemies/SquadRobot.cs:285` and `:308` for death at 0 HP, `:360` for deathblows, and `:923-936` for `Shutdown`. `Player/KatanaCombatController.cs:1257-1280` already grants +15 mana only if the deathblow killed the robot. Do not add mana to 0-HP deaths.
+6. **Hallways:** keep `FodderRoster`'s existing jump-quest rejection (**`Enemies/FodderRoster.cs:172-179`**) and also require the hallway combat volume. Neither new robot has a jump-quest option.
+7. **Tests:**
+   - Boar first and second passes are white; Vent stamp and Hawk stoop are red. Verify minimum warning times at 30, 60 and 120 FPS.
+   - The Hawk's high-flight state takes no damage from any attack. It lands after 3.0 s without an attack and stays down when it is the last robot.
+   - Lock onto the Hawk in flight and during a dive, with one enemy and with three or more. On every hallway deck, the hero, floor telegraph and parry or dodge icon remain visible.
+   - Stand near a hallway edge, jump, and enter a jump quest: no Hawk dive starts or crosses a gap. Leave the deck during a telegraph: the attack cancels and tokens are released.
+   - Kill each type at 0 HP on the floor, and kill the Hawk during a dive: mechanical break-apart only, 8 scrap, 0 direct mana. Break each type, wait through most of 3.0 s, and use a deathblow: cut at 0.40 s, 8 scrap and +15 mana once. Let another break expire.
+   - Run both builds and both routes: 1,129 / 842 XP/scrap. Disable each new type and check fallback.
+
 ## AI tools used
 
 - Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: Unity implementation brief. Add to `AI_DISCLOSURE.md` when committed.
 - Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: updated fodder death implementation notes against claude-mode 86fc257 for GDD v0.7.5. Add to `AI_DISCLOSURE.md` when committed.
+- Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: v0.7.6 Boar and Hawk Unity addendum. Add to `AI_DISCLOSURE.md` when committed.

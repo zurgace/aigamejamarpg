@@ -40,6 +40,12 @@ namespace Game.Enemies
         SpiderPerchAnchor _anchor;
         string _lastMove;
         float _visualHeight = 1f;
+        bool _hawkLanded;
+        bool _hawkDiving;
+        bool _hawkVulnerable;
+        int _hawkAirFrames;
+        int _hawkGroundFrames;
+        int _boarOpeners;
 
         public void Bind(SquadRobot robot, float floorY)
         {
@@ -49,6 +55,12 @@ namespace Game.Enemies
             BuildBody();
             if (robot.Data.kind == RobotKind.Spider)
                 EnsureAnchors();
+            if (robot.Data.kind == RobotKind.Hawk)
+            {
+                _hawkLanded = false;
+                transform.position = new Vector3(transform.position.x, FloorY + 2.6f, transform.position.z);
+                SetHurtbox(false);
+            }
         }
 
         public void Tick()
@@ -63,6 +75,8 @@ namespace Game.Enemies
             UpdateMarker();
             if (_robot.Data.kind == RobotKind.Spider)
                 TickSpiderIdle();
+            if (_robot.Data.kind == RobotKind.Hawk)
+                TickHawkState();
         }
 
         public void FilterIncoming(ref float damage, ref float posture, in AttackInfo attack)
@@ -81,6 +95,13 @@ namespace Game.Enemies
                     damage *= 0.5f;
                     posture *= 0.5f;
                 }
+            }
+
+            if (_robot.Data.kind == RobotKind.Hawk && !HawkHittable())
+            {
+                damage = 0f;
+                posture = 0f;
+                return;
             }
 
             if (_robot.Data.kind == RobotKind.Knight && frontal && ShieldRaised())
@@ -122,6 +143,10 @@ namespace Game.Enemies
                 return ChooseDog(distance);
             if (kind == RobotKind.Bear)
                 return ChooseBear(distance);
+            if (kind == RobotKind.Boar)
+                return ChooseBoar(distance);
+            if (kind == RobotKind.Hawk)
+                return ChooseHawk(distance);
             return ChooseKnight(distance);
         }
 
@@ -134,6 +159,11 @@ namespace Game.Enemies
 
             if (_robot.Data.kind == RobotKind.Spider && _perched)
                 return;
+            if (_robot.Data.kind == RobotKind.Hawk && !_hawkLanded)
+            {
+                TickHawkFlight();
+                return;
+            }
 
             Vector3 goal = _robot.Player.position;
             if (_robot.Data.kind == RobotKind.Dog)
@@ -191,6 +221,11 @@ namespace Game.Enemies
 
         public void OnTelegraph(EnemyHitData hit)
         {
+            if (hit != null && (hit.id == "hawk_talon" || hit.id == "hawk_stoop"))
+            {
+                _hawkDiving = true;
+                _hawkVulnerable = false;
+            }
             if (hit != null && hit.id == "spider_drop" && _robot.Player != null)
                 _dropCenter = _robot.Player.position;
             if (hit != null && hit.id == "spider_drop")
@@ -238,10 +273,16 @@ namespace Game.Enemies
             else if (_robot != null && _robot.Data.kind == RobotKind.Dog)
                 _pounceStreak = 0;
             _lastMove = moveId;
-            if (IntroPending)
+            if (moveId == "boar_pass")
+                _boarOpeners++;
+            if (IntroPending && !(_robot != null && _robot.Data.kind == RobotKind.Boar && _boarOpeners < 2))
                 IntroPending = false;
             if (moveId == "spider_stab")
                 _didFloorStab = true;
+            if (moveId == "hawk_talon" || moveId == "hawk_stoop")
+                LandHawk();
+            if (moveId == "boar_pass" || moveId == "hawk_talon" || moveId == "hawk_stoop")
+                _hawkVulnerable = false;
             if (_chargeBlocked && _robot != null && _robot.Data.kind == RobotKind.Bear)
                 _robot.AddRecoveryFrames(30);
             _chargeBlocked = false;
@@ -252,6 +293,14 @@ namespace Game.Enemies
             if (_robot == null || _robot.Data == null)
                 return;
             string moveId = _robot.CurrentMoveId;
+            if (_robot.Data.kind == RobotKind.Boar && (moveId == "boar_pass"))
+                _stagger = result == ParryResult.Perfect ? 60 : 36;
+            if (_robot.Data.kind == RobotKind.Hawk && moveId == "hawk_talon")
+            {
+                LandHawk();
+                if (result == ParryResult.Perfect)
+                    _hawkGroundFrames = 120;
+            }
             if (_robot.Data.kind == RobotKind.Bear && moveId == "bear_slam")
                 _stagger = result == ParryResult.Perfect ? 60 : 36;
             if (_robot.Data.kind == RobotKind.Knight && (moveId == "knight_cuts" || moveId == "knight_bash"))
@@ -417,6 +466,161 @@ namespace Game.Enemies
                 }
             }
             return best;
+        }
+
+        public bool CancelChainOnParry()
+        {
+            return _robot != null && _robot.CurrentHitId == "boar_pass_1";
+        }
+
+        public bool HawkHittable()
+        {
+            return _hawkLanded || _hawkVulnerable;
+        }
+
+        EnemyMoveData ChooseBoar(float distance)
+        {
+            if (IntroPending && _boarOpeners < 2 && Ready("boar_pass") && distance >= 3f && distance <= 6f)
+                return Find("boar_pass");
+            if (distance <= 2.2f && Ready("boar_toss") && _lastMove != "boar_pass")
+                return Find("boar_toss");
+            if (FodderRoster.LowRushAllowed() && distance <= 2.5f && Ready("boar_stamp") && !RedBusy() && HasDropExits())
+                return Find("boar_stamp");
+            if (distance >= 3f && distance <= 7f && Ready("boar_pass") && _lastMove != "boar_pass")
+                return Find("boar_pass");
+            if (distance <= 2.2f && Ready("boar_toss"))
+                return Find("boar_toss");
+            return null;
+        }
+
+        EnemyMoveData ChooseHawk(float distance)
+        {
+            if (_hawkLanded)
+            {
+                if (distance <= 2f && Ready("hawk_wing"))
+                    return Find("hawk_wing");
+                return null;
+            }
+            if (!HawkPathSafe())
+                return null;
+            if (!_robot.HasOpened && Ready("hawk_talon") && distance >= 3f && distance <= 7f)
+                return Find("hawk_talon");
+            if (_lastMove != "hawk_stoop" && Ready("hawk_stoop") && distance <= 8f && !RedBusy() && HasDropExits())
+                return Find("hawk_stoop");
+            if (Ready("hawk_talon") && distance >= 3f && distance <= 7f)
+                return Find("hawk_talon");
+            return null;
+        }
+
+        void TickHawkState()
+        {
+            if (_robot.State == RobotState.Broken || _robot.State == RobotState.Shutdown)
+            {
+                LandHawk();
+                return;
+            }
+
+            bool last = _robot.Director != null && _robot.Director.LivingCount() <= 1;
+            if (!_hawkLanded)
+            {
+                _hawkAirFrames++;
+                if (_hawkDiving && (_robot.State == RobotState.Attack || _robot.State == RobotState.Recovery))
+                    _hawkVulnerable = true;
+                if (last || (!_hawkDiving && _hawkAirFrames >= 180 && _robot.State != RobotState.Telegraph && _robot.State != RobotState.Attack))
+                    LandHawk();
+            }
+            else
+            {
+                _hawkGroundFrames++;
+                bool attacking = _robot.State == RobotState.Telegraph || _robot.State == RobotState.Attack || _robot.State == RobotState.Recovery;
+                if (!last && !attacking && _hawkGroundFrames >= 120)
+                    TakeOffHawk();
+            }
+
+            SetHurtbox(HawkHittable() || _robot.State == RobotState.Broken);
+            if (_hawkLanded)
+                transform.position = new Vector3(transform.position.x, FloorY, transform.position.z);
+        }
+
+        void TickHawkFlight()
+        {
+            if (_robot.Player == null)
+                return;
+            Vector3 goal = _robot.Player.position;
+            Vector3 away = transform.position - goal;
+            away.y = 0f;
+            if (away.sqrMagnitude < 0.01f)
+                away = -_robot.Player.forward;
+            Vector3 hold = goal + away.normalized * 5f;
+            hold.y = FloorY + 2.6f;
+            Vector3 next = Vector3.MoveTowards(transform.position, hold, 4.5f * CombatClock.StepSeconds);
+            if (DeckPointSafe(next))
+                transform.position = next;
+            Face(goal);
+        }
+
+        void LandHawk()
+        {
+            _hawkLanded = true;
+            _hawkDiving = false;
+            _hawkVulnerable = true;
+            _hawkAirFrames = 0;
+            _hawkGroundFrames = 0;
+            Vector3 land = transform.position;
+            land.y = FloorY;
+            if (!DeckPointSafe(land) && _robot.Player != null)
+            {
+                land = _robot.Player.position;
+                land.y = FloorY;
+            }
+            transform.position = land;
+            SetHurtbox(true);
+        }
+
+        void TakeOffHawk()
+        {
+            _hawkLanded = false;
+            _hawkVulnerable = false;
+            _hawkGroundFrames = 0;
+            transform.position = new Vector3(transform.position.x, FloorY + 2.6f, transform.position.z);
+            SetHurtbox(false);
+        }
+
+        bool HawkPathSafe()
+        {
+            if (_robot.Player == null)
+                return false;
+            var motor = _robot.Player.GetComponent<Game.Player.ThirdPersonPlayerController>();
+            if (motor != null && (!motor.IsGrounded || Game.Player.PlayerResources.InJumpQuest))
+                return false;
+            if (!DeckPointSafe(_robot.Player.position) || !DeckPointSafe(transform.position))
+                return false;
+            Vector3 mid = (_robot.Player.position + transform.position) * 0.5f;
+            return DeckPointSafe(mid);
+        }
+
+        bool DeckPointSafe(Vector3 point)
+        {
+            Vector3 origin = new Vector3(point.x, FloorY + 1.2f, point.z);
+            if (!Physics.Raycast(origin, Vector3.down, 2.4f, ~0, QueryTriggerInteraction.Ignore))
+                return false;
+            Vector3[] dirs = { Vector3.forward, Vector3.back, Vector3.left, Vector3.right };
+            foreach (var dir in dirs)
+            {
+                Vector3 probe = origin + dir * 1.5f;
+                if (!Physics.Raycast(probe, Vector3.down, 2.4f, ~0, QueryTriggerInteraction.Ignore))
+                    return false;
+            }
+            return true;
+        }
+
+        void SetHurtbox(bool enabled)
+        {
+            var hurt = transform.Find("Hurtbox");
+            if (hurt == null)
+                return;
+            foreach (var col in hurt.GetComponents<Collider>())
+                col.enabled = enabled;
         }
 
         EnemyMoveData ChooseSpider(float distance)
@@ -649,6 +853,8 @@ namespace Game.Enemies
                 RobotKind.Dog => 0.8f,
                 RobotKind.Bear => 1.6f,
                 RobotKind.Spider => 0.65f,
+                RobotKind.Boar => 1f,
+                RobotKind.Hawk => 0.7f,
                 _ => 2f
             };
 
@@ -693,6 +899,17 @@ namespace Game.Enemies
             {
                 AddCapsule(move, 0.45f, 0.65f);
                 AddBox(hurt, new Vector3(0f, 0.55f, 0f), new Vector3(1.3f, 0.95f, 1.3f));
+            }
+            else if (kind == RobotKind.Boar)
+            {
+                AddCapsule(move, 0.45f, 1f);
+                AddBox(hurt, new Vector3(0f, 0.5f, 0f), new Vector3(0.9f, 1f, 1.86f));
+            }
+            else if (kind == RobotKind.Hawk)
+            {
+                AddCapsule(move, 0.35f, 0.7f);
+                AddCapsule(hurt, 0.45f, 0.9f);
+                SetMovementBlocking(false);
             }
             else
             {
@@ -762,6 +979,17 @@ namespace Game.Enemies
             {
                 Prim(visual, PrimitiveType.Sphere, new Vector3(0f, 0.35f, 0f), new Vector3(0.7f, 0.4f, 0.9f), body);
             }
+            else if (kind == RobotKind.Boar)
+            {
+                Prim(visual, PrimitiveType.Cube, new Vector3(0f, 0.5f, 0f), new Vector3(0.7f, 0.7f, 1.6f), body);
+                Prim(visual, PrimitiveType.Cube, new Vector3(0f, 0.45f, 0.85f), new Vector3(0.8f, 0.35f, 0.25f), new Color(0.91f, 0.765f, 0.353f));
+            }
+            else if (kind == RobotKind.Hawk)
+            {
+                Prim(visual, PrimitiveType.Sphere, new Vector3(0f, 0.4f, 0f), new Vector3(0.45f, 0.35f, 0.7f), body);
+                Prim(visual, PrimitiveType.Cube, new Vector3(0.7f, 0.45f, 0f), new Vector3(1.1f, 0.06f, 0.35f), new Color(0.145f, 0.682f, 0.961f));
+                Prim(visual, PrimitiveType.Cube, new Vector3(-0.7f, 0.45f, 0f), new Vector3(1.1f, 0.06f, 0.35f), new Color(0.145f, 0.682f, 0.961f));
+            }
             else
             {
                 Prim(visual, PrimitiveType.Capsule, new Vector3(0f, 1f, 0f), new Vector3(0.7f, 1f, 0.7f), new Color(0.15f, 0.28f, 0.27f));
@@ -824,6 +1052,8 @@ namespace Game.Enemies
                 RobotKind.Dog => 0.55f,
                 RobotKind.Bear => 1.05f,
                 RobotKind.Spider => 0.45f,
+                RobotKind.Boar => 0.75f,
+                RobotKind.Hawk => 0.45f,
                 _ => 1.4f
             };
         }

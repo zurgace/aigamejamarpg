@@ -25,6 +25,8 @@ namespace Game.Enemies
                 RobotKind.Bear => "Enemies/EnemyData_R8_Bear",
                 RobotKind.Spider => "Enemies/EnemyData_R9_Spider",
                 RobotKind.Knight => "Enemies/EnemyData_R10_Knight",
+                RobotKind.Boar => "Enemies/EnemyData_R11_Boar",
+                RobotKind.Hawk => "Enemies/EnemyData_R12_Hawk",
                 _ => "Enemies/EnemyData_R1_Striker"
             };
             var loaded = Resources.Load<EnemyData>(path);
@@ -66,6 +68,8 @@ namespace Game.Enemies
                 RobotKind.Bear => FodderContent.CreateBear(),
                 RobotKind.Spider => FodderContent.CreateSpider(),
                 RobotKind.Knight => FodderContent.CreateKnight(),
+                RobotKind.Boar => FodderContent.CreateBoar(),
+                RobotKind.Hawk => FodderContent.CreateHawk(),
                 RobotKind.Striker => CreateStriker(),
                 _ => null
             };

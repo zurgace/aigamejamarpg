@@ -15,6 +15,8 @@ namespace Game.Enemies
         public static bool BearEnabled = true;
         public static bool SpiderEnabled = true;
         public static bool KnightEnabled = true;
+        public static bool BoarEnabled = true;
+        public static bool HawkEnabled = true;
         public static bool JumpQuestSpiderEnabled = false;
 
         static readonly HashSet<string> Seen = new HashSet<string>();
@@ -39,6 +41,8 @@ namespace Game.Enemies
                 RobotKind.Bear => BearEnabled,
                 RobotKind.Spider => SpiderEnabled,
                 RobotKind.Knight => KnightEnabled,
+                RobotKind.Boar => BoarEnabled,
+                RobotKind.Hawk => HawkEnabled,
                 _ => true
             };
         }
@@ -59,10 +63,8 @@ namespace Game.Enemies
 
         public static int ClearBonus(string squadId, int current)
         {
-            if (BuildProfile.Target && squadId == "S2_S1" && DogEnabled && !DisabledSlots.Contains(TargetDogSlot()))
-                return 12;
-            if (BuildProfile.Target && squadId == "S2_S1" && (!DogEnabled || DisabledSlots.Contains(TargetDogSlot())))
-                return 10;
+            if (BuildProfile.Target && squadId == "S2_S1" && DogEnabled && !DisabledSlots.Contains("S2_S1_Lancer_B"))
+                return current == 10 ? 12 : current;
             return current;
         }
 
@@ -83,6 +85,8 @@ namespace Game.Enemies
                 RobotKind.Bear => "Armoured front: circle behind it, use Heavy, or parry.",
                 RobotKind.Spider => "Spider on the wall: parry its white bolt. It drops to the floor afterwards.",
                 RobotKind.Knight => "Shield: parry to open its guard, use Heavy, or strike from the side.",
+                RobotKind.Boar => "Boar: parry its white first pass to stop the return.",
+                RobotKind.Hawk => "Hawk: parry or dodge its dive, then strike while it is on the floor.",
                 _ => null
             };
         }
@@ -106,68 +110,96 @@ namespace Game.Enemies
                 slot.originalRecorded = true;
             }
 
-            RobotKind next = Replacement(slot.slotId, slot.originalKind);
-            if (!FodderContent.IsFodder(next))
-                return;
-            if (!Enabled(next) || DisabledSlots.Contains(slot.slotId))
-            {
-                slot.kind = slot.originalKind;
-                return;
-            }
+            RobotKind v075 = BuildProfile.Target
+                ? TargetV075(slot.slotId, slot.originalKind)
+                : MvpV075(slot.slotId, slot.originalKind);
+            if (FodderContent.IsFodder(v075) && (!Enabled(v075) || DisabledSlots.Contains(slot.slotId)))
+                v075 = slot.originalKind;
+
+            RobotKind next = BuildProfile.Target
+                ? TargetV076(slot.slotId, v075)
+                : MvpV076(slot.slotId, v075);
+            if ((next == RobotKind.Boar || next == RobotKind.Hawk) && (!Enabled(next) || DisabledSlots.Contains(slot.slotId)))
+                next = v075;
 
             slot.kind = next;
         }
 
-        static RobotKind Replacement(string slotId, RobotKind original)
+        static RobotKind MvpV075(string slotId, RobotKind original)
         {
-            // Placed MVP slots. Target IDs apply only when that slot exists with the expected original kind.
-            if (original == RobotKind.Striker)
+            return slotId switch
             {
-                return slotId switch
-                {
-                    "S2_S1_Striker_C" => RobotKind.Dog,
-                    "S2_S2_Striker_A" => RobotKind.Bear,
-                    "S3_S2_Striker_B" => RobotKind.Knight,
-                    "S3_S3_Striker_B" => RobotKind.Dog,
-                    "S3_S3_Striker_E" => RobotKind.Knight,
-                    "S4_S1_Striker_B" => RobotKind.Dog,
-                    "S4_S2_Striker_C" => RobotKind.Knight,
-                    "S4_S3_Striker_B" => RobotKind.Bear,
-                    "FINAL_S1_Striker_C" => RobotKind.Bear,
-                    "FINAL_S2_Striker_C" => RobotKind.Dog,
-                    _ => original
-                };
-            }
-
-            if (original == RobotKind.Gunner)
-            {
-                return slotId switch
-                {
-                    "S3_S1_Gunner_A" => RobotKind.Spider,
-                    "S4_S1_Gunner_B" => RobotKind.Spider,
-                    "S4_S3_Gunner_B" => RobotKind.Spider,
-                    "FINAL_S2_Gunner_A" => RobotKind.Spider,
-                    "S2_S3_Gunner_A" => RobotKind.Bear,
-                    _ => original
-                };
-            }
-
-            if (original == RobotKind.Lancer)
-            {
-                return slotId switch
-                {
-                    "S2_S1_Lancer_B" => RobotKind.Dog,
-                    "S4_S1_Lancer_A" => RobotKind.Spider,
-                    "S4_S2_Lancer_A" => RobotKind.Bear,
-                    "FINAL_S1_Lancer_A" => RobotKind.Spider,
-                    _ => original
-                };
-            }
-
-            return original;
+                "S2_S1_Striker_C" => RobotKind.Dog,
+                "S2_S2_Striker_A" => RobotKind.Bear,
+                "S3_S1_Gunner_A" => RobotKind.Spider,
+                "S3_S2_Striker_B" => RobotKind.Knight,
+                "S3_S3_Striker_B" => RobotKind.Dog,
+                "S3_S3_Striker_E" => RobotKind.Knight,
+                "S4_S1_Striker_B" => RobotKind.Dog,
+                "S4_S1_Gunner_B" => RobotKind.Spider,
+                "S4_S2_Striker_C" => RobotKind.Knight,
+                "S4_S3_Striker_B" => RobotKind.Bear,
+                "S4_S3_Gunner_B" => RobotKind.Spider,
+                "FINAL_S1_Striker_C" => RobotKind.Bear,
+                "FINAL_S2_Gunner_A" => RobotKind.Spider,
+                "FINAL_S2_Striker_C" => RobotKind.Dog,
+                _ => original
+            };
         }
 
-        static string TargetDogSlot() => "S2_S1_Lancer_B";
+        static RobotKind TargetV075(string slotId, RobotKind original)
+        {
+            // Target wave lists are not built separately yet. These IDs are the real slots in the current builders.
+            return slotId switch
+            {
+                "S2_S1_Lancer_B" => RobotKind.Dog,
+                "S2_S1_Striker_C" => original == RobotKind.Lancer ? RobotKind.Dog : original,
+                "S2_S3_Gunner_A" => RobotKind.Bear,
+                "S3_S2_Striker_C" => RobotKind.Dog,
+                "S3_S3_Striker_B" => RobotKind.Spider,
+                "S3_S3_Striker_E" => RobotKind.Knight,
+                "S4_S1_Lancer_A" => RobotKind.Spider,
+                "S4_S1_Striker_A" => RobotKind.Spider,
+                "S4_S2_Lancer_A" => RobotKind.Bear,
+                "S4_S2_Striker_B" => RobotKind.Bear,
+                "S4_S3_Striker_B" => RobotKind.Knight,
+                "FINAL_S1_Lancer_A" => RobotKind.Spider,
+                "FINAL_S1_Striker_C" => RobotKind.Dog,
+                "FINAL_S1_Gunner_A" => RobotKind.Spider,
+                "FINAL_S2_Striker_B" => RobotKind.Knight,
+                _ => original
+            };
+        }
+
+        static RobotKind MvpV076(string slotId, RobotKind current)
+        {
+            return slotId switch
+            {
+                "S3_S3_Striker_A" => RobotKind.Boar,
+                "S3_S3_Striker_D" => RobotKind.Hawk,
+                "S4_S1_Striker_C" => RobotKind.Hawk,
+                "S4_S3_Striker_E" => RobotKind.Boar,
+                "FINAL_S1_Striker_D" => RobotKind.Boar,
+                "FINAL_S2_Striker_A" => RobotKind.Hawk,
+                _ => current
+            };
+        }
+
+        static RobotKind TargetV076(string slotId, RobotKind current)
+        {
+            // Coordinator: both introductions are S3-S3 waves 1 and 2.
+            // Brief Target S4 and final IDs exist on the current builders.
+            return slotId switch
+            {
+                "S3_S3_Striker_A" => RobotKind.Boar,
+                "S3_S3_Striker_D" => RobotKind.Hawk,
+                "S4_S2_Striker_A" => RobotKind.Boar,
+                "S4_S3_Striker_B" => RobotKind.Hawk,
+                "FINAL_S1_Striker_B" => RobotKind.Hawk,
+                "FINAL_S2_Striker_A" => RobotKind.Boar,
+                _ => current
+            };
+        }
 
         static bool JumpQuestBlocked(string squadId)
         {

@@ -398,3 +398,59 @@ For AI_DISCLOSURE.md. Asmongold AI Game Jam 2027 entry. Prompts were written fre
 - `raw/` holds the unlabelled generated outputs, including the discarded first lane sheet.
 
 - 2027-01-01: Picks 01 and 02 were replaced with redrawn versions using original vehicle designs, made with the same cloud image tool.
+
+## 2027-01-01: Feminine robot placeholder concepts
+
+Placeholder concepts for three original feminine robot enemies. Six images were generated, two variations per design.
+
+### Tool and settings
+
+- Tool: Grok Bot built-in image generation, GenerateImage
+- Aspect ratio: 9:16
+- Output: JPEG, 720x1280. The original generated files are saved unchanged.
+- Two variations per design used slightly different prompts, recorded below.
+- The tool did not expose or return seed or model-version information.
+- Contact sheet: ImageMagick 7.1.1.43 (not an AI tool), using `make_contact_sheet.sh`. No AI editing was done after generation.
+- No licensed external assets were used.
+
+### Reference images
+
+Both were passed to every generation:
+
+1. `concept-art/placeholders/2027-01-01/robot-standin/robot_pick_seed3101.png` (shared robot design language)
+2. `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png` (line and cel style)
+
+### Picks
+
+- **combat-android**: variation 1, from `attempts/combat-android_v1.jpg`, saved as `concept-art/placeholders/2027-01-01/robot-girls/combat-android_pick_v1.jpg`. Straight front view, clean symmetrical silhouette, and clearly separated fingers. V2 turns slightly away from a straight front view.
+- **assault-robot**: variation 2, from `attempts/assault-robot_v2.jpg`, saved as `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_pick_v2.jpg`. Straight front view, symmetrical armoured silhouette, and clearly readable open hands. V1 is turned slightly toward a three-quarter view and has busier armour.
+- **infiltrator**: variation 2, from `attempts/infiltrator_v2.jpg`, saved as `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_pick_v2.jpg`. Straight front view and distinct mechanical joints that read clearly as a robot, with separated fingers. V1 reads more like a human in a bodysuit.
+
+Contact sheet: `robot-girls_contact_sheet.png`, showing all six attempts with the picks marked.
+
+### Full prompts
+
+#### attempts/combat-android_v1.jpg
+
+An original feminine combat android with a sleek glossy white-and-black shell, an hourglass silhouette and long segmented legs. A smooth faceless white helmet has a black visor with one horizontal glowing cyan line, and small swept-back side fins. Entirely mechanical and fully covered in opaque, form-fitting armour shells with elegant curves. Clearly an adult with mature proportions, about seven heads tall. No human skin and no anatomical detail. Stylized anime character design sharing the panel construction of the first reference robot and the clean thin dark outlines and crisp two-tone cel shading of the second reference. Single character, full body, front view, standing upright and confident, head level, shoulders back, feet slightly apart, both arms relaxed and held a little away from the body. Clean readable silhouette. Both hands open and empty, palms facing the viewer, five clearly separated articulated fingers on each hand. Plain light grey background, character-sheet framing, entire character visible from head to feet with space around her. No weapons, no text, no logos, no symbols.
+
+#### attempts/combat-android_v2.jpg
+
+An original feminine combat android with a sleek glossy white-and-black shell, an hourglass silhouette and long segmented legs. Dark black panels form the torso and curved thighs, white plates form the shoulders, forearms and shins. A smooth faceless helmet has a single vertical glowing cyan line on its black visor and a short swept-back crest. Entirely mechanical and fully covered in opaque, form-fitting armour shells with elegant curves. Clearly an adult with mature proportions, about seven heads tall. No human skin and no anatomical detail. Stylized anime character design sharing the panel construction of the first reference robot and the clean thin dark outlines and crisp two-tone cel shading of the second reference. Single character, full body, front view, standing upright and confident, head level, shoulders back, feet slightly apart, both arms relaxed and held a little away from the body. Clean readable silhouette. Both hands open and empty, palms facing the viewer, five clearly separated articulated fingers on each hand. Plain light grey background, character-sheet framing, entire character visible from head to feet with space around her. No weapons, no text, no logos, no symbols.
+
+#### attempts/assault-robot_v1.jpg
+
+An original feminine heavy assault robot in gunmetal and crimson, with large layered armoured shoulder pauldrons, a narrow waist and broad hips. From the back of her faceless angular helmet, a long mechanical ponytail made of segmented cables arcs out to one side so it is visible in silhouette. Her helmet has a single glowing amber horizontal line. Entirely mechanical and fully covered in opaque, form-fitting armour shells with elegant curves. Clearly an adult with mature proportions, about seven heads tall. No human skin and no anatomical detail. Stylized anime character design sharing the panel construction of the first reference robot and the clean thin dark outlines and crisp two-tone cel shading of the second reference. Single character, full body, front view, standing upright and confident, head level, shoulders back, feet slightly apart, both arms relaxed and held a little away from the body. Clean readable silhouette. Both hands open and empty, palms facing the viewer, five clearly separated articulated fingers on each hand. Plain light grey background, character-sheet framing, entire character visible from head to feet with space around her. No weapons, no text, no logos, no symbols.
+
+#### attempts/assault-robot_v2.jpg
+
+An original feminine heavy assault robot in gunmetal and crimson, with rounded heavy armoured shoulder pauldrons, thick mechanical forearms, a narrow waist and broad hips. A mechanical ponytail of braided segmented cables rises from the back of her masked head and curves down beside her neck. Her face is a closed crimson mask plate with no human features. Entirely mechanical and fully covered in opaque, form-fitting armour shells with elegant curves. Clearly an adult with mature proportions, about seven heads tall. No human skin and no anatomical detail. Stylized anime character design sharing the panel construction of the first reference robot and the clean thin dark outlines and crisp two-tone cel shading of the second reference. Single character, full body, front view, standing upright and confident, head level, shoulders back, feet slightly apart, both arms relaxed and held a little away from the body. Clean readable silhouette. Both hands open and empty, palms facing the viewer, five clearly separated articulated fingers on each hand. Plain light grey background, character-sheet framing, entire character visible from head to feet with space around her. No weapons, no text, no logos, no symbols.
+
+#### attempts/infiltrator_v1.jpg
+
+An original feminine agile infiltrator android in matte black with thin gold trim, slender and curvy. Her head has a smooth matte black mask-like face plate with a gold seam down its centre and no eyes or mouth. She has two sleek backward-swept head fins, slim forearms and digitigrade-inspired but clearly humanoid long legs. Entirely mechanical and fully covered in opaque, form-fitting armour shells with elegant curves. Clearly an adult with mature proportions, about seven heads tall. No human skin and no anatomical detail. Stylized anime character design sharing the panel construction of the first reference robot and the clean thin dark outlines and crisp two-tone cel shading of the second reference. Single character, full body, front view, standing upright and confident, head level, shoulders back, feet slightly apart, both arms relaxed and held a little away from the body. Clean readable silhouette. Both hands open and empty, palms facing the viewer, five clearly separated articulated fingers on each hand. Plain light grey background, character-sheet framing, entire character visible from head to feet with space around her. No weapons, no text, no logos, no symbols.
+
+#### attempts/infiltrator_v2.jpg
+
+An original feminine agile infiltrator android in matte black with gold trim, slender and curvy. Her head is an elegant matte black mask-like face plate framed by gold edges, with no eyes or mouth. She wears a short segmented armoured collar and overlapping tapered hip plates, with long slim legs and compact light feet. Entirely mechanical and fully covered in opaque, form-fitting armour shells with elegant curves. Clearly an adult with mature proportions, about seven heads tall. No human skin and no anatomical detail. Stylized anime character design sharing the panel construction of the first reference robot and the clean thin dark outlines and crisp two-tone cel shading of the second reference. Single character, full body, front view, standing upright and confident, head level, shoulders back, feet slightly apart, both arms relaxed and held a little away from the body. Clean readable silhouette. Both hands open and empty, palms facing the viewer, five clearly separated articulated fingers on each hand. Plain light grey background, character-sheet framing, entire character visible from head to feet with space around her. No weapons, no text, no logos, no symbols.
+

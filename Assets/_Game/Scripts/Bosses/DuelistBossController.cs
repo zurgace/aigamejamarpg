@@ -28,6 +28,8 @@ namespace Game.Bosses
         public bool CanReceiveDeathblow => IsBroken && IsAlive;
         public bool ForcedBreak => _state == BossState.ForcedBroken;
         public TelegraphKind CurrentTelegraph { get; private set; }
+        public float LockOnReleaseDistance = 25f;
+        int _attackId;
         public string CurrentHitId => _move != null && _hitIndex >= 0 && _move.hits != null && _hitIndex < _move.hits.Length
             ? _move.hits[_hitIndex].id
             : null;
@@ -384,7 +386,7 @@ namespace Game.Bosses
             if (_playerVitals != null)
                 _playerVitals.SetInvulnerable(PlayerVitals.InvulnerabilitySource.PhaseTransition, false);
             ResetEncounter();
-            transform.position = new Vector3(0f, 0.9f, 2f);
+            transform.position = new Vector3(0f, 0.9f, 0f);
         }
 
         public void ResetEncounter()
@@ -530,6 +532,15 @@ namespace Game.Bosses
                 _sameMoveCount = 1;
             }
             ShowTelegraph();
+            BeginAttackTell();
+        }
+
+        void BeginAttackTell()
+        {
+            _attackId = CombatEvents.NextAttackId();
+            var hit = _move != null && _move.hits != null && _hitIndex < _move.hits.Length ? _move.hits[_hitIndex] : null;
+            var color = hit != null && !hit.parryable ? TelegraphKind.RedUnparryable : TelegraphKind.WhiteParryable;
+            CombatEvents.RaiseEnemyAttackStarted(gameObject, _attackId, color);
         }
 
         void TickMove(float dt)
@@ -554,6 +565,7 @@ namespace Game.Bosses
                     _state = BossState.Attack;
                     _stateTimer = 0f;
                     _hitPlayerThisSwing = false;
+                    CombatEvents.RaiseEnemyAttackActive(gameObject, _attackId);
                     if (hit.shape == BossHitShape.Charge && player != null)
                     {
                         _chargeDir = player.position - transform.position;
@@ -580,6 +592,7 @@ namespace Game.Bosses
                         _stateTimer = 0f;
                         _state = BossState.Telegraph;
                         ShowTelegraph();
+                        BeginAttackTell();
                     }
                     else
                     {

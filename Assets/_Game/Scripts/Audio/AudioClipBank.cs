@@ -14,13 +14,15 @@ namespace Game.Audio
         public AudioClip[] playerDamage;
         public AudioClip deathblowStandard;
         public AudioClip deathblowFinal;
+        public AudioClip bossShutdown;
         public AudioClip phaseTransitionStinger;
         public AudioClip[] telegraphWhite;
         public AudioClip telegraphWhiteLong;
         public AudioClip[] telegraphRed;
         public AudioClip respawn;
         public AudioClip checkpoint;
-        public AudioClip[] playerBlockedHit;
+        public AudioClip[] playerGuard;
+        public AudioClip[] enemyBlock;
         public AudioClip[] lowSweepScrape;
         public AudioClip playerPostureBreak;
         public AudioClip[] strikerSwing;

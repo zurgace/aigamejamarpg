@@ -32,6 +32,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 625801b0f8814e17a047d44137263132, type: 3}
   deathblowStandard: {fileID: 8300000, guid: c6a83ae8932dc8712b86b65dbee520b4, type: 3}
   deathblowFinal: {fileID: 8300000, guid: 357abc8afdc3bc4c0f21b77108fa0323, type: 3}
+  bossShutdown: {fileID: 8300000, guid: 75ecaa6e3a4140d2a3c7bd4b4f033c3f, type: 3}
   phaseTransitionStinger: {fileID: 8300000, guid: d64ad48f87b44111babb3f9d14081442, type: 3}
   telegraphWhite:
   - {fileID: 8300000, guid: 0ffbdc51ef634fc2a46c6e0d73114508, type: 3}
@@ -42,10 +43,11 @@ MonoBehaviour:
   - {fileID: 8300000, guid: a353a4ba8bde465a9e8b481ff0caf981, type: 3}
   respawn: {fileID: 8300000, guid: 84533f4c1cd44b2786ad0d0c4992feb3, type: 3}
   checkpoint: {fileID: 8300000, guid: fda8e8af2ad1416aa0c330a49d1a6090, type: 3}
-  playerBlockedHit:
+  playerGuard:
   - {fileID: 8300000, guid: c3641208e31a42feb4437ee34d693d79, type: 3}
   - {fileID: 8300000, guid: 82d668de241a43e6949be68624c09679, type: 3}
   - {fileID: 8300000, guid: da8b84089b664aa8bb9aac95adad6e91, type: 3}
+  enemyBlock: []
   lowSweepScrape:
   - {fileID: 8300000, guid: 60e6a755477c4d0a9dae86849ab382ce, type: 3}
   - {fileID: 8300000, guid: 97837aa5ba4a4f7da0299b5b49f86aad, type: 3}

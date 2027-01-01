@@ -21,6 +21,7 @@ namespace Game.Enemies
         public bool IsInvulnerable => _broken || _shutdown || _recoilTimer > 0f;
         public bool CanReceiveDeathblow => _broken && !_shutdown;
         public TelegraphKind CurrentTelegraph { get; private set; }
+        int _attackId;
         public float Hp => _hp;
         public float Posture => _posture;
         public float MaxHp => tuning != null ? tuning.dummyMaxHp : 40f;
@@ -184,6 +185,7 @@ namespace Game.Enemies
                 {
                     _activeTimer = tuning.dummyAttackActive;
                     _hitPlayerThisSwing = false;
+                    CombatEvents.RaiseEnemyAttackActive(gameObject, _attackId);
                 }
                 return;
             }
@@ -205,6 +207,11 @@ namespace Game.Enemies
             _swingTimer -= dt;
             if (_swingTimer <= 0f && _recoilTimer <= 0f)
                 _telegraphTimer = tuning.dummyTelegraphTime;
+                _attackId = CombatEvents.NextAttackId();
+                CombatEvents.RaiseEnemyAttackStarted(
+                    gameObject,
+                    _attackId,
+                    _nextSwingUnparryable ? TelegraphKind.RedUnparryable : TelegraphKind.WhiteParryable);
         }
 
         void TryHitPlayer()

@@ -116,7 +116,7 @@ namespace Game.Player
                 toTarget.y = 0f;
                 if (toTarget.sqrMagnitude > 0.01f)
                     _yaw = Quaternion.LookRotation(toTarget).eulerAngles.y;
-                if (toTarget.magnitude > lockOnRange)
+                if (toTarget.magnitude > CurrentLockOnReleaseDistance())
                     _lockTarget = null;
             }
 
@@ -129,6 +129,17 @@ namespace Game.Player
 
             _pivot.position = followTarget.position + Vector3.up * 1.4f + shake;
             _pivot.rotation = Quaternion.Euler(_pitch, _yaw, 0f);
+        }
+
+        float CurrentLockOnReleaseDistance()
+        {
+            if (_lockTarget != null)
+            {
+                var boss = _lockTarget.GetComponent<Game.Bosses.DuelistBossController>();
+                if (boss != null)
+                    return boss.LockOnReleaseDistance;
+            }
+            return lockOnRange;
         }
 
         void ToggleLockOn()

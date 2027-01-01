@@ -16,6 +16,8 @@ namespace Game.Audio
         AudioSource _source;
         AudioSource _chargeSource;
         AudioSource _cloakLoop;
+        readonly AudioSource[] _pool = new AudioSource[8];
+        int _poolIndex;
         readonly System.Collections.Generic.Dictionary<Transform, TelegraphKind> _telegraphs = new System.Collections.Generic.Dictionary<Transform, TelegraphKind>();
         readonly System.Collections.Generic.Dictionary<Transform, RobotState> _robotStates = new System.Collections.Generic.Dictionary<Transform, RobotState>();
         int _parryIndex;
@@ -40,6 +42,8 @@ namespace Game.Audio
             _source = CreateSource(false);
             _chargeSource = CreateSource(false);
             _cloakLoop = CreateSource(true);
+            for (int i = 0; i < _pool.Length; i++)
+                _pool[i] = CreateSource(false);
         }
 
         AudioSource CreateSource(bool loop)
@@ -55,6 +59,9 @@ namespace Game.Audio
         void OnEnable()
         {
             ParryResolver.OnParryResolved += HandleParry;
+            CombatEvents.OnEnemyAttackStarted += HandleEnemyAttackStarted;
+            CombatEvents.OnEnemyAttackActive += HandleEnemyAttackActive;
+            CombatEvents.OnPlayerAttackResolved += HandlePlayerAttack;
             DeathblowFeedback.OnDeathblowImpact += HandleDeathblowImpact;
             KatanaCombatController.DeathblowStarted += HandleDeathblowStarted;
             ThirdPersonPlayerController.Respawned += HandleRespawned;
@@ -68,6 +75,9 @@ namespace Game.Audio
         void OnDisable()
         {
             ParryResolver.OnParryResolved -= HandleParry;
+            CombatEvents.OnEnemyAttackStarted -= HandleEnemyAttackStarted;
+            CombatEvents.OnEnemyAttackActive -= HandleEnemyAttackActive;
+            CombatEvents.OnPlayerAttackResolved -= HandlePlayerAttack;
             DeathblowFeedback.OnDeathblowImpact -= HandleDeathblowImpact;
             KatanaCombatController.DeathblowStarted -= HandleDeathblowStarted;
             ThirdPersonPlayerController.Respawned -= HandleRespawned;
@@ -75,20 +85,10 @@ namespace Game.Audio
 
         void Update()
         {
-            var boss = FindAnyObjectByType<DuelistBossController>();
-            if (boss != null)
-                WatchTelegraph(boss.transform, boss.CurrentTelegraph, boss.CurrentHitId);
-
-            foreach (var dummy in FindObjectsByType<TestDummyEnemy>())
-                WatchTelegraph(dummy.transform, dummy.CurrentTelegraph, null);
-
             bool anyCloaked = false;
             bool anyGunnerCharging = false;
             foreach (var robot in FindObjectsByType<SquadRobot>())
-            {
-                WatchTelegraph(robot.transform, robot.CurrentTelegraph, robot.CurrentHitId);
                 WatchRobot(robot, ref anyCloaked, ref anyGunnerCharging);
-            }
 
             if (!anyCloaked && _cloakLoop.isPlaying)
                 _cloakLoop.Stop();
@@ -116,7 +116,7 @@ namespace Game.Audio
                     Play(Pick(_bank.normalParry), 0.99f, 0.875f);
                     break;
                 case ContactResult.Guard:
-                    var guard = HasClips(_bank.playerBlockedHit) ? _bank.playerBlockedHit : _bank.guardBlock;
+                    var guard = HasClips(_bank.playerGuard) ? _bank.playerGuard : _bank.guardBlock;
                     Play(Pick(guard), 1f, 0.95f);
                     break;
                 case ContactResult.Hit:
@@ -138,11 +138,66 @@ namespace Game.Audio
             return Pick(_bank.playerDamage);
         }
 
+        void HandlePlayerAttack(PlayerAttackResult result, GameObject target, int attackId)
+        {
+            // Sector 1 has no blocking enemy. EnemyBlock stays empty until a clip exists.
+            if (result == PlayerAttackResult.Blocked && _bank != null)
+                Play(Pick(_bank.enemyBlock), 1f, 1f);
+        }
+
+        void HandleEnemyAttackStarted(GameObject enemy, int attackId, TelegraphKind telegraphColor)
+        {
+            if (_bank == null || enemy == null)
+                return;
+
+            var boss = enemy.GetComponent<DuelistBossController>();
+            var robot = enemy.GetComponent<SquadRobot>();
+            string hitId = boss != null ? boss.CurrentHitId : robot != null ? robot.CurrentHitId : null;
+
+            if (hitId == "sweep")
+                Play(Next(_bank.lowSweepScrape, ref _scrapeIndex), 1f, 0.95f);
+
+            if (robot != null && robot.Data != null && robot.Data.kind == RobotKind.Gunner)
+                PlayCharge(robot.CurrentHitId);
+
+            if (telegraphColor == TelegraphKind.RedUnparryable)
+            {
+                Play(Next(_bank.telegraphRed, ref _redIndex), 1f, 1f);
+                return;
+            }
+
+            bool delayed = hitId == "blade_3" || hitId == "thrust_5" || hitId == "delayed_cut";
+            Play(delayed ? _bank.telegraphWhiteLong : Next(_bank.telegraphWhite, ref _whiteIndex), 1f, 1f);
+        }
+
+        void HandleEnemyAttackActive(GameObject enemy, int attackId)
+        {
+            if (_bank == null || enemy == null)
+                return;
+
+            var robot = enemy.GetComponent<SquadRobot>();
+            if (robot == null || robot.Data == null)
+                return;
+
+            if (robot.Data.kind == RobotKind.Striker)
+            {
+                bool delayed = robot.CurrentMoveId == "delayed_cut";
+                Play(delayed && _bank.strikerSwingDelayed != null ? _bank.strikerSwingDelayed : Next(_bank.strikerSwing, ref _swingIndex), 1f, 0.92f);
+            }
+            else if (robot.Data.kind == RobotKind.Gunner)
+            {
+                Play(Next(_bank.gunnerShot, ref _shotIndex), 1f, 0.95f);
+            }
+        }
+
         void HandleDeathblowImpact(int segment, bool isFinal)
         {
             if (_bank == null)
                 return;
-            Play(isFinal ? _bank.deathblowFinal : _bank.deathblowStandard, 1f, 1f);
+            if (isFinal && _bank.bossShutdown != null)
+                Play(_bank.bossShutdown, 1f, 1f);
+            else
+                Play(isFinal ? _bank.deathblowFinal : _bank.deathblowStandard, 1f, 1f);
         }
 
         void HandleDeathblowStarted(IDeathblowTarget target)
@@ -194,13 +249,7 @@ namespace Game.Audio
                 _robotStates[robot.transform] = robot.State;
                 if (_bank != null && robot.Data != null)
                 {
-                    if (robot.Data.kind == RobotKind.Striker && robot.State == RobotState.Attack)
-                    {
-                        bool delayed = robot.CurrentMoveId == "delayed_cut";
-                        Play(delayed && _bank.strikerSwingDelayed != null ? _bank.strikerSwingDelayed : Next(_bank.strikerSwing, ref _swingIndex), 1f, 0.92f);
-                    }
-
-                    if (robot.Data.kind == RobotKind.Lancer)
+                        if (robot.Data.kind == RobotKind.Lancer)
                     {
                         if (robot.State == RobotState.Cloaked)
                             Play(_bank.lancerCloakIn, 1f, 1f);
@@ -210,8 +259,6 @@ namespace Game.Audio
                             Play(_bank.lancerCloakBreak, 1f, 1f);
                     }
 
-                    if (robot.Data.kind == RobotKind.Gunner && robot.State == RobotState.Attack)
-                        Play(Next(_bank.gunnerShot, ref _shotIndex), 1f, 0.95f);
                 }
             }
 
@@ -269,10 +316,31 @@ namespace Game.Audio
 
         void Play(AudioClip clip, float pitch, float volume)
         {
-            if (clip == null || _source == null)
+            if (clip == null || _pool[0] == null)
                 return;
-            _source.pitch = pitch;
-            _source.PlayOneShot(clip, volume);
+
+            AudioSource source = null;
+            for (int i = 0; i < _pool.Length; i++)
+            {
+                int index = (_poolIndex + i) % _pool.Length;
+                if (!_pool[index].isPlaying)
+                {
+                    source = _pool[index];
+                    _poolIndex = (index + 1) % _pool.Length;
+                    break;
+                }
+            }
+
+            if (source == null)
+            {
+                source = _pool[_poolIndex];
+                _poolIndex = (_poolIndex + 1) % _pool.Length;
+            }
+
+            source.pitch = pitch;
+            source.clip = clip;
+            source.volume = volume;
+            source.Play();
         }
     }
 }

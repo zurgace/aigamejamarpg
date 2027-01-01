@@ -79,12 +79,14 @@ namespace Game.Player
                 return;
 
             for (int step = 0; step < CombatClock.StepsThisFrame; step++)
+            {
                 TickCombat(CombatClock.StepSeconds);
-
-            _parryPressedLatched = false;
-            _deathblowPressedLatched = false;
-            _lightPressedLatched = false;
-            _heavyPressedLatched = false;
+                // One click must not queue a second attack on a later step of the same render frame.
+                _parryPressedLatched = false;
+                _deathblowPressedLatched = false;
+                _lightPressedLatched = false;
+                _heavyPressedLatched = false;
+            }
         }
 
         void TickCombat(float dt)
@@ -369,6 +371,7 @@ namespace Game.Player
                     HitDirection = transform.forward
                 };
                 target.ReceiveAttack(info);
+                CombatEvents.RaisePlayerAttack(PlayerAttackResult.Hit, hit.gameObject, CombatEvents.NextAttackId());
                 _vitals?.AddFocus(tuning.hitFocusGain);
                 _hitThisSwing = true;
                 LastCombatEvent = _currentIsHeavy ? "Heavy hit" : $"Light {_comboIndex + 1}";
@@ -488,6 +491,9 @@ namespace Game.Player
         public void ResetForRetry()
         {
             CancelCombat();
+            IsGuarding = false;
+            if (_vitals != null)
+                _vitals.IsGuarding = false;
             _queuedLight = false;
             _queuedHeavy = false;
             _comboBufferTimer = 0f;

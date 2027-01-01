@@ -32,6 +32,8 @@ namespace Game.Enemies
         public RobotState State { get; private set; } = RobotState.Dormant;
         public TelegraphKind CurrentTelegraph { get; private set; }
         public string CurrentMoveId => _move != null ? _move.id : null;
+        public int AttackId => _attackId;
+        int _attackId;
         public string CurrentHitId
         {
             get
@@ -326,6 +328,7 @@ namespace Game.Enemies
                     State = RobotState.Attack;
                     _frame = Mathf.Max(1, hit.activeFrames);
                     _hitThisSwing = false;
+                    CombatEvents.RaiseEnemyAttackActive(gameObject, _attackId);
                     _lockedForward = transform.forward;
                     if (hit.shape == EnemyHitShape.Projectile)
                         FireProjectile(hit);
@@ -383,6 +386,8 @@ namespace Game.Enemies
             State = RobotState.Telegraph;
             _frame = hit != null ? hit.startupFrames : 1;
             CurrentTelegraph = hit != null && hit.parryable ? TelegraphKind.WhiteParryable : TelegraphKind.RedUnparryable;
+            _attackId = CombatEvents.NextAttackId();
+            CombatEvents.RaiseEnemyAttackStarted(gameObject, _attackId, CurrentTelegraph);
         }
 
         void FinishMove()

@@ -1,8 +1,10 @@
 # Player controller tuning targets — Unity URP
 
+> **Updated for GDD v0.6.8 (Grok Bot, Jan 1, 2027):** synchronized telegraph minimums, dodge i-frames, Heavy input, level 3–6 attacks, movement, camera and the Unity code example with the GDD.
+>
 > **Updated for GDD v0.6.2 (Grok Bot, Jan 1, 2027):** scrap is XP, printer refinements are free, and both MVP and Target include Sector 2 and the acrobatics pack.
 
-> **Source of truth:** [GDD.md](../GDD.md) v0.6.1. Values marked **GDD** are reused exactly. Every value or behavior marked **proposed** is an addition for this spec. **Derived** values are calculated from those rules. Frames are conversions at 60 FPS (1 frame = 16.667 ms); store seconds and do not round stored values. Times are scaled gameplay time unless marked **real time**. Base character unless a row says otherwise.
+> **Source of truth:** [GDD.md](GDD.md) v0.6.8. Values marked **GDD** are reused exactly. Every value or behavior marked **proposed** is an addition for this spec. **Derived** values are calculated from those rules. Frames are conversions at 60 FPS (1 frame = 16.667 ms); store seconds and do not round stored values. Times are scaled gameplay time unless marked **real time**. Base character unless a row says otherwise.
 
 ## 1. Ground movement
 
@@ -18,7 +20,7 @@
 | Velocity reversal | Rotate the movement velocity toward the new input rather than zeroing it; use 60 m/s² vector change when input is >120° from current velocity | proposed |
 | Stick input | Dead zone 0.15; 0.15–0.50 walks at up to 3.5 m/s; above 0.50 blends to 8.0 m/s. Keyboard = full run | proposed |
 | Movement basis | Camera-relative horizontal XZ. With lock-on, character faces the target and strafes | proposed |
-| Sprint (optional) | 10.5 m/s while holding Dash. Disabled by default; if enabled, Dash press still dashes, and continuing to hold through the end of the dash starts the sprint | speed GDD; default and behavior proposed |
+| Sprint (optional) | 10.5 m/s on the ground while holding **Left Ctrl / L3**, the current GDD and Unity binding. The tuning example keeps sprint disabled by default; holding Dash (Left Shift) does not start a sprint | GDD §3; default proposed |
 | Slope limit | 45° walkable; steeper slopes slide downhill at up to 6 m/s | proposed |
 | Step offset | 0.35 m | proposed |
 | Capsule | Height 1.80 m, radius 0.35 m | proposed |
@@ -33,8 +35,8 @@
 |---|---|---|
 | Full jump height | 2.2 m | GDD |
 | Time to apex | 0.38 s | GDD |
-| Gravity while rising / falling | 30 m/s² / 45 m/s² | GDD |
-| Jump consistency | The three rising values cannot all hold under constant gravity. Provisionally preserve 2.2 m and 0.38 s: launch velocity = 2 × 2.2 / 0.38 = **11.579 m/s**, rising gravity = 2 × 2.2 / 0.38² = **30.471 m/s²**. Keep falling gravity at 45 m/s². See §12 | proposed |
+| Gravity while rising / falling | **30.471 m/s²** (derived) / 45 m/s² | GDD |
+| Jump consistency | Preserve 2.2 m and 0.38 s: launch velocity = 2 × 2.2 / 0.38 = **11.579 m/s**, rising gravity = 2 × 2.2 / 0.38² = **30.471 m/s²**. Calculate both from height and apex time instead of using the former rounded 30 m/s². Keep falling gravity at 45 m/s² | GDD |
 | Variable jump | Releasing Jump while rising cuts upward velocity by 50%, once per jump | GDD; once-only proposed |
 | Shortest hop | 0.55 m high, 0.35 s airtime, about 2.77 m at run speed, if released immediately | derived |
 | Coyote time | 0.12 s (7.2 f) after walking or running off an edge | GDD |
@@ -60,7 +62,7 @@
 | Cooldown | 0.45 s (27 f), shared by ground and air dash | GDD; shared proposed |
 | Cooldown start | At dash start; 0.27 s remains after the 0.18 s dash ends | proposed |
 | Ground dash charges | No charge pool; available whenever cooldown is ready | proposed |
-| Dash Coils upgrade | −15% cooldown per level, 2 levels → 0.3825 s, then 0.315 s (additive −15%, −30%) | GDD effect; additive interpretation proposed |
+| Retired movement upgrades | The former Dash Coils, generic Mobility purchases and Twin Thrusters are retired. Do not reduce the 0.45 s dodge cooldown or add dash charges through them; progression uses levels and stolen abilities (GDD §10) | GDD |
 | Direction | Horizontal movement input relative to camera. No input: forward along facing, or backward away from the locked target | proposed |
 | Dash exit | Resume at the pre-dash horizontal speed, at least 8.0 m/s if movement is held; carry rail momentum up to 11 m/s. If no movement input, exit at 0 m/s on ground | proposed |
 | Collision | Stop at walls; do not pass through enemies or terrain. i-frames still last until 0.20 s | proposed |
@@ -168,11 +170,17 @@ All attack timings are **GDD**, shown as seconds (frames at 60 FPS). Total and c
 | Light 1 | 0.10 (6) | 0.08 (4.8) | 0.22 (13.2) | 0.40 | 0.18 s | 10 | 8 |
 | Light 2 | 0.08 (4.8) | 0.08 (4.8) | 0.22 (13.2) | 0.38 | 0.16 s | 10 | 8 |
 | Light 3 | 0.10 (6) | 0.10 (6) | 0.35 (21) | 0.55 | 0.20 s | 14 | 12 |
+| Light 4 — Closing Current (level 3) | 0.10 (6) | 0.10 (6) | 0.35 (21) | 0.55 | 0.20 s | 16 | 14 |
 | Heavy — Rising Cut | 0.35 (21) | 0.12 (7.2) | 0.45 (27) | 0.92 | 0.47 s | 25 | 30 |
-| Aerial light (×2) | 0.08 (4.8) | 0.08 (4.8) | 0.20 (12) | 0.36 | 0.16 s | 8 | 6 |
-| Aerial plunge | 0.20 (12) | until land | 0.30 (18) | 0.50 + fall | 0.20 s after landing | 22 | 25 |
-| Dash strike | 0.06 (3.6) | 0.10 (6) | 0.25 (15) | 0.41 | 0.16 s | 12 | 10 |
+| Charged heavy — Anvil Rise (level 4) | 0.00 after release | 0.12 (7.2) | 0.45 (27) | 0.57 + charge | 0.12 s after release | 35 | 40 |
+| Backcurrent riposte (level 6) | 0.08 (4.8) | 0.08 (4.8) | 0.24 (14.4) | 0.40 | 0.16 s | 18 | 22 |
+| Quick draw — Reversed Tide (starter) | 0.20 (12) | 0.10 (6) | 0.35 (21) | 0.65 | 0.30 s | 20 | 22 |
+| Aerial light (×2) — Crosswind Pair (level 5) | 0.08 (4.8) | 0.08 (4.8) | 0.20 (12) | 0.36 | 0.16 s | 8 | 6 |
+| Aerial plunge — Drop Anchor (level 5) | 0.20 (12) | until land | 0.30 (18) | 0.50 + fall | 0.20 s after landing | 22 | 25 |
+| Dash strike (level 2) | 0.06 (3.6) | 0.10 (6) | 0.25 (15) | 0.41 | 0.16 s | 12 | 10 |
 | Deathblow | — | — | — | 0.90 total (54) | none | Kills squad robots; removes boss's current health segment | — |
+
+Level 3–6 details: [levelup-unlocks-lv3-6.md](levelup-unlocks-lv3-6.md). Crosswind Pair and Drop Anchor also require double jump. Backcurrent requires Light within 0.60 s after a perfect parry and adds to the parry's own posture damage. Reversed Tide covers a 3.0 m long, 1.5 m wide area and has a 4.0 s cooldown.
 
 Plunge cancel from 0.20 s after landing means the moment landing recovery begins (**proposed** reading of "after the active frames").
 
@@ -180,8 +188,8 @@ Plunge cancel from 0.20 s after landing means the moment landing recovery begins
 |---|---|---|
 | Combo input buffer | 0.20 s | GDD |
 | Combo transition | Next light can start 0.05 s into the previous light's recovery. Combo resets 0.30 s after the attack ends or movement resumes | proposed |
-| Heavy input | Right mouse / Y starts Heavy immediately. Left mouse press starts Light immediately; holding left mouse for 0.25 s queues one Heavy after the current light | controls GDD; resolution proposed |
-| Attack reach and aim assist | Light range 2.2 m, heavy 2.5 m, front arc 100°. On startup, snap toward locked target or nearest enemy within 4 m and 90° of input/facing, up to 0.5 m forward step | proposed |
+| Heavy input | Right mouse / Y: at **levels 1–3**, Heavy fires **on press** as the normal heavy, **25 damage / 30 posture**. **From level 4**, it fires **on release**: a release under **0.15 s** gives the normal heavy (25 / 30); holding for **0.60 s** and releasing gives **Anvil Rise** (35 / 40). Releases between 0.15 s and 0.60 s also give the normal heavy. **Holding must not auto-repeat from idle** or after returning to idle; each attack needs a fresh press. Left mouse press starts Light immediately; holding left mouse for 0.25 s queues one normal Heavy after the current light. From level 5, an airborne Heavy press starts Drop Anchor immediately if double jump is unlocked | GDD §3, decided for v0.6.8 |
+| Attack reach and aim assist | Light range 2.2 m, heavy 2.5 m, front arc 100°. On startup, snap toward locked target or nearest enemy within 4 m and 90° of input/facing. Fixed forward steps: Light 1 and 2 **0.3 m**, Light 3 **0.5 m**, Light 4 **0.4 m**, Heavy and Anvil Rise **0.5 m**, Reversed Tide **1.5 m** during active frames. Stop at walls, ledges and 1.0 m before an enemy | GDD §4.7; Light 4 and Anvil Rise from level-up spec |
 | Movement during attacks | 20% of run speed during ground attacks; none during dash strike or deathblow | proposed |
 | Light 3 knockback | 3 m/s for 0.15 s on squad robots | "small knockback" GDD; values proposed |
 | Aerial light gravity | Gravity 0 during startup and active frames (0.16 s); end with vertical velocity 0. Maximum 2 aerial lights per airtime; no air-dash reset | brief height hold GDD; details proposed |
@@ -216,11 +224,11 @@ The table rows are **GDD**, except dash avoidance (**proposed** application of i
 | Spam recovery | Full window returns after **0.6 s** without pressing | GDD |
 | Spam interpretation | Apply the penalty to the window opened by the repeated press. Shorten the total 0.20 s window and keep perfect = half of total: 0.20 → 0.14 → 0.098 → 0.08 s. A press more than 0.30 s but less than 0.60 s after the previous one keeps the existing penalty without adding another. Include exactly 0.30 s | proposed |
 | Parry cooldown | No hard cooldown; only the spam penalty applies | proposed |
-| Unparryable attacks | Red glow, 0.5 s before impact; grabs are unparryable. Must dodge or jump. Parry and guard do not reduce them | GDD |
+| Unparryable attacks | Red glow for **at least 0.80 s (48f)** before impact; white parryable attacks give **at least 0.33 s (20f)** of warning. These fairness minimums replace the former 0.50 s red warning. Grabs are unparryable. Red attacks must be dodged or jumped; parry and guard do not reduce them | GDD §4.2 |
 | Red attack into guard | Full HP damage and full posture damage; ends guard | proposed |
 | Projectiles | Can be parried; perfect parry reflects at shooter | GDD |
 | Projectile normal parry / guard | Blocks the projectile and destroys it; applies normal or guard posture cost | proposed |
-| Air parry | Target tier per GDD §4.2 (listed as stretch in §12; see §12) | GDD |
+| Air parry | Target tier (GDD §4.2 and §12); disabled in MVP | GDD |
 | Movement while guarding | 50% of run speed | proposed |
 | Guard at 0 Focus | Guarding still works; Focus clamps at 0 | proposed |
 | Hit resolution order | Deathblow/respawn invulnerability → dash i-frames → parry/guard → full hit | proposed |
@@ -250,7 +258,7 @@ Player-side `ParryResolver` decides every contact between an enemy attack and th
 | Reset timing | At the end of the 1.2 s stagger. Ignore further posture gain during stagger | proposed |
 | Stagger | Clears buffered actions; +25% damage is separate from posture | proposed |
 
-Upgrades (**GDD**): Stabilizer Frame +15 max posture and +10% posture recovery per level; Core Plate +25 max posture and guard posture cost −25% (0.60 → 0.45). Base HP is 100 (**GDD**). Upgrades modify runtime copies, not the tuning assets (**proposed**).
+Upgrades (**GDD**): the former Stabilizer Frame and Core Plate printer upgrades are retired. Progression uses levels and stolen abilities (GDD §10). Base HP is 100 (**GDD**). Upgrades modify runtime copies, not the tuning assets (**proposed**).
 
 ### 7.4 Deathblow
 
@@ -264,7 +272,7 @@ Deathblow input: **E** or **RB / R1**. Only a **fresh** Deathblow press triggers
 
 - The window table is **GDD**. If a normal boss break expires, the boss recovers, resets posture to 0 and gets 1.0 s armor. If damage reduces the boss to 0 HP during a normal break, it becomes a forced break (**GDD**).
 - Deathblow lasts **0.90 s**, and both the player and the target are **invulnerable and locked** throughout (**GDD**). Only deathblow kills a boss.
-- The cut applies at **0.40 s (frame 24)**, the impact frame, through the hero's animation event `OnDeathblowImpact`. That event removes the HP segment (or kills the squad robot) exactly once and fires the 0.12 s hit-stop, camera shake and audio sting together. The animation continues from 0.40 s to **0.90 s (frame 54)** as follow-through and recovery. Player and target stay locked until 0.90 s. Ending the animation only releases the lock; it must not apply the cut. The prototype's call to `ReceiveDeathblow()` at 0.90 s must move to this impact event. Boss #1's non-final deathblow also starts the 2.67 s music-synced phase sequence in GDD §8.1.
+- The cut applies at **0.40 s (frame 24)**, the impact frame, through the hero's animation event `OnDeathblowImpact`. That event removes the HP segment (or kills the squad robot) exactly once and fires the 0.12 s hit-stop, camera shake and audio sting (`SFX/Stingers`, GDD §6.6) together. The animation continues from 0.40 s to **0.90 s (frame 54)** as follow-through and recovery. Player and target stay locked until 0.90 s. Ending the animation only releases the lock; it must not apply the cut. The prototype's call to `ReceiveDeathblow()` at 0.90 s must move to this impact event. Boss #1's non-final deathblow also starts the 2.67 s music-synced phase sequence in GDD §8.1.
 - Never buffer a Deathblow press from before the prompt appears (**proposed** implementation of the fresh-press rule). If E is pressed near both a broken enemy and an interactable, deathblow takes priority (**proposed**).
 - Target selection: locked-on valid target first, otherwise nearest valid target. Range is horizontal distance between character centers, with a maximum vertical difference of 2.0 m (**proposed**).
 - Deathblow can start from idle, movement, air, guard or attack recovery; not from player stagger or another deathblow. Forced-break approach takes **0.12 s** within the same 0.90 s total, ending 1.0 m from the boss (**proposed**; `deathblowApproachTime` and `deathblowStandDistance`). This spec owns these player movement values; the boss spec reads them.
@@ -273,7 +281,7 @@ Deathblow input: **E** or **RB / R1**. Only a **fresh** Deathblow press triggers
 
 | Event | Duration (real time) | Frames @ 60 FPS | Source |
 |---|---|---|---|
-| Light hit, including aerial light and dash strike | 0.04 s | 2.4 | GDD; mapping of variants proposed |
+| Light hit, including Light 4, aerial light, riposte and dash strike | 0.04 s | 2.4 | GDD; mapping of variants proposed |
 | Heavy hit, including plunge | 0.07 s | 4.2 | GDD; plunge mapping proposed |
 | Perfect parry | 0.10 s | 6 | GDD |
 | Normal parry | 0.06 s | 3.6 | proposed |
@@ -285,6 +293,8 @@ Deathblow input: **E** or **RB / R1**. Only a **fresh** Deathblow press triggers
 The GDD lists 0.10 s hitstop for parry without distinguishing normal parry in the tuning line, while §4.2 names it under perfect parry. This spec assigns 0.10 s to perfect parry. Overlapping hit-stops use the longest remaining duration rather than adding together (**proposed**).
 
 ## Starter moveset
+
+Checked against GDD v0.6.8 §4.7: the starter values below match it.
 
 **Minimal kit:** at level 1 the hero has a single jump, a three-hit light string, one heavy attack, one quick-draw and the dodge dash. The existing parry, guard and deathblow remain available because the tutorial teaches them. Air dash is the same dodge dash used in the air; it stays because T0 and Sector 1 already contain 8 m gaps. All other combat moves unlock through §10.5 levels or boss steals. The existing aerial light, aerial plunge and dash strike in §4.1 are no longer starter moves.
 
@@ -302,7 +312,7 @@ Status below refers to **Unity commit 4f55c04**. New or changed values are **PRO
 | Parry / guard | **EXISTS**, unchanged | Q or side mouse / LB | Unchanged (§4.2) | Unchanged | Unchanged | — |
 
 - **Light string:** existing 0.20 s input buffer; the next light starts 0.05 s into recovery. Light range 2.2 m, heavy range 2.5 m. Forward steps stop at walls, ledges and 1.0 m before an enemy. The light and heavy timings and damage match `CombatTuning.cs`; add the fixed forward steps to `KatanaCombatController.cs`.
-- **Heavy:** one hit, no charge at the start. It breaks Bulwark frontal shields. A second heavy hit is not needed for this build. Charged heavy unlocks at level 4 (§10.5).
+- **Heavy:** one hit, fired on press with no charge at levels 1–3. It breaks Bulwark frontal shields. A second heavy hit is not needed for this build. From level 4, Heavy fires on release: **Anvil Rise** after holding 0.60 s, otherwise the normal heavy (GDD §3, §10.5). Holding never auto-repeats.
 - **Quick draw — Reversed Tide:** on the ground, one press sheathes the katana (0.20 s), returns it in one fast horizontal cut across a **3.0 m long, 1.5 m wide** area in front of the hero, and recovers. The 20 damage and 22 posture apply once to each enemy in that area, up to 3. **Cooldown 4.0 s from the press.** No Focus cost and no charge. The hero gets **no i-frames**. A Bulwark's frontal shield **blocks** it. Ordinary enemies do not parry it; **Mireille's existing counter stance still counters it**, as it counters other attacks. It does not show a white or red enemy telegraph. An incoming hit during startup interrupts it; the cooldown still runs. Starts only from idle, running or attack recovery. Stop at walls and ledges.
 - **Dodge dash:** keep 5.0 m, 0.18 s, and the **0.45 s cooldown measured from dash start**, shared by ground and air. Change only the i-frames to **0.00–0.20 s (PROPOSED)**. Previously, and in Unity at 4f55c04, they were **0.05–0.22 s**: 0.17 s total, including **0.04 s after** movement ended. The new window starts immediately, lasts 0.20 s and ends 0.02 s after movement ends. It avoids red and white attacks. Cancelling the dash or hitting a wall does not extend it. The **0.12 s deathblow approach dash** is part of the existing invulnerable deathblow (§4.3); it does not use or reset the dodge cooldown.
 - **Difference from Kaede's Foldstep Draw:** Reversed Tide is a forward draw-cut with no teleport, a fixed 1.5 m step, 3.0 m hit area and 4.0 s cooldown. Foldstep Draw **blinks up to 5 m behind a targeted enemy**, then makes a stronger cut for 28 damage / 30 posture on a 7.0 s cooldown. Kaede's blink gets behind Bulwark shields and targets up to 5 m away.
@@ -335,8 +345,8 @@ The first four items are the **minimum first friends playtest: introduce the sta
 | Orbit | Default pitch 15° down; clamp −30° to +65°. Right stick 180°/s yaw, 120°/s pitch | proposed |
 | Auto recentering | None while player controls camera; after 2.0 s without camera input while running, yaw recenters gently at up to 45°/s | proposed |
 | Collision | Sphere cast radius 0.25 m; pull in immediately, return over 0.25 s; minimum distance 1.0 m | collision GDD; values proposed |
-| Lock-on acquisition | Middle mouse / R3. Acquire nearest-to-center visible enemy within **15 m** and 60° of camera center | proposed |
-| Lock-on release | Automatically beyond **25 m** | GDD |
+| Lock-on acquisition | Middle mouse / R3. Acquire nearest-to-center visible enemy within **15 m** and 60° of camera center. The **Sector 3 Titan** can be reacquired within **52 m** (GDD §5) | proposed; Titan GDD |
+| Lock-on release | Automatically beyond **25 m** by default, squad robots included; beyond **52 m** for the Sector 3 Titan in every phase. Measure Titan distance horizontally between the player and the boss root | GDD |
 | Other lock-on releases | Press again, target dies, or target hidden for 1.5 s. On death, switch to nearest valid enemy within 15 m | proposed |
 | Lock-on switching | Right stick flick ≥0.70 or mouse flick; 0.25 s cooldown between switches | proposed |
 | Lock-on framing | Frame midpoint weighted 70% player / 30% target; camera rotation smooth time 0.12 s; distance 5.0 m | proposed |
@@ -344,7 +354,7 @@ The first four items are the **minimum first friends playtest: introduce the sta
 | Dash offset | Camera pulls back **+0.5 m** and FOV increases to **82°**, over 0.05 s; return over 0.20 s after dash | proposed |
 | Wall-run offset | Roll camera **4°** away from the wall; shift **0.35 m** away from the wall; FOV **78°**. Blend in 0.15 s, out 0.20 s | proposed |
 | Rail offset | FOV **80°**; pull back +0.3 m | proposed |
-| Giant / Titan framing | Superseded: use the GDD's per-phase Titan camera settings (`titanCameraDistance`, etc.; Phase 3 pulls back to 8 m and targets the upper body) | GDD v0.5.3+ |
+| Giant / Titan framing | P1: normal camera with 5.0 m lock-on distance. P2: lock-on camera **6 m** away, targeting a point 5 m above her feet. P3: **8 m** away, targeting her upper body, 10 m above her feet. Camera aim point is 3 m (P2) or 4.5 m (P3) above the ground; blend over 0.8 s during growth (GDD §5). Replaces the former single 7 m framing | GDD |
 | Perfect parry kick | Camera impulse 0.10 m; spectacle parry impulse 0.25 m; both 0.15 s real time | proposed |
 | Accessibility | Camera shake and roll sliders 0–100%; reduce motion disables roll | proposed |
 
@@ -435,13 +445,15 @@ public class MovementTuning : ScriptableObject
     public float jumpHeight = 2.2f;                // GDD
     public float jumpTimeToApex = 0.38f;           // GDD
     public bool deriveRisingPhysics = true;        // P
-    public float gravityUp = 30f;                  // GDD
+    public float gravityUp = 30.471468f;           // derived: 2 * 2.2 / 0.38^2
     public float gravityDown = 45f;                // GDD
     public float jumpReleaseVelocityMultiplier = 0.5f; // GDD
     public float coyoteTime = 0.12f;               // GDD
     public float jumpBuffer = 0.12f;               // GDD
     public bool doubleJumpEnabled = true;          // enabled in MVP and Target; gated by the slot unlock
-    public float doubleJumpHeightFraction = 0.85f; // GDD
+    public float doubleJumpHeight = 1.6f;          // P, GDD §5.1
+    public float doubleJumpVelocity = 9.875f;      // P, rounded; derive from height
+    public float doubleJumpTimeToApex = 0.324f;    // P, rounded
     public float airAcceleration = 24f;            // P
     public float airCounterAcceleration = 30f;     // P
     public float airDrag = 2f;                     // P
@@ -451,11 +463,10 @@ public class MovementTuning : ScriptableObject
     public float dashDistance = 5.0f;              // GDD
     public float dashDuration = 0.18f;             // GDD
     public float dashCooldown = 0.45f;             // GDD
-    public float dashIFrameStart = 0.05f;          // GDD
-    public float dashIFrameEnd = 0.22f;            // GDD
+    public float dashIFrameStart = 0.00f;          // GDD
+    public float dashIFrameEnd = 0.20f;            // GDD
     public float dashToParryTime = 0.10f;          // P
     public int airDashCharges = 1;                 // GDD
-    public int twinThrustersAirDashCharges = 2;    // GDD
 
     [Header("Wall-run")]
     public bool wallRunEnabled = true;             // enabled in MVP and Target; gated by the slot unlock
@@ -479,7 +490,7 @@ public class MovementTuning : ScriptableObject
     public int maxWallRunsPerAirtime = 3;          // P
 
     [Header("Rails, ledges, platforms")]
-    public bool railsEnabled = true;               // disable for MVP
+    public bool railsEnabled = false;              // Target tier; disabled in MVP
     public float railSpeed = 11f;                  // GDD
     public float railSnapHorizontal = 0.80f;       // P
     public float railSnapVertical = 0.50f;         // P
@@ -544,7 +555,11 @@ public class CombatTuning : ScriptableObject
         new AttackTuning("light_1",       0.10f, 0.08f, 0.22f, 10f,  8f),
         new AttackTuning("light_2",       0.08f, 0.08f, 0.22f, 10f,  8f),
         new AttackTuning("light_3",       0.10f, 0.10f, 0.35f, 14f, 12f),
+        new AttackTuning("light_4",       0.10f, 0.10f, 0.35f, 16f, 14f), // level 3
         new AttackTuning("heavy",         0.35f, 0.12f, 0.45f, 25f, 30f),
+        new AttackTuning("heavy_charged", 0.00f, 0.12f, 0.45f, 35f, 40f), // level 4, after release
+        new AttackTuning("riposte",       0.08f, 0.08f, 0.24f, 18f, 22f), // level 6
+        new AttackTuning("reversed_tide", 0.20f, 0.10f, 0.35f, 20f, 22f),
         new AttackTuning("air_light",     0.08f, 0.08f, 0.20f,  8f,  6f),
         new AttackTuning("air_plunge",    0.20f, -1f,   0.30f, 22f, 25f), // active until landing
         new AttackTuning("dash_strike",   0.06f, 0.10f, 0.25f, 12f, 10f),
@@ -555,13 +570,28 @@ public class CombatTuning : ScriptableObject
     public float combo_buffer = 0.20f;                       // GDD
     public float comboTransitionDelay = 0.05f;               // P
     public float comboResetTime = 0.30f;                     // P
-    public float heavyHoldThreshold = 0.25f;                 // P
+    public float heavyHoldThreshold = 0.25f;                 // GDD, left mouse queues one normal heavy
+    public int chargedHeavyLevel = 4;                        // GDD; below this, Heavy fires on press
+    public float heavyTapThreshold = 0.15f;                  // GDD
+    public float chargedHeavyHold = 0.60f;                   // GDD; fire on release
+    public bool heavyAutoRepeat = false;                     // GDD; fresh press for every attack
+    public float riposteWindow = 0.60f;                      // GDD, after perfect parry
+    public float telegraphMinWhite = 0.33f;                  // GDD, 20f
+    public float telegraphMinRed = 0.80f;                    // GDD, 48f
+    public float reversedTideCooldown = 4.0f;                // P
+    public float reversedTideLength = 3.0f;                  // P
+    public float reversedTideWidth = 1.5f;                   // P
     public float lightRange = 2.2f;                          // P
     public float heavyRange = 2.5f;                          // P
     public float attackArcDegrees = 100f;                    // P
     public float aimAssistRange = 4f;                        // P
     public float aimAssistAngle = 90f;                       // P, maximum angle from input or facing
-    public float attackStepDistance = 0.5f;                  // P
+    public float light1ForwardStep = 0.3f;                   // P
+    public float light2ForwardStep = 0.3f;                   // P
+    public float light3ForwardStep = 0.5f;                   // P
+    public float light4ForwardStep = 0.4f;                   // P
+    public float heavyForwardStep = 0.5f;                    // P, also Anvil Rise
+    public float reversedTideForwardStep = 1.5f;             // P, during active frames
     public float attackMoveMultiplier = 0.20f;               // P
     public float light3KnockbackSpeed = 3f;                  // P
     public float light3KnockbackTime = 0.15f;                // P
@@ -662,6 +692,7 @@ public class CameraTuning : ScriptableObject
     public float lockAcquireRange = 15f;          // P
     public float lockAcquireAngle = 60f;          // P, from camera center
     public float lockReleaseRange = 25f;          // GDD
+    public float titanLockRange = 52f;            // GDD, release and reacquisition
     public float lockOcclusionTime = 1.5f;        // P
     public float lockSwitchThreshold = 0.70f;     // P
     public float lockSwitchCooldown = 0.25f;      // P
@@ -679,8 +710,14 @@ public class CameraTuning : ScriptableObject
     public float wallRunBlendOut = 0.20f;         // P
     public float railFov = 80f;                   // P
     public float railPullback = 0.3f;             // P
-    public float giantDistance = 7f;              // P
-    public float giantPivotOffset = 2f;           // P
+    public float titanCameraP1 = 5f;              // GDD
+    public float titanCameraP2 = 6f;              // P, GDD §5
+    public float titanCameraP3 = 8f;              // P, GDD §5
+    public float titanTargetHeightP2 = 5f;        // P
+    public float titanTargetHeightP3 = 10f;       // P
+    public float titanAimHeightP2 = 3f;           // P
+    public float titanAimHeightP3 = 4.5f;         // P
+    public float titanCameraBlend = 0.8f;         // P
     public float parryImpulse = 0.10f;            // P
     public float spectacleImpulse = 0.25f;        // P
     public float impulseDuration = 0.15f;         // P
@@ -724,6 +761,7 @@ Priority (**proposed**): `Dead` → `Respawn` → `PostureBroken` → `Deathblow
 | Deathblow | **None** | Requires a fresh press while a valid prompt exists |
 | Parry during giant punch | **None** | Any fresh parry press during the spectacle window succeeds immediately |
 
+- Buffer only a fresh Heavy press (levels 1–3) or a valid Heavy release (level 4 onward). Never create another buffered Heavy because the button remains held. Clear a pending charge when the player dashes, parries, takes damage or dies.
 - Store each buffered press with a timestamp and consume it once. Expire buffers in scaled gameplay time (**proposed**).
 - If several buffered actions become legal in the same tick, priority is Parry → Dash → Jump → Attack (**proposed**).
 - Clear all buffers on player stagger, death, respawn, cutscene start and pause (**proposed**).
@@ -738,7 +776,7 @@ Priority (**proposed**): `Dead` → `Respawn` → `PostureBroken` → `Deathblow
 | **Giant-punch spectacle parry** | **Unscaled real time** | Any fresh Parry press within **0.60 s real time** succeeds; **0.90 s** with assist. Overrides the normal window and ignores spam penalty (**proposed**) |
 | Movement, dash i-frames, cooldowns, wall-run, attacks, posture, deathblow windows | Scaled | Stay synchronized with character animation |
 | Parry spam and spam recovery | Scaled (proposed) | Same clock as normal parry |
-| Boss intro and music-synced phase sequence | Pause-aware music clock | GDD §8.1. The overall 2.67 s phase sequence includes the deathblow hit-stop; the deathblow itself still lasts 0.90 s of animation time |
+| Boss intro and music-synced phase sequence | Pause-aware music clock | GDD §8.1. The overall 2.67 s phase sequence and `phase_transition_stinger_01` (`SFX/Stingers`) both start with the non-final deathblow, and the sequence includes the deathblow hit-stop; the deathblow itself still lasts 0.90 s of animation time |
 | Hit-stop | Unscaled, excluding pause | Hit-stop sets global `Time.timeScale = 0`; a scaled timer would never finish |
 | Input buffers | Scaled | Freeze during hitstop and pause |
 | Slow-mo ramp back | Unscaled | 0.15 s real time |
@@ -786,7 +824,7 @@ Run at 30, 60 and 120 FPS where marked "all FPS". Pass/fail values are **propose
 
 ## 12. Resolved in GDD v0.4
 
-These are recommendations only. GDD v0.3 has not been changed.
+Historical record of recommendations made against GDD v0.3 and resolved in GDD v0.4. If a recommendation here differs from the sections above, the current values above and in [GDD.md](GDD.md) v0.6.8 apply.
 
 | # | GDD issue | Recommendation |
 |---|---|---|
@@ -836,7 +874,7 @@ Traversal powers come only from boss steals and are **permanently available in p
 |---|---|---|---|
 | T0, home-base K1, Sector 1, before boss 1 | Single jump, air dash, ledge grab | 4 m jumps, 8 m jumps + air dash, stepping platforms across former wall-run gaps. No double jump, wall run or cliff dive | Existing O1 and O2 remain reachable with starter movement |
 | After boss 1, Sector 2 | Add double jump | At least one **12 m level gap**, beyond jump + air dash (**10.54 m**) and within jump + double jump + air dash (**13.92 m**), with no wall | A **5 m** raised cache platform, beyond jump + ledge grab (**4.2 m**) and within jump + double jump + ledge grab (**5.8 m**) |
-| After boss 2, Sector 3 and final approach | Add wall run, wall jump, cliff dive and self-catch | A **20 m** wall-run gap, a wall-jump crossing, and an **8 m** cliff dive + self-catch | Raised or side caches using wall run or a second dive |
+| After boss 2, Sector 2 exit, Sector 3 and final approach | Add wall run, wall jump, cliff dive and self-catch | Sector 2 exit teaching route (GDD §8.2), then Sector 3: a **20 m** wall-run gap, a wall-jump crossing, and an **8 m** cliff dive + self-catch | Raised or side caches using wall run or a second dive |
 
 Calculate reach without Twin Thrusters. Kaede's blink requires a target and cannot cross traversal gates. Before boss 2, keep drops safe. **Both MVP and Target include Sector 2** (`sector2-greybox-spec.md`). The post-boss Sector 2 exit teaches the acrobatics pack; Sector 3 requires double jump and acrobatics in both builds.
 

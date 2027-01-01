@@ -1,9 +1,20 @@
-# [TITLE] — Game Design Document v0.6.7 (revised draft)
+# [TITLE] — Game Design Document v0.6.8 (revised draft)
 
 > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
+
+## Changelog v0.6.8 (Jan 1, 2027)
+
+- **Heavy input — agreed with the coordinator:** levels 1–3 fire Heavy on press; from level 4 it fires on release, with a release under 0.15 s giving the normal heavy and a release at or after 0.60 s giving Anvil Rise. Holding never auto-repeats. Controls, combat tuning and progression now agree (§3, §4.1, §4.5, §4.7, §10.5).
+- **Level 3–6 unlocks:** linked and summarized [levelup-unlocks-lv3-6.md](levelup-unlocks-lv3-6.md), including the early level 6 from all three optional caches (§4.1, §10.5).
+- **Gear-tear and bosses:** recorded the implemented gear-tear order and timings (§2.2, §13.1); extended the telegraph compliance check (§4.2); added Noa's debug spawn and availability checks (§7.2), Iris's HP (§8.2), Vela's Phase 2 attacks (§8.3) and the signature ability list (§8, §10.2).
+- **Unity:** rechecked known issues against the latest `claude-mode` tip, **`4774a77`**, and marked each fixed or open (§13.1). Corrected stale values in [player-controller-tuning.md](player-controller-tuning.md).
+- **Audio and animation:** recorded the shutdown, Rhea overdrive, Mireille echo and Noa fan-burst audio decisions. Stingers now route to `SFX/Stingers`; the Music bus contains only `Music_Sector` and `Music_Boss` (§4.3, §4.5, §6.6, §8.1, §13). Linked the 271-clip animation list (§14).
+- **Ending capture option (PROPOSED):** added **"Hide ending subtitles"** for trailer capture, toggled by F9 and the pause menu, default off (§3, §7.4, §11.2).
+- **Trailer — decided by Peter:** the trailer ends on the mask reveal, with the optional line "The masquerade ends." (§7.4, §11.2).
+- AI tools: **Grok Bot**.
 
 ## Changelog v0.6.7 (Jan 1, 2027)
 
@@ -252,7 +263,7 @@ Source: Peter's protagonist spec. The v0.5.9 placeholder sheets at `concept-art/
 
 ---
 
-### 2.2 Boss gear-tear beat (v0.6.0, all timings and new events PROPOSED)
+### 2.2 Boss gear-tear beat (v0.6.0; shared events exist in Unity as of v0.6.8)
 
 **Only after the final deathblow** of a Sector 1, 2 or 3 boss fight. Non-final deathblows go straight to the existing phase transition, so phases stay tight. This is the fiction for the existing boss-gear drop: the hero's astral left hand grabs the boss's signature gear and pulls it free, and that gear is refitted onto the hero's equipment and grants her ability (§10.2). The final Heptarch Engine has no gear-tear beat and goes directly to the existing ending.
 
@@ -267,14 +278,18 @@ Source: Peter's protagonist spec. The v0.5.9 placeholder sheets at `concept-art/
 | Time in beat | Action |
 |---|---|
 | **0.00 s** | Fire **`OnBossGearTearStarted(bossId, gearId)`**. Both fighters enter a separate cinematic lock. The hero extends his astral left hand, and constellation threads connect it to her signature gear. Cut to a fixed close-up of the hand and the gear |
-| **0.50 s** | The astral hand closes around the gear |
+| **0.50 s** | The astral hand closes around the gear: grip cue. Replay skips are also allowed from this point |
 | **0.90 s** | Fire **`OnBossGearTear(bossId, gearId)`**. The hand tears the gear free in a mechanical burst of metal parts, sparks and cyan light. In the same burst, all remaining outer armor and gear break away. Swap her to the **stripped state** (§2.3) and fire **`OnBossStrippedState(bossId, true)`**. Start the boss-gear intake: `OnScrapIntake(sourceId, 1, BossGear)`, with the gear travelling to his left hand along constellation threads over **0.40 s** |
 | **1.00 s** | She says her short in-character reaction subtitle (table below), heard over the shot of the hand and gear |
-| **1.30 s** | The gear reaches his hand. Write `claimed_gear` and the boss scrap to run state once, then fire **`OnBossGearAcquired(bossId, gearId)`** and the existing **`OnBossRewardsGranted`** once. The gear now grafts onto the hero. Fire `OnAbilityAcquired` for each slot traversal power and then her signature ability. At the same 1.30 s point fire `OnScrapIntake` for the boss's scrap (`Enemy`) |
+| **1.30 s** | The gear reaches his hand and grafts onto the hero. `GearTearSequence.Acquire()` writes the reward once, in this order: **1. abilities**, granting slot traversal and then her signature ability and firing their `OnAbilityAcquired` events; **2. scrap**, crediting the boss scrap once and firing its `OnScrapIntake` (`Enemy`); **3. gear acquired**, firing **`OnBossGearAcquired(bossId, gearId)`**, followed by the existing **`OnBossRewardsGranted`** |
 | **1.30–2.00 s** | Keep a fixed close-up on the hero's hand as the gear dissolves into star points. She kneels (existing defeat animation) or steps back in retreat |
 | **1.80 s** | Play her existing `defeat` banter line. It may continue as a subtitle after control returns |
 | **2.00–2.50 s** | Blend back to the gameplay camera |
 | **2.50 s** | Fire **`OnBossGearTearEnded(bossId, skipped)`**. Release the cinematic lock, open the exit, create the post-boss checkpoint and continue with the existing operator comm. |
+
+**Existing events (v0.6.8):** the gear-tear timeline exists at **0.00 s** (`OnBossGearTearStarted`), **0.50 s** (hand closes; grip cue), **0.90 s** (`OnBossGearTear`, then `OnBossStrippedState`), **1.30 s** (abilities, scrap, then gear acquired) and **2.50 s** (`OnBossGearTearEnded`). At `4774a77`, `CombatEvents` defines the shared events for 0.00, 0.90, 1.30 and 2.50 s; the 0.50 s grip has no separate `CombatEvents` event. Keep the code's reward order. Because scrap is credited after the abilities, a level gained from the boss reward always follows the Sector 1 or 2 traversal grant.
+
+**Astra and Vela shutdown audio:** their 2.5 s shutdown sound overlaps the gear-tear and is ducked under it (§6.6).
 
 The existing reward spawn point is replaced by the gear itself during this beat; do not spawn a second collectable copy. `OnBossShutdown` keeps its existing timing but only plays shutdown audio and dims lights. Move its defeat subtitle to **1.80 s** in this beat.
 
@@ -294,7 +309,7 @@ The existing reward spawn point is replaced by the gear itself during this beat;
 
 The torn gear identifies the source of the new ability and appears as a modified attachment on the hero's equipment. The hero gains the ability immediately; there is no separate blueprint unlock. For Vela and Astra in Sector 3, any remaining Titan armor still shrinks with her; if a Titan component was already removed by an earlier step, do not recreate it for the tear.
 
-**Skipping (PROPOSED):** play the first viewing for each girl in full. After that, it is skippable once **0.50 s** of the beat has passed, in a retry, replay, boss rush or later run. Store `seenGearTear` per girl and set it when the beat ends. Pause freezes the beat. A skip jumps to the end state: stripped state, every reward granted once, camera and control restored. Fire any of `OnBossGearTear`, `OnBossStrippedState`, `OnBossGearAcquired` and `OnBossRewardsGranted` that have not fired, in order, exactly once; skip may omit the intake VFX. An unexpected scene unload or quit after the final deathblow must restore the same completed reward state on continue, so the reward cannot be lost. Each event fires at most once per boss defeat in a run.
+**Skipping (PROPOSED):** play the first viewing for each girl in full. After that, it is skippable once **0.50 s** of the beat has passed, in a retry, replay, boss rush or later run. Store `seenGearTear` per girl and set it when the beat ends. Pause freezes the beat. A skip jumps to the end state: stripped state, every reward granted once, camera and control restored. Fire any of `OnBossGearTear`, `OnBossStrippedState`, the 1.30 s ability grants, the scrap credit, `OnBossGearAcquired` and `OnBossRewardsGranted` that have not fired, in order, exactly once; skip may omit the intake VFX. An unexpected scene unload or quit after the final deathblow must restore the same completed reward state on continue, so the reward cannot be lost. Each event fires at most once per boss defeat in a run.
 
 ### 2.3 Gear-stripped boss state (v0.6.0)
 
@@ -319,7 +334,7 @@ During a fight, her normal personality-based outfit is visible (§14). The plug 
 | Jump | Space | A / Cross |
 | Dash / Dodge | Left Shift | B / Circle |
 | Light attack | Left mouse (starts on press) | X / Square |
-| Heavy attack | Right mouse (immediate), or hold left mouse for 0.25 s (queues one heavy) | Y / Triangle |
+| Heavy attack | Right mouse: levels 1–3 on press; level 4+ on release. Or hold left mouse for 0.25 s (queues one normal heavy) | Y / Triangle: levels 1–3 on press; level 4+ on release |
 | Parry / Guard | Q, or side mouse button | LB / L1 |
 | Deathblow / Interact | E | RB / R1 |
 | Quick draw — Reversed Tide | **V** | **D-pad Right** |
@@ -329,8 +344,17 @@ During a fight, her normal personality-based outfit is visible (§14). The plug 
 | Sprint; cliff dive in air after slot 2 | Left Ctrl | L3 |
 | Lock-on | Middle mouse | R3 |
 | Printer / Pause | Tab / Esc | View / Menu |
+| Hide ending subtitles — capture option (**PROPOSED**) | Hidden debug key **F9**, or pause-menu setting; default off | Pause-menu setting; default off |
 
-**Shared left-mouse input:** pressing left mouse starts a Light attack immediately. Holding it for 0.25 s queues one Heavy after the current light; releasing before 0.25 s queues nothing. This keeps light attacks responsive while retaining both bindings. Right mouse and Y / Triangle start a Heavy immediately.
+**Shared left-mouse input:** pressing left mouse starts a Light attack immediately. Holding it for 0.25 s queues one Heavy after the current light; releasing before 0.25 s queues nothing. This keeps light attacks responsive while retaining both bindings. The queued left-mouse attack is always a normal heavy (25 damage / 30 posture).
+
+**Heavy input — decided (v0.6.8, agreed with the coordinator):** for Right mouse / Y / Triangle on the ground:
+- **Levels 1–3:** Heavy fires **on press** as the normal heavy, **25 damage / 30 posture**.
+- **Level 4 onward:** Heavy fires **on release**. A release in **under 0.15 s** gives the normal heavy, **25 / 30**. Holding for **0.60 s** and then releasing gives **Anvil Rise**, **35 / 40**. A release from 0.15 s up to, but not including, 0.60 s is an unfinished charge and also gives the normal heavy (25 / 30). A release at exactly 0.60 s gives Anvil Rise.
+- **No auto-repeat:** each attack needs a fresh press. Holding Heavy from idle, or continuing to hold it after an attack returns to idle, must not start another attack, at any level.
+- From level 5, an airborne Heavy press starts **Drop Anchor** immediately if double jump is unlocked; it does not charge.
+
+The same rule applies in §4.1, §4.5 and §10.5.
 
 Rebinding in settings (target tier).
 
@@ -344,16 +368,19 @@ Rebinding in settings (target tier).
 |---|---|---|---|---|---|---|---|
 | Light 1 | Light | 0.10 | 0.08 | 0.22 | 10 | 8 | Combo starter |
 | Light 2 | Light | 0.08 | 0.08 | 0.22 | 10 | 8 | |
-| Light 3 | Light | 0.10 | 0.10 | 0.35 | 14 | 12 | Combo ender, small knockback |
-| Heavy (Rising Cut) | Heavy | 0.35 | 0.12 | 0.45 | 25 | 30 | Breaks guards of shielding robots; launches light robots slightly |
-| Aerial light (×2) | Light in air | 0.08 | 0.08 | 0.20 | 8 | 6 | Holds height briefly |
-| Aerial plunge | Heavy in air | 0.20 | until land | 0.30 | 22 | 25 | Small shockwave on landing |
+| Light 3 | Light | 0.10 | 0.10 | 0.35 | 14 | 12 | Combo ender below level 3, small knockback |
+| Light 4 — Closing Current | Light after Light 3 | 0.10 | 0.10 | 0.35 | 16 | 14 | Level 3 |
+| Heavy (Rising Cut) | Heavy (§3) | 0.35 | 0.12 | 0.45 | 25 | 30 | Breaks guards of shielding robots; launches light robots slightly |
+| Charged heavy — Anvil Rise | Heavy held ≥0.60 s, then released | 0.00 after release | 0.12 | 0.45 | 35 | 40 | Level 4; the charge comes before startup (**PROPOSED** timing) |
+| Aerial light (×2) — Crosswind Pair | Light in air | 0.08 | 0.08 | 0.20 | 8 | 6 | Holds height briefly |
+| Aerial plunge — Drop Anchor | Heavy in air, on press | 0.20 | until land | 0.30 | 22 | 25 | Small shockwave on landing |
+| Backcurrent riposte | Light within 0.60 s after a perfect parry | 0.08 | 0.08 | 0.24 | 18 | 22 | Level 6; additional to the parry posture damage |
 | Dash strike | Dash + Light | 0.06 | 0.10 | 0.25 | 12 | 10 | Gap closer, 4 m |
 | Deathblow | Interact near broken enemy | Impact at 0.40 s | — | 0.9 total | Kills squad robots; removes the boss's current health segment | — | Invulnerable during animation; the only way to kill a boss |
 
-- **Unlock gating (v0.6.1):** only Light 1–3 and the uncharged Heavy in the table above are starter attacks; deathblow remains available. Dash strike unlocks at level 2, and aerial light and aerial plunge unlock at level 5 after double jump (§10.5). See §4.7 for the complete starter kit.
+- **Unlock gating (v0.6.1):** only Light 1–3 and the uncharged Heavy in the table above are starter attacks; deathblow remains available. Dash strike unlocks at level 2, Closing Current at level 3, Anvil Rise at level 4, aerial light and aerial plunge at level 5 after double jump, and Backcurrent at level 6 (§10.5). See §4.7 for the complete starter kit.
 - Combo input buffer: **0.20 s**. Attacks can be cancelled into dash or parry after the active frames.
-- Hitstop on hit: 0.04 s (light, including aerial light and dash strike), 0.07 s (heavy, including plunge), 0.10 s (perfect parry). Additional values: 0.06 s (normal parry), 0.03 s (guard), 0.05 s (player takes a hit), 0.12 s (player or enemy posture break), 0.12 s (deathblow impact). All hit-stop durations use unscaled real time, excluding pause. Overlapping hit-stops use the longest remaining duration rather than adding together.
+- Hitstop on hit: 0.04 s (light, including Light 4, aerial light, riposte and dash strike), 0.07 s (heavy, including charged heavy and plunge), 0.10 s (perfect parry). Additional values: 0.06 s (normal parry), 0.03 s (guard), 0.05 s (player takes a hit), 0.12 s (player or enemy posture break), 0.12 s (deathblow impact). All hit-stop durations use unscaled real time, excluding pause. Overlapping hit-stops use the longest remaining duration rather than adding together.
 
 ### 4.2 Parry
 
@@ -369,7 +396,10 @@ Pressing Parry opens a parry window. Holding Parry after the window becomes **Gu
 Rules:
 - **Parry spam penalty:** each parry press within 0.30 s of the previous press, including exactly 0.30 s, shortens **the total parry window opened by that repeated press** by 30%, down to a minimum of **0.08 s**. The perfect window scales proportionally and remains half of the total: total windows go **0.20 → 0.14 → 0.098 → 0.08 s**, with perfect windows of 0.10 → 0.07 → 0.049 → 0.04 s. A press more than 0.30 s but less than 0.60 s after the previous one keeps the existing penalty without adding another. The full window recovers after **0.60 s** without pressing. The same inclusive boundary rule applies to shortened windows. Spam and recovery timers use scaled gameplay time.
 - **Unparryable attacks** show a **red glow** on the attacker for at least **0.80 s (48f)** before impact. White parryable attacks show at least **0.33 s (20f)** of warning. These minimums replace the former 0.50 s red warning (**PROPOSED**, v0.6.6). Red attacks must be dodged or jumped. Grabs are unparryable.
-  - **Compliance check (v0.6.7):** the robot attacks in [`sector1-encounters-spec.md`](sector1-encounters-spec.md), [`sector2-encounters-spec.md`](sector2-encounters-spec.md) and [`sector3-encounters-spec.md`](sector3-encounters-spec.md) meet both minimums; the shortest robot white warning is 0.50 s and the shortest red warning is 0.80 s. Kaede and Mireille comply. **Closed (v0.6.7):** Lian's red Low spinning sweep in [`boss1-duelist-spec.md`](boss1-duelist-spec.md) §4 is now **0.80 s (48f)**, as decided. Mireille's counter is now 0.40 s.
+  - **Compliance check (v0.6.8, Unity `4774a77`):** the robot attacks in [sector1-encounters-spec.md](sector1-encounters-spec.md), [sector2-encounters-spec.md](sector2-encounters-spec.md) and [sector3-encounters-spec.md](sector3-encounters-spec.md) meet both minimums; the shortest robot white warning is 0.50 s and the shortest red warning is 0.80 s.
+    - **Boss specs:** Lian, Kaede, Mireille, Iris, Rhea, Noa, Astra and Vela meet the floor. Shortest white / red warnings: Lian **0.33 / 0.80 s**, Kaede **0.35 / 1.00 s**, Mireille **0.40 / 0.90 s** (counter 0.40 s), Noa **0.40 / 1.00 s**, Astra **0.45 / 0.90 s**, Vela **0.60 / 0.80 s**. Rhea's attacks and all her timing variants meet the floor. Iris's initial white warnings are 0.60–1.00 s and her red warnings are 1.00–1.20 s. Vela's gravity slam lands 1.80 s after its red warning starts.
+    - **Closed:** Lian's red Low spinning sweep in [boss1-duelist-spec.md](boss1-duelist-spec.md) §4 is **0.80 s (48f)** in both phases, in `DuelistArchetype.asset` and `DuelistContentFactory.cs`, since **`d5d180c`**. The serialized attacks in the Duelist, Rhea and Kaede assets all meet the floor at `4774a77`.
+    - **Remaining Unity readability gaps (a long enough timer is not a visible warning):** since **`21fa2eb`**, `CombatHud` shows white and red warnings for every boss, including the Iris controller that Noa still uses. Iris's cartwheel still raises only one warning event for its three hits, and her returning ring and second Phase 2 ring have no separate warning. Kaede is still missing rear cues, and Astra and Vela are missing floor decals. The Heptarch's first blade hit has a 0.70 s warning; `TickBlades()` raises its attack-start event on the same frame as each blade hit. Add a separate warning at least 0.33 s before each follow-up blade hit (§13.1).
 - **Projectile parry:** projectiles can be parried; a perfect parry reflects them at the shooter.
 - Parry works in the air (target tier). Disabled in MVP.
 - **Giant-punch exception:** the spectacle parry uses unscaled real time: any fresh Parry press within **0.60 s** succeeds, or **0.90 s** with assist. It overrides the normal window and ignores the spam penalty (§8.3, §13).
@@ -397,11 +427,11 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 1. **Posture break:** posture reaches max while the current segment still has HP. The boss is broken for **2.5 s** and shows a deathblow prompt. If the player does not use the deathblow in time, the boss recovers, posture resets to 0, and she gets 1.0 s of armor. Damage dealt during this break still counts; if it reduces HP to 0, the break becomes a forced break.
 2. **Forced break (HP 0):** HP clamps at **0**. The boss immediately cancels her current attack and hitboxes, her posture is set to max, and she enters a forced break. The deathblow prompt appears at once and stays visible across the arena. **This break never times out.** The boss takes no further damage and cannot recover.
 
-**Deathblow timing:** The cut applies at **0.40 s (frame 24)**, the impact frame, through the hero's animation event `OnDeathblowImpact`. That event removes the HP segment (or kills the squad robot) exactly once and fires the 0.12 s hit-stop, camera shake and audio sting together. The animation continues from 0.40 s to **0.90 s (frame 54)** as follow-through and recovery. Player and target stay locked until 0.90 s. Ending the animation only releases the lock; it must not apply the cut. The prototype's call to `ReceiveDeathblow()` at 0.90 s must move to this impact event.
+**Deathblow timing:** The cut applies at **0.40 s (frame 24)**, the impact frame, through the hero's animation event `OnDeathblowImpact`. That event removes the HP segment (or kills the squad robot) exactly once and fires the 0.12 s hit-stop, camera shake and audio sting (`SFX/Stingers`, §6.6) together. The animation continues from 0.40 s to **0.90 s (frame 54)** as follow-through and recovery. Player and target stay locked until 0.90 s. Ending the animation only releases the lock; it must not apply the cut. The prototype's call to `ReceiveDeathblow()` at 0.90 s must move to this impact event.
 
 **Deathblow result**
 - A deathblow removes the boss's **current health segment**, whether the break came from posture or from HP 0.
-- If segments remain: play a short phase transition (§8.1), reset posture to 0, fill the next segment's HP, and give the boss 1.0 s of armor after the transition.
+- If segments remain: play a short phase transition (§8.1), with the phase-transition stinger on `SFX/Stingers` (§6.6), reset posture to 0, fill the next segment's HP, and give the boss 1.0 s of armor after the transition.
 - If it was the **final segment**: the boss shuts down. **No boss, including the final boss, can die any other way.** Direct damage, reflected projectiles, Focus moves, hazards and falls only reduce HP and never kill a boss.
 - During a forced break, summoned adds stop attacking until the deathblow resolves. On the final deathblow they shut down too.
 - **Prompt and range:** normal deathblows require the player to be within 2.2 m (in Titan Phases 2–3, measured to the gauntlet core; §8.3). For a forced break, pressing Deathblow within 6.0 m dashes the hero to the boss in **0.12 s**, reading `deathblowApproachTime` from [`player-controller-tuning.md`](design/player-controller-tuning.md) §7.4, which owns player movement values; beyond that, an on-screen marker points to her. Only a fresh Deathblow press triggers it.
@@ -427,7 +457,11 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 | `parry_min_window` | 0.08 s total (perfect 0.04 s) |
 | `parry_spam_recovery` | 0.60 s (scaled) without pressing; full window restored |
 | `air_parry_tier` | Target; disabled in MVP |
-| `heavy_hold_threshold` | 0.25 s; left mouse press starts Light, holding queues one Heavy; right mouse / Y starts Heavy immediately |
+| `heavy_hold_threshold` | 0.25 s; left mouse press starts Light, holding queues one **normal** Heavy at every level |
+| `heavy_input_rule` | Right mouse / Y: levels 1–3 fire on press; level 4+ fires on release (§3, §10.5). One fresh press per attack; holding never auto-repeats |
+| `heavy_tap_threshold` | 0.15 s; from level 4, releasing before this gives the normal heavy, 25 damage / 30 posture. Releases from 0.15 s to under 0.60 s also give the normal heavy |
+| `charged_heavy_hold` | 0.60 s; from level 4, releasing at or after this gives Anvil Rise, 35 damage / 40 posture. Holding longer does not auto-fire |
+| `telegraph_min_white` / `telegraph_min_red` | 0.33 s (20f) / 0.80 s (48f) |
 | `parry_arc_degrees` | 140 |
 | `perfect_parry_posture_mult` | 1.5 |
 | `normal_parry_player_posture_frac` | 0.25 |
@@ -452,7 +486,7 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 | `boss_post_break_armor` | 1.0 s |
 | `boss_nonfinal_deathblow` | Remove current segment; advance one phase |
 | `boss_final_deathblow` | Shut down boss |
-| `boss_hp_per_segment` | Sector 1: 300; Sector 2: 360; Sector 3: 320; Final: 360 |
+| `boss_hp_per_segment` | Sector 1: 300; Sector 2: **360 Target / 280 MVP** (Iris, Rhea and Noa; 2 segments); Sector 3: 320; Final: 360 |
 | `deathblow_range` | 2.2 m |
 | `forced_deathblow_range` | 6.0 m (hero dashes to boss) |
 | `deathblow_duration` | 0.9 s |
@@ -460,7 +494,7 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 | `deathblowApproachTime` | 0.12 s, within the 0.90 s deathblow; owned by `player-controller-tuning.md` |
 | `boss_intro_first` | Boss #1: 5.33 s (4 bars, exactly 16/3 s); nameplate at 2.67 s |
 | `boss_intro_retry` | Boss #1: 2.67 s (2 bars, exactly 8/3 s); skippable after 0.5 s |
-| `boss_deathblow_and_phase_transition` | Boss #1: 2.67 s total (2 bars, exactly 8/3 s) from the start of a non-final deathblow to the next phase |
+| `boss_deathblow_and_phase_transition` | Boss #1: 2.67 s total (2 bars, exactly 8/3 s) from the start of a non-final deathblow to the next phase. `phase_transition_stinger_01` (2.667 s, `SFX/Stingers`) starts at the same point: the start of the non-final deathblow (§6.6) |
 | `spectacle_success_posture` | 40 |
 | `spectacle_fail_damage` | 35 |
 | `spectacle_assist_window` | 0.90 s (real time), after 2 consecutive misses |
@@ -576,7 +610,7 @@ Status below refers to **Unity commit 4f55c04**. New or changed values are **PRO
 | Parry / guard | **EXISTS**, unchanged | Q or side mouse / LB | Unchanged (§4.2) | Unchanged | Unchanged | — |
 
 - **Light string:** existing 0.20 s input buffer; the next light starts 0.05 s into recovery. Light range 2.2 m, heavy range 2.5 m. Forward steps stop at walls, ledges and 1.0 m before an enemy. The light and heavy timings and damage match `CombatTuning.cs`; add the fixed forward steps to `KatanaCombatController.cs`.
-- **Heavy:** one hit, no charge at the start. It breaks Bulwark frontal shields. A second heavy hit is not needed for this build. Charged heavy unlocks at level 4 (§10.5).
+- **Heavy:** one hit, fired on press with no charge at levels 1–3. It breaks Bulwark frontal shields. A second heavy hit is not needed for this build. From level 4, Heavy fires on release: **Anvil Rise** after holding 0.60 s, otherwise the normal heavy (§3, §10.5). Holding never auto-repeats.
 - **Quick draw — Reversed Tide:** on the ground, one press sheathes the katana (0.20 s), returns it in one fast horizontal cut across a **3.0 m long, 1.5 m wide** area in front of the hero, and recovers. The 20 damage and 22 posture apply once to each enemy in that area, up to 3. **Cooldown 4.0 s from the press.** No Focus cost and no charge. The hero gets **no i-frames**. A Bulwark's frontal shield **blocks** it. Ordinary enemies do not parry it; **Mireille's existing counter stance still counters it**, as it counters other attacks. It does not show a white or red enemy telegraph. An incoming hit during startup interrupts it; the cooldown still runs. Starts only from idle, running or attack recovery. Stop at walls and ledges.
 - **Dodge dash:** keep 5.0 m, 0.18 s, and the **0.45 s cooldown measured from dash start**, shared by ground and air. Change only the i-frames to **0.00–0.20 s (PROPOSED)**. Previously, and in Unity at 4f55c04, they were **0.05–0.22 s**: 0.17 s total, including **0.04 s after** movement ended. The new window starts immediately, lasts 0.20 s and ends 0.02 s after movement ends. It avoids red and white attacks. Cancelling the dash or hitting a wall does not extend it. The **0.12 s deathblow approach dash** is part of the existing invulnerable deathblow (§4.3); it does not use or reset the dodge cooldown.
 - **Difference from Kaede's Foldstep Draw:** Reversed Tide is a forward draw-cut with no teleport, a fixed 1.5 m step, 3.0 m hit area and 4.0 s cooldown. Foldstep Draw **blinks up to 5 m behind a targeted enemy**, then makes a stronger cut for 28 damage / 30 posture on a 7.0 s cooldown. Kaede's blink gets behind Bulwark shields and targets up to 5 m away.
@@ -670,7 +704,7 @@ Target feel: fast, momentum-friendly, forgiving landings, readable arcs. Referen
 | Move | Input | Tuning | Notes |
 |---|---|---|---|
 | Run | Move | Max speed 8.0 m/s; accel 40 m/s²; decel 50 m/s²; turn rate high | Slight camera FOV increase with speed (70 → 78) |
-| Sprint (optional) | Hold dash | 10.5 m/s | Cut if dash covers the need |
+| Sprint (optional) | Hold Left Ctrl / L3 | 10.5 m/s | Cut if dash covers the need |
 | Jump | Jump | Height 2.2 m; time to apex 0.38 s; derived launch velocity 2 × 2.2 / 0.38 = **11.579 m/s**; derived gravity up 2 × 2.2 / 0.38² = **30.47 m/s²** (30.471 m/s²); gravity down 45 m/s² | Calculate rising physics from height and apex time rather than using a rounded constant. Variable height: releasing early cuts upward velocity by 50% |
 | Double jump | Jump in air | +1.6 m, 0.324 s to apex, once per airtime (**PROPOSED**) | Locked until boss slot 1; MVP (§5.1) |
 | Coyote time | — | 0.12 s | |
@@ -972,15 +1006,29 @@ Source: Peter's roster list, relayed Jan 1, 2027. The styles are locked. **Every
 | Girl | Signature sounds |
 |---|---|
 | Lian | Heavy polearm whoosh, long sweeping arc, armor clink on spins, boot stomp on the charging thrust |
-| Rhea | Furnace roar, hydraulic piston hiss, heavy armor thud on armored hits (`enemy_armored_hit`), gauntlets knocked together |
+| Rhea | Furnace roar, hydraulic piston hiss, irregular overdrive loop with no regular pulse, heavy armor thud on armored hits (`enemy_armored_hit`), gauntlets knocked together |
 | Astra | Bell-like chimes, orbital whir, crystalline disc hum, Titan Core lock pulse |
-| Noa | Revolver cock and hammer click, sharp gunshot, bullet deflect ping, lasso rope whip, cylinder reload spin |
+| Noa | Revolver cock and hammer click, sharp gunshot, one combined fan-burst clip preceded by a red alarm, bullet deflect ping, lasso rope whip, cylinder reload spin |
 | Kaede | Sheath click, fast draw ring, teleport whoosh with a short air snap, delayed slash release |
 | Iris | Ring spin whir, boomerang return flutter, thruster burst, light taunt sting |
 | Vela | Prism chime, gravity hum, turret deploy clack, drone buzz, misfire sputter and wrench clank |
-| Mireille | Ballet shoe tap, rapier swish, echo shimmer 0.40 s later, en garde stance chime, riposte ring |
+| Mireille | Ballet shoe tap, rapier swish, echo shimmer when the echo is created, flash tick 0.20 s before impact, en garde stance chime, riposte ring |
 | Miyako | Staff knock, curse bolt hiss, rising tone per curse stack, heal chime that turns sour when it damages a marked player |
 
+
+**Audio decisions (v0.6.8):**
+- **Astra and Vela shutdown:** the 2.5 s shutdown sound starts with the shrink and **overlaps the gear-tear**; during the gear-tear it is **ducked** under the gear-tear sounds. Play it once and do not restart it. The gear-tear sounds are not ducked.
+- **Rhea overdrive:** her overdrive loop is irregular hydraulic hiss and throb with **no regular pulse**, matching her off-tempo fight. Attack warnings stay clearly audible above it.
+- **Mireille echo shimmer:** `mireille_echo_shimmer` plays **when the white echo is created**. The flash tick plays at **−0.20 s**, 0.20 s before impact. The audio notes at the end of [boss-slot1-mireille.md](boss-slot1-mireille.md) §10.3 are the canonical timing. The 0.40 s delay remains the gameplay delay of the hero's Second Step echo.
+- **Noa fan-the-hammer:** the burst stays **one combined cosmetic sound clip**, not separate per-shot clips. A **red alarm** warns the player during the red warning before the burst.
+
+**Audio Mixer routing (v0.6.8, decided; audio request agreed by the coordinator):**
+- All stingers, including **`phase_transition_stinger_01`**, go under **`SFX/Stingers`**, not the former `Music/Music_Stings`.
+- The **Music** bus contains only **`Music_Sector`** and **`Music_Boss`**. Muting the Music bus during capture therefore does not silence the phase-transition stinger.
+- **Phase-transition timing:** the 2.667 s (exactly 8/3 s) transition timer and `phase_transition_stinger_01` both measure from the **same point, the start of the non-final deathblow**, and both end when the next phase starts (§8.1). Do not start a second full 2.667 s timer after the deathblow lock ends.
+- **Unity at `4774a77`:** `e7719e4` routes deathblow, nameplate and phase-transition stingers through `SFX/Stingers`. The alignment of the 2.667 s transition timer is still in progress in Unity (§13.1).
+
+Music production remains on hold while Peter and Elf decide who owns it.
 
 ---
 
@@ -1047,6 +1095,14 @@ Resolve the lineup **once per run**, when the player confirms the chosen girl. T
 
 **Interim substitute fallback (v0.6.4, PROPOSED):** if a substitute is not ready when a new run starts, skip to the next ready unpicked girl in that slot. If none is ready, keep the assigned substitute and give her the slot's default moves as a placeholder kit. Preserve the slot's traversal reward and recalculate operators for the actual lineup. Save the result for retries and reloads. Full rules: [`parallel-work-breakdown.md`](parallel-work-breakdown.md) §c; per-pick matrix: [`integration-checklist.md`](integration-checklist.md) §3. At `45da707`, Rhea and Noa reuse Iris's fight as a stub.
 
+**Noa debug spawn and availability checks (v0.6.8, PROPOSED):** from [boss-slot2-noa.md](boss-slot2-noa.md) §1.1 and its build order.
+- **Availability:** decide availability once, when a new run resolves its lineup. If the player picked anyone other than Iris, slot 2 is Iris. If the player picked Iris, slot 2 is **Rhea** when Rhea is available and **Noa** when Rhea is unavailable. Never choose the picked girl. In Option A, Noa follows Rhea.
+- **Debug spawn:** add a development-only override that spawns Noa (`G4`) in slot 2. Allow it **only if Noa was not picked**. Noa is a Target reserve and is available in MVP through this debug override.
+- **Save the result:** for either case, recalculate operators from the actual bosses: all girls except the picked girl and the actual bosses, in roster order. Save the overridden or resolved lineup so retry, scene reload and quit/continue keep the same girl.
+- **Spawn:** `Sector2FoundryBootstrap.SpawnBoss()` should attach the separate `NoaBossController` only for `G4`, behind a debug flag at first; use the old stub if her asset is missing, and never attach both controllers. Leave Iris and Rhea unchanged.
+- **Acceptance checks:** pick each of the eight girls and confirm the table above; pick Iris with Rhea available → Rhea; pick Iris with Rhea unavailable → Noa; the debug override to Noa succeeds unless Noa was picked; retry keeps the saved choice. Run Noa through both deathblows, the gear-tear (acrobatics, 100 XP/scrap and Catchline Draw) and the exit.
+- **Unity at `4774a77`:** `BossSlotResolver.Resolve()` only skips the picked girl. It has no availability check, and there is no debug override, so Noa is reachable only through an existing saved lineup that names her.
+
 **MVP:** uses Slots 1, 2 and 3, then the Heptarch Engine, with the same lineup as Target. Sector 2 is shortened; Iris, or Rhea if Iris is picked, grants the acrobatics pack (§11, §15).
 
 **Miyako:** she is **not** in this ordered list. She remains an optional ninth boss in optional stretch Sector 4. Whether she is added and whether she can be picked remain open (§6.5). The intro stays **pick 1 of 8** unless she becomes pickable. **PROPOSED** handling if those decisions go ahead:
@@ -1062,7 +1118,7 @@ Resolve the lineup **once per run**, when the player confirms the chosen girl. T
 - Example: picking Rhea gives **P1 Kaede, P2 Mireille, P3 Noa, P4 Vela**, with P5 dark. Retries and reloads keep the saved order.
 - If an interim fallback changes a boss, rebuild the operator list from the actual bosses when the run starts, using this same order.
 - **Miyako:** she is never an operator unless she is picked. Fighting her as the optional Sector 4 boss does not add her to the operators or change them. If she becomes pickable and the player picks her, five main-roster girls remain as operators and P5 lights. She herself is the chosen girl, so she still does not appear as a hologram; the five remaining girls are placed in the same roster order.
-- **Unity flag:** at `9490059`, `LineupRoller.Roll()` sorts operators by `GirlData.order`, which follows girl IDs G1–G8. Picking Rhea therefore puts Noa on P1 instead of Kaede. Change it to the roster order above without changing which girls are operators. **PROPOSED:** reorder existing saved operator lists on load, keeping the same girls.
+- **Unity flag — fixed in code:** at `9490059`, `LineupRoller.Roll()` sorted operators by `GirlData.order`, which follows girl IDs. Since **`bf13ad8`**, `LineupRoller.OrderOperators()` sorts by roster order, and `CradleChamberBootstrap` applies that order to saved lineups too. The same four girls remain operators.
 - Build and test details: [`heptarch-build-order.md`](heptarch-build-order.md) §2.
 
 #### Linear corridor progression (v0.6.1)
@@ -1145,6 +1201,9 @@ Target asset count: **1 shared humanoid rig, 3 archetype Animator Controllers, 8
 - **Final-boss portraits and holograms:** under Option B, operators were not boss fights in this run, so they wear their normal personality outfits (§2.3). A `FinalOperatorPanel` reads `RunLineup.operatorIds`, looks up each `GirlData`, and spawns one portrait in a horizontal UI layout and one hologram at the arena's operator markers. Tint the engine's accent lights with those girls' colors; this is cosmetic only. Highlight the current speaker's portrait while her subtitle is shown.
 - **Final-fight dialogue:** the subtitle controller receives a speaker ID from the operator rotation and displays that girl's name, portrait and line. If a personal line is missing, show the shared fallback line "She's watching, you know." with the same speaker, and log a warning in development builds.
 - **Ending:** one shared reunion and mask-slip Timeline. Bind the **chosen girl's** existing prefab, which already has a sweet expression and a possessive expression. No separate ending models are needed. Use the chosen girl's personal reunion and mask-slip lines (§6.3), with the shared lines only as fallbacks. Timeline: [`cinematic-spec.md`](cinematic-spec.md) §6.2, measured from the **start of the final deathblow**; title card at 18.5 s, then credits. Afterward, the results screen shows the **chosen girl and roster version**, never a lineup seed (§7.2). **`OnEndingFinished(chosenId, rosterVersion)`** fires once, when the results screen opens.
+- **Trailer — decided by Peter (v0.6.8):** the trailer runs through the Heptarch Engine and **ends on the mask reveal**, with the optional line **"The masquerade ends."** It includes Astra's Titan giant-punch slow-mo parry (§11.2). For trailer capture, the proposed **"Hide ending subtitles"** option hides only the chosen girl's subtitle during `TL_Ending` (below).
+- **Hide ending subtitles — capture option (v0.6.8, PROPOSED):** hides the **chosen girl's subtitle** during the ending cinematic (**`TL_Ending`**) for trailer capture. Toggle it with the **hidden debug key F9** or the **pause-menu setting**; keep both controls in sync. Unity has queued this work. **Default: off**, so normal play shows the subtitle. The option affects **only that subtitle**: the HUD, other captions and audio remain unchanged. Turn it off to show the subtitle again.
+  - The trailer uses **13.0–15.5 s** of the ending, between **`ending_red_shift_01` at 12.0 s** and **`ending_ceramic_crack_01` at 17.0 s**. Enable the option before capturing this segment.
 
 ### 7.5 QA plan for fixed lineups
 
@@ -1179,6 +1238,8 @@ General boss rules:
 - Defeat: stylized shutdown (sparks, lights dimming, kneeling), no gore. Drop **boss gear** + scrap.
 - Arenas are wide and open, with clear space for dashes. Weapons within an archetype share the same hitbox dimensions unless a girl's dedicated kit specifies otherwise: **Kaede uses narrower draw cuts**, 90–120° and up to 3.0 m.
 - **Telegraph minimums (PROPOSED, v0.6.6):** for bosses and robots, white attacks give at least **0.33 s (20f)** and red attacks at least **0.80 s (48f)** of warning (§4.2). Kaede's **matte ivory `#D8D6CC`** clothing is non-emissive and must remain distinct from white **`#FFFFFF`** telegraphs.
+
+- **Signature abilities:** the defeated girl grants her own ability: **Kaede — Foldstep Draw**, **Mireille — Second Step**, **Iris — Wheelstep Rhythm**, **Noa — Catchline Draw**, **Vela — Field Prism**, **Astra — Pocket Astrolabe**. Lian grants **Command Sweep** and Rhea grants **Foundry Piston**. Full values: §10.2.
 
 - **Arena sizes and lock-on:** diameters are snapped to the 2 m module.
 
@@ -1223,10 +1284,10 @@ General boss rules:
 - **First intro:** **5.33 s (4 bars)**. The nameplate slams onto the screen at **2.67 s**, the downbeat of **bar 3**. Phase 1 music and combat start at 5.33 s, the next downbeat.
 - **Retry intro:** **2.67 s (2 bars)**, skippable after the first **0.5 s**, without repeating the intro line.
 - **Intro invulnerability:** both fighters take no damage for the whole intro: 5.33 s on first encounter or 2.67 s on retry, ending early only if the intro is skipped.
-- **Phase transition:** **2.67 s (2 bars)** from the start of the non-final deathblow to Phase 2, trimmed from 2.9 s (formerly 0.9 s + 2.0 s). The deathblow occupies 0–0.90 s, with its impact at 0.40 s; the phase-transition animation starts when the deathblow lock ends and fills the rest of the 2.67 s.
+- **Phase transition:** **2.67 s (2 bars)** from the start of the non-final deathblow to Phase 2, trimmed from 2.9 s (formerly 0.9 s + 2.0 s). The deathblow occupies 0–0.90 s, with its impact at 0.40 s; the phase-transition animation starts when the deathblow lock ends and fills the rest of the 2.67 s. **Stinger:** play `phase_transition_stinger_01` (2.667 s) through **`SFX/Stingers`** at the start of the non-final deathblow. Unity is aligning its offset so the transition timer and the audio file both measure from this same point and end together at 2.667 s (§6.6).
 - **Transition invulnerability and armor:** both fighters are invulnerable for the full 2.67 s and no boss hitboxes are active. The **1.0 s armor starts at 2.67 s**, when Phase 2 combat and its music begin, and ends at **3.67 s**.
 - **Music-synced clock (proposed):** drive intro and non-final deathblow/phase-transition sequences from a start time on the music clock, paused only by the pause menu. The 0.12 s deathblow hit-stop still freezes the characters at impact; keep the deathblow animation and lock at its own 0.90 s of animation time, then absorb that 0.12 s into the following phase-transition animation so Phase 2 still starts on the scheduled downbeat. The phase-transition animation therefore lasts about **1.65 s** with the standard hit-stop (1.77 s if no hit-stop occurs). Music stays at pitch 1 during hit-stop.
-- **Audio follow-up:** the current music direction has a 2-bar (2.67 s) intro sting. Use it for retries and extend it to 4 bars for the first intro, with an accent at the nameplate slam.
+- **Audio follow-up:** the current music direction has a 2-bar (2.67 s) intro sting. Use it for retries and extend it to 4 bars for the first intro, with an accent at the nameplate slam. Route intro and nameplate stingers to **`SFX/Stingers`**; the Music bus contains only `Music_Sector` and `Music_Boss` (§6.6).
 
 - **Parry payoff:** 3 perfect parries in a row stagger her for 1.5 s (free hits). See §4.6 for every posture value.
 - **Gear drop (v0.6.1):** the defeated girl's gear → **double jump + her signature ability**.
@@ -1235,9 +1296,9 @@ General boss rules:
 
 - **Girls (v0.6.1):** **Iris** is the default Sector 2 boss. If Iris is picked, **Rhea** replaces her; **Noa** is the next reserve. Rhea keeps her hydraulic pile-driver gauntlets and Noa her twin revolvers (§7.2). Iris does not grow into a Titan.
 - **Iris fight (v0.6.3, PROPOSED):** full spec in [`boss-sector2-iris.md`](boss-sector2-iris.md). Phase 1: white boomerang rings, partly thrown from platform perches, the grounded Cobalt Cartwheel kick string, the red thruster dive kick and the white wall-kick rebound. Phase 2: add a second boomerang and the red ring trap. Parrying a ring sends it back to Iris. Every aerial move ends in a grounded recovery, and a posture break knocks her down. She is beatable with the grounded starter kit without the level 5 air attacks. **No Titan phase.** Use the Sector 2 health and posture below.
-- **Rhea fighting style:** [`boss-sector2-rhea.md`](boss-sector2-rhea.md), her own unique kit. Rhea is the slot 2 first substitute and fights when Iris is picked, in the shared 28 m Foundry arena. Tear off her pile-driver gauntlets to gain the acrobatics pack and **Foundry Piston**. The spec's **Build readiness** section gives Unity the order for replacing her Iris stub. Original heavy powerhouse and industrial forge-brawler. She strikes with two heavy fist weapons; the glowing core, steam and shockwaves take her color, while telegraphs stay white or red. **Design guardrail:** no suits, political imagery or borrowed catchphrases; Rhea is an original woman whose silhouette is built around her fist weapons.
+- **Rhea fighting style:** [`boss-sector2-rhea.md`](boss-sector2-rhea.md), her own unique kit. Rhea is the slot 2 first substitute and fights when Iris is picked, in the shared 28 m Foundry arena. Tear off her pile-driver gauntlets to gain the acrobatics pack and **Foundry Piston**. The spec's **Build readiness** section gives Unity the order for replacing her Iris stub. Original heavy powerhouse and industrial forge-brawler. She strikes with two heavy fist weapons; the glowing core, steam and shockwaves take her color, while telegraphs stay white or red. **Design guardrail:** no suits, political imagery or borrowed catchphrases; Rhea is an original woman whose silhouette is built around her fist weapons. Since **`9a3813f`**, Rhea spawns with her own `RheaBossController` when her kit asset is available.
 - **Noa fighting style:** [`boss-slot2-noa.md`](boss-slot2-noa.md). Close-range **twin-revolver gun-kata**, mostly grounded. White pistol-whips and roundhouse kicks lead into point-blank shots; perfect-parrying a white shot sends it back. Red fan-the-hammer spray and lasso yank must be dodged. She reloads for **1.5 s** after a spray or **6 shots**, giving the player an opening. Phase 2 adds paired white quick-draw shots. Target adds a wall kick, a longer close-quarters string and a sliding kick. No super armor and no Titan phase.
-- **Health:** 2 segments × 360 HP in Target; **MVP: 2 segments × 280 HP (decided by Peter, Jan 1)** (§11). **Posture:** 120.
+- **Health:** Iris has **2 × 360 HP in Target (720 total)** and **2 × 280 HP in MVP (560 total)**. Rhea and Noa use the same slot values (**decided by Peter, Jan 1**) (§11). At `4774a77`, `Resources/Boss/Sector2.asset` stores only 280 HP per segment, so the Target value is still missing in Unity (§13.1). **Posture:** 120.
 - **Teaches:** with Iris, parrying returning projectiles and dodging dive attacks; with Rhea, guarding against or dodging heavy hits and punishing long recoveries; with Noa, parrying close-range gun-kata and shots and punishing reloads. Show wall-run markings in the arena before the player receives that power.
 
 **Rhea base moves** (Iris uses §6.4; Noa uses [`boss-slot2-noa.md`](boss-slot2-noa.md)):
@@ -1280,10 +1341,28 @@ General boss rules:
 | Phase | Vela |
 |---|---|
 | **1 — normal size** | Prism beams, gravity well and slam, wrench strike; up to **2 turrets** |
-| **2 — first growth, `8 m** | Shared Titan moves plus up to **2 turrets**; Target adds **1 drone** and the forked prism beam |
-| **3 — final growth, `15 m** | Shared Titan moves, including double giant punch; up to **2 turrets**, firing every **2.5 s** instead of 3.0 s; Target adds a second drone. Gravity pull increases from **2.5 to 3.0 m/s** |
+| **2 — first growth, 8 m** | Shared Titan moves plus up to **2 turrets**; Target adds **1 drone** and the forked prism beam |
+| **3 — final growth, 15 m** | Shared Titan moves, including double giant punch; up to **2 turrets**, firing every **2.5 s** instead of 3.0 s; Target adds a second drone. Gravity pull increases from **2.5 to 3.0 m/s** |
 
 Each deathblow clears her gadgets; deployment restarts after her first attack in the next phase.
+
+**Vela Phase 2 attacks (v0.6.8, PROPOSED):** from [boss-slot3-vela.md](boss-slot3-vela.md) §4. Phase 2 is Vela at first growth (8 m), with **320 HP** and **140 posture**. Timings are startup / active / recovery in seconds. Posture is base posture: player posture on an unblocked hit, and Vela's posture on a normal parry; a perfect parry multiplies Vela's posture by 1.5.
+
+| Attack | Telegraph | Startup / Active / Recovery (s) | HP damage | Posture | Hit area | Counterplay |
+|---|---|---|---|---|---|---|
+| **V1 Prism beam** | **White `#FFFFFF`**. Lantern opens; thin white line on the floor; prism chime | **0.90 / 0.15 / 0.90** | 18 | 25 (perfect 37.5) | Straight beam, 40 m long, 1.2 m wide, 0–2.0 m high | Parry as it fires; perfect parry reflects. Sidestep, or jump over it |
+| **V2a Paired prism — first** | **White `#FFFFFF`**. Lantern tilts left; white line | **0.90 / 0.15 / —** | 12 | 18 (perfect 27) | As V1 | Parry or sidestep. A parry on the first beam does not cover the second |
+| **V2b Paired prism — second** | **White `#FFFFFF`**. Lantern tilts right; new white line | **0.60 / 0.15 / 1.00** | 12 | 18 (perfect 27) | As V1, re-aimed | Fresh parry, or sidestep again |
+| **V3 Forked prism** | **White `#FFFFFF`**. Lantern splits into three lenses; three white lines | **1.10 / 0.15 / 1.10** | 20 | 26 (perfect 39) | Three simultaneous straight beams at **−30°, 0°, +30°**; each 40 m long, 1.2 m wide, 0–2.0 m high. The center beam aims at the player. Overlapping beams count as one hit | Parry, which reflects one beam; stand in a gap between lines after they lock; dash across; or jump over |
+| **V4a Gravity well** | **Red `#E0402F`**. Vela tosses a small gravity puck; red circle; inward chevrons; gravity hum | **0.80 / 1.00 / —** | 0 | 0 | Circle **radius 4 m**; pulls during the 1.00 s active period (§4.2) | Run or dash out. The well itself deals no damage |
+| **V4b Gravity slam** | **Red `#E0402F`**, same circle from V4a's first frame; fills inward | **No additional startup; fires immediately after V4a, 1.80 s after the red warning began / 0.20 / 1.00** | 20 | 28 | The same 4 m circle, at **every height** | Leave the circle before impact, or dash through the impact with i-frames. Jumping does not clear it |
+| **T1 Turret bolt** | **White `#FFFFFF`**. Turret barrel and white ring on the bolt | **0.80 / flight, max 2.50 / 0.40** | 10 | 12 (perfect 18) | 14 m/s, straight, radius 0.3 m, range 24 m | Parry toward the turret; perfect parry reflects. Sidestep or destroy the turret |
+| **T2 Drone bolt** | **White `#FFFFFF`**. Drone dips; white ring; rising buzz | **0.70 / flight, max 2.50 / 0.40** | 6 | 10 (perfect 15) | 12 m/s, straight, radius 0.3 m, range 20 m | Parry, sidestep, or cut the drone down |
+| **Titan: giant palm sweep** | **Red `#E0402F`** | **1.10 / 0.30 / 1.00** | 22 | 30 | 140° arc; 10 m in P2, 16 m in P3; 0–1.6 m high | Jump or dash through |
+| **Titan: giant stomp** | **Red `#E0402F`** | **1.20 / 0.20 / 1.10** | 24 | 32 | Local circle only; radius 4 m in P2, 5 m in P3; 0–3.0 m high | Leave the circle or dash out; jumping does not clear it |
+| **Titan: giant punch** | Indigo fist glow, then **white `#FFFFFF`** parry flash | **1.20 / slow-mo prompt / 1.20** | 35 if missed | 50 | Right fist reaches the player anywhere | Spectacle parry within 0.60 s real time, or 0.90 s with assist |
+
+In Phase 2, Vela has up to **2 turrets**; **V3 Forked prism** and **1 drone (T2)** are **Target tier**. In MVP, V3's selection weight moves to V1 and V2. Only one gadget attacks at a time, and only while Vela is idle or recovering. The Phase 1 **V5 Wrench strike** does not return in Phase 2; the Phase 3 finger flick and double giant punch are not yet available. The gravity slam is a local hit with no traveling shockwave.
 
 - **Girls (v0.6.1):** **Astra** (astrolabe disc, default), replaced by **Vela** (prism lantern) if Astra is picked.
 - **Arena:** **48 m** flat circular floor (radius 24 m), with no cover, pits or environmental hazards, used for all three phases at the tip of the inverted Crown Spire. A 15 m giant needs this space. Entry at 180°; the CR8 Titan Core housing stands behind the back rim at 0° **(proposed)**. Lock-on release is **52 m**.
@@ -1561,6 +1640,8 @@ Rules: at most 2 robots attack at once (attack tokens); others circle. Off-scree
 
 After the **final deathblow**, the hero's astral hand takes the defeated girl's signature armor and tech (§2.2). She remains in her full-coverage plug suit (§2.3). The hero immediately modifies that gear and attaches it to his own equipment and **gains her ability at level 1, for free**. This replaces the former boss-gear blueprint system. The signature ability belongs to **the defeated girl**; traversal packs belong to the **boss slot** (§7.2). Robots still drop scrap (§10.1). Boss scrap awards are unchanged.
 
+**Signature abilities by girl:** **Kaede — Foldstep Draw** (`FoldstepDraw`), **Mireille — Second Step** (`SecondStep`), **Iris — Wheelstep Rhythm** (`WheelstepRhythm`), **Noa — Catchline Draw** (`CatchlineDraw`), **Vela — Field Prism** (`FieldPrism`), **Astra — Pocket Astrolabe** (`PocketAstrolabe`). Also **Lian — Command Sweep** and **Rhea — Foundry Piston**. At `4774a77`, `GearTearSequence.Acquire()` grants abilities for Sector 1 and Sector 2 only; Sector 3 stores the gear and credits 120 XP/scrap but does not yet grant Pocket Astrolabe or Field Prism.
+
 **Every ability value and input below is PROPOSED.** A target run gives **3 abilities**, one from each sector boss; MVP gives the Sector 1 and Sector 2 abilities, plus the Conductor ability if built. Each ability works on its own, and any combination of three works without requiring a synergy.
 
 | Girl | Hero ability | Function | Input | Cooldown | Damage / posture | White/red interaction | Tier |
@@ -1653,7 +1734,7 @@ Retired in v0.6.2. Level-ups and stolen abilities replace the former generic pur
 
 The player starts with only the starter moveset (§4.7) and grows through level-ups and boss steals. The level curve depends on **placed encounters**, not elapsed time. All values in this subsection are **PROPOSED**.
 
-**Run-length reference:** the design floor remains **30+ minutes**, and the design target remains **45–60 minutes**. §11 estimates **54.5 minutes** for Target and **51 minutes** for MVP. Separately, **QA estimates the current run at about 20.5 minutes for a skilled player and about 33 minutes for a first clear**. That 20–33 minute range describes QA's estimate of the current run; it is not a design target. The skilled QA estimate is below our floor, and both QA estimates are below our target, so playtests should measure whether the planned content closes that gap. Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** The same encounter-based level curve applies regardless of run time.
+**Run-length reference:** our own internal design floor remains **30+ minutes**, and our own design target remains **45–60 minutes**. §11 estimates **54.5 minutes** for Target and **51 minutes** for MVP. Separately, **QA estimates the current run at about 20.5 minutes for a skilled player and about 33 minutes for a first clear**. That 20–33 minute range describes QA's estimate of the current run; it is not a design target. The skilled QA estimate is below our floor, and both QA estimates are below our target, so playtests should measure whether the planned content closes that gap. Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** The same encounter-based level curve applies regardless of run time.
 
 #### Currency — decided by Peter
 
@@ -1692,10 +1773,10 @@ Levels **1–10**. Each level above 1 adds **+10 max HP** and **+5 max posture**
 |---:|---:|---|
 | 1 | 0 | Starter moveset only (§4.7) |
 | 2 | 60 | **Dash strike:** existing 12 damage / 10 posture, 4 m; unlocked for Light during a dash |
-| 3 | 135 | **Light 4:** after Light 3, press Light again; 0.10 / 0.10 / 0.35 s, 16 damage / 14 posture, 0.4 m step |
-| 4 | 210 | **Charged heavy:** hold Right mouse / Y for **0.60 s**, then release for one heavy dealing 35 damage / 40 posture |
-| 5 | 290 | **Air attacks:** existing two aerial lights and aerial plunge. Requires `DoubleJumpUnlocked` as well |
-| 6 | 440 | **Parry → riposte:** after a perfect parry, press Light within **0.60 s** for one 0.08 s startup counter, 18 damage / 22 posture. Parry and guard windows themselves stay unchanged |
+| 3 | 135 | **Closing Current (Light 4):** after Light 3, press Light again; 0.10 / 0.10 / 0.35 s, 16 damage / 14 posture, 0.4 m step |
+| 4 | 210 | **Anvil Rise (charged heavy):** Heavy changes to firing on release; hold Right mouse / Y for **0.60 s**, then release for 35 damage / 40 posture. A release under 0.15 s, or any release before 0.60 s, gives the normal heavy, 25 / 30 |
+| 5 | 290 | **Crosswind Pair and Drop Anchor:** existing two aerial lights and aerial plunge. Requires `DoubleJumpUnlocked` as well |
+| 6 | 440 | **Backcurrent (parry → riposte):** after a perfect parry, press Light within **0.60 s** for one 0.08 s startup counter, 18 damage / 22 posture. Parry and guard windows themselves stay unchanged |
 | 7 | 550 | **Quick-draw upgrade I:** Reversed Tide cooldown **3.0 s** |
 | 8 | 720 | **Quick-draw upgrade II:** Reversed Tide **28 damage / 30 posture**, still no teleport |
 | 9 | 780 | **+10% basic katana damage**, beyond the HP and posture increase |
@@ -1719,7 +1800,21 @@ Levels **1–10**. Each level above 1 adds **+10 max HP** and **+5 max posture**
 
 Apply each bonus once to the base attack value, before target-specific modifiers such as super armor, and keep fractional values.
 
-**Charged heavy implementation:** before level 4, Heavy starts immediately on press. From level 4, Right mouse / Y charges while held and attacks on release: release before 0.60 s gives the normal heavy, and release at or after 0.60 s gives the charged heavy. The first playtest build keeps only the immediate normal heavy.
+**Level 3–6 unlocks (v0.6.8):** full implementation is in [levelup-unlocks-lv3-6.md](levelup-unlocks-lv3-6.md). Timings are startup / active / recovery in seconds.
+
+| Level | Cumulative XP | Unlock | Result | Main-path position, MVP / Target | Clips and priority |
+|---:|---:|---|---|---|---|
+| 3 | **135** | **Closing Current** | Fourth light: 0.10 / 0.10 / 0.35 s, 16 damage / 14 posture, 0.4 m step | Sector 1 S3 / same | `hero_light_4` — P0 |
+| 4 | **210** | **Anvil Rise** | Charged heavy on release after holding 0.60 s: 0.00 / 0.12 / 0.45 s, 35 / 40 | Boss slot 1 gear-tear / same | `hero_charge_hold`, `hero_heavy_charged` — P1 |
+| 5 | **290** | **Crosswind Pair and Drop Anchor** | Two aerial lights, 8 / 6 each, and a plunge, 22 / 25, with a 2.5 m landing shockwave. **Requires double jump** (`DoubleJumpUnlocked`) | Sector 2 S2 / same | `hero_air_light_1`, `hero_air_light_2`, `hero_air_plunge`, `hero_air_plunge_land` — P1 |
+| 6 | **440** | **Backcurrent** | Riposte: Light within 0.60 s after a perfect parry; 0.08 / 0.08 / 0.24 s, 18 / 22 | Boss slot 2 gear-tear / same | `hero_riposte` — P1 |
+
+- These XP thresholds **match `RunState.cs`** at `4774a77`: `LevelXp` gives levels 3, 4, 5 and 6 at 135, 210, 290 and 440. Unlocks stay automatic and sequential, with no choice menu and no printer cost.
+- **Optional caches:** on the main path the player has **345 XP** before boss 2 in both builds. Collecting **all three optional caches** before boss 2 — Sector 1 O1 (30), Sector 1 O2 (35) and Sector 2 O1 (30) — adds 95 XP and reaches **exactly 440 XP, level 6, just before boss 2**: in MVP on collecting Sector 2 O1 after S2, and in Target on clearing Sector 2 S3. With any one missing, the maximum is 410 and level 6 arrives at boss 2. Only the riposte unlocks early; wall run and the rest of the acrobatics still wait for boss 2.
+- Unity added these level 3–6 unlocks and a level-up toast in **`4fd6905`**, and moved Drop Anchor recovery to the combat clock in **`fe80b3a`**. The eight clips above are still needed; use the stub fallbacks in the unlock spec until they are integrated.
+- Since **`e7719e4`**, Unity moves 8 XP from the clear bonus of several squads to an additional Striker. Each squad's total is unchanged, so the cumulative totals and thresholds below still apply; a level can arrive on an earlier kill within the same squad than the per-kill points in the unlock spec.
+
+**Charged heavy implementation:** at **levels 1–3**, Heavy fires **on press** as the normal heavy, **25 damage / 30 posture**. **From level 4**, Right mouse / Y charges while held and fires **on release**: a release in **under 0.15 s** gives the normal heavy (**25 / 30**), and holding for **0.60 s** then releasing gives **Anvil Rise** (**35 / 40**). Any other release before 0.60 s also gives the normal heavy. Holding beyond 0.60 s keeps the charged pose and does not fire until release. **Holding must not auto-repeat from idle**, at any level; every attack needs a fresh press. Dash, parry, incoming damage or death cancels a charge without an attack (§3).
 
 #### Combined unlock timeline
 
@@ -1751,7 +1846,7 @@ MVP Sector 2 uses two squads: **S1 = 44 + 15 clear = 59**, reaching **277 XP/scr
 
 **Route rules:**
 - The main Target route has **three Sector 1 squads**. If the two-squad variant is used, add the missing 38 XP to the Sector 1 boss reward or to the second squad, so the player still reaches level 3 before Boss #1.
-- Optional caches can grant a level slightly early. Sector 1's two optional caches total 65; collecting both still leaves the player below level 5 before Boss #1. Air attacks always also require double jump. No traversal power unlocks from levels.
+- Optional caches can grant a level slightly early. Sector 1's two optional caches total 65; collecting both still leaves the player below level 5 before Boss #1. Collecting all three optional caches before boss 2 reaches level 6 just before that boss; see the level 3–6 unlocks above. Air attacks always also require double jump. No traversal power unlocks from levels.
 - **MVP includes shortened Sector 2.** MVP Sector 1 gives 108 XP/scrap, Sector 2 gives 59 + 68 = 127, and Sector 3 gives 45 + 64 + 53 = 162. Each sector's squad total matches Target, as do the boss and final-approach rewards. Both builds end at **842 XP/scrap**. There is no MVP transition award. Both builds grant the acrobatics pack after slot 2.
 - **Option A:** use the same level thresholds and scale each reward by **842 / (sum of that route's main-path rewards)**, or award fixed checkpoint XP. Prefer this simpler version: each of the 7 short girl fights gives **40 XP**, and the 7 squads before them each give a fixed **70 XP** total including robot drops (490), plus home-base 30 = **800**; add **42 XP** across the final approach = **842**. Slot rewards still come from the first and second fights.
 - At level 10, further scrap still triggers the intake VFX but grants no additional level or spendable currency.
@@ -1851,6 +1946,9 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 - Official [rules](https://joinaigamejam.com/#/rules): "The game must offer at least 15 minutes of gameplay."
 - Older sources (the pre-kickoff team plan and cached search results) say 30 minutes. They are superseded by the current official site. Recheck before submitting.
 - **Trailer (official FAQ):** "A YouTube or Vimeo trailer can run up to 60 seconds and must include at least 30 seconds of unedited gameplay across one or more clips." Also: "Keep the entire YouTube or Vimeo trailer, including titles and credits, at 60 seconds or less."
+- **Trailer story content — decided by Peter (v0.6.8):** follow [trailer-beat-sheet.md](trailer-beat-sheet.md) through the Heptarch Engine, include Astra's Titan giant-punch slow-mo parry, and **end on the mask reveal**, with the optional line **"The masquerade ends."** This replaces the earlier trailer plan that avoided the ending. Character names in our trailer plans are placeholders.
+- **Trailer capture option (v0.6.8, PROPOSED):** **"Hide ending subtitles"** (§7.4), toggled by hidden debug key **F9** or the pause-menu setting, default **off**. It hides only the chosen girl's subtitle in `TL_Ending` for the trailer segment at **13.0–15.5 s**, between `ending_red_shift_01` (12.0 s) and `ending_ceramic_crack_01` (17.0 s). The HUD, other captions and audio are unchanged.
+- **Trailer FAQ coverage:** the official [FAQ](https://joinaigamejam.com/#/faq) does not define exactly what counts as "unedited" gameplay; that is **unconfirmed** (check Discord #submission-support). Whether a trailer may show the ending is also not covered by the FAQ: **unconfirmed** (check Discord #submission-support).
 - **Deadline (official site):** "Submit the finished game, trailer and cover image by 11:59 PM CT." (Jan 28); the FAQ says to submit "by January 28 at 11:59 PM Central."
 
 **Our own targets (internal, not jam rules):** a design floor of **30+ minutes** and a target of **45–60 minutes** on a first run.
@@ -1880,7 +1978,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 - **PROPOSED (v0.5.9):** faceless protagonist with the 6-swatch hair-colour picker, left-hip katana, astral left hand and basic constellation-thread scrap-intake VFX (§2.1).
 - **PROPOSED (v0.6.0):** one shared gear-tear sequence and stripped-state swap for the three MVP sector bosses, reused by every girl (§2.2, §2.3).
 - Shared reunion + mask-slip ending for all 8 girls, credits.
-- 30+ min playtime floor; estimated first run **51 min**. Estimated boss and main-cast build cost **21 person-days**, **full scope, no cuts (Peter, Jan 1)**, before additional estimates for traversal and abilities.
+- 30+ min playtime floor (**our own target**); estimated first run **51 min**. Estimated boss and main-cast build cost **21 person-days**, **full scope, no cuts (Peter, Jan 1)**, before additional estimates for traversal and abilities.
 
 ### Target (jam ship goal)
 - Everything in MVP, plus:
@@ -1890,7 +1988,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 - Full Heptarch Engine.
 - All eight main girls' stolen abilities and refinements; all 32 personal banter lines and final-engine operator holograms.
 - Foreshadowing comm messages; music and SFX pass; gamepad support.
-- 45–60 min playtime; estimated first run **54.5 min**; estimated boss and main-cast build cost **25 person-days**.
+- 45–60 min playtime (**our own target**); estimated first run **54.5 min**; estimated boss and main-cast build cost **25 person-days**.
 
 ### Stretch
 - Optional Sector 4 (Miyako); allow girls to use additional archetypes.
@@ -1931,7 +2029,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
   - **Scaled gameplay time** (`Time.time`, `Time.deltaTime`): normal and perfect parry windows, parry spam and recovery, movement, dash i-frames, cooldowns, attacks, posture and deathblow windows. If a parry starts before slow-mo or continues through the return ramp, keep accumulating scaled time without restarting or resizing the window.
   - **Unscaled real time:** giant-punch spectacle parry (0.60 s, or 0.90 s with assist), hit-stop, and the 0.15 s ramp back from slow-mo. Hit-stop sets global `Time.timeScale = 0` and freezes scaled gameplay clocks.
   - Use a pause-aware real clock for spectacle timing and hit-stop: `RealClock += paused ? 0 : Time.unscaledDeltaTime`. Pause freezes both clocks. Freeze the spectacle countdown during hit-stop and resume it afterward. Priority: pause → hit-stop → slow-mo → normal. Restore time to 1 and reset the fixed timestep on death, scene unload, interruption and when the encounter ends.
-- **Unscaled UI:** the parry prompt, deathblow prompt, subtitles and menus must remain responsive during slow-mo. Set UI Animators to **Unscaled Time**, run UI countdowns and fades with unscaled time, and use the pause state to pause unscaled cinematics explicitly. Muffle music through an Audio Mixer snapshot.
+- **Unscaled UI:** the parry prompt, deathblow prompt, subtitles and menus must remain responsive during slow-mo. Set UI Animators to **Unscaled Time**, run UI countdowns and fades with unscaled time, and use the pause state to pause unscaled cinematics explicitly. Muffle music through an Audio Mixer snapshot. The Music bus contains only `Music_Sector` and `Music_Boss`; stingers, including `phase_transition_stinger_01`, go under `SFX/Stingers` (§6.6).
 - **Cutscenes:** kidnapping, boss intros, growth transition, deathblows and the ending use Timeline with Cinemachine. The kidnapping and ending are single reusable Timelines whose bindings are assigned from the saved lineup before playing.
 - **Story state:** a runtime run-state object saved to JSON holds the `RunLineup` (roster version, picked girl, sector bosses, final operators, forced flag), `claimed_gear`, `totalXp`, `level`, traversal flags, abilities, ability levels and refinement charges. Save scrap only as `totalXp`; there is no separate spendable scrap balance.
 - **Greybox first:** capsule hero, primitive bosses, readable telegraph colors (white = parryable, red = unparryable). Build the vertical slice with one girl, then add a second girl of the same archetype to verify the modular framework before producing all eight.
@@ -1944,7 +2042,7 @@ This list is based on the `claude-mode` build as of Jan 1, 2027.
 |---|---|---|
 | 1 | Left-palm VFX | Restyle the scrap-intake VFX in `ScrapIntake.cs` from the salvage gauntlet to constellation threads `#00F0FF` ending at the astral left hand. Keep using `HeroLook.LeftPalm`, the **8 m** radius and the **0.40 s** pull |
 | 2 | `OnScrapIntake` | Keep `OnScrapIntake(sourceId, amount, kind)` and the current `ScrapIntakeKind` values `Enemy`, `Cache` and `BossGear`. **`OnScrapIntake` feeds XP:** `Enemy`, `Cache`, `SquadClear` and `ProgressionBonus` add their amount directly to `totalXp` (**1 XP/scrap = 1 XP**) and check for level-ups. **`BossGear` (amount 1) remains an item and gives no XP.** Append `SquadClear` = 3 and `ProgressionBonus` = 4; do not renumber existing values. Grant each reward ID once |
-| 3 | New events | Add to `CombatEvents`: `OnBossGearTearStarted(bossId, gearId)`, `OnBossGearTear(bossId, gearId)`, `OnBossStrippedState(bossId, stripped)`, `OnBossGearAcquired(bossId, gearId)` and `OnBossGearTearEnded(bossId, skipped)` |
+| 3 | Existing gear-tear events | **Exists in code** since `ade8255`; keep them. `CombatEvents` has `OnBossGearTearStarted(bossId, gearId)` at 0.00 s, `OnBossGearTear(bossId, gearId)` and `OnBossStrippedState(bossId, stripped)` at 0.90 s, `OnBossGearAcquired(bossId, gearId)` at 1.30 s and `OnBossGearTearEnded(bossId, skipped)` at 2.50 s. The 0.50 s point is the hand-close grip cue (§2.2) |
 | 4 | Gear-tear hook | Add one shared defeat Timeline that starts after the final deathblow lock ends at **0.90 s**, or after the Sector 3 shrink at **2.10 s**. Do not change deathblow impact or lock, and do not run it for non-final deathblows or the Heptarch. Replace the existing 2.5 s defeat Timeline, gate boss rewards through §2.2 so they fire once, and add skipping and save recovery |
 | 5 | Stripped-state swap | Give each girl prefab separate outer-gear renderers (weapons, armor plates, signature gear) and a plug-suit underlayer or swappable material set. On `OnBossGearTear`, hide or detach the outer gear and show the plug suit. Reset to normal on retry; restore from saved `gearStripped` on load |
 | 6 | Character Artist model change | Replace the hero's gauntlet mesh with a translucent astral left-hand mesh and a wrist tech cuff, using a URP transparent emissive astral material. In greybox, replace the `SalvageGauntlet` cube in `HeroLook.cs` with an astral-hand placeholder and keep `LeftPalm`. Make each boss's signature gear a separate detachable piece with a socket |
@@ -1952,36 +2050,64 @@ This list is based on the `claude-mode` build as of Jan 1, 2027.
 | 8 | **Starter kit — playtest priority** | Reuse existing light, heavy, single jump, dash and parry/guard from 4f55c04. Add fixed forward steps and **Reversed Tide** on **V / D-pad Right**. Set dash i-frames to **0.00–0.20 s**. Keep cooldown 0.45 s from dash start and deathblow approach 0.12 s. Lock all non-starter moves at level 1 (§4.7) |
 | 9 | **BossSlotResolver** | Replace the lineup roller with `BossSlotResolver` and an ordered `BossRoster` list: **Lian, Kaede, Mireille, Iris, Rhea, Noa, Astra, Vela**. Resolve by `GirlData.bossSlot`. Remove seed display from results and pause screens. Keep saved `RunLineup` |
 | 10 | **GirlData and slots** | Add `bossSlot`, `isOptionalSector4`, `stolenAbility`, hero attachment socket and `unlockedAbilityPrefab`. Set Iris to slot 2, Rhea and Noa to slot 2, Astra and Vela to slot 3. Resolve Titan growth from the **sector slot**, not from Iris's fighting style. Do not renumber the existing `FightingStyle` enum; Iris may retain Conductor as her animation base while `bossSlot = 2` |
-| 11 | **Ability system** | Add an ability inventory and controller with cooldowns, passive traversal slots, one MVP active slot and three Target active slots. Bind **F / RT, R / LT, C / D-pad Down**. Add `OnAbilityAcquired(abilityId, girlId, slot)` and `OnAbilityUsed(abilityId, slot)`. `OnBossGearAcquired(bossId, gearId)` now attaches the stolen gear to the hero and grants abilities instead of unlocking a blueprint. Fire gear acquisition first, then one acquisition event per new ability, in order: slot traversal, then signature ability. Make all grants idempotent by boss ID |
+| 11 | **Ability system** | Add an ability inventory and controller with cooldowns, passive traversal slots, one MVP active slot and three Target active slots. Bind **F / RT, R / LT, C / D-pad Down**. Add `OnAbilityAcquired(abilityId, girlId, slot)` and `OnAbilityUsed(abilityId, slot)`. The 1.30 s gear-tear point attaches the stolen gear to the hero and grants abilities instead of unlocking a blueprint. Keep the implemented order in `GearTearSequence.Acquire()`: **abilities first** (slot traversal, then signature ability), **then scrap credit**, **then `OnBossGearAcquired(bossId, gearId)`** and `OnBossRewardsGranted` (§2.2). Add the missing Sector 3 abilities. Make all grants idempotent by boss ID |
 | 12 | **Ability slot UI** | Show equipped signature abilities, cooldown sweeps and key/gamepad prompts. Show passive traversal unlocks in a small notification and in the pause menu. Empty MVP slots are hidden |
 | 13 | **Traversal** | Add saved `DoubleJumpUnlocked` and `AcrobaticsUnlocked`, false by default. Existing wall run and wall jump in `ThirdPersonPlayerController.cs` must check `AcrobaticsUnlocked`. Add double jump, cliff dive, self-catch and marked hard-landing damage. IDs: `DoubleJump`, `WallRun`, `WallJump`, `CliffDiveSelfCatch`. Update greybox routes |
-| 14 | **XP and levels** | Add saved total XP and level, an **XP bar** and level number on the HUD, and `OnLevelUp(previousLevel, newLevel)`. Create a `ProgressionTable` ScriptableObject containing cumulative thresholds and unlocks for levels 1–10, plus robot, squad-clear and boss rewards. Check unlocks before every level-gated attack. Set cumulative XP/scrap thresholds to **0, 60, 135, 210, 290, 440, 550, 720, 780, 840**. Retain the serialized `scrap` fields and label their values **XP/scrap**; `Sector3.asset.scrap = 120` credits 120 XP. Remove the former MVP transition award; retain support for the optional short-route bonus in §10.5 |
+| 14 | **XP and levels** | Add saved total XP and level, an **XP bar** and level number on the HUD, and `OnLevelUp(previousLevel, newLevel)`. Create a `ProgressionTable` ScriptableObject containing cumulative thresholds and unlocks for levels 1–10, plus robot, squad-clear and boss rewards. Check unlocks before every level-gated attack. Set cumulative XP/scrap thresholds to **0, 60, 135, 210, 290, 440, 550, 720, 780, 840**. Retain the serialized `scrap` fields and label their values **XP/scrap**; `Sector3.asset.scrap = 120` credits 120 XP. Remove the former MVP transition award; retain support for the optional short-route bonus in §10.5 **At `4774a77`:** `RunState.LevelXp` matches these thresholds; level 3–6 moves and the level-up toast were added in `4fd6905`. |
 | 15 | **Printer and saves** | Change printer UI to **Stolen Gear**: graft preview, equip/switch and **free ability refinement**. Remove scrap prices and purchases, and use free refinement charges. Unlock the home-base exit after inspecting the printer. Migrate any existing saved spendable scrap into `totalXp` only if that amount was not already counted; otherwise keep `totalXp` and remove the separate balance. Save level, XP, reward IDs, abilities, ability levels, equipped slots, traversal flags and refinement charges |
 | 16 | **Heptarch balance** | Apply §10.2 ability damage reduction and per-segment cap during the Heptarch Engine fight |
 | 17 | **Game feel controller** | Add one `GameFeelController` driven by a ScriptableObject for §4.8. Reuse the existing `TimeController` (§13) for hit-stop and level-up slow-motion, preserving giant-punch slow-motion and pause priority. Use unscaled time and restore normal time on scene changes |
-| 18 | **Combat feedback VFX and audio** | Use `MaterialPropertyBlock` or a pooled overlay for the 60 ms hit flash; pool spark particles and damage-number UI. Apply camera shake as an offset on a camera child, with an accessibility toggle. Add knockback to light robots only. Play layered one-shots through pooled `AudioSource` components and an Audio Mixer for music ducking |
+| 18 | **Combat feedback VFX and audio** | Use `MaterialPropertyBlock` or a pooled overlay for the 60 ms hit flash; pool spark particles and damage-number UI. Apply camera shake as an offset on a camera child, with an accessibility toggle. Add knockback to light robots only. Play layered one-shots through pooled `AudioSource` components and an Audio Mixer for music ducking **Mixer (v0.6.8):** route all stingers, including `phase_transition_stinger_01`, to **`SFX/Stingers`**, not `Music/Music_Stings`. The Music bus contains only **`Music_Sector`** and **`Music_Boss`** (§6.6). |
 | 19 | **Progression feedback UI** | Subscribe to `OnScrapIntake`, `OnLevelUp`, `OnBossGearTearEnded` and `OnAbilityAcquired` for scrap pops, rising-pitch audio, level-up bursts and the new-ability card. Visual scrap fragments must not grant additional XP. Add `OnNearMissDodge` once per dash when an incoming attack is avoided by dodge i-frames, and a cosmetic combo counter |
 
 | 20 | **Death screen and instant retry** | Save a death snapshot containing boss ID, phase, remaining health of each segment and best attempt. Build the §4.8 death screen with Retry focused. Add one-button in-place reset to **CP2** for bosses and the last checkpoint otherwise; target **≤1.5 s**, maximum **2.0 s** to control. Skip seen intros |
 | 21 | **Traversal previews and synergies** | Place gold cache markers, Sector 1 preview ledges and walls, and the gated optional caches in §4.8. Add the optional synergies through existing attack and ability controllers. Add animated button feedback and camera look-ahead |
 | 22 | **Sector 2 scene and flow** | Create `Assets/_Game/Scenes/Sector2_Foundry.unity` from `sector2-greybox-spec.md`, with the corridor, arena and post-boss teaching route. Add it to Build Settings. Connect **Sector1_Skybridge → Sector2_Foundry → Sector3_Approach** in both MVP and Target; retire the direct Sector 1 → Sector 3 MVP path and `Sector3_Placeholder` from the full MVP flow. Save at Sector 1 post-boss K1 and activate Sector 2 CP0 on arrival. The early §4.7 Sector 1-only playtest can still end after Boss #1 |
-| 23 | **Sector 2 variants and data** | Create `Assets/_Game/Resources/Boss/Sector2.asset` and a Sector 2 `SectorData` entry: **2 segments**, **360 HP per segment Target / 280 MVP (**decided by Peter, Jan 1**)**, posture **120**, `scrap` **100** XP/scrap, `lockOnReleaseDistance = 30`, `arenaDiameter = 28`, slot reward `AcrobaticsPack`. If one asset is shared, add an MVP health override rather than overwriting Target health. MVP removes the **30 m** Target-only section and S3; store encounter compositions and clear bonuses in squad data |
+| 23 | **Sector 2 variants and data** | Create `Assets/_Game/Resources/Boss/Sector2.asset` and a Sector 2 `SectorData` entry: **2 segments**, **360 HP per segment Target / 280 MVP (**decided by Peter, Jan 1**)**, posture **120**, `scrap` **100** XP/scrap, `lockOnReleaseDistance = 30`, `arenaDiameter = 28`, slot reward `AcrobaticsPack`. If one asset is shared, add an MVP health override rather than overwriting Target health. MVP removes the **30 m** Target-only section and S3; store encounter compositions and clear bonuses in squad data **Open at `4774a77`:** `Sector2.asset` still stores only 280 HP per segment. |
 | 24 | **Sector 2 bosses and acrobatics** | Set `BossSlotResolver` active slots to **1, 2, 3** in both builds. Build Iris as the default Sector 2 boss from `Girls/Iris.asset`, Rhea as substitute from `Girls/Rhea.asset`, and Noa from [`boss-slot2-noa.md`](boss-slot2-noa.md) as a separate gun-kata fight for Target or debug override, with Catchline Draw enabled whenever her kit is ready. **Fixed in code since `eb4072c`, pending a playtest:** `Sector2FoundryBootstrap.ResolveGirl()` now reads the saved lineup, so picking Rhea gives Iris. Build Rhea's unique kit using the **Build readiness** order in [`boss-sector2-rhea.md`](boss-sector2-rhea.md). Create Iris's twin hovering rings and VFX, aerial and wall-launch clips, signature outer gear and gear-tear attachments, and hero Wall run, Wall jump, Cliff dive and self-catch clips. Enable acrobatics in MVP after the slot 2 steal |
 | 25 | **Foundry arena and greybox assets** | Reuse Sector 1 greybox prefabs, Striker and Gunner prefabs, K1 printer prefab and `ambience_foundry_loop.wav`. Add Foundry corridor materials, four **8 × 6 m** wall panels, two **4 × 4 m**, **1 m** platforms with ramps, two steam vents, fall volumes and checkpoints CP0–CP4 plus traversal checkpoints. Bake NavMesh across arena platforms and ramps. Existing concept art is in `concept-art/world/2027-01-01/sector2/` |
 | 26 | **Remove old MVP routes and update intro** | Remove the MVP acrobatics bypass geometry or switching for Sector 3 S3-A and S3-C; both builds use the gated route. Disable the former extra MVP squads now that Sector 2 ships (**decided by Peter, Jan 1**). Use the same **26 s** kidnapping Timeline and **3 bosses + 4 operators** in both builds; light Heptarch plinths 1–4 and leave plinth 5 dark in both |
 | 27 | **Required MVP acrobatics grant and gates (v0.6.3)** | Enable the slot 2 acrobatics pack through the Sector 2 boss gear-tear in MVP and Target. Fire `OnAbilityAcquired` for `WallRun`, `WallJump` and `CliffDiveSelfCatch`, gate the Sector 2 exit and Sector 3 routes on them, and remove any MVP bypass. Files and acceptance checks are below |
 | 28 | **Vela gravity and events (v0.6.6)** | Add the external horizontal pull input to the player controller (§5) and clear it on every exit. Add **`OnVelaGadgetDeployed(bossId, gadgetId, type, position)`**, **`OnVelaGadgetRemoved(bossId, gadgetId, reason)`**, **`OnVelaGravityChanged(bossId, state, center, radius)`**, **`OnVelaMisfireWarning(bossId, deviceId)`**, **`OnVelaMisfireStarted` / `OnVelaMisfireEnded(bossId, deviceId, interrupted)`** and **`OnVelaBanter(girlId, hookId, subtitle)`**. Reuse shared Titan events ([`boss-slot3-vela.md`](boss-slot3-vela.md) §10) |
-| 29 | **Kaede and Mireille kits (v0.6.6)** | Replace the single shared Duelist lookup with per-girl assets, states and events (§13) |
-| 30 | **Cinematics (v0.6.6)** | Replace the 22 s, two-boss kidnapping in `PairingLoungeBootstrap` with the 26 s, three-boss sequence. Start the ending clock with the final deathblow; `EndingBeat` currently starts about **0.9 s** late. Show chosen girl and roster version on results ([`cinematic-spec.md`](cinematic-spec.md) §8) |
+| 29 | **Kaede and Mireille kits (v0.6.6)** | Replace the single shared Duelist lookup with per-girl assets, states and events (§13) Kaede and Iris deathblows and parries are connected since `1f6d8de`. Follow the build-readiness order in [boss-slot1-mireille.md](boss-slot1-mireille.md) for Mireille. |
+| 30 | **Cinematics (v0.6.6)** | Replace the 22 s, two-boss kidnapping in `PairingLoungeBootstrap` with the 26 s, three-boss sequence. Start the ending clock with the final deathblow; `EndingBeat` currently starts about **0.9 s** late. Show chosen girl and roster version on results ([`cinematic-spec.md`](cinematic-spec.md) §8) **Queued (v0.6.8, PROPOSED):** add **"Hide ending subtitles"**, toggled by F9 and a pause-menu setting, default off (§7.4). |
 | 31 | **Sector 2 and 3 encounters (v0.6.6)** | Implement waves and compositions from [`sector2-encounters-spec.md`](sector2-encounters-spec.md) and [`sector3-encounters-spec.md`](sector3-encounters-spec.md) |
 
-| 32 | **Rhea unique kit (v0.6.7)** | Create `Boss/RheaArchetype` and `RheaBossController`; follow the stub-replacement order in [`boss-sector2-rhea.md`](boss-sector2-rhea.md). First connect Sector 2 deathblows and parries for both Iris and Rhea, and implement the usable Foundry Piston |
-| 33 | **Lian low spinning sweep (v0.6.7)** | Set both `startupFrames` and `startupFramesPhase2` of `low_sweep` to **48**, in `Resources/Boss/DuelistArchetype.asset` and `DuelistContentFactory.cs`. Both were still 42 at `9490059` |
-| 34 | **Heptarch twin-blade parries (v0.6.7)** | Each parried Twin blade hit must add posture to the engine: **27** for a perfect parry and **18** for a normal parry. `HeptarchBossController` does not subscribe to `ParryResolver.OnParryResolved`, and its `NotifyParried()` is empty |
-| 35 | **Heptarch plinths and operator order (v0.6.7)** | Light P1–P4 only and leave **P5 dark** in MVP and Target for every normal pick. The current code shows a fifth hologram. Sort operators by the §7.2 roster order instead of girl ID, and use that order for speakers |
-| 36 | **Restore the final approach (v0.6.7)** | `Sector3Flow` currently goes from the Sector 3 boss straight to the Cradle Chamber, where a main-path player arrives with **727 XP/scrap, level 8**. Restore both final-approach squads (**54 + 61 = 115 XP/scrap**) and the printer before the finale, so the player arrives with **842 XP/scrap, level 10** |
+| 32 | **Rhea unique kit (v0.6.7)** | **Partly implemented:** `9a3813f` added `RheaBossController` and `Boss/RheaArchetype` with Rhea's jab, hook and grab, plus Foundry Piston; `21fa2eb` shows every boss on the HUD. Continue with the remaining stub-replacement order in [boss-sector2-rhea.md](boss-sector2-rhea.md) |
+| 33 | **Lian low spinning sweep (v0.6.7)** | **Fixed in `d5d180c`.** Both `startupFrames` and `startupFramesPhase2` of `low_sweep` are **48** in `Resources/Boss/DuelistArchetype.asset`, and the `DuelistContentFactory.cs` red hit is 48. Both were 42 at `9490059` |
+| 34 | **Heptarch twin-blade parries (v0.6.7)** | **Fixed in `154d610`.** `HeptarchBossController` subscribes to `ParryResolver.OnParryResolved`; each parried Twin blade hit adds **27** posture for a perfect parry and **18** for a normal parry, outside armor and breaks |
+| 35 | **Heptarch plinths and operator order (v0.6.7)** | **Fixed in `154d610` and `bf13ad8`.** `154d610` lit P1–P4 and left **P5 dark**; `bf13ad8` sorts operators by the §7.2 roster order and names the speakers |
+| 36 | **Restore the final approach (v0.6.7)** | **Fixed in `154d610`; entrance opened in `21fa2eb`.** `Sector3Flow` still loads the Cradle Chamber, but `CradleChamberBootstrap` now starts the player on the final approach inside that scene, with both squads (**54 + 61 = 115 XP/scrap**) and the printer before the final gate. A main-path player reaches the engine with **842 XP/scrap, level 10** |
+| 37 | **Mireille spawn (v0.6.8)** | **Open.** In `GreyboxArenaBootstrap.EnsureDuelist()`, spawn a Mireille stub for `G8` with her own gear and Second Step, then follow the stub-replacement order in [boss-slot1-mireille.md](boss-slot1-mireille.md) |
+| 38 | **Noa selection and kit (v0.6.8)** | **Open.** Add the debug spawn and availability checks in §7.2, then follow the 11-step stub-replacement order in [boss-slot2-noa.md](boss-slot2-noa.md): finishable, readable fight → debug spawn → data and controller → minimal kit → rewards → core attacks → ammo and interrupts → arena behavior → intro and transition → Target attacks → final presentation. The first step's deathblows, parries and initial HUD warnings are done |
+| 39 | **Astra and Vela Titan fixes and Vela kit (v0.6.8)** | **Open.** Fix the shared transitions and other Titan issues listed in [boss-sector3-astra.md](boss-sector3-astra.md), then follow the nine-step stub-replacement order in [boss-slot3-vela.md](boss-slot3-vela.md): keep fallback → fix shared Titan controller → make Conductor data-driven → minimal Vela kit → rest of core kit and misfire → turrets → Target content (§8.3) → banter and audio → final presentation |
+| 40 | **Heavy input (v0.6.8)** | Implement §3. Until `3edf250`, `KatanaCombatController.BufferInputs()` queued a Heavy whenever the button was held while idle, so holding Heavy **auto-repeated**. **Removed in `4fd6905`**, which fires Heavy on press below level 4 and on release from level 4. Keep holding from auto-repeating at every level, and verify it in a playtest |
+| 41 | **Phase-transition stinger (v0.6.8)** | Route all stingers to `SFX/Stingers`; done in `e7719e4`. The Music bus contains only `Music_Sector` and `Music_Boss`. **Open:** align the 2.667 s `phase_transition_stinger_01` offset with `DuelistBossController`, which at `4774a77` still starts its full 8/3 s transition timer when `PhaseTransition` begins, after the deathblow lock. Both must measure from the start of the non-final deathblow (§6.6) |
 
-#### Current integration status — `45da707` (v0.6.5)
+#### Current integration status — `4774a77` (v0.6.8)
+
+Checked read-only on `claude-mode` at **`4774a77`**; Unity was not run for this check. "Fixed" means fixed in code and still subject to playtesting.
+
+| Known issue | Status at `4774a77` | Commit | Evidence and remaining work |
+|---|---|---|---|
+| Kaede and Iris missing from deathblow scan and parry events | **Fixed** | `1f6d8de` | `KatanaCombatController` checks all live `IDeathblowTarget` components (registered in `CombatRegistry` since `1f25fec`); Kaede and Iris subscribe to `ParryResolver` |
+| Mireille assigned as boss spawns Lian | **Open** | Last change `eb4072c` | `GreyboxArenaBootstrap.EnsureDuelist()` spawns Kaede for `G5` and Lian otherwise. This happens when the lineup assigns **Mireille** as the boss. Picking Mireille in the intro correctly makes Lian the default boss (§7.2) |
+| Vela runs Astra's fight | **Open** | Checked `4774a77` | `Sector3ArenaBootstrap` puts every Sector 3 girl on `ConductorBossController` |
+| Noa's stub has no telegraphs | **Fixed** for initial attacks | `21fa2eb` | `CombatHud` shows white and red warnings for every boss. Noa still uses `IrisBossController` |
+| Follow-up warnings for Iris, Noa and the Heptarch | **Open** | Checked `4774a77` | Iris's cartwheel raises one warning for three hits; her returning ring and second Phase 2 ring have no separate warnings. `HeptarchBossController.TickBlades()` raises attack-start on the same frame as each blade hit (§4.2) |
+| Astra's transitions last 7.30 s instead of 6.40 s | **Open** | Checked `4774a77` | `EndDeathblowLock()` starts a full 6.40 s transition after the 0.90 s deathblow; `OnTitanCoreAbsorbed` also fires early |
+| Lian's sweep warning too short | **Fixed** | `d5d180c` | 48 frames (0.80 s) in both the asset and factory |
+| Final approach missing | **Fixed** | `154d610`; entrance `21fa2eb` | `CradleChamberBootstrap` builds the approach with both squads (54 + 61) and the printer |
+| Heptarch twin-blade parries give no posture | **Fixed** | `154d610` | 27 posture for a perfect parry, 18 for a normal parry |
+| Heptarch plinths and operator order | **Fixed** | `154d610`, `bf13ad8` | P5 stays dark; operators follow roster order |
+| Sector 2 Target HP missing | **Open** | Checked `4774a77` | `Sector2.asset` stores only 280 HP per segment; Target needs 360 |
+| Noa debug spawn and availability checks | **Open** | Checked `4774a77` | See §7.2 |
+| Sector 3 signature abilities not granted | **Open** | Checked `4774a77` | `GearTearSequence` does not grant Pocket Astrolabe or Field Prism (§10.2) |
+| Heavy auto-repeats while held from idle | **Fixed** | `4fd6905` | The previous behavior existed through `3edf250`. Keep the no-repeat rule in §3 |
+| Phase-transition stinger routing | **Fixed** | `e7719e4` | Stingers route through `SFX/Stingers` |
+| Phase-transition timer and stinger offset differ | **Open**, in progress in Unity | Checked `4774a77` | `DuelistBossController` still starts its 8/3 s transition after the deathblow lock. Both must measure from the start of the non-final deathblow (§6.6) |
+
+#### Previous integration status — `45da707` (v0.6.5)
 
 Sector 2, Iris and the acrobatics grant are now playable, with QA pending. Run the full [`integration-checklist.md`](integration-checklist.md). **Fixed in code since `eb4072c`, pending a playtest:** `Sector2FoundryBootstrap.ResolveGirl()` now reads the saved lineup, so picking Rhea gives Iris. Other remaining items found in the code: `Sector2.asset` stores 280 HP and still needs the Target value of 360 HP. Check the final-approach squads, because `Sector3Flow` loads the Cradle Chamber directly. The original requirements below remain the acceptance criteria.
 
@@ -1994,7 +2120,7 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 **Required in both MVP and Target:**
 
 1. **Connect Sector 2.** Create `Assets/_Game/Resources/Boss/Sector2.asset` (`id = sector2`) and add it between Sector 1 and Sector 3 in `BossRoster.asset` `activeSectors`. Replace the seeded draw in `Assets/_Game/Scripts/Flow/LineupRoller.cs` with the fixed slots in §7.2; slot 2 is Iris (**G6**, `Assets/_Game/Resources/Girls/Iris.asset`), then Rhea, then Noa, skipping the picked girl. Add `GameFlow.Sector2Scene = "Sector2_Foundry"` in `Assets/_Game/Scripts/Flow/GameFlow.cs` for `Assets/_Game/Scenes/Sector2_Foundry.unity`, and pass it as `nextScene` from `Assets/_Game/Scripts/Flow/Sector1Flow.cs` instead of `GameFlow.Sector3Scene`.
-2. **Enable the slot 2 acrobatics pack grant through the Sector 2 boss gear-tear.** On the final deathblow of the Sector 2 boss, Iris or her substitute, call `GearTearSequence.Begin("sector2", ...)` in `Assets/_Game/Scripts/Flow/GearTearSequence.cs` with **100 XP/scrap**. At **1.30 s**, `Acquire()` must call `RunState.UnlockAcrobatics()` and set `RunState.AcrobaticsUnlocked` in `Assets/_Game/Scripts/Flow/RunState.cs`. Add `OnAbilityAcquired(abilityId, girlId, slot)` to `Assets/_Game/Scripts/Combat/CombatEvents.cs`; it does not exist at this commit. After `OnBossGearAcquired`, fire, in order:
+2. **Enable the slot 2 acrobatics pack grant through the Sector 2 boss gear-tear.** On the final deathblow of the Sector 2 boss, Iris or her substitute, call `GearTearSequence.Begin("sector2", ...)` in `Assets/_Game/Scripts/Flow/GearTearSequence.cs` with **100 XP/scrap**. At **1.30 s**, `Acquire()` must call `RunState.UnlockAcrobatics()` and set `RunState.AcrobaticsUnlocked` in `Assets/_Game/Scripts/Flow/RunState.cs`. Use `OnAbilityAcquired(abilityId, girlId, slot)` in `Assets/_Game/Scripts/Combat/CombatEvents.cs`; it exists at `4774a77`. Before crediting scrap and firing `OnBossGearAcquired`, fire, in order:
    - `OnAbilityAcquired(WallRun, girlId, 2)` — wall run
    - `OnAbilityAcquired(WallJump, girlId, 2)` — wall jump
    - `OnAbilityAcquired(CliffDiveSelfCatch, girlId, 2)` — cliff dive and self-catch
@@ -2009,6 +2135,8 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 
 ---
 ## 14. Art direction notes (for Elf and art bots)
+
+- **Animation clip list (v0.6.8):** [animation-clip-list.md](animation-clip-list.md) lists **271 clips** for the hero and bosses: **213 new** clips to author, **57** that can be adapted (36 derived from other clips and 21 from the existing hero mockup), and **1** already in Unity. Deliver in priority order from P0 to P4; the fifteen starting P0 clips support the first friends playtest. The eight level 3–6 hero clips are also listed in §10.5.
 
 - Style: stylized 3D anime, clean silhouettes, not chibi, not photoreal. Unity URP toon materials.
 - Palette: cool cyan/steel city, magenta **`#E83BD0`** (**PROPOSED**) / crimson accents for the chosen girl (magenta is reserved for her), white-gold parry sparks, red for danger telegraphs and the ending.
@@ -2101,3 +2229,4 @@ Add these entries to `AI_DISCLOSURE.md` when the doc is committed.
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.5 revision: refreshed parallel work breakdown against commit 45da707, end-to-end integration checklist, and links to upcoming specs | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.6 revision; Sector 2 and Sector 3 encounter specs; cinematic spec; Kaede, Vela, Mireille and Noa boss specs | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.7 revision: Rhea unique-kit refresh, Lian sweep timing fix, Heptarch operator order and level 9/10 clarification, based on a read-only check of commit 9490059 | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.6.8 revision and player-controller tuning corrections: Heavy input, level 3–6 unlocks, boss and audio updates, trailer ending and capture option, based on a read-only check of commit 4774a77 | Jan 1, 2027 (America/Detroit) |

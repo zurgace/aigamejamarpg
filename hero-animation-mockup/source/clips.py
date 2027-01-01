@@ -27,34 +27,85 @@ SPRINT = dict(
 
 # --- Event frames and code-side feel values ----------------------------------
 # build.py writes these to timing.json for the viewer and for Unity animation events.
+# Combat numbers follow docs/GDD.md v0.3, sections 4 and 9. At 60 FPS, 0.10 s is 6 frames.
+#   active       first and last frame that can hit; the first one is also the contact frame
+#   cancel_from  first frame that can be cancelled into a dash or a parry
+#   free_from    first frame that can be cancelled into anything, such as the next attack
+#   armed        the katana is already in the hand at frame 0
+# Damage for the mob is borrowed from the Duelist's blade combo and dash charge, because the
+# GDD gives its robots no attack numbers yet.
+
+
+def strike(startup, active, recovery, damage, posture, **more):
+    last = startup + active - 1
+    return {"active": [startup, last], "contact": startup, "cancel_from": last + 1,
+            "free_from": startup + active + recovery, "damage": damage, "posture": posture, **more}
+
+
+def rush(frames, left, forward):
+    return {"frames": frames, "left": left, "forward": forward}
+
+
+_dash = {"invulnerable": [3, 13], "cancel_from": 14, "free_from": 14}
+_hook = dict(damage=12, posture=20, parryable=True, reach=1.35, move=rush([25, 32], 0.0, 0.40))
 EVENTS = {
     "Stand": {}, "Jog": {"speed": JOG["speed"]}, "Sprint": {"speed": SPRINT["speed"]},
-    "Attack_Light1": {"draw": 5, "active": [11, 14], "contact": 12, "cancel_from": 20, "sheathe": 50},
-    "Attack_Light1_Whiff": {"draw": 5, "active": [11, 14], "contact": 12, "cancel_from": 38, "sheathe": 68},
-    "Hit_Light": {"cancel_from": 18}, "Hit_Heavy": {"cancel_from": 42},
-    "Dodge": {"invulnerable": [2, 13], "cancel_from": 15,
-              "move": {"frames": [0, 12], "left": 0.95, "forward": 0.0}},
+    "Sheathe": {"armed": True, "sheathe": 30, "cancel_from": 0, "free_from": 0},
+    "Attack_Light1": strike(6, 5, 13, 10, 8, draw=2, reach=1.8),
+    "Attack_Light1_Whiff": strike(6, 5, 23, 10, 8, draw=2, reach=1.8),
+    "Attack_Light2": strike(5, 5, 13, 10, 8, armed=True, reach=1.8),
+    "Attack_Light3": strike(6, 6, 21, 14, 12, armed=True, reach=2.0),
+    "Attack_Heavy": strike(21, 7, 27, 25, 30, draw=6, reach=1.8, heavy=True),
+    "Attack_Dash": strike(4, 6, 15, 12, 10, draw=1, reach=1.9, move=rush([0, 7], 0.0, 4.0)),
+    "Deathblow": {"draw": 3, "contact": 14, "cancel_from": 54, "free_from": 54, "invulnerable": [0, 54], "slash": [30, 33], "distance": 1.35},
+    "Parry": {"draw": 1, "cancel_from": 12, "free_from": 18},
+    "Guard": {"armed": True},
+    "Parry_Perfect": {"armed": True, "cancel_from": 4, "free_from": 8},
+    "Parry_Normal": {"armed": True, "cancel_from": 6, "free_from": 12},
+    "Guard_Hit": {"armed": True, "cancel_from": 12, "free_from": 16},
+    "Stagger": {"armed": True, "cancel_from": 72, "free_from": 72},
+    "Hit_Light": {"cancel_from": 18, "free_from": 18}, "Hit_Heavy": {"cancel_from": 42, "free_from": 42},
+    "Dash_F": {**_dash, "move": rush([0, 11], 0.0, 5.0)},
+    "Dash_B": {**_dash, "move": rush([0, 11], 0.0, -5.0)},
+    "Dash_L": {**_dash, "move": rush([0, 11], 5.0, 0.0)},
+    "Dash_R": {**_dash, "move": rush([0, 11], -5.0, 0.0)},
     "Mob_Stand": {},
-    "Mob_Attack": {"telegraph": [0, 27], "active": [31, 34], "contact": 32, "cancel_from": 58,
-                   "move": {"frames": [25, 32], "left": 0.0, "forward": 0.40}},
-    "Mob_Attack_Whiff": {"telegraph": [0, 27], "active": [31, 34], "contact": 32, "cancel_from": 84,
-                         "move": {"frames": [25, 32], "left": 0.0, "forward": 0.40}},
-    "Mob_Hit_Light": {"cancel_from": 20}, "Mob_Hit_Heavy": {"cancel_from": 48},
-    "Mob_Dodge": {"invulnerable": [2, 13], "cancel_from": 17,
-                  "move": {"frames": [1, 13], "left": 0.0, "forward": -0.75}},
+    "Mob_Attack": {**strike(32, 3, 23, **_hook), "telegraph": [6, 31]},
+    "Mob_Attack_Whiff": {**strike(32, 3, 49, **_hook), "telegraph": [6, 31]},
+    "Mob_Attack2": {**strike(24, 3, 25, **{**_hook, "move": rush([17, 24], 0.0, 0.35)}), "telegraph": [4, 23]},
+    "Mob_Attack_Red": strike(48, 4, 38, 25, 35, parryable=False, heavy=True, reach=1.5, telegraph=[18, 47],
+                             move=rush([38, 48], 0.0, 0.50)),
+    "Mob_Hit_Light": {"cancel_from": 26, "free_from": 26}, "Mob_Hit_Heavy": {"cancel_from": 48, "free_from": 48},
+    "Mob_Parried": {"cancel_from": 24, "free_from": 24},
+    "Mob_Broken": {"cancel_from": 180, "free_from": 180},
+    "Mob_Deathblow": {"contact": 14, "hold": True}, "Mob_Shutdown": {"hold": True},
+    "Mob_Dodge": {"invulnerable": [2, 13], "cancel_from": 17, "free_from": 17, "move": rush([1, 13], 0.0, -0.75)},
+}
+RULES = {
+    "parry_perfect_frames": 6, "parry_normal_frames": 12, "parry_spam_frames": 18, "parry_spam_reset_frames": 36,
+    "parry_spam_shrink": 0.30, "parry_min_frames": 4.8,
+    "perfect_posture_multiplier": 1.5, "normal_parry_posture_fraction": 0.25, "guard_posture_fraction": 0.60,
+    "hero_health": 100, "hero_posture": 100, "hero_posture_recovery": 15, "hero_posture_delay": 1.5,
+    "mob_health": 40, "mob_posture": 40, "mob_posture_recovery": 8, "mob_posture_delay": 2.0,
+    "stagger_damage_multiplier": 1.25, "deathblow_range": 2.2, "combo_buffer_frames": 12, "dash_cooldown_frames": 27,
+    "run_acceleration": 40, "run_deceleration": 50,
 }
 FEEL = {
     "blend_seconds": 0.12,
-    "hitstop_light_frames": 4,
-    "hitstop_heavy_frames": 7,
-    "counter_hitstop_frames": 12,
+    "hitstop_light_frames": 2,
+    "hitstop_heavy_frames": 4,
+    "hitstop_parry_frames": 6,
+    "hitstop_deathblow_frames": 4,
+    "counter_hitstop_frames": 5,
     "counter_slowdown_frames": 16,
     "counter_slowdown_scale": 0.5,
     "near_miss_slowdown_frames": 12,
     "near_miss_slowdown_scale": 0.5,
     "victim_shake_metres": 0.035,
-    "knockback_light_metres": 0.35,
+    "knockback_light_metres": 0.15,
+    "knockback_ender_metres": 0.45,
     "knockback_heavy_metres": 0.95,
+    "knockback_parry_metres": 0.35,
     "camera_kick_metres": 0.05,
 }
 
@@ -106,7 +157,8 @@ HERO = dict(
     rfoot=(-0.14, -0.06, 0), rfoot_rot=(0, -32), rknee=(-0.45, 1, 0), rtoe=0,
     lhand=(0.28, 0.05, 1.0), lhand_rot=(0, 0, 0), lelbow=(0.55, -0.8, -0.1), lclav=(0, 0, 0), on_saya=1.0,
     rhand=(-0.30, 0.10, 0.95), rhand_rot=(0, 0, 0), relbow=(-0.45, -0.9, 0), rclav=(0, 0, 0),
-    on_hilt=0.0, sword=None, sword_to_hilt=0.0,
+    on_hilt=0.0, sword=None, sword_to_hilt=0.0, two_hands=0.0,
+    grip=(0.19, 0.27, 1.0), blade=(0.16, -0.88, -0.42), edge=(0.88, 0.16, 0),
 )
 MOB = dict(
     HERO, hips_pos=(0, -0.02, -0.10), hips_rot=(8, -18, 0), spine=(8, 4, 0), chest=(8, 6, 0), head=(6, 0, 0),
@@ -197,83 +249,277 @@ def locomotion(t, c, sprinting):
     return pose
 
 
-# --- Attack: quick-draw cut, then resheathe ------------------------------------------
+# --- Katana: shared stances ------------------------------------------------------------
+# grip is the right fist, blade points to the tip, edge is the cutting side (it leads the swing).
 
-DRAW = EVENTS["Attack_Light1"]["draw"]
+
+def flow(keys, t):
+    """Blend through whole or partial poses. The first and last key must be whole poses."""
+    first = keys[0][1]
+    return {name: first[name] if first[name] is None else
+            curve([(f, pose[name]) for f, pose in keys if pose.get(name) is not None], t) for name in first}
 
 
-def attack(t, whiff):
-    """Startup and contact are identical on hit and whiff, so code can pick the branch at contact."""
-    whiff = whiff and t > EVENTS["Attack_Light1"]["contact"]
-    sheathe = EVENTS["Attack_Light1_Whiff" if whiff else "Attack_Light1"]["sheathe"]
-    end = sheathe + 16
-    channels = {
-        "hips_pos": [(0, None), (5, (0.01, 0.02, -0.13)), (12, (0, 0.26, -0.17))],
-        "hips_rot": [(0, None), (5, (9, 16, 0)), (12, (9, -12, 0))],
-        "spine": [(0, None), (5, (7, 12, 0)), (12, (5, -4, 0))],
-        "chest": [(0, None), (5, (6, 16, 0)), (12, (3, -6, 0))],
-        "head": [(0, None), (5, (4, 0, 0)), (12, (2, 0, 0))],
-        "rfoot": [(0, None), (2, None), (7, (-0.10, 0.28, 0.09)), (11, (-0.09, 0.56, 0)), (12, (-0.09, 0.56, 0))],
-        "rfoot_rot": [(0, None), (4, (18, -18)), (9, (-10, -4)), (11, (0, -2)), (12, (0, -2))],
-        "lfoot_rot": [(0, None), (5, (4, 10)), (12, (34, 16))],
-        "ltoe": [(0, 0), (5, 4), (12, 34)],
-        "rclav": [(0, None), (5, (0, 14, 0)), (12, (0, 8, 0))],
-        "relbow": [(0, None), (5, (-0.7, 0.1, -0.7)), (12, (-0.5, -0.2, -0.8))],
-    }
-    grip = [(DRAW, (0.19, 0.27, 1.0)), (8, (0.16, 0.58, 1.15)), (10, (0.12, 0.82, 1.24)), (12, (-0.04, 0.98, 1.28))]
-    blade = [(DRAW, (0.16, -0.88, -0.42)), (8, (0.86, -0.42, -0.14)), (10, (0.90, 0.40, 0)), (12, (0.40, 0.91, 0.03))]
-    if whiff:
-        # Nothing stops the blade: it carries past, drags the body round, and the stance breaks.
-        late = {
-            "hips_pos": [(17, (-0.05, 0.36, -0.20)), (24, (-0.08, 0.38, -0.21)), (36, (-0.04, 0.30, -0.17)), (54, (0, 0.10, -0.08)), (end, None)],
-            "hips_rot": [(17, (13, -42, -5)), (24, (15, -50, -7)), (36, (11, -34, -3)), (54, (4, 0, 0)), (end, None)],
-            "spine": [(17, (9, -16, -4)), (24, (11, -20, -6)), (36, (8, -12, -2)), (54, (3, 6, 0)), (end, None)],
-            "chest": [(17, (8, -20, -4)), (24, (10, -24, -5)), (36, (7, -14, -2)), (54, (3, 12, 0)), (end, None)],
-            "head": [(17, (8, -22, 0)), (24, (12, -26, -4)), (36, (4, -6, 0)), (54, (2, 2, 0)), (end, None)],
-            "rfoot": [(44, (-0.09, 0.56, 0)), (51, (-0.11, 0.26, 0.07)), (58, None), (end, None)],
-            "rfoot_rot": [(44, (0, -2)), (51, (12, -16)), (58, None), (end, None)],
-            "lfoot_rot": [(20, (46, 20)), (36, (36, 16)), (48, (4, 8)), (end, None)],
-            "ltoe": [(20, 46), (36, 36), (48, 4), (end, 0)],
-            "on_saya": [(0, 1), (13, 1), (18, 0), (42, 0), (56, 1), (end, 1)],
-            "lhand": [(0, None), (13, (0.30, 0.10, 1.0)), (20, (0.46, 0.34, 1.16)), (40, (0.42, 0.34, 1.08)), (56, None), (end, None)],
-            "rclav": [(24, (0, -14, 0)), (50, (0, 6, 0)), (end, None)],
-            "relbow": [(24, (-0.2, -0.6, -0.8)), (50, (-0.7, 0, -0.7)), (end, None)],
-        }
-        grip += [(14, (-0.34, 0.90, 1.26)), (18, (-0.72, 0.44, 1.12)), (24, (-0.78, 0.26, 1.04)),
-                 (36, (-0.64, 0.50, 1.04)), (48, (-0.24, 0.70, 1.14)), (60, (0.10, 0.50, 1.22)), (sheathe, (0.19, 0.27, 1.0))]
-        blade += [(14, (-0.52, 0.85, 0)), (18, (-0.95, 0.28, -0.18)), (24, (-0.96, 0.12, -0.26)),
-                  (36, (-0.72, 0.60, -0.34)), (48, (0.25, 0.92, -0.28)), (54, (0.90, 0.30, -0.30)),
-                  (60, (0.45, -0.80, -0.40)), (sheathe, (0.16, -0.88, -0.42))]
+def wield(pose, t, draw=0, blend=0, sheathe=None):
+    """Put the katana in the hand from the draw frame to the sheathe frame."""
+    if t < draw:
+        pose["on_hilt"] = smooth(t, 0, draw - 0.5)
+    elif sheathe is None or t <= sheathe:
+        pose["sword"] = (pose["grip"], pose["blade"], pose["edge"])
+        out = 1 - smooth(t, draw, draw + blend) if blend else 0
+        pose["sword_to_hilt"] = max(out, smooth(t, sheathe - 8, sheathe) if sheathe else 0)
     else:
-        late = {
-            "hips_pos": [(16, (-0.02, 0.31, -0.18)), (20, (-0.02, 0.31, -0.18)), (38, (0, 0.10, -0.08)), (end, None)],
-            "hips_rot": [(16, (8, -28, 0)), (20, (8, -30, 0)), (38, (3, 2, 0)), (end, None)],
-            "spine": [(16, (4, -8, 0)), (20, (4, -9, 0)), (38, (3, 7, 0)), (end, None)],
-            "chest": [(16, (1, -10, 0)), (20, (1, -11, 0)), (38, (3, 13, 0)), (end, None)],
-            "head": [(20, (2, 0, 0)), (38, (4, 4, 0)), (end, None)],
-            "rfoot": [(26, (-0.09, 0.56, 0)), (33, (-0.11, 0.26, 0.07)), (40, None), (end, None)],
-            "rfoot_rot": [(26, (0, -2)), (33, (12, -16)), (40, None), (end, None)],
-            "lfoot_rot": [(20, (38, 18)), (32, (4, 8)), (end, None)],
-            "ltoe": [(20, 38), (32, 4), (end, 0)],
-            "rclav": [(20, (0, -6, 0)), (36, (0, 8, 0)), (end, None)],
-            "relbow": [(20, (-0.3, -0.4, -0.85)), (36, (-0.7, 0, -0.7)), (end, None)],
-        }
-        grip += [(14, (-0.34, 0.90, 1.29)), (17, (-0.60, 0.66, 1.28)), (20, (-0.62, 0.62, 1.26)),
-                 (30, (-0.28, 0.68, 1.16)), (42, (0.10, 0.50, 1.22)), (sheathe, (0.19, 0.27, 1.0))]
-        blade += [(14, (-0.46, 0.89, 0.06)), (17, (-0.80, 0.58, 0.12)), (20, (-0.84, 0.52, 0.12)),
-                  (30, (-0.05, 0.94, -0.30)), (36, (0.88, 0.35, -0.30)), (42, (0.45, -0.80, -0.40)),
-                  (sheathe, (0.16, -0.88, -0.42))]
-    for name, keys in late.items():
-        channels[name] = channels.get(name, []) + keys
-    pose = keyed(HERO, channels, t)
-    if DRAW <= t <= sheathe:
-        pose["sword"] = (curve(grip, t), curve(blade, t))
-        pose["sword_to_hilt"] = max(1 - smooth(t, DRAW, DRAW + 3), smooth(t, sheathe - 8, sheathe))
-    elif t < DRAW:
-        pose["on_hilt"] = smooth(t, 0, DRAW - 0.5)
-    else:
-        pose["on_hilt"] = 1 - smooth(t, sheathe + 1, end)
+        pose["on_hilt"] = 1 - smooth(t, sheathe + 1, sheathe + 14)
     return pose
+
+
+LUNGE = dict(rfoot=(-0.09, 0.56, 0), rfoot_rot=(0, -2), lfoot_rot=(34, 16), ltoe=34)
+STEP_BACK = dict(rfoot=(-0.11, 0.26, 0.06), rfoot_rot=(10, -16), lfoot_rot=(6, 8), ltoe=6)
+# Every armed clip ends here, so any of them can lead into Sheathe or the next attack.
+READY = dict(
+    HERO, hips_pos=(0, 0.02, -0.08), hips_rot=(4, -10, 0), spine=(3, 2, 0), chest=(3, 2, 0),
+    relbow=(-0.5, -0.7, -0.4),
+    grip=(-0.24, 0.38, 1.00), blade=(0.12, 0.90, -0.42), edge=(-0.45, -0.3, -0.84),
+)
+GUARD = dict(
+    READY, hips_pos=(0, -0.03, -0.13), hips_rot=(6, -8, 0), spine=(4, 2, 0), chest=(4, 4, 0), head=(3, 0, 0),
+    relbow=(-0.8, -0.1, -0.6), grip=(-0.23, 0.44, 1.30), blade=(0.88, 0.10, 0.46), edge=(-0.10, 0.99, 0),
+)
+# Where Light 1 and Light 2 finish. The next cut starts from the same pose.
+AFTER_LIGHT1 = dict(
+    READY, **LUNGE, hips_pos=(-0.02, 0.30, -0.18), hips_rot=(8, -30, 0), spine=(4, -9, 0), chest=(1, -11, 0),
+    head=(2, 0, 0), rclav=(0, -6, 0), relbow=(-0.5, -0.3, -0.8),
+    grip=(-0.60, 0.58, 1.24), blade=(-0.86, 0.46, 0.20), edge=(0.46, 0.86, 0),
+)
+AFTER_LIGHT2 = dict(
+    AFTER_LIGHT1, hips_pos=(0.01, 0.30, -0.17), hips_rot=(8, 14, 0), spine=(4, 8, 0), chest=(3, 12, 0),
+    rclav=(0, 12, 0), relbow=(-0.8, 0, -0.5),
+    grip=(0.26, 0.58, 1.22), blade=(0.86, 0.30, 0.42), edge=(-0.2, 0.95, -0.25),
+)
+
+
+# --- Katana: attacks -------------------------------------------------------------------
+
+
+def light1(t, whiff=False):
+    """Quick-draw cut, left to right. Hit and whiff match up to contact, so code picks the branch there."""
+    cut = [
+        (0, HERO),
+        (2, dict(hips_pos=(0.01, 0.02, -0.13), hips_rot=(9, 16, 0), spine=(7, 12, 0), chest=(6, 16, 0), head=(4, 0, 0),
+                 rclav=(0, 14, 0), relbow=(-0.7, 0.1, -0.7), rfoot=(-0.12, 0.10, 0.06), rfoot_rot=(14, -20), ltoe=4, lfoot_rot=(4, 10))),
+        (4, dict(rfoot=(-0.10, 0.44, 0.06), rfoot_rot=(-8, -6), grip=(0.15, 0.62, 1.16), blade=(0.92, -0.32, -0.12), edge=(0.3, 0.95, 0))),
+        (5, dict(grip=(0.11, 0.84, 1.24), blade=(0.88, 0.46, 0), edge=(-0.46, 0.88, 0))),
+        (6, dict(LUNGE, hips_pos=(0, 0.26, -0.17), hips_rot=(9, -12, 0), spine=(5, -4, 0), chest=(3, -6, 0), head=(2, 0, 0),
+                 rclav=(0, 8, 0), relbow=(-0.5, -0.2, -0.8), grip=(-0.04, 0.98, 1.28), blade=(0.40, 0.91, 0.03), edge=(-0.91, 0.40, 0))),
+        (7, dict(grip=(-0.34, 0.90, 1.28), blade=(-0.46, 0.89, 0.05), edge=(-0.89, -0.46, 0))),
+    ]
+    if whiff and t > 6:
+        # Nothing stops the blade: it carries past, drags the body round, and the stance breaks.
+        cut += [
+            (10, dict(hips_pos=(-0.05, 0.36, -0.20), hips_rot=(13, -42, -5), spine=(9, -16, -4), chest=(8, -20, -4), head=(8, -22, 0),
+                      lfoot_rot=(46, 20), ltoe=46, on_saya=0, lhand=(0.44, 0.34, 1.14),
+                      grip=(-0.72, 0.44, 1.12), blade=(-0.95, 0.28, -0.18), edge=(-0.28, -0.95, 0))),
+            (16, dict(hips_pos=(-0.08, 0.38, -0.21), hips_rot=(15, -50, -7), spine=(11, -20, -6), chest=(10, -24, -5), head=(12, -26, -4),
+                      rclav=(0, -14, 0), relbow=(-0.2, -0.6, -0.8), lhand=(0.46, 0.34, 1.14),
+                      grip=(-0.78, 0.26, 1.04), blade=(-0.96, 0.12, -0.26), edge=(-0.12, -0.96, 0))),
+            (30, dict(LUNGE, hips_pos=(-0.04, 0.28, -0.17), hips_rot=(10, -32, -3), on_saya=0, lhand=(0.40, 0.30, 1.06),
+                      grip=(-0.58, 0.44, 1.00), blade=(-0.70, 0.55, -0.45), edge=(-0.5, -0.3, -0.8))),
+            (40, STEP_BACK), (50, READY),
+        ]
+    else:
+        cut += [
+            (9, dict(hips_rot=(8, -28, 0), rclav=(0, -6, 0), grip=(-0.60, 0.66, 1.28), blade=(-0.80, 0.58, 0.12), edge=(-0.58, -0.80, 0.1))),
+            (12, dict(hips_pos=(-0.02, 0.31, -0.18), grip=(-0.62, 0.62, 1.26), blade=(-0.86, 0.50, 0.14), edge=(-0.5, -0.80, 0.3))),
+            (17, dict(edge=(0, 0.15, 1))), (21, dict(edge=(0.40, 0.75, 0.5))),
+            (24, AFTER_LIGHT1), (32, STEP_BACK), (42, READY),
+        ]
+    return wield(flow(cut, t), t, draw=2, blend=2)
+
+
+def light2(t):
+    """Return cut, right to left, out of Light 1."""
+    return wield(flow([
+        (0, AFTER_LIGHT1),
+        (2, dict(hips_rot=(8, -36, 0), chest=(1, -17, 0), grip=(-0.60, 0.46, 1.32), blade=(-0.95, 0.12, 0.28), edge=(0.12, 0.98, 0))),
+        (4, dict(grip=(-0.42, 0.82, 1.32), blade=(-0.72, 0.68, 0.14), edge=(0.68, 0.72, 0))),
+        (5, dict(hips_pos=(0.01, 0.36, -0.19), hips_rot=(10, -4, 0), spine=(5, 5, 0), chest=(3, 8, 0), rclav=(0, 8, 0), relbow=(-0.7, -0.2, -0.7),
+                 grip=(-0.12, 0.99, 1.28), blade=(-0.20, 0.97, 0.06), edge=(0.97, 0.20, 0))),
+        (6, dict(grip=(0.10, 0.95, 1.24), blade=(0.40, 0.91, 0), edge=(0.91, -0.40, 0))),
+        (8, dict(hips_rot=(10, 16, 0), spine=(5, 11, 0), chest=(3, 17, 0), grip=(0.30, 0.76, 1.16), blade=(0.88, 0.46, -0.08), edge=(0.46, -0.88, 0))),
+        (11, dict(hips_rot=(10, 20, 0), chest=(3, 19, 0), rclav=(0, 14, 0), grip=(0.34, 0.68, 1.13), blade=(0.95, 0.28, -0.08), edge=(0.28, -0.95, 0.2))),
+        (16, dict(edge=(0, 0.1, 1))), (20, dict(edge=(-0.3, 0.8, 0.5))),
+        (23, AFTER_LIGHT2), (31, STEP_BACK), (40, READY),
+    ], t), t)
+
+
+def light3(t):
+    """Two-handed downward ender with a full step through."""
+    return wield(flow([
+        (0, AFTER_LIGHT2),
+        (1, dict(edge=(0, 0.9, 0.35), two_hands=0)),
+        (2, dict(on_saya=0.4, grip=(0.06, 0.52, 1.60), blade=(0.52, -0.16, 0.84), edge=(0.3, 0.9, 0.1))),
+        (3, dict(hips_pos=(0, 0.34, -0.09), hips_rot=(-2, 0, 0), spine=(-5, 0, 0), chest=(-8, 0, 0), head=(4, 0, 0), two_hands=1,
+                 lfoot=(0.13, 0.56, 0.10), lfoot_rot=(14, 6), ltoe=0, relbow=(-0.8, 0.5, 0.2), lelbow=(0.8, 0.7, 0), on_saya=0,
+                 grip=(-0.03, 0.54, 1.88), blade=(0.15, -0.45, 0.88), edge=(0, 0.89, 0.45))),
+        (4, dict(grip=(-0.05, 0.76, 1.84), blade=(0.08, -0.10, 0.99), edge=(0, 1, 0.1))),
+        (6, dict(hips_pos=(0, 0.56, -0.16), hips_rot=(12, 2, 0), spine=(8, 0, 0), chest=(8, 0, 0), lfoot=(0.13, 0.94, 0), lfoot_rot=(0, 4),
+                 rfoot_rot=(26, -10), rtoe=26, grip=(-0.04, 1.34, 1.08), blade=(0, 0.95, 0.30), edge=(0, 0.30, -0.95))),
+        (8, dict(hips_pos=(0, 0.62, -0.24), hips_rot=(18, 4, 0), spine=(11, 0, 0), chest=(11, 0, 0), head=(6, 0, 0),
+                 rfoot_rot=(40, -10), rtoe=40, grip=(-0.04, 1.16, 0.66), blade=(0.03, 0.89, -0.45), edge=(0, -0.45, -0.89))),
+        (11, dict(hips_pos=(0, 0.63, -0.26), grip=(-0.05, 1.11, 0.60), blade=(0.05, 0.84, -0.54), edge=(0, -0.54, -0.84))),
+        (20, dict(hips_pos=(0, 0.60, -0.24), hips_rot=(17, 3, 0), two_hands=1, rfoot_rot=(38, -10), rtoe=38, lfoot=(0.13, 0.94, 0), rfoot=(-0.09, 0.56, 0),
+                  on_saya=0, relbow=(-0.8, 0.2, 0), lelbow=(0.9, 0.1, 0), grip=(-0.06, 1.08, 0.62), blade=(0.05, 0.84, -0.54))),
+        (30, dict(hips_pos=(0, 0.38, -0.15), two_hands=0.5, on_saya=0.5, grip=(-0.18, 0.74, 0.74), blade=(0.07, 0.86, -0.5), lfoot=(0.13, 0.66, 0.07), lfoot_rot=(12, 4), rfoot_rot=(6, -14), rtoe=6)),
+        (37, dict(two_hands=0, lfoot=(0.13, 0.20, 0), rfoot=(-0.11, 0.34, 0.06))),
+        (46, READY),
+    ], t), t)
+
+
+def heavy(t):
+    """Rising Cut: drop low with the blade behind, hold, then drive up through the target."""
+    return wield(flow([
+        (0, HERO),
+        (6, dict(hips_pos=(0.01, 0, -0.14), hips_rot=(10, 12, 0), spine=(8, 10, 0), chest=(7, 12, 0), rclav=(0, 12, 0), relbow=(-0.7, 0.1, -0.7))),
+        (8, dict(grip=(0.12, 0.54, 1.08), blade=(0.85, -0.35, -0.30), edge=(0.3, 0.9, 0))),
+        (10, dict(grip=(-0.08, 0.56, 1.02), blade=(0.45, 0.80, -0.38), edge=(-0.3, 0.6, 0.7))),
+        (12, dict(grip=(-0.38, 0.38, 0.80), blade=(-0.52, 0.50, -0.70), edge=(0.5, 0.75, 0.1))),
+        (15, dict(hips_pos=(-0.04, -0.05, -0.27), hips_rot=(16, -34, -3), spine=(9, -10, 0), chest=(9, -14, 0), head=(0, 0, 0),
+                  rclav=(0, -8, 0), relbow=(-0.5, -0.8, 0), grip=(-0.46, -0.10, 0.72), blade=(-0.42, -0.70, -0.45), edge=(0.1, 0.5, -0.85))),
+        (19, dict(hips_pos=(-0.04, -0.04, -0.29), hips_rot=(18, -34, -3), chest=(10, -14, 0), on_saya=0.9, rfoot=None, grip=(-0.48, -0.12, 0.71), blade=(-0.38, -0.75, -0.45), edge=(0, 0.5, -0.85),
+                  rfoot_rot=(0, -32))),
+        (20, dict(rfoot=(-0.12, 0.30, 0.05), grip=(-0.34, 0.42, 0.72), blade=(-0.20, 0.35, -0.90), edge=(0, 0.92, 0.36))),
+        (21, dict(LUNGE, hips_pos=(0, 0.28, -0.18), hips_rot=(8, -4, 0), spine=(4, 2, 0), chest=(2, 2, 0), head=(-4, 0, 0), two_hands=0,
+                  relbow=(-0.6, -0.3, -0.7), rclav=(0, 6, 0), grip=(-0.10, 0.92, 1.12), blade=(-0.05, 0.99, -0.05), edge=(0, 0.05, 0.99))),
+        (23, dict(hips_pos=(0.01, 0.34, -0.07), hips_rot=(-2, 8, 0), spine=(-4, 5, 0), chest=(-6, 6, 0), grip=(0.02, 0.84, 1.58), blade=(0.08, 0.60, 0.80), edge=(0, -0.80, 0.60))),
+        (26, dict(hips_pos=(0.01, 0.36, -0.02), hips_rot=(-7, 14, 0), spine=(-7, 7, 0), chest=(-10, 8, 0), head=(-10, 0, 0), relbow=(-0.8, 0.5, 0),
+                  grip=(0.06, 0.62, 1.88), blade=(0.22, 0.02, 0.97), edge=(0.05, -1, 0.05))),
+        (36, dict(hips_pos=(0.01, 0.33, -0.04), hips_rot=(-5, 12, 0), rfoot=(-0.09, 0.56, 0), rfoot_rot=(0, -2), lfoot_rot=(30, 16), ltoe=30,
+                  grip=(0.06, 0.60, 1.84), blade=(0.28, 0.05, 0.96), edge=(0.2, -0.95, 0))),
+        (48, dict(hips_pos=(0, 0.20, -0.10), grip=(-0.10, 0.60, 1.42), blade=(0.30, 0.70, 0.60), edge=(-0.4, -0.5, 0.2), relbow=(-0.8, -0.1, -0.4))),
+        (55, STEP_BACK), (66, READY),
+    ], t), t, draw=6, blend=2)
+
+
+def dash_strike(t):
+    """Gap closer: one long skimming lunge behind a draw-cut."""
+    low = dict(hips_pos=(0, 0.24, -0.24), hips_rot=(24, 10, 0), spine=(10, 6, 0), chest=(6, 10, 0), head=(0, 0, 0))
+    return wield(flow([
+        (0, HERO),
+        (1, dict(low, rclav=(0, 14, 0), relbow=(-0.7, 0.1, -0.7), rfoot=(-0.10, 0.36, 0.06), rfoot_rot=(0, -10), lfoot_rot=(40, 12), ltoe=40)),
+        (3, dict(low, rfoot=(-0.09, 0.66, 0.02), rfoot_rot=(-6, -4), lfoot=(0.12, -0.16, 0.04), lfoot_rot=(54, 12), ltoe=46, grip=(0.12, 0.70, 1.00), blade=(0.95, 0.20, -0.05), edge=(-0.2, 0.95, 0.2))),
+        (4, dict(hips_pos=(0, 0.34, -0.25), hips_rot=(22, -6, 0), spine=(8, -2, 0), chest=(4, -4, 0), rfoot=(-0.09, 0.72, 0), rfoot_rot=(0, -2), grip=(-0.02, 1.08, 1.14), blade=(0.45, 0.89, 0), edge=(-0.89, 0.45, 0))),
+        (5, dict(grip=(-0.34, 1.00, 1.14), blade=(-0.45, 0.89, 0.02), edge=(-0.89, -0.45, 0))),
+        (8, dict(hips_pos=(-0.02, 0.38, -0.25), hips_rot=(18, -32, 0), spine=(6, -12, 0), chest=(4, -14, 0), rclav=(0, -8, 0), relbow=(-0.3, -0.4, -0.8),
+                 grip=(-0.68, 0.66, 1.12), blade=(-0.92, 0.40, 0), edge=(-0.40, -0.92, 0))),
+        (13, dict(hips_pos=(-0.02, 0.36, -0.24), hips_rot=(16, -36, 0), rfoot=(-0.09, 0.72, 0), lfoot=(0.12, -0.10, 0), lfoot_rot=(50, 14), ltoe=50,
+                  grip=(-0.70, 0.58, 1.08), blade=(-0.95, 0.28, -0.08), edge=(-0.28, -0.95, 0))),
+        (25, dict(hips_pos=(0, 0.20, -0.15), lfoot=(0.13, 0.08, 0.05), lfoot_rot=(20, 8), ltoe=14, rfoot=(-0.10, 0.62, 0), rfoot_rot=(4, -6),
+                  grip=(-0.48, 0.52, 1.02), blade=(-0.50, 0.75, -0.36), edge=(-0.6, -0.4, -0.5))),
+        (30, dict(lfoot=(0.13, 0.20, 0), rfoot=(-0.12, 0.28, 0.05))),
+        (40, READY),
+    ], t), t, draw=1, blend=2)
+
+
+def deathblow(t):
+    """Thrust through the core, hold, rip it out and flick the blade clean. Pairs with Mob_Deathblow."""
+    drive = dict(LUNGE, hips_pos=(0, 0.40, -0.30), hips_rot=(18, 16, 0), spine=(8, 6, 0), chest=(5, 8, 0), head=(6, 0, 0),
+                 rclav=(0, 12, 0), relbow=(-0.8, 0.1, -0.5), rfoot=(-0.08, 0.74, 0), lfoot_rot=(44, 14), ltoe=44,
+                 grip=(-0.06, 1.01, 1.00), blade=(0.03, 0.97, -0.20), edge=(1, 0, 0.2))
+    return wield(flow([
+        (0, HERO),
+        (3, dict(hips_rot=(8, 12, 0), spine=(6, 10, 0), chest=(5, 12, 0), rclav=(0, 12, 0), relbow=(-0.7, 0.1, -0.7), hips_pos=(0, 0, -0.10))),
+        (5, dict(grip=(0.06, 0.56, 1.14), blade=(0.80, 0.50, -0.1), edge=(-0.3, 0.6, 0.7))),
+        (9, dict(hips_pos=(-0.03, -0.06, -0.20), hips_rot=(6, -34, 0), spine=(4, -14, 0), chest=(2, -18, 0), rclav=(0, -14, 0), relbow=(-0.7, -0.7, 0.1),
+                 rfoot=(-0.14, -0.06, 0), rfoot_rot=(0, -32), lfoot_rot=(0, 4), ltoe=0,
+                 grip=(-0.40, 0.14, 1.24), blade=(0.06, 0.99, 0.02), edge=(0.5, 0, 0.85))),
+        (11, dict(grip=(-0.38, 0.20, 1.22), rfoot=(-0.12, 0.20, 0.07))),
+        (14, drive),
+        (28, dict(drive, hips_pos=(0, 0.44, -0.31))),
+        (31, dict(hips_pos=(-0.02, 0.32, -0.22), hips_rot=(8, 26, 0), spine=(4, 10, 0), chest=(2, 14, 0), rclav=(0, 14, 0), relbow=(-0.8, 0, -0.5),
+                  grip=(0.24, 0.80, 1.20), blade=(0.86, 0.48, 0.10), edge=(0.48, -0.86, 0))),
+        (35, dict(hips_rot=(6, 30, 0), grip=(0.30, 0.66, 1.20), blade=(0.97, 0.20, 0.10), edge=(0.2, -0.95, 0.2), rfoot=(-0.08, 0.74, 0), lfoot_rot=(36, 14), ltoe=36)),
+        (39, dict(grip=(0.06, 0.66, 1.26), blade=(0.50, 0.75, 0.40), edge=(-0.6, 0.3, 0.2))),
+        (43, dict(hips_pos=(-0.01, 0.20, -0.12), hips_rot=(5, -24, 0), chest=(3, -6, 0), rclav=(0, -4, 0), relbow=(-0.5, -0.6, -0.5),
+                  grip=(-0.46, 0.36, 0.92), blade=(-0.42, 0.60, -0.68), edge=(-0.6, -0.3, -0.6),
+                  rfoot=(-0.10, 0.50, 0.05), rfoot_rot=(6, -10), lfoot_rot=(10, 8), ltoe=10)),
+        (54, READY),
+    ], t), t, draw=3, blend=2)
+
+
+def sheathe(t):
+    """Short beat in the ready stance, then home. Any input can interrupt it."""
+    return wield(flow([
+        (0, READY), (8, READY),
+        (14, dict(hips_rot=(3, -4, 0), chest=(3, 8, 0), rclav=(0, 6, 0), relbow=(-0.7, -0.1, -0.7), grip=(-0.08, 0.60, 1.14), blade=(0.50, 0.80, -0.20), edge=(-0.8, 0.5, 0))),
+        (19, dict(grip=(0.10, 0.58, 1.20), blade=(0.95, 0.15, -0.25), edge=(-0.15, 0.95, 0))),
+        (24, dict(hips_rot=(3, 2, 0), chest=(4, 14, 0), head=(6, 6, 0), rclav=(0, 12, 0), grip=(0.14, 0.50, 1.18), blade=(0.45, -0.80, -0.40), edge=(0.8, 0.45, 0))),
+        (30, dict(HERO, chest=(4, 13, 0), head=(6, 6, 0), rclav=(0, 12, 0), relbow=(-0.7, 0, -0.7))),
+        (46, HERO),
+    ], t), t, sheathe=30)
+
+
+# --- Katana: parry, guard and posture break ----------------------------------------------
+
+
+def parry(t):
+    """Blade up by frame 3. Nothing meets it here: the tail is the lowered guard after a missed parry."""
+    return wield(flow([
+        (0, HERO),
+        (1, dict(hips_rot=(5, 8, 0), chest=(4, 14, 0), rclav=(0, 12, 0), relbow=(-0.7, 0.1, -0.7), hips_pos=(0, 0, -0.10))),
+        (2, dict(grip=(-0.02, 0.50, 1.22), blade=(0.97, -0.10, 0.10), edge=(0.1, 0.99, 0))),
+        (3, GUARD), (12, GUARD), (20, dict(grip=(-0.25, 0.43, 1.12), blade=(0.55, 0.70, 0), edge=(-0.6, 0.4, -0.5))), (28, READY),
+    ], t), t, draw=1, blend=1)
+
+
+def guard(t, n=90):
+    breath = math.sin(2 * math.pi * t / n)
+    pose = dict(GUARD)
+    pose["hips_pos"] = (0, -0.03, -0.13 + 0.005 * breath)
+    pose["chest"] = (4 - 1.5 * breath, 4, 0)
+    pose["grip"] = (-0.23, 0.44, 1.30 + 0.008 * breath)
+    return wield(pose, t)
+
+
+def parry_perfect(t):
+    """The blade turns the blow aside and the body drives in behind it."""
+    return wield(flow([
+        (0, dict(GUARD, hips_pos=(0, 0.06, -0.15), hips_rot=(10, 6, 0), chest=(6, 14, 0), grip=(-0.14, 0.54, 1.38), blade=(0.74, 0.46, 0.50), edge=(-0.5, 0.85, 0))),
+        (3, dict(hips_pos=(-0.01, 0.12, -0.14), hips_rot=(8, -14, 0), spine=(4, -6, 0), chest=(3, -10, 0), grip=(-0.38, 0.58, 1.44), blade=(0.05, 0.70, 0.72), edge=(-0.9, 0.1, 0))),
+        (6, dict(hips_rot=(6, -26, 0), chest=(2, -18, 0), relbow=(-0.8, -0.3, -0.5), grip=(-0.56, 0.48, 1.38), blade=(-0.55, 0.55, 0.62), edge=(-0.7, -0.6, 0))),
+        (12, dict(hips_pos=(-0.01, 0.10, -0.13), hips_rot=(6, -26, 0), grip=(-0.56, 0.44, 1.32), blade=(-0.58, 0.60, 0.50), edge=(-0.6, -0.6, -0.2))),
+        (28, READY),
+    ], t), t)
+
+
+def block(t, weight, settle):
+    """The blow lands on the blade and pushes the hero back. Heavier for a late guard than for a normal parry."""
+    w = weight
+    return wield(flow([
+        (0, dict(GUARD, hips_pos=(0, -0.03 - 0.07 * w, -0.13 - 0.02 * w), hips_rot=(6 - 10 * w, -8 - 6 * w, 0), chest=(4 - 9 * w, 4 - 8 * w, 0), head=(3 + 8 * w, 0, 0),
+                 grip=(-0.23 - 0.02 * w, 0.44 - 0.13 * w, 1.30 + 0.03 * w), blade=(0.88, 0.10 - 0.25 * w, 0.46 - 0.1 * w))),
+        (4, dict(hips_pos=(0, -0.05 - 0.12 * w, -0.14 - 0.05 * w), hips_rot=(6 - 12 * w, -8 - 9 * w, 0), chest=(4 - 11 * w, 4 - 10 * w, 0),
+                 grip=(-0.24 - 0.03 * w, 0.42 - 0.17 * w, 1.29), blade=(0.88, 0.10 - 0.35 * w, 0.44 - 0.14 * w))),
+        (settle, GUARD),
+    ], t), t)
+
+
+def stagger(t):
+    """Posture break: guard blown open, a knee hits the floor, and the katana holds the hero up."""
+    kneel = dict(hips_pos=(0, -0.10, -0.44), hips_rot=(18, -8, 0), spine=(14, 0, 0), chest=(14, 4, 0), head=(32, 0, 0),
+                 rfoot=(-0.15, -0.44, 0), rfoot_rot=(62, -8), rtoe=62, rknee=(-0.15, 1, -0.9), lfoot=(0.15, 0.26, 0),
+                 on_saya=0, lhand=(0.20, 0.34, 0.62), lelbow=(0.7, -0.5, 0.2), relbow=(-0.8, -0.3, 0),
+                 grip=(-0.22, 0.42, 0.84), blade=(0.04, 0.16, -0.98), edge=(0, 0.98, 0.16))
+    return wield(flow([
+        (0, dict(GUARD, hips_pos=(0, -0.12, -0.10), hips_rot=(-10, -16, -3), spine=(-8, -6, 0), chest=(-10, -10, 0), head=(-20, -8, 0), on_saya=0, lhand=(0.44, 0.20, 1.26),
+                 relbow=(-0.8, -0.4, -0.2), grip=(-0.50, 0.24, 1.48), blade=(-0.35, -0.10, 0.93), edge=(-0.2, 0.97, 0))),
+        (7, dict(hips_pos=(0, -0.26, -0.15), hips_rot=(-15, -20, -4), chest=(-15, -12, 0), head=(-26, -8, 0), rfoot=(-0.18, -0.40, 0), lhand=(0.50, 0.06, 1.34), lfoot_rot=(-10, 4),
+                 grip=(-0.58, 0.02, 1.42), blade=(-0.55, -0.35, 0.75), edge=(-0.3, 0.9, 0.2))),
+        (14, dict(grip=(-0.46, 0.26, 1.16), blade=(-0.50, 0.60, 0.10), edge=(0, -0.1, -0.99), hips_rot=(6, -12, 0))),
+        (22, kneel), (34, dict(hips_pos=(0, -0.10, -0.455), chest=(17, 4, 0), head=(38, 0, 0))),
+        (50, dict(kneel, head=(24, 0, 0))),
+        (60, dict(hips_pos=(0, -0.04, -0.24), hips_rot=(12, -8, 0), head=(6, 0, 0), rfoot=(-0.14, -0.20, 0.05), rfoot_rot=(24, -24), rtoe=20, grip=(-0.28, 0.42, 0.94), blade=(0.06, 0.60, -0.78), edge=(0, 0.6, 0.5))),
+        (72, READY),
+    ], t), t)
 
 
 # --- Receiving a hit -------------------------------------------------------------------
@@ -317,33 +563,27 @@ def hit(t, base, side, heavy):
     return carry_hands(keyed(base, c, t), base)
 
 
-# --- Dodging a hit -------------------------------------------------------------------------
+# --- Dashing through a hit ------------------------------------------------------------------
 
 
-def dodge(t):
-    """Low sidestep to the left, under the swing. Feet counter the root move, so they stay planted."""
-    move = EVENTS["Dodge"]["move"]
-    root = move["left"] * ease_out(t, *move["frames"])
-    c = {
-        "hips_pos": [(0, None), (3, (0.06, 0, -0.17)), (9, (0.03, 0.02, -0.27)), (15, (0, 0, -0.16)), (26, None)],
-        "hips_rot": [(0, None), (4, (12, -10, 12)), (9, (17, -20, 7)), (16, (8, -18, -5)), (26, None)],
-        "spine": [(0, None), (4, (12, -2, 9)), (9, (14, -4, 5)), (16, (7, 0, -3)), (26, None)],
-        "chest": [(0, None), (4, (12, 0, 9)), (9, (14, 2, 5)), (16, (6, 4, -2)), (26, None)],
-        "head": [(0, None), (4, (10, -4, 10)), (9, (8, -10, 6)), (16, (4, -4, -2)), (26, None)],
-        "rhand": [(0, None), (5, (-0.42, 0.20, 0.90)), (11, (-0.44, 0.24, 0.86)), (26, None)],
-        "rfoot_rot": [(0, None), (5, (38, -30)), (9, (24, -28)), (14, (0, -32)), (26, None)],
-        "rtoe": [(0, 0), (5, 38), (9, 6), (14, 0), (26, 0)],
+def dash(t, left, forward):
+    """5 m burst, low to the ground. Code moves the character; the feet skim instead of planting."""
+    base, w = HERO, max(abs(left), abs(forward))
+    lean = (13 + 17 * forward * (1 if forward > 0 else 0.9), -12 + 10 * forward, 15 * left)
+    chest = (8 + 6 * forward, 6, 7 * left)
+    wide = 0.10 * abs(left)
+    feet = {
+        "l": ((0.12 + wide + 0.16 * left, 0.06 + 0.34 * forward, 0.05), (18 + 14 * forward, 4)),
+        "r": ((-0.12 - wide + 0.16 * left, -0.04 - 0.36 * forward, 0.07), (34 + 22 * forward, -18)),
     }
-    pose = keyed(HERO, c, t)
-    lx, lf, _ = HERO["lfoot"]
-    rx, rf, _ = HERO["rfoot"]
-    step = smooth(t, 1, 7)
-    planted = lx + (move["left"] + 0.10) * step - root
-    settle = smooth(t, 16, 24)
-    pose["lfoot"] = (planted - 0.10 * settle, lf, 0.07 * math.sin(math.pi * step) + 0.03 * math.sin(math.pi * settle))
-    drag = smooth(t, 2, 12)
-    pose["rfoot"] = (rx + move["left"] * drag - root, rf, 0.08 * math.sin(math.pi * drag))
-    return pose
+    fly = dict(hips_pos=(0.05 * left, 0.06 * forward, -0.24), hips_rot=lean, spine=chest, chest=chest, head=(6, 0, 4 * left),
+               lfoot=feet["l"][0], lfoot_rot=feet["l"][1], rfoot=feet["r"][0], rfoot_rot=feet["r"][1], ltoe=12, rtoe=22,
+               rhand=(-0.42 - 0.10 * left, 0.02 - 0.22 * max(forward, 0), 0.98), relbow=(-0.8, -0.5, 0.2))
+    land = dict(hips_pos=(-0.06 * left, -0.05 * forward, -0.22), hips_rot=(12 - 12 * forward, -14, -9 * left), spine=(8 - 4 * forward, 2, -4 * left),
+                chest=(8 - 4 * forward, 4, -4 * left), head=(6, 0, 0), rhand=(-0.40, 0.18, 0.92),
+                lfoot=(0.15 + wide, 0.22 + 0.06 * forward, 0), rfoot=(-0.16 - wide, -0.10 - 0.06 * abs(forward), 0),
+                lfoot_rot=(0, 4), rfoot_rot=(0, -30), ltoe=0, rtoe=0)
+    return flow([(0, base), (2, fly), (8, fly), (12, land), (15, land), (20, dict(rfoot=(-0.15, -0.08, 0.03 * w))), (26, base)], t)
 
 
 def mob_dodge(t):
@@ -444,20 +684,155 @@ def mob_attack(t, whiff):
     return pose
 
 
+def mob_attack2(t):
+    """Second half of the string: a slower left hook from the other side."""
+    move = EVENTS["Mob_Attack2"]["move"]
+    root = move["forward"] * ease_out(t, *move["frames"])
+    step = smooth(t, 17, 24)
+    pose = flow([
+        (0, {**mob_attack(44, False), "rfoot": MOB["rfoot"], "lfoot": MOB["lfoot"]}),
+        (13, dict(hips_pos=(0.05, -0.08, -0.15), hips_rot=(0, 30, 4), spine=(-3, 12, 3), chest=(-4, 18, 4), head=(2, 0, 0),
+                  lhand=(0.52, -0.20, 1.50), lelbow=(0.6, -0.5, 0.2), rhand=(-0.18, 0.48, 1.32), rfoot_rot=(0, -32), rtoe=0)),
+        (19, dict(hips_rot=(0, 34, 5), chest=(-5, 22, 5), lhand=(0.54, -0.28, 1.54), lelbow=(0.6, -0.5, 0.3))),
+        (22, dict(lhand=(0.54, 0.34, 1.48), lelbow=(0.9, 0, 0.3))),
+        (24, dict(hips_pos=(-0.02, 0.12, -0.15), hips_rot=(12, -34, -2), spine=(10, -14, -2), chest=(10, -18, -2), head=(8, 0, 0),
+                  lhand=(0.10, 0.76, 1.42), lelbow=(0.9, 0.1, 0.35), rhand=(-0.34, 0.14, 1.12), lfoot_rot=(16, 8), ltoe=16)),
+        (29, dict(hips_pos=(-0.05, 0.18, -0.17), hips_rot=(13, -46, -3), chest=(9, -22, -2), lhand=(-0.22, 0.66, 1.32), lelbow=(0.7, 0.4, 0.1))),
+        (36, dict(hips_pos=(-0.04, 0.14, -0.16), hips_rot=(12, -42, -2), lhand=(-0.16, 0.56, 1.18), lelbow=(0.8, 0, -0.5), lfoot_rot=(14, 8), ltoe=14)),
+        (56, MOB),
+    ], t)
+    planted = move["forward"] * step - root
+    pose["rfoot"] = (MOB["rfoot"][0], MOB["rfoot"][1] + planted, 0.07 * math.sin(math.pi * step))
+    pose["lfoot"] = (MOB["lfoot"][0], MOB["lfoot"][1] + planted, 0)
+    return pose
+
+
+def mob_red(t):
+    """Both fists overhead, held long enough to read, then a slam. Cannot be parried."""
+    move = EVENTS["Mob_Attack_Red"]["move"]
+    root = move["forward"] * ease_out(t, *move["frames"])
+    up = dict(hips_pos=(0, -0.10, -0.06), hips_rot=(-5, -6, 0), spine=(-9, 0, 0), chest=(-12, 2, 0), head=(4, 0, 0),
+              lhand=(0.13, 0.02, 1.98), rhand=(-0.13, 0.00, 1.98), lelbow=(0.9, 0.4, 0.1), relbow=(-0.9, 0.4, 0.1))
+    down = dict(hips_pos=(0, 0.20, -0.30), hips_rot=(28, 0, 0), spine=(18, 0, 0), chest=(16, 0, 0), head=(-4, 0, 0),
+                lhand=(0.13, 0.86, 0.74), rhand=(-0.13, 0.86, 0.72), lelbow=(0.9, -0.1, -0.3), relbow=(-0.9, -0.1, -0.3), rfoot_rot=(30, -14), rtoe=30)
+    pose = flow([
+        (0, MOB), (10, dict(hips_pos=(0, -0.06, -0.20), hips_rot=(14, -8, 0), lhand=(0.24, 0.34, 0.92), rhand=(-0.24, 0.30, 0.90))),
+        (24, up), (40, dict(up, hips_pos=(0, -0.13, -0.05), chest=(-15, 2, 0), rfoot_rot=(0, -32), rtoe=0)),
+        (45, dict(lhand=(0.13, 0.52, 1.82), rhand=(-0.13, 0.50, 1.82))),
+        (48, down), (52, dict(down, hips_pos=(0, 0.22, -0.33), lhand=(0.14, 0.84, 0.62), rhand=(-0.14, 0.84, 0.60))),
+        (68, dict(down, hips_pos=(0, 0.20, -0.31), head=(10, 0, 0))), (78, dict(rfoot_rot=(14, -24), rtoe=8)), (96, MOB),
+    ], t)
+    step = smooth(t, 38, 47)
+    pose["lfoot"] = (MOB["lfoot"][0], MOB["lfoot"][1] + move["forward"] * step - root + 0.12 * step * (1 - smooth(t, 78, 92)), 0.10 * math.sin(math.pi * step))
+    pose["rfoot"] = (MOB["rfoot"][0], MOB["rfoot"][1] + move["forward"] * smooth(t, 38, 50) - root, 0.03 * math.sin(math.pi * smooth(t, 38, 50)))
+    return pose
+
+
+def mob_parried(t):
+    """The fist is thrown back the way it came and the chest is left open."""
+    return flow([
+        (0, dict(MOB, hips_pos=(-0.02, -0.04, -0.12), hips_rot=(-6, -20, -4), spine=(-6, -6, -3), chest=(-8, -12, -4), head=(-8, -10, 0),
+                 rhand=(-0.48, 0.30, 1.66), relbow=(-0.8, -0.4, 0), lhand=(0.46, 0.18, 1.24), lelbow=(0.8, -0.4, -0.2))),
+        (5, dict(hips_pos=(-0.04, -0.20, -0.16), hips_rot=(-13, -32, -6), spine=(-10, -10, -4), chest=(-13, -18, -5), head=(-18, -14, 0),
+                 rhand=(-0.66, -0.06, 1.62), lhand=(0.60, 0.00, 1.20), rfoot=(-0.18, -0.20, 0.06), lfoot_rot=(-14, 6))),
+        (10, dict(rfoot=(-0.20, -0.44, 0), hips_pos=(-0.03, -0.24, -0.20), lfoot_rot=(-8, 6))),
+        (16, dict(hips_rot=(4, -26, -2), spine=(6, -4, 0), chest=(6, -8, 0), head=(6, -4, 0), rhand=(-0.50, 0.02, 1.14), lhand=(0.46, 0.14, 1.08), rfoot=(-0.20, -0.44, 0), lfoot_rot=(0, 4))),
+        (26, dict(rfoot=(-0.18, -0.28, 0.05))), (34, MOB),
+    ], t)
+
+
+BROKEN = dict(
+    MOB, hips_pos=(0, -0.10, -0.46), hips_rot=(4, -6, 0), spine=(8, 0, 2), chest=(6, 2, 2), head=(30, 6, 6),
+    rfoot=(-0.17, -0.46, 0), rfoot_rot=(64, -8), rtoe=64, rknee=(-0.15, 1, -0.9), lfoot=(0.20, 0.24, 0),
+    rhand=(-0.36, 0.02, 0.60), lhand=(0.38, 0.14, 0.62), lelbow=(0.7, -0.7, 0), relbow=(-0.7, -0.7, 0),
+)
+DOWN = dict(
+    MOB, hips_pos=(0.02, -0.34, -0.83), hips_rot=(-80, 6, 0), spine=(-4, 0, 0), chest=(-3, 0, 0), head=(-72, 20, 0),
+    rfoot=(-0.24, 0.26, 0), rfoot_rot=(0, -22), lfoot=(0.22, 0.42, 0.01), lfoot_rot=(-20, 24), lknee=(0.4, 0.3, 1), rknee=(-0.3, 0.3, 1),
+    rhand=(-0.62, -0.72, 0.09), lhand=(0.58, -0.50, 0.09), lelbow=(0.6, -0.1, 0.4), relbow=(-0.6, -0.1, 0.4),
+)
+
+
+def mob_broken(t):
+    """Posture break: reels, drops to a knee and hangs open until frame 180, then gets up."""
+    sag = math.sin(2 * math.pi * (t - 24) / 52) * smooth(t, 24, 40) * (1 - smooth(t, 150, 165))
+    pose = flow([
+        (0, dict(MOB, hips_pos=(0, -0.10, -0.12), hips_rot=(-12, -24, -4), spine=(-10, -6, 0), chest=(-14, -10, 0), head=(-26, -10, 0),
+                 rhand=(-0.62, 0.02, 1.58), lhand=(0.60, 0.06, 1.50))),
+        (7, dict(hips_pos=(0, -0.24, -0.18), hips_rot=(-16, -26, -5), chest=(-18, -12, 0), head=(-34, -10, 0), rfoot=(-0.18, -0.44, 0), rhand=(-0.70, -0.16, 1.44), lhand=(0.66, -0.06, 1.38), lfoot_rot=(-12, 6))),
+        (15, dict(hips_pos=(0, -0.20, -0.30), lfoot_rot=(0, 4))),
+        (24, BROKEN), (165, BROKEN),
+        (186, dict(hips_pos=(0, -0.06, -0.26), hips_rot=(16, -12, 0), head=(10, 0, 0), rfoot=(-0.17, -0.24, 0.05), rfoot_rot=(26, -28), rtoe=20)),
+        (204, MOB),
+    ], t)
+    pose["chest"] = pose["chest"] + np.array([2.5 * sag, 0, 1.5 * sag])
+    pose["head"] = pose["head"] + np.array([5 * sag, 0, 3 * sag])
+    pose["hips_pos"] = pose["hips_pos"] + np.array([0, 0, 0.006 * sag])
+    return pose
+
+
+def mob_deathblow(t):
+    """Run through at frame 14, hangs on the blade, then drops when it is ripped out at 30."""
+    shudder = 0.5 * (-1) ** int(t) if 15 <= t <= 28 else 0
+    pose = flow([
+        (0, BROKEN), (12, BROKEN),
+        (14, dict(hips_pos=(0, -0.14, -0.44), hips_rot=(-4, -6, 0), spine=(-2, 0, 0), chest=(4, 2, 0), head=(-24, 4, 0), rhand=(-0.50, 0.16, 0.86), lhand=(0.50, 0.24, 0.88))),
+        (18, dict(hips_rot=(-6, -6, 0), chest=(2, 2, 0), head=(-34, 4, 0), rhand=(-0.54, 0.10, 0.96), lhand=(0.54, 0.18, 0.98))),
+        (28, dict(hips_pos=(0, -0.14, -0.44), hips_rot=(-4, -6, 0), head=(-20, 4, 0), rfoot=(-0.17, -0.46, 0), rfoot_rot=(64, -8), rtoe=64)),
+        (32, dict(hips_pos=(0, -0.10, -0.46), hips_rot=(-12, 10, 0), chest=(-6, 10, 0), head=(-10, 20, 0), rhand=(-0.50, 0.10, 0.74), lhand=(0.50, 0.12, 0.76))),
+        (41, dict(hips_pos=(0.01, -0.24, -0.62), hips_rot=(-44, 8, 0), rfoot=(-0.21, -0.06, 0.05), rfoot_rot=(20, -14), rtoe=0, rhand=(-0.62, -0.26, 0.62), lhand=(0.60, -0.16, 0.62))),
+        (49, DOWN), (52, dict(hips_pos=(0.02, -0.34, -0.80))), (56, DOWN), (70, DOWN),
+    ], t)
+    pose["chest"] = pose["chest"] + np.array([shudder, 0, shudder])
+    return pose
+
+
+def mob_shutdown(t):
+    """Health reaches zero without a deathblow: the last hit folds the legs and the robot drops."""
+    return flow([
+        (0, hit(0, MOB, 1, True)),
+        (8, dict(hips_pos=(0.04, -0.22, -0.20), hips_rot=(-20, 14, 5), spine=(-12, 8, 4), chest=(-16, 10, 4), head=(-36, 20, 8), rhand=(-0.56, 0.02, 1.34), lhand=(0.60, 0.00, 1.38))),
+        (20, dict(hips_pos=(0.03, -0.24, -0.44), hips_rot=(-8, 8, 2), spine=(6, 2, 0), chest=(8, 2, 0), head=(20, 8, 0), rhand=(-0.44, 0.00, 0.72), lhand=(0.44, 0.04, 0.74))),
+        (30, dict(hips_pos=(0.02, -0.28, -0.64), hips_rot=(-42, 8, 0))),
+        (38, DOWN), (41, dict(hips_pos=(0.02, -0.34, -0.80))), (45, DOWN), (60, DOWN),
+    ], t)
+
+
 # Clip: (character, frame count, loops, pose function)
 CLIPS = {
     "Stand": ("hero", 180, True, stand),
     "Jog": ("hero", JOG["frames"], True, lambda t: locomotion(t, JOG, False)),
     "Sprint": ("hero", SPRINT["frames"], True, lambda t: locomotion(t, SPRINT, True)),
-    "Attack_Light1": ("hero", 66, False, lambda t: attack(t, False)),
-    "Attack_Light1_Whiff": ("hero", 84, False, lambda t: attack(t, True)),
+    "Sheathe": ("hero", 46, False, sheathe),
+    "Attack_Light1": ("hero", 42, False, light1),
+    "Attack_Light1_Whiff": ("hero", 50, False, lambda t: light1(t, True)),
+    "Attack_Light2": ("hero", 40, False, light2),
+    "Attack_Light3": ("hero", 46, False, light3),
+    "Attack_Heavy": ("hero", 66, False, heavy),
+    "Attack_Dash": ("hero", 40, False, dash_strike),
+    "Deathblow": ("hero", 54, False, deathblow),
+    "Parry": ("hero", 28, False, parry),
+    "Guard": ("hero", 90, True, guard),
+    "Parry_Perfect": ("hero", 28, False, parry_perfect),
+    "Parry_Normal": ("hero", 18, False, lambda t: block(t, 0.45, 18)),
+    "Guard_Hit": ("hero", 22, False, lambda t: block(t, 1.0, 22)),
+    "Stagger": ("hero", 72, False, stagger),
     "Hit_Light": ("hero", 26, False, lambda t: hit(t, HERO, -1, False)),
     "Hit_Heavy": ("hero", 52, False, lambda t: hit(t, HERO, -1, True)),
-    "Dodge": ("hero", 26, False, dodge),
+    "Dash_F": ("hero", 26, False, lambda t: dash(t, 0, 1)),
+    "Dash_B": ("hero", 26, False, lambda t: dash(t, 0, -1)),
+    "Dash_L": ("hero", 26, False, lambda t: dash(t, 1, 0)),
+    "Dash_R": ("hero", 26, False, lambda t: dash(t, -1, 0)),
     "Mob_Stand": ("mob", 120, True, mob_stand),
     "Mob_Attack": ("mob", 64, False, lambda t: mob_attack(t, False)),
     "Mob_Attack_Whiff": ("mob", 90, False, lambda t: mob_attack(t, True)),
+    "Mob_Attack2": ("mob", 56, False, mob_attack2),
+    "Mob_Attack_Red": ("mob", 96, False, mob_red),
     "Mob_Hit_Light": ("mob", 26, False, lambda t: hit(t, MOB, 1, False)),
     "Mob_Hit_Heavy": ("mob", 52, False, lambda t: hit(t, MOB, 1, True)),
+    "Mob_Parried": ("mob", 34, False, mob_parried),
+    "Mob_Broken": ("mob", 204, False, mob_broken),
+    "Mob_Deathblow": ("mob", 70, False, mob_deathblow),
+    "Mob_Shutdown": ("mob", 60, False, mob_shutdown),
     "Mob_Dodge": ("mob", 30, False, mob_dodge),
 }

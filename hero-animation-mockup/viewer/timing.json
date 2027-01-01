@@ -2,17 +2,46 @@
   "fps": 60,
   "feel": {
     "blend_seconds": 0.12,
-    "hitstop_light_frames": 4,
-    "hitstop_heavy_frames": 7,
-    "counter_hitstop_frames": 12,
+    "hitstop_light_frames": 2,
+    "hitstop_heavy_frames": 4,
+    "hitstop_parry_frames": 6,
+    "hitstop_deathblow_frames": 4,
+    "counter_hitstop_frames": 5,
     "counter_slowdown_frames": 16,
     "counter_slowdown_scale": 0.5,
     "near_miss_slowdown_frames": 12,
     "near_miss_slowdown_scale": 0.5,
     "victim_shake_metres": 0.035,
-    "knockback_light_metres": 0.35,
+    "knockback_light_metres": 0.15,
+    "knockback_ender_metres": 0.45,
     "knockback_heavy_metres": 0.95,
+    "knockback_parry_metres": 0.35,
     "camera_kick_metres": 0.05
+  },
+  "rules": {
+    "parry_perfect_frames": 6,
+    "parry_normal_frames": 12,
+    "parry_spam_frames": 18,
+    "parry_spam_reset_frames": 36,
+    "parry_spam_shrink": 0.3,
+    "parry_min_frames": 4.8,
+    "perfect_posture_multiplier": 1.5,
+    "normal_parry_posture_fraction": 0.25,
+    "guard_posture_fraction": 0.6,
+    "hero_health": 100,
+    "hero_posture": 100,
+    "hero_posture_recovery": 15,
+    "hero_posture_delay": 1.5,
+    "mob_health": 40,
+    "mob_posture": 40,
+    "mob_posture_recovery": 8,
+    "mob_posture_delay": 2.0,
+    "stagger_damage_multiplier": 1.25,
+    "deathblow_range": 2.2,
+    "combo_buffer_frames": 12,
+    "dash_cooldown_frames": 27,
+    "run_acceleration": 40,
+    "run_deceleration": 50
   },
   "clips": {
     "Stand": {
@@ -29,54 +58,251 @@
       "loop": true,
       "speed": 8.0
     },
-    "Attack_Light1": {
-      "frames": 66,
+    "Sheathe": {
+      "frames": 46,
       "loop": false,
-      "draw": 5,
+      "armed": true,
+      "sheathe": 30,
+      "cancel_from": 0,
+      "free_from": 0
+    },
+    "Attack_Light1": {
+      "frames": 42,
+      "loop": false,
       "active": [
-        11,
-        14
+        6,
+        10
       ],
-      "contact": 12,
-      "cancel_from": 20,
-      "sheathe": 50
+      "contact": 6,
+      "cancel_from": 11,
+      "free_from": 24,
+      "damage": 10,
+      "posture": 8,
+      "draw": 2,
+      "reach": 1.8
     },
     "Attack_Light1_Whiff": {
-      "frames": 84,
+      "frames": 50,
       "loop": false,
-      "draw": 5,
       "active": [
-        11,
-        14
+        6,
+        10
       ],
-      "contact": 12,
-      "cancel_from": 38,
-      "sheathe": 68
+      "contact": 6,
+      "cancel_from": 11,
+      "free_from": 34,
+      "damage": 10,
+      "posture": 8,
+      "draw": 2,
+      "reach": 1.8
+    },
+    "Attack_Light2": {
+      "frames": 40,
+      "loop": false,
+      "active": [
+        5,
+        9
+      ],
+      "contact": 5,
+      "cancel_from": 10,
+      "free_from": 23,
+      "damage": 10,
+      "posture": 8,
+      "armed": true,
+      "reach": 1.8
+    },
+    "Attack_Light3": {
+      "frames": 46,
+      "loop": false,
+      "active": [
+        6,
+        11
+      ],
+      "contact": 6,
+      "cancel_from": 12,
+      "free_from": 33,
+      "damage": 14,
+      "posture": 12,
+      "armed": true,
+      "reach": 2.0
+    },
+    "Attack_Heavy": {
+      "frames": 66,
+      "loop": false,
+      "active": [
+        21,
+        27
+      ],
+      "contact": 21,
+      "cancel_from": 28,
+      "free_from": 55,
+      "damage": 25,
+      "posture": 30,
+      "draw": 6,
+      "reach": 1.8,
+      "heavy": true
+    },
+    "Attack_Dash": {
+      "frames": 40,
+      "loop": false,
+      "active": [
+        4,
+        9
+      ],
+      "contact": 4,
+      "cancel_from": 10,
+      "free_from": 25,
+      "damage": 12,
+      "posture": 10,
+      "draw": 1,
+      "reach": 1.9,
+      "move": {
+        "frames": [
+          0,
+          7
+        ],
+        "left": 0.0,
+        "forward": 4.0
+      }
+    },
+    "Deathblow": {
+      "frames": 54,
+      "loop": false,
+      "draw": 3,
+      "contact": 14,
+      "cancel_from": 54,
+      "free_from": 54,
+      "invulnerable": [
+        0,
+        54
+      ],
+      "slash": [
+        30,
+        33
+      ],
+      "distance": 1.35
+    },
+    "Parry": {
+      "frames": 28,
+      "loop": false,
+      "draw": 1,
+      "cancel_from": 12,
+      "free_from": 18
+    },
+    "Guard": {
+      "frames": 90,
+      "loop": true,
+      "armed": true
+    },
+    "Parry_Perfect": {
+      "frames": 28,
+      "loop": false,
+      "armed": true,
+      "cancel_from": 4,
+      "free_from": 8
+    },
+    "Parry_Normal": {
+      "frames": 18,
+      "loop": false,
+      "armed": true,
+      "cancel_from": 6,
+      "free_from": 12
+    },
+    "Guard_Hit": {
+      "frames": 22,
+      "loop": false,
+      "armed": true,
+      "cancel_from": 12,
+      "free_from": 16
+    },
+    "Stagger": {
+      "frames": 72,
+      "loop": false,
+      "armed": true,
+      "cancel_from": 72,
+      "free_from": 72
     },
     "Hit_Light": {
       "frames": 26,
       "loop": false,
-      "cancel_from": 18
+      "cancel_from": 18,
+      "free_from": 18
     },
     "Hit_Heavy": {
       "frames": 52,
       "loop": false,
-      "cancel_from": 42
+      "cancel_from": 42,
+      "free_from": 42
     },
-    "Dodge": {
+    "Dash_F": {
       "frames": 26,
       "loop": false,
       "invulnerable": [
-        2,
+        3,
         13
       ],
-      "cancel_from": 15,
+      "cancel_from": 14,
+      "free_from": 14,
       "move": {
         "frames": [
           0,
-          12
+          11
         ],
-        "left": 0.95,
+        "left": 0.0,
+        "forward": 5.0
+      }
+    },
+    "Dash_B": {
+      "frames": 26,
+      "loop": false,
+      "invulnerable": [
+        3,
+        13
+      ],
+      "cancel_from": 14,
+      "free_from": 14,
+      "move": {
+        "frames": [
+          0,
+          11
+        ],
+        "left": 0.0,
+        "forward": -5.0
+      }
+    },
+    "Dash_L": {
+      "frames": 26,
+      "loop": false,
+      "invulnerable": [
+        3,
+        13
+      ],
+      "cancel_from": 14,
+      "free_from": 14,
+      "move": {
+        "frames": [
+          0,
+          11
+        ],
+        "left": 5.0,
+        "forward": 0.0
+      }
+    },
+    "Dash_R": {
+      "frames": 26,
+      "loop": false,
+      "invulnerable": [
+        3,
+        13
+      ],
+      "cancel_from": 14,
+      "free_from": 14,
+      "move": {
+        "frames": [
+          0,
+          11
+        ],
+        "left": -5.0,
         "forward": 0.0
       }
     },
@@ -87,16 +313,17 @@
     "Mob_Attack": {
       "frames": 64,
       "loop": false,
-      "telegraph": [
-        0,
-        27
-      ],
       "active": [
-        31,
+        32,
         34
       ],
       "contact": 32,
-      "cancel_from": 58,
+      "cancel_from": 35,
+      "free_from": 58,
+      "damage": 12,
+      "posture": 20,
+      "parryable": true,
+      "reach": 1.35,
       "move": {
         "frames": [
           25,
@@ -104,21 +331,26 @@
         ],
         "left": 0.0,
         "forward": 0.4
-      }
+      },
+      "telegraph": [
+        6,
+        31
+      ]
     },
     "Mob_Attack_Whiff": {
       "frames": 90,
       "loop": false,
-      "telegraph": [
-        0,
-        27
-      ],
       "active": [
-        31,
+        32,
         34
       ],
       "contact": 32,
-      "cancel_from": 84,
+      "cancel_from": 35,
+      "free_from": 84,
+      "damage": 12,
+      "posture": 20,
+      "parryable": true,
+      "reach": 1.35,
       "move": {
         "frames": [
           25,
@@ -126,17 +358,101 @@
         ],
         "left": 0.0,
         "forward": 0.4
+      },
+      "telegraph": [
+        6,
+        31
+      ]
+    },
+    "Mob_Attack2": {
+      "frames": 56,
+      "loop": false,
+      "active": [
+        24,
+        26
+      ],
+      "contact": 24,
+      "cancel_from": 27,
+      "free_from": 52,
+      "damage": 12,
+      "posture": 20,
+      "parryable": true,
+      "reach": 1.35,
+      "move": {
+        "frames": [
+          17,
+          24
+        ],
+        "left": 0.0,
+        "forward": 0.35
+      },
+      "telegraph": [
+        4,
+        23
+      ]
+    },
+    "Mob_Attack_Red": {
+      "frames": 96,
+      "loop": false,
+      "active": [
+        48,
+        51
+      ],
+      "contact": 48,
+      "cancel_from": 52,
+      "free_from": 90,
+      "damage": 25,
+      "posture": 35,
+      "parryable": false,
+      "heavy": true,
+      "reach": 1.5,
+      "telegraph": [
+        18,
+        47
+      ],
+      "move": {
+        "frames": [
+          38,
+          48
+        ],
+        "left": 0.0,
+        "forward": 0.5
       }
     },
     "Mob_Hit_Light": {
       "frames": 26,
       "loop": false,
-      "cancel_from": 20
+      "cancel_from": 26,
+      "free_from": 26
     },
     "Mob_Hit_Heavy": {
       "frames": 52,
       "loop": false,
-      "cancel_from": 48
+      "cancel_from": 48,
+      "free_from": 48
+    },
+    "Mob_Parried": {
+      "frames": 34,
+      "loop": false,
+      "cancel_from": 24,
+      "free_from": 24
+    },
+    "Mob_Broken": {
+      "frames": 204,
+      "loop": false,
+      "cancel_from": 180,
+      "free_from": 180
+    },
+    "Mob_Deathblow": {
+      "frames": 70,
+      "loop": false,
+      "contact": 14,
+      "hold": true
+    },
+    "Mob_Shutdown": {
+      "frames": 60,
+      "loop": false,
+      "hold": true
     },
     "Mob_Dodge": {
       "frames": 30,
@@ -146,6 +462,7 @@
         13
       ],
       "cancel_from": 17,
+      "free_from": 17,
       "move": {
         "frames": [
           1,

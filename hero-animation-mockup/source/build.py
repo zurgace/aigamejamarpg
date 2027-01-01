@@ -19,7 +19,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 sys.dont_write_bytecode = True
 
-from clips import CLIPS, EVENTS, FEEL  # noqa: E402
+from clips import CLIPS, EVENTS, FEEL, RULES  # noqa: E402
 from rig import BONES, FPS, HAND_FRAME, HAND_GRIP, GRIP_TO_TSUBA, REST, SHEATH_FRAME, TSUBA, frame, solve  # noqa: E402
 
 PALETTES = {
@@ -149,6 +149,12 @@ def build_robot(rig, kind):
          [(0, .03, .035), (.06, .055, .066), (.25, .078, .096), (.55, .09, .112), (.8, .077, .096), (.94, .045, .058), (1, .012, .016)])
     loft("Head", "Visor", (0, -.022, 1.592), (0, -.022, 1.79),
          [(0, .02, .03), (.08, .046, .062), (.35, .068, .088), (.65, .074, .094), (.9, .052, .068), (1, .02, .028)])
+    # Brow light and swept-back helmet fins, after the front view in concept-art/.../robot-standin.
+    loft("Head", "Accent", (-.056, -.088, 1.712), (.056, -.088, 1.712),
+         [(0, .003, .003), (.12, .005, .012, -.004), (.5, .005, .016, -.022), (.88, .005, .012, -.004), (1, .003, .003)], side=(0, 0, 1))
+    for s in (1, -1):
+        loft("Head", "Shell", (s * .070, -.072, 1.628), (s * .118, .066, 1.742),
+             [(0, .010, .008), (.15, .030, .013), (.6, .040, .013), (.9, .022, .008), (1, .006, .004)], side=(0, -.6, .8), square=2.6)
 
     for side, s in (("Left", 1), ("Right", -1)):
         x = lambda v: v * s
@@ -223,7 +229,7 @@ def bake(rig, kind):
                     pb.location = Vector(rest[bone].T @ (P[bone] - REST[bone]))
                     pb.keyframe_insert("location", frame=f)
             if kind == "hero":
-                drawn = "draw" in events and events["draw"] <= f < events["sheathe"]
+                drawn = (events.get("armed") or f >= events.get("draw", frames + 1)) and f < events.get("sheathe", frames + 1)
                 for socket, shown in (("Katana_Hand", drawn), ("Katana_Hip", not drawn)):
                     pb = rig.pose.bones[socket]
                     pb.scale = (1, 1, 1) if shown else (0.001,) * 3
@@ -287,7 +293,7 @@ def main():
         tris = sum(len(p.vertices) - 2 for o in rig.children for p in o.data.polygons)
         print(f"{file}: {len(names)} clips, {tris} triangles")
 
-    timing = {"fps": FPS, "feel": FEEL,
+    timing = {"fps": FPS, "feel": FEEL, "rules": RULES,
               "clips": {n: {"frames": c[1], "loop": c[2], **EVENTS[n]} for n, c in CLIPS.items()}}
     (ROOT / "viewer" / "timing.json").write_text(json.dumps(timing, indent=2) + "\n")
 

@@ -34,6 +34,18 @@
   #status { position: absolute; left: 18px; top: 14px; font-size: 15px; font-variant-numeric: tabular-nums; }
   #status b { display: block; font-size: 22px; }
   #cameras { position: absolute; right: 14px; top: 14px; }
+  #bars { position: absolute; left: 18px; right: 18px; bottom: 12px; display: flex; justify-content: space-between; font-size: 13px; pointer-events: none; }
+  #bars > div { width: min(34%, 320px); background: rgb(241 239 233 / .88); padding: 6px 10px 9px; border-radius: 5px; }
+  .bar { display: block; height: 8px; margin-top: 4px; background: #cbc6ba; }
+  .bar i { display: block; height: 100%; background: var(--teal); }
+  #mobHealth { background: #b3382f; }
+  .posture { height: 5px; }
+  .posture i, #mobPosture { background: #c98a1b; }
+  #prompt { position: absolute; left: 50%; top: 12%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 7px 13px; border-radius: 5px; font-size: 16px; }
+  #prompt kbd { float: none; color: #ffd27a; margin-right: 5px; }
+  #pad { position: absolute; left: 0; right: 0; bottom: 84px; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; touch-action: none; }
+  [hidden] { display: none !important; }
+  .hint { margin: 6px 0 0; font-size: 12px; color: var(--dim); }
   #meter { padding: 10px 18px 12px; border-top: 1px solid var(--line); }
   #meter canvas { width: 100%; height: 50px; }
   #key { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 7px; font-size: 12px; color: var(--dim); }
@@ -52,10 +64,16 @@
   <div class="row" id="moves"></div>
   <h2>Fight</h2>
   <div class="list" id="fights"></div>
-  <label><input type="checkbox" id="heavy"> Use the heavy reaction</label>
+  <h2>Practice</h2>
+  <div class="list" id="practice"></div>
+  <p class="hint">Move with WASD, hold C to jog. Left click or J cuts, right click or K is the heavy. Q parries, or guards when held. Shift dashes. E is the deathblow.</p>
   <h2>One clip</h2>
   <select id="clip" aria-label="Clip"></select>
   <label>Frame <output id="scrubOut">0</output><input type="range" id="scrub" min="0" value="0"></label>
+  <h2>Scene</h2>
+  <label style="margin-top:0">Backdrop <select id="backdrop"></select></label>
+  <label><input type="checkbox" id="sound" checked> Sound</label>
+  <p class="hint" id="soundNote"></p>
   <h2>Playback</h2>
   <div class="row"><button id="pause" aria-pressed="false">Pause<kbd>Space</kbd></button><button id="step">Step<kbd>.</kbd></button></div>
   <label>Speed <output></output><input type="range" id="speed" min="0.1" max="1" step="0.05" value="1"></label>
@@ -67,6 +85,14 @@
   <div id="stage"></div>
   <div id="status" role="status"></div>
   <div id="cameras" class="row"></div>
+  <div id="prompt" hidden><kbd>E</kbd> Deathblow</div>
+  <div id="pad" hidden>
+    <button data-key="KeyJ">Light</button><button data-key="KeyK">Heavy</button><button data-key="KeyQ">Parry</button><button data-key="ShiftLeft">Dash</button><button data-key="KeyE">Deathblow</button>
+  </div>
+  <div id="bars" hidden>
+    <div>Hero<span class="bar"><i id="heroHealth"></i></span><span class="bar posture"><i id="heroPosture"></i></span></div>
+    <div>Mob<span class="bar"><i id="mobHealth"></i></span><span class="bar posture"><i id="mobPosture"></i></span></div>
+  </div>
 </main>
 <section id="meter">
   <canvas aria-label="Frame meter: one cell per frame for hero and mob"></canvas>

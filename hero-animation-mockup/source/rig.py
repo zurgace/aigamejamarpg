@@ -89,10 +89,12 @@ HILT_GRIP = TSUBA - SAYA_DIR * GRIP_TO_TSUBA
 _K, _T = np.array([-1.0, 0, 0]), np.array([0, -1.0, 0])
 HAND_FRAME = frame(0.75 * _K + 0.66 * _T, 0.66 * _K - 0.75 * _T)
 HAND_GRIP = REST["RightHand"] + np.array([-0.075, 0, -0.022])
+LEFT_HAND_FRAME = frame(-0.75 * _K + 0.66 * _T, -0.66 * _K - 0.75 * _T)
+LEFT_GRIP_BACK = 0.095  # How far behind the right fist the left one holds a two-handed grip.
 
 
-def sword_hand_rotation(blade, edge):
-    return frame(blade, edge) @ HAND_FRAME.T
+def sword_hand_rotation(blade, edge, hand_frame=HAND_FRAME):
+    return frame(blade, edge) @ hand_frame.T
 
 
 def two_bone(root, target, pole, l1, l2):
@@ -128,6 +130,15 @@ def solve(pose):
     info = {"overreach": 0.0}
     hips = lambda rest_point: P["Hips"] + R["Hips"] @ (rest_point - REST["Hips"])
 
+    hilt_rot = R["Hips"] @ sword_hand_rotation(SHEATH_FRAME[:, 0], SHEATH_FRAME[:, 1])
+    sword_rot, sword_pos = hilt_rot, hips(HILT_GRIP)
+    if pose["sword"] is not None:
+        grip, blade, edge = (to_blender(v) for v in pose["sword"])
+        # Ease onto the exact sheathed transform at the swap frames, so the katana never pops.
+        near = pose["sword_to_hilt"]
+        sword_rot = slerp(sword_hand_rotation(blade, edge), hilt_rot, near)
+        sword_pos = grip * (1 - near) + sword_pos * near
+
     for side, s, k in (("Left", 1, "l"), ("Right", -1, "r")):
         # Legs: the ball of the foot is the target, so planted toes never slide.
         place(f"{side}UpperLeg", np.eye(3))
@@ -162,20 +173,15 @@ def solve(pose):
             grip_pos = hips(TSUBA + SAYA_DIR * 0.075)
             weight = pose["on_saya"]
             offset = np.array([0.075, 0, -0.022])
+            both = pose["two_hands"]
+            if both > 0:
+                held = sword_rot @ HAND_FRAME
+                grip_rot = slerp(grip_rot, held @ LEFT_HAND_FRAME.T, both)
+                grip_pos = grip_pos * (1 - both) + (sword_pos - held[:, 0] * LEFT_GRIP_BACK) * both
+                weight = max(weight, both)
         else:
-            hilt_rot = R["Hips"] @ sword_hand_rotation(SHEATH_FRAME[:, 0], SHEATH_FRAME[:, 1])
-            if pose["sword"] is not None:
-                grip, blade = pose["sword"]
-                blade = to_blender(blade)
-                up = np.array([0, 0, 1.0])
-                grip_rot, grip_pos, weight = (
-                    sword_hand_rotation(blade, np.cross(blade, up)), to_blender(grip), 1.0)
-                # Ease onto the exact sheathed transform at the swap frames, so the katana never pops.
-                near = pose["sword_to_hilt"]
-                grip_rot = slerp(grip_rot, hilt_rot, near)
-                grip_pos = grip_pos * (1 - near) + hips(HILT_GRIP) * near
-            else:
-                grip_rot, grip_pos, weight = hilt_rot, hips(HILT_GRIP), pose["on_hilt"]
+            grip_rot, grip_pos = sword_rot, sword_pos
+            weight = pose["on_hilt"] if pose["sword"] is None else 1.0
             offset = HAND_GRIP - REST["RightHand"]
         hand = slerp(free_hand, grip_rot, weight)
         wrist = free_wrist * (1 - weight) + (grip_pos - grip_rot @ offset) * weight

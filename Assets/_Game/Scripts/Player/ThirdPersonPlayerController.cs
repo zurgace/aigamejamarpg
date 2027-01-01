@@ -88,7 +88,7 @@ namespace Game.Player
         public void BeginDropShaft()
         {
             _dropShaft = true;
-            _fallRespawnY = -90f;
+            _fallRespawnY = -92f;
         }
 
         public bool InDropShaft => _dropShaft;

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "clip": "Hero_WallJump",
+  "fbx": "Hero_WallJump.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 25,
+  "duration": 0.8,
+  "events": [
+    {
+      "name": "wall_step",
+      "functionName": "wall_step",
+      "frame": 2,
+      "time": 0.033333,
+      "normalizedTime": 0.041667,
+      "stringParameter": "right",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "release",
+      "functionName": "release",
+      "frame": 4,
+      "time": 0.1,
+      "normalizedTime": 0.125,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "metadata": {
+    "root_note": "see report",
+    "fps": 30
+  }
+}

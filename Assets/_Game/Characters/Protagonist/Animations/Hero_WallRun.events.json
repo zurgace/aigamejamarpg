@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "clip": "Hero_WallRun",
+  "fbx": "Hero_WallRun.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 21,
+  "duration": 0.666667,
+  "events": [
+    {
+      "name": "wall_step",
+      "functionName": "wall_step",
+      "frame": 1,
+      "time": 0.0,
+      "normalizedTime": 0.0,
+      "stringParameter": "left",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "wall_step",
+      "functionName": "wall_step",
+      "frame": 11,
+      "time": 0.333333,
+      "normalizedTime": 0.5,
+      "stringParameter": "right",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "metadata": {
+    "root_note": "see report",
+    "fps": 30
+  }
+}

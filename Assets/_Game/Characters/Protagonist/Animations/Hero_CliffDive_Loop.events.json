@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "clip": "Hero_CliffDive_Loop",
+  "fbx": "Hero_CliffDive_Loop.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 17,
+  "duration": 0.533333,
+  "events": [],
+  "metadata": {
+    "root_note": "see report",
+    "fps": 30
+  }
+}

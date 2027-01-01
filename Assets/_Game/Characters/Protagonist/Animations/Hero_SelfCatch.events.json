@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "clip": "Hero_SelfCatch",
+  "fbx": "Hero_SelfCatch.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 31,
+  "duration": 1.0,
+  "events": [
+    {
+      "name": "catch",
+      "functionName": "catch",
+      "frame": 3,
+      "time": 0.066667,
+      "normalizedTime": 0.066667,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "land",
+      "functionName": "land",
+      "frame": 17,
+      "time": 0.533333,
+      "normalizedTime": 0.533333,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "metadata": {
+    "root_note": "see report",
+    "fps": 30
+  }
+}

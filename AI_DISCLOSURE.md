@@ -3523,3 +3523,20 @@ Unity paths: `Assets/_Game/Environment/HeroProps/` and `concept-art/world/2027-0
 | SciPy | 1.18.1 | Procedural synthesis and verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
 | python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
 | FFmpeg / ffprobe | 7.1.6-0+deb13u1 | Verified formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |
+
+# AI disclosure entry: Hero parkour animations (2027-01-01)
+
+Placeholder hero parkour clips for the Asmongold AI Game Jam 2027 entry. Staged only; not committed.
+
+## Tools and date
+- Date: 2027-01-01 (America/Detroit, ET).
+- Ajian Motion BVH data, commit f2fcfedcf6abe4a17a82ee0635134a606dac328e, MIT License. Sources: move/naturalRun.bvh (wall run), jump/Spring.bvh (wall jump), jump/DownHigh.bvh (cliff dive), jump/ShortLeft.bvh (self-catch). The Ajian generator was not used. The Ajian demo character was not downloaded.
+- Blender 4.3.2 on the agent box: retarget onto protagonist_rigged.fbx, pose edits, IK, root cleanup, FBX export, previews, and motion-path plots. No heavy jobs ran on Peter's PCs.
+- Cloud image-generation tool: used earlier on 2027-01-01 for the hero key-pose approval images, with the protagonist preview renders as references. Those images are not part of this staged clip set. The tool did not report credit usage.
+- No Tripo or Meshy credits were used for these animation clips.
+
+## Edits
+The retargeted Ajian motions are ground locomotion or drops. Blender edits turned them into the game poses: wall-run roll and wall-foot plants, wall-jump push-off and falling exit, cliff-dive tuck and left-hand-leading dive, and self-catch from the dive into a landing. No mirroring was applied, so the cyan astral left hand and the left-hip katana stay on the left.
+
+## Credits
+Ajian motion data is MIT; retain the notice in docs/anim-refs/CREDITS.md. Cloud image-tool credits were not reported.

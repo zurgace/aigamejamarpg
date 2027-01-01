@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "clip": "Hero_CliffDive",
+  "fbx": "Hero_CliffDive.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 13,
+  "duration": 0.4,
+  "events": [
+    {
+      "name": "tuck",
+      "functionName": "tuck",
+      "frame": 4,
+      "time": 0.1,
+      "normalizedTime": 0.25,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "release",
+      "functionName": "release",
+      "frame": 10,
+      "time": 0.3,
+      "normalizedTime": 0.75,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "metadata": {
+    "root_note": "see report",
+    "fps": 30
+  }
+}

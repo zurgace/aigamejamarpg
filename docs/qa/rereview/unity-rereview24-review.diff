@@ -1,0 +1,90 @@
+--- /tmp/review-before-rr24.md	2027-01-01 13:25:58.892293707 -0500
++++ unity-skeleton-review.md	2027-01-01 13:26:23.912145819 -0500
+@@ -1525,3 +1525,87 @@
+ - 1eaa523 (1:18 PM ET) Import audio sets 17-19 and point Rhea's phase vent at the new clip. Not reviewed here.
+ 
+ The verdict above is for ff1656e. CradleChamberBootstrap.cs is unchanged between ff1656e and 1eaa523, so the CradleWall_12 collider block is still present at 1eaa523 unless a later commit changes it.
++
++
++## Re-review 24 (ff1656e..fe80b3a), Jan 1, 2027 1:26 PM ET, static only
++
++Fetched origin/claude-mode. The tip is fe80b3aa7a0c2d490c1ed4038142d49f8af69a57. Nothing is past it.
++
++Commits after ff1656e:
++- 1f6d8de Scan every deathblow target so Iris and Kaede can be finished
++- 1eaa523 Import audio sets 17-19 and point Rhea's phase vent at the new clip
++- bf13ad8 Fill Heptarch plinths in roster order and name the speakers
++- 9a3813f Spawn Rhea's jab, hook, and grab, and add the Foundry Piston
++- 21fa2eb Open the Cradle entrance and show every boss on the HUD
++- 37f1dcb Import audio set 20 and disable the unused capture impact
++- 3edf250 Update boss specs and add the level 3-6 unlock notes
++- 4fd6905 Add level 3-6 katana unlocks and a level-up toast
++- fe80b3a Advance Drop Anchor recovery on the combat clock
++
++Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs. docs/team-plan.md was not edited.
++
++**Verdict: NOT READY** for the recorded run at fe80b3a, and **NOT READY** for the friend build at fe80b3a. The two rr23 soft-locks are fixed in code: the deathblow scan now covers every IDeathblowTarget, and CradleWall_12 is deactivated. A new blocker stops the Editor from compiling: Assets/_Game/Tests/Game.Tests.asmdef has an empty references list, but the tests use Game.Greybox, Game.Bosses, Game.Combat, Game.Data and Game.Player. Those scripts have no assembly definition, so they compile into Assembly-CSharp, and an assembly definition cannot reference Assembly-CSharp. The test assembly is Editor-only, but a compile error there still stops Play Mode. Do not move the recorded run or the friend build off 51aaf25 until the Editor compiles and a full run is played. The friend build itself may still compile, because player builds exclude Editor-only assemblies, but that is unverified.
++
++### Standing check (first)
++
++Every boss the lineup can reach must be able to receive a deathblow, and parries and posture must route to it. At fe80b3a this passes on static review for every boss. It is not confirmed in Play Mode.
++
++| Boss | Controller | Hits and posture | Parry routes posture | Break | Deathblow prompt | Defeated and next scene |
++| --- | --- | --- | --- | --- | --- | --- |
++| Lian, Mireille | DuelistBossController | yes | yes, subscribed | yes | yes, generic scan | Sector1Flow watches Duelist and Kaede, then gear-tear |
++| Kaede (Lian pick) | KaedeBossController | yes | yes, now subscribed (KaedeBossController.cs:86) | yes | yes, generic scan | Sector1Flow, then gear-tear to Sector 2 |
++| Iris, Noa | IrisBossController | yes | yes, now subscribed (IrisBossController.cs:116) | yes | yes | Sector2Flow.cs uses Sector2BossLookup, then gear-tear |
++| Rhea (own controller) | RheaBossController | yes | yes, subscribed (RheaBossController.cs:96) | yes | yes, CanReceiveDeathblow at :19 | same Sector2Flow lookup, then gear-tear |
++| Astra, Vela | ConductorBossController | yes | yes, subscribed | yes | yes; after phase 1 the core must be exposed | Sector3Flow, then gear-tear to the Cradle |
++| Heptarch | HeptarchBossController | yes | yes, subscribed | yes | yes; core exposed 0.5 s after break (HeptarchBossController.cs:495-496) | EndingBeat, Ending, credits, Title |
++
++The scan is KatanaCombatController.cs:796-814. It considers every active MonoBehaviour that implements IDeathblowTarget, and uses CanReceiveDeathblow, which is false unless the target is broken and alive. Dead bosses, shutdown robots and unbroken targets are skipped. A broken squad robot or dummy can be chosen if it is closer, which is the same as before.
++
++**Performance, major:** the scan calls FindObjectsByType<MonoBehaviour>() on every combat step (called from TickCombat at :166, and also at :130). CombatHud.cs:119 does the same scan in OnGUI, which can run more than once per frame. Sector2BossLookup.Find() (CombatTypes.cs:98) scans all MonoBehaviours and is called from Sector2Flow every Update, and on Retry and the death screen. None of these lists is cached. This is a 60 FPS risk on the RTX 2070, not a soft-lock. Cache the IDeathblowTarget, IBossHud and ISector2Boss lists and refresh them on spawn or despawn.
++
++HUD: CombatHud.cs:119-127 draws the first alive IBossHud. Duelist, Kaede, Iris, Rhea, Conductor and Heptarch all implement IBossHud, so every boss, including Rhea, has a bar.
++
++Rhea: grab is a red hit for 30 damage (RheaBossController.cs:177-180, :234), not a hold, so it cannot lock input or chain-kill by holding. A kill goes to the death card and Retry. Retry calls Sector2BossLookup.Find()?.RetryEncounter() (ThirdPersonPlayerController.cs:609), which resets Rhea (RheaBossController.cs:70-91). Foundry Piston is the player's signature after beating Rhea (GearTearSequence.cs:136). It lasts 0.60 s, resets on Retry (KatanaCombatController.cs:1032-1035), and hits through ICombatTarget. The Iris-pick path is unchanged: Rhea's controller is used only when the Sector 2 girl id is G2 and the kit loads (Sector2FoundryBootstrap.cs:312-317). Noa still uses Iris.
++
++### Cradle path from FINAL_GATE
++
++CradleChamberBootstrap.ShowWalls() (:104-112) now calls SetActive(false) on CradleWall_12, which removes its collider. The path from FINAL_GATE (0, 0.9, -22) to the fight line at Z -18.5 is clear. Crossing Z -18.5 still starts BeginFight (:84-89), which clears FightHeld. CradleEntranceTests checks this capsule cast, but that test assembly does not compile (see the verdict).
++
++Plinths are cylinders of radius 2 m and height 1 m, at (0, -14), (13.31, -4.33), (8.23, 11.33), (-8.23, 11.33) and (-13.31, -4.33). The first sits on the line from the entrance to the engine. It is 1 m tall against a 0.35 m step, so the player walks around it or jumps (jump height 2.2 m). It does not block the arena. Operators are sorted into roster order (LineupRoller.cs:68-80). Plinths are decoration with hologram colliders disabled, and a missing girl skips the hologram. Duplicates would only repeat a hologram. Nothing counts holograms, so an empty or duplicated slot cannot stall the fight. The fifth plinth gets a hologram only for a Miyako pick.
++
++Retry at FINAL_GATE respawns at (0, 0.9, -22), outside the entrance, reopens the seal door, and holds Heptarch until the player crosses Z -18.5 again. The ending beat, Ending, credits and Back to title are unchanged.
++
++Renderer-only sweep: the remaining renderer.enabled = false sites are collision-mesh hides (Sector2FoundryBootstrap.cs:253, HeroPropVisual.cs:32 and :46), where the collider is meant to stay; invisible arena boundary walls (GreyboxArenaBootstrap.cs:133, GreyboxPlay.cs:139), which are meant to be solid; the lounge ceiling (PairingLoungeBootstrap.cs:190); and the player capsule visual (ProtagonistVisual.cs:48). None hides a required route. SetActive(false) sites remove the whole object, collider included.
++
++### Heavy release-to-fire from Lv4
++
++From level 4, a grounded Heavy press enters Charging (KatanaCombatController.cs:308-318). Release starts a charged heavy if the hold was at least 0.60 s, otherwise a normal heavy (:372-377). The release also counts when HeavyHeld is false, so a lost release event or a disconnected device still ends the charge.
++
++- Death or stagger cancels the charge (:366-370). CancelCombat, used by Retry, sets the phase to Idle (:906-908, :1045).
++- Pause sets time scale to 0, so the combat clock takes no steps and the charge does not advance. If Heavy is released while paused, HeavyHeld is false on resume and the attack fires then. Not a lock.
++- Hit stop: the release latch is kept when no combat step runs, because latches clear only inside the step loop (:117-119).
++- Deathblow while charging: BeginDeathblow does not clear Charging, and TickCombat returns early during the deathblow (:156-159). After the deathblow, the charge resumes or fires on release. Not stuck.
++- Charging does not block movement. It does stop a new Heavy from being queued during an attack from level 4, which is a feel change, not a lock.
++- Bindings are right mouse and gamepad button North (GameInputReader.cs:135). There is no canceled-phase callback, but the !HeavyHeld fallback covers it.
++- ResetForRetry clears the charge timer (:1036). A new run resets Level to 1 (RunState.cs:114, :148).
++- The level 4 toast says "Level 4 — Anvil Rise. Hold Heavy." (CombatHud.cs:31). The attack fires on release, so the toast should say "Hold Heavy, then release." Minor. No tutorial prompt says "press" for the charged heavy.
++
++### Lv3-6 unlocks
++
++Thresholds are LevelXp {0, 0, 60, 135, 210, 290, ...} (RunState.cs:321), so level 3 is 135, level 4 is 210, level 5 is 290 and level 6 is 440. The unlocks are derived from Level and InRun (RunState.cs:30-33), so they follow the level and reset when Level resets on a new run or ClearRun. Air attacks also need Double Jump. No required route checks these unlocks. Drop Anchor recovery now advances by CombatClock.StepSeconds (fe80b3a), which is correct inside the step loop.
++
++### Audio 17-20 and specs
++
++27 WAVs, all LFS pointers, 2,800,548 bytes. All use loadType 0 (Decompress On Load) and Vorbis. They are short effects, including loops of a few hundred KB. No missing metas, no duplicate GUIDs, and all 196 clip-bank GUID references resolve. AI_DISCLOSURE.md adds sets 17-20, each naming Grok Bot, and the set 9-16 paths now include sfx/. Specs and the trailer beat sheet are docs only and do not change the build.
++
++### Compile risk
++
++The Editor test assembly is the blocker described in the verdict. Fix: move the game scripts into an assembly definition and reference it from Game.Tests, or remove the tests until that is done. com.unity.test-framework 1.9.0 was added to the manifest.
++
++### Run estimate
++
++Unchanged from re-review 23: about 27.5 min skilled and about 45.5 min first clear, untimed. The unlocks and Rhea's kit do not change route length materially.
++
++### Recommendation
++
++Do not move to fe80b3a yet. Fix the Game.Tests assembly reference, cache the per-frame MonoBehaviour scans, and then play a full run that breaks and deathblows every boss on each lineup, walks from FINAL_GATE into the Cradle, and reaches Title.

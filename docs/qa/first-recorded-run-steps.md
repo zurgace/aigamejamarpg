@@ -29,3 +29,8 @@ Editor Play Mode from Title.unity on CachyOS. Headings refer to docs/qa/smoke-te
 
 22. **Re-review 23, ff1656e is NOT READY.** Before a recorded full run, break each reachable boss and confirm the deathblow prompt appears and works. Iris and Kaede fail this at ff1656e. Also confirm the Cradle Chamber entrance is passable; CradleWall_12 is hidden but its collider still blocks it.
 23. **G2:** wall-jump, then dash to the far wall, twice. A no-dash crossing still fails.
+
+
+24. **Re-review 24, fe80b3a is NOT READY.** First confirm the Editor compiles. The new Game.Tests assembly is expected to fail until it references the game scripts.
+25. **Bosses:** break and deathblow every boss the lineup reaches, including Rhea and Kaede, and confirm the HUD bar.
+26. **Cradle:** walk from FINAL_GATE into the chamber. **Level 4 Heavy:** hold, then release.

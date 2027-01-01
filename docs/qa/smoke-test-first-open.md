@@ -567,3 +567,12 @@ Standing check, do this first: for every boss the lineup can reach, break the bo
 6. If the chamber is entered, confirm the seal door closes, Heptarch starts, and after the final deathblow the ending beat leads to the Ending card, credits, and Back to title.
 7. Audio: listen for Iris, Kaede, katana layers, telegraphs, and intake. Note missing or silent clips.
 8. Do not include docs/playtest/playtest-feedback-form.md in the jam ZIP.
+
+
+## Re-review 24 checks (fe80b3a), Jan 1, 2027
+
+1. Open the project and confirm the Console has no compile errors from Assets/_Game/Tests/Game.Tests.asmdef. At fe80b3a this assembly has no reference to the game scripts.
+2. Standing check: for every reachable boss, break it and confirm the deathblow prompt appears and the deathblow works. Cover Lian or Mireille, Kaede on a Lian pick, Iris, Rhea on an Iris pick, Noa, Astra or Vela, and Heptarch. Parry one white attack from each and confirm posture rises. Confirm each boss has a HUD bar.
+3. Cradle: from FINAL_GATE, walk through the entrance and confirm Heptarch starts. Retry at FINAL_GATE and walk in again. Finish Heptarch and confirm Ending, credits, and Back to title.
+4. Level 4: hold Heavy for 0.60 s and release for the charged heavy. Release early for a normal heavy. Hold Heavy through pause, hit stop, a deathblow, and death, then confirm the next attack still works after Retry.
+5. Levels 3, 5 and 6: confirm Light 4, air attacks, and the riposte unlock, and that a new run starts at level 1.

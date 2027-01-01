@@ -31,6 +31,7 @@ namespace Game.Flow
         public int CasterTier { get; private set; }
         public static event System.Action WalletChanged;
         readonly System.Collections.Generic.List<string> _ownedAbilities = new System.Collections.Generic.List<string>();
+        readonly string[] _equippedSlots = new string[3];
         readonly System.Collections.Generic.Dictionary<string, int> _abilityLevels = new System.Collections.Generic.Dictionary<string, int>();
         readonly System.Collections.Generic.HashSet<string> _defeatedSectors = new System.Collections.Generic.HashSet<string>();
         public bool HasReturnAnchor { get; private set; }
@@ -452,6 +453,14 @@ namespace Game.Flow
 
         public string SignatureAbility { get; private set; }
 
+        public void StoreSignature(string abilityId)
+        {
+            if (string.IsNullOrEmpty(abilityId) || _ownedAbilities.Contains(abilityId))
+                return;
+            _ownedAbilities.Add(abilityId);
+            _abilityLevels[abilityId] = 1;
+        }
+
         public void GrantSignature(string abilityId)
         {
             SignatureAbility = abilityId;
@@ -462,6 +471,15 @@ namespace Game.Flow
         }
 
         public int OwnedAbilityCount => _ownedAbilities.Count;
+
+        public string EquippedAbilityAt(int slot)
+        {
+            if (slot == 0)
+                return SignatureAbility;
+            if (slot > 0 && slot < _equippedSlots.Length)
+                return _equippedSlots[slot];
+            return null;
+        }
 
         public string OwnedAbilityAt(int index)
         {

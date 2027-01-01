@@ -46,6 +46,12 @@ namespace Game.Combat
         public static event System.Action<string, bool> OnBossGearTearEnded;
         public static event System.Action<string, int> OnBossRewardsGranted;
         public static event System.Action<string, string, int> OnAbilityAcquired;
+        public static event System.Action<string, int> OnAbilityUsed;
+
+        public static void RaiseAbilityUsed(string abilityId, int slot)
+        {
+            OnAbilityUsed?.Invoke(abilityId, slot);
+        }
         public static event System.Action<GameObject, string> OnIrisStateChanged;
         public static event System.Action Anim_WallRunStep;
         public static event System.Action OnCliffDiveStarted;

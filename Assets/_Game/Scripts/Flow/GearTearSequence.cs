@@ -156,7 +156,10 @@ namespace Game.Flow
             {
                 string girlId = _girl != null ? _girl.id : _bossId;
                 CombatEvents.RaiseAbilityAcquired("LanternExchange", girlId, 4);
-                run.GrantSignature("LanternExchange");
+                if (string.IsNullOrEmpty(run.SignatureAbility))
+                    run.GrantSignature("LanternExchange");
+                else
+                    run.StoreSignature("LanternExchange");
             }
             run.MarkSectorDefeated(_sectorId);
             if (run.CreditScrap(_scrapSlot, _scrap) && playIntake)

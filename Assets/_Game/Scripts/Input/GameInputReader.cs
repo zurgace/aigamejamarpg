@@ -25,6 +25,9 @@ namespace Game.Input
         public bool DeathblowPressed { get; private set; }
         public bool LockOnPressed { get; private set; }
         public bool QuickDrawPressed { get; private set; }
+        public bool Ability1Pressed { get; private set; }
+        public bool Ability2Pressed { get; private set; }
+        public bool Ability3Pressed { get; private set; }
 
         InputAction _move;
         InputAction _look;
@@ -37,6 +40,9 @@ namespace Game.Input
         InputAction _deathblow;
         InputAction _lockOn;
         InputAction _quickDraw;
+        InputAction _ability1;
+        InputAction _ability2;
+        InputAction _ability3;
 
         void Awake()
         {
@@ -86,6 +92,9 @@ namespace Game.Input
             DeathblowPressed = false;
             LockOnPressed = false;
             QuickDrawPressed = false;
+            Ability1Pressed = false;
+            Ability2Pressed = false;
+            Ability3Pressed = false;
         }
 
         void Update()
@@ -112,6 +121,9 @@ namespace Game.Input
             DeathblowPressed = _deathblow.WasPressedThisFrame();
             LockOnPressed = _lockOn.WasPressedThisFrame();
             QuickDrawPressed = _quickDraw.WasPressedThisFrame();
+            Ability1Pressed = _ability1.WasPressedThisFrame();
+            Ability2Pressed = _ability2.WasPressedThisFrame();
+            Ability3Pressed = _ability3.WasPressedThisFrame();
         }
 
         void BuildActions()
@@ -146,6 +158,9 @@ namespace Game.Input
             _lockOn.AddBinding("<Gamepad>/rightStickPress");
 
             _quickDraw = Button("QuickDraw", "<Keyboard>/v", "<Gamepad>/dpad/right");
+            _ability1 = Button("Ability1", "<Keyboard>/f", "<Gamepad>/rightTrigger");
+            _ability2 = Button("Ability2", "<Keyboard>/r", "<Gamepad>/leftTrigger");
+            _ability3 = Button("Ability3", "<Keyboard>/c", "<Gamepad>/dpad/down");
         }
 
         static InputAction Button(string name, string keyboardOrMouse, string gamepad)
@@ -169,6 +184,9 @@ namespace Game.Input
             _deathblow?.Enable();
             _lockOn?.Enable();
             _quickDraw?.Enable();
+            _ability1?.Enable();
+            _ability2?.Enable();
+            _ability3?.Enable();
         }
 
         void DisableAll()
@@ -184,6 +202,9 @@ namespace Game.Input
             _deathblow?.Disable();
             _lockOn?.Disable();
             _quickDraw?.Disable();
+            _ability1?.Disable();
+            _ability2?.Disable();
+            _ability3?.Disable();
         }
 
         void DisposeAll()
@@ -199,6 +220,9 @@ namespace Game.Input
             _deathblow?.Dispose();
             _lockOn?.Dispose();
             _quickDraw?.Dispose();
+            _ability1?.Dispose();
+            _ability2?.Dispose();
+            _ability3?.Dispose();
         }
     }
 }

@@ -1,0 +1,258 @@
+== S2
+material guid 03a67860b902411b930701aa2c3c96e4 -> 03a67860b902411b930701aa2c3c96e4
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_S2_KitAtlas
+  m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _EMISSION
+  - _METALLICSPECGLOSSMAP
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2000
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses:
+  - MOTIONVECTORS
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 85bc889402df4a0294934fe87b96def0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EmissionMap:
+        m_Texture: {fileID: 2800000, guid: a328daf0d970494ab18156472c2749cf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 2800000, guid: 0fe3c6c9aa174571980ff3544e5a5157, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 85bc889402df4a0294934fe87b96def0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BumpScale: 1
+    - _Metallic: 1
+    - _Smoothness: 0.5
+    - _Surface: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _EmissionColor: {r: 1.2, g: 1.2, b: 1.2, a: 1}
+    - _SpecColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+
+s2_kit_atlas_albedo.png guid 85bc889402df4a0294934fe87b96def0 -> 85bc889402df4a0294934fe87b96def0 unique size 18192 -> 14474 delta -3718 (1024, 512) RGB referenced by sector material: True
+    {'textureType': ['0'], 'sRGBTexture': ['1'], 'maxTextureSize': ['2048'], 'textureCompression': ['1'], 'alphaSource': [], 'alphaIsTransparency': ['0'], 'enableMipmap': [], 'isReadable': ['0'], 'wrapU': ['0']}
+s2_kit_atlas_emission.png guid a328daf0d970494ab18156472c2749cf -> a328daf0d970494ab18156472c2749cf unique size 4278 -> 4803 delta 525 (1024, 512) RGB referenced by sector material: True
+    {'textureType': ['0'], 'sRGBTexture': ['1'], 'maxTextureSize': ['2048'], 'textureCompression': ['1'], 'alphaSource': [], 'alphaIsTransparency': ['0'], 'enableMipmap': [], 'isReadable': ['0'], 'wrapU': ['0']}
+s2_kit_atlas_metallic.png guid b42cf36a98544623aac9955d10860d67 -> b42cf36a98544623aac9955d10860d67 unique size 1260 -> 1284 delta 24 (1024, 512) L referenced by sector material: False
+    {'textureType': ['0'], 'sRGBTexture': ['0'], 'maxTextureSize': ['2048'], 'textureCompression': ['1'], 'alphaSource': [], 'alphaIsTransparency': ['0'], 'enableMipmap': [], 'isReadable': ['0'], 'wrapU': ['0']}
+s2_kit_atlas_metallic_smoothness.png guid 0fe3c6c9aa174571980ff3544e5a5157 -> 0fe3c6c9aa174571980ff3544e5a5157 unique size 8395 -> 5811 delta -2584 (1024, 512) RGBA referenced by sector material: True
+    {'textureType': ['0'], 'sRGBTexture': ['0'], 'maxTextureSize': ['2048'], 'textureCompression': ['1'], 'alphaSource': [], 'alphaIsTransparency': ['0'], 'enableMipmap': [], 'isReadable': ['0'], 'wrapU': ['0']}
+s2_kit_atlas_roughness.png guid a79f8fcafb624900a88ee2e46b9753b5 -> a79f8fcafb624900a88ee2e46b9753b5 unique size 3983 -> 3181 delta -802 (1024, 512) L referenced by sector material: False
+    {'textureType': ['0'], 'sRGBTexture': ['0'], 'maxTextureSize': ['2048'], 'textureCompression': ['1'], 'alphaSource': [], 'alphaIsTransparency': ['0'], 'enableMipmap': [], 'isReadable': ['0'], 'wrapU': ['0']}
+material references 52
+   Assets/_Game/Environment/HeroProps/hp_s2_foundry_stack_chunk.fbx.meta
+   Assets/_Game/Environment/HeroProps/hp_s2_foundry_crucible_gantry.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_c21_checkpoint_pad_2x2.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_deck_arrival_8x8.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_g2_wall_right_14x10.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_boss_banner_frame.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_exit_portal_frame_4x4.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_fd4_grind_rail_descend_8m.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_arena_connector_6x2.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_ramp_platform_2x4.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_arena_wall_panel_8x6.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_a1_corridor_railed_4x8.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_bg_foundry_stack_24m.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_g3_hard_floor_6x8.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_c20_printer_4x4.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_arena_floor_half_28m.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_g2_wall_left_12x10.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_a6_corridor_short_4x4.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_arena_curb_30deg.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_squad_deck_22x22.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_squad_deck_18x18.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_g2_landing_6x8.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_cache_platform_4x4.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_k1_printer_room_14x16.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_preview_ledge_4x4.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_g1_takeoff_4x12.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_g1_landing_4x8.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_bg_lower_fragments.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_tunnel_hop_platform_4x4.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_tunnel_arch_12x4.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_c24_k2_corridor_6x10.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_c2_lane_open_4x8.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_step_block_4x4x1.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_pocket_widen_4to18.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_b5_barrier_tall_4x2.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_pocket_narrow_18to4.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_fd3_molten_surface_8x8.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_g2_divider_2m.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_g3_dive_edge_6x2.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_fd2_vent_socket_4x4.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_a2_corridor_turn90.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_arena_wall_apron.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_bg_stack_cluster.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_exit_deck_6x6.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_arena_platform_4x4x1.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_c1_deck_tile_2x2.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_c23_boss_gate_6x6.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_bg_smoke_cards.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_b3_grind_rail_8m.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_squad_deck_20x20.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_fd7_furnace_wall_8x12.fbx.meta
+   Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_fd5_rail_landing_8x8.fbx.meta
+== S3
+material guid 4c8e2a91b7d0465fa1c3e8b0d5f62917 -> 4c8e2a91b7d0465fa1c3e8b0d5f62917
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_S3_KitAtlas
+  m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _EMISSION
+  - _METALLICSPECGLOSSMAP
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2000
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses:
+  - MOTIONVECTORS
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 8370999ac14b4bca9f1bf2ddacba9cab, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EmissionMap:
+        m_Texture: {fileID: 2800000, guid: 907992f63a6648ad907c6eeff946df4c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 2800000, guid: 2272a0edadc6434ab66a61618b8f8ca6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 8370999ac14b4bca9f1bf2ddacba9cab, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BumpScale: 1
+    - _Metallic: 1
+    - _Smoothness: 0.5
+    - _Surface: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _EmissionColor: {r: 1.2, g: 1.2, b: 1.2, a: 1}
+    - _SpecColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+
+s3_kit_atlas_albedo.png guid 8370999ac14b4bca9f1bf2ddacba9cab -> 8370999ac14b4bca9f1bf2ddacba9cab unique size 15113 -> 12026 delta -3087 (1024, 512) RGB referenced by sector material: True
+    {'textureType': ['0'], 'sRGBTexture': ['1'], 'maxTextureSize': ['2048'], 'textureCompression': ['1'], 'alphaSource': [], 'alphaIsTransparency': ['0'], 'enableMipmap': [], 'isReadable': ['0'], 'wrapU': ['0']}
+s3_kit_atlas_emission.png guid 907992f63a6648ad907c6eeff946df4c -> 907992f63a6648ad907c6eeff946df4c unique size 2158 -> 2313 delta 155 (1024, 512) RGB referenced by sector material: True
+    {'textureType': ['0'], 'sRGBTexture': ['1'], 'maxTextureSize': ['2048'], 'textureCompression': ['1'], 'alphaSource': [], 'alphaIsTransparency': ['0'], 'enableMipmap': [], 'isReadable': ['0'], 'wrapU': ['0']}
+s3_kit_atlas_metallic.png guid a40b07cce28349a6871c6b616970a021 -> a40b07cce28349a6871c6b616970a021 unique size 1255 -> 1285 delta 30 (1024, 512) L referenced by sector material: False
+    {'textureType': ['0'], 'sRGBTexture': ['1'], 'maxTextureSize': ['2048'], 'textureCompression': ['1'], 'alphaSource': [], 'alphaIsTransparency': ['0'], 'enableMipmap': [], 'isReadable': ['0'], 'wrapU': ['0']}
+s3_kit_atlas_metallic_smoothness.png guid None -> 2272a0edadc6434ab66a61618b8f8ca6 unique size 0 -> 5961 delta 5961 (1024, 512) RGBA referenced by sector material: True
+    {'textureType': ['0'], 'sRGBTexture': ['0'], 'maxTextureSize': ['2048'], 'textureCompression': ['1'], 'alphaSource': [], 'alphaIsTransparency': ['0'], 'enableMipmap': [], 'isReadable': ['0'], 'wrapU': ['0']}
+s3_kit_atlas_roughness.png guid e97620abb52646a486ee66edf109ccd2 -> e97620abb52646a486ee66edf109ccd2 unique size 1495 -> 3195 delta 1700 (1024, 512) L referenced by sector material: False
+    {'textureType': ['0'], 'sRGBTexture': ['1'], 'maxTextureSize': ['2048'], 'textureCompression': ['1'], 'alphaSource': [], 'alphaIsTransparency': ['0'], 'enableMipmap': [], 'isReadable': ['0'], 'wrapU': ['0']}
+material references 50
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3c_landing_4x4.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_cr8_titan_core_housing.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3c_divider_left_2m.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3b_landing_4x4.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_b5_barricade_4x2.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_lane_4x6.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_lane_4x8.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_cache_platform_4x4.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_k2_corridor_6x10.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3b_takeoff_4x6.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_combat_pad_6x4x1.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_cr1_spire_segment_t2.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3c_wall_left_10m.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_bypass_wedge_4x3.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_ramp_descend_4x8.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_squad_deck_22x22.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_jump_takeoff_4x8.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_cr1_spire_segment_t3.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_cr7_perimeter_30deg.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_cr10_exit_arch_6x6.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_squad_deck_20x20.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3c_takeoff_ramp_4x8.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_drop_shaft_8x8.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_ring_deck_12x12.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_exit_bridge_4x8.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_bg_support_fins.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_k1_printer_room_14x16.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_c23_boss_gate_6x6.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_lane_4x16.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_checkpoint_pad_2x2.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_ring_bypass_4x12.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3d_dive_platform_4x4.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_transfer_lift_6x6.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_cr1_spire_segment_t1.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3f_wall_16m.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_cr2_lift_4x4.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_boss_banner_frame.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3c_wall_right_15m.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_printer_4x4.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_crown_anchor_deck_12x12.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_anchor_gate_6x6.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3a_dive_takeoff_4x6.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3a_hard_floor_6x8.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_jump_landing_4x6.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_arena_floor_half_48m.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_jump_landing_4x8.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_connector_4x12.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_lane_4x4.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_bg_underside_slab.fbx.meta
+   Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_squad_deck_18x18.fbx.meta
+TOTAL 56129 54333 delta -1796
+duplicate guids {}

@@ -1,0 +1,220 @@
+===  45006d2 2027-01-01 18:44:58 +0000 Add the QA re-review 25 notes and diffs
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:482:         void TryStartSignature()
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:483:         {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:484:             var run = Game.Flow.RunState.Instance;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:485:             if (run != null && run.SignatureAbility == "FoundryPiston")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:486:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:487:                 TryStartFoundryPiston();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:488:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:489:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:490:             if (run != null && run.SignatureAbility == "PocketAstrolabe")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:491:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:492:                 TryStartPocketAstrolabe();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:493:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:494:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:495:             if (run != null && run.SignatureAbility == "FieldPrism")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:496:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:497:                 TryStartFieldPrism();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:498:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:499:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:500:             TryStartQuickDraw();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:501:         }
+-- FoldstepDraw
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:144:                string signature = girlId == "G5" ? "FoldstepDraw" : girlId == "G8" ? "SecondStep" : "CommandSweep";
+-- SecondStep
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:144:                string signature = girlId == "G5" ? "FoldstepDraw" : girlId == "G8" ? "SecondStep" : "CommandSweep";
+-- CommandSweep
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:144:                string signature = girlId == "G5" ? "FoldstepDraw" : girlId == "G8" ? "SecondStep" : "CommandSweep";
+-- CatchlineDraw
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:136:                string signature = girlId == "G2" ? "FoundryPiston" : girlId == "G4" ? "CatchlineDraw" : "WheelstepRhythm";
+-- WheelstepRhythm
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:136:                string signature = girlId == "G2" ? "FoundryPiston" : girlId == "G4" ? "CatchlineDraw" : "WheelstepRhythm";
+===  4816ddd 2027-01-01 19:40:51 +0000 Seal the Sector 4 squad decks and copy the QA rr30 notes
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:492:         void TryStartSignature()
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:493:         {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:494:             var run = Game.Flow.RunState.Instance;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:495:             if (run != null && run.SignatureAbility == "FoundryPiston")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:496:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:497:                 TryStartFoundryPiston();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:498:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:499:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:500:             if (run != null && run.SignatureAbility == "PocketAstrolabe")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:501:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:502:                 TryStartPocketAstrolabe();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:503:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:504:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:505:             if (run != null && run.SignatureAbility == "FieldPrism")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:506:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:507:                 TryStartFieldPrism();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:508:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:509:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:510:             if (run != null && run.SignatureAbility == "LanternExchange")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:511:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:512:                 TryStartLanternExchange();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:513:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:514:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:515:             TryStartQuickDraw();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:516:         }
+-- FoldstepDraw
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:144:                string signature = girlId == "G5" ? "FoldstepDraw" : girlId == "G8" ? "SecondStep" : "CommandSweep";
+-- SecondStep
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:144:                string signature = girlId == "G5" ? "FoldstepDraw" : girlId == "G8" ? "SecondStep" : "CommandSweep";
+-- CommandSweep
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:144:                string signature = girlId == "G5" ? "FoldstepDraw" : girlId == "G8" ? "SecondStep" : "CommandSweep";
+-- CatchlineDraw
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:136:                string signature = girlId == "G2" ? "FoundryPiston" : girlId == "G4" ? "CatchlineDraw" : "WheelstepRhythm";
+-- WheelstepRhythm
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:136:                string signature = girlId == "G2" ? "FoundryPiston" : girlId == "G4" ? "CatchlineDraw" : "WheelstepRhythm";
+===  686cd99 2027-01-01 20:40:49 +0000 Fix Sector 4 spawns, Miyako retry, and the blocked route rewards
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:492:         void TryStartSignature()
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:493:         {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:494:             var run = Game.Flow.RunState.Instance;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:495:             if (run != null && run.SignatureAbility == "FoundryPiston")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:496:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:497:                 TryStartFoundryPiston();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:498:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:499:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:500:             if (run != null && run.SignatureAbility == "PocketAstrolabe")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:501:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:502:                 TryStartPocketAstrolabe();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:503:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:504:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:505:             if (run != null && run.SignatureAbility == "FieldPrism")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:506:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:507:                 TryStartFieldPrism();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:508:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:509:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:510:             if (run != null && run.SignatureAbility == "LanternExchange")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:511:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:512:                 TryStartLanternExchange();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:513:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:514:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:515:             TryStartQuickDraw();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:516:         }
+-- FoldstepDraw
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:144:                string signature = girlId == "G5" ? "FoldstepDraw" : girlId == "G8" ? "SecondStep" : "CommandSweep";
+-- SecondStep
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:144:                string signature = girlId == "G5" ? "FoldstepDraw" : girlId == "G8" ? "SecondStep" : "CommandSweep";
+-- CommandSweep
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:144:                string signature = girlId == "G5" ? "FoldstepDraw" : girlId == "G8" ? "SecondStep" : "CommandSweep";
+-- CatchlineDraw
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:136:                string signature = girlId == "G2" ? "FoundryPiston" : girlId == "G4" ? "CatchlineDraw" : "WheelstepRhythm";
+-- WheelstepRhythm
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:136:                string signature = girlId == "G2" ? "FoundryPiston" : girlId == "G4" ? "CatchlineDraw" : "WheelstepRhythm";
+===  ab4bf66 2027-01-01 21:07:33 +0000 Open a walkable Sector 3 arena exit after the gear-tear
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:492:         void TryStartSignature()
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:493:         {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:494:             var run = Game.Flow.RunState.Instance;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:495:             if (run != null && run.SignatureAbility == "FoundryPiston")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:496:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:497:                 TryStartFoundryPiston();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:498:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:499:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:500:             if (run != null && run.SignatureAbility == "PocketAstrolabe")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:501:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:502:                 TryStartPocketAstrolabe();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:503:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:504:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:505:             if (run != null && run.SignatureAbility == "FieldPrism")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:506:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:507:                 TryStartFieldPrism();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:508:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:509:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:510:             if (run != null && run.SignatureAbility == "LanternExchange")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:511:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:512:                 TryStartLanternExchange();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:513:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:514:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:515:             TryStartQuickDraw();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:516:         }
+-- FoldstepDraw
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:144:                string signature = girlId == "G5" ? "FoldstepDraw" : girlId == "G8" ? "SecondStep" : "CommandSweep";
+-- SecondStep
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:144:                string signature = girlId == "G5" ? "FoldstepDraw" : girlId == "G8" ? "SecondStep" : "CommandSweep";
+-- CommandSweep
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:144:                string signature = girlId == "G5" ? "FoldstepDraw" : girlId == "G8" ? "SecondStep" : "CommandSweep";
+-- CatchlineDraw
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:136:                string signature = girlId == "G2" ? "FoundryPiston" : girlId == "G4" ? "CatchlineDraw" : "WheelstepRhythm";
+-- WheelstepRhythm
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:136:                string signature = girlId == "G2" ? "FoundryPiston" : girlId == "G4" ? "CatchlineDraw" : "WheelstepRhythm";
+===  3e4b81c 2027-01-01 21:10:00 +0000 Add shared Synthwave textures and the Sector 1 atlas retrofit
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:521:         void TryStartSignature()
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:522:         {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:523:             var run = Game.Flow.RunState.Instance;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:524:             if (run != null && run.SignatureAbility == "FoundryPiston")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:525:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:526:                 TryStartFoundryPiston();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:527:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:528:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:529:             if (run != null && run.SignatureAbility == "PocketAstrolabe")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:530:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:531:                 TryStartPocketAstrolabe();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:532:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:533:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:534:             if (run != null && run.SignatureAbility == "FieldPrism")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:535:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:536:                 TryStartFieldPrism();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:537:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:538:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:539:             if (run != null && run.SignatureAbility == "LanternExchange")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:540:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:541:                 TryStartLanternExchange();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:542:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:543:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:544:             TryStartQuickDraw();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:545:         }
+-- FoldstepDraw
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:144:                string signature = girlId == "G5" ? "FoldstepDraw" : girlId == "G8" ? "SecondStep" : "CommandSweep";
+-- SecondStep
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:144:                string signature = girlId == "G5" ? "FoldstepDraw" : girlId == "G8" ? "SecondStep" : "CommandSweep";
+-- CommandSweep
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:144:                string signature = girlId == "G5" ? "FoldstepDraw" : girlId == "G8" ? "SecondStep" : "CommandSweep";
+-- CatchlineDraw
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:136:                string signature = girlId == "G2" ? "FoundryPiston" : girlId == "G4" ? "CatchlineDraw" : "WheelstepRhythm";
+-- WheelstepRhythm
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:136:                string signature = girlId == "G2" ? "FoundryPiston" : girlId == "G4" ? "CatchlineDraw" : "WheelstepRhythm";
+===  7d90599 2027-01-01 21:16:45 +0000 Add the scrap wallet, ability printer, and home-base return link
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:521:         void TryStartSignature()
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:522:         {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:523:             var run = Game.Flow.RunState.Instance;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:524:             if (run != null && run.SignatureAbility == "FoundryPiston")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:525:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:526:                 TryStartFoundryPiston();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:527:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:528:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:529:             if (run != null && run.SignatureAbility == "PocketAstrolabe")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:530:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:531:                 TryStartPocketAstrolabe();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:532:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:533:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:534:             if (run != null && run.SignatureAbility == "FieldPrism")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:535:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:536:                 TryStartFieldPrism();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:537:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:538:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:539:             if (run != null && run.SignatureAbility == "LanternExchange")
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:540:             {
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:541:                 TryStartLanternExchange();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:542:                 return;
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:543:             }
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:544:             TryStartQuickDraw();
+Assets/_Game/Scripts/Player/KatanaCombatController.cs:545:         }
+-- FoldstepDraw
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:144:                string signature = girlId == "G5" ? "FoldstepDraw" : girlId == "G8" ? "SecondStep" : "CommandSweep";
+-- SecondStep
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:144:                string signature = girlId == "G5" ? "FoldstepDraw" : girlId == "G8" ? "SecondStep" : "CommandSweep";
+-- CommandSweep
+Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs:71:            _run.GrantSignature("CommandSweep");
+Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs:75:            Assert.IsTrue(_run.TryRefineAbility("CommandSweep"));
+Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs:76:            Assert.AreEqual(2, _run.AbilityLevel("CommandSweep"));
+Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs:80:            Assert.AreEqual(1.2f, _run.AbilityMultiplier("CommandSweep"));
+Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs:83:            Assert.IsTrue(_run.TryRefineAbility("CommandSweep"));
+Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs:84:            Assert.AreEqual(3, _run.AbilityLevel("CommandSweep"));
+Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs:85:            Assert.AreEqual(1.4f, _run.AbilityMultiplier("CommandSweep"));
+Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs:87:            Assert.IsFalse(_run.TryRefineAbility("CommandSweep"));
+Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs:89:            Assert.AreEqual(3, _run.AbilityLevel("CommandSweep"));
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:144:                string signature = girlId == "G5" ? "FoldstepDraw" : girlId == "G8" ? "SecondStep" : "CommandSweep";
+-- CatchlineDraw
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:136:                string signature = girlId == "G2" ? "FoundryPiston" : girlId == "G4" ? "CatchlineDraw" : "WheelstepRhythm";
+-- WheelstepRhythm
+Assets/_Game/Scripts/Flow/GearTearSequence.cs:136:                string signature = girlId == "G2" ? "FoundryPiston" : girlId == "G4" ? "CatchlineDraw" : "WheelstepRhythm";

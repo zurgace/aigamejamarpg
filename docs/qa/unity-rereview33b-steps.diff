@@ -1,0 +1,10 @@
+--- (local) 16:22:40.877570754 -0500
++++ (local) 16:22:40.877570754 -0500
+@@ -74,3 +74,7 @@
+ ## Re-review 33 recorded-run note
+ 
+ Main ab4bf66 and claude-mode 3e4b81c are READY on static review (Jan 1, 2027). After the Sector 3 gear-tear, walk the exit bridges past x 36 and confirm the route into Sector 4, and the route to the finale when Miyako is picked. Time a full picked-Miyako run. The static estimate is not proof of 30 minutes.
++
++## Re-review 33b recorded-run note
++
++claude-mode 7d90599 is READY on static review (Jan 1, 2027). Printers now refine and equip stolen abilities and link to the home base; the four old printer upgrades are removed. FoldstepDraw, SecondStep, CommandSweep, CatchlineDraw and WheelstepRhythm still use Quick Draw, as they did before.

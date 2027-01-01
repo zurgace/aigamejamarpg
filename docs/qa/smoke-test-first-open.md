@@ -658,3 +658,8 @@ Standing check, do this first: for every boss the lineup can reach, break the bo
 2. Stand on the bridge near x 32 and use the post-boss printer. Confirm the printer does not block the lane to x 36.
 3. Fall off the bridge if possible and confirm the fall plane respawns the player. Then check Death Retry and Restart Checkpoint: both bring the Conductor back, and the exit can be crossed again after the refight.
 4. On claude-mode, open pause Settings and toggle Camera: Legacy. Restart and confirm the choice persists. Lock on to each boss, including Miyako, and walk into a wall to see the camera pull in and ease back out.
+
+## Re-review 33b checks (claude-mode 7d90599, READY), Jan 1, 2027
+
+1. At each linked printer, open Home base and return. Confirm position, HP, wallet and checkpoints, and that a defeated Conductor stays defeated.
+2. Equip and refine a stolen ability. Confirm the wallet matches XP before spending and does not double after Retry.

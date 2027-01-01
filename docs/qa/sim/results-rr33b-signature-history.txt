@@ -1,0 +1,23 @@
+commits across all refs: 292 unique script blobs/paths: 585
+Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs: _run.GrantSignature("CommandSweep");
+Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs: Assert.IsTrue(_run.TryRefineAbility("CommandSweep"));
+Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs: Assert.AreEqual(2, _run.AbilityLevel("CommandSweep"));
+Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs: Assert.AreEqual(1.2f, _run.AbilityMultiplier("CommandSweep"));
+Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs: Assert.AreEqual(3, _run.AbilityLevel("CommandSweep"));
+Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs: Assert.AreEqual(1.4f, _run.AbilityMultiplier("CommandSweep"));
+Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs: Assert.IsFalse(_run.TryRefineAbility("CommandSweep"));
+Assets/_Game/Scripts/Flow/GearTearSequence.cs: string signature = girlId == "G2" ? "FoundryPiston" : girlId == "G4" ? "CatchlineDraw" : "WheelstepRhythm";
+Assets/_Game/Scripts/Flow/GearTearSequence.cs: string signature = girlId == "G5" ? "FoldstepDraw" : girlId == "G8" ? "SecondStep" : "CommandSweep";
+== FoldstepDraw
+eb4072c 2027-01-01 17:56:54 +0000 Fix wall-jump crossings and slot bosses, and add Kaede plus design docs
+== SecondStep
+eb4072c 2027-01-01 17:56:54 +0000 Fix wall-jump crossings and slot bosses, and add Kaede plus design docs
+== CommandSweep
+eb4072c 2027-01-01 17:56:54 +0000 Fix wall-jump crossings and slot bosses, and add Kaede plus design docs
+7d90599 2027-01-01 21:16:45 +0000 Add the scrap wallet, ability printer, and home-base return link
+== CatchlineDraw
+45da707 2027-01-01 17:47:20 +0000 Wire the Sector 2 Foundry route, Iris fight, and acrobatics gates
+== WheelstepRhythm
+45da707 2027-01-01 17:47:20 +0000 Wire the Sector 2 Foundry route, Iris fight, and acrobatics gates
+== void TryStartSignature
+9a3813f 2027-01-01 18:19:42 +0000 Spawn Rhea's jab, hook, and grab, and add the Foundry Piston

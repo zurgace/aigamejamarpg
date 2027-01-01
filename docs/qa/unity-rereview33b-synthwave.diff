@@ -1,0 +1,895 @@
+diff --git a/AI_DISCLOSURE.md b/AI_DISCLOSURE.md
+index 84212c9..0470245 100644
+--- a/AI_DISCLOSURE.md
++++ b/AI_DISCLOSURE.md
+@@ -4065,3 +4065,17 @@ Revision 2027-01-01: removed robot_plasma_reflect_01 (all default plasma reflect
+ - **Tools used**: Python/Pillow procedural atlas script (`make_sector_atlases.py`) and Blender 5.3.1 headless Cycles preview script (`render_s1_previews.py`) written with an AI assistant (Grok Bot).
+ - **Generative image / 3D models used**: None.
+ - **License / ownership**: Original procedural retrofit of Sector 1 Skybridge v2 kit for Asmongold AI Game Jam 2027.
++
++## AI_DISCLOSURE Entry — Sector 2 Foundry Synthwave Retrofit (2027-01-01)
++
++- **Assets**: Recoloured `s2_kit_atlas_{albedo,emission,metallic,metallic_smoothness,roughness}.png`, updated `M_S2_KitAtlas.mat`, `s2_lighting_synthwave.json`, and before/after previews.
++- **Tools used**: Python/Pillow procedural atlas script (`make_sector_atlases.py`) and Blender 5.3.1 headless Cycles preview script (`render_s2_previews.py`) written with an AI assistant (Grok Bot).
++- **Generative image / 3D models used**: None.
++- **License / ownership**: Original procedural retrofit of Sector 2 Foundry kit for Asmongold AI Game Jam 2027.
++
++## AI_DISCLOSURE Entry — Sector 3 Crown Spire Synthwave Retrofit (2027-01-01)
++
++- **Assets**: Recoloured `s3_kit_atlas_{albedo,emission,metallic,roughness}.png`, new dedicated `s3_kit_atlas_metallic_smoothness.png`, updated `M_S3_KitAtlas.mat`, `s3_lighting_synthwave.json`, and before/after previews.
++- **Tools used**: Python/Pillow procedural atlas script (`make_sector_atlases.py`) and Blender 5.3.1 headless Cycles preview script (`render_s3_previews.py`) written with an AI assistant (Grok Bot).
++- **Generative image / 3D models used**: None.
++- **License / ownership**: Original procedural retrofit of Sector 3 Crown Spire kit for Asmongold AI Game Jam 2027.
+diff --git a/Assets/_Game/Environment/Sector2/Foundry/M_S2_KitAtlas.mat b/Assets/_Game/Environment/Sector2/Foundry/M_S2_KitAtlas.mat
+index ead1ed8..4f8d032 100644
+--- a/Assets/_Game/Environment/Sector2/Foundry/M_S2_KitAtlas.mat
++++ b/Assets/_Game/Environment/Sector2/Foundry/M_S2_KitAtlas.mat
+@@ -57,7 +57,7 @@ Material:
+     m_Colors:
+     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+     - _Color: {r: 1, g: 1, b: 1, a: 1}
+-    - _EmissionColor: {r: 1.8, g: 1.8, b: 1.8, a: 1}
++    - _EmissionColor: {r: 1.2, g: 1.2, b: 1.2, a: 1}
+     - _SpecColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
+   m_BuildTextureStacks: []
+   m_AllowLocking: 1
+diff --git a/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_albedo.png b/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_albedo.png
+index 4dd5d7b..a9ef6aa 100644
+--- a/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_albedo.png
++++ b/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_albedo.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:9721847375e1f3fdca3061b84aebd1c6463e386870f80cbb22e43431a5cac74a
+-size 18192
++oid sha256:ff4336de6a3d94d258df96880c0b763c54251e5e3e27096cf9ad6a4ddeb9d7e1
++size 14474
+diff --git a/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_emission.png b/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_emission.png
+index 5190aa5..37dfce1 100644
+--- a/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_emission.png
++++ b/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_emission.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:461d1943dc53e2cf835ec2a57157879985eb2678ec8ce818fe9ff55f8b368755
+-size 4278
++oid sha256:fbad4a065f4f96c40d0372ea65f8f7a8d79fc4665002f0c5867e43f51d93d818
++size 4803
+diff --git a/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_metallic.png b/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_metallic.png
+index c43c969..037e976 100644
+--- a/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_metallic.png
++++ b/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_metallic.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:346922921d0fcddd127641a952b36ccf224bfe30176fda90867e294040b374fd
+-size 1260
++oid sha256:3a67f85a763b6f957cb1e0f12421eabfb08192a92d2e52cda87168a617535031
++size 1284
+diff --git a/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_metallic_smoothness.png b/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_metallic_smoothness.png
+index 35d6bac..c17ea2e 100644
+--- a/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_metallic_smoothness.png
++++ b/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_metallic_smoothness.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:6dff2f305ba18d697ab8db564e3d698fa4f844f956e8b80580d55709ea51528a
+-size 8395
++oid sha256:12b00cbf3e4817147128c4a0cdfc0f5f5f94c9eb37545beff510876323e79e62
++size 5811
+diff --git a/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_roughness.png b/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_roughness.png
+index 10a46b4..5853b21 100644
+--- a/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_roughness.png
++++ b/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_roughness.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:046023d242778bb59e8ea94270f7a9ae93315475384aa6f0727db0c8fdbf23b7
+-size 3983
++oid sha256:169be5864bd4f2b1e4221efca56892f09af8b3cd1961dd9b9b1b93a78fb90b64
++size 3181
+diff --git a/Assets/_Game/Environment/Sector3/CrownSpire/M_S3_KitAtlas.mat b/Assets/_Game/Environment/Sector3/CrownSpire/M_S3_KitAtlas.mat
+index 89db0e9..4a3f07a 100644
+--- a/Assets/_Game/Environment/Sector3/CrownSpire/M_S3_KitAtlas.mat
++++ b/Assets/_Game/Environment/Sector3/CrownSpire/M_S3_KitAtlas.mat
+@@ -40,7 +40,7 @@ Material:
+         m_Scale: {x: 1, y: 1}
+         m_Offset: {x: 0, y: 0}
+     - _MetallicGlossMap:
+-        m_Texture: {fileID: 2800000, guid: 0fe3c6c9aa174571980ff3544e5a5157, type: 3}
++        m_Texture: {fileID: 2800000, guid: 2272a0edadc6434ab66a61618b8f8ca6, type: 3}
+         m_Scale: {x: 1, y: 1}
+         m_Offset: {x: 0, y: 0}
+     - _MainTex:
+@@ -57,7 +57,7 @@ Material:
+     m_Colors:
+     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+     - _Color: {r: 1, g: 1, b: 1, a: 1}
+-    - _EmissionColor: {r: 1.8, g: 1.8, b: 1.8, a: 1}
++    - _EmissionColor: {r: 1.2, g: 1.2, b: 1.2, a: 1}
+     - _SpecColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
+   m_BuildTextureStacks: []
+   m_AllowLocking: 1
+diff --git a/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_albedo.png b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_albedo.png
+index c21806f..ec68fe1 100644
+--- a/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_albedo.png
++++ b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_albedo.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:165ecc2ab282fef10af645f28864eef0d1b1b1b01c8c3034bb3c9e91ab584704
+-size 15113
++oid sha256:d1f97d1e745497aa10a2056293492a1988c37ce7d792ad1bdf83b59e7d4b32a8
++size 12026
+diff --git a/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_emission.png b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_emission.png
+index 8d22851..be40f88 100644
+--- a/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_emission.png
++++ b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_emission.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:63184d8d61104bf9421118deae75de05a13ae72182d5e30801089e48ba7f234c
+-size 2158
++oid sha256:954810a4a7b29de97317364369cddf192a0abe9e0ff8a414d816158872003495
++size 2313
+diff --git a/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic.png b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic.png
+index 97b5c8a..475d1e7 100644
+--- a/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic.png
++++ b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:bbc9ee0005052468de894344dd0c43cb23903d45004184c2466828c0d59ec8ad
+-size 1255
++oid sha256:01a68357231e39e9b3d322826ed1ce80e42fa55a8ba30c6f70051490d1bda135
++size 1285
+diff --git a/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic_smoothness.png b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic_smoothness.png
+new file mode 100644
+index 0000000..80e831d
+--- /dev/null
++++ b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic_smoothness.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:b469f7b49b7cafc9b826074a3ac35aa6c7890cb00e8dd61bcc22ac078f4c261f
++size 5961
+diff --git a/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic_smoothness.png.meta b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic_smoothness.png.meta
+new file mode 100644
+index 0000000..ed7b4f7
+--- /dev/null
++++ b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic_smoothness.png.meta
+@@ -0,0 +1,101 @@
++fileFormatVersion: 2
++guid: 2272a0edadc6434ab66a61618b8f8ca6
++TextureImporter:
++  internalIDToNameTable: []
++  externalObjects: {}
++  serializedVersion: 13
++  mipmaps:
++    mipMapMode: 0
++    enableMipMap: 1
++    sRGBTexture: 0
++    linearTexture: 0
++    fadeOut: 0
++    borderMipMap: 0
++    mipMapsPreserveCoverage: 0
++    alphaTestReferenceValue: 0.5
++    mipMapFadeDistanceStart: 1
++    mipMapFadeDistanceEnd: 3
++  bumpmap:
++    convertToNormalMap: 0
++    externalNormalMap: 0
++    heightScale: 0.25
++    normalMapFilter: 0
++    flipGreenChannel: 0
++  isReadable: 0
++  streamingMipmaps: 0
++  streamingMipmapsPriority: 0
++  vTOnly: 0
++  ignoreMipmapLimit: 0
++  grayScaleToAlpha: 0
++  generateCubemap: 6
++  cubemapConvolution: 0
++  seamlessCubemap: 0
++  textureFormat: 1
++  maxTextureSize: 2048
++  textureSettings:
++    serializedVersion: 2
++    filterMode: 1
++    aniso: 1
++    mipBias: 0
++    wrapU: 0
++    wrapV: 0
++    wrapW: 0
++  nPOTScale: 1
++  lightmap: 0
++  compressionQuality: 50
++  spriteMode: 0
++  spriteExtrude: 1
++  spriteMeshType: 1
++  alignment: 0
++  spritePivot: {x: 0.5, y: 0.5}
++  spritePixelsToUnits: 100
++  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
++  spriteGenerateFallbackPhysicsShape: 1
++  alphaUsage: 1
++  alphaIsTransparency: 0
++  spriteTessellationDetail: -1
++  textureType: 0
++  textureShape: 1
++  singleChannelComponent: 0
++  flipbookRows: 1
++  flipbookColumns: 1
++  maxTextureSizeSet: 0
++  compressionQualitySet: 0
++  textureFormatSet: 0
++  ignorePngGamma: 0
++  applyGammaDecoding: 0
++  swizzle: 50462976
++  cookieLightType: 0
++  platformSettings:
++  - serializedVersion: 3
++    buildTarget: DefaultTexturePlatform
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 1
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  spriteSheet:
++    serializedVersion: 2
++    sprites: []
++    outline: []
++    physicsShape: []
++    bones: []
++    spriteID: 
++    internalID: 0
++    vertices: []
++    indices: 
++    edges: []
++    weights: []
++    secondaryTextures: []
++    nameFileIdTable: {}
++  mipmapLimitGroupName: 
++  pSDRemoveMatte: 0
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_roughness.png b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_roughness.png
+index 488fbe0..c696a45 100644
+--- a/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_roughness.png
++++ b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_roughness.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:ed90840a20dfa506133f821fcdc10ca4ff4d8f6b6a4c542d658c2783e6460182
+-size 1495
++oid sha256:d8d23bbfd46c4c7eb2a144a4d3a6203b1a0e419c80036140f58bcaa3aa3bbeb7
++size 3195
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s2/AI_DISCLOSURE_entry.md b/concept-art/world/2027-01-01/synthwave-retrofit/s2/AI_DISCLOSURE_entry.md
+new file mode 100644
+index 0000000..63b3394
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s2/AI_DISCLOSURE_entry.md
+@@ -0,0 +1,6 @@
++## AI_DISCLOSURE Entry — Sector 2 Foundry Synthwave Retrofit (2027-01-01)
++
++- **Assets**: Recoloured `s2_kit_atlas_{albedo,emission,metallic,metallic_smoothness,roughness}.png`, updated `M_S2_KitAtlas.mat`, `s2_lighting_synthwave.json`, and before/after previews.
++- **Tools used**: Python/Pillow procedural atlas script (`make_sector_atlases.py`) and Blender 5.3.1 headless Cycles preview script (`render_s2_previews.py`) written with an AI assistant (Grok Bot).
++- **Generative image / 3D models used**: None.
++- **License / ownership**: Original procedural retrofit of Sector 2 Foundry kit for Asmongold AI Game Jam 2027.
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s2/README.md b/concept-art/world/2027-01-01/synthwave-retrofit/s2/README.md
+new file mode 100644
+index 0000000..a2edf31
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s2/README.md
+@@ -0,0 +1,44 @@
++# Sector 2 Foundry — Synthwave Retrofit (2027-01-01)
++
++Drop-in Synthwave texture & material retrofit for Sector 2 Foundry.
++**Zero FBX re-exports needed**: all 50 mesh names, UVs, pivots, tri counts, and Unity GUIDs are preserved identically.
++
++## Files Overwriting Existing Repo Paths (GUID-Preserving)
++
++| Staged file | Overwrites repo path | Change |
++|---|---|---|
++| `Assets/_Game/Environment/Sector2/Foundry/M_S2_KitAtlas.mat` | Same | Same GUIDs; `_EmissionColor` tuned `1.8 → 1.2` for controlled low bloom & crisp Low fallback. |
++| `Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_albedo.png` | Same | Recoloured 1024×512 4×2 atlas to Synthwave dark foundry indigo-slate + cyan strips + muted below-decks amber + locked `#8E5BD8`. |
++| `Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_emission.png` | Same | Cyan lane emission + modest wall-trim magenta + below-decks amber glow + locked `#8E5BD8`. Zero floor emission. |
++| `Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_metallic.png` | Same | Matte combat arena floor, chrome-gold trim metallic preserved. |
++| `Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_metallic_smoothness.png` | Same | Unity URP packed RGBA (R=Metallic, A=Smoothness). |
++| `Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_roughness.png` | Same | High roughness on combat hex floor to prevent glare. |
++
++## Palette Before → After (Hex)
++
++| Atlas Cell | Before (Foundry) | After (Synthwave) | Floor / Wall Rule |
++|---|---|---|---|
++| `(0,0)` Charcoal Lit | `#3A3E47` | `#21263D` | Dark foundry indigo-slate; zero magenta |
++| `(1,0)` Charcoal Shadow | `#23262C` | `#14182A` | Deep indigo shadow; zero magenta |
++| `(2,0)` Hex Arena Floor | `#232429` | `#0E1222` / `#14192E` (cyan seam `#165672`) | 28 m arena combat floor; matte, zero magenta |
++| `(3,0)` Underside | `#3A3532` | `#1A162A` | Undersides only |
++| `(0,1)` Gold Trim | `#C9A45C` | `#D09E48` + modest `#B8328E` hairline | Wall panels/trims only (off combat floors) |
++| `(1,1)` Cyan Strip | `#3CDFE7` / `#62F9FA` | `#14A8C4` / `#2AE8F8` | High albedo contrast for bloom-OFF |
++| `(2,1)` Interactable | `#8E5BD8` | `#8E5BD8` (**UNCHANGED**) | Locked to CP pad, printer, gate seal |
++| `(3,1)` Molten Trough | `#D98A2B` / `#3A3532` | `#C67E2A` / `#E8A842` on `#1A1428` | Below decks only; zero telegraph red |
++
++## Telegraph Readability Verification (White `#FFFFFF` + Red `#E0402F`)
++
++| View | Floor Median | White vs Floor WCAG | Red vs Floor WCAG | Red vs Floor ΔE | Floor Magenta % |
++|---|---|---|---|---|---|
++| 28 m Arena BEFORE | `#57524E` | 7.49 | 1.82 | 74.8 | 0.00% |
++| **28 m Arena AFTER (High/Med Bloom)** | `#201E30` | **16.08** | **4.50** | **94.4** | **0.04%** |
++| **28 m Arena AFTER (Low Bloom OFF)** | `#1F1D2E` | **15.98** | **3.88** | **88.3** | **0.03%** |
++| Approach BEFORE | `#605652` | 7.02 | 1.68 | 72.0 | 0.00% |
++| **Approach AFTER** | `#0F0F29` | **18.61** | **5.55** | **102.2** | **0.00%** |
++
++## Previews & Lighting Preset
++- `concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/01_s2_arena_before_after.png`
++- `concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/02_s2_approach_before_after.png`
++- `concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/03_s2_low_nobloom_fallback.png`
++- `concept-art/world/2027-01-01/synthwave-retrofit/s2/s2_lighting_synthwave.json`
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/01_s2_arena_before_after.png b/concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/01_s2_arena_before_after.png
+new file mode 100644
+index 0000000..e48e317
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/01_s2_arena_before_after.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:cff1be85886424367e9f31af189a0933eb41c56c248639558baa7dde76ae05c8
++size 825681
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/02_s2_approach_before_after.png b/concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/02_s2_approach_before_after.png
+new file mode 100644
+index 0000000..84e356d
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/02_s2_approach_before_after.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:b42e44782ff5eabafd4da8e2e9b05df96c79f3857149f2923bbe09984e55fc62
++size 759692
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/03_s2_low_nobloom_fallback.png b/concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/03_s2_low_nobloom_fallback.png
+new file mode 100644
+index 0000000..b4a7484
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/03_s2_low_nobloom_fallback.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:6a6e087b9994d407ed519d52867bede3d4d808535da113772efe97e9f3453787
++size 531589
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s2/s2_contrast_metrics.json b/concept-art/world/2027-01-01/synthwave-retrofit/s2/s2_contrast_metrics.json
+new file mode 100644
+index 0000000..0913a00
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s2/s2_contrast_metrics.json
+@@ -0,0 +1,122 @@
++{
++  "v1_arena_before": {
++    "floor_median_rgb": [
++      87,
++      82,
++      78
++    ],
++    "floor_median_hex": "#57524E",
++    "red_mean_rgb": [
++      223.6,
++      64.4,
++      47.5
++    ],
++    "white_mean_rgb": [
++      252.2,
++      251.4,
++      251.4
++    ],
++    "red_px_count": 17822,
++    "white_px_count": 6370,
++    "white_vs_floor_wcag": 7.49,
++    "red_vs_floor_wcag": 1.82,
++    "red_vs_floor_delta_e": 74.8,
++    "floor_magenta_pct": 0.0
++  },
++  "v1_arena_after": {
++    "floor_median_rgb": [
++      32,
++      30,
++      48
++    ],
++    "floor_median_hex": "#201E30",
++    "red_mean_rgb": [
++      244.1,
++      71.1,
++      54.2
++    ],
++    "white_mean_rgb": [
++      254.8,
++      253.2,
++      253.0
++    ],
++    "red_px_count": 17796,
++    "white_px_count": 6452,
++    "white_vs_floor_wcag": 16.08,
++    "red_vs_floor_wcag": 4.5,
++    "red_vs_floor_delta_e": 94.4,
++    "floor_magenta_pct": 0.036
++  },
++  "v1_arena_after_low_nobloom": {
++    "floor_median_rgb": [
++      31,
++      29,
++      46
++    ],
++    "floor_median_hex": "#1F1D2E",
++    "red_mean_rgb": [
++      223.7,
++      64.4,
++      47.4
++    ],
++    "white_mean_rgb": [
++      251.8,
++      251.2,
++      251.4
++    ],
++    "red_px_count": 17828,
++    "white_px_count": 6356,
++    "white_vs_floor_wcag": 15.98,
++    "red_vs_floor_wcag": 3.88,
++    "red_vs_floor_delta_e": 88.3,
++    "floor_magenta_pct": 0.032
++  },
++  "v2_approach_before": {
++    "floor_median_rgb": [
++      96,
++      86,
++      82
++    ],
++    "floor_median_hex": "#605652",
++    "red_mean_rgb": [
++      223.7,
++      65.0,
++      48.3
++    ],
++    "white_mean_rgb": [
++      253.9,
++      253.3,
++      253.1
++    ],
++    "red_px_count": 16207,
++    "white_px_count": 7729,
++    "white_vs_floor_wcag": 7.02,
++    "red_vs_floor_wcag": 1.68,
++    "red_vs_floor_delta_e": 72.0,
++    "floor_magenta_pct": 0.0
++  },
++  "v2_approach_after": {
++    "floor_median_rgb": [
++      15,
++      15,
++      41
++    ],
++    "floor_median_hex": "#0F0F29",
++    "red_mean_rgb": [
++      252.1,
++      75.2,
++      58.4
++    ],
++    "white_mean_rgb": [
++      254.8,
++      254.0,
++      254.0
++    ],
++    "red_px_count": 16170,
++    "white_px_count": 7913,
++    "white_vs_floor_wcag": 18.61,
++    "red_vs_floor_wcag": 5.55,
++    "red_vs_floor_delta_e": 102.2,
++    "floor_magenta_pct": 0.0
++  }
++}
+\ No newline at end of file
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s2/s2_lighting_synthwave.json b/concept-art/world/2027-01-01/synthwave-retrofit/s2/s2_lighting_synthwave.json
+new file mode 100644
+index 0000000..5e859a4
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s2/s2_lighting_synthwave.json
+@@ -0,0 +1,75 @@
++{
++  "sector": "Sector 2 — Foundry (Synthwave Retrofit)",
++  "pipeline": "Unity URP 6000.7.1f1 — Baked Lighting (60 FPS Low/Medium on RTX 2070)",
++  "skybox_material": "Assets/_Game/Environment/Shared/Synthwave/M_Synthwave_Skybox.mat",
++  "skybox_rotation_deg": 180,
++  "palette_rules": {
++    "forbidden_light_colours": [
++      "pure white #FFFFFF (white telegraph)",
++      "telegraph red #E0402F (red telegraph)",
++      "purple #8E5BD8 (interactables only)"
++    ],
++    "base_mood": "Heavy industrial dark indigo-slate Foundry under a retro sunset sky; cyan-dominant floor grid dimmed 75% across the 28 m boss arena; muted amber slag strictly below decks."
++  },
++  "directional_key": {
++    "mode": "Baked",
++    "color_hex": "#998FF0",
++    "intensity": 1.2,
++    "rotation_euler_deg": [
++      26,
++      25,
++      0
++    ],
++    "shadow_strength": 0.72,
++    "note": "Cool indigo directional key keeps the 28 m combat arena floor dark so white/red boss telegraphs pop."
++  },
++  "sunset_rim_accent": {
++    "mode": "Baked (low-angle horizon rim)",
++    "color_hex": "#D48448",
++    "intensity": 0.4,
++    "rotation_euler_deg": [
++      10,
++      0,
++      0
++    ],
++    "note": "Low amber rim grazes upper arena wall panels and gantries without illuminating horizontal combat floor."
++  },
++  "ambient_environment": {
++    "mode": "Trilight",
++    "sky_color_hex": "#281948",
++    "equator_color_hex": "#362056",
++    "ground_color_hex": "#0C0F20",
++    "intensity_multiplier": 0.8
++  },
++  "fog": {
++    "enabled": true,
++    "mode": "Linear",
++    "color_hex": "#191334",
++    "start_m": 48,
++    "end_m": 195
++  },
++  "post_processing_bloom": {
++    "high": {
++      "enabled": true,
++      "threshold": 1.05,
++      "intensity": 0.26,
++      "scatter": 0.55
++    },
++    "medium": {
++      "enabled": true,
++      "threshold": 1.08,
++      "intensity": 0.18,
++      "scatter": 0.5
++    },
++    "low": {
++      "enabled": false,
++      "threshold": 1,
++      "intensity": 0,
++      "note": "Bloom OFF fallback retains 15.98:1 white and 3.88:1 red telegraph contrast on the 28 m arena."
++    }
++  },
++  "floor_grid_wiring": {
++    "traversal_decks": "M_Synthwave_FloorGrid_Lit or Decal Opacity 0.70",
++    "boss_arena_28m": "M_Synthwave_FloorGrid_CombatDim + T_Synthwave_Grid_CombatMask radial attenuation (0.25 center -> 1.0 rim)"
++  }
++}
+\ No newline at end of file
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s3/AI_DISCLOSURE_entry.md b/concept-art/world/2027-01-01/synthwave-retrofit/s3/AI_DISCLOSURE_entry.md
+new file mode 100644
+index 0000000..2c8d287
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s3/AI_DISCLOSURE_entry.md
+@@ -0,0 +1,6 @@
++## AI_DISCLOSURE Entry — Sector 3 Crown Spire Synthwave Retrofit (2027-01-01)
++
++- **Assets**: Recoloured `s3_kit_atlas_{albedo,emission,metallic,roughness}.png`, new dedicated `s3_kit_atlas_metallic_smoothness.png`, updated `M_S3_KitAtlas.mat`, `s3_lighting_synthwave.json`, and before/after previews.
++- **Tools used**: Python/Pillow procedural atlas script (`make_sector_atlases.py`) and Blender 5.3.1 headless Cycles preview script (`render_s3_previews.py`) written with an AI assistant (Grok Bot).
++- **Generative image / 3D models used**: None.
++- **License / ownership**: Original procedural retrofit of Sector 3 Crown Spire kit for Asmongold AI Game Jam 2027.
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s3/README.md b/concept-art/world/2027-01-01/synthwave-retrofit/s3/README.md
+new file mode 100644
+index 0000000..512c5a2
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s3/README.md
+@@ -0,0 +1,48 @@
++# Sector 3 Crown Spire — Synthwave Retrofit (2027-01-01)
++
++Drop-in Synthwave texture & material retrofit for Sector 3 Crown Spire, plus S3's own dedicated URP packed Metallic/Smoothness map.
++**Zero FBX re-exports needed**: all 50 mesh names, UVs, pivots, tri counts, and Unity GUIDs are preserved identically.
++
++## Files Overwriting / Adding to Repo Paths
++
++| Staged file | Repo target path | Action |
++|---|---|---|
++| `Assets/_Game/Environment/Sector3/CrownSpire/M_S3_KitAtlas.mat` | Overwrites existing | Keeps existing GUIDs; `_EmissionColor` tuned `1.8 → 1.2`. **See Unity Wiring Note below for `_MetallicGlossMap`.** |
++| `Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_albedo.png` | Overwrites existing | Recoloured 1024×512 4×2 atlas from ivory/jade to Synthwave dark twilight-indigo + cyan + cobalt lift + locked `#8E5BD8`. |
++| `Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_emission.png` | Overwrites existing | Cyan route strips + cobalt lift glow + modest wall-trim magenta + locked `#8E5BD8`. Zero floor emission. |
++| `Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic.png` | Overwrites existing | Matte floors/panels, chrome-gold trim metallic preserved. |
++| `Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_roughness.png` | Overwrites existing | High roughness on combat floors to prevent glare. |
++| `Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic_smoothness.png` | **NEW FILE** | Dedicated Unity URP packed RGBA (R=Metallic, G=0, B=0, A=Smoothness=255-Roughness) for S3. |
++
++## Important Unity Wiring Note — S3 Dedicated Metallic/Smoothness Slot
++- Currently `M_S3_KitAtlas.mat` has `_MetallicGlossMap` pointing at GUID `0fe3c6c9aa174571980ff3544e5a5157` (which is **Sector 2's** `s2_kit_atlas_metallic_smoothness.png`).
++- Because we do not hand-edit `.meta` GUIDs, after Unity imports the new `Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic_smoothness.png` (set **sRGB: OFF**, **Alpha Source: Input Texture Alpha**), assign it to `M_S3_KitAtlas.mat`'s **Metallic Map (`_MetallicGlossMap`)** slot so S3 no longer depends on Sector 2's packed map.
++
++## Palette Before → After (Hex)
++
++| Atlas Cell | Before (Crown Spire Ivory/Jade) | After (Synthwave) | Floor / Wall Rule |
++|---|---|---|---|
++| `(0,0)` Primary Steel | `#9E9A90` (matte ivory) | `#2A304E` (matte twilight-indigo) | Matte, zero white glare, zero magenta |
++| `(1,0)` Shadow Steel | `#23262C` | `#161A2E` | Deep spire indigo; zero magenta |
++| `(2,0)` Hex Arena Floor | `#232429` | `#0F1324` / `#151B31` (cyan seam `#185876`) | 48 m arena & combat decks; matte, zero magenta |
++| `(3,0)` Underside | `#3A3532` | `#1A162A` | Undersides only |
++| `(0,1)` Gold Trim | `#C9A45C` | `#D09E48` + modest `#B8328E` hairline | Wall/spire trims only (off combat floors) |
++| `(1,1)` Cyan Route | `#2E9FAA` / `#35909C` | `#1294AE` / `#20D0E2` | High albedo contrast for bloom-OFF |
++| `(2,1)` Interactable | `#8E5BD8` | `#8E5BD8` (**UNCHANGED**) | Locked to CP pad, printer, gate seal |
++| `(3,1)` Lift Blue | `#2878D0` | `#2080E0` / `#3EACF4` | Electric synthwave cobalt-cyan lifts |
++
++## Telegraph Readability Verification (White `#FFFFFF` + Red `#E0402F`)
++
++| View | Floor Median | White vs Floor WCAG | Red vs Floor WCAG | Red vs Floor ΔE | Floor Magenta % |
++|---|---|---|---|---|---|
++| 48 m Arena BEFORE | `#44474F` | 8.84 | 2.21 | 80.5 | 0.00% |
++| **48 m Arena AFTER (High/Med Bloom)** | `#201E30` | **15.73** | **4.27** | **91.9** | **0.00%** |
++| **48 m Arena AFTER (Low Bloom OFF)** | `#201D2F` | **15.64** | **3.90** | **87.3** | **0.00%** |
++| Squad Deck BEFORE | `#40424C` | 9.84 | 2.36 | 81.9 | — (gate seal in ROI) |
++| **Squad Deck AFTER** | `#1D1B32` | **16.59** | **4.96** | **98.2** | — (gate seal in ROI) |
++
++## Previews & Lighting Preset
++- `concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/01_s3_arena48_before_after.png`
++- `concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/02_s3_deck_before_after.png`
++- `concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/03_s3_low_nobloom_fallback.png`
++- `concept-art/world/2027-01-01/synthwave-retrofit/s3/s3_lighting_synthwave.json`
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/01_s3_arena48_before_after.png b/concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/01_s3_arena48_before_after.png
+new file mode 100644
+index 0000000..22d3899
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/01_s3_arena48_before_after.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:4a5bc33732d93c2df9aff7703ddf142bed41e1206c35520f6fa8cfdbbdae0770
++size 777607
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/02_s3_deck_before_after.png b/concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/02_s3_deck_before_after.png
+new file mode 100644
+index 0000000..5733b9e
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/02_s3_deck_before_after.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:7f995a928cb52973000dafcb0e0a38646877b37370f5ffd43de4e1b75cca372e
++size 818224
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/03_s3_low_nobloom_fallback.png b/concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/03_s3_low_nobloom_fallback.png
+new file mode 100644
+index 0000000..ea8d147
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/03_s3_low_nobloom_fallback.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:940a7b519e6574539ff834de2d584e32e73a7b28ae45aecf58dddeff9f59159f
++size 489074
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s3/s3_contrast_metrics.json b/concept-art/world/2027-01-01/synthwave-retrofit/s3/s3_contrast_metrics.json
+new file mode 100644
+index 0000000..2bf412e
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s3/s3_contrast_metrics.json
+@@ -0,0 +1,122 @@
++{
++  "v1_arena48_before": {
++    "floor_median_rgb": [
++      68,
++      71,
++      79
++    ],
++    "floor_median_hex": "#44474F",
++    "red_mean_rgb": [
++      223.6,
++      66.1,
++      49.7
++    ],
++    "white_mean_rgb": [
++      252.0,
++      248.5,
++      248.0
++    ],
++    "red_px_count": 8200,
++    "white_px_count": 2666,
++    "white_vs_floor_wcag": 8.84,
++    "red_vs_floor_wcag": 2.21,
++    "red_vs_floor_delta_e": 80.5,
++    "floor_magenta_pct": 0.0
++  },
++  "v1_arena48_after": {
++    "floor_median_rgb": [
++      32,
++      30,
++      48
++    ],
++    "floor_median_hex": "#201E30",
++    "red_mean_rgb": [
++      237.0,
++      69.3,
++      52.9
++    ],
++    "white_mean_rgb": [
++      254.6,
++      249.9,
++      250.5
++    ],
++    "red_px_count": 8121,
++    "white_px_count": 2717,
++    "white_vs_floor_wcag": 15.73,
++    "red_vs_floor_wcag": 4.27,
++    "red_vs_floor_delta_e": 91.9,
++    "floor_magenta_pct": 0.0
++  },
++  "v1_arena48_after_low_nobloom": {
++    "floor_median_rgb": [
++      32,
++      29,
++      47
++    ],
++    "floor_median_hex": "#201D2F",
++    "red_mean_rgb": [
++      223.7,
++      65.9,
++      49.5
++    ],
++    "white_mean_rgb": [
++      251.9,
++      248.5,
++      249.0
++    ],
++    "red_px_count": 8179,
++    "white_px_count": 2651,
++    "white_vs_floor_wcag": 15.64,
++    "red_vs_floor_wcag": 3.9,
++    "red_vs_floor_delta_e": 87.3,
++    "floor_magenta_pct": 0.0
++  },
++  "v2_deck_before": {
++    "floor_median_rgb": [
++      64,
++      66,
++      76
++    ],
++    "floor_median_hex": "#40424C",
++    "red_mean_rgb": [
++      223.9,
++      64.7,
++      47.8
++    ],
++    "white_mean_rgb": [
++      253.7,
++      253.1,
++      253.0
++    ],
++    "red_px_count": 12023,
++    "white_px_count": 5760,
++    "white_vs_floor_wcag": 9.84,
++    "red_vs_floor_wcag": 2.36,
++    "red_vs_floor_delta_e": 81.9,
++    "floor_magenta_pct": 8.814
++  },
++  "v2_deck_after": {
++    "floor_median_rgb": [
++      29,
++      27,
++      50
++    ],
++    "floor_median_hex": "#1D1B32",
++    "red_mean_rgb": [
++      252.4,
++      74.9,
++      57.9
++    ],
++    "white_mean_rgb": [
++      254.8,
++      253.8,
++      253.8
++    ],
++    "red_px_count": 11943,
++    "white_px_count": 5962,
++    "white_vs_floor_wcag": 16.59,
++    "red_vs_floor_wcag": 4.96,
++    "red_vs_floor_delta_e": 98.2,
++    "floor_magenta_pct": 9.304
++  }
++}
+\ No newline at end of file
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s3/s3_lighting_synthwave.json b/concept-art/world/2027-01-01/synthwave-retrofit/s3/s3_lighting_synthwave.json
+new file mode 100644
+index 0000000..910097a
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s3/s3_lighting_synthwave.json
+@@ -0,0 +1,75 @@
++{
++  "sector": "Sector 3 — Crown Spire (Synthwave Retrofit)",
++  "pipeline": "Unity URP 6000.7.1f1 — Baked Lighting (60 FPS Low/Medium on RTX 2070)",
++  "skybox_material": "Assets/_Game/Environment/Shared/Synthwave/M_Synthwave_Skybox.mat",
++  "skybox_rotation_deg": 180,
++  "palette_rules": {
++    "forbidden_light_colours": [
++      "pure white #FFFFFF (white telegraph)",
++      "telegraph red #E0402F (red telegraph)",
++      "purple #8E5BD8 (interactables only)"
++    ],
++    "base_mood": "High-altitude twilight-indigo Crown Spire under the retro sunset; matte dark-indigo combat decks & 48 m Astra arena with cyan grid dimmed 75% in combat."
++  },
++  "directional_key": {
++    "mode": "Baked",
++    "color_hex": "#948AF2",
++    "intensity": 1.22,
++    "rotation_euler_deg": [
++      26,
++      25,
++      0
++    ],
++    "shadow_strength": 0.7,
++    "note": "Cool twilight-indigo key keeps the 48 m arena floor dark and matte."
++  },
++  "sunset_rim_accent": {
++    "mode": "Baked (low-angle horizon rim)",
++    "color_hex": "#D68A52",
++    "intensity": 0.42,
++    "rotation_euler_deg": [
++      10,
++      0,
++      0
++    ],
++    "note": "Shallow 10-deg horizon rim silhouettes the Titan Core Housing and spire segments without hitting combat floors."
++  },
++  "ambient_environment": {
++    "mode": "Trilight",
++    "sky_color_hex": "#26184A",
++    "equator_color_hex": "#341F58",
++    "ground_color_hex": "#0C0E20",
++    "intensity_multiplier": 0.82
++  },
++  "fog": {
++    "enabled": true,
++    "mode": "Linear",
++    "color_hex": "#181236",
++    "start_m": 60,
++    "end_m": 230
++  },
++  "post_processing_bloom": {
++    "high": {
++      "enabled": true,
++      "threshold": 1.05,
++      "intensity": 0.26,
++      "scatter": 0.55
++    },
++    "medium": {
++      "enabled": true,
++      "threshold": 1.08,
++      "intensity": 0.18,
++      "scatter": 0.5
++    },
++    "low": {
++      "enabled": false,
++      "threshold": 1,
++      "intensity": 0,
++      "note": "Bloom OFF fallback retains 15.64:1 white and 3.90:1 red telegraph contrast across the 48 m arena."
++    }
++  },
++  "floor_grid_wiring": {
++    "spiral_lanes_and_connectors": "M_Synthwave_FloorGrid_Lit or Decal Opacity 0.70",
++    "astra_arena_48m_and_squad_deck": "M_Synthwave_FloorGrid_CombatDim + T_Synthwave_Grid_CombatMask radial attenuation (0.25 center -> 1.0 rim)"
++  }
++}
+\ No newline at end of file
+diff --git a/docs/design/SYNTHWAVE_UNITY_TODO.md b/docs/design/SYNTHWAVE_UNITY_TODO.md
+index 429a06f..93f44ad 100644
+--- a/docs/design/SYNTHWAVE_UNITY_TODO.md
++++ b/docs/design/SYNTHWAVE_UNITY_TODO.md
+@@ -1,7 +1,21 @@
+ # Unity TODO: Synthwave skybox and floor grid
+ 
+-The shared Synthwave textures are imported under `Assets/_Game/Environment/Shared/Synthwave/`. Sector 1's scene does not reference these texture names yet.
++The shared Synthwave textures are imported under `Assets/_Game/Environment/Shared/Synthwave/`. Sector 1's scene does not reference these texture names yet. Skybox and grid wiring stays a Unity TODO.
+ 
+ Unity TODO:
+ - Create `M_Synthwave_Skybox` from `T_Synthwave_Skybox_1024.png` and assign it in Lighting, as described in `Assets/_Game/Environment/Shared/Synthwave/SHARED_SETUP_NOTES.md`.
+-- Apply the floor grid materials or decals from that same note. Do not cover white or red telegraphs.
++- Apply the floor grid with one of the two options below. Do not cover white or red telegraphs.
++
++## Option A: URP Lit material swap
++
++1. Traversal lanes (`M_Synthwave_FloorGrid_Lit`): Shader `Universal Render Pipeline/Lit`, Surface Opaque.
++   - Base Map: `T_Synthwave_Grid_Cyan_Albedo.png` (Tiling `0.5, 0.5` per 1 m UV or `1, 1` per 2 m tile)
++   - Emission ON, Emission Map `T_Synthwave_Grid_Cyan_Emission.png`, HDR Color `(1.15, 1.15, 1.15)`
++   - Smoothness `0.18`
++2. Combat arenas and squad pockets (`M_Synthwave_FloorGrid_CombatDim`): duplicate the above, swap the Emission Map to `T_Synthwave_Grid_Cyan_CombatDim_Emission.png` with HDR Color `(0.85, 0.85, 0.85)`.
++
++## Option B: decal or unlit overlay
++
++1. URP Decal Projector: material using `Shader Graphs/Decal` or built-in `Universal Render Pipeline/Decal`, Base Map `T_Synthwave_Grid_Cyan_Decal_Alpha.png`. Opacity `0.75` on traversal hallways, `0.25` over combat arenas and squad pockets.
++2. Plain Unlit Overlay Quad, if the URP Decal Renderer Feature is disabled on Low: `Universal Render Pipeline/Unlit`, Surface Transparent, Base Map `T_Synthwave_Grid_Cyan_Decal_Alpha.png`, Base Color alpha `0.65` traversal / `0.25` combat. Place `0.008 m` above the floor. Keep telegraph decals at `0.02 m` (render queue `3000+`) so telegraphs render above the grid.
++3. Optional radial attenuation: multiply grid opacity by `T_Synthwave_Grid_CombatMask.png` over circular arenas (S2 28 m, S3 48 m).

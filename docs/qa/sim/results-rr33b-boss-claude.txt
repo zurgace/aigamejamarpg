@@ -1,0 +1,87 @@
+== Bosses/ConductorBossController.cs
+  29: public bool CanReceiveDeathblow => IsBroken && IsAlive && (_phase == 1 || _coreExposed);
+  124: CombatRegistry.Register(this);
+  125: ParryResolver.OnParryResolved += HandleParryResolved;
+  130: CombatRegistry.Unregister(this);
+  131: ParryResolver.OnParryResolved -= HandleParryResolved;
+  1077: public void ApplyPostureDamage(float amount, GameObject source) => AddPosture(amount);
+  1079: public void NotifyParried(ParryResult result, GameObject defender)
+  1122: public void ReceiveDeathblow(GameObject attacker)
+== Bosses/DuelistBossController.cs
+  30: public bool CanReceiveDeathblow => IsBroken && IsAlive;
+  116: CombatRegistry.Register(this);
+  117: ParryResolver.OnParryResolved += HandleParryResolved;
+  122: CombatRegistry.Unregister(this);
+  123: ParryResolver.OnParryResolved -= HandleParryResolved;
+  296: public void ApplyPostureDamage(float amount, GameObject source)
+  301: public void NotifyParried(ParryResult result, GameObject defender)
+  355: public void ReceiveDeathblow(GameObject attacker)
+== Bosses/HeptarchBossController.cs
+  24: public bool CanReceiveDeathblow => IsBroken && IsAlive && _coreExposed;
+  171: CombatRegistry.Register(this);
+  172: ParryResolver.OnParryResolved += HandleParryResolved;
+  177: CombatRegistry.Unregister(this);
+  178: ParryResolver.OnParryResolved -= HandleParryResolved;
+  713: public void ApplyPostureDamage(float amount, GameObject source) => AddPosture(amount);
+  714: public void NotifyParried(ParryResult result, GameObject defender)
+  737: public void ReceiveDeathblow(GameObject attacker)
+== Bosses/IrisBossController.cs
+  20: public bool CanReceiveDeathblow => IsBroken && IsAlive;
+  122: CombatRegistry.Register(this);
+  123: ParryResolver.OnParryResolved += HandleParryResolved;
+  128: CombatRegistry.Unregister(this);
+  129: ParryResolver.OnParryResolved -= HandleParryResolved;
+  476: public void ApplyPostureDamage(float amount, GameObject source)
+  483: public void NotifyParried(ParryResult result, GameObject defender)
+  495: public void ReceiveDeathblow(GameObject attacker)
+== Bosses/KaedeBossController.cs
+  19: public bool CanReceiveDeathblow => IsBroken && IsAlive;
+  86: CombatRegistry.Register(this);
+  87: ParryResolver.OnParryResolved += HandleParryResolved;
+  92: CombatRegistry.Unregister(this);
+  93: ParryResolver.OnParryResolved -= HandleParryResolved;
+  262: public void ApplyPostureDamage(float amount, GameObject source)
+  271: public void NotifyParried(ParryResult result, GameObject defender)
+  280: public void ReceiveDeathblow(GameObject attacker)
+== Bosses/MiyakoBossController.cs
+  19: public bool CanReceiveDeathblow => IsBroken && IsAlive;
+  133: CombatRegistry.Register(this);
+  134: ParryResolver.OnParryResolved += HandleParryResolved;
+  139: CombatRegistry.Unregister(this);
+  140: ParryResolver.OnParryResolved -= HandleParryResolved;
+  520: public void ApplyPostureDamage(float amount, GameObject source) => AddPosture(amount);
+  522: public void NotifyParried(ParryResult result, GameObject defender)
+  550: public void ReceiveDeathblow(GameObject attacker)
+== Bosses/RheaBossController.cs
+  19: public bool CanReceiveDeathblow => IsBroken && IsAlive;
+  128: CombatRegistry.Register(this);
+  129: ParryResolver.OnParryResolved += HandleParryResolved;
+  134: CombatRegistry.Unregister(this);
+  135: ParryResolver.OnParryResolved -= HandleParryResolved;
+  538: public void ApplyPostureDamage(float amount, GameObject source)
+  547: public void NotifyParried(ParryResult result, GameObject defender)
+  571: public void ReceiveDeathblow(GameObject attacker)
+== Flow/EndingBeat.cs
+  40: GameFlow.Load(GameFlow.EndingScene);
+== Flow/FlowScene.cs
+  67: GameFlow.Load(GameFlow.OpeningScene);
+  114: GameFlow.Load(GameFlow.EndingScene);
+  120: GameFlow.Load(GameFlow.TitleScene);
+  150: GameFlow.Load(GameFlow.TutorialScene);
+  185: GameFlow.Load(GameFlow.FinalScene);
+  190: () => GameFlow.Load(GameFlow.FinalScene));
+  197: () => GameFlow.Load(GameFlow.EndingScene));
+  227: GameFlow.Load(GameFlow.OpeningScene);
+  311: GameFlow.Load(GameFlow.TitleScene);
+== Flow/GearTearSequence.cs
+  62: RunState.Ensure().BeginGearTear(sectorId, _bossId, _gearId, scrap, scrapSlot, nextScene);
+  207: GameFlow.Load(_nextScene);
+== Flow/HomeBaseTravel.cs
+  173: GameFlow.Load(_destination);
+  249: GameFlow.Load(fallback);
+== Flow/PauseMenu.cs
+  204: GameFlow.Load(GameFlow.Sector2Scene);
+  257: GameFlow.Load(scene);
+  263: GameFlow.Load(GameFlow.TitleScene);
+== Flow/RunState.cs
+  607: public void BeginGearTear(string sectorId, string bossId, string gearId, int scrap, string scrapSlot, string nextScene)

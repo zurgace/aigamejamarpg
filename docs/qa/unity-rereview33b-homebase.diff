@@ -1,0 +1,1431 @@
+diff --git a/Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs b/Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs
+new file mode 100644
+index 0000000..9bbbc10
+--- /dev/null
++++ b/Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs
+@@ -0,0 +1,114 @@
++using Game.Flow;
++using NUnit.Framework;
++using UnityEngine;
++
++namespace Game.Tests
++{
++    public class HomeBaseWalletTests
++    {
++        GameObject _host;
++        RunState _run;
++
++        [SetUp]
++        public void SetUp()
++        {
++            _host = new GameObject("HomeBaseWalletTest");
++            _run = _host.AddComponent<RunState>();
++            _run.ClearRun();
++        }
++
++        [TearDown]
++        public void TearDown()
++        {
++            if (_host != null)
++                Object.DestroyImmediate(_host);
++        }
++
++        [Test]
++        public void FreshRunStartsWithEmptyWallet()
++        {
++            Assert.AreEqual(0, _run.ScrapWallet);
++            Assert.AreEqual(0, _run.Xp);
++        }
++
++        [Test]
++        public void AddXpCreditsWalletBeforeLevelCap()
++        {
++            _run.AddXp(30);
++            Assert.AreEqual(30, _run.Xp);
++            Assert.AreEqual(30, _run.ScrapWallet);
++            _run.AddXp(8);
++            _run.AddXp(7);
++            _run.AddXp(0);
++            Assert.AreEqual(45, _run.Xp);
++            Assert.AreEqual(45, _run.ScrapWallet);
++
++            _run.AddXp(2000);
++            int walletAtCap = _run.ScrapWallet;
++            int xpAtCap = _run.Xp;
++            Assert.AreEqual(10, _run.Level);
++            _run.AddXp(12);
++            Assert.AreEqual(xpAtCap + 12, _run.Xp);
++            Assert.AreEqual(walletAtCap + 12, _run.ScrapWallet);
++        }
++
++        [Test]
++        public void SpendLeavesXpAndRejectsInvalidCosts()
++        {
++            _run.AddXp(218);
++            Assert.IsTrue(_run.TrySpendWallet(100));
++            Assert.AreEqual(118, _run.ScrapWallet);
++            Assert.AreEqual(218, _run.Xp);
++            Assert.IsFalse(_run.TrySpendWallet(200));
++            Assert.IsFalse(_run.TrySpendWallet(-4));
++            Assert.AreEqual(118, _run.ScrapWallet);
++            Assert.AreEqual(218, _run.Xp);
++        }
++
++        [Test]
++        public void RefineSpendsChargeOnlyAndCapsAtThree()
++        {
++            _run.GrantSignature("CommandSweep");
++            _run.GrantRefinementCharge("sector1_boss");
++            int wallet = _run.ScrapWallet;
++            int xp = _run.Xp;
++            Assert.IsTrue(_run.TryRefineAbility("CommandSweep"));
++            Assert.AreEqual(2, _run.AbilityLevel("CommandSweep"));
++            Assert.AreEqual(0, _run.RefinementCharges);
++            Assert.AreEqual(wallet, _run.ScrapWallet);
++            Assert.AreEqual(xp, _run.Xp);
++            Assert.AreEqual(1.2f, _run.AbilityMultiplier("CommandSweep"));
++
++            _run.GrantRefinementCharge("sector2_boss");
++            Assert.IsTrue(_run.TryRefineAbility("CommandSweep"));
++            Assert.AreEqual(3, _run.AbilityLevel("CommandSweep"));
++            Assert.AreEqual(1.4f, _run.AbilityMultiplier("CommandSweep"));
++            _run.GrantRefinementCharge("sector3_boss");
++            Assert.IsFalse(_run.TryRefineAbility("CommandSweep"));
++            Assert.AreEqual(1, _run.RefinementCharges);
++            Assert.AreEqual(3, _run.AbilityLevel("CommandSweep"));
++        }
++
++        [Test]
++        public void SnapshotRestoreDoesNotDoubleWallet()
++        {
++            _run.AddXp(80);
++            _run.GrantSignature("FoundryPiston");
++            var snap = _run.CaptureHomeBaseState();
++            _run.RestoreHomeBaseState(snap);
++            Assert.AreEqual(80, _run.ScrapWallet);
++            Assert.AreEqual(80, _run.Xp);
++            Assert.AreEqual(1, _run.OwnedAbilityCount);
++            Assert.AreEqual("FoundryPiston", _run.OwnedAbilityAt(0));
++        }
++
++        [Test]
++        public void ClearRunResetsWallet()
++        {
++            _run.AddXp(40);
++            _run.ClearRun();
++            Assert.AreEqual(0, _run.ScrapWallet);
++            Assert.AreEqual(0, _run.Xp);
++        }
++    }
++}
+diff --git a/Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs.meta b/Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs.meta
+new file mode 100644
+index 0000000..d893376
+--- /dev/null
++++ b/Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs.meta
+@@ -0,0 +1,11 @@
++fileFormatVersion: 2
++guid: c4e8a1b7029d4f6a8b1c3d5e7f902143
++MonoImporter:
++  externalObjects: {}
++  serializedVersion: 2
++  defaultReferences: []
++  executionOrder: 0
++  icon: {instanceID: 0}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Scripts/Flow/FlowBootstrap.cs b/Assets/_Game/Scripts/Flow/FlowBootstrap.cs
+index a467961..d81e015 100644
+--- a/Assets/_Game/Scripts/Flow/FlowBootstrap.cs
++++ b/Assets/_Game/Scripts/Flow/FlowBootstrap.cs
+@@ -46,6 +46,7 @@ void Build(Scene scene)
+         {
+             RunState.Ensure();
+             PauseMenu.Ensure();
++            HomeBaseTravel.Ensure();
+             Game.Audio.PrototypeAudio.Ensure();
+             Game.Audio.FlowAudio.Ensure();
+ 
+diff --git a/Assets/_Game/Scripts/Flow/GearTearSequence.cs b/Assets/_Game/Scripts/Flow/GearTearSequence.cs
+index 199a347..f58d35f 100644
+--- a/Assets/_Game/Scripts/Flow/GearTearSequence.cs
++++ b/Assets/_Game/Scripts/Flow/GearTearSequence.cs
+@@ -158,6 +158,7 @@ void Acquire(bool playIntake)
+                 CombatEvents.RaiseAbilityAcquired("LanternExchange", girlId, 4);
+                 run.GrantSignature("LanternExchange");
+             }
++            run.MarkSectorDefeated(_sectorId);
+             if (run.CreditScrap(_scrapSlot, _scrap) && playIntake)
+             {
+                 Vector3 source = _boss != null ? _boss.position : Vector3.zero;
+diff --git a/Assets/_Game/Scripts/Flow/HomeBaseTravel.cs b/Assets/_Game/Scripts/Flow/HomeBaseTravel.cs
+new file mode 100644
+index 0000000..1f88d8d
+--- /dev/null
++++ b/Assets/_Game/Scripts/Flow/HomeBaseTravel.cs
+@@ -0,0 +1,346 @@
++using Game.Player;
++using UnityEngine;
++using UnityEngine.SceneManagement;
++
++namespace Game.Flow
++{
++    /// <summary>
++    /// Optional printer link to the home base and a one-button return to the route.
++    /// </summary>
++    public class HomeBaseTravel : MonoBehaviour
++    {
++        enum Phase { Idle, FadingOut, Loading, FadingIn }
++
++        public static bool IsReturning { get; private set; }
++        public static bool IsBusy => InstanceBusy();
++        public static bool EatInteract
++        {
++            get
++            {
++                var travel = FindAnyObjectByType<HomeBaseTravel>();
++                return travel != null && travel._eatInteract;
++            }
++        }
++
++        static bool InstanceBusy()
++        {
++            var travel = FindAnyObjectByType<HomeBaseTravel>();
++            return travel != null && travel._phase != Phase.Idle;
++        }
++
++        static readonly string[] Linked =
++        {
++            "sector2_preboss",
++            "sector2_postboss",
++            "sector3_postboss",
++            "sector4_postboss",
++            "final_approach"
++        };
++
++        Phase _phase = Phase.Idle;
++        float _fade;
++        float _loadStarted;
++        string _destination;
++        bool _goingHome;
++        string _message;
++        float _messageUntil;
++        bool _eatInteract;
++
++        public static HomeBaseTravel Ensure()
++        {
++            var existing = FindAnyObjectByType<HomeBaseTravel>();
++            if (existing != null)
++                return existing;
++            var go = new GameObject("HomeBaseTravel");
++            DontDestroyOnLoad(go);
++            return go.AddComponent<HomeBaseTravel>();
++        }
++
++        public static bool IsLinked(string printerId)
++        {
++            var run = RunState.Instance;
++            if (run == null || !run.InRun || string.IsNullOrEmpty(printerId))
++                return false;
++            bool listed = false;
++            for (int i = 0; i < Linked.Length; i++)
++            {
++                if (Linked[i] == printerId)
++                    listed = true;
++            }
++            if (!listed)
++                return false;
++            if (printerId == "sector2_preboss")
++                return run.SectorDefeated("sector1");
++            if (printerId == "sector2_postboss")
++                return run.SectorDefeated("sector2");
++            if (printerId == "sector4_postboss")
++                return run.Sector4Enabled && run.SectorDefeated("sector4");
++            if (printerId == "sector3_postboss")
++                return run.SectorDefeated("sector3");
++            return true;
++        }
++
++        public void GoToBase(PrinterStation station)
++        {
++            if (_phase != Phase.Idle || station == null)
++                return;
++            var run = RunState.Ensure();
++            var motor = FindAnyObjectByType<ThirdPersonPlayerController>();
++            var vitals = motor != null ? motor.GetComponent<PlayerVitals>() : null;
++            if (!run.InRun || motor == null || vitals == null || !vitals.IsAlive)
++                return;
++            if (GearTearSequence.IsPlaying || DeathScreen.IsOpen || PauseMenu.IsPaused || BossFightNearby(motor.transform))
++                return;
++            if (!Application.CanStreamedLevelBeLoaded(GameFlow.HomeBaseScene))
++            {
++                Show("Home base scene is missing.");
++                return;
++            }
++
++            PrinterStation.FinishOrClearPending();
++            station.Close();
++            var combat = motor.GetComponent<KatanaCombatController>();
++            Vector3 pos = motor.transform.position;
++            if (!motor.IsGrounded && station.standingSpot != null)
++                pos = station.standingSpot.position;
++            run.SaveReturnAnchor(
++                SceneManager.GetActiveScene().name,
++                station.printerId,
++                pos,
++                motor.transform.rotation,
++                FindAnyObjectByType<ThirdPersonCameraRig>() != null ? FindAnyObjectByType<ThirdPersonCameraRig>().Yaw : motor.transform.eulerAngles.y,
++                run.CheckpointId,
++                run.CheckpointScene,
++                run.CheckpointPosition,
++                motor.SpawnPosition,
++                vitals.Hp,
++                vitals.Posture,
++                vitals.Focus,
++                vitals.CurseStacks,
++                combat != null ? combat.QuickDrawCooldown : 0f,
++                combat != null ? combat.PistonCooldown : 0f,
++                combat != null ? combat.LanternCooldown : 0f);
++            BeginLoad(GameFlow.HomeBaseScene, true);
++        }
++
++        public void ReturnToRoute()
++        {
++            if (_phase != Phase.Idle)
++                return;
++            var run = RunState.Ensure();
++            string scene = run.HasReturnAnchor ? run.ReturnScene : run.CheckpointScene;
++            if (string.IsNullOrEmpty(scene) || !Application.CanStreamedLevelBeLoaded(scene))
++            {
++                Show("Return scene is missing.");
++                return;
++            }
++            if (run.HasReturnAnchor)
++                run.RestoreCheckpoint(run.ReturnCheckpointId, run.ReturnCheckpointScene, run.ReturnCheckpointPosition);
++            PrinterStation.FinishOrClearPending();
++            var station = FindAnyObjectByType<PrinterStation>();
++            station?.Close();
++            BeginLoad(scene, false);
++        }
++
++        void BeginLoad(string scene, bool goingHome)
++        {
++            _goingHome = goingHome;
++            _destination = scene;
++            _phase = Phase.FadingOut;
++            _fade = 0f;
++            IsReturning = !goingHome;
++            SetGameplay(false);
++        }
++
++        void Update()
++        {
++            if (_eatInteract && !InteractHeld())
++                _eatInteract = false;
++            if (_phase == Phase.Idle)
++            {
++                TickReturnPad();
++                return;
++            }
++
++            float dt = Time.unscaledDeltaTime;
++            if (_phase == Phase.FadingOut)
++            {
++                _fade += dt / 0.35f;
++                if (_fade < 1f)
++                    return;
++                _phase = Phase.Loading;
++                _loadStarted = Time.unscaledTime;
++                GameFlow.Load(_destination);
++                return;
++            }
++
++            if (_phase == Phase.Loading)
++            {
++                if (SceneManager.GetActiveScene().name != _destination)
++                {
++                    if (Time.unscaledTime - _loadStarted > 10f)
++                        FailLoad();
++                    return;
++                }
++                var motor = FindAnyObjectByType<ThirdPersonPlayerController>();
++                if (motor == null)
++                {
++                    if (Time.unscaledTime - _loadStarted > 10f)
++                        FailLoad();
++                    return;
++                }
++                PlaceArrival(motor);
++                _phase = Phase.FadingIn;
++                _fade = 1f;
++                return;
++            }
++
++            if (_phase == Phase.FadingIn)
++            {
++                _fade -= dt / 0.35f;
++                if (_fade > 0f)
++                    return;
++                _phase = Phase.Idle;
++                IsReturning = false;
++                RestoreControl();
++            }
++        }
++
++        void PlaceArrival(ThirdPersonPlayerController motor)
++        {
++            var run = RunState.Ensure();
++            var vitals = motor.GetComponent<PlayerVitals>();
++            var combat = motor.GetComponent<KatanaCombatController>();
++            Vector3 pos = _goingHome ? new Vector3(0f, 0.9f, 4f) : run.ReturnPosition;
++            var controller = motor.GetComponent<CharacterController>();
++            if (controller != null)
++                controller.enabled = false;
++            motor.transform.SetPositionAndRotation(pos, _goingHome ? Quaternion.identity : run.ReturnRotation);
++            if (controller != null)
++                controller.enabled = true;
++            motor.ClearVelocity();
++            if (!_goingHome)
++            {
++                run.RestoreCheckpoint(run.ReturnCheckpointId, run.ReturnCheckpointScene, run.ReturnCheckpointPosition);
++                motor.SetCheckpoint(run.ReturnSpawnPosition);
++            }
++            if (vitals != null && run.HasReturnAnchor)
++                vitals.RestoreTravelState(run.ReturnHp, run.ReturnPosture, run.ReturnFocus, run.ReturnCurse);
++            combat?.RestoreCooldowns(run.ReturnQuickDrawCooldown, run.ReturnPistonCooldown, run.ReturnLanternCooldown);
++            var rig = FindAnyObjectByType<ThirdPersonCameraRig>();
++            rig?.ResetForRetry();
++            if (!_goingHome && rig != null)
++                rig.SetYaw(run.ReturnCameraYaw);
++            if (!_goingHome)
++                run.ClearReturnAnchor();
++            _eatInteract = true;
++        }
++
++        void FailLoad()
++        {
++            var run = RunState.Ensure();
++            string fallback = _goingHome && run.HasReturnAnchor ? run.ReturnScene : (run.HasReturnAnchor ? run.ReturnCheckpointScene : run.CheckpointScene);
++            if (!string.IsNullOrEmpty(fallback) && Application.CanStreamedLevelBeLoaded(fallback))
++            {
++                _destination = fallback;
++                _goingHome = false;
++                IsReturning = true;
++                _loadStarted = Time.unscaledTime;
++                GameFlow.Load(fallback);
++                _phase = Phase.Loading;
++                return;
++            }
++            _phase = Phase.Idle;
++            IsReturning = false;
++            RestoreControl();
++            Show("Travel failed.");
++        }
++
++        void TickReturnPad()
++        {
++            var run = RunState.Instance;
++            if (run == null || !run.HasReturnAnchor)
++                return;
++            if (SceneManager.GetActiveScene().name != GameFlow.HomeBaseScene)
++                return;
++            var motor = FindAnyObjectByType<ThirdPersonPlayerController>();
++            if (motor == null)
++                return;
++            bool nearPad = Vector3.Distance(motor.transform.position, new Vector3(4f, 0f, 13f)) <= 2f;
++            bool nearArrival = Vector3.Distance(motor.transform.position, new Vector3(0f, 0.9f, 4f)) <= 2f;
++            if ((nearPad || nearArrival) && !_eatInteract && ReturnPressed())
++                ReturnToRoute();
++        }
++
++        static bool InteractHeld()
++        {
++            bool key = UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.eKey.isPressed;
++            bool pad = UnityEngine.InputSystem.Gamepad.current != null && UnityEngine.InputSystem.Gamepad.current.rightShoulder.isPressed;
++            return key || pad;
++        }
++
++        static bool BossFightNearby(Transform player)
++        {
++            if (player == null)
++                return false;
++            foreach (var boss in FindObjectsByType<MonoBehaviour>())
++            {
++                if (boss == null)
++                    continue;
++                string type = boss.GetType().Name;
++                if (type.IndexOf("BossController", System.StringComparison.Ordinal) < 0)
++                    continue;
++                var alive = boss.GetType().GetProperty("IsAlive");
++                if (alive == null || !(bool)alive.GetValue(boss))
++                    continue;
++                if (Vector3.Distance(player.position, boss.transform.position) < 28f)
++                    return true;
++            }
++            return false;
++        }
++
++        static bool ReturnPressed()
++        {
++            bool key = UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.eKey.wasPressedThisFrame;
++            bool pad = UnityEngine.InputSystem.Gamepad.current != null && UnityEngine.InputSystem.Gamepad.current.rightShoulder.wasPressedThisFrame;
++            return key || pad;
++        }
++
++        void OnGUI()
++        {
++            if (_phase != Phase.Idle || _fade > 0f)
++            {
++                var old = GUI.color;
++                GUI.color = new Color(0f, 0f, 0f, Mathf.Clamp01(_phase == Phase.FadingIn ? _fade : Mathf.Max(_fade, _phase == Phase.Idle ? 0f : 1f)));
++                GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
++                GUI.color = old;
++            }
++            if (!string.IsNullOrEmpty(_message) && Time.unscaledTime < _messageUntil)
++                GUI.Label(new Rect(Screen.width * 0.5f - 160f, 40f, 320f, 24f), _message);
++            var run = RunState.Instance;
++            if (run != null && run.HasReturnAnchor && SceneManager.GetActiveScene().name == GameFlow.HomeBaseScene && _phase == Phase.Idle)
++                GUI.Label(new Rect(Screen.width * 0.5f - 180f, Screen.height * 0.7f, 360f, 24f), "E / RB  —  Return to route");
++        }
++
++        void Show(string text)
++        {
++            _message = text;
++            _messageUntil = Time.unscaledTime + 2f;
++        }
++
++        static void SetGameplay(bool enabled)
++        {
++            foreach (var reader in FindObjectsByType<Game.Input.GameInputReader>())
++                reader.SetGameplayEnabled(enabled);
++        }
++
++        static void RestoreControl()
++        {
++            Time.timeScale = 1f;
++            PrinterStation.ResetStatics();
++            SetGameplay(true);
++            Cursor.lockState = CursorLockMode.Locked;
++            Cursor.visible = false;
++        }
++    }
++}
+diff --git a/Assets/_Game/Scripts/Flow/HomeBaseTravel.cs.meta b/Assets/_Game/Scripts/Flow/HomeBaseTravel.cs.meta
+new file mode 100644
+index 0000000..dfb677c
+--- /dev/null
++++ b/Assets/_Game/Scripts/Flow/HomeBaseTravel.cs.meta
+@@ -0,0 +1,11 @@
++fileFormatVersion: 2
++guid: e5a8c2f6431b4d0e2f7a9b1c3d546372
++MonoImporter:
++  externalObjects: {}
++  serializedVersion: 2
++  defaultReferences: []
++  executionOrder: 0
++  icon: {instanceID: 0}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Scripts/Flow/PauseMenu.cs b/Assets/_Game/Scripts/Flow/PauseMenu.cs
+index 122be95..48ef5b4 100644
+--- a/Assets/_Game/Scripts/Flow/PauseMenu.cs
++++ b/Assets/_Game/Scripts/Flow/PauseMenu.cs
+@@ -83,6 +83,8 @@ void Update()
+                     Activate(_focus);
+             }
+ 
++            if (HomeBaseTravel.IsBusy)
++                return;
+             if (!PausePressed())
+                 return;
+             if (PrinterStation.IsOpen && !IsPaused)
+@@ -244,6 +246,11 @@ void Resume()
+         void RestartCheckpoint()
+         {
+             var run = RunState.Ensure();
++            if (run.HasReturnAnchor && SceneManager.GetActiveScene().name == GameFlow.HomeBaseScene)
++            {
++                HomeBaseTravel.Ensure().ReturnToRoute();
++                return;
++            }
+             string scene = SceneManager.GetActiveScene().name;
+             if (run.InRun)
+                 run.UseCheckpointForScene(scene);
+diff --git a/Assets/_Game/Scripts/Flow/PrinterStation.cs b/Assets/_Game/Scripts/Flow/PrinterStation.cs
+index f95235b..ad11046 100644
+--- a/Assets/_Game/Scripts/Flow/PrinterStation.cs
++++ b/Assets/_Game/Scripts/Flow/PrinterStation.cs
+@@ -19,17 +19,6 @@ public class PrinterStation : MonoBehaviour
+         public Vector3 uiCameraPosition;
+         public Vector3 uiCameraLookAt;
+ 
+-        static readonly string[] Ids = { "tempered_edge", "posture_breaker", "reinforced_plating", "twin_thrusters" };
+-        static readonly string[] Names = { "Tempered Edge", "Posture Breaker", "Reinforced Plating", "Twin Thrusters" };
+-        static readonly string[] Details =
+-        {
+-            "+10% attack damage",
+-            "+10% posture damage dealt",
+-            "+20 max HP",
+-            "+1 air dash charge. Salvaged from the Sector 1 boss."
+-        };
+-        static readonly int[] MaxLevels = { 3, 3, 3, 1 };
+-
+         bool _open;
+         int _selected;
+         float _printLeft;
+@@ -50,7 +39,10 @@ public static void FinishOrClearPending()
+         {
+             var run = RunState.Instance;
+             if (run != null && !string.IsNullOrEmpty(run.PendingUpgradeId))
+-                run.CompletePendingUpgrade();
++            {
++                run.TryRefineAbility(run.PendingUpgradeId);
++                run.BeginPendingUpgrade(null);
++            }
+         }
+ 
+         public static PrinterStation Create(string id, Vector3 printerPosition, Vector3 standing, int sector)
+@@ -114,16 +106,17 @@ void Update()
+                 return;
+             }
+ 
+-            if (!_open && inRange && InteractPressed())
++            if (!_open && inRange && InteractPressed() && !HomeBaseTravel.EatInteract)
+                 Open();
+             else if (_open && ClosePressed())
+                 Close();
+ 
+             if (_open)
+             {
+-                _selected = MenuNav.Move(_selected, Ids.Length);
++                int count = MenuCount();
++                _selected = MenuNav.Move(_selected, count);
+                 if (MenuNav.Confirm())
+-                    TryPrint();
++                    ActivateMenu();
+             }
+         }
+ 
+@@ -147,13 +140,14 @@ void OnGUI()
+             }
+ 
+             var run = RunState.Ensure();
+-            GUI.Box(new Rect(40, 40, 520, 420), "3D Printer");
+-            GUI.Label(new Rect(60, 68, 460, 22), "Lv " + run.Level + "   XP " + run.Xp + "   Refinement charges " + run.RefinementCharges);
+-            for (int i = 0; i < Ids.Length; i++)
++            GUI.Box(new Rect(40, 40, 520, 460), "3D Printer");
++            GUI.Label(new Rect(60, 68, 460, 22), "Lv " + run.Level + "   XP " + run.Xp + "   Scrap wallet " + run.ScrapWallet + "   Charges " + run.RefinementCharges);
++            if (run.OwnedAbilityCount == 0)
++                GUI.Label(new Rect(60, 100, 460, 22), "No stolen abilities yet.");
++            for (int i = 0; i < run.OwnedAbilityCount; i++)
+             {
+-                int level = run.UpgradeLevel(Ids[i]);
+-                string lockText = Ids[i] == "twin_thrusters" && !run.Sector1Blueprint ? "  locked" : "";
+-                string label = Names[i] + "  " + level + "/" + MaxLevels[i] + lockText;
++                string id = run.OwnedAbilityAt(i);
++                string label = id + "  " + run.AbilityLevel(id) + "/3";
+                 var old = GUI.color;
+                 if (_selected == i)
+                     GUI.color = new Color(0.75f, 0.9f, 1f);
+@@ -162,17 +156,35 @@ void OnGUI()
+                 GUI.color = old;
+             }
+ 
+-            GUI.Label(new Rect(60, 250, 460, 40), Details[_selected]);
+-            int shownLevel = run.UpgradeLevel(Ids[_selected]);
+-            string costLabel = shownLevel >= MaxLevels[_selected] ? "Maxed" : run.RefinementCharges > 0 ? "Free" : "Needs a charge";
+-            GUI.Label(new Rect(60, 290, 300, 22), costLabel);
+             if (_printLeft > 0f)
+-                GUI.Label(new Rect(60, 320, 300, 22), "Printing...");
++                GUI.Label(new Rect(60, 280, 300, 22), "Printing...");
+             if (!string.IsNullOrEmpty(_denyMessage))
+-                GUI.Label(new Rect(60, 340, 420, 22), _denyMessage);
+-            if (GUI.Button(new Rect(60, 360, 140, 32), "Print"))
++                GUI.Label(new Rect(60, 304, 420, 22), _denyMessage);
++            GUI.enabled = run.OwnedAbilityCount > 0;
++            if (GUI.Button(new Rect(60, 332, 140, 32), "Refine (free)"))
+                 TryPrint();
+-            if (GUI.Button(new Rect(220, 360, 140, 32), "Close"))
++            if (GUI.Button(new Rect(210, 332, 140, 32), "Equip"))
++                TryEquip();
++            GUI.enabled = true;
++            if (HomeBaseTravel.IsLinked(printerId))
++            {
++                var old = GUI.color;
++                if (_selected == TravelIndex())
++                    GUI.color = new Color(0.75f, 0.9f, 1f);
++                if (GUI.Button(new Rect(60, 372, 180, 32), "Home base"))
++                    HomeBaseTravel.Ensure().GoToBase(this);
++                GUI.color = old;
++            }
++            if (printerId == "home_k1" && run.HasReturnAnchor)
++            {
++                var old = GUI.color;
++                if (_selected == TravelIndex())
++                    GUI.color = new Color(0.75f, 0.9f, 1f);
++                if (GUI.Button(new Rect(60, 372, 180, 32), "Return to route"))
++                    HomeBaseTravel.Ensure().ReturnToRoute();
++                GUI.color = old;
++            }
++            if (GUI.Button(new Rect(250, 372, 140, 32), "Close"))
+                 Close();
+         }
+ 
+@@ -224,27 +236,51 @@ static void SetGameplayEnabled(bool enabled)
+                 reader.SetGameplayEnabled(enabled);
+         }
+ 
++        int TravelIndex()
++        {
++            return Mathf.Max(0, RunState.Ensure().OwnedAbilityCount);
++        }
++
++        int MenuCount()
++        {
++            int abilities = RunState.Ensure().OwnedAbilityCount;
++            bool travel = HomeBaseTravel.IsLinked(printerId) || (printerId == "home_k1" && RunState.Ensure().HasReturnAnchor);
++            return Mathf.Max(1, abilities + (travel ? 1 : 0));
++        }
++
++        void ActivateMenu()
++        {
++            var run = RunState.Ensure();
++            bool travel = HomeBaseTravel.IsLinked(printerId) || (printerId == "home_k1" && run.HasReturnAnchor);
++            if (travel && _selected == TravelIndex())
++            {
++                if (printerId == "home_k1")
++                    HomeBaseTravel.Ensure().ReturnToRoute();
++                else
++                    HomeBaseTravel.Ensure().GoToBase(this);
++                return;
++            }
++            TryPrint();
++        }
++
+         void TryPrint()
+         {
+             if (_printLeft > 0f)
+                 return;
+             var run = RunState.Ensure();
+-            string id = Ids[_selected];
+-            int level = run.UpgradeLevel(id);
+-            bool locked = id == "twin_thrusters" && !run.Sector1Blueprint;
+-            if (locked)
++            if (run.OwnedAbilityCount == 0)
+             {
+-                _denyMessage = "Twin Thrusters is locked.";
+-                FlowEvents.RaisePrinterPurchaseDenied(id);
++                _denyMessage = "No stolen abilities yet.";
+                 return;
+             }
+-            if (level >= MaxLevels[_selected])
++            string id = run.OwnedAbilityAt(_selected);
++            if (run.AbilityLevel(id) >= 3)
+             {
+-                _denyMessage = "That upgrade is already maxed.";
++                _denyMessage = "That ability is already maxed.";
+                 FlowEvents.RaisePrinterPurchaseDenied(id);
+                 return;
+             }
+-            if (!run.TrySpendRefinementCharge())
++            if (run.RefinementCharges <= 0)
+             {
+                 _denyMessage = "No refinement charges. Defeat a sector boss to earn one.";
+                 FlowEvents.RaisePrinterPurchaseDenied(id);
+@@ -259,10 +295,26 @@ void TryPrint()
+             _printLeft = 2f;
+         }
+ 
++        void TryEquip()
++        {
++            var run = RunState.Ensure();
++            string id = run.OwnedAbilityAt(_selected);
++            if (_selected >= run.OwnedAbilityCount || !run.TryEquipAbility(id))
++                _denyMessage = "No stolen abilities yet.";
++            else
++                _denyMessage = null;
++        }
++
+         void FinishPrint()
+         {
+             var run = RunState.Ensure();
+-            run.CompletePendingUpgrade();
++            if (!string.IsNullOrEmpty(run.PendingUpgradeId))
++            {
++                if (!run.TryRefineAbility(run.PendingUpgradeId))
++                    run.BeginPendingUpgrade(null);
++                else
++                    run.BeginPendingUpgrade(null);
++            }
+             var player = _player != null ? _player.gameObject : null;
+             if (player != null)
+             {
+@@ -301,15 +353,6 @@ void EnsureUiCamera()
+                 _gameCamera.enabled = false;
+         }
+ 
+-        static int NextCost(string id, int level)
+-        {
+-            if (id == "twin_thrusters")
+-                return level >= 1 ? 0 : 60;
+-            if (level >= 3)
+-                return 0;
+-            return level == 0 ? 30 : level == 1 ? 50 : 80;
+-        }
+-
+         static bool InteractPressed()
+         {
+             bool key = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
+diff --git a/Assets/_Game/Scripts/Flow/RunState.cs b/Assets/_Game/Scripts/Flow/RunState.cs
+index c6ef526..4a0723d 100644
+--- a/Assets/_Game/Scripts/Flow/RunState.cs
++++ b/Assets/_Game/Scripts/Flow/RunState.cs
+@@ -25,6 +25,31 @@ public class RunState : MonoBehaviour
+         public int HairIndex { get; private set; }
+         public int Level { get; private set; } = 1;
+         public int Xp { get; private set; }
++        public int ScrapWallet { get; private set; }
++        public int ScrapEarned { get; private set; }
++        public int PrinterTier { get; private set; }
++        public int CasterTier { get; private set; }
++        public static event System.Action WalletChanged;
++        readonly System.Collections.Generic.List<string> _ownedAbilities = new System.Collections.Generic.List<string>();
++        readonly System.Collections.Generic.Dictionary<string, int> _abilityLevels = new System.Collections.Generic.Dictionary<string, int>();
++        readonly System.Collections.Generic.HashSet<string> _defeatedSectors = new System.Collections.Generic.HashSet<string>();
++        public bool HasReturnAnchor { get; private set; }
++        public string ReturnScene { get; private set; }
++        public string ReturnPrinterId { get; private set; }
++        public Vector3 ReturnPosition { get; private set; }
++        public Quaternion ReturnRotation { get; private set; }
++        public float ReturnCameraYaw { get; private set; }
++        public string ReturnCheckpointId { get; private set; }
++        public string ReturnCheckpointScene { get; private set; }
++        public Vector3 ReturnCheckpointPosition { get; private set; }
++        public Vector3 ReturnSpawnPosition { get; private set; }
++        public float ReturnHp { get; private set; }
++        public float ReturnPosture { get; private set; }
++        public float ReturnFocus { get; private set; }
++        public int ReturnCurse { get; private set; }
++        public float ReturnQuickDrawCooldown { get; private set; }
++        public float ReturnPistonCooldown { get; private set; }
++        public float ReturnLanternCooldown { get; private set; }
+         public bool DoubleJumpUnlocked { get; private set; }
+         public bool AcrobaticsUnlocked { get; private set; }
+         public bool Light4Unlocked => InRun && Level >= 3;
+@@ -141,6 +166,7 @@ public void BeginRun(GirlData chosen)
+             Scrap = 0;
+             Level = 1;
+             Xp = 0;
++            ResetHomeBaseState();
+             DoubleJumpUnlocked = false;
+             AcrobaticsUnlocked = false;
+             SignatureAbility = null;
+@@ -177,6 +203,7 @@ public void ClearRun()
+             Scrap = 0;
+             Level = 1;
+             Xp = 0;
++            ResetHomeBaseState();
+             DoubleJumpUnlocked = false;
+             AcrobaticsUnlocked = false;
+             SignatureAbility = null;
+@@ -365,6 +392,9 @@ public void AddXp(int amount)
+         {
+             if (amount <= 0)
+                 return;
++            ScrapWallet += amount;
++            ScrapEarned += amount;
++            WalletChanged?.Invoke();
+             Xp += amount;
+             if (Level >= 10)
+                 return;
+@@ -395,6 +425,173 @@ public void UnlockAcrobatics()
+         public void GrantSignature(string abilityId)
+         {
+             SignatureAbility = abilityId;
++            if (string.IsNullOrEmpty(abilityId) || _ownedAbilities.Contains(abilityId))
++                return;
++            _ownedAbilities.Add(abilityId);
++            _abilityLevels[abilityId] = 1;
++        }
++
++        public int OwnedAbilityCount => _ownedAbilities.Count;
++
++        public string OwnedAbilityAt(int index)
++        {
++            if (index < 0 || index >= _ownedAbilities.Count)
++                return null;
++            return _ownedAbilities[index];
++        }
++
++        public int AbilityLevel(string abilityId)
++        {
++            if (string.IsNullOrEmpty(abilityId))
++                return 0;
++            return _abilityLevels.TryGetValue(abilityId, out int level) ? level : 0;
++        }
++
++        public float AbilityMultiplier(string abilityId)
++        {
++            int level = AbilityLevel(abilityId);
++            if (level >= 3)
++                return 1.4f;
++            if (level == 2)
++                return 1.2f;
++            return 1f;
++        }
++
++        public bool TryEquipAbility(string abilityId)
++        {
++            if (string.IsNullOrEmpty(abilityId) || !_ownedAbilities.Contains(abilityId))
++                return false;
++            SignatureAbility = abilityId;
++            return true;
++        }
++
++        public bool TryRefineAbility(string abilityId)
++        {
++            if (string.IsNullOrEmpty(abilityId) || !_ownedAbilities.Contains(abilityId))
++                return false;
++            int level = AbilityLevel(abilityId);
++            if (level >= 3)
++                return false;
++            if (!TrySpendRefinementCharge())
++                return false;
++            _abilityLevels[abilityId] = level + 1;
++            return true;
++        }
++
++        public bool TrySpendWallet(int cost)
++        {
++            if (cost < 0 || cost > ScrapWallet)
++                return false;
++            ScrapWallet -= cost;
++            WalletChanged?.Invoke();
++            return true;
++        }
++
++        public void MarkSectorDefeated(string sectorId)
++        {
++            if (!string.IsNullOrEmpty(sectorId))
++                _defeatedSectors.Add(sectorId);
++        }
++
++        public bool SectorDefeated(string sectorId)
++        {
++            return !string.IsNullOrEmpty(sectorId) && _defeatedSectors.Contains(sectorId);
++        }
++
++        public void RestoreCheckpoint(string id, string scene, Vector3 position)
++        {
++            CheckpointId = id;
++            CheckpointScene = scene;
++            CheckpointPosition = position;
++            if (string.IsNullOrEmpty(scene))
++                return;
++            _sceneCheckpoints[scene] = position;
++            _sceneCheckpointIds[scene] = id;
++        }
++
++        public void SaveReturnAnchor(string scene, string printerId, Vector3 position, Quaternion rotation, float cameraYaw, string checkpointId, string checkpointScene, Vector3 checkpointPosition, Vector3 spawnPosition, float hp, float posture, float focus, int curse, float quickDraw, float piston, float lantern)
++        {
++            HasReturnAnchor = true;
++            ReturnScene = scene;
++            ReturnPrinterId = printerId;
++            ReturnPosition = position;
++            ReturnRotation = rotation;
++            ReturnCameraYaw = cameraYaw;
++            ReturnCheckpointId = checkpointId;
++            ReturnCheckpointScene = checkpointScene;
++            ReturnCheckpointPosition = checkpointPosition;
++            ReturnSpawnPosition = spawnPosition;
++            ReturnHp = hp;
++            ReturnPosture = posture;
++            ReturnFocus = focus;
++            ReturnCurse = curse;
++            ReturnQuickDrawCooldown = quickDraw;
++            ReturnPistonCooldown = piston;
++            ReturnLanternCooldown = lantern;
++        }
++
++        public void ClearReturnAnchor()
++        {
++            HasReturnAnchor = false;
++            ReturnScene = null;
++            ReturnPrinterId = null;
++        }
++
++        void ResetHomeBaseState()
++        {
++            ScrapWallet = 0;
++            ScrapEarned = 0;
++            PrinterTier = 0;
++            CasterTier = 0;
++            _ownedAbilities.Clear();
++            _abilityLevels.Clear();
++            _defeatedSectors.Clear();
++            ClearReturnAnchor();
++            WalletChanged?.Invoke();
++        }
++
++        public HomeBaseSnapshot CaptureHomeBaseState()
++        {
++            var snap = new HomeBaseSnapshot();
++            snap.xp = Xp;
++            snap.level = Level;
++            snap.wallet = ScrapWallet;
++            snap.earned = ScrapEarned;
++            snap.printerTier = PrinterTier;
++            snap.casterTier = CasterTier;
++            snap.charges = RefinementCharges;
++            snap.signature = SignatureAbility;
++            snap.abilities = _ownedAbilities.ToArray();
++            snap.levels = new int[_ownedAbilities.Count];
++            for (int i = 0; i < _ownedAbilities.Count; i++)
++                snap.levels[i] = AbilityLevel(_ownedAbilities[i]);
++            return snap;
++        }
++
++        public void RestoreHomeBaseState(HomeBaseSnapshot snap)
++        {
++            if (snap == null)
++                return;
++            Xp = snap.xp;
++            Level = snap.level;
++            ScrapWallet = snap.wallet;
++            ScrapEarned = snap.earned;
++            PrinterTier = snap.printerTier;
++            CasterTier = snap.casterTier;
++            RefinementCharges = snap.charges;
++            SignatureAbility = snap.signature;
++            _ownedAbilities.Clear();
++            _abilityLevels.Clear();
++            if (snap.abilities != null)
++            {
++                for (int i = 0; i < snap.abilities.Length; i++)
++                {
++                    _ownedAbilities.Add(snap.abilities[i]);
++                    int level = snap.levels != null && i < snap.levels.Length ? snap.levels[i] : 1;
++                    _abilityLevels[snap.abilities[i]] = level;
++                }
++            }
++            WalletChanged?.Invoke();
+         }
+ 
+         public bool CacheCollected(string cacheId) => _collectedCaches.Contains(cacheId);
+@@ -494,4 +691,19 @@ public string BossNameForSector(string sectorId)
+             return "";
+         }
+     }
++
++    [System.Serializable]
++    public class HomeBaseSnapshot
++    {
++        public int xp;
++        public int level;
++        public int wallet;
++        public int earned;
++        public int printerTier;
++        public int casterTier;
++        public int charges;
++        public string signature;
++        public string[] abilities;
++        public int[] levels;
++    }
+ }
+diff --git a/Assets/_Game/Scripts/Flow/UpgradeApplier.cs b/Assets/_Game/Scripts/Flow/UpgradeApplier.cs
+index 2cf998c..a42bfba 100644
+--- a/Assets/_Game/Scripts/Flow/UpgradeApplier.cs
++++ b/Assets/_Game/Scripts/Flow/UpgradeApplier.cs
+@@ -15,23 +15,8 @@ public static void Apply(GameObject player, CombatTuning combat, MovementTuning
+             if (player == null || run == null || !run.InRun)
+                 return;
+ 
+-            if (combat != null)
+-            {
+-                float damage = 1f + 0.10f * run.TemperedEdge;
+-                float posture = 1f + 0.10f * run.PostureBreaker;
+-                combat.light1Damage *= damage;
+-                combat.light2Damage *= damage;
+-                combat.light3Damage *= damage;
+-                combat.heavyDamage *= damage;
+-                combat.light1Posture *= posture;
+-                combat.light2Posture *= posture;
+-                combat.light3Posture *= posture;
+-                combat.heavyPosture *= posture;
+-                combat.playerMaxHp += 20f * run.ReinforcedPlating;
+-            }
+-
+             if (movement != null)
+-                movement.airDashCharges = 1 + run.TwinThrusters;
++                movement.airDashCharges = 1;
+ 
+             var vitals = player.GetComponent<PlayerVitals>();
+             if (vitals != null)
+diff --git a/Assets/_Game/Scripts/Greybox/CradleChamberBootstrap.cs b/Assets/_Game/Scripts/Greybox/CradleChamberBootstrap.cs
+index cba0168..a9a14be 100644
+--- a/Assets/_Game/Scripts/Greybox/CradleChamberBootstrap.cs
++++ b/Assets/_Game/Scripts/Greybox/CradleChamberBootstrap.cs
+@@ -47,7 +47,9 @@ void Awake()
+ 
+             var run = RunState.Ensure();
+             Vector3 spawn = ResolveSpawn(run);
+-            if (run.InRun && run.CheckpointScene != GameFlow.FinalScene)
++            if (Game.Flow.HomeBaseTravel.IsReturning)
++                spawn = run.ReturnPosition;
++            else if (run.InRun && run.CheckpointScene != GameFlow.FinalScene)
+                 run.SetCheckpoint("FINAL_APPROACH", GameFlow.FinalScene, new Vector3(0f, 0.9f, -76f));
+             var player = GreyboxPlay.EnsurePlayer(spawn);
+             _player = player.transform;
+diff --git a/Assets/_Game/Scripts/Greybox/GreyboxArenaBootstrap.cs b/Assets/_Game/Scripts/Greybox/GreyboxArenaBootstrap.cs
+index a8ca345..c3fee99 100644
+--- a/Assets/_Game/Scripts/Greybox/GreyboxArenaBootstrap.cs
++++ b/Assets/_Game/Scripts/Greybox/GreyboxArenaBootstrap.cs
+@@ -407,7 +407,7 @@ void EnsureCamera(GameObject player)
+             var movement = movementTuning != null ? Instantiate(movementTuning) : ScriptableObject.CreateInstance<MovementTuning>();
+             var run = Game.Flow.RunState.Instance;
+             if (run != null && run.InRun)
+-                movement.airDashCharges = 1 + run.TwinThrusters;
++                movement.airDashCharges = 1;
+             player.GetComponent<ThirdPersonPlayerController>()
+                 ?.Configure(movement, rig.Pivot);
+         }
+diff --git a/Assets/_Game/Scripts/Greybox/GreyboxPlay.cs b/Assets/_Game/Scripts/Greybox/GreyboxPlay.cs
+index 3413c79..6a180a6 100644
+--- a/Assets/_Game/Scripts/Greybox/GreyboxPlay.cs
++++ b/Assets/_Game/Scripts/Greybox/GreyboxPlay.cs
+@@ -66,7 +66,7 @@ public static void EnsureCamera(GameObject player)
+             var movement = GameAssets.Movement();
+             var run = Game.Flow.RunState.Instance;
+             if (run != null && run.InRun)
+-                movement.airDashCharges = 1 + run.TwinThrusters;
++                movement.airDashCharges = 1;
+             player.GetComponent<ThirdPersonPlayerController>()?.Configure(movement, rig.Pivot);
+         }
+ 
+diff --git a/Assets/_Game/Scripts/Greybox/HomeBasePrinterBootstrap.cs b/Assets/_Game/Scripts/Greybox/HomeBasePrinterBootstrap.cs
+index 8f680df..d47506a 100644
+--- a/Assets/_Game/Scripts/Greybox/HomeBasePrinterBootstrap.cs
++++ b/Assets/_Game/Scripts/Greybox/HomeBasePrinterBootstrap.cs
+@@ -17,12 +17,14 @@ void Awake()
+             BuildRoom();
+             var run = RunState.Ensure();
+             Vector3 spawn = new Vector3(0f, 0.9f, 4f);
+-            if (run.InRun)
++            if (run.InRun && !run.HasReturnAnchor)
+             {
+                 run.UseCheckpointForScene(GameFlow.HomeBaseScene);
+                 if (run.CheckpointScene == GameFlow.HomeBaseScene)
+                     spawn = run.CheckpointPosition;
+             }
++            else if (run.HasReturnAnchor)
++                spawn = new Vector3(0f, 0.9f, 4f);
+             var player = GreyboxPlay.EnsurePlayer(spawn);
+             player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(-6f);
+             GreyboxPlay.EnsureHud(player);
+@@ -34,7 +36,7 @@ void Awake()
+         void Update()
+         {
+             var run = RunState.Ensure();
+-            bool printed = run.CacheCollected("home_starter") || run.TemperedEdge + run.PostureBreaker + run.ReinforcedPlating + run.TwinThrusters > 0;
++            bool printed = run.CacheCollected("home_starter");
+             var lift = GameObject.Find("HomeLift");
+             if (lift != null)
+                 lift.GetComponent<Renderer>().material.color = printed ? new Color(0.24f, 0.78f, 0.85f) : new Color(0.25f, 0.25f, 0.28f);
+@@ -42,6 +44,8 @@ void Update()
+             var player = FindAnyObjectByType<ThirdPersonPlayerController>();
+             _showCacheHint = !run.CacheCollected("home_starter");
+ 
++            if (run.HasReturnAnchor)
++                return;
+             if (printed && player != null && player.transform.position.z >= 17f)
+             {
+                 run.SetCheckpoint("CP0", GameFlow.Sector1Scene, new Vector3(0f, 0.9f, 2f));
+@@ -81,6 +85,7 @@ void BuildRoom()
+             pickup.collectRadius = 1f;
+ 
+             GreyboxPlay.Box("HomeLift", new Vector3(0f, 0.05f, 19f), new Vector3(6f, 0.1f, 6f), new Color(0.25f, 0.25f, 0.28f));
++            GreyboxPlay.Box("ReturnPad", new Vector3(4f, 0.05f, 13f), new Vector3(2f, 0.1f, 2f), new Color(0.13f, 0.78f, 0.85f));
+             var cp = new GameObject("K1_Trigger");
+             cp.transform.position = new Vector3(0f, 1f, 2f);
+             var box = cp.AddComponent<BoxCollider>();
+diff --git a/Assets/_Game/Scripts/Greybox/RunCheckpoint.cs b/Assets/_Game/Scripts/Greybox/RunCheckpoint.cs
+index f78497c..849abba 100644
+--- a/Assets/_Game/Scripts/Greybox/RunCheckpoint.cs
++++ b/Assets/_Game/Scripts/Greybox/RunCheckpoint.cs
+@@ -15,6 +15,8 @@ void OnTriggerEnter(Collider other)
+             if (other.GetComponentInParent<PlayerVitals>() == null)
+                 return;
+             var run = RunState.Ensure();
++            if (run.HasReturnAnchor)
++                return;
+             string scene = string.IsNullOrEmpty(sceneName) ? GameFlow.Sector1Scene : sceneName;
+             string previous = run.CheckpointId;
+             run.SetCheckpoint(checkpointId, scene, respawn);
+diff --git a/Assets/_Game/Scripts/Greybox/Sector1SkybridgeBootstrap.cs b/Assets/_Game/Scripts/Greybox/Sector1SkybridgeBootstrap.cs
+index 10a50c4..132a603 100644
+--- a/Assets/_Game/Scripts/Greybox/Sector1SkybridgeBootstrap.cs
++++ b/Assets/_Game/Scripts/Greybox/Sector1SkybridgeBootstrap.cs
+@@ -192,7 +192,7 @@ void EnsureCamera(GameObject player)
+             var tuned = GameAssets.Movement();
+             var run = RunState.Ensure();
+             if (run.InRun)
+-                tuned.airDashCharges = 1 + run.TwinThrusters;
++                tuned.airDashCharges = 1;
+             movement.Configure(tuned, rig.Pivot);
+         }
+ 
+diff --git a/Assets/_Game/Scripts/Greybox/Sector2FoundryBootstrap.cs b/Assets/_Game/Scripts/Greybox/Sector2FoundryBootstrap.cs
+index 486867f..cf810c8 100644
+--- a/Assets/_Game/Scripts/Greybox/Sector2FoundryBootstrap.cs
++++ b/Assets/_Game/Scripts/Greybox/Sector2FoundryBootstrap.cs
+@@ -23,13 +23,15 @@ void Awake()
+             BuildRoute();
+             var run = RunState.Ensure();
+             Vector3 spawn = new Vector3(0f, 0.9f, 4f);
+-            if (run.InRun)
++            if (run.InRun && !Game.Flow.HomeBaseTravel.IsReturning)
+             {
+                 if (!run.HasCheckpoint(GameFlow.Sector2Scene))
+                     run.SetCheckpoint("S2_CP0", GameFlow.Sector2Scene, spawn);
+                 run.UseCheckpointForScene(GameFlow.Sector2Scene);
+                 spawn = run.CheckpointPosition;
+             }
++            else if (Game.Flow.HomeBaseTravel.IsReturning)
++                spawn = run.ReturnPosition;
+             var player = GreyboxPlay.EnsurePlayer(spawn);
+             player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(-6f);
+             PlaceSquads(player.transform);
+diff --git a/Assets/_Game/Scripts/Greybox/Sector3ArenaBootstrap.cs b/Assets/_Game/Scripts/Greybox/Sector3ArenaBootstrap.cs
+index f65a0a2..35e34bb 100644
+--- a/Assets/_Game/Scripts/Greybox/Sector3ArenaBootstrap.cs
++++ b/Assets/_Game/Scripts/Greybox/Sector3ArenaBootstrap.cs
+@@ -23,13 +23,16 @@ void Awake()
+ 
+             var run = RunState.Ensure();
+             Vector3 spawn = new Vector3(0f, 0.9f, -18f);
+-            if (run.InRun)
++            if (run.InRun && !Game.Flow.HomeBaseTravel.IsReturning)
+             {
+                 run.SetCheckpoint("S3_ARENA", GameFlow.Sector3ArenaScene, spawn);
+             }
++            else if (Game.Flow.HomeBaseTravel.IsReturning)
++                spawn = run.ReturnPosition;
+             var player = GreyboxPlay.EnsurePlayer(spawn);
+             player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(-8f);
+-            EnsureConductor(player.transform, cr8.transform);
++            if (!run.SectorDefeated("sector3"))
++                EnsureConductor(player.transform, cr8.transform);
+             GreyboxPlay.EnsureHud(player);
+             GreyboxPlay.EnsureCamera(player);
+             if (FindAnyObjectByType<Game.Player.TitanCameraFraming>() == null)
+diff --git a/Assets/_Game/Scripts/Greybox/Sector4LanternWardBootstrap.cs b/Assets/_Game/Scripts/Greybox/Sector4LanternWardBootstrap.cs
+index 9829665..85917a8 100644
+--- a/Assets/_Game/Scripts/Greybox/Sector4LanternWardBootstrap.cs
++++ b/Assets/_Game/Scripts/Greybox/Sector4LanternWardBootstrap.cs
+@@ -30,13 +30,15 @@ void Awake()
+             BuildRoute();
+             var run = RunState.Ensure();
+             Vector3 spawn = new Vector3(0f, -47.1f, 4f);
+-            if (run.InRun)
++            if (run.InRun && !Game.Flow.HomeBaseTravel.IsReturning)
+             {
+                 if (!run.HasCheckpoint(GameFlow.Sector4Scene))
+                     run.SetCheckpoint("S4_CP0", GameFlow.Sector4Scene, spawn);
+                 run.UseCheckpointForScene(GameFlow.Sector4Scene);
+                 spawn = run.CheckpointPosition;
+             }
++            else if (Game.Flow.HomeBaseTravel.IsReturning)
++                spawn = run.ReturnPosition;
+             var player = GreyboxPlay.EnsurePlayer(spawn);
+             player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(-62f);
+             PlaceSquads(player.transform);
+diff --git a/Assets/_Game/Scripts/Player/KatanaCombatController.cs b/Assets/_Game/Scripts/Player/KatanaCombatController.cs
+index d825883..267eb58 100644
+--- a/Assets/_Game/Scripts/Player/KatanaCombatController.cs
++++ b/Assets/_Game/Scripts/Player/KatanaCombatController.cs
+@@ -577,8 +577,8 @@ void TickLanternExchange(float dt)
+             _lanternMark.ReceiveAttack(new AttackInfo
+             {
+                 Attacker = gameObject,
+-                Damage = 5f,
+-                PostureDamage = 4f,
++                Damage = 5f * AbilityScale(),
++                PostureDamage = 4f * AbilityScale(),
+                 Telegraph = TelegraphKind.None,
+                 HitPoint = _lanternMark.Transform.position,
+                 HitDirection = transform.forward,
+@@ -592,7 +592,7 @@ void ResolveLanternExchange()
+             if (_vitals != null)
+             {
+                 float room = Mathf.Max(0f, 45f - _lanternHealed);
+-                float heal = Mathf.Min(15f, room);
++                float heal = Mathf.Min(15f * AbilityScale(), room);
+                 _vitals.Heal(heal);
+                 _lanternHealed += heal;
+             }
+@@ -667,8 +667,8 @@ void TryStartPocketAstrolabe()
+                 target.ReceiveAttack(new AttackInfo
+                 {
+                     Attacker = gameObject,
+-                    Damage = 26f,
+-                    PostureDamage = 24f,
++                    Damage = 26f * AbilityScale(),
++                    PostureDamage = 24f * AbilityScale(),
+                     Telegraph = TelegraphKind.None,
+                     HitPoint = hit.point,
+                     HitDirection = transform.forward,
+@@ -710,8 +710,8 @@ void TryStartFieldPrism()
+                 nearest.ReceiveAttack(new AttackInfo
+                 {
+                     Attacker = gameObject,
+-                    Damage = 4f,
+-                    PostureDamage = 3f,
++                    Damage = 4f * AbilityScale(),
++                    PostureDamage = 3f * AbilityScale(),
+                     Telegraph = TelegraphKind.None,
+                     HitPoint = nearest.Transform.position,
+                     HitDirection = (nearest.Transform.position - transform.position).normalized,
+@@ -736,8 +736,8 @@ void StrikeFoundryPiston()
+                 target.ReceiveAttack(new AttackInfo
+                 {
+                     Attacker = gameObject,
+-                    Damage = 30f,
+-                    PostureDamage = 40f,
++                    Damage = 30f * AbilityScale(),
++                    PostureDamage = 40f * AbilityScale(),
+                     Telegraph = TelegraphKind.RedUnparryable,
+                     HitPoint = hit.ClosestPoint(center),
+                     HitDirection = transform.forward,
+@@ -1212,6 +1212,25 @@ void HandlePerfectParry(ContactResult result, GameObject attacker, GameObject de
+             _riposteAttacker = attacker;
+         }
+ 
++        public float QuickDrawCooldown => _quickDrawCooldown;
++        public float PistonCooldown => _pistonCooldown;
++        public float LanternCooldown => _lanternCooldown;
++
++        public void RestoreCooldowns(float quickDraw, float piston, float lantern)
++        {
++            _quickDrawCooldown = Mathf.Max(0f, quickDraw);
++            _pistonCooldown = Mathf.Max(0f, piston);
++            _lanternCooldown = Mathf.Max(0f, lantern);
++        }
++
++        float AbilityScale()
++        {
++            var run = Game.Flow.RunState.Instance;
++            if (run == null)
++                return 1f;
++            return run.AbilityMultiplier(run.SignatureAbility);
++        }
++
+         public void ResetForRetry()
+         {
+             CancelCombat();
+diff --git a/Assets/_Game/Scripts/Player/PlayerVitals.cs b/Assets/_Game/Scripts/Player/PlayerVitals.cs
+index 9b295ff..4e5dc6b 100644
+--- a/Assets/_Game/Scripts/Player/PlayerVitals.cs
++++ b/Assets/_Game/Scripts/Player/PlayerVitals.cs
+@@ -65,6 +65,14 @@ public void SetInvulnerable(InvulnerabilitySource source, bool enabled)
+                 _invulnerabilityFlags &= ~(int)source;
+         }
+ 
++        public void RestoreTravelState(float hp, float posture, float focus, int curse)
++        {
++            _hp = Mathf.Clamp(hp, 0f, MaxHp);
++            _posture = Mathf.Max(0f, posture);
++            Focus = Mathf.Max(0f, focus);
++            CurseStacks = Mathf.Max(0, curse);
++        }
++
+         public void Configure(CombatTuning combatTuning)
+         {
+             tuning = combatTuning;
+diff --git a/Assets/_Game/Scripts/Player/ThirdPersonCameraRig.cs b/Assets/_Game/Scripts/Player/ThirdPersonCameraRig.cs
+index 028e7a6..af5a98e 100644
+--- a/Assets/_Game/Scripts/Player/ThirdPersonCameraRig.cs
++++ b/Assets/_Game/Scripts/Player/ThirdPersonCameraRig.cs
+@@ -73,6 +73,13 @@ public static bool CorridorAutoCamera
+         float _doubleJumpHold;
+         bool _diving;
+ 
++        public float Yaw => _yaw;
++
++        public void SetYaw(float yaw)
++        {
++            _yaw = yaw;
++        }
++
+         public void ResetForRetry()
+         {
+             _lockAim = null;
+diff --git a/Assets/_Game/Scripts/Player/ThirdPersonPlayerController.cs b/Assets/_Game/Scripts/Player/ThirdPersonPlayerController.cs
+index 3bc9eaa..e19097a 100644
+--- a/Assets/_Game/Scripts/Player/ThirdPersonPlayerController.cs
++++ b/Assets/_Game/Scripts/Player/ThirdPersonPlayerController.cs
+@@ -77,11 +77,18 @@ public void Configure(MovementTuning movementTuning, Transform cam)
+             cameraTransform = cam;
+         }
+ 
++        public Vector3 SpawnPosition => _spawnPosition;
++
+         public void SetCheckpoint(Vector3 position)
+         {
+             _spawnPosition = position;
+         }
+ 
++        public void ClearVelocity()
++        {
++            _velocity = Vector3.zero;
++        }
++
+         public void SetFallRespawnY(float y)
+         {
+             _fallRespawnY = y;
+diff --git a/Assets/_Game/Scripts/UI/CombatHud.cs b/Assets/_Game/Scripts/UI/CombatHud.cs
+index 2e3d61a..d005dba 100644
+--- a/Assets/_Game/Scripts/UI/CombatHud.cs
++++ b/Assets/_Game/Scripts/UI/CombatHud.cs
+@@ -15,6 +15,9 @@ public class CombatHud : MonoBehaviour
+         [SerializeField] ThirdPersonPlayerController motor;
+         string _levelToast;
+         float _levelToastUntil;
++        int _walletBefore = -1;
++        int _walletGain;
++        float _walletGainUntil;
+         readonly System.Collections.Generic.Queue<string> _queuedToasts = new System.Collections.Generic.Queue<string>();
+ 
+         void OnEnable()
+@@ -71,7 +74,7 @@ void Awake()
+ 
+         void OnGUI()
+         {
+-            const int width = 280;
++            const int width = 340;
+             GUI.Box(new Rect(16, 16, width, 184), "Prototype");
+ 
+             if (player != null)
+@@ -84,7 +87,20 @@ void OnGUI()
+                 DrawCursePips(28, 62, player.CurseStacks);
+                 DrawBar(28, 78, width - 24, 16, player.Posture / Mathf.Max(1f, player.MaxPosture), new Color(0.85f, 0.7f, 0.2f), $"Posture {player.Posture:0}/{player.MaxPosture:0}");
+                 var progress = Game.Flow.RunState.Ensure();
+-                GUI.Label(new Rect(28, 100, width - 24, 20), $"Lv {progress.Level}  XP {progress.Xp}  Scrap {progress.Scrap}");
++                if (_walletBefore < 0)
++                    _walletBefore = progress.ScrapWallet;
++                else if (progress.ScrapWallet > _walletBefore)
++                {
++                    _walletGain = progress.ScrapWallet - _walletBefore;
++                    _walletGainUntil = Time.unscaledTime + 1f;
++                    _walletBefore = progress.ScrapWallet;
++                }
++                else
++                    _walletBefore = progress.ScrapWallet;
++                string wallet = $"Lv {progress.Level}   XP {progress.Xp}   Scrap wallet {progress.ScrapWallet}";
++                if (_walletGain > 0 && Time.unscaledTime < _walletGainUntil)
++                    wallet += "  +" + _walletGain;
++                GUI.Label(new Rect(28, 100, width - 24, 20), wallet);
+                 if (!string.IsNullOrEmpty(_levelToast) && Time.unscaledTime < _levelToastUntil)
+                     GUI.Label(new Rect(Screen.width * 0.5f - 220, 84, 440, 28), _levelToast);
+                 if (combat != null && combat.RiposteWindowOpen)

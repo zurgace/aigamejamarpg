@@ -2411,3 +2411,38 @@ Uptime-adjusted means damage is not continuous: skilled robot uptime 0.70 and bo
 The uptime-adjusted skilled estimate is 6.05 min under the designer's 30.13 min. The continuous-DPS figure is a lower bound, not a prediction. The uptime-adjusted first clear is 7.02 min over the designer's 48.9 min.
 
 A real timed playthrough by Peter is still needed as proof. This static estimate is not that proof.
+
+## Re-review 33b
+
+*Jan 1, 2027, 4:22 PM EST. Static review only. claude-mode 3e4b81c..7d90599 (5e8f530, 795187d, 7d90599). Nothing committed or pushed; nothing run on Peter's PCs.*
+
+**Standing checks:** all 7 bosses still register and subscribe to parries, and deathblows still require broken and alive. The boss, combat and enemy code did not change. Spawn height: 81 slots, 0 failures, identical to rr33. `sim/results-rr33b-boss-claude.txt`, `sim/results-spawn-height-rr33b-claude.txt`.
+
+**Verdict: claude-mode 7d90599 is READY on static review.** No blockers.
+
+### 795187d — S2 and S3 Synthwave atlases
+
+- Existing texture and material GUIDs are unchanged. New S3 metallic-smoothness GUID `2272a0edadc6434ab66a61618b8f8ca6` is unique; no duplicate GUIDs in Assets.
+- Both materials have `_EMISSION` and `_METALLICSPECGLOSSMAP`. S3 previously used S2's metallic-smoothness map (`0fe3c6c9…`) and now uses its own. Emission on both is 1.8 → 1.2.
+- The report that there are no embedded-material remaps is incorrect: all 50 Sector 2 Foundry and all 50 Sector 3 Crown Spire FBXs remap `M_S2_KitAtlas` / `M_S3_KitAtlas` to those materials (for example `Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_exit_bridge_4x8.fbx.meta:6-11`).
+- Packed metallic-smoothness maps actually used by both materials are linear (`sRGBTexture: 0`). The unused standalone S3 `s3_kit_atlas_metallic.png` and `s3_kit_atlas_roughness.png` are still sRGB (`:10`); this predates the commit and no material references them. Non-blocking.
+- All atlases are 1024×512, Default type, max 2048, compressed. S2 went from 36,108 to 29,553 bytes; S3 from 20,021 to 24,780 bytes. Total 56,129 → 54,333 bytes (−1,796). Disclosure entries for S2, S3 and home-base step 1 are dated 2027-01-01.
+
+### 7d90599 — home-base step 1
+
+- Wallet: `RunState.AddXp` credits `ScrapWallet` and `ScrapEarned` only for positive amounts, before the level-cap return (`Flow/RunState.cs:390-405`). XP and level thresholds are unchanged. rr32 totals remain 842 picked Miyako / 937 with optional caches, and 1,129 with S4 / 1,254 with all caches.
+- Retry and Restart Checkpoint keep wallet, spent wallet, owned abilities and ability levels. BeginRun and ClearRun reset them (`:169`, `:206`, `:540`). Debug squad-clear hint still shows legacy Scrap (`Enemies/SquadDirector.cs:189`); minor.
+- No double credit: robot and boss scrap use `_creditedSlots`, caches use `_collectedCaches`, and cleared squads are not respawned. Those sets clear only on BeginRun or ClearRun (`Flow/RunState.cs:183`, `:220`).
+- Saves: wallet persists in memory across scenes in the DontDestroyOnLoad RunState. There is still no disk save of a run, as the brief allows. Serializable capture/restore exists and sets values directly without AddXp (`:553-595`). The snapshot omits the return anchor and rewarded-ID sets, so it is not yet a complete save.
+- Printer: the four retired upgrades are gone from the UI and their stat effects are removed. Stub fields remain at 0. No dangling references; both compatibility builds compile. The printer now equips stolen abilities for free, refines them, and links to the base. It does not heal and does not replenish charges.
+- rr17–rr20 economy: the free refinement charge per defeated boss remains, now applied to stolen abilities (+20% at level 2, +40% at level 3). Nothing spends `ScrapWallet` yet. The old universal +30% attack, +30% posture, +60 HP and extra air dash are gone; everyone has 1 air dash. The home lift opens from `home_starter`. Refining one of the five fallback abilities consumes a charge but does not increase Quick Draw damage (`Player/KatanaCombatController.cs:766-767`).
+- Travel: five linked printers, matching the brief. Loads through `GameFlow.Load`; all scenes are enabled in Build Settings. Saves and restores position, rotation, camera yaw, checkpoint, respawn point, vitals and cooldowns. RunState persists. Defeated Conductor is not recreated on claude-mode, including after Restart Checkpoint (`Greybox/Sector3ArenaBootstrap.cs:34-35`); Sector 2 and Sector 4 already skip or restore defeated bosses.
+- Mid-fight: blocked during gear-tear, death or pause, or if a live boss is within 28 m (`Flow/HomeBaseTravel.cs:300-315`). There is no check for active squads. The linked printers are generally after the squad gates, but a player who reaches one with a squad still active could leave the fight.
+- Soft-lock: low risk in normal play. Missing scenes are rejected before loading; pause is disabled during transitions; the base lift is disabled during a visit; returning restores control. Non-blocking deviations: the timeout fallback can retry every 10 s indefinitely if every load fails (`HomeBaseTravel.cs:236-252`); if a base visit lost its anchor, the printer would not show Return, though normal returns clear the anchor only after placement; the full-screen fade does not consume clicks explicitly.
+- Tests: 6 wallet EditMode tests. Runtime and Editor compatibility builds, including `Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs`, succeeded with 0 errors. Tests were not executed in Unity. Their assertions match the code, but they do not cover CreditScrap duplicate guards, cache and squad awards, Retry, BeginRun, or restoring over different values. The snapshot test restores the same snapshot over unchanged state.
+
+### Signature abilities and Quick Draw
+
+Not a regression. FoldstepDraw, SecondStep, CommandSweep, CatchlineDraw and WheelstepRhythm were never dedicated moves. At 45006d2 (`Player/KatanaCombatController.cs:500`), 4816ddd, 686cd99 and ab4bf66 (`:515`), and 7d90599 (`:544`), `TryStartSignature` handles only the implemented abilities and ends in `TryStartQuickDraw()`. There is no commit that replaced real implementations with a fallback. CatchlineDraw and WheelstepRhythm were added in 45da707, when the ability input called `TryStartQuickDraw()` directly (`KatanaCombatController.cs:128`); FoldstepDraw, SecondStep and CommandSweep were added in eb4072c. The dispatcher itself was added in 9a3813f with a Quick Draw default. Across 292 commits, these five names appear only where they are granted and in the new wallet test.
+
+`unity-rereview33b-claude.diff`, `unity-rereview33b-synthwave.diff`, `unity-rereview33b-homebase.diff`, `sim/results-rr33b-assets-claude.txt`, `sim/results-rr33b-signatures.txt`, `sim/results-rr33b-signature-history.txt`, `rr33b-compile/summary.txt`.

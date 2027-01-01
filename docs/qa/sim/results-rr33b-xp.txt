@@ -1,0 +1,40 @@
+LevelXp [0, 0, 60, 135, 210, 290, 440, 550, 720, 780, 840]
+S4=False optional=False: XP 842, level 10
+S4=False optional=True: XP 937, level 10
+S4=True optional=False: XP 1129, level 10
+S4=True optional=True: XP 1254, level 10
+old S4_S1 bonus fallback: XP 1139, level 10
+--- pacing Miyako picked
+  home: 30 level 1
+  S1 S1: 64 level 2 -> level 2
+  S1 S2: 100 level 2
+  S1 S3: 138 level 3 -> level 3
+  S1 boss: 218 level 4 -> level 4
+  S2 S1: 277 level 4
+  S2 S2: 345 level 5 -> level 5
+  S2 boss: 445 level 6 -> level 6
+  S3 S1: 490 level 6
+  S3 S2: 554 level 7 -> level 7
+  S3 S3: 607 level 7
+  S3 boss: 727 level 8 -> level 8
+  Final S1: 781 level 9 -> level 9
+  Final S2: 842 level 10 -> level 10
+--- pacing with S4
+  home: 30 level 1
+  S1 S1: 64 level 2 -> level 2
+  S1 S2: 100 level 2
+  S1 S3: 138 level 3 -> level 3
+  S1 boss: 218 level 4 -> level 4
+  S2 S1: 277 level 4
+  S2 S2: 345 level 5 -> level 5
+  S2 boss: 445 level 6 -> level 6
+  S3 S1: 490 level 6
+  S3 S2: 554 level 7 -> level 7
+  S3 S3: 607 level 7
+  S3 boss: 727 level 8 -> level 8
+  S4 S1: 779 level 8
+  S4 S2: 828 level 9 -> level 9
+  S4 S3: 894 level 10 -> level 10
+  Miyako: 1014 level 10
+  Final S1: 1068 level 10
+  Final S2: 1129 level 10

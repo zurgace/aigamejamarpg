@@ -1,0 +1,2 @@
+GameCheckCompat exit 0
+EditorCheckCompat exit 0

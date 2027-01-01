@@ -1,0 +1,3147 @@
+diff --git a/AI_DISCLOSURE.md b/AI_DISCLOSURE.md
+index 84212c9..73ccd5d 100644
+--- a/AI_DISCLOSURE.md
++++ b/AI_DISCLOSURE.md
+@@ -4065,3 +4065,24 @@ Revision 2027-01-01: removed robot_plasma_reflect_01 (all default plasma reflect
+ - **Tools used**: Python/Pillow procedural atlas script (`make_sector_atlases.py`) and Blender 5.3.1 headless Cycles preview script (`render_s1_previews.py`) written with an AI assistant (Grok Bot).
+ - **Generative image / 3D models used**: None.
+ - **License / ownership**: Original procedural retrofit of Sector 1 Skybridge v2 kit for Asmongold AI Game Jam 2027.
++
++## AI_DISCLOSURE Entry — Sector 2 Foundry Synthwave Retrofit (2027-01-01)
++
++- **Assets**: Recoloured `s2_kit_atlas_{albedo,emission,metallic,metallic_smoothness,roughness}.png`, updated `M_S2_KitAtlas.mat`, `s2_lighting_synthwave.json`, and before/after previews.
++- **Tools used**: Python/Pillow procedural atlas script (`make_sector_atlases.py`) and Blender 5.3.1 headless Cycles preview script (`render_s2_previews.py`) written with an AI assistant (Grok Bot).
++- **Generative image / 3D models used**: None.
++- **License / ownership**: Original procedural retrofit of Sector 2 Foundry kit for Asmongold AI Game Jam 2027.
++
++## AI_DISCLOSURE Entry — Sector 3 Crown Spire Synthwave Retrofit (2027-01-01)
++
++- **Assets**: Recoloured `s3_kit_atlas_{albedo,emission,metallic,roughness}.png`, new dedicated `s3_kit_atlas_metallic_smoothness.png`, updated `M_S3_KitAtlas.mat`, `s3_lighting_synthwave.json`, and before/after previews.
++- **Tools used**: Python/Pillow procedural atlas script (`make_sector_atlases.py`) and Blender 5.3.1 headless Cycles preview script (`render_s3_previews.py`) written with an AI assistant (Grok Bot).
++- **Generative image / 3D models used**: None.
++- **License / ownership**: Original procedural retrofit of Sector 3 Crown Spire kit for Asmongold AI Game Jam 2027.
++
++## AI_DISCLOSURE Entry — Home-base step 1 (2027-01-01)
++
++- **Assets**: Gameplay code for the scrap wallet, retired printer upgrades, stolen-ability refine/equip, and the optional home-base travel link.
++- **Tools used**: Grok Bot (Cursor) wrote and edited the C# scripts from `docs/design/home-base-unity-brief-step1.md`.
++- **Generative image / 3D models used**: None.
++- **License / ownership**: Original implementation for Asmongold AI Game Jam 2027.
+diff --git a/Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs b/Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs
+new file mode 100644
+index 0000000..9bbbc10
+--- /dev/null
++++ b/Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs
+@@ -0,0 +1,114 @@
++using Game.Flow;
++using NUnit.Framework;
++using UnityEngine;
++
++namespace Game.Tests
++{
++    public class HomeBaseWalletTests
++    {
++        GameObject _host;
++        RunState _run;
++
++        [SetUp]
++        public void SetUp()
++        {
++            _host = new GameObject("HomeBaseWalletTest");
++            _run = _host.AddComponent<RunState>();
++            _run.ClearRun();
++        }
++
++        [TearDown]
++        public void TearDown()
++        {
++            if (_host != null)
++                Object.DestroyImmediate(_host);
++        }
++
++        [Test]
++        public void FreshRunStartsWithEmptyWallet()
++        {
++            Assert.AreEqual(0, _run.ScrapWallet);
++            Assert.AreEqual(0, _run.Xp);
++        }
++
++        [Test]
++        public void AddXpCreditsWalletBeforeLevelCap()
++        {
++            _run.AddXp(30);
++            Assert.AreEqual(30, _run.Xp);
++            Assert.AreEqual(30, _run.ScrapWallet);
++            _run.AddXp(8);
++            _run.AddXp(7);
++            _run.AddXp(0);
++            Assert.AreEqual(45, _run.Xp);
++            Assert.AreEqual(45, _run.ScrapWallet);
++
++            _run.AddXp(2000);
++            int walletAtCap = _run.ScrapWallet;
++            int xpAtCap = _run.Xp;
++            Assert.AreEqual(10, _run.Level);
++            _run.AddXp(12);
++            Assert.AreEqual(xpAtCap + 12, _run.Xp);
++            Assert.AreEqual(walletAtCap + 12, _run.ScrapWallet);
++        }
++
++        [Test]
++        public void SpendLeavesXpAndRejectsInvalidCosts()
++        {
++            _run.AddXp(218);
++            Assert.IsTrue(_run.TrySpendWallet(100));
++            Assert.AreEqual(118, _run.ScrapWallet);
++            Assert.AreEqual(218, _run.Xp);
++            Assert.IsFalse(_run.TrySpendWallet(200));
++            Assert.IsFalse(_run.TrySpendWallet(-4));
++            Assert.AreEqual(118, _run.ScrapWallet);
++            Assert.AreEqual(218, _run.Xp);
++        }
++
++        [Test]
++        public void RefineSpendsChargeOnlyAndCapsAtThree()
++        {
++            _run.GrantSignature("CommandSweep");
++            _run.GrantRefinementCharge("sector1_boss");
++            int wallet = _run.ScrapWallet;
++            int xp = _run.Xp;
++            Assert.IsTrue(_run.TryRefineAbility("CommandSweep"));
++            Assert.AreEqual(2, _run.AbilityLevel("CommandSweep"));
++            Assert.AreEqual(0, _run.RefinementCharges);
++            Assert.AreEqual(wallet, _run.ScrapWallet);
++            Assert.AreEqual(xp, _run.Xp);
++            Assert.AreEqual(1.2f, _run.AbilityMultiplier("CommandSweep"));
++
++            _run.GrantRefinementCharge("sector2_boss");
++            Assert.IsTrue(_run.TryRefineAbility("CommandSweep"));
++            Assert.AreEqual(3, _run.AbilityLevel("CommandSweep"));
++            Assert.AreEqual(1.4f, _run.AbilityMultiplier("CommandSweep"));
++            _run.GrantRefinementCharge("sector3_boss");
++            Assert.IsFalse(_run.TryRefineAbility("CommandSweep"));
++            Assert.AreEqual(1, _run.RefinementCharges);
++            Assert.AreEqual(3, _run.AbilityLevel("CommandSweep"));
++        }
++
++        [Test]
++        public void SnapshotRestoreDoesNotDoubleWallet()
++        {
++            _run.AddXp(80);
++            _run.GrantSignature("FoundryPiston");
++            var snap = _run.CaptureHomeBaseState();
++            _run.RestoreHomeBaseState(snap);
++            Assert.AreEqual(80, _run.ScrapWallet);
++            Assert.AreEqual(80, _run.Xp);
++            Assert.AreEqual(1, _run.OwnedAbilityCount);
++            Assert.AreEqual("FoundryPiston", _run.OwnedAbilityAt(0));
++        }
++
++        [Test]
++        public void ClearRunResetsWallet()
++        {
++            _run.AddXp(40);
++            _run.ClearRun();
++            Assert.AreEqual(0, _run.ScrapWallet);
++            Assert.AreEqual(0, _run.Xp);
++        }
++    }
++}
+diff --git a/Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs.meta b/Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs.meta
+new file mode 100644
+index 0000000..d893376
+--- /dev/null
++++ b/Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs.meta
+@@ -0,0 +1,11 @@
++fileFormatVersion: 2
++guid: c4e8a1b7029d4f6a8b1c3d5e7f902143
++MonoImporter:
++  externalObjects: {}
++  serializedVersion: 2
++  defaultReferences: []
++  executionOrder: 0
++  icon: {instanceID: 0}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Environment/Sector2/Foundry/M_S2_KitAtlas.mat b/Assets/_Game/Environment/Sector2/Foundry/M_S2_KitAtlas.mat
+index ead1ed8..4f8d032 100644
+--- a/Assets/_Game/Environment/Sector2/Foundry/M_S2_KitAtlas.mat
++++ b/Assets/_Game/Environment/Sector2/Foundry/M_S2_KitAtlas.mat
+@@ -57,7 +57,7 @@ Material:
+     m_Colors:
+     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+     - _Color: {r: 1, g: 1, b: 1, a: 1}
+-    - _EmissionColor: {r: 1.8, g: 1.8, b: 1.8, a: 1}
++    - _EmissionColor: {r: 1.2, g: 1.2, b: 1.2, a: 1}
+     - _SpecColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
+   m_BuildTextureStacks: []
+   m_AllowLocking: 1
+diff --git a/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_albedo.png b/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_albedo.png
+index 4dd5d7b..a9ef6aa 100644
+--- a/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_albedo.png
++++ b/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_albedo.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:9721847375e1f3fdca3061b84aebd1c6463e386870f80cbb22e43431a5cac74a
+-size 18192
++oid sha256:ff4336de6a3d94d258df96880c0b763c54251e5e3e27096cf9ad6a4ddeb9d7e1
++size 14474
+diff --git a/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_emission.png b/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_emission.png
+index 5190aa5..37dfce1 100644
+--- a/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_emission.png
++++ b/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_emission.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:461d1943dc53e2cf835ec2a57157879985eb2678ec8ce818fe9ff55f8b368755
+-size 4278
++oid sha256:fbad4a065f4f96c40d0372ea65f8f7a8d79fc4665002f0c5867e43f51d93d818
++size 4803
+diff --git a/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_metallic.png b/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_metallic.png
+index c43c969..037e976 100644
+--- a/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_metallic.png
++++ b/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_metallic.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:346922921d0fcddd127641a952b36ccf224bfe30176fda90867e294040b374fd
+-size 1260
++oid sha256:3a67f85a763b6f957cb1e0f12421eabfb08192a92d2e52cda87168a617535031
++size 1284
+diff --git a/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_metallic_smoothness.png b/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_metallic_smoothness.png
+index 35d6bac..c17ea2e 100644
+--- a/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_metallic_smoothness.png
++++ b/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_metallic_smoothness.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:6dff2f305ba18d697ab8db564e3d698fa4f844f956e8b80580d55709ea51528a
+-size 8395
++oid sha256:12b00cbf3e4817147128c4a0cdfc0f5f5f94c9eb37545beff510876323e79e62
++size 5811
+diff --git a/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_roughness.png b/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_roughness.png
+index 10a46b4..5853b21 100644
+--- a/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_roughness.png
++++ b/Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_roughness.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:046023d242778bb59e8ea94270f7a9ae93315475384aa6f0727db0c8fdbf23b7
+-size 3983
++oid sha256:169be5864bd4f2b1e4221efca56892f09af8b3cd1961dd9b9b1b93a78fb90b64
++size 3181
+diff --git a/Assets/_Game/Environment/Sector3/CrownSpire/M_S3_KitAtlas.mat b/Assets/_Game/Environment/Sector3/CrownSpire/M_S3_KitAtlas.mat
+index 89db0e9..4a3f07a 100644
+--- a/Assets/_Game/Environment/Sector3/CrownSpire/M_S3_KitAtlas.mat
++++ b/Assets/_Game/Environment/Sector3/CrownSpire/M_S3_KitAtlas.mat
+@@ -40,7 +40,7 @@ Material:
+         m_Scale: {x: 1, y: 1}
+         m_Offset: {x: 0, y: 0}
+     - _MetallicGlossMap:
+-        m_Texture: {fileID: 2800000, guid: 0fe3c6c9aa174571980ff3544e5a5157, type: 3}
++        m_Texture: {fileID: 2800000, guid: 2272a0edadc6434ab66a61618b8f8ca6, type: 3}
+         m_Scale: {x: 1, y: 1}
+         m_Offset: {x: 0, y: 0}
+     - _MainTex:
+@@ -57,7 +57,7 @@ Material:
+     m_Colors:
+     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+     - _Color: {r: 1, g: 1, b: 1, a: 1}
+-    - _EmissionColor: {r: 1.8, g: 1.8, b: 1.8, a: 1}
++    - _EmissionColor: {r: 1.2, g: 1.2, b: 1.2, a: 1}
+     - _SpecColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
+   m_BuildTextureStacks: []
+   m_AllowLocking: 1
+diff --git a/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_albedo.png b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_albedo.png
+index c21806f..ec68fe1 100644
+--- a/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_albedo.png
++++ b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_albedo.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:165ecc2ab282fef10af645f28864eef0d1b1b1b01c8c3034bb3c9e91ab584704
+-size 15113
++oid sha256:d1f97d1e745497aa10a2056293492a1988c37ce7d792ad1bdf83b59e7d4b32a8
++size 12026
+diff --git a/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_emission.png b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_emission.png
+index 8d22851..be40f88 100644
+--- a/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_emission.png
++++ b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_emission.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:63184d8d61104bf9421118deae75de05a13ae72182d5e30801089e48ba7f234c
+-size 2158
++oid sha256:954810a4a7b29de97317364369cddf192a0abe9e0ff8a414d816158872003495
++size 2313
+diff --git a/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic.png b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic.png
+index 97b5c8a..475d1e7 100644
+--- a/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic.png
++++ b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:bbc9ee0005052468de894344dd0c43cb23903d45004184c2466828c0d59ec8ad
+-size 1255
++oid sha256:01a68357231e39e9b3d322826ed1ce80e42fa55a8ba30c6f70051490d1bda135
++size 1285
+diff --git a/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic_smoothness.png b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic_smoothness.png
+new file mode 100644
+index 0000000..80e831d
+--- /dev/null
++++ b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic_smoothness.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:b469f7b49b7cafc9b826074a3ac35aa6c7890cb00e8dd61bcc22ac078f4c261f
++size 5961
+diff --git a/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic_smoothness.png.meta b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic_smoothness.png.meta
+new file mode 100644
+index 0000000..ed7b4f7
+--- /dev/null
++++ b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic_smoothness.png.meta
+@@ -0,0 +1,101 @@
++fileFormatVersion: 2
++guid: 2272a0edadc6434ab66a61618b8f8ca6
++TextureImporter:
++  internalIDToNameTable: []
++  externalObjects: {}
++  serializedVersion: 13
++  mipmaps:
++    mipMapMode: 0
++    enableMipMap: 1
++    sRGBTexture: 0
++    linearTexture: 0
++    fadeOut: 0
++    borderMipMap: 0
++    mipMapsPreserveCoverage: 0
++    alphaTestReferenceValue: 0.5
++    mipMapFadeDistanceStart: 1
++    mipMapFadeDistanceEnd: 3
++  bumpmap:
++    convertToNormalMap: 0
++    externalNormalMap: 0
++    heightScale: 0.25
++    normalMapFilter: 0
++    flipGreenChannel: 0
++  isReadable: 0
++  streamingMipmaps: 0
++  streamingMipmapsPriority: 0
++  vTOnly: 0
++  ignoreMipmapLimit: 0
++  grayScaleToAlpha: 0
++  generateCubemap: 6
++  cubemapConvolution: 0
++  seamlessCubemap: 0
++  textureFormat: 1
++  maxTextureSize: 2048
++  textureSettings:
++    serializedVersion: 2
++    filterMode: 1
++    aniso: 1
++    mipBias: 0
++    wrapU: 0
++    wrapV: 0
++    wrapW: 0
++  nPOTScale: 1
++  lightmap: 0
++  compressionQuality: 50
++  spriteMode: 0
++  spriteExtrude: 1
++  spriteMeshType: 1
++  alignment: 0
++  spritePivot: {x: 0.5, y: 0.5}
++  spritePixelsToUnits: 100
++  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
++  spriteGenerateFallbackPhysicsShape: 1
++  alphaUsage: 1
++  alphaIsTransparency: 0
++  spriteTessellationDetail: -1
++  textureType: 0
++  textureShape: 1
++  singleChannelComponent: 0
++  flipbookRows: 1
++  flipbookColumns: 1
++  maxTextureSizeSet: 0
++  compressionQualitySet: 0
++  textureFormatSet: 0
++  ignorePngGamma: 0
++  applyGammaDecoding: 0
++  swizzle: 50462976
++  cookieLightType: 0
++  platformSettings:
++  - serializedVersion: 3
++    buildTarget: DefaultTexturePlatform
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 1
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  spriteSheet:
++    serializedVersion: 2
++    sprites: []
++    outline: []
++    physicsShape: []
++    bones: []
++    spriteID: 
++    internalID: 0
++    vertices: []
++    indices: 
++    edges: []
++    weights: []
++    secondaryTextures: []
++    nameFileIdTable: {}
++  mipmapLimitGroupName: 
++  pSDRemoveMatte: 0
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_roughness.png b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_roughness.png
+index 488fbe0..c696a45 100644
+--- a/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_roughness.png
++++ b/Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_roughness.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:ed90840a20dfa506133f821fcdc10ca4ff4d8f6b6a4c542d658c2783e6460182
+-size 1495
++oid sha256:d8d23bbfd46c4c7eb2a144a4d3a6203b1a0e419c80036140f58bcaa3aa3bbeb7
++size 3195
+diff --git a/Assets/_Game/Scripts/Flow/FlowBootstrap.cs b/Assets/_Game/Scripts/Flow/FlowBootstrap.cs
+index a467961..d81e015 100644
+--- a/Assets/_Game/Scripts/Flow/FlowBootstrap.cs
++++ b/Assets/_Game/Scripts/Flow/FlowBootstrap.cs
+@@ -46,6 +46,7 @@ void Build(Scene scene)
+         {
+             RunState.Ensure();
+             PauseMenu.Ensure();
++            HomeBaseTravel.Ensure();
+             Game.Audio.PrototypeAudio.Ensure();
+             Game.Audio.FlowAudio.Ensure();
+ 
+diff --git a/Assets/_Game/Scripts/Flow/GearTearSequence.cs b/Assets/_Game/Scripts/Flow/GearTearSequence.cs
+index 199a347..f58d35f 100644
+--- a/Assets/_Game/Scripts/Flow/GearTearSequence.cs
++++ b/Assets/_Game/Scripts/Flow/GearTearSequence.cs
+@@ -158,6 +158,7 @@ void Acquire(bool playIntake)
+                 CombatEvents.RaiseAbilityAcquired("LanternExchange", girlId, 4);
+                 run.GrantSignature("LanternExchange");
+             }
++            run.MarkSectorDefeated(_sectorId);
+             if (run.CreditScrap(_scrapSlot, _scrap) && playIntake)
+             {
+                 Vector3 source = _boss != null ? _boss.position : Vector3.zero;
+diff --git a/Assets/_Game/Scripts/Flow/HomeBaseTravel.cs b/Assets/_Game/Scripts/Flow/HomeBaseTravel.cs
+new file mode 100644
+index 0000000..1f88d8d
+--- /dev/null
++++ b/Assets/_Game/Scripts/Flow/HomeBaseTravel.cs
+@@ -0,0 +1,346 @@
++using Game.Player;
++using UnityEngine;
++using UnityEngine.SceneManagement;
++
++namespace Game.Flow
++{
++    /// <summary>
++    /// Optional printer link to the home base and a one-button return to the route.
++    /// </summary>
++    public class HomeBaseTravel : MonoBehaviour
++    {
++        enum Phase { Idle, FadingOut, Loading, FadingIn }
++
++        public static bool IsReturning { get; private set; }
++        public static bool IsBusy => InstanceBusy();
++        public static bool EatInteract
++        {
++            get
++            {
++                var travel = FindAnyObjectByType<HomeBaseTravel>();
++                return travel != null && travel._eatInteract;
++            }
++        }
++
++        static bool InstanceBusy()
++        {
++            var travel = FindAnyObjectByType<HomeBaseTravel>();
++            return travel != null && travel._phase != Phase.Idle;
++        }
++
++        static readonly string[] Linked =
++        {
++            "sector2_preboss",
++            "sector2_postboss",
++            "sector3_postboss",
++            "sector4_postboss",
++            "final_approach"
++        };
++
++        Phase _phase = Phase.Idle;
++        float _fade;
++        float _loadStarted;
++        string _destination;
++        bool _goingHome;
++        string _message;
++        float _messageUntil;
++        bool _eatInteract;
++
++        public static HomeBaseTravel Ensure()
++        {
++            var existing = FindAnyObjectByType<HomeBaseTravel>();
++            if (existing != null)
++                return existing;
++            var go = new GameObject("HomeBaseTravel");
++            DontDestroyOnLoad(go);
++            return go.AddComponent<HomeBaseTravel>();
++        }
++
++        public static bool IsLinked(string printerId)
++        {
++            var run = RunState.Instance;
++            if (run == null || !run.InRun || string.IsNullOrEmpty(printerId))
++                return false;
++            bool listed = false;
++            for (int i = 0; i < Linked.Length; i++)
++            {
++                if (Linked[i] == printerId)
++                    listed = true;
++            }
++            if (!listed)
++                return false;
++            if (printerId == "sector2_preboss")
++                return run.SectorDefeated("sector1");
++            if (printerId == "sector2_postboss")
++                return run.SectorDefeated("sector2");
++            if (printerId == "sector4_postboss")
++                return run.Sector4Enabled && run.SectorDefeated("sector4");
++            if (printerId == "sector3_postboss")
++                return run.SectorDefeated("sector3");
++            return true;
++        }
++
++        public void GoToBase(PrinterStation station)
++        {
++            if (_phase != Phase.Idle || station == null)
++                return;
++            var run = RunState.Ensure();
++            var motor = FindAnyObjectByType<ThirdPersonPlayerController>();
++            var vitals = motor != null ? motor.GetComponent<PlayerVitals>() : null;
++            if (!run.InRun || motor == null || vitals == null || !vitals.IsAlive)
++                return;
++            if (GearTearSequence.IsPlaying || DeathScreen.IsOpen || PauseMenu.IsPaused || BossFightNearby(motor.transform))
++                return;
++            if (!Application.CanStreamedLevelBeLoaded(GameFlow.HomeBaseScene))
++            {
++                Show("Home base scene is missing.");
++                return;
++            }
++
++            PrinterStation.FinishOrClearPending();
++            station.Close();
++            var combat = motor.GetComponent<KatanaCombatController>();
++            Vector3 pos = motor.transform.position;
++            if (!motor.IsGrounded && station.standingSpot != null)
++                pos = station.standingSpot.position;
++            run.SaveReturnAnchor(
++                SceneManager.GetActiveScene().name,
++                station.printerId,
++                pos,
++                motor.transform.rotation,
++                FindAnyObjectByType<ThirdPersonCameraRig>() != null ? FindAnyObjectByType<ThirdPersonCameraRig>().Yaw : motor.transform.eulerAngles.y,
++                run.CheckpointId,
++                run.CheckpointScene,
++                run.CheckpointPosition,
++                motor.SpawnPosition,
++                vitals.Hp,
++                vitals.Posture,
++                vitals.Focus,
++                vitals.CurseStacks,
++                combat != null ? combat.QuickDrawCooldown : 0f,
++                combat != null ? combat.PistonCooldown : 0f,
++                combat != null ? combat.LanternCooldown : 0f);
++            BeginLoad(GameFlow.HomeBaseScene, true);
++        }
++
++        public void ReturnToRoute()
++        {
++            if (_phase != Phase.Idle)
++                return;
++            var run = RunState.Ensure();
++            string scene = run.HasReturnAnchor ? run.ReturnScene : run.CheckpointScene;
++            if (string.IsNullOrEmpty(scene) || !Application.CanStreamedLevelBeLoaded(scene))
++            {
++                Show("Return scene is missing.");
++                return;
++            }
++            if (run.HasReturnAnchor)
++                run.RestoreCheckpoint(run.ReturnCheckpointId, run.ReturnCheckpointScene, run.ReturnCheckpointPosition);
++            PrinterStation.FinishOrClearPending();
++            var station = FindAnyObjectByType<PrinterStation>();
++            station?.Close();
++            BeginLoad(scene, false);
++        }
++
++        void BeginLoad(string scene, bool goingHome)
++        {
++            _goingHome = goingHome;
++            _destination = scene;
++            _phase = Phase.FadingOut;
++            _fade = 0f;
++            IsReturning = !goingHome;
++            SetGameplay(false);
++        }
++
++        void Update()
++        {
++            if (_eatInteract && !InteractHeld())
++                _eatInteract = false;
++            if (_phase == Phase.Idle)
++            {
++                TickReturnPad();
++                return;
++            }
++
++            float dt = Time.unscaledDeltaTime;
++            if (_phase == Phase.FadingOut)
++            {
++                _fade += dt / 0.35f;
++                if (_fade < 1f)
++                    return;
++                _phase = Phase.Loading;
++                _loadStarted = Time.unscaledTime;
++                GameFlow.Load(_destination);
++                return;
++            }
++
++            if (_phase == Phase.Loading)
++            {
++                if (SceneManager.GetActiveScene().name != _destination)
++                {
++                    if (Time.unscaledTime - _loadStarted > 10f)
++                        FailLoad();
++                    return;
++                }
++                var motor = FindAnyObjectByType<ThirdPersonPlayerController>();
++                if (motor == null)
++                {
++                    if (Time.unscaledTime - _loadStarted > 10f)
++                        FailLoad();
++                    return;
++                }
++                PlaceArrival(motor);
++                _phase = Phase.FadingIn;
++                _fade = 1f;
++                return;
++            }
++
++            if (_phase == Phase.FadingIn)
++            {
++                _fade -= dt / 0.35f;
++                if (_fade > 0f)
++                    return;
++                _phase = Phase.Idle;
++                IsReturning = false;
++                RestoreControl();
++            }
++        }
++
++        void PlaceArrival(ThirdPersonPlayerController motor)
++        {
++            var run = RunState.Ensure();
++            var vitals = motor.GetComponent<PlayerVitals>();
++            var combat = motor.GetComponent<KatanaCombatController>();
++            Vector3 pos = _goingHome ? new Vector3(0f, 0.9f, 4f) : run.ReturnPosition;
++            var controller = motor.GetComponent<CharacterController>();
++            if (controller != null)
++                controller.enabled = false;
++            motor.transform.SetPositionAndRotation(pos, _goingHome ? Quaternion.identity : run.ReturnRotation);
++            if (controller != null)
++                controller.enabled = true;
++            motor.ClearVelocity();
++            if (!_goingHome)
++            {
++                run.RestoreCheckpoint(run.ReturnCheckpointId, run.ReturnCheckpointScene, run.ReturnCheckpointPosition);
++                motor.SetCheckpoint(run.ReturnSpawnPosition);
++            }
++            if (vitals != null && run.HasReturnAnchor)
++                vitals.RestoreTravelState(run.ReturnHp, run.ReturnPosture, run.ReturnFocus, run.ReturnCurse);
++            combat?.RestoreCooldowns(run.ReturnQuickDrawCooldown, run.ReturnPistonCooldown, run.ReturnLanternCooldown);
++            var rig = FindAnyObjectByType<ThirdPersonCameraRig>();
++            rig?.ResetForRetry();
++            if (!_goingHome && rig != null)
++                rig.SetYaw(run.ReturnCameraYaw);
++            if (!_goingHome)
++                run.ClearReturnAnchor();
++            _eatInteract = true;
++        }
++
++        void FailLoad()
++        {
++            var run = RunState.Ensure();
++            string fallback = _goingHome && run.HasReturnAnchor ? run.ReturnScene : (run.HasReturnAnchor ? run.ReturnCheckpointScene : run.CheckpointScene);
++            if (!string.IsNullOrEmpty(fallback) && Application.CanStreamedLevelBeLoaded(fallback))
++            {
++                _destination = fallback;
++                _goingHome = false;
++                IsReturning = true;
++                _loadStarted = Time.unscaledTime;
++                GameFlow.Load(fallback);
++                _phase = Phase.Loading;
++                return;
++            }
++            _phase = Phase.Idle;
++            IsReturning = false;
++            RestoreControl();
++            Show("Travel failed.");
++        }
++
++        void TickReturnPad()
++        {
++            var run = RunState.Instance;
++            if (run == null || !run.HasReturnAnchor)
++                return;
++            if (SceneManager.GetActiveScene().name != GameFlow.HomeBaseScene)
++                return;
++            var motor = FindAnyObjectByType<ThirdPersonPlayerController>();
++            if (motor == null)
++                return;
++            bool nearPad = Vector3.Distance(motor.transform.position, new Vector3(4f, 0f, 13f)) <= 2f;
++            bool nearArrival = Vector3.Distance(motor.transform.position, new Vector3(0f, 0.9f, 4f)) <= 2f;
++            if ((nearPad || nearArrival) && !_eatInteract && ReturnPressed())
++                ReturnToRoute();
++        }
++
++        static bool InteractHeld()
++        {
++            bool key = UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.eKey.isPressed;
++            bool pad = UnityEngine.InputSystem.Gamepad.current != null && UnityEngine.InputSystem.Gamepad.current.rightShoulder.isPressed;
++            return key || pad;
++        }
++
++        static bool BossFightNearby(Transform player)
++        {
++            if (player == null)
++                return false;
++            foreach (var boss in FindObjectsByType<MonoBehaviour>())
++            {
++                if (boss == null)
++                    continue;
++                string type = boss.GetType().Name;
++                if (type.IndexOf("BossController", System.StringComparison.Ordinal) < 0)
++                    continue;
++                var alive = boss.GetType().GetProperty("IsAlive");
++                if (alive == null || !(bool)alive.GetValue(boss))
++                    continue;
++                if (Vector3.Distance(player.position, boss.transform.position) < 28f)
++                    return true;
++            }
++            return false;
++        }
++
++        static bool ReturnPressed()
++        {
++            bool key = UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.eKey.wasPressedThisFrame;
++            bool pad = UnityEngine.InputSystem.Gamepad.current != null && UnityEngine.InputSystem.Gamepad.current.rightShoulder.wasPressedThisFrame;
++            return key || pad;
++        }
++
++        void OnGUI()
++        {
++            if (_phase != Phase.Idle || _fade > 0f)
++            {
++                var old = GUI.color;
++                GUI.color = new Color(0f, 0f, 0f, Mathf.Clamp01(_phase == Phase.FadingIn ? _fade : Mathf.Max(_fade, _phase == Phase.Idle ? 0f : 1f)));
++                GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
++                GUI.color = old;
++            }
++            if (!string.IsNullOrEmpty(_message) && Time.unscaledTime < _messageUntil)
++                GUI.Label(new Rect(Screen.width * 0.5f - 160f, 40f, 320f, 24f), _message);
++            var run = RunState.Instance;
++            if (run != null && run.HasReturnAnchor && SceneManager.GetActiveScene().name == GameFlow.HomeBaseScene && _phase == Phase.Idle)
++                GUI.Label(new Rect(Screen.width * 0.5f - 180f, Screen.height * 0.7f, 360f, 24f), "E / RB  —  Return to route");
++        }
++
++        void Show(string text)
++        {
++            _message = text;
++            _messageUntil = Time.unscaledTime + 2f;
++        }
++
++        static void SetGameplay(bool enabled)
++        {
++            foreach (var reader in FindObjectsByType<Game.Input.GameInputReader>())
++                reader.SetGameplayEnabled(enabled);
++        }
++
++        static void RestoreControl()
++        {
++            Time.timeScale = 1f;
++            PrinterStation.ResetStatics();
++            SetGameplay(true);
++            Cursor.lockState = CursorLockMode.Locked;
++            Cursor.visible = false;
++        }
++    }
++}
+diff --git a/Assets/_Game/Scripts/Flow/HomeBaseTravel.cs.meta b/Assets/_Game/Scripts/Flow/HomeBaseTravel.cs.meta
+new file mode 100644
+index 0000000..dfb677c
+--- /dev/null
++++ b/Assets/_Game/Scripts/Flow/HomeBaseTravel.cs.meta
+@@ -0,0 +1,11 @@
++fileFormatVersion: 2
++guid: e5a8c2f6431b4d0e2f7a9b1c3d546372
++MonoImporter:
++  externalObjects: {}
++  serializedVersion: 2
++  defaultReferences: []
++  executionOrder: 0
++  icon: {instanceID: 0}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Scripts/Flow/PauseMenu.cs b/Assets/_Game/Scripts/Flow/PauseMenu.cs
+index 122be95..48ef5b4 100644
+--- a/Assets/_Game/Scripts/Flow/PauseMenu.cs
++++ b/Assets/_Game/Scripts/Flow/PauseMenu.cs
+@@ -83,6 +83,8 @@ void Update()
+                     Activate(_focus);
+             }
+ 
++            if (HomeBaseTravel.IsBusy)
++                return;
+             if (!PausePressed())
+                 return;
+             if (PrinterStation.IsOpen && !IsPaused)
+@@ -244,6 +246,11 @@ void Resume()
+         void RestartCheckpoint()
+         {
+             var run = RunState.Ensure();
++            if (run.HasReturnAnchor && SceneManager.GetActiveScene().name == GameFlow.HomeBaseScene)
++            {
++                HomeBaseTravel.Ensure().ReturnToRoute();
++                return;
++            }
+             string scene = SceneManager.GetActiveScene().name;
+             if (run.InRun)
+                 run.UseCheckpointForScene(scene);
+diff --git a/Assets/_Game/Scripts/Flow/PrinterStation.cs b/Assets/_Game/Scripts/Flow/PrinterStation.cs
+index f95235b..ad11046 100644
+--- a/Assets/_Game/Scripts/Flow/PrinterStation.cs
++++ b/Assets/_Game/Scripts/Flow/PrinterStation.cs
+@@ -19,17 +19,6 @@ public class PrinterStation : MonoBehaviour
+         public Vector3 uiCameraPosition;
+         public Vector3 uiCameraLookAt;
+ 
+-        static readonly string[] Ids = { "tempered_edge", "posture_breaker", "reinforced_plating", "twin_thrusters" };
+-        static readonly string[] Names = { "Tempered Edge", "Posture Breaker", "Reinforced Plating", "Twin Thrusters" };
+-        static readonly string[] Details =
+-        {
+-            "+10% attack damage",
+-            "+10% posture damage dealt",
+-            "+20 max HP",
+-            "+1 air dash charge. Salvaged from the Sector 1 boss."
+-        };
+-        static readonly int[] MaxLevels = { 3, 3, 3, 1 };
+-
+         bool _open;
+         int _selected;
+         float _printLeft;
+@@ -50,7 +39,10 @@ public static void FinishOrClearPending()
+         {
+             var run = RunState.Instance;
+             if (run != null && !string.IsNullOrEmpty(run.PendingUpgradeId))
+-                run.CompletePendingUpgrade();
++            {
++                run.TryRefineAbility(run.PendingUpgradeId);
++                run.BeginPendingUpgrade(null);
++            }
+         }
+ 
+         public static PrinterStation Create(string id, Vector3 printerPosition, Vector3 standing, int sector)
+@@ -114,16 +106,17 @@ void Update()
+                 return;
+             }
+ 
+-            if (!_open && inRange && InteractPressed())
++            if (!_open && inRange && InteractPressed() && !HomeBaseTravel.EatInteract)
+                 Open();
+             else if (_open && ClosePressed())
+                 Close();
+ 
+             if (_open)
+             {
+-                _selected = MenuNav.Move(_selected, Ids.Length);
++                int count = MenuCount();
++                _selected = MenuNav.Move(_selected, count);
+                 if (MenuNav.Confirm())
+-                    TryPrint();
++                    ActivateMenu();
+             }
+         }
+ 
+@@ -147,13 +140,14 @@ void OnGUI()
+             }
+ 
+             var run = RunState.Ensure();
+-            GUI.Box(new Rect(40, 40, 520, 420), "3D Printer");
+-            GUI.Label(new Rect(60, 68, 460, 22), "Lv " + run.Level + "   XP " + run.Xp + "   Refinement charges " + run.RefinementCharges);
+-            for (int i = 0; i < Ids.Length; i++)
++            GUI.Box(new Rect(40, 40, 520, 460), "3D Printer");
++            GUI.Label(new Rect(60, 68, 460, 22), "Lv " + run.Level + "   XP " + run.Xp + "   Scrap wallet " + run.ScrapWallet + "   Charges " + run.RefinementCharges);
++            if (run.OwnedAbilityCount == 0)
++                GUI.Label(new Rect(60, 100, 460, 22), "No stolen abilities yet.");
++            for (int i = 0; i < run.OwnedAbilityCount; i++)
+             {
+-                int level = run.UpgradeLevel(Ids[i]);
+-                string lockText = Ids[i] == "twin_thrusters" && !run.Sector1Blueprint ? "  locked" : "";
+-                string label = Names[i] + "  " + level + "/" + MaxLevels[i] + lockText;
++                string id = run.OwnedAbilityAt(i);
++                string label = id + "  " + run.AbilityLevel(id) + "/3";
+                 var old = GUI.color;
+                 if (_selected == i)
+                     GUI.color = new Color(0.75f, 0.9f, 1f);
+@@ -162,17 +156,35 @@ void OnGUI()
+                 GUI.color = old;
+             }
+ 
+-            GUI.Label(new Rect(60, 250, 460, 40), Details[_selected]);
+-            int shownLevel = run.UpgradeLevel(Ids[_selected]);
+-            string costLabel = shownLevel >= MaxLevels[_selected] ? "Maxed" : run.RefinementCharges > 0 ? "Free" : "Needs a charge";
+-            GUI.Label(new Rect(60, 290, 300, 22), costLabel);
+             if (_printLeft > 0f)
+-                GUI.Label(new Rect(60, 320, 300, 22), "Printing...");
++                GUI.Label(new Rect(60, 280, 300, 22), "Printing...");
+             if (!string.IsNullOrEmpty(_denyMessage))
+-                GUI.Label(new Rect(60, 340, 420, 22), _denyMessage);
+-            if (GUI.Button(new Rect(60, 360, 140, 32), "Print"))
++                GUI.Label(new Rect(60, 304, 420, 22), _denyMessage);
++            GUI.enabled = run.OwnedAbilityCount > 0;
++            if (GUI.Button(new Rect(60, 332, 140, 32), "Refine (free)"))
+                 TryPrint();
+-            if (GUI.Button(new Rect(220, 360, 140, 32), "Close"))
++            if (GUI.Button(new Rect(210, 332, 140, 32), "Equip"))
++                TryEquip();
++            GUI.enabled = true;
++            if (HomeBaseTravel.IsLinked(printerId))
++            {
++                var old = GUI.color;
++                if (_selected == TravelIndex())
++                    GUI.color = new Color(0.75f, 0.9f, 1f);
++                if (GUI.Button(new Rect(60, 372, 180, 32), "Home base"))
++                    HomeBaseTravel.Ensure().GoToBase(this);
++                GUI.color = old;
++            }
++            if (printerId == "home_k1" && run.HasReturnAnchor)
++            {
++                var old = GUI.color;
++                if (_selected == TravelIndex())
++                    GUI.color = new Color(0.75f, 0.9f, 1f);
++                if (GUI.Button(new Rect(60, 372, 180, 32), "Return to route"))
++                    HomeBaseTravel.Ensure().ReturnToRoute();
++                GUI.color = old;
++            }
++            if (GUI.Button(new Rect(250, 372, 140, 32), "Close"))
+                 Close();
+         }
+ 
+@@ -224,27 +236,51 @@ static void SetGameplayEnabled(bool enabled)
+                 reader.SetGameplayEnabled(enabled);
+         }
+ 
++        int TravelIndex()
++        {
++            return Mathf.Max(0, RunState.Ensure().OwnedAbilityCount);
++        }
++
++        int MenuCount()
++        {
++            int abilities = RunState.Ensure().OwnedAbilityCount;
++            bool travel = HomeBaseTravel.IsLinked(printerId) || (printerId == "home_k1" && RunState.Ensure().HasReturnAnchor);
++            return Mathf.Max(1, abilities + (travel ? 1 : 0));
++        }
++
++        void ActivateMenu()
++        {
++            var run = RunState.Ensure();
++            bool travel = HomeBaseTravel.IsLinked(printerId) || (printerId == "home_k1" && run.HasReturnAnchor);
++            if (travel && _selected == TravelIndex())
++            {
++                if (printerId == "home_k1")
++                    HomeBaseTravel.Ensure().ReturnToRoute();
++                else
++                    HomeBaseTravel.Ensure().GoToBase(this);
++                return;
++            }
++            TryPrint();
++        }
++
+         void TryPrint()
+         {
+             if (_printLeft > 0f)
+                 return;
+             var run = RunState.Ensure();
+-            string id = Ids[_selected];
+-            int level = run.UpgradeLevel(id);
+-            bool locked = id == "twin_thrusters" && !run.Sector1Blueprint;
+-            if (locked)
++            if (run.OwnedAbilityCount == 0)
+             {
+-                _denyMessage = "Twin Thrusters is locked.";
+-                FlowEvents.RaisePrinterPurchaseDenied(id);
++                _denyMessage = "No stolen abilities yet.";
+                 return;
+             }
+-            if (level >= MaxLevels[_selected])
++            string id = run.OwnedAbilityAt(_selected);
++            if (run.AbilityLevel(id) >= 3)
+             {
+-                _denyMessage = "That upgrade is already maxed.";
++                _denyMessage = "That ability is already maxed.";
+                 FlowEvents.RaisePrinterPurchaseDenied(id);
+                 return;
+             }
+-            if (!run.TrySpendRefinementCharge())
++            if (run.RefinementCharges <= 0)
+             {
+                 _denyMessage = "No refinement charges. Defeat a sector boss to earn one.";
+                 FlowEvents.RaisePrinterPurchaseDenied(id);
+@@ -259,10 +295,26 @@ void TryPrint()
+             _printLeft = 2f;
+         }
+ 
++        void TryEquip()
++        {
++            var run = RunState.Ensure();
++            string id = run.OwnedAbilityAt(_selected);
++            if (_selected >= run.OwnedAbilityCount || !run.TryEquipAbility(id))
++                _denyMessage = "No stolen abilities yet.";
++            else
++                _denyMessage = null;
++        }
++
+         void FinishPrint()
+         {
+             var run = RunState.Ensure();
+-            run.CompletePendingUpgrade();
++            if (!string.IsNullOrEmpty(run.PendingUpgradeId))
++            {
++                if (!run.TryRefineAbility(run.PendingUpgradeId))
++                    run.BeginPendingUpgrade(null);
++                else
++                    run.BeginPendingUpgrade(null);
++            }
+             var player = _player != null ? _player.gameObject : null;
+             if (player != null)
+             {
+@@ -301,15 +353,6 @@ void EnsureUiCamera()
+                 _gameCamera.enabled = false;
+         }
+ 
+-        static int NextCost(string id, int level)
+-        {
+-            if (id == "twin_thrusters")
+-                return level >= 1 ? 0 : 60;
+-            if (level >= 3)
+-                return 0;
+-            return level == 0 ? 30 : level == 1 ? 50 : 80;
+-        }
+-
+         static bool InteractPressed()
+         {
+             bool key = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
+diff --git a/Assets/_Game/Scripts/Flow/RunState.cs b/Assets/_Game/Scripts/Flow/RunState.cs
+index c6ef526..4a0723d 100644
+--- a/Assets/_Game/Scripts/Flow/RunState.cs
++++ b/Assets/_Game/Scripts/Flow/RunState.cs
+@@ -25,6 +25,31 @@ public class RunState : MonoBehaviour
+         public int HairIndex { get; private set; }
+         public int Level { get; private set; } = 1;
+         public int Xp { get; private set; }
++        public int ScrapWallet { get; private set; }
++        public int ScrapEarned { get; private set; }
++        public int PrinterTier { get; private set; }
++        public int CasterTier { get; private set; }
++        public static event System.Action WalletChanged;
++        readonly System.Collections.Generic.List<string> _ownedAbilities = new System.Collections.Generic.List<string>();
++        readonly System.Collections.Generic.Dictionary<string, int> _abilityLevels = new System.Collections.Generic.Dictionary<string, int>();
++        readonly System.Collections.Generic.HashSet<string> _defeatedSectors = new System.Collections.Generic.HashSet<string>();
++        public bool HasReturnAnchor { get; private set; }
++        public string ReturnScene { get; private set; }
++        public string ReturnPrinterId { get; private set; }
++        public Vector3 ReturnPosition { get; private set; }
++        public Quaternion ReturnRotation { get; private set; }
++        public float ReturnCameraYaw { get; private set; }
++        public string ReturnCheckpointId { get; private set; }
++        public string ReturnCheckpointScene { get; private set; }
++        public Vector3 ReturnCheckpointPosition { get; private set; }
++        public Vector3 ReturnSpawnPosition { get; private set; }
++        public float ReturnHp { get; private set; }
++        public float ReturnPosture { get; private set; }
++        public float ReturnFocus { get; private set; }
++        public int ReturnCurse { get; private set; }
++        public float ReturnQuickDrawCooldown { get; private set; }
++        public float ReturnPistonCooldown { get; private set; }
++        public float ReturnLanternCooldown { get; private set; }
+         public bool DoubleJumpUnlocked { get; private set; }
+         public bool AcrobaticsUnlocked { get; private set; }
+         public bool Light4Unlocked => InRun && Level >= 3;
+@@ -141,6 +166,7 @@ public void BeginRun(GirlData chosen)
+             Scrap = 0;
+             Level = 1;
+             Xp = 0;
++            ResetHomeBaseState();
+             DoubleJumpUnlocked = false;
+             AcrobaticsUnlocked = false;
+             SignatureAbility = null;
+@@ -177,6 +203,7 @@ public void ClearRun()
+             Scrap = 0;
+             Level = 1;
+             Xp = 0;
++            ResetHomeBaseState();
+             DoubleJumpUnlocked = false;
+             AcrobaticsUnlocked = false;
+             SignatureAbility = null;
+@@ -365,6 +392,9 @@ public void AddXp(int amount)
+         {
+             if (amount <= 0)
+                 return;
++            ScrapWallet += amount;
++            ScrapEarned += amount;
++            WalletChanged?.Invoke();
+             Xp += amount;
+             if (Level >= 10)
+                 return;
+@@ -395,6 +425,173 @@ public void UnlockAcrobatics()
+         public void GrantSignature(string abilityId)
+         {
+             SignatureAbility = abilityId;
++            if (string.IsNullOrEmpty(abilityId) || _ownedAbilities.Contains(abilityId))
++                return;
++            _ownedAbilities.Add(abilityId);
++            _abilityLevels[abilityId] = 1;
++        }
++
++        public int OwnedAbilityCount => _ownedAbilities.Count;
++
++        public string OwnedAbilityAt(int index)
++        {
++            if (index < 0 || index >= _ownedAbilities.Count)
++                return null;
++            return _ownedAbilities[index];
++        }
++
++        public int AbilityLevel(string abilityId)
++        {
++            if (string.IsNullOrEmpty(abilityId))
++                return 0;
++            return _abilityLevels.TryGetValue(abilityId, out int level) ? level : 0;
++        }
++
++        public float AbilityMultiplier(string abilityId)
++        {
++            int level = AbilityLevel(abilityId);
++            if (level >= 3)
++                return 1.4f;
++            if (level == 2)
++                return 1.2f;
++            return 1f;
++        }
++
++        public bool TryEquipAbility(string abilityId)
++        {
++            if (string.IsNullOrEmpty(abilityId) || !_ownedAbilities.Contains(abilityId))
++                return false;
++            SignatureAbility = abilityId;
++            return true;
++        }
++
++        public bool TryRefineAbility(string abilityId)
++        {
++            if (string.IsNullOrEmpty(abilityId) || !_ownedAbilities.Contains(abilityId))
++                return false;
++            int level = AbilityLevel(abilityId);
++            if (level >= 3)
++                return false;
++            if (!TrySpendRefinementCharge())
++                return false;
++            _abilityLevels[abilityId] = level + 1;
++            return true;
++        }
++
++        public bool TrySpendWallet(int cost)
++        {
++            if (cost < 0 || cost > ScrapWallet)
++                return false;
++            ScrapWallet -= cost;
++            WalletChanged?.Invoke();
++            return true;
++        }
++
++        public void MarkSectorDefeated(string sectorId)
++        {
++            if (!string.IsNullOrEmpty(sectorId))
++                _defeatedSectors.Add(sectorId);
++        }
++
++        public bool SectorDefeated(string sectorId)
++        {
++            return !string.IsNullOrEmpty(sectorId) && _defeatedSectors.Contains(sectorId);
++        }
++
++        public void RestoreCheckpoint(string id, string scene, Vector3 position)
++        {
++            CheckpointId = id;
++            CheckpointScene = scene;
++            CheckpointPosition = position;
++            if (string.IsNullOrEmpty(scene))
++                return;
++            _sceneCheckpoints[scene] = position;
++            _sceneCheckpointIds[scene] = id;
++        }
++
++        public void SaveReturnAnchor(string scene, string printerId, Vector3 position, Quaternion rotation, float cameraYaw, string checkpointId, string checkpointScene, Vector3 checkpointPosition, Vector3 spawnPosition, float hp, float posture, float focus, int curse, float quickDraw, float piston, float lantern)
++        {
++            HasReturnAnchor = true;
++            ReturnScene = scene;
++            ReturnPrinterId = printerId;
++            ReturnPosition = position;
++            ReturnRotation = rotation;
++            ReturnCameraYaw = cameraYaw;
++            ReturnCheckpointId = checkpointId;
++            ReturnCheckpointScene = checkpointScene;
++            ReturnCheckpointPosition = checkpointPosition;
++            ReturnSpawnPosition = spawnPosition;
++            ReturnHp = hp;
++            ReturnPosture = posture;
++            ReturnFocus = focus;
++            ReturnCurse = curse;
++            ReturnQuickDrawCooldown = quickDraw;
++            ReturnPistonCooldown = piston;
++            ReturnLanternCooldown = lantern;
++        }
++
++        public void ClearReturnAnchor()
++        {
++            HasReturnAnchor = false;
++            ReturnScene = null;
++            ReturnPrinterId = null;
++        }
++
++        void ResetHomeBaseState()
++        {
++            ScrapWallet = 0;
++            ScrapEarned = 0;
++            PrinterTier = 0;
++            CasterTier = 0;
++            _ownedAbilities.Clear();
++            _abilityLevels.Clear();
++            _defeatedSectors.Clear();
++            ClearReturnAnchor();
++            WalletChanged?.Invoke();
++        }
++
++        public HomeBaseSnapshot CaptureHomeBaseState()
++        {
++            var snap = new HomeBaseSnapshot();
++            snap.xp = Xp;
++            snap.level = Level;
++            snap.wallet = ScrapWallet;
++            snap.earned = ScrapEarned;
++            snap.printerTier = PrinterTier;
++            snap.casterTier = CasterTier;
++            snap.charges = RefinementCharges;
++            snap.signature = SignatureAbility;
++            snap.abilities = _ownedAbilities.ToArray();
++            snap.levels = new int[_ownedAbilities.Count];
++            for (int i = 0; i < _ownedAbilities.Count; i++)
++                snap.levels[i] = AbilityLevel(_ownedAbilities[i]);
++            return snap;
++        }
++
++        public void RestoreHomeBaseState(HomeBaseSnapshot snap)
++        {
++            if (snap == null)
++                return;
++            Xp = snap.xp;
++            Level = snap.level;
++            ScrapWallet = snap.wallet;
++            ScrapEarned = snap.earned;
++            PrinterTier = snap.printerTier;
++            CasterTier = snap.casterTier;
++            RefinementCharges = snap.charges;
++            SignatureAbility = snap.signature;
++            _ownedAbilities.Clear();
++            _abilityLevels.Clear();
++            if (snap.abilities != null)
++            {
++                for (int i = 0; i < snap.abilities.Length; i++)
++                {
++                    _ownedAbilities.Add(snap.abilities[i]);
++                    int level = snap.levels != null && i < snap.levels.Length ? snap.levels[i] : 1;
++                    _abilityLevels[snap.abilities[i]] = level;
++                }
++            }
++            WalletChanged?.Invoke();
+         }
+ 
+         public bool CacheCollected(string cacheId) => _collectedCaches.Contains(cacheId);
+@@ -494,4 +691,19 @@ public string BossNameForSector(string sectorId)
+             return "";
+         }
+     }
++
++    [System.Serializable]
++    public class HomeBaseSnapshot
++    {
++        public int xp;
++        public int level;
++        public int wallet;
++        public int earned;
++        public int printerTier;
++        public int casterTier;
++        public int charges;
++        public string signature;
++        public string[] abilities;
++        public int[] levels;
++    }
+ }
+diff --git a/Assets/_Game/Scripts/Flow/UpgradeApplier.cs b/Assets/_Game/Scripts/Flow/UpgradeApplier.cs
+index 2cf998c..a42bfba 100644
+--- a/Assets/_Game/Scripts/Flow/UpgradeApplier.cs
++++ b/Assets/_Game/Scripts/Flow/UpgradeApplier.cs
+@@ -15,23 +15,8 @@ public static void Apply(GameObject player, CombatTuning combat, MovementTuning
+             if (player == null || run == null || !run.InRun)
+                 return;
+ 
+-            if (combat != null)
+-            {
+-                float damage = 1f + 0.10f * run.TemperedEdge;
+-                float posture = 1f + 0.10f * run.PostureBreaker;
+-                combat.light1Damage *= damage;
+-                combat.light2Damage *= damage;
+-                combat.light3Damage *= damage;
+-                combat.heavyDamage *= damage;
+-                combat.light1Posture *= posture;
+-                combat.light2Posture *= posture;
+-                combat.light3Posture *= posture;
+-                combat.heavyPosture *= posture;
+-                combat.playerMaxHp += 20f * run.ReinforcedPlating;
+-            }
+-
+             if (movement != null)
+-                movement.airDashCharges = 1 + run.TwinThrusters;
++                movement.airDashCharges = 1;
+ 
+             var vitals = player.GetComponent<PlayerVitals>();
+             if (vitals != null)
+diff --git a/Assets/_Game/Scripts/Greybox/CradleChamberBootstrap.cs b/Assets/_Game/Scripts/Greybox/CradleChamberBootstrap.cs
+index cba0168..a9a14be 100644
+--- a/Assets/_Game/Scripts/Greybox/CradleChamberBootstrap.cs
++++ b/Assets/_Game/Scripts/Greybox/CradleChamberBootstrap.cs
+@@ -47,7 +47,9 @@ void Awake()
+ 
+             var run = RunState.Ensure();
+             Vector3 spawn = ResolveSpawn(run);
+-            if (run.InRun && run.CheckpointScene != GameFlow.FinalScene)
++            if (Game.Flow.HomeBaseTravel.IsReturning)
++                spawn = run.ReturnPosition;
++            else if (run.InRun && run.CheckpointScene != GameFlow.FinalScene)
+                 run.SetCheckpoint("FINAL_APPROACH", GameFlow.FinalScene, new Vector3(0f, 0.9f, -76f));
+             var player = GreyboxPlay.EnsurePlayer(spawn);
+             _player = player.transform;
+diff --git a/Assets/_Game/Scripts/Greybox/GreyboxArenaBootstrap.cs b/Assets/_Game/Scripts/Greybox/GreyboxArenaBootstrap.cs
+index a8ca345..c3fee99 100644
+--- a/Assets/_Game/Scripts/Greybox/GreyboxArenaBootstrap.cs
++++ b/Assets/_Game/Scripts/Greybox/GreyboxArenaBootstrap.cs
+@@ -407,7 +407,7 @@ void EnsureCamera(GameObject player)
+             var movement = movementTuning != null ? Instantiate(movementTuning) : ScriptableObject.CreateInstance<MovementTuning>();
+             var run = Game.Flow.RunState.Instance;
+             if (run != null && run.InRun)
+-                movement.airDashCharges = 1 + run.TwinThrusters;
++                movement.airDashCharges = 1;
+             player.GetComponent<ThirdPersonPlayerController>()
+                 ?.Configure(movement, rig.Pivot);
+         }
+diff --git a/Assets/_Game/Scripts/Greybox/GreyboxPlay.cs b/Assets/_Game/Scripts/Greybox/GreyboxPlay.cs
+index 3413c79..6a180a6 100644
+--- a/Assets/_Game/Scripts/Greybox/GreyboxPlay.cs
++++ b/Assets/_Game/Scripts/Greybox/GreyboxPlay.cs
+@@ -66,7 +66,7 @@ public static void EnsureCamera(GameObject player)
+             var movement = GameAssets.Movement();
+             var run = Game.Flow.RunState.Instance;
+             if (run != null && run.InRun)
+-                movement.airDashCharges = 1 + run.TwinThrusters;
++                movement.airDashCharges = 1;
+             player.GetComponent<ThirdPersonPlayerController>()?.Configure(movement, rig.Pivot);
+         }
+ 
+diff --git a/Assets/_Game/Scripts/Greybox/HomeBasePrinterBootstrap.cs b/Assets/_Game/Scripts/Greybox/HomeBasePrinterBootstrap.cs
+index 8f680df..d47506a 100644
+--- a/Assets/_Game/Scripts/Greybox/HomeBasePrinterBootstrap.cs
++++ b/Assets/_Game/Scripts/Greybox/HomeBasePrinterBootstrap.cs
+@@ -17,12 +17,14 @@ void Awake()
+             BuildRoom();
+             var run = RunState.Ensure();
+             Vector3 spawn = new Vector3(0f, 0.9f, 4f);
+-            if (run.InRun)
++            if (run.InRun && !run.HasReturnAnchor)
+             {
+                 run.UseCheckpointForScene(GameFlow.HomeBaseScene);
+                 if (run.CheckpointScene == GameFlow.HomeBaseScene)
+                     spawn = run.CheckpointPosition;
+             }
++            else if (run.HasReturnAnchor)
++                spawn = new Vector3(0f, 0.9f, 4f);
+             var player = GreyboxPlay.EnsurePlayer(spawn);
+             player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(-6f);
+             GreyboxPlay.EnsureHud(player);
+@@ -34,7 +36,7 @@ void Awake()
+         void Update()
+         {
+             var run = RunState.Ensure();
+-            bool printed = run.CacheCollected("home_starter") || run.TemperedEdge + run.PostureBreaker + run.ReinforcedPlating + run.TwinThrusters > 0;
++            bool printed = run.CacheCollected("home_starter");
+             var lift = GameObject.Find("HomeLift");
+             if (lift != null)
+                 lift.GetComponent<Renderer>().material.color = printed ? new Color(0.24f, 0.78f, 0.85f) : new Color(0.25f, 0.25f, 0.28f);
+@@ -42,6 +44,8 @@ void Update()
+             var player = FindAnyObjectByType<ThirdPersonPlayerController>();
+             _showCacheHint = !run.CacheCollected("home_starter");
+ 
++            if (run.HasReturnAnchor)
++                return;
+             if (printed && player != null && player.transform.position.z >= 17f)
+             {
+                 run.SetCheckpoint("CP0", GameFlow.Sector1Scene, new Vector3(0f, 0.9f, 2f));
+@@ -81,6 +85,7 @@ void BuildRoom()
+             pickup.collectRadius = 1f;
+ 
+             GreyboxPlay.Box("HomeLift", new Vector3(0f, 0.05f, 19f), new Vector3(6f, 0.1f, 6f), new Color(0.25f, 0.25f, 0.28f));
++            GreyboxPlay.Box("ReturnPad", new Vector3(4f, 0.05f, 13f), new Vector3(2f, 0.1f, 2f), new Color(0.13f, 0.78f, 0.85f));
+             var cp = new GameObject("K1_Trigger");
+             cp.transform.position = new Vector3(0f, 1f, 2f);
+             var box = cp.AddComponent<BoxCollider>();
+diff --git a/Assets/_Game/Scripts/Greybox/RunCheckpoint.cs b/Assets/_Game/Scripts/Greybox/RunCheckpoint.cs
+index f78497c..849abba 100644
+--- a/Assets/_Game/Scripts/Greybox/RunCheckpoint.cs
++++ b/Assets/_Game/Scripts/Greybox/RunCheckpoint.cs
+@@ -15,6 +15,8 @@ void OnTriggerEnter(Collider other)
+             if (other.GetComponentInParent<PlayerVitals>() == null)
+                 return;
+             var run = RunState.Ensure();
++            if (run.HasReturnAnchor)
++                return;
+             string scene = string.IsNullOrEmpty(sceneName) ? GameFlow.Sector1Scene : sceneName;
+             string previous = run.CheckpointId;
+             run.SetCheckpoint(checkpointId, scene, respawn);
+diff --git a/Assets/_Game/Scripts/Greybox/Sector1SkybridgeBootstrap.cs b/Assets/_Game/Scripts/Greybox/Sector1SkybridgeBootstrap.cs
+index 10a50c4..132a603 100644
+--- a/Assets/_Game/Scripts/Greybox/Sector1SkybridgeBootstrap.cs
++++ b/Assets/_Game/Scripts/Greybox/Sector1SkybridgeBootstrap.cs
+@@ -192,7 +192,7 @@ void EnsureCamera(GameObject player)
+             var tuned = GameAssets.Movement();
+             var run = RunState.Ensure();
+             if (run.InRun)
+-                tuned.airDashCharges = 1 + run.TwinThrusters;
++                tuned.airDashCharges = 1;
+             movement.Configure(tuned, rig.Pivot);
+         }
+ 
+diff --git a/Assets/_Game/Scripts/Greybox/Sector2FoundryBootstrap.cs b/Assets/_Game/Scripts/Greybox/Sector2FoundryBootstrap.cs
+index 486867f..cf810c8 100644
+--- a/Assets/_Game/Scripts/Greybox/Sector2FoundryBootstrap.cs
++++ b/Assets/_Game/Scripts/Greybox/Sector2FoundryBootstrap.cs
+@@ -23,13 +23,15 @@ void Awake()
+             BuildRoute();
+             var run = RunState.Ensure();
+             Vector3 spawn = new Vector3(0f, 0.9f, 4f);
+-            if (run.InRun)
++            if (run.InRun && !Game.Flow.HomeBaseTravel.IsReturning)
+             {
+                 if (!run.HasCheckpoint(GameFlow.Sector2Scene))
+                     run.SetCheckpoint("S2_CP0", GameFlow.Sector2Scene, spawn);
+                 run.UseCheckpointForScene(GameFlow.Sector2Scene);
+                 spawn = run.CheckpointPosition;
+             }
++            else if (Game.Flow.HomeBaseTravel.IsReturning)
++                spawn = run.ReturnPosition;
+             var player = GreyboxPlay.EnsurePlayer(spawn);
+             player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(-6f);
+             PlaceSquads(player.transform);
+diff --git a/Assets/_Game/Scripts/Greybox/Sector3ArenaBootstrap.cs b/Assets/_Game/Scripts/Greybox/Sector3ArenaBootstrap.cs
+index f65a0a2..35e34bb 100644
+--- a/Assets/_Game/Scripts/Greybox/Sector3ArenaBootstrap.cs
++++ b/Assets/_Game/Scripts/Greybox/Sector3ArenaBootstrap.cs
+@@ -23,13 +23,16 @@ void Awake()
+ 
+             var run = RunState.Ensure();
+             Vector3 spawn = new Vector3(0f, 0.9f, -18f);
+-            if (run.InRun)
++            if (run.InRun && !Game.Flow.HomeBaseTravel.IsReturning)
+             {
+                 run.SetCheckpoint("S3_ARENA", GameFlow.Sector3ArenaScene, spawn);
+             }
++            else if (Game.Flow.HomeBaseTravel.IsReturning)
++                spawn = run.ReturnPosition;
+             var player = GreyboxPlay.EnsurePlayer(spawn);
+             player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(-8f);
+-            EnsureConductor(player.transform, cr8.transform);
++            if (!run.SectorDefeated("sector3"))
++                EnsureConductor(player.transform, cr8.transform);
+             GreyboxPlay.EnsureHud(player);
+             GreyboxPlay.EnsureCamera(player);
+             if (FindAnyObjectByType<Game.Player.TitanCameraFraming>() == null)
+diff --git a/Assets/_Game/Scripts/Greybox/Sector4LanternWardBootstrap.cs b/Assets/_Game/Scripts/Greybox/Sector4LanternWardBootstrap.cs
+index 9829665..85917a8 100644
+--- a/Assets/_Game/Scripts/Greybox/Sector4LanternWardBootstrap.cs
++++ b/Assets/_Game/Scripts/Greybox/Sector4LanternWardBootstrap.cs
+@@ -30,13 +30,15 @@ void Awake()
+             BuildRoute();
+             var run = RunState.Ensure();
+             Vector3 spawn = new Vector3(0f, -47.1f, 4f);
+-            if (run.InRun)
++            if (run.InRun && !Game.Flow.HomeBaseTravel.IsReturning)
+             {
+                 if (!run.HasCheckpoint(GameFlow.Sector4Scene))
+                     run.SetCheckpoint("S4_CP0", GameFlow.Sector4Scene, spawn);
+                 run.UseCheckpointForScene(GameFlow.Sector4Scene);
+                 spawn = run.CheckpointPosition;
+             }
++            else if (Game.Flow.HomeBaseTravel.IsReturning)
++                spawn = run.ReturnPosition;
+             var player = GreyboxPlay.EnsurePlayer(spawn);
+             player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(-62f);
+             PlaceSquads(player.transform);
+diff --git a/Assets/_Game/Scripts/Player/KatanaCombatController.cs b/Assets/_Game/Scripts/Player/KatanaCombatController.cs
+index d825883..267eb58 100644
+--- a/Assets/_Game/Scripts/Player/KatanaCombatController.cs
++++ b/Assets/_Game/Scripts/Player/KatanaCombatController.cs
+@@ -577,8 +577,8 @@ void TickLanternExchange(float dt)
+             _lanternMark.ReceiveAttack(new AttackInfo
+             {
+                 Attacker = gameObject,
+-                Damage = 5f,
+-                PostureDamage = 4f,
++                Damage = 5f * AbilityScale(),
++                PostureDamage = 4f * AbilityScale(),
+                 Telegraph = TelegraphKind.None,
+                 HitPoint = _lanternMark.Transform.position,
+                 HitDirection = transform.forward,
+@@ -592,7 +592,7 @@ void ResolveLanternExchange()
+             if (_vitals != null)
+             {
+                 float room = Mathf.Max(0f, 45f - _lanternHealed);
+-                float heal = Mathf.Min(15f, room);
++                float heal = Mathf.Min(15f * AbilityScale(), room);
+                 _vitals.Heal(heal);
+                 _lanternHealed += heal;
+             }
+@@ -667,8 +667,8 @@ void TryStartPocketAstrolabe()
+                 target.ReceiveAttack(new AttackInfo
+                 {
+                     Attacker = gameObject,
+-                    Damage = 26f,
+-                    PostureDamage = 24f,
++                    Damage = 26f * AbilityScale(),
++                    PostureDamage = 24f * AbilityScale(),
+                     Telegraph = TelegraphKind.None,
+                     HitPoint = hit.point,
+                     HitDirection = transform.forward,
+@@ -710,8 +710,8 @@ void TryStartFieldPrism()
+                 nearest.ReceiveAttack(new AttackInfo
+                 {
+                     Attacker = gameObject,
+-                    Damage = 4f,
+-                    PostureDamage = 3f,
++                    Damage = 4f * AbilityScale(),
++                    PostureDamage = 3f * AbilityScale(),
+                     Telegraph = TelegraphKind.None,
+                     HitPoint = nearest.Transform.position,
+                     HitDirection = (nearest.Transform.position - transform.position).normalized,
+@@ -736,8 +736,8 @@ void StrikeFoundryPiston()
+                 target.ReceiveAttack(new AttackInfo
+                 {
+                     Attacker = gameObject,
+-                    Damage = 30f,
+-                    PostureDamage = 40f,
++                    Damage = 30f * AbilityScale(),
++                    PostureDamage = 40f * AbilityScale(),
+                     Telegraph = TelegraphKind.RedUnparryable,
+                     HitPoint = hit.ClosestPoint(center),
+                     HitDirection = transform.forward,
+@@ -1212,6 +1212,25 @@ void HandlePerfectParry(ContactResult result, GameObject attacker, GameObject de
+             _riposteAttacker = attacker;
+         }
+ 
++        public float QuickDrawCooldown => _quickDrawCooldown;
++        public float PistonCooldown => _pistonCooldown;
++        public float LanternCooldown => _lanternCooldown;
++
++        public void RestoreCooldowns(float quickDraw, float piston, float lantern)
++        {
++            _quickDrawCooldown = Mathf.Max(0f, quickDraw);
++            _pistonCooldown = Mathf.Max(0f, piston);
++            _lanternCooldown = Mathf.Max(0f, lantern);
++        }
++
++        float AbilityScale()
++        {
++            var run = Game.Flow.RunState.Instance;
++            if (run == null)
++                return 1f;
++            return run.AbilityMultiplier(run.SignatureAbility);
++        }
++
+         public void ResetForRetry()
+         {
+             CancelCombat();
+diff --git a/Assets/_Game/Scripts/Player/PlayerVitals.cs b/Assets/_Game/Scripts/Player/PlayerVitals.cs
+index 9b295ff..4e5dc6b 100644
+--- a/Assets/_Game/Scripts/Player/PlayerVitals.cs
++++ b/Assets/_Game/Scripts/Player/PlayerVitals.cs
+@@ -65,6 +65,14 @@ public void SetInvulnerable(InvulnerabilitySource source, bool enabled)
+                 _invulnerabilityFlags &= ~(int)source;
+         }
+ 
++        public void RestoreTravelState(float hp, float posture, float focus, int curse)
++        {
++            _hp = Mathf.Clamp(hp, 0f, MaxHp);
++            _posture = Mathf.Max(0f, posture);
++            Focus = Mathf.Max(0f, focus);
++            CurseStacks = Mathf.Max(0, curse);
++        }
++
+         public void Configure(CombatTuning combatTuning)
+         {
+             tuning = combatTuning;
+diff --git a/Assets/_Game/Scripts/Player/ThirdPersonCameraRig.cs b/Assets/_Game/Scripts/Player/ThirdPersonCameraRig.cs
+index 028e7a6..af5a98e 100644
+--- a/Assets/_Game/Scripts/Player/ThirdPersonCameraRig.cs
++++ b/Assets/_Game/Scripts/Player/ThirdPersonCameraRig.cs
+@@ -73,6 +73,13 @@ public static bool CorridorAutoCamera
+         float _doubleJumpHold;
+         bool _diving;
+ 
++        public float Yaw => _yaw;
++
++        public void SetYaw(float yaw)
++        {
++            _yaw = yaw;
++        }
++
+         public void ResetForRetry()
+         {
+             _lockAim = null;
+diff --git a/Assets/_Game/Scripts/Player/ThirdPersonPlayerController.cs b/Assets/_Game/Scripts/Player/ThirdPersonPlayerController.cs
+index 3bc9eaa..e19097a 100644
+--- a/Assets/_Game/Scripts/Player/ThirdPersonPlayerController.cs
++++ b/Assets/_Game/Scripts/Player/ThirdPersonPlayerController.cs
+@@ -77,11 +77,18 @@ public void Configure(MovementTuning movementTuning, Transform cam)
+             cameraTransform = cam;
+         }
+ 
++        public Vector3 SpawnPosition => _spawnPosition;
++
+         public void SetCheckpoint(Vector3 position)
+         {
+             _spawnPosition = position;
+         }
+ 
++        public void ClearVelocity()
++        {
++            _velocity = Vector3.zero;
++        }
++
+         public void SetFallRespawnY(float y)
+         {
+             _fallRespawnY = y;
+diff --git a/Assets/_Game/Scripts/UI/CombatHud.cs b/Assets/_Game/Scripts/UI/CombatHud.cs
+index 2e3d61a..d005dba 100644
+--- a/Assets/_Game/Scripts/UI/CombatHud.cs
++++ b/Assets/_Game/Scripts/UI/CombatHud.cs
+@@ -15,6 +15,9 @@ public class CombatHud : MonoBehaviour
+         [SerializeField] ThirdPersonPlayerController motor;
+         string _levelToast;
+         float _levelToastUntil;
++        int _walletBefore = -1;
++        int _walletGain;
++        float _walletGainUntil;
+         readonly System.Collections.Generic.Queue<string> _queuedToasts = new System.Collections.Generic.Queue<string>();
+ 
+         void OnEnable()
+@@ -71,7 +74,7 @@ void Awake()
+ 
+         void OnGUI()
+         {
+-            const int width = 280;
++            const int width = 340;
+             GUI.Box(new Rect(16, 16, width, 184), "Prototype");
+ 
+             if (player != null)
+@@ -84,7 +87,20 @@ void OnGUI()
+                 DrawCursePips(28, 62, player.CurseStacks);
+                 DrawBar(28, 78, width - 24, 16, player.Posture / Mathf.Max(1f, player.MaxPosture), new Color(0.85f, 0.7f, 0.2f), $"Posture {player.Posture:0}/{player.MaxPosture:0}");
+                 var progress = Game.Flow.RunState.Ensure();
+-                GUI.Label(new Rect(28, 100, width - 24, 20), $"Lv {progress.Level}  XP {progress.Xp}  Scrap {progress.Scrap}");
++                if (_walletBefore < 0)
++                    _walletBefore = progress.ScrapWallet;
++                else if (progress.ScrapWallet > _walletBefore)
++                {
++                    _walletGain = progress.ScrapWallet - _walletBefore;
++                    _walletGainUntil = Time.unscaledTime + 1f;
++                    _walletBefore = progress.ScrapWallet;
++                }
++                else
++                    _walletBefore = progress.ScrapWallet;
++                string wallet = $"Lv {progress.Level}   XP {progress.Xp}   Scrap wallet {progress.ScrapWallet}";
++                if (_walletGain > 0 && Time.unscaledTime < _walletGainUntil)
++                    wallet += "  +" + _walletGain;
++                GUI.Label(new Rect(28, 100, width - 24, 20), wallet);
+                 if (!string.IsNullOrEmpty(_levelToast) && Time.unscaledTime < _levelToastUntil)
+                     GUI.Label(new Rect(Screen.width * 0.5f - 220, 84, 440, 28), _levelToast);
+                 if (combat != null && combat.RiposteWindowOpen)
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s2/AI_DISCLOSURE_entry.md b/concept-art/world/2027-01-01/synthwave-retrofit/s2/AI_DISCLOSURE_entry.md
+new file mode 100644
+index 0000000..63b3394
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s2/AI_DISCLOSURE_entry.md
+@@ -0,0 +1,6 @@
++## AI_DISCLOSURE Entry — Sector 2 Foundry Synthwave Retrofit (2027-01-01)
++
++- **Assets**: Recoloured `s2_kit_atlas_{albedo,emission,metallic,metallic_smoothness,roughness}.png`, updated `M_S2_KitAtlas.mat`, `s2_lighting_synthwave.json`, and before/after previews.
++- **Tools used**: Python/Pillow procedural atlas script (`make_sector_atlases.py`) and Blender 5.3.1 headless Cycles preview script (`render_s2_previews.py`) written with an AI assistant (Grok Bot).
++- **Generative image / 3D models used**: None.
++- **License / ownership**: Original procedural retrofit of Sector 2 Foundry kit for Asmongold AI Game Jam 2027.
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s2/README.md b/concept-art/world/2027-01-01/synthwave-retrofit/s2/README.md
+new file mode 100644
+index 0000000..a2edf31
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s2/README.md
+@@ -0,0 +1,44 @@
++# Sector 2 Foundry — Synthwave Retrofit (2027-01-01)
++
++Drop-in Synthwave texture & material retrofit for Sector 2 Foundry.
++**Zero FBX re-exports needed**: all 50 mesh names, UVs, pivots, tri counts, and Unity GUIDs are preserved identically.
++
++## Files Overwriting Existing Repo Paths (GUID-Preserving)
++
++| Staged file | Overwrites repo path | Change |
++|---|---|---|
++| `Assets/_Game/Environment/Sector2/Foundry/M_S2_KitAtlas.mat` | Same | Same GUIDs; `_EmissionColor` tuned `1.8 → 1.2` for controlled low bloom & crisp Low fallback. |
++| `Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_albedo.png` | Same | Recoloured 1024×512 4×2 atlas to Synthwave dark foundry indigo-slate + cyan strips + muted below-decks amber + locked `#8E5BD8`. |
++| `Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_emission.png` | Same | Cyan lane emission + modest wall-trim magenta + below-decks amber glow + locked `#8E5BD8`. Zero floor emission. |
++| `Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_metallic.png` | Same | Matte combat arena floor, chrome-gold trim metallic preserved. |
++| `Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_metallic_smoothness.png` | Same | Unity URP packed RGBA (R=Metallic, A=Smoothness). |
++| `Assets/_Game/Environment/Sector2/Foundry/Textures/s2_kit_atlas_roughness.png` | Same | High roughness on combat hex floor to prevent glare. |
++
++## Palette Before → After (Hex)
++
++| Atlas Cell | Before (Foundry) | After (Synthwave) | Floor / Wall Rule |
++|---|---|---|---|
++| `(0,0)` Charcoal Lit | `#3A3E47` | `#21263D` | Dark foundry indigo-slate; zero magenta |
++| `(1,0)` Charcoal Shadow | `#23262C` | `#14182A` | Deep indigo shadow; zero magenta |
++| `(2,0)` Hex Arena Floor | `#232429` | `#0E1222` / `#14192E` (cyan seam `#165672`) | 28 m arena combat floor; matte, zero magenta |
++| `(3,0)` Underside | `#3A3532` | `#1A162A` | Undersides only |
++| `(0,1)` Gold Trim | `#C9A45C` | `#D09E48` + modest `#B8328E` hairline | Wall panels/trims only (off combat floors) |
++| `(1,1)` Cyan Strip | `#3CDFE7` / `#62F9FA` | `#14A8C4` / `#2AE8F8` | High albedo contrast for bloom-OFF |
++| `(2,1)` Interactable | `#8E5BD8` | `#8E5BD8` (**UNCHANGED**) | Locked to CP pad, printer, gate seal |
++| `(3,1)` Molten Trough | `#D98A2B` / `#3A3532` | `#C67E2A` / `#E8A842` on `#1A1428` | Below decks only; zero telegraph red |
++
++## Telegraph Readability Verification (White `#FFFFFF` + Red `#E0402F`)
++
++| View | Floor Median | White vs Floor WCAG | Red vs Floor WCAG | Red vs Floor ΔE | Floor Magenta % |
++|---|---|---|---|---|---|
++| 28 m Arena BEFORE | `#57524E` | 7.49 | 1.82 | 74.8 | 0.00% |
++| **28 m Arena AFTER (High/Med Bloom)** | `#201E30` | **16.08** | **4.50** | **94.4** | **0.04%** |
++| **28 m Arena AFTER (Low Bloom OFF)** | `#1F1D2E` | **15.98** | **3.88** | **88.3** | **0.03%** |
++| Approach BEFORE | `#605652` | 7.02 | 1.68 | 72.0 | 0.00% |
++| **Approach AFTER** | `#0F0F29` | **18.61** | **5.55** | **102.2** | **0.00%** |
++
++## Previews & Lighting Preset
++- `concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/01_s2_arena_before_after.png`
++- `concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/02_s2_approach_before_after.png`
++- `concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/03_s2_low_nobloom_fallback.png`
++- `concept-art/world/2027-01-01/synthwave-retrofit/s2/s2_lighting_synthwave.json`
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/01_s2_arena_before_after.png b/concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/01_s2_arena_before_after.png
+new file mode 100644
+index 0000000..e48e317
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/01_s2_arena_before_after.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:cff1be85886424367e9f31af189a0933eb41c56c248639558baa7dde76ae05c8
++size 825681
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/02_s2_approach_before_after.png b/concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/02_s2_approach_before_after.png
+new file mode 100644
+index 0000000..84e356d
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/02_s2_approach_before_after.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:b42e44782ff5eabafd4da8e2e9b05df96c79f3857149f2923bbe09984e55fc62
++size 759692
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/03_s2_low_nobloom_fallback.png b/concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/03_s2_low_nobloom_fallback.png
+new file mode 100644
+index 0000000..b4a7484
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s2/previews/03_s2_low_nobloom_fallback.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:6a6e087b9994d407ed519d52867bede3d4d808535da113772efe97e9f3453787
++size 531589
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s2/s2_contrast_metrics.json b/concept-art/world/2027-01-01/synthwave-retrofit/s2/s2_contrast_metrics.json
+new file mode 100644
+index 0000000..0913a00
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s2/s2_contrast_metrics.json
+@@ -0,0 +1,122 @@
++{
++  "v1_arena_before": {
++    "floor_median_rgb": [
++      87,
++      82,
++      78
++    ],
++    "floor_median_hex": "#57524E",
++    "red_mean_rgb": [
++      223.6,
++      64.4,
++      47.5
++    ],
++    "white_mean_rgb": [
++      252.2,
++      251.4,
++      251.4
++    ],
++    "red_px_count": 17822,
++    "white_px_count": 6370,
++    "white_vs_floor_wcag": 7.49,
++    "red_vs_floor_wcag": 1.82,
++    "red_vs_floor_delta_e": 74.8,
++    "floor_magenta_pct": 0.0
++  },
++  "v1_arena_after": {
++    "floor_median_rgb": [
++      32,
++      30,
++      48
++    ],
++    "floor_median_hex": "#201E30",
++    "red_mean_rgb": [
++      244.1,
++      71.1,
++      54.2
++    ],
++    "white_mean_rgb": [
++      254.8,
++      253.2,
++      253.0
++    ],
++    "red_px_count": 17796,
++    "white_px_count": 6452,
++    "white_vs_floor_wcag": 16.08,
++    "red_vs_floor_wcag": 4.5,
++    "red_vs_floor_delta_e": 94.4,
++    "floor_magenta_pct": 0.036
++  },
++  "v1_arena_after_low_nobloom": {
++    "floor_median_rgb": [
++      31,
++      29,
++      46
++    ],
++    "floor_median_hex": "#1F1D2E",
++    "red_mean_rgb": [
++      223.7,
++      64.4,
++      47.4
++    ],
++    "white_mean_rgb": [
++      251.8,
++      251.2,
++      251.4
++    ],
++    "red_px_count": 17828,
++    "white_px_count": 6356,
++    "white_vs_floor_wcag": 15.98,
++    "red_vs_floor_wcag": 3.88,
++    "red_vs_floor_delta_e": 88.3,
++    "floor_magenta_pct": 0.032
++  },
++  "v2_approach_before": {
++    "floor_median_rgb": [
++      96,
++      86,
++      82
++    ],
++    "floor_median_hex": "#605652",
++    "red_mean_rgb": [
++      223.7,
++      65.0,
++      48.3
++    ],
++    "white_mean_rgb": [
++      253.9,
++      253.3,
++      253.1
++    ],
++    "red_px_count": 16207,
++    "white_px_count": 7729,
++    "white_vs_floor_wcag": 7.02,
++    "red_vs_floor_wcag": 1.68,
++    "red_vs_floor_delta_e": 72.0,
++    "floor_magenta_pct": 0.0
++  },
++  "v2_approach_after": {
++    "floor_median_rgb": [
++      15,
++      15,
++      41
++    ],
++    "floor_median_hex": "#0F0F29",
++    "red_mean_rgb": [
++      252.1,
++      75.2,
++      58.4
++    ],
++    "white_mean_rgb": [
++      254.8,
++      254.0,
++      254.0
++    ],
++    "red_px_count": 16170,
++    "white_px_count": 7913,
++    "white_vs_floor_wcag": 18.61,
++    "red_vs_floor_wcag": 5.55,
++    "red_vs_floor_delta_e": 102.2,
++    "floor_magenta_pct": 0.0
++  }
++}
+\ No newline at end of file
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s2/s2_lighting_synthwave.json b/concept-art/world/2027-01-01/synthwave-retrofit/s2/s2_lighting_synthwave.json
+new file mode 100644
+index 0000000..5e859a4
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s2/s2_lighting_synthwave.json
+@@ -0,0 +1,75 @@
++{
++  "sector": "Sector 2 — Foundry (Synthwave Retrofit)",
++  "pipeline": "Unity URP 6000.7.1f1 — Baked Lighting (60 FPS Low/Medium on RTX 2070)",
++  "skybox_material": "Assets/_Game/Environment/Shared/Synthwave/M_Synthwave_Skybox.mat",
++  "skybox_rotation_deg": 180,
++  "palette_rules": {
++    "forbidden_light_colours": [
++      "pure white #FFFFFF (white telegraph)",
++      "telegraph red #E0402F (red telegraph)",
++      "purple #8E5BD8 (interactables only)"
++    ],
++    "base_mood": "Heavy industrial dark indigo-slate Foundry under a retro sunset sky; cyan-dominant floor grid dimmed 75% across the 28 m boss arena; muted amber slag strictly below decks."
++  },
++  "directional_key": {
++    "mode": "Baked",
++    "color_hex": "#998FF0",
++    "intensity": 1.2,
++    "rotation_euler_deg": [
++      26,
++      25,
++      0
++    ],
++    "shadow_strength": 0.72,
++    "note": "Cool indigo directional key keeps the 28 m combat arena floor dark so white/red boss telegraphs pop."
++  },
++  "sunset_rim_accent": {
++    "mode": "Baked (low-angle horizon rim)",
++    "color_hex": "#D48448",
++    "intensity": 0.4,
++    "rotation_euler_deg": [
++      10,
++      0,
++      0
++    ],
++    "note": "Low amber rim grazes upper arena wall panels and gantries without illuminating horizontal combat floor."
++  },
++  "ambient_environment": {
++    "mode": "Trilight",
++    "sky_color_hex": "#281948",
++    "equator_color_hex": "#362056",
++    "ground_color_hex": "#0C0F20",
++    "intensity_multiplier": 0.8
++  },
++  "fog": {
++    "enabled": true,
++    "mode": "Linear",
++    "color_hex": "#191334",
++    "start_m": 48,
++    "end_m": 195
++  },
++  "post_processing_bloom": {
++    "high": {
++      "enabled": true,
++      "threshold": 1.05,
++      "intensity": 0.26,
++      "scatter": 0.55
++    },
++    "medium": {
++      "enabled": true,
++      "threshold": 1.08,
++      "intensity": 0.18,
++      "scatter": 0.5
++    },
++    "low": {
++      "enabled": false,
++      "threshold": 1,
++      "intensity": 0,
++      "note": "Bloom OFF fallback retains 15.98:1 white and 3.88:1 red telegraph contrast on the 28 m arena."
++    }
++  },
++  "floor_grid_wiring": {
++    "traversal_decks": "M_Synthwave_FloorGrid_Lit or Decal Opacity 0.70",
++    "boss_arena_28m": "M_Synthwave_FloorGrid_CombatDim + T_Synthwave_Grid_CombatMask radial attenuation (0.25 center -> 1.0 rim)"
++  }
++}
+\ No newline at end of file
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s3/AI_DISCLOSURE_entry.md b/concept-art/world/2027-01-01/synthwave-retrofit/s3/AI_DISCLOSURE_entry.md
+new file mode 100644
+index 0000000..2c8d287
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s3/AI_DISCLOSURE_entry.md
+@@ -0,0 +1,6 @@
++## AI_DISCLOSURE Entry — Sector 3 Crown Spire Synthwave Retrofit (2027-01-01)
++
++- **Assets**: Recoloured `s3_kit_atlas_{albedo,emission,metallic,roughness}.png`, new dedicated `s3_kit_atlas_metallic_smoothness.png`, updated `M_S3_KitAtlas.mat`, `s3_lighting_synthwave.json`, and before/after previews.
++- **Tools used**: Python/Pillow procedural atlas script (`make_sector_atlases.py`) and Blender 5.3.1 headless Cycles preview script (`render_s3_previews.py`) written with an AI assistant (Grok Bot).
++- **Generative image / 3D models used**: None.
++- **License / ownership**: Original procedural retrofit of Sector 3 Crown Spire kit for Asmongold AI Game Jam 2027.
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s3/README.md b/concept-art/world/2027-01-01/synthwave-retrofit/s3/README.md
+new file mode 100644
+index 0000000..512c5a2
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s3/README.md
+@@ -0,0 +1,48 @@
++# Sector 3 Crown Spire — Synthwave Retrofit (2027-01-01)
++
++Drop-in Synthwave texture & material retrofit for Sector 3 Crown Spire, plus S3's own dedicated URP packed Metallic/Smoothness map.
++**Zero FBX re-exports needed**: all 50 mesh names, UVs, pivots, tri counts, and Unity GUIDs are preserved identically.
++
++## Files Overwriting / Adding to Repo Paths
++
++| Staged file | Repo target path | Action |
++|---|---|---|
++| `Assets/_Game/Environment/Sector3/CrownSpire/M_S3_KitAtlas.mat` | Overwrites existing | Keeps existing GUIDs; `_EmissionColor` tuned `1.8 → 1.2`. **See Unity Wiring Note below for `_MetallicGlossMap`.** |
++| `Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_albedo.png` | Overwrites existing | Recoloured 1024×512 4×2 atlas from ivory/jade to Synthwave dark twilight-indigo + cyan + cobalt lift + locked `#8E5BD8`. |
++| `Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_emission.png` | Overwrites existing | Cyan route strips + cobalt lift glow + modest wall-trim magenta + locked `#8E5BD8`. Zero floor emission. |
++| `Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic.png` | Overwrites existing | Matte floors/panels, chrome-gold trim metallic preserved. |
++| `Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_roughness.png` | Overwrites existing | High roughness on combat floors to prevent glare. |
++| `Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic_smoothness.png` | **NEW FILE** | Dedicated Unity URP packed RGBA (R=Metallic, G=0, B=0, A=Smoothness=255-Roughness) for S3. |
++
++## Important Unity Wiring Note — S3 Dedicated Metallic/Smoothness Slot
++- Currently `M_S3_KitAtlas.mat` has `_MetallicGlossMap` pointing at GUID `0fe3c6c9aa174571980ff3544e5a5157` (which is **Sector 2's** `s2_kit_atlas_metallic_smoothness.png`).
++- Because we do not hand-edit `.meta` GUIDs, after Unity imports the new `Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic_smoothness.png` (set **sRGB: OFF**, **Alpha Source: Input Texture Alpha**), assign it to `M_S3_KitAtlas.mat`'s **Metallic Map (`_MetallicGlossMap`)** slot so S3 no longer depends on Sector 2's packed map.
++
++## Palette Before → After (Hex)
++
++| Atlas Cell | Before (Crown Spire Ivory/Jade) | After (Synthwave) | Floor / Wall Rule |
++|---|---|---|---|
++| `(0,0)` Primary Steel | `#9E9A90` (matte ivory) | `#2A304E` (matte twilight-indigo) | Matte, zero white glare, zero magenta |
++| `(1,0)` Shadow Steel | `#23262C` | `#161A2E` | Deep spire indigo; zero magenta |
++| `(2,0)` Hex Arena Floor | `#232429` | `#0F1324` / `#151B31` (cyan seam `#185876`) | 48 m arena & combat decks; matte, zero magenta |
++| `(3,0)` Underside | `#3A3532` | `#1A162A` | Undersides only |
++| `(0,1)` Gold Trim | `#C9A45C` | `#D09E48` + modest `#B8328E` hairline | Wall/spire trims only (off combat floors) |
++| `(1,1)` Cyan Route | `#2E9FAA` / `#35909C` | `#1294AE` / `#20D0E2` | High albedo contrast for bloom-OFF |
++| `(2,1)` Interactable | `#8E5BD8` | `#8E5BD8` (**UNCHANGED**) | Locked to CP pad, printer, gate seal |
++| `(3,1)` Lift Blue | `#2878D0` | `#2080E0` / `#3EACF4` | Electric synthwave cobalt-cyan lifts |
++
++## Telegraph Readability Verification (White `#FFFFFF` + Red `#E0402F`)
++
++| View | Floor Median | White vs Floor WCAG | Red vs Floor WCAG | Red vs Floor ΔE | Floor Magenta % |
++|---|---|---|---|---|---|
++| 48 m Arena BEFORE | `#44474F` | 8.84 | 2.21 | 80.5 | 0.00% |
++| **48 m Arena AFTER (High/Med Bloom)** | `#201E30` | **15.73** | **4.27** | **91.9** | **0.00%** |
++| **48 m Arena AFTER (Low Bloom OFF)** | `#201D2F` | **15.64** | **3.90** | **87.3** | **0.00%** |
++| Squad Deck BEFORE | `#40424C` | 9.84 | 2.36 | 81.9 | — (gate seal in ROI) |
++| **Squad Deck AFTER** | `#1D1B32` | **16.59** | **4.96** | **98.2** | — (gate seal in ROI) |
++
++## Previews & Lighting Preset
++- `concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/01_s3_arena48_before_after.png`
++- `concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/02_s3_deck_before_after.png`
++- `concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/03_s3_low_nobloom_fallback.png`
++- `concept-art/world/2027-01-01/synthwave-retrofit/s3/s3_lighting_synthwave.json`
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/01_s3_arena48_before_after.png b/concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/01_s3_arena48_before_after.png
+new file mode 100644
+index 0000000..22d3899
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/01_s3_arena48_before_after.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:4a5bc33732d93c2df9aff7703ddf142bed41e1206c35520f6fa8cfdbbdae0770
++size 777607
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/02_s3_deck_before_after.png b/concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/02_s3_deck_before_after.png
+new file mode 100644
+index 0000000..5733b9e
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/02_s3_deck_before_after.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:7f995a928cb52973000dafcb0e0a38646877b37370f5ffd43de4e1b75cca372e
++size 818224
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/03_s3_low_nobloom_fallback.png b/concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/03_s3_low_nobloom_fallback.png
+new file mode 100644
+index 0000000..ea8d147
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s3/previews/03_s3_low_nobloom_fallback.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:940a7b519e6574539ff834de2d584e32e73a7b28ae45aecf58dddeff9f59159f
++size 489074
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s3/s3_contrast_metrics.json b/concept-art/world/2027-01-01/synthwave-retrofit/s3/s3_contrast_metrics.json
+new file mode 100644
+index 0000000..2bf412e
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s3/s3_contrast_metrics.json
+@@ -0,0 +1,122 @@
++{
++  "v1_arena48_before": {
++    "floor_median_rgb": [
++      68,
++      71,
++      79
++    ],
++    "floor_median_hex": "#44474F",
++    "red_mean_rgb": [
++      223.6,
++      66.1,
++      49.7
++    ],
++    "white_mean_rgb": [
++      252.0,
++      248.5,
++      248.0
++    ],
++    "red_px_count": 8200,
++    "white_px_count": 2666,
++    "white_vs_floor_wcag": 8.84,
++    "red_vs_floor_wcag": 2.21,
++    "red_vs_floor_delta_e": 80.5,
++    "floor_magenta_pct": 0.0
++  },
++  "v1_arena48_after": {
++    "floor_median_rgb": [
++      32,
++      30,
++      48
++    ],
++    "floor_median_hex": "#201E30",
++    "red_mean_rgb": [
++      237.0,
++      69.3,
++      52.9
++    ],
++    "white_mean_rgb": [
++      254.6,
++      249.9,
++      250.5
++    ],
++    "red_px_count": 8121,
++    "white_px_count": 2717,
++    "white_vs_floor_wcag": 15.73,
++    "red_vs_floor_wcag": 4.27,
++    "red_vs_floor_delta_e": 91.9,
++    "floor_magenta_pct": 0.0
++  },
++  "v1_arena48_after_low_nobloom": {
++    "floor_median_rgb": [
++      32,
++      29,
++      47
++    ],
++    "floor_median_hex": "#201D2F",
++    "red_mean_rgb": [
++      223.7,
++      65.9,
++      49.5
++    ],
++    "white_mean_rgb": [
++      251.9,
++      248.5,
++      249.0
++    ],
++    "red_px_count": 8179,
++    "white_px_count": 2651,
++    "white_vs_floor_wcag": 15.64,
++    "red_vs_floor_wcag": 3.9,
++    "red_vs_floor_delta_e": 87.3,
++    "floor_magenta_pct": 0.0
++  },
++  "v2_deck_before": {
++    "floor_median_rgb": [
++      64,
++      66,
++      76
++    ],
++    "floor_median_hex": "#40424C",
++    "red_mean_rgb": [
++      223.9,
++      64.7,
++      47.8
++    ],
++    "white_mean_rgb": [
++      253.7,
++      253.1,
++      253.0
++    ],
++    "red_px_count": 12023,
++    "white_px_count": 5760,
++    "white_vs_floor_wcag": 9.84,
++    "red_vs_floor_wcag": 2.36,
++    "red_vs_floor_delta_e": 81.9,
++    "floor_magenta_pct": 8.814
++  },
++  "v2_deck_after": {
++    "floor_median_rgb": [
++      29,
++      27,
++      50
++    ],
++    "floor_median_hex": "#1D1B32",
++    "red_mean_rgb": [
++      252.4,
++      74.9,
++      57.9
++    ],
++    "white_mean_rgb": [
++      254.8,
++      253.8,
++      253.8
++    ],
++    "red_px_count": 11943,
++    "white_px_count": 5962,
++    "white_vs_floor_wcag": 16.59,
++    "red_vs_floor_wcag": 4.96,
++    "red_vs_floor_delta_e": 98.2,
++    "floor_magenta_pct": 9.304
++  }
++}
+\ No newline at end of file
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s3/s3_lighting_synthwave.json b/concept-art/world/2027-01-01/synthwave-retrofit/s3/s3_lighting_synthwave.json
+new file mode 100644
+index 0000000..910097a
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s3/s3_lighting_synthwave.json
+@@ -0,0 +1,75 @@
++{
++  "sector": "Sector 3 — Crown Spire (Synthwave Retrofit)",
++  "pipeline": "Unity URP 6000.7.1f1 — Baked Lighting (60 FPS Low/Medium on RTX 2070)",
++  "skybox_material": "Assets/_Game/Environment/Shared/Synthwave/M_Synthwave_Skybox.mat",
++  "skybox_rotation_deg": 180,
++  "palette_rules": {
++    "forbidden_light_colours": [
++      "pure white #FFFFFF (white telegraph)",
++      "telegraph red #E0402F (red telegraph)",
++      "purple #8E5BD8 (interactables only)"
++    ],
++    "base_mood": "High-altitude twilight-indigo Crown Spire under the retro sunset; matte dark-indigo combat decks & 48 m Astra arena with cyan grid dimmed 75% in combat."
++  },
++  "directional_key": {
++    "mode": "Baked",
++    "color_hex": "#948AF2",
++    "intensity": 1.22,
++    "rotation_euler_deg": [
++      26,
++      25,
++      0
++    ],
++    "shadow_strength": 0.7,
++    "note": "Cool twilight-indigo key keeps the 48 m arena floor dark and matte."
++  },
++  "sunset_rim_accent": {
++    "mode": "Baked (low-angle horizon rim)",
++    "color_hex": "#D68A52",
++    "intensity": 0.42,
++    "rotation_euler_deg": [
++      10,
++      0,
++      0
++    ],
++    "note": "Shallow 10-deg horizon rim silhouettes the Titan Core Housing and spire segments without hitting combat floors."
++  },
++  "ambient_environment": {
++    "mode": "Trilight",
++    "sky_color_hex": "#26184A",
++    "equator_color_hex": "#341F58",
++    "ground_color_hex": "#0C0E20",
++    "intensity_multiplier": 0.82
++  },
++  "fog": {
++    "enabled": true,
++    "mode": "Linear",
++    "color_hex": "#181236",
++    "start_m": 60,
++    "end_m": 230
++  },
++  "post_processing_bloom": {
++    "high": {
++      "enabled": true,
++      "threshold": 1.05,
++      "intensity": 0.26,
++      "scatter": 0.55
++    },
++    "medium": {
++      "enabled": true,
++      "threshold": 1.08,
++      "intensity": 0.18,
++      "scatter": 0.5
++    },
++    "low": {
++      "enabled": false,
++      "threshold": 1,
++      "intensity": 0,
++      "note": "Bloom OFF fallback retains 15.64:1 white and 3.90:1 red telegraph contrast across the 48 m arena."
++    }
++  },
++  "floor_grid_wiring": {
++    "spiral_lanes_and_connectors": "M_Synthwave_FloorGrid_Lit or Decal Opacity 0.70",
++    "astra_arena_48m_and_squad_deck": "M_Synthwave_FloorGrid_CombatDim + T_Synthwave_Grid_CombatMask radial attenuation (0.25 center -> 1.0 rim)"
++  }
++}
+\ No newline at end of file
+diff --git a/docs/GDD.md b/docs/GDD.md
+index a224a91..da53fe0 100644
+--- a/docs/GDD.md
++++ b/docs/GDD.md
+@@ -1,12 +1,23 @@
+-# [TITLE] — Game Design Document v0.7.0 (revised draft)
++# [TITLE] — Game Design Document v0.7.1 (revised draft)
+ 
+ > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
+ > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
+ > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
+ > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
+ 
++## Changelog v0.7.1 (Jan 1, 2027)
++
++- **Home base — decided by Peter, 3:55 PM ET ("go with your default"):** each collected scrap gives 1 XP and also fills a spendable **scrap wallet**; spending never removes XP. Every post-boss printer has an instant link to the home base, plus a one-button return to where the player left. Each defeated girl adds one base expansion and a trophy of her stolen gear (gear only). The 3D printer and the resin caster each get 3–4 visual tiers, tied to scrap upgrades (§2.1, §10.1, §10.3, §10.6).
++- **Flag — change to the 11:37 AM decision:** Peter decided at 11:37 AM: "scrap counts as XP, and the printer doesn't charge." The 3:55 PM decision supersedes "the printer doesn't charge" **for the new printer and caster tiers only**. Free refinement charges and free ability switching stay free (§10.1, §10.2, §10.5).
++- **PROPOSED tuning:** wallet rules, travel timings, base layout, growth states, UI, minutes and scope cuts. See [home-base-spec.md](home-base-spec.md).
++- **Unity integration (§13.1):** marked the 1,139 XP bug fixed in `686cd99` and recorded the printer's remaining retired upgrades as open.
++- **Coordinator calls — DECIDED (coordinator), open to change if Peter objects:** accepted the tier costs and perks; the final-approach printer links to the base; the resin caster is a separate machine used only in the base; no refunds on tier purchases; no extra picked-Miyako squads are needed (§10.6, §11). Camera calls recorded in §5.2.
++- AI tools: **Grok Bot**.
++
+ ## Changelog v0.7.0 (Jan 1, 2027)
+ 
++- **Gameplay camera and Synthwave world style (Jan 1, 2027):** added the proposed close third-person camera, combat framing, punctuation and comfort settings (§5.2, [camera-spec.md](design/camera-spec.md)); recorded Peter's choice of Synthwave as the world style and its readability rules (§14).
++
+ - **Robot squad arsenal (PROPOSED tuning):** following Peter's requests at 3:32 PM and 3:34 PM ET, R-1, R-2 and R-3 receive energy blades, plasma pistols, plasma rifles, chakrams and techno-sorcery, and R-1 gains a Heavy Striker with an oversized chainsaw greatsword (§9.1–9.2). Full spec: [robot-arsenal-spec.md](robot-arsenal-spec.md).
+ - **Progression and pacing:** XP/scrap is unchanged at **1,129** when Miyako is fought and **842** when she is picked; level 10 is still reached before the Heptarch. Estimated run time increases by about 0.3–0.9 min (§11).
+ - This is a minor version bump because it adds seven robot loadouts, new attack types and new squad token rules.
+@@ -191,7 +202,7 @@
+ | Boss death | **Deathblow only.** A boss reaching 0 HP is forced into a posture break with a deathblow prompt that does not expire. |
+ | Powerhouse boss | Rebuilt as an original **industrial forge-brawler** archetype. No resemblance to any real person or existing character, and no borrowed quotes. |
+ | Pacing | **~54.5 min** first-run target (range 45–60). Fast, skilled run ≈ 35 min, still above the 30-min floor. |
+-| Progression | Levels 1–10 plus stolen abilities and slot-based traversal packs (§10.5). Recommended: scrap is XP; decision for Peter. No "pick 1 of 3" level-ups. |
++| Progression | Levels 1–10 plus stolen abilities and slot-based traversal packs (§10.5). Scrap is XP (Peter, 11:37 AM) and also fills a spendable wallet for the home-base printer and resin caster tiers (Peter, 3:55 PM; §10.6). No "pick 1 of 3" level-ups. |
+ | Content | Personality-based, Twitch-streamable outfits (§14), stylized non-gory violence (sparks, parts, shutdown), stream-safe. |
+ 
+ ---
+@@ -221,7 +232,7 @@ BOSS duel (multi-phase, parry spectacle, banter)
+    ↓
+ FINAL DEATHBLOW → astral hand takes boss gear → refit gear and gain her ability
+    ↓
+-3D/RESIN PRINTER (sector checkpoint hub): switch and refine stolen abilities
++3D/RESIN PRINTER (sector checkpoint hub): switch and refine stolen abilities; post-boss printers link to the HOME BASE (printer and resin caster tiers, trophies), then return
+    ↓
+ NEXT SECTOR ... → FINAL BOSS → RESCUE → MASK-SLIP ENDING
+ ```
+@@ -275,7 +286,7 @@ Source: Peter's protagonist spec. The v0.5.9 placeholder sheets at `concept-art/
+ 
+ | # | Conflict | Recommendation |
+ |---|---|---|
+-| 1 | "He brings them back to base" vs printers at in-sector checkpoints (K1 printer rooms with K2 exit corridors, and post-boss printers) | **Keep the in-sector printers.** The home base is where he learns the printer after T0. Later printers are forward outposts of the same network. Every printer refines stolen abilities. If Peter wants a literal return to base, let each checkpoint offer an instant link back (**PROPOSED**), but do not add return trips on foot: the campaign is a continuous descent and the §11 pacing has no room for them |
++| 1 | "He brings them back to base" vs printers at in-sector checkpoints (K1 printer rooms with K2 exit corridors, and post-boss printers) | **Keep the in-sector printers.** The home base is where he learns the printer after T0. Later printers are forward outposts of the same network. Every printer refines stolen abilities. **Decided (Peter, 3:55 PM):** every post-boss printer offers an instant link back to the home base, plus a one-button return to the spot the player left. No return trips on foot: the campaign is a continuous descent and the §11 pacing has no room for them (§10.6) |
+ | 2 | Boss-gear drops vs astral-hand intake | Boss gear is separate from scrap. After the final deathblow, the astral hand takes the boss's signature gear in §2.2 and the hero refits it onto his own equipment, gaining her ability (§10.2). It is not converted into XP or scrap. A boss's reward fires once and stays granted across deaths and loads |
+ | 3 | "Tech parts" as a possible second currency | **No second currency.** Scrap is XP. "Tech parts" is a cosmetic term for scrap fragments. Boss gear is stored as refitted equipment (§10.5) |
+ | 4 | The earlier quick hero setup also offered an **optional name** (§6.2 beat 1) | Removed in v0.5.9 because hair colour is the only customization. Peter can restore the name field if he considers it separate from appearance |
+@@ -781,6 +792,16 @@ Traversal powers come only from boss steals and are **permanently available in p
+ 
+ Calculate reach without Twin Thrusters. Kaede's blink requires a target and cannot cross traversal gates. Before boss 2, keep drops safe. **Both MVP and Target include Sector 2** (`sector2-greybox-spec.md`). The post-boss Sector 2 exit teaches the acrobatics pack; Sector 3 requires the same double jump and acrobatics in both builds.
+ 
++### 5.2 Gameplay camera (v0.7.0, PROPOSED tuning)
++
++Full spec: [camera-spec.md](design/camera-spec.md). **DECIDED (coordinator), open to change if Peter objects:** exploration keeps 3.3 m back with the right shoulder; Camera motion intensity defaults to 100%; Skybridge lock-on release stays 25 m; the mask reveal uses the fixed E4 face-and-shoulders shot from 13.00 to 18.00 s, not a slow push-in; the Titan grows from 8 m to 15 m, with giant-camera distances of 7.0 m (max 10 m) and 10.0 m (max 14 m). Extend the existing `ThirdPersonCameraRig` and the Cinemachine camera already in the project. The proposed values below supersede the earlier camera framing values once implemented; lock-on release distances stay unchanged.
++
++- **Exploration:** 3.3 m behind the hero, pivot 1.35 m, vertical FOV 60°, right shoulder offset 0.45 m. Idle pulls in to 2.8 m; sprint pulls out to 4.1 m, and parkour pulls out further. Gentle corridor auto-framing yields immediately to player input.
++- **Combat:** 3.8–4.6 m and 62° for one or two enemies, with soft lock-on framing the hero and target. Pull back to 5.0 m and 70° for three or more enemies, and up to 6.2 m and 78° for an off-screen ranged attacker or other visibility needs. White `#FFFFFF` and red `#E0402F` telegraphs must remain visible; keep off-screen edge cues.
++- **Punctuation:** perfect-parry and posture-break push-ins, deathblow cut on impact at 0.40 s (animation frame 13 at 30 fps), fixed boss intro shots, giant-punch slow-mo camera, gear-tear and a fixed E4 mask reveal. The hero remains faceless; shots of the girls use fixed shots and cuts.
++- **Comfort:** pause-menu **Camera motion intensity**, 0–100% (default 100%), and **Hit-stop zoom** (default On), next to **Hide ending subtitles**.
++- Estimated Unity work: **6.25 person-days**, starting with the exploration rig.
++
+ ---
+ 
+ ## 6. Story
+@@ -1656,7 +1677,7 @@ Rules: at most 2 robots attack at once (attack tokens), and at most one of them
+ 
+ ### 10.1 Economy
+ 
+-**Decided by Peter (v0.6.2): scrap is XP. 1 XP/scrap = 1 XP.** There is one saved counter, `totalXp`. Every reward below, plus squad-clear bonuses, feeds that counter through `OnScrapIntake`. The printer never charges scrap. In the tables, **XP/scrap** means this single unit.
++**Decided by Peter (v0.6.2): scrap is XP. 1 XP/scrap = 1 XP.** There is one saved counter, `totalXp`. Every reward below, plus squad-clear bonuses, feeds that counter through `OnScrapIntake`. The printer never charges scrap for refinements or ability switching. **Decided (Peter, 3:55 PM):** each scrap also fills a spendable wallet, which pays only for the new home-base printer and resin caster tiers (§10.6); spending never removes XP. In the tables, **XP/scrap** means this single unit.
+ 
+ | Source | XP/scrap |
+ |---|---:|
+@@ -1687,6 +1708,7 @@ Rules: at most 2 robots attack at once (attack tokens), and at most one of them
+ - **Home-base starter cache (v0.5.8, adopted):** one gold **#F2C94C** cache at local **(−4, 0, 3)** in the home-base printer room only, with **30 XP/scrap**. Cache body **0.8 × 0.8 × 0.8 m** (World's PROPOSED size, adopted). It is collected automatically within 1 m and does not reset on death or scene load. It adds **30 XP** and does not yet cause a level-up. The home-base printer shows how stolen abilities will be refined; the player interacts once to unlock the exit. The T0 training Striker drops no XP/scrap.
+ - **Sector 1:** in both builds, main-path robot drops give **78 XP/scrap**, plus **30** from squad clears = **108**. Optional detours add up to **65 XP/scrap**, and the boss gives **80 XP/scrap**.
+ - Printers: the home base after T0 and before Sector 1, and one checkpoint before each boss gate (and after each boss). No other printer room has a scrap cache.
++- **Home-base link — decided (Peter, 3:55 PM):** every post-boss printer links instantly to the home base, with a one-button return to the same spot. The final-approach printer also links (**DECIDED (coordinator), open to change if Peter objects**). Details in §10.6.
+ 
+ ### 10.2 Stolen boss gear and abilities (v0.6.1)
+ 
+@@ -1742,7 +1764,7 @@ The starter quick draw uses **V / D-pad Right**, which is separate from all thre
+ 
+ #### Printer upgrades and former boss gear (v0.6.1, PROPOSED)
+ 
+-- The printer **refines stolen abilities** and lets the player switch equipped abilities for free. Each defeated sector girl boss grants **one free refinement charge**, collected at her post-boss printer. Refinements never cost XP/scrap.
++- The printer **refines stolen abilities** and lets the player switch equipped abilities for free. Each defeated sector girl boss grants **one free refinement charge**, collected at her post-boss printer. Refinements never cost XP/scrap or wallet scrap. The wallet pays only for the separate printer and resin caster tiers in §10.6.
+ - Ability level 2: **+20%** damage and posture. Ability level 3: **+40%** damage and posture relative to level 1, and no cooldown reduction. For healing or turrets, scale the numeric damage only; do not increase Miyako's healing cap. Traversal packs are always passive and are not upgraded.
+ - **Former boss-gear blueprints:** Twin Thrusters, Core Plate and Titan Knuckle Servo are retired as new unlocks. Skill and stat growth now come from levels and stolen abilities. The former generic Blade, Body and Mobility purchases (§10.4) are also retired.
+ - The former stretch **Iaido Draw** Focus move and **Iaido Sheath** are superseded by the starter **Reversed Tide** quick draw (§4.7), so there is only one basic quick-draw move. Focus is not required for MVP.
+@@ -1766,6 +1788,7 @@ The starter quick draw uses **V / D-pad Right**, which is separate from all thre
+ - Left: **Stolen Gear** (passive traversal and signature abilities).
+ - Center: rotating 3D preview of the hero, showing the stolen gear refitted onto his equipment.
+ - Right: ability name, source girl, description, ability level, **Equip** and **Refine (free charge)** buttons. Refining uses one free refinement charge and does not deduct XP/scrap (§10.2, §10.5).
++- **Home base only (PROPOSED):** tabs **Printer tiers** and **Resin caster**, each tier showing its wallet cost, benefit and Buy / Locked / Owned. Show the wallet balance top right. Linked route printers add a **Home base** button (§10.6).
+ - Printing: 2 s printer animation (optional skip), whir SFX, stat change shown. **PROPOSED (v0.5.9):** the 3D/resin printer shows the hero holding the astral left hand over the printer while it reshapes the selected stolen gear, without feeding or deducting collected scrap; the duration is unchanged.
+ - Controller and keyboard navigable. Show **level, XP/scrap total and XP bar, and free refinement charges** top-right. There is no separate scrap balance or price display.
+ 
+@@ -1780,7 +1803,7 @@ The starter quick draw uses **V / D-pad Right**, which is separate from all thre
+ 
+ ### 10.4 Former printer upgrades
+ 
+-Retired in v0.6.2. Level-ups and stolen abilities replace the former generic purchases, and printer refinements are free (§10.2, §10.5). Do not create purchase data for the retired upgrades.
++Retired in v0.6.2. Level-ups and stolen abilities replace the former generic purchases, and printer refinements are free (§10.2, §10.5). Do not create purchase data for the retired upgrades. The home-base printer and resin caster tiers (§10.6) are new purchases paid from the wallet; they are not the retired upgrades.
+ 
+ ### 10.5 Progression: levels, XP and stolen powers (v0.6.1, PROPOSED)
+ 
+@@ -1794,6 +1817,8 @@ The player starts with only the starter moveset (§4.7) and grows through level-
+ 
+ Rejected: Option 2, which would have kept XP and spendable scrap as separate currencies.
+ 
++**Updated (Peter, 3:55 PM):** scrap still gives 1 XP, and the same amount also goes into a spendable **scrap wallet**. The wallet pays only for the home-base printer and resin caster tiers (§10.6). Spending never removes XP or levels, and free refinements stay free. This supersedes the 11:37 AM rule "scrap counts as XP, and the printer doesn't charge" for those new tiers only.
++
+ #### XP sources
+ 
+ | Source | XP/scrap (1 XP/scrap = 1 XP) |
+@@ -1914,7 +1939,18 @@ MVP Sector 2 uses two squads: **S1 = 44 + 15 clear = 59**, reaching **277 XP/scr
+ 
+ With Sector 4, **level 9 arrives at the second Sector 4 squad and level 10 at the third**, and the run ends at **1,129**. When Miyako is picked, Sector 4 is skipped and the run ends at **842**, as today. Levels stay 1–10. Both builds grant the acrobatics pack after slot 2.
+ - **Option A:** use the same level thresholds and scale each reward by **842 / (sum of that route's main-path rewards)**, or award fixed checkpoint XP. Prefer this simpler version: each of the 7 short girl fights gives **40 XP**, and the 7 squads before them each give a fixed **70 XP** total including robot drops (490), plus home-base 30 = **800**; add **42 XP** across the final approach = **842**. Slot rewards still come from the first and second fights.
+-- At level 10, further scrap still triggers the intake VFX but grants no additional level or spendable currency.
++- At level 10, further scrap still triggers the intake VFX and grants no additional level, but it still adds to the spendable wallet (§10.6).
++
++### 10.6 Home base: growth, scrap wallet, printer and resin caster tiers
++
++Full spec: [home-base-spec.md](home-base-spec.md). Structure **decided by Peter, 3:55 PM**; coordinator calls marked as such; remaining tuning **PROPOSED**.
++
++- **Wallet (decided):** every XP reward, including squad-clear bonuses, caches and boss rewards (80 / 100 / 120 / 120), adds the same amount to the wallet. The wallet ends at **1,129** on the main route and **842** when Miyako is picked, without optional caches. Spending never lowers XP.
++- **Tier costs (DECIDED (coordinator), open to change if Peter objects):** printer 100 / 160 / 310; resin caster 90 / 150 / 330; all six 1,140. A player who skips optional caches can buy 5 of 6 tiers (83%) on either route, but not all six.
++- **Printer tiers (DECIDED (coordinator), open to change if Peter objects):** P1 field repair, 15 HP once per printer visit; P2 one bonus free refinement charge; P3 full HP and posture once per printer visit.
++- **Resin caster (DECIDED (coordinator), open to change if Peter objects):** a separate machine, a bench used only in the base, that pours tinted resin coats onto the hero's katana fittings. C1 Grid Cyan, +5% posture damage on basic katana attacks; C2 Sunset Amber, +10 max posture; C3 Deep Chrome, +5% posture damage from parries. No tier changes parry windows or telegraph timing. **No refunds** on printer or caster tier purchases (**DECIDED (coordinator), open to change if Peter objects**).
++- **Travel (decided):** instant link from every post-boss printer to the base and one-button return. The final-approach printer also links (**DECIDED (coordinator), open to change if Peter objects**). PROPOSED: 0.35 s fades, route checkpoint unchanged, Retry unchanged.
++- **Growth (decided):** one expansion and one gear trophy per defeated girl. PROPOSED: four slot modules (E1 gallery, E2 caster bay, E3 portrait lounge, E4 lantern annex), per-girl trophy plinths, Synthwave style with no magenta except the chosen girl's portrait ring. States: only the starting K1 room at first, then 1–4 expansions; the Miyako-picked route ends at 3.
+ 
+ ---
+ 
+@@ -1928,7 +1964,7 @@ First-run estimates include learning, deaths and retries. **Every pick and its f
+ |---|---|---|---|
+ | 1 | Pairing Lounge intro | Title, hero setup, arrival (4 s), pick 1 of 9, sweet scene (5 s), kidnapping by the other seven, or by all eight when Miyako is picked (26 s in both builds) | 3 |
+ | 2 | T0 tutorial lane | Run, single jump, air dash, 1 training Striker (white parry, red dodge, posture, deathblow), quick draw | 3 |
+-| 2a | Home-base printer room | Collect 30 XP/scrap, inspect printer, lift down to Sector 1 | 1 |
++| 2a | Home-base printer room | Collect 30 XP/scrap, inspect printer and resin caster, lift down to Sector 1 | 1 |
+ | 3 | Sector 1 traversal | Skybridge lane, single jumps and air dashes, 1 optional cache | 2.5 |
+ | 4 | Sector 1 squads | 2–3 squads | 2.5 |
+ | 5 | Sector 1 boss | Lian, or Kaede if Lian is picked → steal double jump and her ability | 5.5 |
+@@ -2002,6 +2038,8 @@ These fast-run estimates are design estimates for the completed planned routes,
+ | **Main girl picked: Miyako fought** | **34.1 / 54.7** | **34.2 / 54.8** |
+ | **Miyako picked** (Sector 4 skipped) | **28.6 / 46.3** | **28.7 / 46.3** |
+ 
++**Home base (PROPOSED estimates):** base visits add about **+1.6 min skilled / +2.8 first-timer** on the main route and **+1.2 / +2.1** when Miyako is picked, giving **35.7 / 57.5** and **29.8 / 48.4**. With a visit from the final-approach printer: **36.0 / 58.0** and **30.1 / 48.9**. See [home-base-spec.md](home-base-spec.md) §5.2. The final-approach link is **DECIDED (coordinator), open to change if Peter objects**. Exact picked-route skilled estimate: 28.3 + 20/60 + 4 × 0.3 + 3 × 0.1 = **30.133 min**, so **no extra picked-Miyako squads** are un-held; both [sector4-miyako-stretch-spec.md](sector4-miyako-stretch-spec.md) §6.1 squads stay on hold.
++
+ 
+ ### 11.1 Path to 15 minutes (v0.5.7)
+ 
+@@ -2053,6 +2091,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
+ - Starter moveset (§4.7): three-hit katana light combo, one heavy, Reversed Tide quick draw; existing parry (perfect/normal), guard, posture for player and enemies, posture break, and **deathblow-only boss kills** including the forced break at 0 HP.
+ - 2 robot types (Striker, Gunner) in small squads; **scrap is XP** for levels 1–10 (§10.5).
+ - T0 tutorial lane and home-base printer room before Sector 1; only starter traversal before boss slot 1 (§6.2.2).
++- **Home base (decided structure, Peter 3:55 PM; MVP cut PROPOSED, about 3.6 person-days):** scrap wallet, base link and return on post-boss printers and the final-approach printer, greybox expansions with gear trophies, printer and resin caster tiers (§10.6).
+ - **3 sector slots + shared final boss:** Sector 1 (Lian → Kaede → Mireille), **shortened Sector 2** (Iris → Rhea → Noa; Noa also supports debug overrides), and Sector 3 Conductor with the Titan growth and slow-mo giant punch (Astra → Vela). Apply the fixed selection rule in §7.2.
+ 
+ - **Vela turret fallback (PROPOSED, inactive):** only if Peter approves a late fallback, disable only Vela's **turret module** (`VelaGadgetModule.enableTurrets = false`). She keeps her own prism beams, gravity well, wrench strike, misfire openings, Titan phases and rewards, with no HP or damage compensation. Drones have a separate flag, and the hero's Field Prism ability is independent. Use Astra's kit only as an interim placeholder if Vela's core fight is missing. The planned scope remains full.
+@@ -2074,6 +2113,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
+ - Full Heptarch Engine.
+ - All eight main girls' stolen abilities and refinements; all 32 personal banter lines and final-engine operator holograms.
+ - Foreshadowing comm messages; music and SFX pass; gamepad support.
++- **Home base Target cut (PROPOSED, about +3.2 person-days):** Synthwave base kit, detailed trophy props, portrait art, animated printer and caster tiers, dedicated upgrade screen (§10.6).
+ - 45–60 min playtime (**our own target**); estimated first run **54.5 min**; estimated boss and main-cast build cost **25 person-days**.
+ 
+ ### Stretch
+@@ -2202,7 +2242,9 @@ Checked read-only on `claude-mode` at **`6c0b4da`**, newer than **`c17d05b`**; `
+ | Ward lantern cleanse | **OPEN** | `34c4984`, `635e317` | Dodging through a lit lantern cleanses one stack (`Greybox/Sector4LanternWardBootstrap.cs:416-424`). Differences: one **static** 8 s cooldown darkens both lanterns (`:386`, `:423`); lanterns stand at radius **10 m** (`:103-104`) instead of 14 m; only an entry into the small collider counts (`:416-420`), not a dodge passing within 2.0 m; starting a dodge while already inside does nothing |
+ | Miyako gear-tear (handoff step 9) | **FIXED** | `f5df3a4` | `Flow/Sector4Flow.cs:31-43` starts the shared 2.50 s gear-tear and stays in Sector 4. `Flow/GearTearSequence.cs:105-114` detaches the gear, `:259-264` applies the plug-suit colour, and `:155-168` grants Lantern Exchange, then scrap, then gear acquired |
+ | Miyako reward ability (handoff step 10) | **OPEN** | `4a76935` | Lantern Exchange is usable: 15 HP heal, 12 s cooldown, three ticks of 5 / 4 (`Player/KatanaCombatController.cs:547-617`). `_lanternHealed` is **never reset** (`:67`, `:591-598`), so the 45 HP cap lasts for the whole scene instead of each boss encounter, including Heptarch retries. It also counts overhealing and silently replaces the Sector 3 signature ability (`Flow/GearTearSequence.cs:159`); the spec stores the extra ability for a printer choice |
+-| XP ending at 1,129, or 842 when Miyako is picked | **OPEN** | `f001725`; fallback from `45da707` | **Miyako picked: 842, correct.** Miyako fought: **1,139 XP/scrap** of nominal rewards instead of **1,129**. `Greybox/Sector4LanternWardBootstrap.cs:332` sets S4-S1's clear bonus to 0, but `Enemies/SquadDirector.cs:151` awards 10 whenever the bonus is 0. S4-S1 gives 62 instead of 52, so Sector 4 squads give **177** instead of 167. Both routes still reach the Heptarch at level 10. Separate display issue: the HUD's `Xp` stops counting once level 10 is reached (`Flow/RunState.cs:364-368`), and clear bonuses do not add to `Scrap` (`SquadDirector.cs:151`), so neither HUD counter shows the nominal total. The optional S4-O1 platform exists (`Sector4LanternWardBootstrap.cs:66`) but has no 30 XP pickup |
++| XP ending at 1,129, or 842 when Miyako is picked | **FIXED** | `686cd99`; originally `f001725`, fallback from `45da707` | **Miyako picked: 842. Miyako fought: 1,129.** At `71fb5d9`, `Enemies/SquadDirector.cs:187-188` awards `ClearBonusXp` as set, and S4-S1 keeps its 0 (`Greybox/Sector4LanternWardBootstrap.cs:347`); the old fallback of 10, which gave **1,139**, is removed. The same commit made `Xp` keep counting past level 10 (`Flow/RunState.cs:364-370`) and gave S4-O1 its 30 XP pickup (`Sector4LanternWardBootstrap.cs:66-76`). Remaining display and wallet work: clear bonuses still add XP only, so the HUD's `Scrap` counter is **65** below XP on the main route and **54** below when Miyako is picked. The new wallet must credit them (§10.6). |
++| Camera step 1 and related fixes | **IN PROGRESS** | reported by coordinator, Jan 1, 2027 | Unity has started camera step 1, the exploration rig (§5.2), plus three fixes: add Miyako to the lock-on search, measure lock-on release from the boss root, and set Iris’s intro to **6 s** instead of 2.67 s. Verify after completion that Miyako can be locked on, Iris releases beyond 30 m, and Iris’s intro lasts 6 s. |
++| Printer still offers retired upgrades | **OPEN** | checked at `71fb5d9` | `Flow/PrinterStation.cs:22-31` and `:152-163` still list the retired Tempered Edge, Posture Breaker, Reinforced Plating and Twin Thrusters, and spending a refinement charge raises those (`PrinterStation.cs:247`, `Flow/RunState.cs:305-311`). The GDD says refinements raise stolen abilities (§10.2); the generic purchases were retired in §10.4. Unused legacy prices remain in `PrinterStation.NextCost` (`:304-311`). Switch refinement charges to stolen abilities, and do not wire the new home-base tiers to these legacy upgrades (§10.6). |
+ | Sector 4 presentation (handoff step 11) | **OPEN** | `ee93c44`, `607e8f9` | Lantern posts and comm lines exist (`Greybox/Sector4LanternWardBootstrap.cs:232-279`). Miyako is still a capsule in play: `Bosses/MiyakoVisual.cs:11` keeps `UseModel` false. Elf owns the final art; placeholders do not need to block play |
+ | Sector 3 Crown Spire kit wired in | **FIXED** | `acb34ec`, `c9058ab`, `3374d76` | `Greybox/Sector3ApproachBootstrap.cs:111-122` and `Greybox/Sector3ArenaBootstrap.cs:41-57` place the kit; `Resources/Boss/Sector3Kit.asset` resolves 50 entries and contains all 44 pieces referenced by those scripts. Later fixes removed the sealed squad decks, lift jumps and fall-plane soft-lock (`Sector3ApproachBootstrap.cs:97-109`, `:293-300`, `:416-429`). Known non-blocking leftover from QA rr30: the permanent right seal blocks the optional S3-D side dive |
+ | Sector 3 connector layout | **FIXED** | `acb34ec` | `Greybox/Sector3ApproachBootstrap.cs:115-122` places two `s3_connector_4x12` pieces (4 × 12 m each), the first at the axis and the second halfway out, with `s3_anchor_gate_6x6` at the halfway point. Route 0, (23.96, 0, 1.41) (`:26`), is 24.0 m from the axis, so the total is 24 m and the gate is at 12 m |
+@@ -2265,8 +2307,18 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
+ - **Animation clip list (v0.6.9):** [animation-clip-list.md](animation-clip-list.md) lists **278 clips** for the hero and bosses: **214 new** clips to author, **58** that can be adapted (37 derived from other clips and 21 from the existing hero mockup), and **6** already in Unity. By tier: **P0 69, P1 38, P2 74, P3 33, P4 64**. The six Unity clips are the hero idle (P4) and five **P1** parkour clips from **`71f01fe`**: `Hero_WallRun`, `Hero_WallJump`, `Hero_CliffDive`, `Hero_CliffDive_Loop` and `Hero_SelfCatch`. The parkour clips are not yet wired to an Animator Controller and overlap five of the earlier P1 traversal entries; folding them into those entries would leave 273 clips. The later P0 batch in `16113e7` is noted in the list but not reflected in these status counts. Miyako owns **7** clips (4 new, 3 adapted), plus the hero ability `hero_ability_lantern_exchange`; all are P4. The two added Miyako clips, `miyako_lantern_burst` (adapted) and `miyako_intro` (new), are **flagged as proposed** and can use placeholders. Because she is pickable, `miyako_sweet` and `miyako_reunion` are needed. Deliver in priority order from P0 to P4; the fifteen starting P0 clips support the first friends playtest. The eight level 3–6 hero clips are also listed in §10.5.
+ 
+ - Style: stylized 3D anime, clean silhouettes, not chibi, not photoreal. Unity URP toon materials.
++
++- **World style — Synthwave (chosen by Peter, Jan 1, 2027, 3:50 PM ET):** a cyan-dominant grid that dims near combat, a sunset skybox, chrome and low bloom. This applies within the stylized anime direction; Elf still owns final art.
++  - **Combat dimming and backgrounds:** dim the grid when combat starts, and bias the camera so combat floors and enemies sit against dimmer backgrounds. Do not frame bright grid lines or the sunset directly behind a telegraphing enemy.
++  - **Telegraphs:** unchanged, white `#FFFFFF` for parry and red `#E0402F` for dodge. Keep bloom low so white telegraphs stay crisp.
++  - **Chrome:** chrome reflections must not create white-looking highlights that could be mistaken for telegraphs.
++  - **Astral hand:** keep the astral hand cyan `#00F0FF` distinct from the cyan grid, for example with a thin dark edge (**PROPOSED**).
++  - **Magenta:** the chosen girl's magenta `#E83BD0` stays off combat floors, including grid lines, decals and reflections.
++  - Details: [camera-spec.md](design/camera-spec.md) §4. Reference: `concept-art/world/2027-01-01/style-directions/PICK.md`.
++
+ - Palette: cool cyan/steel city, magenta **`#E83BD0`** (**PROPOSED**) / crimson accents for the chosen girl (magenta is reserved for her), white-gold parry sparks, red for danger telegraphs and the ending.
+ - **Reserved accent colors:** the chosen girl uses magenta **`#E83BD0`** (**PROPOSED**) for a thin rim light, a line under her subtitle name and a ring on her portrait, without tinting her whole outfit. Interaction purple `#8E5BD8` marks checkpoints, printers, boss gates and other interactables. Vela uses indigo `#2F55D4` and lime, **38°** of hue away from interaction purple; magenta remains reserved for the chosen girl. The Titan Core's accent tint and the Sector 3 boss accents follow whichever Conductor holds Sector 3 (§8.3).
++- **Home base (Peter picked Synthwave, 3:50 PM):** cyan-dominant grid, sunset skybox, chrome, low bloom. The base is not a combat floor, but it uses no magenta except the chosen girl's portrait ring `#E83BD0`. Trophies show stolen gear only, never a girl. Placeholder art; Elf owns the final look (§10.6).
+ - The Gunner's cyan-blue visor `#25AEF5` (**201°**) and Vela's indigo `#2F55D4` (**226°**) are **26°** of hue apart. Vela's indigo is also darker and deeper. This is acceptable because the Gunner and Vela never share the spotlight.
+ - **Outfits (v0.6.0):** outfits are personality-based and Twitch-streamable. Midriff, shoulders, shorts and tasteful cleavage are fine; no nudity, no sheer or see-through clothing, and all characters are clearly adult. No school settings or uniforms. This replaces the earlier rule requiring fully clothed combat outfits. Each girl's gear-stripped state is her original full-coverage plug suit (§2.3).
+ - Original designs only: no real people, no recognizable characters, no lookalikes. Neither Brawler should resemble any existing character.
+@@ -2298,7 +2350,7 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
+ | 9 | Dodge i-frames were 0.05–0.22 s | Define a clear starter dodge window | Use **0.00–0.20 s**; keep 5 m, 0.18 s and 0.45 s cooldown |
+ | 10 | Stretch Focus move Iaido Draw; Kaede also uses a draw-slash | Add one starter quick draw | Replace the stretch Focus move with **Reversed Tide**. Keep Kaede's teleport ability distinct (§4.7) |
+ | 11 | Internal floor 30+ min, target 45–60 min | **Corrected:** 20–33 min was QA's current run estimate (about 20.5 min skilled, about 33 min first clear), not a Peter target | **Closed as a design conflict.** Keep the 30+ min floor and 45–60 min target and the encounter-based level curve. New design estimates: **51 min MVP**, **54.5 min Target**. Continue measuring playtests because QA's current estimate is shorter |
+-| 12 | Scrap was previously spent at the printer | Level-up progression | **Closed — decided (v0.6.2): Option 1.** Scrap is XP; printer refinements are free. Option 2, separate XP and scrap, was rejected. `OnScrapIntake` feeds XP except for `BossGear` |
++| 12 | Scrap was previously spent at the printer | Level-up progression | **Closed — decided (v0.6.2): Option 1.** Scrap is XP; printer refinements are free. Option 2, separate XP and scrap, was rejected. `OnScrapIntake` feeds XP except for `BossGear`. **Updated (Peter, 3:55 PM):** scrap also fills a spendable wallet for the new home-base printer and resin caster tiers only; refinements stay free (§10.6) |
+ | 13 | Existing controller docs and some level descriptions allow aerial attacks, dash strike and wall run from the start | Starter kit must be minimal | Lock those moves behind levels or boss steals. Keep air dash as the airborne form of the starter dodge because existing early 8 m gaps require it. If Peter wants no air dash at the start, convert those early gaps to stepping platforms |
+ | 14 | Earlier notes in this revision could have been read as changing the final boss | **Correction:** Heptarch Engine remains the final boss | **Closed.** The Heptarch Engine remains the final boss. **v0.6.9:** Miyako is added and pickable as the stretch Sector 4 boss (§6.5) |
+ | 15 | Existing falls into voids already respawn the hero; ordinary landings had no separate fall damage | Slot 2 adds cliff dive and self-catch | Add fall damage only to new marked hard-landing floors after slot 2. Keep earlier drops and scripted shafts safe |
+@@ -2315,6 +2367,7 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
+ 4. **Pick-1-of-3 level-ups:** this draft uses automatic fixed level-ups (§10.5). Confirm.
+ 5. **Title and final girl names.**
+ 6. **Dialogue:** subtitles only, or original voices?
++7. **Home base:** **closed — DECIDED (coordinator), open to change if Peter objects.** Tier costs and perks accepted; the final-approach printer links to the base; the resin caster is a separate machine used only in the base; no refunds; no extra picked-Miyako squads ([home-base-spec.md](home-base-spec.md) §5.2, §7).
+ 
+ ### For Elf (The Nose Knows) — boss art and spectacle direction
+ 
+@@ -2360,3 +2413,5 @@ Add these entries to `AI_DISCLOSURE.md` when the doc is committed.
+ | Grok Bot (Jam Game & Boss Designer) | In-place v0.6.9 update: approved Miyako cinematics, animation clip additions, and squad-lock run-time estimates, based on a read-only check of commit ee93c44 | Jan 1, 2027 (America/Detroit) |
+ | Grok Bot (Jam Game & Boss Designer) | In-place v0.6.9 update: Unity integration status recheck, and proposed extra time for the picked-Miyako route, based on a read-only check of commit 6c0b4da | Jan 1, 2027 (America/Detroit) |
+ | Grok Bot (Jam Game & Boss Designer) | GDD v0.7.0 robot arsenal update and robot-arsenal spec, including the Heavy Striker, based on a read-only check of commit 6c0b4da | Jan 1, 2027 (America/Detroit) |
++| Grok Bot (Jam Game & Boss Designer) | GDD v0.7.0 gameplay camera section, camera spec and Synthwave world-style note, based on a read-only check of commit 556f613 and the style choice in d78093a | Jan 1, 2027 (America/Detroit) |
++| Grok Bot (Jam Game & Boss Designer) | Hero home base spec and GDD patch: scrap wallet, base link, growth and trophies, printer and resin caster tiers, based on a read-only check of commit 71fb5d9 | Jan 1, 2027 (America/Detroit) |
+diff --git a/docs/design/SYNTHWAVE_UNITY_TODO.md b/docs/design/SYNTHWAVE_UNITY_TODO.md
+index 429a06f..93f44ad 100644
+--- a/docs/design/SYNTHWAVE_UNITY_TODO.md
++++ b/docs/design/SYNTHWAVE_UNITY_TODO.md
+@@ -1,7 +1,21 @@
+ # Unity TODO: Synthwave skybox and floor grid
+ 
+-The shared Synthwave textures are imported under `Assets/_Game/Environment/Shared/Synthwave/`. Sector 1's scene does not reference these texture names yet.
++The shared Synthwave textures are imported under `Assets/_Game/Environment/Shared/Synthwave/`. Sector 1's scene does not reference these texture names yet. Skybox and grid wiring stays a Unity TODO.
+ 
+ Unity TODO:
+ - Create `M_Synthwave_Skybox` from `T_Synthwave_Skybox_1024.png` and assign it in Lighting, as described in `Assets/_Game/Environment/Shared/Synthwave/SHARED_SETUP_NOTES.md`.
+-- Apply the floor grid materials or decals from that same note. Do not cover white or red telegraphs.
++- Apply the floor grid with one of the two options below. Do not cover white or red telegraphs.
++
++## Option A: URP Lit material swap
++
++1. Traversal lanes (`M_Synthwave_FloorGrid_Lit`): Shader `Universal Render Pipeline/Lit`, Surface Opaque.
++   - Base Map: `T_Synthwave_Grid_Cyan_Albedo.png` (Tiling `0.5, 0.5` per 1 m UV or `1, 1` per 2 m tile)
++   - Emission ON, Emission Map `T_Synthwave_Grid_Cyan_Emission.png`, HDR Color `(1.15, 1.15, 1.15)`
++   - Smoothness `0.18`
++2. Combat arenas and squad pockets (`M_Synthwave_FloorGrid_CombatDim`): duplicate the above, swap the Emission Map to `T_Synthwave_Grid_Cyan_CombatDim_Emission.png` with HDR Color `(0.85, 0.85, 0.85)`.
++
++## Option B: decal or unlit overlay
++
++1. URP Decal Projector: material using `Shader Graphs/Decal` or built-in `Universal Render Pipeline/Decal`, Base Map `T_Synthwave_Grid_Cyan_Decal_Alpha.png`. Opacity `0.75` on traversal hallways, `0.25` over combat arenas and squad pockets.
++2. Plain Unlit Overlay Quad, if the URP Decal Renderer Feature is disabled on Low: `Universal Render Pipeline/Unlit`, Surface Transparent, Base Map `T_Synthwave_Grid_Cyan_Decal_Alpha.png`, Base Color alpha `0.65` traversal / `0.25` combat. Place `0.008 m` above the floor. Keep telegraph decals at `0.02 m` (render queue `3000+`) so telegraphs render above the grid.
++3. Optional radial attenuation: multiply grid opacity by `T_Synthwave_Grid_CombatMask.png` over circular arenas (S2 28 m, S3 48 m).
+diff --git a/docs/design/camera-spec.md b/docs/design/camera-spec.md
+index 3b50f55..c356638 100644
+--- a/docs/design/camera-spec.md
++++ b/docs/design/camera-spec.md
+@@ -1,7 +1,9 @@
+ # Gameplay camera spec — PROPOSED tuning
+ 
+ > **Status:** Proposal, Jan 1, 2027, for GDD v0.7.0. Checked read-only against `zurgace/aigamejamarpg` `claude-mode` at **`556f613`**; the later commit **`d78093a`** only adds the world-style choice and does not change the scripts cited here.
+-> **Every tuned number in this document is PROPOSED**, including every value in every table. Values quoted from the current build are identified as current values. Existing gameplay timings (deathblow, intro lengths, slow-mo windows, gear-tear) stay as they are.
++> **Coordinator calls — DECIDED (coordinator), open to change if Peter objects:** exploration stays 3.3 m back with the right shoulder; Camera motion intensity defaults to 100%; Skybridge lock-on release stays 25 m; the mask reveal uses the fixed E4 face-and-shoulders shot; the Titan grows from 8 m to 15 m. See §7.
++>
++> **Every other tuned number in this document is PROPOSED**, including every other value in every table. Values quoted from the current build are identified as current values. Existing gameplay timings (deathblow, intro lengths, slow-mo windows, gear-tear) stay as they are.
+ > **Conventions:** All FOVs are Unity vertical FOV. Distances are metres behind the follow pivot. `f` = elapsed frames at 60 fps, counting the start as 0. Code paths are relative to `Assets/_Game/Scripts/` unless they start with another top-level folder. Events marked **new** do not exist yet.
+ > **Goal:** A close, low, character-focused action camera with fast but stable movement, strong feedback on parries, and short finishers. Original camera work only; nothing is reused from `zurgace/placeholder-mmo`. Character names are placeholders.
+ 
+@@ -29,7 +31,7 @@ Proposed rule: keep the existing **25 / 30 / 52 / 40 / 44 m** values. The brief
+ 
+ | Arena | Existing release | Code and data | Finding |
+ |---|---|---|---|
+-| Skybridge, Sector 1 | 25 m | `Assets/_Game/Resources/Boss/Sector1.asset:24`; `Bosses/DuelistContentFactory.cs:24`; `Bosses/DuelistBossController.cs:33`; `Bosses/KaedeBossController.cs:24` | Keep 25 m, just over the 24 m arena diameter |
++| Skybridge, Sector 1 | 25 m | `Assets/_Game/Resources/Boss/Sector1.asset:24`; `Bosses/DuelistContentFactory.cs:24`; `Bosses/DuelistBossController.cs:33`; `Bosses/KaedeBossController.cs:24` | **Keep 25 m**, just over the 24 m arena diameter. **DECIDED (coordinator), open to change if Peter objects** |
+ | Foundry, Sector 2 | 30 m | `Assets/_Game/Resources/Boss/Sector2.asset:25`; `Bosses/IrisBossController.cs:25`; `Bosses/RheaBossController.cs:24` | **Likely bug:** lock stores the child `Torso` (`Player/ThirdPersonCameraRig.cs:252-255`; `Greybox/Sector2FoundryBootstrap.cs:357-359`), but release uses `GetComponent` on that child (`Player/ThirdPersonCameraRig.cs:152-155`), so it falls back to 25 m. Store the boss root separately from the aim anchor |
+ | Sector 3, Titan | 52 m | `Assets/_Game/Resources/Boss/Sector3.asset:25`; `Bosses/ConductorContentFactory.cs:23`; `Bosses/ConductorBossController.cs:35` | Also used for acquisition (`Player/ThirdPersonCameraRig.cs:168-170`) |
+ | Sector 4, Miyako | 40 m | `Assets/_Game/Resources/Boss/Sector4.asset:26`; `Bosses/MiyakoBossController.cs:24` | **Likely bug:** `MiyakoBossController` is not an `ISector2Boss` (`Bosses/MiyakoBossController.cs:11`), is spawned alone (`Greybox/Sector4LanternWardBootstrap.cs:336`), and `ThirdPersonCameraRig` never lists it. From the code, she cannot be locked onto |
+@@ -54,10 +56,12 @@ Proposed acquisition (**PROPOSED**): Middle mouse / R3 picks the visible enemy w
+ 
+ Priority, highest first: death/retry reset and ending → gear-tear → deathblow → boss intro → giant-punch slow-mo → posture break → perfect parry → combat or exploration base. Collision constrains every gameplay state, and telegraph visibility overrides decorative effects. When two effects compete, use the larger offset; do not add them together.
+ 
+-## 1. Exploration camera — all values PROPOSED
++## 1. Exploration camera — values PROPOSED unless marked decided
+ 
+ ### 1.1 Rig values — PROPOSED
+ 
++Base exploration stays **3.3 m** behind the hero with the **right shoulder (0.45 m)**, as specced: **DECIDED (coordinator), open to change if Peter objects**.
++
+ | State | Distance | Pivot height | Vertical FOV | Shoulder offset (right) | Default pitch | Blend in / out | Hook |
+ |---|---:|---:|---:|---:|---:|---|---|
+ | Idle, after 3.0 s (180f) still | 2.8 m | 1.30 m | 55° | 0.50 m | keep player's pitch | 1.5 s (90f) in / 0.30 s (18f) out | grounded and planar speed < 0.2 m/s |
+@@ -191,7 +195,7 @@ Current code has only text labels for the test dummy and one boss (`UI/CombatHud
+ 
+ ### 2.6 Large bosses — PROPOSED
+ 
+-The brief describes the Titan as 12 m. The current design grows Astra or Vela to **about 8 m in P2 and 15 m in P3** (`docs/design/boss-sector3-astra.md` §6.4; scales 4 and 7.5 in `Data/TitanModuleData.cs:9-10`). The Heptarch is about **12 m** (`Greybox/CradleChamberBootstrap.cs:213-214`). Drive framing from the boss's actual bounds. If the Titan is changed to 12 m, use the Heptarch row for it.
++**DECIDED (coordinator), open to change if Peter objects:** Astra or Vela grows to **about 8 m in P2 and 15 m in P3** (`docs/design/boss-sector3-astra.md` §6.4; scales 4 and 7.5 in `Data/TitanModuleData.cs:9-10`). The Heptarch is a separate boss and remains about **12 m** (`Greybox/CradleChamberBootstrap.cs:213-214`). Drive framing from the boss's actual bounds.
+ 
+ | Boss | Distance | Pivot height | Vertical FOV | Shoulder offset |
+ |---|---:|---:|---:|---:|
+@@ -200,6 +204,8 @@ The brief describes the Titan as 12 m. The current design grows Astra or Vela to
+ | Titan P3, about 15 m | **10.0 m**, max 14 m | 2.8 m | **74°** | 0.80 m |
+ | Heptarch, about 12 m, all phases | **9.0 m**, max 13 m | 2.4 m | **72°** | 0.70 m |
+ 
++**Giant-framing recheck for 8 m and 15 m:** keep the distances above. This is a geometric check, not a Unity test. With the camera directly behind the hero and the boss root 5 m in front of the hero, P2 at 7.0 m camera distance and 2.0 m height spans about **42.5°** from the hero’s feet to the Titan’s head (FOV 68°); P3 at 10.0 m and 2.8 m spans about **54.8°** (FOV 74°). The P3 body is 8 m wide (`boss-sector3-astra.md`), so the hero is normally at least about 4–5 m from its root. In that P3 case, a centred view aims about **11.7° upward**. If the head leaves the frame, the existing priority still keeps the hero and nearby floor telegraphs visible. Both maximum pull-backs (10 m P2, 14 m P3) remain subject to camera collision near the edges of the 48 × 48 m Titan arena. The 52 m Sector 3 lock-on release is unchanged.
++
+ - Giant aim weights: hero 0.65, active attacking limb or core 0.25, other anchors 0.10. Pitch usually sits between **−8° and 12°**. Priority: hero → floor telegraphs near the hero → the limb that is telegraphing → core → rest of the boss. The top of a giant's head may leave the frame when the hero stands close; its telegraph may not.
+ - If adds make 3 or more active enemies, add **1.0 m**, within the maximum.
+ - Unless the fixed growth shot in §3.4 is used, blend between Titan phases over **0.8 s (48f)** on `OnTitanGrowthStarted`.
+@@ -273,13 +279,13 @@ Use fixed shots and cut at the existing nameplate time. Keep every existing intr
+ | Boss | Existing length and hook | First shot | Second shot, from nameplate | Return | Retry |
+ |---|---|---|---|---|---|
+ | **Lian** (also Kaede, Mireille) | **5.33 s = 16/3 s (320f)**; `Bosses/DuelistBossController.cs:153-163` | 0–2.67 s (0–160f): fixed wide shot, **6.0 m** from her, **1.60 m** high, FOV **50°**, showing her stance and glaive | 2.67 s (160f): cut to rear over-the-shoulder shot behind the hero, **4.5 m**, FOV **55°**, her salute centered | 4.93–5.33 s | **2.67 s (160f)** |
+-| **Iris** | Design **6.00 s (360f)**; `boss-sector2-iris.md` §7.1. **Code ends her intro at 2.67 s** (`Bosses/IrisBossController.cs:166-168`); fix that to 6.00 s before syncing the camera | 0–3.00 s (0–180f): fixed wide shot, **7.0 m**, **1.70 m** high, FOV **55°**, including the ring she tosses | 3.00 s (180f): cut to rear over-the-shoulder shot behind the hero, **4.5 m**, **1.60 m** high, FOV **55°**, showing her bow and kicking stance | 5.60–6.00 s | **3.00 s (180f)** |
++| **Iris** | Design **6.00 s (360f)**; `boss-sector2-iris.md` §7.1. **Code ends her intro at 2.67 s** (`Bosses/IrisBossController.cs:166-168`); fix that to 6.00 s before syncing the camera; **in progress in Unity** | 0–3.00 s (0–180f): fixed wide shot, **7.0 m**, **1.70 m** high, FOV **55°**, including the ring she tosses | 3.00 s (180f): cut to rear over-the-shoulder shot behind the hero, **4.5 m**, **1.60 m** high, FOV **55°**, showing her bow and kicking stance | 5.60–6.00 s | **3.00 s (180f)** |
+ | **Astra** | **6.40 s (384f)**; `Data/TitanModuleData.cs:27-29` | 0–3.20 s (0–192f): fixed wide shot, **10.0 m**, **1.80 m** high, FOV **60°**, showing human-size Astra, her astrolabe and the Titan Core behind her | 3.20 s (192f): cut to rear shot behind the hero, **4.5 m**, FOV **55°**, Astra and the core visible | 6.00–6.40 s | **3.20 s (192f)** |
+ | **Titan** | No separate intro; Astra is human-size during hers. Growth runs within **6.40 s (384f)** from the non-final deathblow start | 0–0.90 s: deathblow camera. At **0.90 s (54f)**, `OnTitanGrowthStarted`: cut to a fixed wide shot **16 m** from the growth marker, **2.0 m** high, FOV **65°**, showing the hero and her full height | Hold through growth; `OnTitanGrowthEnded` at **3.30 s (198f)** | Cut or blend **0.80 s (48f)** to the new giant framing, ending at **6.40 s** | No replay |
+ | **Miyako** | **6.00 s (360f)**; nameplate at 3.00 s; `Bosses/MiyakoBossController.cs:168-171` | 0–3.00 s: fixed eye-level wide shot among the lantern posts, **6.5 m**, **1.60 m** high, FOV **52°**; she taps her staff at 1.0 s | 3.00 s: cut to **4.5 m**, **1.60 m** high, FOV **55°**, from behind the hero; face, shoulders and staff in view | 5.60–6.00 s | **3.00 s (180f)** |
+ | **Heptarch** | **6.86 s = 48/7 s (about 411.4f)**; `Bosses/HeptarchBossController.cs:215-220` | 0–3.43 s: fixed wide shot near the entrance, **28 m** from the engine's centre mark, **3.0 m** high, FOV **60°**, showing the engine and operator plinths | 3.43 s (24/7 s): cut to **18 m**, **1.50 m** high, FOV **65°**, behind the hero, showing all four arms spread and the core | final 0.40 s | **3.43 s** |
+ 
+-If a growth wide shot does not fit, use the normal giant blend instead. Skipping an intro cuts straight to the lock-on camera and clears the cinematic state. Vela reuses Astra's and the Titan's shots.
++Keep the Titan growth shot at **16 m**, **2.0 m** high and FOV **65°** for both transitions. At 8 m the Titan spans about 27.7°; aim about **7° upward**. At 15 m she spans about 46.2°; aim about **16° upward**. Choose the fixed aim before the cut to match the target height, so the full 15 m body fits with margin. If a growth wide shot does not fit, use the normal giant blend instead. Skipping an intro cuts straight to the lock-on camera and clears the cinematic state. Vela reuses Astra's and the Titan's shots.
+ 
+ ### 3.5 Titan giant-punch slow-mo parry — PROPOSED
+ 
+@@ -323,7 +329,7 @@ Follow `cinematic-spec.md` §6 for E0–E3 and all ending times.
+ | **13.00–18.00 s (780–1080f)** | **Hard cut to fixed E4** at **(0.65, 1.60, 11.8)**, looking at **(0, 1.58, 13.2)**. Frame only her face and shoulders. No push-in, pan, tilt or roll | **32°** | 0 | add a branch at 13.0 s in `Flow/EndingBeat.cs`, or the cinematic spec's `OnCinematicExpression(chosenId, possessive)` |
+ | 18.00 s (1080f) | Hard cut to black | — | 0 | existing ending clock |
+ 
+-`cinematic-spec.md` §6.1–6.2 currently pushes E4 from (0.95, 1.60, 11.0) to (0.65, 1.60, 11.8). To satisfy the fixed-shot rule, **use the end position as one fixed shot (PROPOSED)**. E4 is beside the hero, so his head does not cover her face and his own face is not in frame. Set a fixed height offset per character to match her face; do not track her.
++The mask reveal uses **one fixed E4 face-and-shoulders shot**, not the former slow push-in: **DECIDED (coordinator), open to change if Peter objects**. `cinematic-spec.md` §6.1–6.2 now matches. E4 is beside the hero, so his head does not cover her face and his own face is not in frame. Set a fixed height offset per character to match her face; do not track her.
+ 
+ Current `EndingBeat` uses unscaled time and does not pause its clock during the deathblow hit-stop (`Flow/EndingBeat.cs:29-31`). Use the existing ending as the fallback until the ending cameras are built.
+ 
+@@ -350,13 +356,13 @@ Acceptance check: in each sector, capture a white and a red telegraph on the flo
+ - **Girls:** all are clearly adult. Use fixed shots and cuts for authored shots of them. No lingering camera and no slow pans, orbits or tilts over a body. Gear-tear frames only the hand and the gear (`docs/GDD.md:317`). Normal gameplay tracking follows player movement and remains allowed.
+ - **Livestream-safe:** authored shots stay around eye level or use wide framing. No low angles aimed under clothing, no nudity, no sexual framing and no gore. Keep the existing outfit rules.
+ 
+-### 5.1 Comfort option — defaults PROPOSED
++### 5.1 Comfort option
+ 
+ Place these controls in the pause menu **directly after Hide ending subtitles** (`Flow/PauseMenu.cs:141-147`). Add them to both the development and release layouts, and update `PauseButtonCount` and keyboard/gamepad navigation.
+ 
+ | Control | Range | Default |
+ |---|---|---|
+-| **Camera motion intensity** | slider **0–100%**, in steps of 10%; scales camera shake, FOV and distance push-ins, parry and posture kicks, and traversal FOV changes | **100%** |
++| **Camera motion intensity** | slider **0–100%**, in steps of 10%; scales camera shake, FOV and distance push-ins, parry and posture kicks, and traversal FOV changes | **100%** — **DECIDED (coordinator), open to change if Peter objects** |
+ | **Hit-stop zoom** | On / Off | **On** |
+ 
+ - At 50%, a −4° parry push becomes −2° and a 0.12 m shake becomes 0.06 m. At **0%**, there is no shake and no decorative push-in.
+@@ -393,6 +399,8 @@ The six requested beats total **23.50 s** of the trailer's **36.00 s** of unedit
+ 
+ Start immediately with step 1. Each step leaves the game playable.
+ 
++**In progress in Unity (as reported by the coordinator):** camera step 1, plus three fixes: adding Miyako to the lock-on search, measuring lock-on release from the boss root, and setting Iris’s intro to 6 s.
++
+ | # | Step | Person-days | Done when | Placeholder fallback |
+ |---|---|---:|---|---|
+ | 1 | **Exploration rig values.** Cache Cinemachine follow; set base, idle, sprint and parkour values; add damping, collision and corridor auto-framing | **1.0** | In Sector 1, standing 3 s pulls in, sprinting pulls out, and wall-run, wall-jump, double jump and cliff dive use their values. Look input stops auto-yaw immediately. The camera never enters a tunnel wall, and the legacy switch restores the old rig | Use base exploration values only; drive sprint and parkour framing from speed and existing booleans. Use simple trigger boxes for auto-framing |
+@@ -409,11 +417,11 @@ If time is short, ship steps 1–4 and use the fallbacks for steps 5–7. The co
+ ## 7. Open questions
+ 
+ ### Peter
+-1. Is the closer exploration camera (3.3 m, 60°) comfortable, or should the base stay nearer the current 4.5 m? Should the default shoulder be right or left?
+-2. Should the comfort default be 100%, as proposed, or 70% for a calmer default?
+-3. Skybridge: keep the existing 25 m lock-on release? The arena itself is 24 m across.
+-4. Should the mask reveal use a fixed E4 shot, as proposed here, or keep the slow push-in written in `cinematic-spec.md`?
+-5. Is the Titan meant to be 12 m, as in this request, or remain about 8 m and 15 m as in the current Astra spec?
++1. **Closed — DECIDED (coordinator), open to change if Peter objects:** exploration keeps **3.3 m** back with the **right shoulder**, as specced in §1.1.
++2. **Closed — DECIDED (coordinator), open to change if Peter objects:** Camera motion intensity defaults to **100%**.
++3. **Closed — DECIDED (coordinator), open to change if Peter objects:** Skybridge lock-on release stays **25 m**.
++4. **Closed — DECIDED (coordinator), open to change if Peter objects:** the mask reveal uses the **fixed E4 face-and-shoulders shot**, not the slow push-in.
++5. **Closed — DECIDED (coordinator), open to change if Peter objects:** the Titan grows from **8 m to 15 m**, per the design. Framing is rechecked in §2.6 and §3.4.
+ 
+ ### Elf
+ 1. Where should the chest, core and telegraph anchors sit on each final character model, especially the Titan and the Heptarch?
+diff --git a/docs/design/cinematic-spec.md b/docs/design/cinematic-spec.md
+index 83d9bcc..e9dcf48 100644
+--- a/docs/design/cinematic-spec.md
++++ b/docs/design/cinematic-spec.md
+@@ -252,9 +252,9 @@ The chosen girl steps onto the dais at **(0, 1, 20)**, unharmed, in her **normal
+ | **E1** wide | (−6, 4.5, 3) | (0, 2, 17) | 50° |
+ | **E2** cradle push | Start (−1.5, 2.0, 10); end (−1.5, 2.0, 12.5) | (0, 2.2, 20) | 40° |
+ | **E3** reunion two-shot | (−3, 1.55, 12.6) | (0, 1.45, 12.6) | 50° |
+-| **E4** mask slip | Start (0.95, 1.60, 11.0); end (0.65, 1.60, 11.8) | (0, 1.58, 13.2) | 32° |
++| **E4** mask slip | **Fixed** (0.65, 1.60, 11.8) | (0, 1.58, 13.2) | 32° |
+ 
+-E4 is offset beside the hero so his head does not block her face. Frame her face and shoulders only. MVP uses fixed cameras: E1 for the wide and cradle shots, E3 for the reunion and E4 at its start position, or portrait cards throughout.
++E4 is offset beside the hero so his head does not block her face. Frame her face and shoulders only. In MVP and Target, E4 is one **fixed face-and-shoulders shot** from 13.00 to 18.00 s, with no push-in, pan, tilt or roll: **DECIDED (coordinator), open to change if Peter objects**. Set a fixed height offset per character to match her face. MVP uses fixed cameras: E1 for the wide and cradle shots, E3 for the reunion and E4 at (0.65, 1.60, 11.8), or portrait cards throughout.
+ 
+ ### 6.2 Shot list
+ 
+@@ -271,9 +271,9 @@ The clock starts when the **final deathblow starts**, matching the row values in
+ | **7.00–11.00** | E3 | She performs her warm gesture. Hero gives one small nod at 10.0 s | Her **personal reunion line** | `OnCinematicSubtitle` |
+ | **11.00–12.00** | E3 hold | Both remain still; she keeps smiling | Reunion subtitle remains until **11.8 s**, then clears | Thin out `M13`; lower ambience slightly |
+ | **12.00–13.00** | E3 | Chamber lights shift to red over **1.0 s**. Her magenta accent remains visible | None | `OnEndingRedShift` at 12.00; `ending_red_shift_01`; `M14` detuned motif placeholder |
+-| **13.00–16.60** | Cut to E4; slow push-in | From 13.0 to 13.6 s, her smile changes to a calm, possessive one | **13.2–16.8 s:** her **personal mask-slip line** | `OnCinematicExpression(chosenId, possessive)` at 13.00 |
+-| **16.60–17.00** | E4 | She tilts her head a little too neatly and holds perfectly still, still smiling pleasantly | Clear subtitle at 16.80 s | Mute ambience at 16.80 |
+-| **17.00–18.00** | E4 hold | Hold her face. Optional Target effect: one thin hairline appears in a faint translucent sheen **beside** her head, like cracked porcelain. No mark on her skin and no blood | None | **17.00 s** `OnEndingMaskSlip`; `ending_ceramic_crack_01` |
++| **13.00–16.60** | Hard cut to **fixed E4**; face and shoulders only | From 13.0 to 13.6 s, her smile changes to a calm, possessive one | **13.2–16.8 s:** her **personal mask-slip line** | `OnCinematicExpression(chosenId, possessive)` at 13.00 |
++| **16.60–17.00** | Fixed E4 | She tilts her head a little too neatly and holds perfectly still, still smiling pleasantly | Clear subtitle at 16.80 s | Mute ambience at 16.80 |
++| **17.00–18.00** | Fixed E4 hold | Hold her face. Optional Target effect: one thin hairline appears in a faint translucent sheen **beside** her head, like cracked porcelain. No mark on her skin and no blood | None | **17.00 s** `OnEndingMaskSlip`; `ending_ceramic_crack_01` |
+ | **18.00–18.50** | **Hard cut to black** at 18.00 | — | Clear subtitles | Stop ambience and `M14`; `OnEndingBlackout` |
+ | **18.50–21.50** | Title card on black | — | **[TITLE]**, with small text **"End"** | `OnEndingTitleCard`; `M15` credits placeholder |
+ | **21.50 onward** | Credits | See §6.4 | See §6.4 | `M15`; reuse lounge ambience at low volume |
+diff --git a/docs/design/home-base-spec.md b/docs/design/home-base-spec.md
+index eccf5c2..695c9f8 100644
+--- a/docs/design/home-base-spec.md
++++ b/docs/design/home-base-spec.md
+@@ -1,9 +1,9 @@
+ # Hero home base spec: growth, scrap wallet, printer and resin caster tiers
+ 
+-> **Status:** mixed. The structure Peter approved at **3:55 PM ET on Jan 1, 2027** ("go with your default", relayed by the coordinator) is marked **DECIDED**. All tuning in this spec (tier benefits, costs, minutes, scope cuts, layout numbers, colours beyond the existing rules) is **PROPOSED** for Peter's review.
++> **Status:** mixed. The structure Peter approved at **3:55 PM ET on Jan 1, 2027** ("go with your default", relayed by the coordinator) is marked **DECIDED**. Six follow-up calls are marked **DECIDED (coordinator), open to change if Peter objects** (see §0). Remaining tuning (minutes, scope cuts, layout numbers, colours beyond the existing rules) is **PROPOSED** for Peter's review.
+ > **Written by:** Jam Game & Boss Designer (Grok Bot), Jan 1, 2027, America/Detroit.
+ > **Checked against:** `(local)` v0.7.0, `levelup-unlocks-lv3-6.md`, the sector encounter and greybox specs, `sector4-miyako-stretch-spec.md`, `robot-arsenal-spec.md`, `fifteen-minute-check.md`, and `zurgace/aigamejamarpg` `claude-mode` at **`71fb5d9`** (read-only).
+-> **GDD:** GDD.md is not edited. The matching GDD changes are in [home-base-gdd-patch.md](home-base-gdd-patch.md).
++> **GDD:** folded into GDD v0.7.1 through [home-base-gdd-patch.md](home-base-gdd-patch.md). Later coordinator decisions are recorded in both this spec and the GDD.
+ > **Art:** every model, material and prop named here is a **placeholder**. Elf owns the final art.
+ 
+ ## 0. Decisions and proposals at a glance
+@@ -16,7 +16,13 @@
+ | Each defeated girl adds one base expansion and a trophy of her stolen gear (gear only, no girl present) | **DECIDED** (Peter, 3:55 PM) |
+ | The 3D printer and the resin caster each get 3–4 visual tiers, tied to scrap upgrades | **DECIDED** (Peter, 3:55 PM) |
+ | The new tiers cost wallet scrap. This supersedes the 11:37 AM "printer doesn't charge" rule **for the new tiers only**; existing free refinements stay free | **DECIDED** change, flagged in §1.1 |
+-| Wallet income rules, tier costs, tier benefits, travel timings, layout, growth-state details, UI, minutes, MVP/Target cuts | **PROPOSED** |
++| Tier costs: printer 100 / 160 / 310, caster 90 / 150 / 330; perks P1–P3 and C1–C3 as in §4 | **DECIDED (coordinator), open to change if Peter objects** |
++| The final-approach printer also links to the base | **DECIDED (coordinator), open to change if Peter objects** |
++| The resin caster works only in the base | **DECIDED (coordinator), open to change if Peter objects** |
++| No refunds on tier purchases | **DECIDED (coordinator), open to change if Peter objects** |
++| The resin caster is a separate machine from the printer | **DECIDED (coordinator), open to change if Peter objects** |
++| No extra picked-Miyako squads are un-held; the route estimates 30.133 min skilled (§5.2) | **DECIDED (coordinator), open to change if Peter objects** (rule to un-hold the minimum needed) |
++| Other wallet income rules, travel timings, layout, growth-state details, UI, minutes, MVP/Target cuts | **PROPOSED** |
+ 
+ ## 1. Scrap economy
+ 
+@@ -34,7 +40,7 @@ At **11:37 AM ET**, Peter decided: **"scrap counts as XP, and the printer doesn'
+ 
+ 1. **One wallet, `scrapWallet`.** Add it to `RunState`. It is separate from `Xp` and from the legacy `Scrap` field.
+ 2. **Income equals XP income, 1:1.** Every reward that adds XP adds the same amount to the wallet at the same moment: robot drops, squad-clear bonuses, caches, boss rewards and progression bonuses. `BossGear` intake adds nothing, as today.
+-3. **Spending** subtracts from `scrapWallet` only. No refunds in MVP; Target may add a refund at the base only (open question).
++3. **Spending** subtracts from `scrapWallet` only. **No refunds on tier purchases** in MVP or Target: **DECIDED (coordinator), open to change if Peter objects**.
+ 4. **Death and Retry** keep the wallet, the same way XP is kept (GDD §10.1).
+ 5. **New run** (`RunState.BeginRun`, `:128`) resets the wallet, both tier levels and the return anchor.
+ 6. **Level 10:** XP past level 10 still adds to the wallet, so late scrap still matters.
+@@ -86,7 +92,7 @@ Sources: GDD §10.1 and §10.5; `sector4-miyako-stretch-spec.md` §3.4 and §5.
+ 
+ Collectible optional income today: **125** on the main route, **95** on the Miyako-picked route. If the Sector 3 pickups are added, **220** and **190**.
+ 
+-### 1.5 Tier costs (PROPOSED)
++### 1.5 Tier costs (DECIDED (coordinator), open to change if Peter objects)
+ 
+ Each machine has its base look (tier 0) and **3 purchasable tiers**, so 4 visual tiers each, inside Peter's "3–4". Tiers are bought in order on each machine.
+ 
+@@ -146,13 +152,13 @@ Each defeated sector girl boss grants one free refinement charge (`GearTearSeque
+ | After slot 3 boss | `sector3_postboss` (`Sector3ArenaBootstrap.cs:73`) | **Yes** |
+ | Sector 4, before Miyako | `sector4_preboss` (`Sector4LanternWardBootstrap.cs:109`) | No |
+ | After Miyako | `sector4_postboss` (`Sector4LanternWardBootstrap.cs:105`) | **Yes** |
+-| Final approach, before the Heptarch | `final_approach` (`CradleChamberBootstrap.cs:128`) | **Yes (PROPOSED addition)** |
++| Final approach, before the Heptarch | `final_approach` (`CradleChamberBootstrap.cs:128`) | **Yes** |
+ 
+-The final-approach printer is not a post-boss printer, but it is the last printer before the Heptarch, and on the picked route it is the first chance to spend the final 115. Adding the link there is a small extension of the decided rule; Peter can drop it.
++The final-approach printer is not a post-boss printer, but it is the last printer before the Heptarch, and on the picked route it is the first chance to spend the final 115. It also links to the base: **DECIDED (coordinator), open to change if Peter objects**.
+ 
+ ### 2.2 Link and return (PROPOSED behaviour)
+ 
+-- **Prompt:** within the printer's 2 m radius, show "E / RB: Printer" as today, plus "Q / LB: Home base" on linked printers. In the printer UI, add a **Home base** button.
++- **Prompt:** within the printer's 2 m radius, show "E / RB: Printer" as today, and add a **Home base** button inside the linked printer’s UI. Do not use Q / LB, which are Parry / Guard.
+ - **Return anchor:** on leaving, save `returnScene`, `returnPosition`, `returnRotation` and the printer ID in `RunState`. The anchor is kept on death.
+ - **Arrival at base:** the hero appears at the home-base respawn (0, 0.9, 4) (`HomeBasePrinterBootstrap.cs:19`), facing the printer.
+ - **Return:** a **Return pad** beside the lift, or a "Return to route" button in the base printer UI. One press returns the hero to the saved anchor, facing as saved. The lift to Sector 1 stays as the first-visit exit only.
+@@ -235,13 +241,13 @@ Reuse the gear meshes from each girl's gear-tear where they exist; otherwise use
+ 
+ ## 4. 3D printer and resin caster tiers
+ 
+-**DECIDED:** 3–4 visual tiers each, tied to scrap upgrades. **PROPOSED:** 4 visual tiers each (base + 3), the benefits below, and the caster definition.
++**DECIDED:** 3–4 visual tiers each, tied to scrap upgrades. 4 visual tiers each (base + 3), the perks below and the caster as a separate machine: **DECIDED (coordinator), open to change if Peter objects**. Visual descriptions remain placeholders.
+ 
+ ### 4.1 What the resin caster is (original concept)
+ 
+-The **resin caster** is a bench-sized machine beside the printer. It melts spare scrap and robot plating into tinted **katana resin**, then pours and cures a thin resin coat over the hero's **katana fittings**: the hilt wrap, guard and scabbard. Each tier gives a new finish and a small perk. It does not make abilities, and it is not the printer: the printer refines stolen gear, while the caster finishes the hero's own katana. The name "3D/resin printer" in GDD §2 and §10.3 refers to the one printer; this spec treats the caster as a separate machine, as Peter's request describes two machines.
++The **resin caster** is a bench-sized machine beside the printer. It melts spare scrap and robot plating into tinted **katana resin**, then pours and cures a thin resin coat over the hero's **katana fittings**: the hilt wrap, guard and scabbard. Each tier gives a new finish and a small perk. It does not make abilities, and it is not the printer: the printer refines stolen gear, while the caster finishes the hero's own katana. The name "3D/resin printer" in GDD §2 and §10.3 refers to the one printer; this spec treats the caster as a separate machine, as Peter's request describes two machines. **Separate machine: DECIDED (coordinator), open to change if Peter objects.**
+ 
+-### 4.2 Printer tiers (PROPOSED)
++### 4.2 Printer tiers (costs and benefits: DECIDED (coordinator), open to change if Peter objects; visuals: placeholder)
+ 
+ | Tier | Cost | Visual (placeholder, for World and Elf) | Benefit |
+ |---|---:|---|---|
+@@ -252,7 +258,7 @@ The **resin caster** is a bench-sized machine beside the printer. It melts spare
+ 
+ "Printer visit" means opening any printer UI, in the base or on the route. The heal is applied when the UI opens and never during combat.
+ 
+-### 4.3 Resin caster tiers (PROPOSED)
++### 4.3 Resin caster tiers (costs and benefits: DECIDED (coordinator), open to change if Peter objects; visuals: placeholder)
+ 
+ | Tier | Cost | Visual (placeholder) | Finish | Benefit |
+ |---|---:|---|---|---|
+@@ -261,7 +267,7 @@ The **resin caster** is a bench-sized machine beside the printer. It melts spare
+ | C2 | 150 | Adds a chrome hood and a second vat (amber) | **Sunset Amber** coat, plus a resin band on the scabbard | **+10 max posture** |
+ | C3 | 330 | Adds a chrome pour arm, three vats and a lit curing chamber | **Deep Chrome** coat with a cyan edge line | **+5% posture damage from parries** (perfect and normal) |
+ 
+-The caster is used only in the base. Finishes apply at once and are kept on death.
++The caster is used only in the base (**DECIDED (coordinator), open to change if Peter objects**). Finishes apply at once and are kept on death.
+ 
+ ### 4.4 Fairness checks (PROPOSED)
+ 
+@@ -278,7 +284,7 @@ The caster is used only in the base. Finishes apply at once and are kept on deat
+ | Piece | MVP | Target |
+ |---|---|---|
+ | Wallet in `RunState`, credited with all XP, HUD display | Yes | Yes |
+-| Base link and return on post-boss printers, fade | Yes | Yes, plus the final-approach printer link |
++| Base link and return on post-boss printers and the final-approach printer, fade | Yes | Yes |
+ | Growth: 4 slot modules as greybox rooms with sliding panels | Yes, simple boxes | Yes, Synthwave kit pieces |
+ | Trophy plinths | Placeholder shapes for all 9 girls | All 9 trophy props with detail |
+ | Portrait wall | 8 or 9 frames, placeholder colours | Portraits with art |
+@@ -307,7 +313,7 @@ World and Character Art placeholder work is included in the growth, trophy and v
+ 
+ Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** Our own targets, not jam rules: a **30+ minute** floor and **45–60 minutes**.
+ 
+-Assumed visits: one base round trip after each defeated girl, plus one from the final-approach printer if that link is kept. Each round trip is about **0.3 min skilled / 0.5 min first-timer**. Looking at new rooms and reveals adds about **0.1 / 0.2 min** per expansion.
++Assumed visits: one base round trip after each defeated girl, plus one from the final-approach printer. Each round trip is about **0.3 min skilled / 0.5 min first-timer**. Looking at new rooms and reveals adds about **0.1 / 0.2 min** per expansion.
+ 
+ | Route | Visits | Added skilled / first-timer | Current MVP estimate | With home base |
+ |---|---:|---:|---:|---:|
+@@ -315,7 +321,26 @@ Assumed visits: one base round trip after each defeated girl, plus one from the
+ | Miyako picked | 3 (+1) | +1.2 / +2.1 (+0.3 / +0.5) | 28.6 / 46.3 | **29.8 / 48.4** (**30.1 / 48.9** with the final-approach visit) |
+ 
+ - Every route stays far above the 15-minute FAQ floor.
+-- The picked route's skilled estimate reaches our own 30-minute floor only if the final-approach visit happens (30.1). Without it, 29.8 is 0.2 short. The held proposal of two extra squads on the picked route (`sector4-miyako-stretch-spec.md` §6.1) would also close that gap.
++- The picked route clears our own 30-minute floor with the final-approach visit: **30.133 min**. Without that visit it is **29.833 min**.
++
++**Coordinator decision — DECIDED (coordinator), open to change if Peter objects:** no extra squad is un-held. Both Option A squads (9 + 9 robots), and Options B and C, stay on hold.
++
++| Picked-Miyako route, skilled | Calculation | Minutes |
++|---|---|---:|
++| Before robot arsenal | Section 4 timing table | 28.3 |
++| MVP robot arsenal | 20 s / 60 | +0.333 |
++| **Current estimate** | | **28.633** (shown as 28.6) |
++| Three post-boss base visits | 3 × 0.3 | +0.9 |
++| Three new rooms and reveals | 3 × 0.1 | +0.3 |
++| **Without final-approach visit** | | **29.833** (shown as 29.8) |
++| Final-approach base visit | 1 × 0.3 | +0.3 |
++| **With final-approach visit, 0 extra squads** | | **30.133** (shown as **30.1**) |
++| If the first Option A squad were added | 9 × 6 s + 6 s = 60 s | 31.133 |
++| If both Option A squads were added | 120 s | 32.133 |
++
++First-timer: 45.6 + 39.2 / 60 = 46.253; plus 4 × 0.5 base visits and 3 × 0.2 for rooms = **48.853**, or **48.9** from the rounded 46.3. With no extra squads the picked route still ends at **842 XP**.
++
++Base visits are optional, so the 0.133 min (8 s) margin depends on the player making all four visits. If a timed playtest is under 30.0 min, the first fallback is the **first** Option A squad only (9 robots, no XP or wallet scrap). These are static estimates, not timed runs.
+ - First-timer estimates stay inside 45–60 on both routes.
+ 
+ ### 5.3 Unity build order (cheapest first, PROPOSED)
+@@ -364,19 +389,23 @@ Assumed visits: one base round trip after each defeated girl, plus one from the
+ ## 6. Pushback on the defaults
+ 
+ 1. **Wallet source:** agreed, but the wallet must include squad-clear bonuses, which the current `Scrap` counter misses (§1.2).
+-2. **Final-approach printer:** propose adding the base link there too, so the last income can be spent before the Heptarch (§2.1).
++2. **Final-approach printer:** adds the base link there too, so the last income can be spent before the Heptarch (§2.1). **DECIDED (coordinator), open to change if Peter objects**.
+ 3. **Caster benefit "longer parry window":** not used; it would make parries easier. Caster perks change posture only (§4.4).
+ 4. **Trophy "per defeated girl":** agreed, implemented per slot so any lineup works (§3.1).
+ 5. **Lounge portraits:** read as a portrait wall in the base's E3 lounge; the Pairing Lounge stays a cutscene set.
+ 
+ ## 7. Open questions for Peter
+ 
+-1. Tier costs (§1.5) and benefits (§4.2–4.3): OK as proposed?
+-2. Should the final-approach printer also link to the base?
+-3. Should the resin caster be usable only in the base, as proposed?
+-4. Should tier purchases be refundable at the base?
+-5. Is the resin caster a separate machine from the "3D/resin printer", as this spec assumes?
+-6. Should the picked route get the held extra-squads option if its skilled estimate stays just under 30 minutes?
++The previous six questions were closed by the coordinator. Each answer is **DECIDED (coordinator), open to change if Peter objects**:
++
++1. **Closed:** tier costs (§1.5) and benefits (§4.2–4.3) accepted as proposed.
++2. **Closed:** the final-approach printer also links to the base.
++3. **Closed:** the resin caster works only in the base.
++4. **Closed:** no refunds on tier purchases.
++5. **Closed:** the resin caster is a separate machine from the printer.
++6. **Closed:** no extra picked-Miyako squads are un-held; the estimated skilled run is 30.133 min (§5.2).
++
++No home-base questions for Peter remain open here. Scope cuts and the remaining layout and UI details are still proposals.
+ 
+ ## AI tools used
+ 
+diff --git a/docs/design/home-base-unity-brief-step1.md b/docs/design/home-base-unity-brief-step1.md
+new file mode 100644
+index 0000000..f4e9228
+--- /dev/null
++++ b/docs/design/home-base-unity-brief-step1.md
+@@ -0,0 +1,246 @@
++# Unity brief: home base, first implementation step
++
++> **For:** Unity agent. Follow `docs/branch-guideline.md`.
++> **Code reference:** `zurgace/aigamejamarpg` `claude-mode` at **`bb97792`**; the scripts cited are unchanged since `71fb5d9`. Paths below are relative to `Assets/_Game/Scripts/` unless they start with `Assets/` or `docs/`.
++> **Design:** GDD v0.7.1 §10.6 and [home-base-spec.md](home-base-spec.md).
++> **Order:** this brief combines wallet work (home-base spec §5.3 step 1), removal of the retired printer upgrades, and base travel (spec §5.3 step 2). Build **A → B → C**. Each part should compile and leave the game playable.
++> **Not in this step:** paid tier purchases (spec §1.5, §4), base rooms, trophies and portraits. The caster will be a separate machine used only in the base. Tier purchases will have no refunds.
++
++## Status legend
++- **DECIDED (Peter, 3:55 PM):** scrap gives 1 XP and also fills a wallet; spending never removes XP; every post-boss printer links to the base, with a one-button return.
++- **DECIDED (coordinator), open to change if Peter objects:** the final-approach printer also links to the base.
++- Implementation details below are the recommended way to build it. All visuals are placeholders; Elf owns final art.
++
++---
++
++## A. Scrap wallet
++
++### Files
++- `Flow/RunState.cs`
++- `Enemies/SquadDirector.cs`
++- `Flow/GearTearSequence.cs`
++- `Greybox/ScrapPickup.cs`
++- `UI/CombatHud.cs`
++- `Flow/PrinterStation.cs`
++- New test, suggested: `Assets/_Game/Editor/Tests/HomeBaseWalletTests.cs`
++
++### Current behaviour
++- `RunState.CreditScrap` (`:344-351`) and `CollectCache` (`:353-360`) add to both legacy `Scrap` and `Xp`.
++- Squad-clear bonuses call only `AddXp` (`SquadDirector.cs:187-189`), so legacy `Scrap` ends **65** below XP on the main route and **54** below when Miyako is picked.
++- Boss rewards are scrap: 80 / 100 / 120 / 120 pass through `GearTearSequence.Acquire` → `CreditScrap` (`GearTearSequence.cs:161`). The `BossGear` intake (`:113`) gives no XP.
++- The 1,139 XP bug is **fixed in `686cd99`**. Keep a clear bonus of 0 as 0.
++
++### Build
++1. Add `public int ScrapWallet { get; private set; }` to `RunState`, plus a read-only `ScrapEarned` total for QA if useful. Do not make a third XP counter; levels keep reading `RunState.Level`.
++2. In `RunState.AddXp(int amount)` (`:364`), after the `amount <= 0` return, credit `ScrapWallet += amount` **before** the `Level >= 10` return. This one place covers robot drops, squad-clear bonuses, caches and boss rewards, including scrap collected at level 10. Do not also credit in `CreditScrap`, `CollectCache` or `SquadDirector`.
++3. Add `bool TrySpendWallet(int cost)`. Reject `cost < 0` and `cost > ScrapWallet` without changing anything. Subtract from `ScrapWallet` only. Do not use or extend the unused legacy `TrySpend` (`:206-212`).
++4. Raise a simple event when the wallet changes, for the HUD.
++5. **HUD placeholder:** change `UI/CombatHud.cs:87` to show `Lv {Level}   XP {Xp}   Scrap wallet {ScrapWallet}`. Add an optional "+N" that fades after about 1 s. Show the same wallet in the printer header (`PrinterStation.cs:151`). Hide the legacy `Scrap` value from the player; you can leave the legacy field for now.
++6. Keep `SuppressScrap` behaviour: the training Striker and any suppressed squad add neither XP nor wallet scrap.
++
++### Save and persistence
++- The game currently keeps a run in memory in the `DontDestroyOnLoad` `RunState` (`:8-10`, `:57-84`); `PlayerPrefs` is used only for things like seen gear-tears and hair colour. There is no full-run save.
++- **Required:** wallet, printer tiers reserved for later (initially 0), owned stolen abilities, ability levels and the return anchor live in `RunState` and survive every scene load.
++- `BeginRun` (`:128`) and `ClearRun` (`:171`) reset them to zero/empty. Quit to title calls `ClearRun` (`Flow/PauseMenu.cs:245-249`), which still ends the run.
++- **Do not** store the wallet in `PlayerPrefs` separately: a lone wallet value could carry into a new run.
++- If a full-run save is added later, serialize XP, wallet earned and spent, credited reward IDs and cleared squads together. Restoring a save must set the wallet directly and **must not** call `AddXp` again.
++- To make that possible, add `[Serializable]` snapshot data or methods `CaptureHomeBaseState()` / `RestoreHomeBaseState()`, covered by the tests below. A disk save is not required for this step.
++
++### Retry and checkpoints
++- Death, Retry (`Flow/DeathScreen.cs:62-71`, `Player/ThirdPersonPlayerController.cs:593-617`) and pause-menu Restart checkpoint (`PauseMenu.cs:236-243`) keep the current wallet, as they keep XP. Do not reset or refund it.
++- Entering a checkpoint (`Greybox/RunCheckpoint.cs`) does not change the wallet.
++- Replaying a cleared encounter must not credit again: keep the `_creditedSlots`, collected-cache and cleared-squad guards.
++
++### Acceptance tests
++1. Start a fresh run: wallet 0. Collect the home starter cache: XP 30, wallet 30.
++2. Kill a robot worth 8: both +8. Clear a squad with bonus 7: both +7. Clear a squad with bonus 0: no change.
++3. Defeat each boss: Sector 1 +80, Sector 2 +100, Sector 3 +120, Miyako +120, to both counters.
++4. Main route, no optional caches: wallet and XP end at **1,129**. Miyako picked: **842**. Level thresholds and unlock order are unchanged.
++5. Optional caches add the same amount to both counters.
++6. At level 10, a new reward still increases the wallet.
++7. `TrySpendWallet(100)` with 218 leaves wallet 118 and XP unchanged. Spending more than the balance, or a negative amount, changes nothing.
++8. Spend, then die and Retry: wallet and XP remain as they were after spending. New run: wallet 0.
++9. Capture and restore a snapshot: values match and are not doubled.
++
++### QA checks
++- Run one main-route and one Miyako-picked playthrough. Record XP and wallet at each post-boss printer: both 218, 445, 727; main route also 1,014 after Miyako; final 1,129 or 842.
++- Check that the HUD counter does not overlap the level-up toast or cover telegraphs.
++- Reload a scene after collecting caches: no double credit.
++
++### Placeholder fallback
++- A single IMGUI label in `CombatHud.OnGUI` reading `Scrap wallet N`. No pickup animation or new icon is needed.
++
++---
++
++## B. Remove retired upgrades from the printer
++
++### Files
++- `Flow/PrinterStation.cs`
++- `Flow/RunState.cs`
++- `Flow/UpgradeApplier.cs`
++- `Greybox/HomeBasePrinterBootstrap.cs`
++- `Greybox/Sector1SkybridgeBootstrap.cs`
++- `Greybox/GreyboxArenaBootstrap.cs`
++- `Greybox/GreyboxPlay.cs`
++- `Player/KatanaCombatController.cs`
++- Data references only if cleaning up: `Data/SectorData.cs:17`, `Bosses/DuelistContentFactory.cs:23`
++
++### Current behaviour
++- `PrinterStation.cs:22-31` lists Tempered Edge, Posture Breaker, Reinforced Plating and Twin Thrusters, retired in GDD §10.4. The UI draws them (`:152-163`), and refining applies them through `RunState.CompletePendingUpgrade` (`RunState.cs:300-311`).
++- GDD §10.2: each refinement spends one free charge and raises one owned stolen ability by one level, up to level 3. Level 2 is +20% damage and posture; level 3 is +40% over level 1. No cooldown reduction. Scale only numeric damage for healing or turrets; do not increase Miyako's healing cap.
++- `RunState.SignatureAbility` stores only the currently equipped ability.Record every owned ability separately.
++
++### Build
++1. Remove the four retired entries, their names, details, max levels and the Twin Thrusters lock message from `PrinterStation`. Remove the unused `NextCost` (`:304-311`).
++2. **Free refinement:** list every stolen ability the hero owns. Show name, level and **Refine (free)**. Refining consumes one `RefinementCharge` only through `RunState.TrySpendRefinementCharge` (`:456`). It never changes `ScrapWallet` or `Xp`.
++3. **Owned abilities:** add an ordered list in `RunState`. Record each signature inside `RunState.GrantSignature` (`RunState.cs:395`), without duplicates. Keep auto-equipping the newest ability.
++4. **Free switching:** add **Equip**, which changes `SignatureAbility` to an owned ability with no charge and no scrap cost. Switching does not reset cooldowns.
++5. Store an ability level per owned ability, starting at 1. At level 3, disable Refine and do not consume a charge. With no charges, deny the action and keep the existing denied message.
++6. Apply the refinement multiplier at the point where the ability deals HP and posture damage in `KatanaCombatController`. Keep the Heptarch ability cap and modifiers in GDD §10.2.
++7. **Gap to handle:** `KatanaCombatController.TryStartSignature` (`:521-545`) has dedicated handlers for Foundry Piston, Pocket Astrolabe, Field Prism and Lantern Exchange; other signature IDs fall through to `TryStartQuickDraw()`. Do not remove any existing control behaviour. Keep those abilities in the list and free to refine so the data is ready, and report which abilities still use the fallback. Do not add new ability moves in this step unless they already exist elsewhere.
++8. Keep the 2 s print animation and its events. Commit the refinement when it starts, or complete a pending refinement on scene change as `PrinterStation.FinishOrClearPending` does now. A refinement must never lose a charge or apply twice.
++9. Clear or disable the retired stat effects: in `UpgradeApplier.Apply` and the air-dash lines (`Sector1SkybridgeBootstrap.cs:195`, `GreyboxArenaBootstrap.cs:410`, `GreyboxPlay.cs:69`), keep normal base values (air dash charges = 1). If legacy fields are kept as stubs so other code compiles, keep them at 0.
++10. **Home-base lift:** `HomeBasePrinterBootstrap.cs:37` unlocks the lift when the starter cache was collected or any retired upgrade is above 0. Replace that condition with `run.CacheCollected("home_starter")`. The lift must still open after collecting the cache.
++11. With no owned abilities, show "No stolen abilities yet." and disable Refine. `MenuNav.Move` must not break on an empty list.
++12. Leave traversal unlocks unchanged: double jump and acrobatics are passive.
++
++### Acceptance tests
++1. Open every printer: none of Tempered Edge, Posture Breaker, Reinforced Plating or Twin Thrusters appears.
++2. Before any boss, the printer opens with an empty-state message and closes normally.
++3. Defeat the Sector 1 boss: one free refinement charge. Refine her ability: charge −1, ability level 2, wallet and XP unchanged.
++4. Refine to level 3 with another charge, then confirm a further refine is denied and consumes nothing.
++5. With two owned abilities, switch between them for free at any printer. The equipped ability survives scene loads and Retry.
++6. An implemented ability at level 2 deals +20% and at level 3 +40% relative to level 1; cooldowns are unchanged.
++7. Skip the print animation, or change scene during it: the refinement applies exactly once.
++8. Start a run, collect the home cache, and walk onto the lift: Sector 1 loads.
++
++### QA checks
++- Navigate the printer with both keyboard and gamepad.
++- Confirm base air-dash count is 1.
++- Search the printer UI for the four retired names.
++
++### Placeholder fallback
++- Extend the existing IMGUI printer window with a text list of owned abilities and two buttons, **Equip** and **Refine (free)**. If a specific ability's damage hook is not ready, still store its level and log a warning; do not fall back to the retired upgrades.
++
++---
++
++## C. Base link and one-button return
++
++### Files
++- New `Flow/HomeBaseTravel.cs`: persistent travel controller and fade overlay.
++- `Flow/GameFlow.cs`
++- `Flow/RunState.cs`
++- `Flow/PrinterStation.cs`
++- `Flow/PauseMenu.cs`
++- `Flow/FlowBootstrap.cs`
++- `Greybox/HomeBasePrinterBootstrap.cs`
++- `Greybox/Sector2FoundryBootstrap.cs`
++- `Greybox/Sector3ArenaBootstrap.cs`
++- `Greybox/Sector4LanternWardBootstrap.cs`
++- `Greybox/CradleChamberBootstrap.cs`
++- `Greybox/GreyboxPlay.cs`
++- `Player/PlayerVitals.cs`
++- `Player/ThirdPersonPlayerController.cs`
++
++### Linked printers
++| Printer ID | Scene | Source |
++|---|---|---|
++| `sector2_preboss` — first printer after the Sector 1 boss, because Sector 1 goes directly to Sector 2 | `Sector2_Foundry` | `Greybox/Sector2FoundryBootstrap.cs:158` |
++| `sector2_postboss` | `Sector2_Foundry` | `Greybox/Sector2FoundryBootstrap.cs:159` |
++| `sector3_postboss` | `Sector3_Arena` | `Greybox/Sector3ArenaBootstrap.cs:73` |
++| `sector4_postboss` — not reached when Miyako is picked | `Sector4_LanternWard` | `Greybox/Sector4LanternWardBootstrap.cs:105` |
++| `final_approach` — coordinator decision | `Cradle_Chamber` | `Greybox/CradleChamberBootstrap.cs:128` |
++
++Pre-boss printers (`sector1_k1`, `sector3_preboss`, `sector4_preboss`) do not link. The two Sector 2 printers need the Sector 1 boss to be defeated; `sector2_postboss` needs the Sector 2 boss defeated. Use an explicit allow-list on `PrinterStation.printerId`, not a name guess. Visits are optional; after returning, the player continues down the normal route. There is no walking route to or from the base.
++
++### Input
++- Put a **Home base** button in the linked printer's UI, reachable with mouse, keyboard and gamepad.
++- **Correction to the home-base spec §2.2:** do **not** bind the link to Q / LB. Those are Parry / Guard (GDD §3; `Input/GameInputReader.cs:140`).
++- In the base, show a **Return to route** button in the base printer UI and a return pad at (4, 0, 13). Press **E / RB** on the pad. Also allow E / RB to return from the base arrival spot (0, 0.9, 4), within 2 m. One press is enough, with no confirmation dialog.
++
++### Going to the base
++1. Validate: run active, hero alive, no transition already running, no gear-tear, death screen, pause or boss fight. Before fading, check that `HomeBase_Printer` is enabled in Build Settings with `Application.CanStreamedLevelBeLoaded`. All needed scenes are currently enabled.
++2. Finish any pending refinement once (`PrinterStation.FinishOrClearPending`) and close the printer UI.
++3. Save one return anchor in `RunState`:
++   - origin scene name and `printerId`;
++   - the hero's current position if it is grounded, otherwise the printer's `standingSpot` position; save the hero's rotation and camera yaw;
++   - the route checkpoint: `CheckpointId`, `CheckpointScene`, `CheckpointPosition`, plus the player's own `_spawnPosition` (`Player/ThirdPersonPlayerController.cs:78-81`);
++   - HP, posture, Focus and curse stacks. Add a capture/restore method to `PlayerVitals.cs`; the properties at `:29-40` are currently read-only;
++   - remaining ability and quick-draw cooldowns where they are stored on the scene player.
++4. Lock gameplay input, movement and pause. Fade to black over **0.35 s** using unscaled time.
++5. Load the scene through `GameFlow.Load` or an async variant that does the same cleanup (`Flow/GameFlow.cs:21-29`). Keep the fader alive across scenes (`DontDestroyOnLoad`), like `FlowBootstrap`.
++6. Wait until the destination bootstrap has created the player, for one or two frames after the scene loads. Restore vitals, reset the camera behind the hero, fade in over **0.35 s**, then release input.
++
++### In the base
++- `HomeBasePrinterBootstrap.Awake` (`:12-32`) calls `UseCheckpointForScene(GameFlow.HomeBaseScene)`, and the base checkpoint trigger at Z = 2 (`:84-92`) sets K1. During a visit, **do not overwrite the saved route checkpoint**. Skip those checkpoint writes while a return anchor exists, or restore the saved checkpoint afterward. Save the route checkpoint independently either way.
++- Arrive at the base entrance (0, 0.9, 4).
++- **Lift soft-lock:** `HomeBasePrinterBootstrap.Update` (`:45-49`) sends the hero to Sector 1 and resets the checkpoint to CP0 whenever Z ≥ 17. During a return visit, disable that behaviour. Either block the lift or make stepping onto it offer the same return; the simplest safe choice is to make it do nothing during a visit. The first visit after T0, with no return anchor, keeps the normal lift to Sector 1.
++- The base has no enemies. If the hero falls below the fall height or dies in the base, respawn at the base entrance and keep the return anchor.
++
++### Returning to the route
++1. One button press starts the same fade and loads exactly `returnScene`.
++2. **Restore the checkpoint before spawning.** Several bootstraps currently choose their spawn from checkpoints:
++   - `Sector2FoundryBootstrap.cs:24-33` and `Sector4LanternWardBootstrap.cs:31-40` use the scene's checkpoint.
++   - `Sector3ArenaBootstrap.cs:25-30` resets the checkpoint to `S3_ARENA` and spawns at (0, 0.9, −18).
++   - `CradleChamberBootstrap.cs:48-52` uses `ResolveSpawn`; if the checkpoint scene differs, it sets `FINAL_APPROACH`.
++   - First restore the saved checkpoint in `RunState`, then make each bootstrap skip its initial checkpoint override during a return. Spawn the hero at the saved position; `GreyboxPlay.EnsurePlayer` (`:13-43`) also sets the player's respawn point to the spawn position, so afterward call `SetCheckpoint` with the **saved checkpoint position**.
++3. Disable and re-enable the `CharacterController` when teleporting, and zero the hero's velocity.
++4. Clear the return anchor only after the hero is placed successfully. A second return press must not start another load.
++
++### State preservation on reload
++- **Defeated bosses must stay defeated.** `Sector3ArenaBootstrap.EnsureConductor` (`:132-147`) always creates a new Conductor. Add a run-state set of defeated sectors, recorded in `GearTearSequence.Acquire`, and do not respawn the Sector 3 boss after defeat, or restore it as defeated. Restore the arena exits and barriers to their open, post-boss state.
++- Sector 2 already skips its boss when `AcrobaticsUnlocked` (`Sector2FoundryBootstrap.cs:328-332`). Before that boss, the `sector2_preboss` visit must leave the Sector 2 boss available and unchanged.
++- Sector 4 restores Miyako's defeat (`Sector4LanternWardBootstrap.cs:338-341`). Its exit depends on that state (`:220-229`).
++- Cleared squads stay cleared and collected caches stay collected. Do not grant boss rewards, refinement charges or gear-tear sequences again.
++- If Sector 3 is reloaded with no boss, the exit at X ≥ 36 (`Sector3ArenaBootstrap.cs:41-55`) must still lead to `Sector4Route.AfterSector3()`.
++- Restore HP, posture, Focus and curse stacks on both legs. Travel itself does not heal. Do not let a new player object created by `EnsurePlayer` act as a free heal.
++- Do not restart boss intros or story comms because of a base visit.
++
++### Checkpoints and Retry
++- After returning, Retry goes to the restored route checkpoint, as normal.
++- **Pause → Restart checkpoint** while in the base during a visit: perform a return to the saved route checkpoint instead of reloading the base. On the route it works as before.
++- Quitting to title during a visit ends the run and clears the anchor. A new run starts with no anchor.
++
++### Soft-lock guards
++- Use one travel state: `Idle` → `FadingOut` → `Loading` → `FadingIn` → `Idle`. Ignore additional presses in every state except `Idle`.
++- If the destination scene is missing, do not start; keep the player where they are and show a short message.
++- If loading throws or the destination player is not ready within **10 s** of unscaled time: 
++  - on the way to the base, load the saved origin scene and restore the origin anchor;
++  - on the way back, load the saved origin scene and place the hero at the saved checkpoint;
++  - if the exact printer no longer exists, use the printer's standing spot, then the saved checkpoint.
++- If a base save/state has no valid return anchor during a visit, show Return anyway and send the hero to the last route checkpoint if one exists. Never leave the hero in the base without a way out.
++- Always restore on success **and** failure: remove the black overlay, set `Time.timeScale = 1`, enable gameplay input, reset `PrinterStation` statics (`BlocksCombatInput`, `IsOpen`), enable the gameplay camera, and lock the cursor.
++- Treat the triggering key as consumed until it is released, so the same press cannot open another printer, attack or trigger a second transfer.
++- Block the fade overlay's clicks. Do not allow pausing to change travel state mid-transition.
++- Only the travel controller may clear the anchor. Normal scene exits beyond a printer must not be reachable from the base.
++
++### Acceptance tests
++1. From each of the five linked printers, go to the base and return: one press each way, with fades. The hero returns to the same scene and printer, within 0.1 m of the saved position, with the saved facing.
++2. After each return, `CheckpointId`, `CheckpointScene`, `CheckpointPosition` and the player's respawn position equal the values before leaving. Die after returning: Retry places the hero at that checkpoint.
++3. Pre-boss printers show no Home base button.
++4. Repeat three round trips from the Sector 3 post-boss printer: the Conductor does not respawn, rewards are not repeated, and the exit still leads to Sector 4 or the final approach according to the pick.
++5. Walk onto the base lift during a visit: the hero is not sent to Sector 1. On the first visit after T0, the lift still goes to Sector 1.
++6. HP, posture, Focus, wallet, XP, refinement charges and equipped ability are unchanged by a round trip.
++7. Press travel and return repeatedly during a fade: only one scene load happens.
++8. Simulate a missing scene or a load timeout: the hero ends up at a safe location with input, camera and cursor restored.
++9. A Miyako-picked run can use `sector3_postboss` and `final_approach`; it never needs `sector4_postboss`.
++
++### QA checks
++- Test with keyboard/mouse and gamepad, including opening the printer with E and confirming that the link button works.
++- Confirm pressing Q or LB near a linked printer still only parries.
++- Check for duplicate cameras, HUDs, players or fade overlays after several trips.
++- Check that the black overlay never remains after a transition and that low frame rates or paused time cannot stall the fade.
++- Confirm no duplicate rewards in the wallet totals at the end of both routes.
++
++### Placeholder fallback
++- Use only the printer UI buttons, with no return pad.
++- Use an IMGUI full-screen black rectangle on the persistent travel object for the fade. If the fade fails, use an instant cut, while keeping all checkpoint and state restoration.
++- A flat cyan square on the base floor is enough for the return pad.
++
++---
++
++## Done for the whole brief
++- Parts A, B and C compile and their acceptance tests pass.
++- One full run on each route ends at **1,129** or **842** XP and wallet scrap before spending, or at that amount minus spending.
++- Report any ability that still falls back to the quick draw, and any scene whose reload needed an extra fix.
++- Log AI tools used in `AI_DISCLOSURE.md`.

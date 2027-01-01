@@ -4,7 +4,7 @@ Placeholder animations for tuning movement and hits before Elf's art arrives. Tw
 
 ## Watch it
 
-Install Git LFS and run `git lfs pull`. Then, from the **repository root**, run `python3 -m http.server 8123` and open <http://localhost:8123/hero-animation-mockup/viewer/>. Serving the root lets the viewer play the placeholder sounds in `audio/sfx/`.
+Install Git LFS and run `git lfs pull`. Then, from the **repository root**, run `python3 -m http.server 8123` and open <http://localhost:8123/hero-animation-mockup/viewer/>. Serving the root lets the viewer play the placeholder sounds in `Assets/_Game/Audio/sfx/`.
 
 - **Movement and fights:** keys 1-3 pick stand, jog and sprint. Keys 4-9 play the first six of 13 scripted fights.
 - **Practice:** key 0 starts a free fight against the mob. WASD moves and C jogs. Left click or J cuts, and holding it for 15 frames adds a heavy. Right click or K is the heavy. Q parries, or guards when held. Shift dashes. E is the deathblow.

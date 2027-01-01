@@ -241,11 +241,11 @@ No images for this work were generated with the local stable-diffusion.cpp setup
 
 ## Added 2027-01-01: combat and movement placeholder SFX set
 
-20 original procedural sounds in `audio/sfx/2027-01-01/`: four variations each of katana hit, parry clang, katana whiff, running footstep and sprint whoosh. No third-party samples, recordings or voices were used.
+20 original procedural sounds in `Assets/_Game/Audio/sfx/2027-01-01/`: four variations each of katana hit, parry clang, katana whiff, running footstep and sprint whoosh. No third-party samples, recordings or voices were used.
 
 | Tool | Version / model | What it produced | Date | License / terms link |
 | --- | --- | --- | --- | --- |
-| Grok Bot (AI) | Not shown | `make_sfx_2027-01-01.py`, the 20 placeholder SFX and README.md in `audio/sfx/2027-01-01/` | 2027-01-01 (ET) | [xAI Terms of Service](https://x.ai/legal/terms-of-service). User retains ownership of Output; permission and attribution language applies when using Output. Commercial use needs check. |
+| Grok Bot (AI) | Not shown | `make_sfx_2027-01-01.py`, the 20 placeholder SFX and README.md in `Assets/_Game/Audio/sfx/2027-01-01/` | 2027-01-01 (ET) | [xAI Terms of Service](https://x.ai/legal/terms-of-service). User retains ownership of Output; permission and attribution language applies when using Output. Commercial use needs check. |
 | Python | 3.13.5 | Ran synthesis and verification scripts | 2027-01-01 (ET) | [PSF License](https://docs.python.org/3/license.html) |
 | NumPy | 2.6.0 | Procedural synthesis | 2027-01-01 (ET) | [BSD-3-Clause](https://numpy.org/doc/stable/license.html) |
 | SciPy | 1.18.1 | Filtering, STFT synthesis and spectral verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
@@ -281,11 +281,11 @@ Add a dated row for each later use of Grok Build, Cursor, Claude Code, or any ot
 
 ## Added 2027-01-01: combat, traversal, pickup and UI placeholder SFX set 2
 
-27 original procedural sounds in audio/sfx/2027-01-01-set2/. No third-party samples or recordings were used. No real or synthesized voices were used.
+27 original procedural sounds in Assets/_Game/Audio/sfx/2027-01-01-set2/. No third-party samples or recordings were used. No real or synthesized voices were used.
 
 | Tool | Version / model | What it produced | Date | License / terms link |
 | --- | --- | --- | --- | --- |
-| Grok Bot (AI) | Not shown | make_sfx_2027-01-01_set2.py, 27 placeholder SFX and README.md in audio/sfx/2027-01-01-set2/ | 2027-01-01 (ET) | [Verify official terms before submission](https://x.ai/legal/terms-of-service) |
+| Grok Bot (AI) | Not shown | make_sfx_2027-01-01_set2.py, 27 placeholder SFX and README.md in Assets/_Game/Audio/sfx/2027-01-01-set2/ | 2027-01-01 (ET) | [Verify official terms before submission](https://x.ai/legal/terms-of-service) |
 | Python | 3.13.5 | Ran synthesis and verification scripts | 2027-01-01 (ET) | [PSF License](https://docs.python.org/3/license.html) |
 | NumPy | 2.6.0 | Procedural synthesis | 2027-01-01 (ET) | [BSD-3-Clause](https://numpy.org/doc/stable/license.html) |
 | SciPy | 1.18.1 | Filtering, synthesis and verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
@@ -817,11 +817,11 @@ Edit the reference image of this original adult feminine matte black-and-gold in
 
 ## Added 2027-01-01: sector ambience loops
 
-Five original procedural stereo ambience loops in audio/ambience/2027-01-01/: skybridge, foundry, Crown Spire, printer hub and boss arena pre-fight drone. No third-party samples, voices, Suno or other AI music tools were used.
+Five original procedural stereo ambience loops in Assets/_Game/Audio/ambience/2027-01-01/: skybridge, foundry, Crown Spire, printer hub and boss arena pre-fight drone. No third-party samples, voices, Suno or other AI music tools were used.
 
 | Tool | Version / model | What it produced | Date | License / terms link |
 | --- | --- | --- | --- | --- |
-| Grok Bot (AI) | Not shown | make_ambience_2027-01-01.py, five ambience loops and README.md in audio/ambience/2027-01-01/ | 2027-01-01 (ET) | [Verify official terms before submission](https://x.ai/legal/terms-of-service) |
+| Grok Bot (AI) | Not shown | make_ambience_2027-01-01.py, five ambience loops and README.md in Assets/_Game/Audio/ambience/2027-01-01/ | 2027-01-01 (ET) | [Verify official terms before submission](https://x.ai/legal/terms-of-service) |
 | Python | 3.13.5 | Ran synthesis and verification scripts | 2027-01-01 (ET) | [PSF License](https://docs.python.org/3/license.html) |
 | NumPy | 2.6.0 | Procedural synthesis | 2027-01-01 (ET) | [BSD-3-Clause](https://numpy.org/doc/stable/license.html) |
 | SciPy | 1.18.1 | Filtering and verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |

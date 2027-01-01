@@ -41,7 +41,7 @@ The Unity project lives at the repository root. Open it with **Unity 6000.7.1f1*
 ## Audio
 
 - [`Assets/_Game/Audio/`](Assets/_Game/Audio/) — runtime SFX sets and ambience loops imported by Unity.
-- [`audio/`](audio/) — generator scripts and READMEs for those sets. The WAV files themselves were moved into `Assets/_Game/Audio/`.
+- Generator scripts and READMEs for those sets now live beside the WAVs under `Assets/_Game/Audio/`.
 
 ## Animation mock-up
 

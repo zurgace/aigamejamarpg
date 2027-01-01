@@ -132,7 +132,7 @@ The test dummy, wall-run wall, and greybox platforms stay in the scene file but 
 
 Squad trigger code remains in the project, but this boss scene does not spawn the Sector 1 squads. Hitboxes, parry windows and boss attacks advance on a fixed 60 Hz combat clock.
 
-Runtime WAV files live in `Assets/_Game/Audio/`. Generator scripts and READMEs stay in the root `audio/` archive.
+Runtime WAV files, generator scripts, and READMEs live in `Assets/_Game/Audio/`.
 
 ## Quality targets
 

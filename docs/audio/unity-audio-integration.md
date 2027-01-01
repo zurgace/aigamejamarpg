@@ -105,7 +105,7 @@ Approximate size: the five ambience WAVs are about 64 MB as source files. Do not
 
 ## 3. Naming and folders
 
-The runtime WAV sets now live under `Assets/_Game/Audio/`, which is the folder reserved by `docs/unity-setup.md`. They were moved from the repository-root `audio/` folder with `git mv`, so Git LFS tracking and history stay with the files. Generator scripts and READMEs remain in the root `audio/` archive. Unity does not import assets from that root folder.
+The SFX sets and ambience now live under `Assets/_Game/Audio/`, which is the folder reserved by `docs/unity-setup.md`. The repository-root `audio/` folder was moved there with `git mv`, so Git LFS tracking and history stay with the WAV files.
 
 ~~~text
 Assets/_Game/Audio/
@@ -288,4 +288,4 @@ Animation Events may trigger footsteps and other cosmetic sounds. Keep hit, whif
 5. **Mixer layout.** The music direction lists `SFX/SFX_Hit`, `SFX/SFX_Miss` and `SFX/SFX_World` directly under SFX. This document nests the first two under `SFX_Combat`. Keeping them flat is also fine if the Build lead prefers the earlier paths.
 6. **Music high-pass.** The music direction renders every Sector 1 and Duelist stem with an 85 Hz high-pass permanently, while this integration uses a runtime high-pass during combat. Both are documented in section 1.
 7. **Duplicate parry events.** Current `PlayerVitals.AttackResolved` and proposed `OnBossAttackResolved` can both describe one boss attack. Pick one source per attack.
-8. **Asset location and versions.** Runtime WAVs now live under `Assets/_Game/Audio/`. The root `audio/` folder keeps the generator scripts and READMEs. The boss spec cites GDD v0.4; the controller spec header still cites GDD v0.3. Their listed hit-stop values agree with GDD v0.4.
+8. **Asset location and versions.** The audio sets now live under `Assets/_Game/Audio/`. The boss spec cites GDD v0.4; the controller spec header still cites GDD v0.3. Their listed hit-stop values agree with GDD v0.4.

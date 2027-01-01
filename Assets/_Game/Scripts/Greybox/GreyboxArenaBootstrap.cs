@@ -20,6 +20,7 @@ namespace Game.Greybox
         [SerializeField] Material playerMaterial = null;
         [SerializeField] Material dummyMaterial = null;
         [SerializeField] Material platformMaterial = null;
+        [SerializeField] bool movementTestMode = false;
 
         void Awake()
         {
@@ -29,7 +30,10 @@ namespace Game.Greybox
             EnsureLighting();
             EnsureArenaGeometry();
             var player = EnsurePlayer();
-            PlaceTestDummy(player.transform);
+            if (movementTestMode)
+                PlaceTestDummy(player.transform);
+            else
+                DisableTestDummy();
             EnsureDuelist(player.transform);
             EnsureSquads(player.transform);
             EnsureHud(player);
@@ -81,10 +85,20 @@ namespace Game.Greybox
                 ApplyMaterial(platform, floorMaterial);
             }
 
-            DisableNamed("WallRunWall");
-            DisableNamed("Platform_A");
-            DisableNamed("Platform_C");
-            PlacePlatformB();
+            if (movementTestMode)
+            {
+                SetNamedActive("WallRunWall", true);
+                SetNamedActive("Platform_A", true);
+                SetNamedActive("Platform_C", true);
+                PlacePlatformB();
+            }
+            else
+            {
+                SetNamedActive("WallRunWall", false);
+                SetNamedActive("Platform_A", false);
+                SetNamedActive("Platform_B", false);
+                SetNamedActive("Platform_C", false);
+            }
             EnsureArenaWalls();
         }
 
@@ -111,9 +125,25 @@ namespace Game.Greybox
 
         static void DisableNamed(string name)
         {
-            var go = GameObject.Find(name);
-            if (go != null)
-                go.SetActive(false);
+            SetNamedActive(name, false);
+        }
+
+        static void SetNamedActive(string name, bool active)
+        {
+            foreach (var candidate in FindObjectsByType<Transform>(FindObjectsInactive.Include))
+            {
+                if (candidate.name == name)
+                {
+                    candidate.gameObject.SetActive(active);
+                    return;
+                }
+            }
+        }
+
+        static void DisableTestDummy()
+        {
+            foreach (var dummy in FindObjectsByType<TestDummyEnemy>(FindObjectsInactive.Include))
+                dummy.gameObject.SetActive(false);
         }
 
         void PlaceTestDummy(Transform player)
@@ -156,7 +186,7 @@ namespace Game.Greybox
                 return;
             platform.SetActive(true);
             // Pull the platform fully inside the 12 m arena radius.
-            platform.transform.position = new Vector3(-6f, 2.75f, 8f);
+            platform.transform.position = new Vector3(-4f, 2.75f, 5f);
         }
 
         GameObject EnsurePlayer()
@@ -229,7 +259,7 @@ namespace Game.Greybox
 
             var boss = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             boss.name = "Lian_Duelist";
-            boss.transform.position = new Vector3(0f, 0.9f, 2f);
+            boss.transform.position = new Vector3(0f, 0.9f, 0f);
             boss.layer = 7;
             ApplyMaterial(boss, dummyMaterial);
             var controller = boss.AddComponent<Game.Bosses.DuelistBossController>();

@@ -2,6 +2,10 @@
 
 Concept art and project files for the AI game jam ARPG.
 
+## Project docs
+
+- [`docs/branch-guideline.md`](docs/branch-guideline.md) — guideline for committing most work straight to `main`.
+
 ## Concept art
 
 The first uploaded set is a style test from 2026-12-31, drawn on the local Framework Desktop with Anima and Klein.

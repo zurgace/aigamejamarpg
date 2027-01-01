@@ -586,7 +586,6 @@ Standing check, do this first: for every boss the lineup can reach, break the bo
 4. Locked squads: clear S2_S1, S2_S2, FINAL_S1 and FINAL_S2 and confirm the entry and exit barriers open. Die inside one and confirm Retry lets the squad restart.
 5. Sector 3 signatures: after the Sector 3 gear-tear, fire Pocket Astrolabe or Field Prism. Confirm a new run does not keep it.
 6. Noa debug spawn: in the Editor, F7 may spawn Noa. A release player build must not show "Spawn Noa (debug)".
-7. Run Tools > P0 Import Check and send p0_import_report.txt (path: the Unity project root, next to the Assets folder, unless the Editor's working directory differs). Note that this menu item currently reimports the hero animation FBXs.
 
 
 ## Re-review 26 checks (45006d2), Jan 1, 2027
@@ -598,4 +597,4 @@ Standing check, do this first: for every boss the lineup can reach, break the bo
 5. Sector 1: pause during the phase-transition deathblow and confirm the transition is not cut short.
 6. Friend build: confirm the pause menu has no "Spawn Noa (debug)" item and F7 does nothing.
 7. Parkour clips: select each Hero_* FBX and confirm the Rig is Humanoid. They are not used by the controller yet.
-8. If the P0 tools are added, run Tools > P0 Import Check and send p0_import_check_report.txt (path: the Unity project root, next to Assets). The current P0 script matches clip names starting with "hero_", but the files are named "Hero_", so check that the report lists the clips.
+8. Run Tools > P0 Import Check (read-only) and send p0_import_check_report.txt (path: the Unity project root, next to Assets). It lists only the batch 1 clips named in lowercase, hero_* (for example hero_idle_combat, hero_walk). The parkour Hero_* clips are skipped on purpose. If the report says "FAIL no hero_*.fbx", report it. Run Tools > P0 Apply Import Settings only if asked; it shows a confirm dialog, reimports the hero_* FBXs and writes p0_import_report.txt.

@@ -2924,3 +2924,55 @@ Fully covered, high closed collar. Plain light grey background. No text.
 ## Lounge and printer blockouts updated to GDD v0.5.7, 2027-01-01
 
 The updated lounge and printer plans were drawn by a Python script (`make_blockouts.py`) with no AI imagery, written with Grok Bot (Jam World & Level Artist). See `concept-art/world/2027-01-01/key-locations/blockout/AI_LOG_blockouts.md`.
+
+## Fighting-style audit of the nine boss turnarounds (2027-01-01)
+
+Cloud generation only, with Grok Bot's GenerateImage tool. No local Anima or Klein run, and nothing from zurgace/placeholder-mmo. Nothing was committed to GitHub. Previously accepted sheets were left in place; new picks use new filenames.
+
+Peter locked each boss's fighting style. The nine final sheets were checked against style, weapon and personality. Rhea, Astra, Kaede, Lian and Iris already matched and got no new generation. Miyako (formerly G9), Mireille, Noa and Vela did not read their locked style and got fix passes within the remaining budgets.
+
+A pass is one GenerateImage call for that character. Pillow background normalization, baseline shift and corner cleanup are not generation passes.
+
+### Passes
+
+| Character | Before this audit | Passes this round | After | Cap | Result |
+|---|---|---|---|---|---|
+| Rhea (pigtails, super-armor brawler) | 10 | 0 | 10 | 10 | Pass, unchanged |
+| Astra (astrolabe disc, cold) | 9 | 0 | 9 | 10 | Pass, unchanged |
+| Kaede (iaido, hakama, sheathed curved blade) | 8 | 0 | 8 | 10 | Pass, unchanged |
+| Lian (glaive general, on foot) | 7 | 0 | 7 | 7 | Pass, unchanged |
+| Iris (airborne acrobat, twin rings) | 3 | 0 | 3 | 7 | Pass, unchanged |
+| Noa (cowboy gun-kata, twin revolvers and lasso) | 6 | 1 | 7 | 7 | Fixed |
+| Miyako, formerly G9 (healer staff, disagreeable) | 3 | 2 | 5 | 7 | Fixed |
+| Mireille (ballet fencer, rapier) | 3 | 1 | 4 | 7 | Fixed |
+| Vela (turrets, prism lantern, gravity gadgets) | 2 | 4 | 6 | 7 | Fixed |
+
+### What was generated
+
+- Noa pass 7, full-sheet edit of final/noa_turnaround.png. Prompt: prompts/noa_p7_lasso.txt. Output: attempts/noa_pass7_lasso.jpg. Added a coiled tan lasso on the belt in all four views. Twin holstered revolvers, short bob, cowboy hat and forest-green palette kept. Used as the final.
+- Miyako pass 4, full-sheet edit of final/g9_turnaround.png. Prompt: prompts/miyako_p4_staff.txt. Output: attempts/miyako_pass4_staff.jpg. Added a tall healer's staff standing beside her in every view: white shaft, gold halo ring, pink crystal, small gold cross, and dark violet curse wisps. Adult proportions, beret, pink capelet, long black hair and the eye-roll kept. Used as the final.
+- Miyako pass 5, edit of pass 4. Prompt: prompts/miyako_p5_backstaff.txt. Output: attempts/miyako_pass5_backstaff.jpg. Spent on a misread: the back view already had one staff, and the second staff beside it belongs to the three-quarter figure. The sheet was essentially unchanged. Not used. This pass still counts.
+- Mireille pass 4, full-sheet edit of final/mireille_turnaround.png. Prompt: prompts/mireille_p4_dancer.txt. Output: attempts/mireille_pass4_dancer.jpg. Dancer bodice with rose panels, flowing rose tail and side panels, fitted plum legs, sheathed rapier kept, no phantom blades. Side-view arm now angled forward and down. Used as the final.
+- Vela pass 3, full-sheet edit of final/vela_turnaround.png. Prompt: prompts/vela_p3_turrets.txt. Output: attempts/vela_pass3_turrets.jpg. Added a hovering drone and a legged hip device, and a brighter chatty smile. Not used as the final.
+- Vela pass 4, edit of pass 3. Prompt: prompts/vela_p4_turret_gravity.txt. Output: attempts/vela_pass4_turret_gravity.jpg. Hip device gained barrels and reads as a small turret. Gravity gadget was not clearly added. Not used as the final.
+- Vela pass 5, edit of pass 4. Prompt: prompts/vela_p5_gravity.txt. Output: attempts/vela_pass5_gravity.jpg. Added a gravity sphere with a lime ring, but replaced the barrelled turret in the front, side and three-quarter views. Not used.
+- Vela pass 6, edit of pass 4, with pass 5 as the gravity-sphere reference. Prompt: prompts/vela_p6_gravity_keep_turret.txt. Output: attempts/vela_pass6_gravity_keep_turret.jpg. Kept the barrelled turret in all four views and added the gravity sphere on the opposite hip in the front, side and three-quarter views. Used as the final.
+
+### Final sheets
+
+- final/miyako_turnaround.png (1280x720), from Miyako pass 4. final/g9_turnaround.png was kept.
+- final/mireille_turnaround_v2.png (1280x720), from Mireille pass 4. final/mireille_turnaround.png was kept.
+- final/noa_turnaround_v2.png (1280x720), from Noa pass 7. final/noa_turnaround.png was kept.
+- final/vela_turnaround_v2.png (1280x720), from Vela pass 6. final/vela_turnaround.png was kept.
+
+Assembly, not a generation pass: each chosen jpg was saved as PNG, the light grey background was shifted to [233, 233, 233], and the sheet was moved down so the lowest figure pixel sits on sole baseline 676. A few pale corner specks at the bottom-right of the Vela sheet were painted back to the background. Figures were not cut apart or rescaled.
+
+### Leftover issues
+
+- Miyako's staff stands beside her; her hands stay empty. The staff is one per view.
+- Mireille's rose is now a clear second colour on the bodice panels and the flowing tail, but the sleeves and legs stay deep plum.
+- Mireille's side-view arm is angled forward and down, no longer near-horizontal.
+- Iris's twin rings are missing in the side view, as noted before. The rings are circular hoops rather than crescent boomerangs. Small silver fins on the upper back and calves read as thrusters, but they are small.
+- Vela's gravity sphere is clear in the front, side and three-quarter views and is not visible in the back view. Her indigo is a saturated blue-indigo close to the previous sheet, not a flat #2F55D4 fill.
+- Astra has the floating astrolabe disc and no physical lance. The lance is treated as an energy effect, and she was left as she is.
+- Lian's known boot mismatch (block heels in the three-quarter view) is unchanged. She had no passes left, and the fighting-style read is fine.

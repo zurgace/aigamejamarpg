@@ -13,6 +13,8 @@ namespace Game.Greybox
     {
         GameObject _exitBarrier;
         bool _dropping;
+        readonly GameObject[] _lanternPosts = new GameObject[4];
+        string _comm = "";
         void Awake()
         {
             Game.Combat.CombatClock.Ensure();
@@ -71,6 +73,7 @@ namespace Game.Greybox
             PrinterStation.Create("sector4_preboss", new Vector3(-4f, -50f, 144f), new Vector3(-1f, -49.1f, 144f), 3);
             PlaceCheckpoint("S4_CP2", new Vector3(0f, -49f, 158f), new Vector3(0f, -49.1f, 158f));
             SpawnMiyako();
+            PlaceLanternPosts();
 
             PlaceCheckpoint("S4_CP0", new Vector3(0f, -47f, 4f), new Vector3(0f, -47.1f, 4f));
             PlaceCheckpoint("S4_C1", new Vector3(0f, -47f, 46f), new Vector3(0f, -47.1f, 46f));
@@ -84,9 +87,16 @@ namespace Game.Greybox
             var run = RunState.Instance;
             if (player == null || run == null || !run.InRun || PauseMenu.IsPaused)
                 return;
+            if (player.transform.position.z >= 8f && player.transform.position.z < 20f)
+                _comm = ChosenLine(run, "She's only helping them. That's what she says.");
+            else if (player.transform.position.z >= 200f && run.SeenGearTear("G9"))
+                _comm = "That's the last one before us. You'll find us at the bottom.";
+            else if (player.transform.position.z < 8f)
+                _comm = ChosenLine(run, "Don't let her touch you. Please.");
             if (player.transform.position.z >= 158f)
                 run.SetCheckpoint("S4_CP2", GameFlow.Sector4Scene, new Vector3(0f, -49.1f, 158f));
             var boss = FindAnyObjectByType<Game.Bosses.MiyakoBossController>();
+            DimLanterns(boss);
             bool open = boss != null && !boss.IsAlive && run.SeenGearTear("G9") && !GearTearSequence.IsPlaying;
             if (_exitBarrier != null)
                 _exitBarrier.SetActive(!open);
@@ -100,6 +110,57 @@ namespace Game.Greybox
             }
             if (_dropping && player.transform.position.y <= -81.1f)
                 GameFlow.Load(GameFlow.FinalScene);
+        }
+
+        void PlaceLanternPosts()
+        {
+            Vector3[] spots =
+            {
+                new Vector3(16f, -48.5f, 170f),
+                new Vector3(-16f, -48.5f, 170f),
+                new Vector3(16f, -48.5f, 194f),
+                new Vector3(-16f, -48.5f, 194f)
+            };
+            for (int i = 0; i < spots.Length; i++)
+            {
+                var post = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                post.name = "S4_LanternPost_" + (i + 1);
+                post.transform.position = spots[i];
+                post.transform.localScale = new Vector3(0.6f, 1.5f, 0.6f);
+                GreyboxPlay.Tint(post, new Color(0.45f, 0.62f, 0.52f));
+                var collider = post.GetComponent<Collider>();
+                if (collider != null)
+                    collider.enabled = false;
+                _lanternPosts[i] = post;
+            }
+        }
+
+        void DimLanterns(Game.Bosses.MiyakoBossController boss)
+        {
+            int dimmed = 0;
+            if (boss != null)
+                dimmed = boss.IsAlive ? Mathf.Clamp(boss.Segment - 1, 0, 3) : 3;
+            for (int i = 0; i < _lanternPosts.Length; i++)
+            {
+                if (_lanternPosts[i] == null)
+                    continue;
+                var renderer = _lanternPosts[i].GetComponent<Renderer>();
+                if (renderer != null)
+                    renderer.material.color = i < dimmed ? new Color(0.18f, 0.22f, 0.20f) : new Color(0.45f, 0.62f, 0.52f);
+            }
+        }
+
+        static string ChosenLine(RunState run, string line)
+        {
+            string name = run != null && !string.IsNullOrEmpty(run.ChosenName) ? run.ChosenName : "Chosen";
+            return name + ": " + line;
+        }
+
+        void OnGUI()
+        {
+            if (string.IsNullOrEmpty(_comm))
+                return;
+            GUI.Label(new Rect(40, Screen.height - 80, Screen.width - 80, 28), _comm);
         }
 
         void BuildDropShaft()

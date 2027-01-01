@@ -40,8 +40,7 @@ namespace Game.Greybox
                 lift.GetComponent<Renderer>().material.color = printed ? new Color(0.24f, 0.78f, 0.85f) : new Color(0.25f, 0.25f, 0.28f);
 
             var player = FindAnyObjectByType<ThirdPersonPlayerController>();
-            _showCacheHint = !run.CacheCollected("home_starter") && player != null
-                && Vector3.Distance(player.transform.position, new Vector3(-4f, 0.5f, 3f)) <= 3.5f;
+            _showCacheHint = !run.CacheCollected("home_starter");
 
             if (printed && player != null && player.transform.position.z >= 17f)
             {

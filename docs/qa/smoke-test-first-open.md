@@ -176,9 +176,10 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] The player stands at (0, 0.9, 4). The HUD shows **Scrap 0**. The gold starter cache is at (−4, 0.5, 3).
 - [ ] Walk onto the lift at Z 19 before collecting the starter cache. It stays closed and Sector 1 does not load.
 - [ ] **The printer shows 0 charges at home.** Open the printer with **E** or gamepad **RB** before collecting scrap. The top line shows **Refinement charges 0**. Try to print Tempered Edge 0/3: it is refused with "No refinement charges. Defeat a sector boss to earn one." and stays at 0/3. The tutorial and home room should not tell you to print an upgrade. Close it with Esc; the pause menu should not open on the same press.
-- [ ] Collect the starter cache: Scrap 30, added once. Muted cyan scrap fragments fly along constellation threads (expected to look dark grey, like the floor material) toward the hero's left hand (model or capsule) and disappear after about 0.40 s. Record whether a suction sound or metallic clink plays.
+- [ ] Collect the starter cache: Scrap 30, added once. Cyan scrap fragments fly along constellation threads (the floor colour must NOT change) toward the hero's left hand (model or capsule) and disappear after about 0.40 s. Record whether a suction sound or metallic clink plays.
 - [ ] After collecting the starter cache, open the printer again. Scrap stays 30, the printer still shows **Refinement charges 0**, and printing is still refused.
-- [ ] Note whether it is clear that collecting the gold cache opens the lift; the home room shows no objective text.
+- [ ] Walk within about 3.5 m of the gold cache before collecting it: "Collect the gold cache to open the lift." appears near the bottom of the screen and disappears once the cache is collected. It does not show at the spawn point (about 4.1 m away). Note whether a first-time player would find the cache without it.
+- [ ] Before any charge is earned, the printer's upgrade label reads **Needs a charge** (not "Free").
 - [ ] While the printer is open, press movement, attack, dash, and jump. The player does not move or attack. Press Esc or gamepad Start: the printer closes and the game does not pause. Walk out of range while it is open: it closes.
 - [ ] Stand next to the closed printer and try a deathblow on a target. The deathblow should not be blocked while the printer is closed.
 - [ ] Later, after earning a charge from Lian, start a print and reload the scene before it finishes, in a separate diagnostic pass. The upgrade is granted once and only one charge is spent.

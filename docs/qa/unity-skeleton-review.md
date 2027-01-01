@@ -1224,3 +1224,10 @@ About 20.5 minutes skilled and about 33 minutes on a first clear, consistent wit
 ### Documents
 
 Updated docs/qa/smoke-test-first-open.md and docs/qa/first-recorded-run-steps.md. Diffs against 62a3be4: the re-review 19 smoke-test diff and the re-review 19 recorded-run diff; both apply cleanly.
+
+## Re-review 20 (62a3be4..197418c, Unity run #32), Jan 1, 2027 12:05 PM ET, static only
+Verdict: READY for the recorded run and the friend build at 197418c.
+- The printer label is "Maxed" / "Free" (charges > 0) / "Needs a charge" (PrinterStation.cs:167-168). Correct.
+- The home cache hint draws via OnGUI, but only while the cache is uncollected AND the player is within 3.5 m of the cache at (-4, 0.5, 3) (HomeBasePrinterBootstrap.cs:43-44, 77). MINOR: it's not a room-wide hint, so a player who never approaches the cache never sees it. Consider showing it room-wide or when near the lift (z >= ~14). The lift gate is unchanged (line 37).
+- Scrap: if both shaders are missing, ScrapMaterial() returns null and sharedMaterial = null (ScrapIntake.cs:62) renders the URP error magenta, not "untinted". This is effectively unreachable because URP/Lit always ships. The floor material is no longer touched. Correct.
+- The QA docs in docs/qa match rr19.

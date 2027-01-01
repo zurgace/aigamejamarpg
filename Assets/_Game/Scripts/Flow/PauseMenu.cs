@@ -83,6 +83,8 @@ namespace Game.Flow
                     Activate(_focus);
             }
 
+            if (HomeBaseTravel.IsBusy)
+                return;
             if (!PausePressed())
                 return;
             if (PrinterStation.IsOpen && !IsPaused)
@@ -244,6 +246,11 @@ namespace Game.Flow
         void RestartCheckpoint()
         {
             var run = RunState.Ensure();
+            if (run.HasReturnAnchor && SceneManager.GetActiveScene().name == GameFlow.HomeBaseScene)
+            {
+                HomeBaseTravel.Ensure().ReturnToRoute();
+                return;
+            }
             string scene = SceneManager.GetActiveScene().name;
             if (run.InRun)
                 run.UseCheckpointForScene(scene);

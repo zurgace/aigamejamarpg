@@ -577,8 +577,8 @@ namespace Game.Player
             _lanternMark.ReceiveAttack(new AttackInfo
             {
                 Attacker = gameObject,
-                Damage = 5f,
-                PostureDamage = 4f,
+                Damage = 5f * AbilityScale(),
+                PostureDamage = 4f * AbilityScale(),
                 Telegraph = TelegraphKind.None,
                 HitPoint = _lanternMark.Transform.position,
                 HitDirection = transform.forward,
@@ -592,7 +592,7 @@ namespace Game.Player
             if (_vitals != null)
             {
                 float room = Mathf.Max(0f, 45f - _lanternHealed);
-                float heal = Mathf.Min(15f, room);
+                float heal = Mathf.Min(15f * AbilityScale(), room);
                 _vitals.Heal(heal);
                 _lanternHealed += heal;
             }
@@ -667,8 +667,8 @@ namespace Game.Player
                 target.ReceiveAttack(new AttackInfo
                 {
                     Attacker = gameObject,
-                    Damage = 26f,
-                    PostureDamage = 24f,
+                    Damage = 26f * AbilityScale(),
+                    PostureDamage = 24f * AbilityScale(),
                     Telegraph = TelegraphKind.None,
                     HitPoint = hit.point,
                     HitDirection = transform.forward,
@@ -710,8 +710,8 @@ namespace Game.Player
                 nearest.ReceiveAttack(new AttackInfo
                 {
                     Attacker = gameObject,
-                    Damage = 4f,
-                    PostureDamage = 3f,
+                    Damage = 4f * AbilityScale(),
+                    PostureDamage = 3f * AbilityScale(),
                     Telegraph = TelegraphKind.None,
                     HitPoint = nearest.Transform.position,
                     HitDirection = (nearest.Transform.position - transform.position).normalized,
@@ -736,8 +736,8 @@ namespace Game.Player
                 target.ReceiveAttack(new AttackInfo
                 {
                     Attacker = gameObject,
-                    Damage = 30f,
-                    PostureDamage = 40f,
+                    Damage = 30f * AbilityScale(),
+                    PostureDamage = 40f * AbilityScale(),
                     Telegraph = TelegraphKind.RedUnparryable,
                     HitPoint = hit.ClosestPoint(center),
                     HitDirection = transform.forward,
@@ -1210,6 +1210,25 @@ namespace Game.Player
                 return;
             _riposteUntil = 0.60f;
             _riposteAttacker = attacker;
+        }
+
+        public float QuickDrawCooldown => _quickDrawCooldown;
+        public float PistonCooldown => _pistonCooldown;
+        public float LanternCooldown => _lanternCooldown;
+
+        public void RestoreCooldowns(float quickDraw, float piston, float lantern)
+        {
+            _quickDrawCooldown = Mathf.Max(0f, quickDraw);
+            _pistonCooldown = Mathf.Max(0f, piston);
+            _lanternCooldown = Mathf.Max(0f, lantern);
+        }
+
+        float AbilityScale()
+        {
+            var run = Game.Flow.RunState.Instance;
+            if (run == null)
+                return 1f;
+            return run.AbilityMultiplier(run.SignatureAbility);
         }
 
         public void ResetForRetry()

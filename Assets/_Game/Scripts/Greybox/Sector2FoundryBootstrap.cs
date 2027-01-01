@@ -23,13 +23,15 @@ namespace Game.Greybox
             BuildRoute();
             var run = RunState.Ensure();
             Vector3 spawn = new Vector3(0f, 0.9f, 4f);
-            if (run.InRun)
+            if (run.InRun && !Game.Flow.HomeBaseTravel.IsReturning)
             {
                 if (!run.HasCheckpoint(GameFlow.Sector2Scene))
                     run.SetCheckpoint("S2_CP0", GameFlow.Sector2Scene, spawn);
                 run.UseCheckpointForScene(GameFlow.Sector2Scene);
                 spawn = run.CheckpointPosition;
             }
+            else if (Game.Flow.HomeBaseTravel.IsReturning)
+                spawn = run.ReturnPosition;
             var player = GreyboxPlay.EnsurePlayer(spawn);
             player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(-6f);
             PlaceSquads(player.transform);

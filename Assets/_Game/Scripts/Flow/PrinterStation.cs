@@ -19,17 +19,6 @@ namespace Game.Flow
         public Vector3 uiCameraPosition;
         public Vector3 uiCameraLookAt;
 
-        static readonly string[] Ids = { "tempered_edge", "posture_breaker", "reinforced_plating", "twin_thrusters" };
-        static readonly string[] Names = { "Tempered Edge", "Posture Breaker", "Reinforced Plating", "Twin Thrusters" };
-        static readonly string[] Details =
-        {
-            "+10% attack damage",
-            "+10% posture damage dealt",
-            "+20 max HP",
-            "+1 air dash charge. Salvaged from the Sector 1 boss."
-        };
-        static readonly int[] MaxLevels = { 3, 3, 3, 1 };
-
         bool _open;
         int _selected;
         float _printLeft;
@@ -50,7 +39,10 @@ namespace Game.Flow
         {
             var run = RunState.Instance;
             if (run != null && !string.IsNullOrEmpty(run.PendingUpgradeId))
-                run.CompletePendingUpgrade();
+            {
+                run.TryRefineAbility(run.PendingUpgradeId);
+                run.BeginPendingUpgrade(null);
+            }
         }
 
         public static PrinterStation Create(string id, Vector3 printerPosition, Vector3 standing, int sector)
@@ -114,16 +106,17 @@ namespace Game.Flow
                 return;
             }
 
-            if (!_open && inRange && InteractPressed())
+            if (!_open && inRange && InteractPressed() && !HomeBaseTravel.EatInteract)
                 Open();
             else if (_open && ClosePressed())
                 Close();
 
             if (_open)
             {
-                _selected = MenuNav.Move(_selected, Ids.Length);
+                int count = MenuCount();
+                _selected = MenuNav.Move(_selected, count);
                 if (MenuNav.Confirm())
-                    TryPrint();
+                    ActivateMenu();
             }
         }
 
@@ -147,13 +140,14 @@ namespace Game.Flow
             }
 
             var run = RunState.Ensure();
-            GUI.Box(new Rect(40, 40, 520, 420), "3D Printer");
-            GUI.Label(new Rect(60, 68, 460, 22), "Lv " + run.Level + "   XP " + run.Xp + "   Refinement charges " + run.RefinementCharges);
-            for (int i = 0; i < Ids.Length; i++)
+            GUI.Box(new Rect(40, 40, 520, 460), "3D Printer");
+            GUI.Label(new Rect(60, 68, 460, 22), "Lv " + run.Level + "   XP " + run.Xp + "   Scrap wallet " + run.ScrapWallet + "   Charges " + run.RefinementCharges);
+            if (run.OwnedAbilityCount == 0)
+                GUI.Label(new Rect(60, 100, 460, 22), "No stolen abilities yet.");
+            for (int i = 0; i < run.OwnedAbilityCount; i++)
             {
-                int level = run.UpgradeLevel(Ids[i]);
-                string lockText = Ids[i] == "twin_thrusters" && !run.Sector1Blueprint ? "  locked" : "";
-                string label = Names[i] + "  " + level + "/" + MaxLevels[i] + lockText;
+                string id = run.OwnedAbilityAt(i);
+                string label = id + "  " + run.AbilityLevel(id) + "/3";
                 var old = GUI.color;
                 if (_selected == i)
                     GUI.color = new Color(0.75f, 0.9f, 1f);
@@ -162,17 +156,35 @@ namespace Game.Flow
                 GUI.color = old;
             }
 
-            GUI.Label(new Rect(60, 250, 460, 40), Details[_selected]);
-            int shownLevel = run.UpgradeLevel(Ids[_selected]);
-            string costLabel = shownLevel >= MaxLevels[_selected] ? "Maxed" : run.RefinementCharges > 0 ? "Free" : "Needs a charge";
-            GUI.Label(new Rect(60, 290, 300, 22), costLabel);
             if (_printLeft > 0f)
-                GUI.Label(new Rect(60, 320, 300, 22), "Printing...");
+                GUI.Label(new Rect(60, 280, 300, 22), "Printing...");
             if (!string.IsNullOrEmpty(_denyMessage))
-                GUI.Label(new Rect(60, 340, 420, 22), _denyMessage);
-            if (GUI.Button(new Rect(60, 360, 140, 32), "Print"))
+                GUI.Label(new Rect(60, 304, 420, 22), _denyMessage);
+            GUI.enabled = run.OwnedAbilityCount > 0;
+            if (GUI.Button(new Rect(60, 332, 140, 32), "Refine (free)"))
                 TryPrint();
-            if (GUI.Button(new Rect(220, 360, 140, 32), "Close"))
+            if (GUI.Button(new Rect(210, 332, 140, 32), "Equip"))
+                TryEquip();
+            GUI.enabled = true;
+            if (HomeBaseTravel.IsLinked(printerId))
+            {
+                var old = GUI.color;
+                if (_selected == TravelIndex())
+                    GUI.color = new Color(0.75f, 0.9f, 1f);
+                if (GUI.Button(new Rect(60, 372, 180, 32), "Home base"))
+                    HomeBaseTravel.Ensure().GoToBase(this);
+                GUI.color = old;
+            }
+            if (printerId == "home_k1" && run.HasReturnAnchor)
+            {
+                var old = GUI.color;
+                if (_selected == TravelIndex())
+                    GUI.color = new Color(0.75f, 0.9f, 1f);
+                if (GUI.Button(new Rect(60, 372, 180, 32), "Return to route"))
+                    HomeBaseTravel.Ensure().ReturnToRoute();
+                GUI.color = old;
+            }
+            if (GUI.Button(new Rect(250, 372, 140, 32), "Close"))
                 Close();
         }
 
@@ -224,27 +236,51 @@ namespace Game.Flow
                 reader.SetGameplayEnabled(enabled);
         }
 
+        int TravelIndex()
+        {
+            return Mathf.Max(0, RunState.Ensure().OwnedAbilityCount);
+        }
+
+        int MenuCount()
+        {
+            int abilities = RunState.Ensure().OwnedAbilityCount;
+            bool travel = HomeBaseTravel.IsLinked(printerId) || (printerId == "home_k1" && RunState.Ensure().HasReturnAnchor);
+            return Mathf.Max(1, abilities + (travel ? 1 : 0));
+        }
+
+        void ActivateMenu()
+        {
+            var run = RunState.Ensure();
+            bool travel = HomeBaseTravel.IsLinked(printerId) || (printerId == "home_k1" && run.HasReturnAnchor);
+            if (travel && _selected == TravelIndex())
+            {
+                if (printerId == "home_k1")
+                    HomeBaseTravel.Ensure().ReturnToRoute();
+                else
+                    HomeBaseTravel.Ensure().GoToBase(this);
+                return;
+            }
+            TryPrint();
+        }
+
         void TryPrint()
         {
             if (_printLeft > 0f)
                 return;
             var run = RunState.Ensure();
-            string id = Ids[_selected];
-            int level = run.UpgradeLevel(id);
-            bool locked = id == "twin_thrusters" && !run.Sector1Blueprint;
-            if (locked)
+            if (run.OwnedAbilityCount == 0)
             {
-                _denyMessage = "Twin Thrusters is locked.";
+                _denyMessage = "No stolen abilities yet.";
+                return;
+            }
+            string id = run.OwnedAbilityAt(_selected);
+            if (run.AbilityLevel(id) >= 3)
+            {
+                _denyMessage = "That ability is already maxed.";
                 FlowEvents.RaisePrinterPurchaseDenied(id);
                 return;
             }
-            if (level >= MaxLevels[_selected])
-            {
-                _denyMessage = "That upgrade is already maxed.";
-                FlowEvents.RaisePrinterPurchaseDenied(id);
-                return;
-            }
-            if (!run.TrySpendRefinementCharge())
+            if (run.RefinementCharges <= 0)
             {
                 _denyMessage = "No refinement charges. Defeat a sector boss to earn one.";
                 FlowEvents.RaisePrinterPurchaseDenied(id);
@@ -259,10 +295,26 @@ namespace Game.Flow
             _printLeft = 2f;
         }
 
+        void TryEquip()
+        {
+            var run = RunState.Ensure();
+            string id = run.OwnedAbilityAt(_selected);
+            if (_selected >= run.OwnedAbilityCount || !run.TryEquipAbility(id))
+                _denyMessage = "No stolen abilities yet.";
+            else
+                _denyMessage = null;
+        }
+
         void FinishPrint()
         {
             var run = RunState.Ensure();
-            run.CompletePendingUpgrade();
+            if (!string.IsNullOrEmpty(run.PendingUpgradeId))
+            {
+                if (!run.TryRefineAbility(run.PendingUpgradeId))
+                    run.BeginPendingUpgrade(null);
+                else
+                    run.BeginPendingUpgrade(null);
+            }
             var player = _player != null ? _player.gameObject : null;
             if (player != null)
             {
@@ -299,15 +351,6 @@ namespace Game.Flow
             _uiCamera.enabled = true;
             if (_gameCamera != null)
                 _gameCamera.enabled = false;
-        }
-
-        static int NextCost(string id, int level)
-        {
-            if (id == "twin_thrusters")
-                return level >= 1 ? 0 : 60;
-            if (level >= 3)
-                return 0;
-            return level == 0 ? 30 : level == 1 ? 50 : 80;
         }
 
         static bool InteractPressed()

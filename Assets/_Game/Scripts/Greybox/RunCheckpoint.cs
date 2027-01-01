@@ -15,6 +15,8 @@ namespace Game.Greybox
             if (other.GetComponentInParent<PlayerVitals>() == null)
                 return;
             var run = RunState.Ensure();
+            if (run.HasReturnAnchor)
+                return;
             string scene = string.IsNullOrEmpty(sceneName) ? GameFlow.Sector1Scene : sceneName;
             string previous = run.CheckpointId;
             run.SetCheckpoint(checkpointId, scene, respawn);

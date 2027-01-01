@@ -65,6 +65,14 @@ namespace Game.Player
                 _invulnerabilityFlags &= ~(int)source;
         }
 
+        public void RestoreTravelState(float hp, float posture, float focus, int curse)
+        {
+            _hp = Mathf.Clamp(hp, 0f, MaxHp);
+            _posture = Mathf.Max(0f, posture);
+            Focus = Mathf.Max(0f, focus);
+            CurseStacks = Mathf.Max(0, curse);
+        }
+
         public void Configure(CombatTuning combatTuning)
         {
             tuning = combatTuning;

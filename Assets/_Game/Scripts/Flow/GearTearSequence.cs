@@ -158,6 +158,7 @@ namespace Game.Flow
                 CombatEvents.RaiseAbilityAcquired("LanternExchange", girlId, 4);
                 run.GrantSignature("LanternExchange");
             }
+            run.MarkSectorDefeated(_sectorId);
             if (run.CreditScrap(_scrapSlot, _scrap) && playIntake)
             {
                 Vector3 source = _boss != null ? _boss.position : Vector3.zero;

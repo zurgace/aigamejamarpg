@@ -25,6 +25,31 @@ namespace Game.Flow
         public int HairIndex { get; private set; }
         public int Level { get; private set; } = 1;
         public int Xp { get; private set; }
+        public int ScrapWallet { get; private set; }
+        public int ScrapEarned { get; private set; }
+        public int PrinterTier { get; private set; }
+        public int CasterTier { get; private set; }
+        public static event System.Action WalletChanged;
+        readonly System.Collections.Generic.List<string> _ownedAbilities = new System.Collections.Generic.List<string>();
+        readonly System.Collections.Generic.Dictionary<string, int> _abilityLevels = new System.Collections.Generic.Dictionary<string, int>();
+        readonly System.Collections.Generic.HashSet<string> _defeatedSectors = new System.Collections.Generic.HashSet<string>();
+        public bool HasReturnAnchor { get; private set; }
+        public string ReturnScene { get; private set; }
+        public string ReturnPrinterId { get; private set; }
+        public Vector3 ReturnPosition { get; private set; }
+        public Quaternion ReturnRotation { get; private set; }
+        public float ReturnCameraYaw { get; private set; }
+        public string ReturnCheckpointId { get; private set; }
+        public string ReturnCheckpointScene { get; private set; }
+        public Vector3 ReturnCheckpointPosition { get; private set; }
+        public Vector3 ReturnSpawnPosition { get; private set; }
+        public float ReturnHp { get; private set; }
+        public float ReturnPosture { get; private set; }
+        public float ReturnFocus { get; private set; }
+        public int ReturnCurse { get; private set; }
+        public float ReturnQuickDrawCooldown { get; private set; }
+        public float ReturnPistonCooldown { get; private set; }
+        public float ReturnLanternCooldown { get; private set; }
         public bool DoubleJumpUnlocked { get; private set; }
         public bool AcrobaticsUnlocked { get; private set; }
         public bool Light4Unlocked => InRun && Level >= 3;
@@ -141,6 +166,7 @@ namespace Game.Flow
             Scrap = 0;
             Level = 1;
             Xp = 0;
+            ResetHomeBaseState();
             DoubleJumpUnlocked = false;
             AcrobaticsUnlocked = false;
             SignatureAbility = null;
@@ -177,6 +203,7 @@ namespace Game.Flow
             Scrap = 0;
             Level = 1;
             Xp = 0;
+            ResetHomeBaseState();
             DoubleJumpUnlocked = false;
             AcrobaticsUnlocked = false;
             SignatureAbility = null;
@@ -365,6 +392,9 @@ namespace Game.Flow
         {
             if (amount <= 0)
                 return;
+            ScrapWallet += amount;
+            ScrapEarned += amount;
+            WalletChanged?.Invoke();
             Xp += amount;
             if (Level >= 10)
                 return;
@@ -395,6 +425,173 @@ namespace Game.Flow
         public void GrantSignature(string abilityId)
         {
             SignatureAbility = abilityId;
+            if (string.IsNullOrEmpty(abilityId) || _ownedAbilities.Contains(abilityId))
+                return;
+            _ownedAbilities.Add(abilityId);
+            _abilityLevels[abilityId] = 1;
+        }
+
+        public int OwnedAbilityCount => _ownedAbilities.Count;
+
+        public string OwnedAbilityAt(int index)
+        {
+            if (index < 0 || index >= _ownedAbilities.Count)
+                return null;
+            return _ownedAbilities[index];
+        }
+
+        public int AbilityLevel(string abilityId)
+        {
+            if (string.IsNullOrEmpty(abilityId))
+                return 0;
+            return _abilityLevels.TryGetValue(abilityId, out int level) ? level : 0;
+        }
+
+        public float AbilityMultiplier(string abilityId)
+        {
+            int level = AbilityLevel(abilityId);
+            if (level >= 3)
+                return 1.4f;
+            if (level == 2)
+                return 1.2f;
+            return 1f;
+        }
+
+        public bool TryEquipAbility(string abilityId)
+        {
+            if (string.IsNullOrEmpty(abilityId) || !_ownedAbilities.Contains(abilityId))
+                return false;
+            SignatureAbility = abilityId;
+            return true;
+        }
+
+        public bool TryRefineAbility(string abilityId)
+        {
+            if (string.IsNullOrEmpty(abilityId) || !_ownedAbilities.Contains(abilityId))
+                return false;
+            int level = AbilityLevel(abilityId);
+            if (level >= 3)
+                return false;
+            if (!TrySpendRefinementCharge())
+                return false;
+            _abilityLevels[abilityId] = level + 1;
+            return true;
+        }
+
+        public bool TrySpendWallet(int cost)
+        {
+            if (cost < 0 || cost > ScrapWallet)
+                return false;
+            ScrapWallet -= cost;
+            WalletChanged?.Invoke();
+            return true;
+        }
+
+        public void MarkSectorDefeated(string sectorId)
+        {
+            if (!string.IsNullOrEmpty(sectorId))
+                _defeatedSectors.Add(sectorId);
+        }
+
+        public bool SectorDefeated(string sectorId)
+        {
+            return !string.IsNullOrEmpty(sectorId) && _defeatedSectors.Contains(sectorId);
+        }
+
+        public void RestoreCheckpoint(string id, string scene, Vector3 position)
+        {
+            CheckpointId = id;
+            CheckpointScene = scene;
+            CheckpointPosition = position;
+            if (string.IsNullOrEmpty(scene))
+                return;
+            _sceneCheckpoints[scene] = position;
+            _sceneCheckpointIds[scene] = id;
+        }
+
+        public void SaveReturnAnchor(string scene, string printerId, Vector3 position, Quaternion rotation, float cameraYaw, string checkpointId, string checkpointScene, Vector3 checkpointPosition, Vector3 spawnPosition, float hp, float posture, float focus, int curse, float quickDraw, float piston, float lantern)
+        {
+            HasReturnAnchor = true;
+            ReturnScene = scene;
+            ReturnPrinterId = printerId;
+            ReturnPosition = position;
+            ReturnRotation = rotation;
+            ReturnCameraYaw = cameraYaw;
+            ReturnCheckpointId = checkpointId;
+            ReturnCheckpointScene = checkpointScene;
+            ReturnCheckpointPosition = checkpointPosition;
+            ReturnSpawnPosition = spawnPosition;
+            ReturnHp = hp;
+            ReturnPosture = posture;
+            ReturnFocus = focus;
+            ReturnCurse = curse;
+            ReturnQuickDrawCooldown = quickDraw;
+            ReturnPistonCooldown = piston;
+            ReturnLanternCooldown = lantern;
+        }
+
+        public void ClearReturnAnchor()
+        {
+            HasReturnAnchor = false;
+            ReturnScene = null;
+            ReturnPrinterId = null;
+        }
+
+        void ResetHomeBaseState()
+        {
+            ScrapWallet = 0;
+            ScrapEarned = 0;
+            PrinterTier = 0;
+            CasterTier = 0;
+            _ownedAbilities.Clear();
+            _abilityLevels.Clear();
+            _defeatedSectors.Clear();
+            ClearReturnAnchor();
+            WalletChanged?.Invoke();
+        }
+
+        public HomeBaseSnapshot CaptureHomeBaseState()
+        {
+            var snap = new HomeBaseSnapshot();
+            snap.xp = Xp;
+            snap.level = Level;
+            snap.wallet = ScrapWallet;
+            snap.earned = ScrapEarned;
+            snap.printerTier = PrinterTier;
+            snap.casterTier = CasterTier;
+            snap.charges = RefinementCharges;
+            snap.signature = SignatureAbility;
+            snap.abilities = _ownedAbilities.ToArray();
+            snap.levels = new int[_ownedAbilities.Count];
+            for (int i = 0; i < _ownedAbilities.Count; i++)
+                snap.levels[i] = AbilityLevel(_ownedAbilities[i]);
+            return snap;
+        }
+
+        public void RestoreHomeBaseState(HomeBaseSnapshot snap)
+        {
+            if (snap == null)
+                return;
+            Xp = snap.xp;
+            Level = snap.level;
+            ScrapWallet = snap.wallet;
+            ScrapEarned = snap.earned;
+            PrinterTier = snap.printerTier;
+            CasterTier = snap.casterTier;
+            RefinementCharges = snap.charges;
+            SignatureAbility = snap.signature;
+            _ownedAbilities.Clear();
+            _abilityLevels.Clear();
+            if (snap.abilities != null)
+            {
+                for (int i = 0; i < snap.abilities.Length; i++)
+                {
+                    _ownedAbilities.Add(snap.abilities[i]);
+                    int level = snap.levels != null && i < snap.levels.Length ? snap.levels[i] : 1;
+                    _abilityLevels[snap.abilities[i]] = level;
+                }
+            }
+            WalletChanged?.Invoke();
         }
 
         public bool CacheCollected(string cacheId) => _collectedCaches.Contains(cacheId);
@@ -493,5 +690,20 @@ namespace Game.Flow
             }
             return "";
         }
+    }
+
+    [System.Serializable]
+    public class HomeBaseSnapshot
+    {
+        public int xp;
+        public int level;
+        public int wallet;
+        public int earned;
+        public int printerTier;
+        public int casterTier;
+        public int charges;
+        public string signature;
+        public string[] abilities;
+        public int[] levels;
     }
 }

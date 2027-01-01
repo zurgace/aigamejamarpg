@@ -4079,3 +4079,10 @@ Revision 2027-01-01: removed robot_plasma_reflect_01 (all default plasma reflect
 - **Tools used**: Python/Pillow procedural atlas script (`make_sector_atlases.py`) and Blender 5.3.1 headless Cycles preview script (`render_s3_previews.py`) written with an AI assistant (Grok Bot).
 - **Generative image / 3D models used**: None.
 - **License / ownership**: Original procedural retrofit of Sector 3 Crown Spire kit for Asmongold AI Game Jam 2027.
+
+## AI_DISCLOSURE Entry — Home-base step 1 (2027-01-01)
+
+- **Assets**: Gameplay code for the scrap wallet, retired printer upgrades, stolen-ability refine/equip, and the optional home-base travel link.
+- **Tools used**: Grok Bot (Cursor) wrote and edited the C# scripts from `docs/design/home-base-unity-brief-step1.md`.
+- **Generative image / 3D models used**: None.
+- **License / ownership**: Original implementation for Asmongold AI Game Jam 2027.

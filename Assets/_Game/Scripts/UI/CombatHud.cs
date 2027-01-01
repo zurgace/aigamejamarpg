@@ -15,6 +15,9 @@ namespace Game.UI
         [SerializeField] ThirdPersonPlayerController motor;
         string _levelToast;
         float _levelToastUntil;
+        int _walletBefore = -1;
+        int _walletGain;
+        float _walletGainUntil;
         readonly System.Collections.Generic.Queue<string> _queuedToasts = new System.Collections.Generic.Queue<string>();
 
         void OnEnable()
@@ -71,7 +74,7 @@ namespace Game.UI
 
         void OnGUI()
         {
-            const int width = 280;
+            const int width = 340;
             GUI.Box(new Rect(16, 16, width, 184), "Prototype");
 
             if (player != null)
@@ -84,7 +87,20 @@ namespace Game.UI
                 DrawCursePips(28, 62, player.CurseStacks);
                 DrawBar(28, 78, width - 24, 16, player.Posture / Mathf.Max(1f, player.MaxPosture), new Color(0.85f, 0.7f, 0.2f), $"Posture {player.Posture:0}/{player.MaxPosture:0}");
                 var progress = Game.Flow.RunState.Ensure();
-                GUI.Label(new Rect(28, 100, width - 24, 20), $"Lv {progress.Level}  XP {progress.Xp}  Scrap {progress.Scrap}");
+                if (_walletBefore < 0)
+                    _walletBefore = progress.ScrapWallet;
+                else if (progress.ScrapWallet > _walletBefore)
+                {
+                    _walletGain = progress.ScrapWallet - _walletBefore;
+                    _walletGainUntil = Time.unscaledTime + 1f;
+                    _walletBefore = progress.ScrapWallet;
+                }
+                else
+                    _walletBefore = progress.ScrapWallet;
+                string wallet = $"Lv {progress.Level}   XP {progress.Xp}   Scrap wallet {progress.ScrapWallet}";
+                if (_walletGain > 0 && Time.unscaledTime < _walletGainUntil)
+                    wallet += "  +" + _walletGain;
+                GUI.Label(new Rect(28, 100, width - 24, 20), wallet);
                 if (!string.IsNullOrEmpty(_levelToast) && Time.unscaledTime < _levelToastUntil)
                     GUI.Label(new Rect(Screen.width * 0.5f - 220, 84, 440, 28), _levelToast);
                 if (combat != null && combat.RiposteWindowOpen)

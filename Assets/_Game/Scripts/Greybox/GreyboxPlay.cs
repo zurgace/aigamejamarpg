@@ -66,7 +66,7 @@ namespace Game.Greybox
             var movement = GameAssets.Movement();
             var run = Game.Flow.RunState.Instance;
             if (run != null && run.InRun)
-                movement.airDashCharges = 1 + run.TwinThrusters;
+                movement.airDashCharges = 1;
             player.GetComponent<ThirdPersonPlayerController>()?.Configure(movement, rig.Pivot);
         }
 

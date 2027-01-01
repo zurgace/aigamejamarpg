@@ -23,13 +23,16 @@ namespace Game.Greybox
 
             var run = RunState.Ensure();
             Vector3 spawn = new Vector3(0f, 0.9f, -18f);
-            if (run.InRun)
+            if (run.InRun && !Game.Flow.HomeBaseTravel.IsReturning)
             {
                 run.SetCheckpoint("S3_ARENA", GameFlow.Sector3ArenaScene, spawn);
             }
+            else if (Game.Flow.HomeBaseTravel.IsReturning)
+                spawn = run.ReturnPosition;
             var player = GreyboxPlay.EnsurePlayer(spawn);
             player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(-8f);
-            EnsureConductor(player.transform, cr8.transform);
+            if (!run.SectorDefeated("sector3"))
+                EnsureConductor(player.transform, cr8.transform);
             GreyboxPlay.EnsureHud(player);
             GreyboxPlay.EnsureCamera(player);
             if (FindAnyObjectByType<Game.Player.TitanCameraFraming>() == null)

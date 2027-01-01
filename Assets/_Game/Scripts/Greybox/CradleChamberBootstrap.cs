@@ -47,7 +47,9 @@ namespace Game.Greybox
 
             var run = RunState.Ensure();
             Vector3 spawn = ResolveSpawn(run);
-            if (run.InRun && run.CheckpointScene != GameFlow.FinalScene)
+            if (Game.Flow.HomeBaseTravel.IsReturning)
+                spawn = run.ReturnPosition;
+            else if (run.InRun && run.CheckpointScene != GameFlow.FinalScene)
                 run.SetCheckpoint("FINAL_APPROACH", GameFlow.FinalScene, new Vector3(0f, 0.9f, -76f));
             var player = GreyboxPlay.EnsurePlayer(spawn);
             _player = player.transform;

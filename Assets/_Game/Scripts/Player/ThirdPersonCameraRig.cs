@@ -73,6 +73,13 @@ namespace Game.Player
         float _doubleJumpHold;
         bool _diving;
 
+        public float Yaw => _yaw;
+
+        public void SetYaw(float yaw)
+        {
+            _yaw = yaw;
+        }
+
         public void ResetForRetry()
         {
             _lockAim = null;

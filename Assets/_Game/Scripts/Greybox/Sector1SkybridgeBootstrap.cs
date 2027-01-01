@@ -192,7 +192,7 @@ namespace Game.Greybox
             var tuned = GameAssets.Movement();
             var run = RunState.Ensure();
             if (run.InRun)
-                tuned.airDashCharges = 1 + run.TwinThrusters;
+                tuned.airDashCharges = 1;
             movement.Configure(tuned, rig.Pivot);
         }
 

@@ -46,6 +46,7 @@ namespace Game.Flow
         {
             RunState.Ensure();
             PauseMenu.Ensure();
+            HomeBaseTravel.Ensure();
             Game.Audio.PrototypeAudio.Ensure();
             Game.Audio.FlowAudio.Ensure();
 

@@ -77,9 +77,16 @@ namespace Game.Player
             cameraTransform = cam;
         }
 
+        public Vector3 SpawnPosition => _spawnPosition;
+
         public void SetCheckpoint(Vector3 position)
         {
             _spawnPosition = position;
+        }
+
+        public void ClearVelocity()
+        {
+            _velocity = Vector3.zero;
         }
 
         public void SetFallRespawnY(float y)

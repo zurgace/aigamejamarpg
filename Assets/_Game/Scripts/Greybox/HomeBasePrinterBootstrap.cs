@@ -17,12 +17,14 @@ namespace Game.Greybox
             BuildRoom();
             var run = RunState.Ensure();
             Vector3 spawn = new Vector3(0f, 0.9f, 4f);
-            if (run.InRun)
+            if (run.InRun && !run.HasReturnAnchor)
             {
                 run.UseCheckpointForScene(GameFlow.HomeBaseScene);
                 if (run.CheckpointScene == GameFlow.HomeBaseScene)
                     spawn = run.CheckpointPosition;
             }
+            else if (run.HasReturnAnchor)
+                spawn = new Vector3(0f, 0.9f, 4f);
             var player = GreyboxPlay.EnsurePlayer(spawn);
             player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(-6f);
             GreyboxPlay.EnsureHud(player);
@@ -34,7 +36,7 @@ namespace Game.Greybox
         void Update()
         {
             var run = RunState.Ensure();
-            bool printed = run.CacheCollected("home_starter") || run.TemperedEdge + run.PostureBreaker + run.ReinforcedPlating + run.TwinThrusters > 0;
+            bool printed = run.CacheCollected("home_starter");
             var lift = GameObject.Find("HomeLift");
             if (lift != null)
                 lift.GetComponent<Renderer>().material.color = printed ? new Color(0.24f, 0.78f, 0.85f) : new Color(0.25f, 0.25f, 0.28f);
@@ -42,6 +44,8 @@ namespace Game.Greybox
             var player = FindAnyObjectByType<ThirdPersonPlayerController>();
             _showCacheHint = !run.CacheCollected("home_starter");
 
+            if (run.HasReturnAnchor)
+                return;
             if (printed && player != null && player.transform.position.z >= 17f)
             {
                 run.SetCheckpoint("CP0", GameFlow.Sector1Scene, new Vector3(0f, 0.9f, 2f));
@@ -81,6 +85,7 @@ namespace Game.Greybox
             pickup.collectRadius = 1f;
 
             GreyboxPlay.Box("HomeLift", new Vector3(0f, 0.05f, 19f), new Vector3(6f, 0.1f, 6f), new Color(0.25f, 0.25f, 0.28f));
+            GreyboxPlay.Box("ReturnPad", new Vector3(4f, 0.05f, 13f), new Vector3(2f, 0.1f, 2f), new Color(0.13f, 0.78f, 0.85f));
             var cp = new GameObject("K1_Trigger");
             cp.transform.position = new Vector3(0f, 1f, 2f);
             var box = cp.AddComponent<BoxCollider>();

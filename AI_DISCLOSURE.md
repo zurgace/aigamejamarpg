@@ -2340,3 +2340,60 @@ Pose: neutral A-pose from behind, standing upright, both arms straight and angle
 Keep the rest of her design exactly as the reference back view: clearly adult woman, elegant hourglass figure; sleek midnight-blue long coat with gold piping and gold star-chart lines on the back, long coat skirt with a centre split at the hem and gold trim; midnight-blue leggings; gold-trimmed midnight-blue forearm bracers; midnight-blue knee-high heeled boots with gold trim and one slim heel each, same boots as the reference. Exactly one floating astrolabe disc, a flat circular gold-and-midnight-blue astronomical instrument with a star motif, hovering upright beside her shoulder on the viewer's right. 
 Clean thin dark outlines, crisp two-tone cel shading, no gradients. No text, no labels, no extra objects. Fully clothed, livestream-safe.
 
+# Boss-girl placeholder turnaround: Kaede, 2027-01-01
+
+Placeholder turnaround for Kaede. Elf owns the final looks. No files from zurgace/placeholder-mmo were used. No jobs ran on Peter's PCs.
+
+## Tools
+
+- Cloud generation only, with Grok Bot's GenerateImage tool. No local Anima or Klein run, and nothing from zurgace/placeholder-mmo. The tool does not expose a seed. 16:9 outputs are 1280x720 JPEG and 3:4 outputs are 864x1152 JPEG.
+- Assembly used the same Pillow cut-out script as the first pair (attempts/compose_v2.py, based on attempts/compose2.py). Assembly is not a generation pass.
+
+Direction applied: glamorous, knockout-attractive adult heroines, sexy through silhouette rather than exposure; narrower shoulders, wider hips, hourglass waist, fuller thighs, long legs, moderate chest; form-fitting but fully covered. Later personality direction: Kaede pure, serene, gentle and elegant.
+
+The turnaround spec stayed a neutral A-pose.
+
+## Passes
+
+A pass is one GenerateImage call for that character.
+
+| Character | Passes this stage | Cap | Final |
+|---|---|---|---|
+| Kaede | 3 | 7 | Pass 2 front, back and three-quarter, plus the pass 3 side view |
+
+### Kaede
+
+- Pass 1, full sheet, attempts/kaede_pass1.jpg. Hourglass and white-indigo coat are good, but the bodice has a cleavage cut-out, and the side-view arm hangs down. Not used.
+- Pass 2, full sheet, attempts/kaede_pass2.jpg. High closed collar, chest fully covered, serene gentle face, long hair in the back view. Side-view arm still hangs down. Front, back and three-quarter used.
+- Pass 3, side view, attempts/kaede_pass3_side.jpg. One arm angled forward and down in A-pose, closed collar, calm face. Used.
+
+## Final sheet
+
+- concept-art/placeholders/2027-01-01/turnarounds/kaede_turnaround.png
+
+## Prompts
+
+### Kaede pass 1 (references: glaive_turnaround.png; 16:9)
+
+Character turnaround model sheet of one original adult woman, drawn in the same clean flat cel-shaded anime style as the reference image. One wide image with four full-body orthographic views side by side, evenly spaced with clear gaps, left to right: 1) front view facing the viewer, 2) left-facing side view in true profile, 3) back view, 4) three-quarter front view turned about 45 degrees. Same neutral A-pose in every view: standing upright, BOTH arms straight and angled about 35 degrees down from horizontal, out and away from the body, elbows straight, hands open, feet apart, head facing the same direction as the body. In the side view, both arms overlap in the same A-pose, angled forward and down, out and away from the hip, so the hand is held out in front of the thigh with clear background between the arm and the body; neither arm hangs straight down and neither reaches straight forward. All four figures are the same height, standing on one shared sole baseline. Orthographic, no perspective, no floor shadow.
+She is a glamorous, stunningly beautiful adult heroine of a stylish action game: narrower shoulders, a pronounced hourglass figure with a slim cinched waist, wide hips and fuller thighs, long legs, moderate chest. Beautiful, confident, mature adult face with large expressive eyes and a slight flirty confidence. Outfit form-fitting and tailored to show the silhouette, fully covered with opaque fabric and armour: no nudity, no sheer fabric, no cleavage cut-outs, nothing explicit. Glamour comes from face, hair, posture and silhouette. She is in her late twenties, a calm, polite and precise swordswoman, with a serene confident expression and a faint knowing smile.
+Hair: long straight dark hair, almost black with a deep indigo sheen, falling straight down her back to her waist, with straight-cut bangs; in the back view the hair is the same long length, reaching her waist.
+Outfit identical in every view: a tailored, fitted long coat in bright clean white with saturated deep indigo panels and indigo trim, high closed collar, long fitted sleeves, a fitted bodice that follows her waist; the coat is a split-tail coat, with the back split into two long coat tails that fall to her calves, visible in the back and side views; fitted white trousers; white knee-high heeled boots with indigo trim and a single slim heel, the same boot and heel in every view. Palette: crisp white and rich saturated indigo.
+Weapon: exactly one long curved single-edged sword in a white-and-indigo scabbard, worn at her left hip, angled, the hilt near her waist and the scabbard tip down by her knee; the same sword and scabbard in every view, attached to her, never floating, never held in her hands. Her hands are empty.
+Clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, no gradients, no painterly texture. Saturated colours. Plain light grey background. No text, no labels, no logos, no extra objects. Livestream-safe.
+
+### Kaede pass 2 (references: glaive_turnaround.png, kaede_pass1.jpg; 16:9)
+
+Character turnaround model sheet of one original adult woman, drawn in the same clean flat cel-shaded anime style as the style reference. One wide image with four full-body orthographic views side by side, evenly spaced with clear gaps, left to right: 1) front view facing the viewer, 2) left-facing side view in true profile, 3) back view, 4) three-quarter front view turned about 45 degrees. Same neutral A-pose in every view: standing upright, BOTH arms straight and angled about 35 degrees down from horizontal, out and away from the body, elbows straight, feet apart, head facing the same direction as the body. In the side view, both arms overlap in the same A-pose, angled forward and down, out and away from the hip, so the hand is held out in front of the thigh with clear background between the arm and the body; neither arm hangs straight down beside the body. All four figures are the same height, standing on one shared sole baseline. Orthographic, no perspective, no floor shadow.
+Keep the same character design as the second reference image, but fix the outfit and the expression. She is a glamorous, knockout-attractive adult swordswoman in her late twenties: narrower shoulders, pronounced hourglass with a slim cinched waist, wide hips, fuller thighs, long legs, moderate chest.
+Personality must read in her face: pure, serene, gentle and elegant. Soft calm eyes, a quiet gentle closed-mouth smile, refined and graceful, not flirty and not smirking. Beautiful mature adult face.
+Hair: long straight dark hair with a deep indigo sheen, falling straight to her waist, straight-cut bangs; the back view shows the same long hair to the waist.
+Outfit identical in every view: a tailored fitted long coat in crisp white with saturated deep indigo panels, long fitted sleeves, fitted bodice following her waist, split-tail coat with two long back tails to the calves. The coat has a HIGH CLOSED mandarin collar buttoned up to the throat, and the indigo bodice panel is closed all the way up to that collar, completely covering the chest. Fitted white trousers; white knee-high heeled boots with indigo trim and one slim heel, the same boot in every view.
+The outfit is fully covered and opaque in every view: a high closed collar or high closed neckline that covers the chest completely up to the base of the neck, with no neckline opening, no keyhole, no diamond cut-out, no cleavage window and no bare chest. No nudity, no sheer fabric, nothing explicit. Glamour comes only from the face, hair, posture and hourglass silhouette.
+Weapon: exactly one long curved sword in a white-and-indigo scabbard worn at her left hip, same in every view, hands empty.
+Clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, no gradients, no painterly texture. Saturated colours. Plain light grey background. No text, no labels, no logos, no extra objects. Livestream-safe.
+
+### Kaede pass 3, side (references: kaede_pass2.jpg, astra_pass4_side.jpg; 3:4)
+
+Redraw the first reference image as ONE full-body figure only: the same swordswoman in true left-facing side profile, facing left, on a plain light grey background. Correct her arms: in the first reference her arm hangs straight down beside her thigh. Both arms must be in the same A-pose. In a true side profile both arms overlap, so only ONE arm is visible: a straight arm angled forward and downward about 35 degrees below horizontal, with the open empty hand held out in front of the thigh, and clear grey background between that arm and the body. At the hip and beside the thigh there is only the white coat and trousers, no second arm and no second hand. Use the second reference image only as the arm-pose guide: its side-view arm reaches forward and down in A-pose.
+Keep everything else exactly as the first reference: clearly adult woman in her late twenties, hourglass figure, long straight dark indigo-black hair to the waist, tailored fitted white long coat with saturated deep indigo panels, high closed collar, long fitted sleeves, split-tail coat, fitted white trousers, white knee-high heeled boots with indigo trim and one slim heel, one long curved sword in a white-and-indigo scabbard at her hip. Her face stays pure, serene, gentle and elegant, with a quiet calm expression. Fully covered, opaque fabric, no cleavage. Same clean flat cel-shaded anime style, clean thin dark outlines, two-tone cel shading. No text.

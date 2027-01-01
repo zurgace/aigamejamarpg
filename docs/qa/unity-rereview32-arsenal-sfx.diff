@@ -1,0 +1,2216 @@
+diff --git a/AI_DISCLOSURE.md b/AI_DISCLOSURE.md
+index 90638fd..28e8dfc 100644
+--- a/AI_DISCLOSURE.md
++++ b/AI_DISCLOSURE.md
+@@ -4036,3 +4036,18 @@ The exact text of the pass 1 prompts and of the cyberpunk pass 2 and pass 3 prom
+ The finals were only converted from the generator's JPG to PNG. No recolouring or painting was done. Labels on the grid and crop sheets were drawn with Pillow.
+ 
+ Body-mechanics audit pass on 44 clips by the Jam 3D Character Modeler (Blender scripting: hinge IK, joint clamps, foot locks, local smoothing). Key poses, timing and events preserved.
++
++## Added 2027-01-01: robot arsenal SFX
++
++Initial version, 31 original procedural sounds in Assets/_Game/Audio/sfx/2027-01-01-arsenal/ 23 MVP sounds for the Shardline Edge energy blade, Longspur plasma rifle, Flickerpump P35 and Skipjack Pair plasma pistols, and Gristmill Saw, plus 8 Target sounds for the Returnwheel chakram and Tessera Loom. All sounds were synthesized in code. No third-party samples, recordings or licensed assets, no real or synthesized voices, and no Suno or other AI music tools were used. No music was made. Source: docs/design/robot-arsenal-spec.md (GDD v0.7.0) on claude-mode at e0fef87.
++
++Revision 2027-01-01: removed robot_plasma_reflect_01 (all default plasma reflections now reuse set 22 gunner_shot_reflect_01), trimmed robot_saw_rev_01 to 1.00 s, and added four MVP sounds: robot_eblade_on_01, robot_saw_grind_loop_01, robot_saw_armor_clang_01 and robot_saw_stall_01. The folder now contains **34 original procedural sounds: 26 MVP and 8 Target**. The added sounds and the trimmed rev were synthesized with the same tools listed above. No third-party samples, recordings or licensed assets, no voices and no music were used.
++
++| Tool | Version / model | What it produced | Date | License / terms link |
++| --- | --- | --- | --- | --- |
++| Grok Bot (AI) | Not shown | make_sfx_2027-01-01_arsenal.py, initially 31 and after revision 34 procedural robot arsenal SFX, the set README, and the robot arsenal mapping in unity-audio-integration.md | 2027-01-01 (ET) | [Verify official terms before submission](https://x.ai/legal/terms-of-service) |
++| Python | 3.13.5 | Ran synthesis and verification scripts | 2027-01-01 (ET) | [PSF License](https://docs.python.org/3/license.html) |
++| NumPy | 2.6.0 | Procedural synthesis | 2027-01-01 (ET) | [BSD-3-Clause](https://numpy.org/doc/stable/license.html) |
++| SciPy | 1.18.1 | Procedural synthesis and verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
++| python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
++| FFmpeg / ffprobe | 7.1.6-0+deb13u1 | Verified formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal.meta
+new file mode 100644
+index 0000000..8c45cb6
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal.meta
+@@ -0,0 +1,8 @@
++fileFormatVersion: 2
++guid: a710d81e4cce46e7a104247975add82a
++folderAsset: yes
++DefaultImporter:
++  externalObjects: {}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/README.md b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/README.md
+new file mode 100644
+index 0000000..d8fb054
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/README.md
+@@ -0,0 +1,164 @@
++# Robot arsenal SFX, 2027-01-01
++
++Procedural sound set for the new robot squad weapons in `docs/design/robot-arsenal-spec.md` (GDD v0.7.0, PROPOSED tuning), added to claude-mode in `e0fef87`. The repository copy is identical to the designer copy used while building.
++
++MVP: Shardline Edge energy blade, Longspur plasma rifle, Flickerpump P35 sidearm and Skipjack Pair pistols, Gristmill Saw Heavy Striker. Target: Returnwheel chakram and Tessera Loom techno-sorcery.
++
++File names follow the spec's suggested audio IDs (§7). Names marked (proposed) in the tables are not in the spec.
++
++34 original procedural sounds. All files are 48 kHz, 24-bit PCM mono WAV. No third-party samples, no real or synthesized voices, no music, and no AI music tools were used. Source: docs/design/robot-arsenal-spec.md (GDD v0.7.0, PROPOSED tuning), added to claude-mode in e0fef87.
++
++## MVP 1: Shardline Edge (energy blade)
++
++| File | Duration | Description | Event | Loop | Source / license |
++| --- | --- | --- | --- | --- | --- |
++| robot_eblade_idle_loop.wav | 2.000 s | Shardline Edge idle: 2.00 s quiet high electrical shimmer and faint crackle above 6.5 kHz. Deliberately not a low musical hum (spec §1). | Robot spawn/enable for r1_striker, r1_sidearm and R-6 Captain (proposed); stop on shutdown, death or reset; limit to robots within 12 m (proposed, as for the saw) | yes | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_eblade_swing_01.wav | 0.260 s | Shardline Edge swing 1: dry electronic zip rising over a short mechanical click. | OnEnemyAttackActive, r1_striker / r1_sidearm / R-6 Captain, slash_1 | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_eblade_swing_02.wav | 0.280 s | Shardline Edge swing 2: dry electronic zip falling back, with a short mechanical click. | OnEnemyAttackActive, r1_striker / r1_sidearm / R-6 Captain, slash_2 | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_eblade_swing_03.wav | 0.250 s | Shardline Edge swing 3: quick high electronic zip and click. | OnEnemyAttackActive, r1_striker / r1_sidearm / R-6 Captain, low_sweep (proposed reuse) | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_eblade_swing_heavy_01.wav | 0.360 s | Shardline Edge delayed cut: heavier, longer electronic zip with a lower body and the mechanical click. | OnEnemyAttackActive, r1_striker / r1_sidearm / R-6 Captain, delayed_cut | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_eblade_clash_01.wav | 0.320 s | Shardline Edge clash (proposed): hard ceramic-edged energy crack, short bright ring and a spray of crackle. | OnParryResolved(result = Normal or Perfect), hero parries a Shardline Edge attack: slash_1, slash_2, delayed_cut (proposed). Layer with the shared parry, or replace it (proposed) | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_eblade_on_01.wav | 0.360 s | Shardline Edge power-on: three short dry electronic ticks in rising steps, one per flat segment, ending in a brief high electrical shimmer. | Existing spawn, r1_striker / r1_sidearm / R-6 Captain (Captain shares the blade as a visual reskin), once, as the three flat segments extend from the bracer; then fade in robot_eblade_idle_loop (proposed). Fallback: no sound, or a very short quiet mechanical click | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++
++## MVP 2: Longspur Projector (plasma rifle)
++
++| File | Duration | Description | Event | Loop | Source / license |
++| --- | --- | --- | --- | --- | --- |
++| robot_plasma_sight_tick_01.wav | 0.070 s | Longspur sight-sweep tick (proposed): tiny dry electronic tick while the red dashed sight sweeps. | OnEnemyAttackStarted, red, r3_gunner rifle_beam, repeated every 6f (0.10 s) (proposed) during frames 0-42 (0-0.70 s); stop at frame 42 | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_plasma_beam_lock_01.wav | 0.160 s | Longspur lock-on cue (proposed): mechanical latch clack and a short steady two-part lock tone, clearly not a chime or alarm. | Fires off the 60 Hz startup clock at frame 42 (0.70 s after OnEnemyAttackStarted), r3_gunner rifle_beam, when the sight locks into the solid red lane; exactly 0.50 s (30 frames) before the beam on OnEnemyAttackActive at frame 72 | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_plasma_charge_01.wav | 1.000 s | Longspur plasma bolt charge: rising capacitor whine with a light flutter, ending at the firing frame. | OnEnemyAttackStarted, white, r3_gunner aimed_shot (Plasma bolt), startup 60f (1.00 s); layer under sfx_telegraph_white_projectile_01; stop on OnEnemyAttackActive or interruption | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_plasma_beam_charge_01.wav | 1.200 s | Longspur beam charge: low capacitor drone that climbs while the sight sweeps (0-0.70 s), then holds steadier through the 0.50 s lock. Cosmetic layer under the red alarm. | OnEnemyAttackStarted, red, r3_gunner rifle_beam, startup 72f (1.20 s); layer under sfx_telegraph_red_laser_01; stop on OnEnemyAttackActive or interruption | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_plasma_rifle_fire_01.wav | 0.380 s | Longspur plasma bolt fire: compact electric discharge snapping downward. | OnEnemyAttackActive, r3_gunner aimed_shot (Plasma bolt), firing frame | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_plasma_beam_fire_01.wav | 0.600 s | Longspur beam fire: hard ignition crack, a straight sustained beam for the 12 active frames (0.20 s), then a short crackling tail. | OnEnemyAttackActive to end of active frames, r3_gunner rifle_beam (12f, 0.20 s); stop on OnEnemyAttackEnded | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++
++## MVP 3: Flickerpump P35 sidearm and Skipjack Pair (plasma pistols)
++
++| File | Duration | Description | Event | Loop | Source / license |
++| --- | --- | --- | --- | --- | --- |
++| robot_plasma_pistol_tell_01.wav | 0.110 s | Plasma pistol per-shot warning blip: very short bright rising chirp in the white language (high and rising), quieter than the primary white chime. | OnEnemyAttackStarted, white, each pistol shot: sidearm_1-3 and twinpistols_1-4; cosmetic layer under the primary white warning (proposed: sfx_telegraph_white_projectile_01) | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_plasma_pistol_fire_01.wav | 0.200 s | Plasma pistol shot 1: short boxy plasma pop with a metallic vent tick. | OnEnemyAttackActive, sidearm_1 or twinpistols_1 (firing frame) | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_plasma_pistol_fire_02.wav | 0.200 s | Plasma pistol shot 2: slightly higher plasma pop variant. | OnEnemyAttackActive, sidearm_2 or twinpistols_2 (firing frame) | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_plasma_pistol_fire_03.wav | 0.210 s | Plasma pistol shot 3: slightly lower plasma pop variant; reuse for twinpistols_4. | OnEnemyAttackActive, sidearm_3, twinpistols_3 or twinpistols_4 (firing frame) | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_plasma_reflect_hit_01.wav | 0.300 s | Reflected plasma shot hitting a robot: electric burst and armour spark crackle. | Reflected shot or orb hits a robot (proposed event: reflected-projectile impact); contact audio stays on the parry/contact path | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++
++## MVP 4: Gristmill Saw (Heavy Striker chainsaw greatsword)
++
++| File | Duration | Description | Event | Loop | Source / license |
++| --- | --- | --- | --- | --- | --- |
++| robot_saw_idle_loop_01.wav | 2.000 s | Gristmill Saw idle: 2.00 s heavy motor drone with a slow toothed-belt chatter. | Heavy Striker spawn/enable; stop on shutdown, death or reset; only for Heavy Strikers within 12 m | yes | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_saw_rev_01.wav | 1.000 s | Gristmill Saw rev windup: trimmed to 1.00 s (48,000 samples) with a clean 80 ms fade-out, matching the red startup. Motor climbs from idle to a strained rev while the belt teeth accelerate. Same sound for white and red moves; always under the normal chime or alarm. | OnEnemyAttackStarted, same frame as the white or red telegraph, r1_heavy saw_slam (66f), saw_grind (60f) or saw_grab (60f); stop on OnEnemyAttackActive or interruption | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_saw_lunge_01.wav | 0.450 s | Gristmill Saw grab lunge: servo launch clank and a short revving rush forward. | OnEnemyAttackActive, r1_heavy saw_grab, first active frame | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_saw_grab_shove_01.wav | 0.550 s | Gristmill Saw grab and shove: heavy clamp clack, a brief grinding grip, then a shoving push. | OnParryResolved(result = Hit), r1_heavy saw_grab contact; the grab holds 30f and shoves 2 m | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_saw_slam_01.wav | 0.750 s | Gristmill Saw overhead slam impact: deep floor thud, heavy steel clang and a short burst of saw teeth biting. | OnEnemyAttackActive, r1_heavy saw_slam, first active frame (floor impact) (proposed); hero contact stays on OnParryResolved | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_saw_grind_loop_01.wav | 0.400 s | Gristmill Saw grind: 0.40 s seamless loop of a rough saw biting into the floor, with low motor rumble and high spark hiss; reduced in the telegraph range. | OnEnemyAttackActive, r1_heavy saw_grind -> end of active frames (24f, 0.40 s); stop on OnEnemyAttackEnded, interruption, stagger, shutdown, death or reset, with a short fade. Fallback: lowSweepScrape | yes | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_saw_armor_clang_01.wav | 0.380 s | Heavy Striker armour clang: dull, short steel clang with a low knock and a few small armour chips. No deep bass hit. | OnPlayerAttackResolved, hero hits r1_heavy during startup or active frames (Armored); no flinch. Replaces enemyArmoredHit for this contact (proposed). Fallback: enemyArmoredHit | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_saw_stall_01.wav | 0.700 s | Gristmill Saw stall: jolt, a strained motor and belt running down, then a final dead mechanical clunk. | OnParryResolved(result = Perfect or Normal), r1_heavy saw_slam (perfect 72f, normal 48f stagger), and any posture break of r1_heavy (proposed). Stagger stops the saw: fade out rev, grind and idle loops; restart the idle loop when the stagger ends (proposed). Fallback: enemyBlock | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++
++## Target: Returnwheel (chakram)
++
++| File | Duration | Description | Event | Loop | Source / license |
++| --- | --- | --- | --- | --- | --- |
++| robot_chakram_throw_01.wav | 0.420 s | Returnwheel throw: release clack and a spinning whir launching outward. | OnEnemyAttackActive, r2_lancer chakram_out, release | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_chakram_loop_01.wav | 1.000 s | Returnwheel flight whir: 1.00 s spinning ring whir with a fast blade flutter. | During chakram flight, outbound and return; attached to the chakram; stop on knockdown, shatter, catch or OnEnemyAttackEnded | yes | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_chakram_hover_loop.wav | 1.000 s | Returnwheel hover whir (proposed): 1.00 s slower, lighter hovering flutter for the harmless 60f hover before the red return. | OnEnemyAttackActive end of chakram_out at the far endpoint; runs through the 60f (1.00 s) hover; the red return warning OnEnemyAttackStarted chakram_return fires when the hover begins (spec §7); stop when the return launches | yes | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_chakram_return_01.wav | 0.550 s | Returnwheel return: descending spinning flutter as the ring drops low and launches back along the lane. | OnEnemyAttackActive, r2_lancer chakram_return, first active frame (return launch). Layer irisRingReturnFlutter fallback | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++
++## Target: Tessera Loom (techno-sorcery)
++
++| File | Duration | Description | Event | Loop | Source / license |
++| --- | --- | --- | --- | --- | --- |
++| robot_glyph_charge_01.wav | 1.200 s | Tessera Loom glyph charge: stepped digital pattern tightening downward over 1.20 s with a rising circuit hiss. Cosmetic layer under the red trap alarm. | OnEnemyAttackStarted, red, r2_sorcerer glyph, startup 72f (1.20 s); layer under sfx_telegraph_red_trap_01; stop on OnEnemyAttackActive or interruption | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_glyph_erupt_01.wav | 0.700 s | Tessera Loom glyph eruption: vertical burst of crackling geometric energy with a short low thump. | OnEnemyAttackActive, r2_sorcerer glyph, eruption (8 active frames) | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_orb_loop_01.wav | 1.500 s | Homing orb hum: 1.50 s soft hovering energy hum with a gentle digital shimmer. | Each orb from launch until contact, reflection, expiry or OnEnemyAttackEnded; attached to the orb | yes | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++| robot_orb_reflect_01.wav | 0.440 s | Homing orb reflect (proposed), optional alternative, Target only: set 22 reflection family; rounded upward plasma sweep with a soft flutter, related to astra_bolt_reflect_01. | Optional alternative, Target only: OnParryResolved(result = Perfect), r2_sorcerer orb_1 or orb_2. Default for every orb reflect is set 22 gunner_shot_reflect_01; play one or the other, never both | no | procedural, generated by make_sfx_2027-01-01_arsenal.py, original work |
++
++## Primary telegraphs: reuse the existing set 13 warnings
++
++Every colored attack keeps its existing primary warning on `SFX/SFX_Telegraph`, pitch 1.00, volume 1.00. The new sounds in this set are weapon sounds or quieter cosmetic layers. None of them replaces a white chime or red alarm, and none of them signals a color by itself. The pistol blip is a short, bright, rising chirp in the white language (all energy above 850 Hz, centroid rising from about 1.9 to 2.3 kHz) and plays under the primary white warning.
++
++| Attack | Color | Primary warning (set 13) |
++| --- | --- | --- |
++| Shardline Edge slash_1, slash_2 | White | `sfx_telegraph_white_robot_slash_01` |
++| Shardline Edge delayed_cut | White | `sfx_telegraph_white_delayed_01` |
++| Shardline Edge low_sweep | Red | `sfx_telegraph_red_sweep_01` |
++| Longspur aimed_shot (Plasma bolt) | White | `sfx_telegraph_white_projectile_01` |
++| Longspur rifle_beam | Red | `sfx_telegraph_red_laser_01` |
++| Sidearm and twin pistol shots | White | `sfx_telegraph_white_projectile_01` (proposed; spec fallback `telegraphWhiteProjectile`) |
++| Rifle shove / pistol shove (carbine_shove) | White | `sfx_telegraph_white_brawler_01` |
++| Saw slam | White | `sfx_telegraph_white_robot_slash_01` (proposed) |
++| Saw grind sweep | Red | `sfx_telegraph_red_sweep_01` (proposed) |
++| Saw grab lunge | Red | `sfx_telegraph_red_grab_01` (proposed) |
++| Chakram outbound | White | `sfx_telegraph_white_ring_01` (proposed) |
++| Chakram return | Red | `sfx_telegraph_red_sweep_01` (spec fallback `telegraphRedSweep`) |
++| Glyph circle | Red | `sfx_telegraph_red_trap_01` (spec fallback `telegraphRedTrap`) |
++| Homing orbs | White | `sfx_telegraph_white_projectile_01` (proposed) |
++| Lancer close moves | As before | Existing Lancer warnings |
++
++## Timing notes
++
++> **Unity note: beam lock.** Trigger `robot_plasma_beam_lock_01` once from the rifle beam's 60 Hz startup clock (**CombatClock**). Frame 0 is `OnEnemyAttackStarted` for `rifle_beam`. At **frame 42 (0.70 s)**, when the sight locks, play the lock cue and stop the sight ticks. The beam fires on `OnEnemyAttackActive` at **frame 72 (1.20 s)**, exactly **30 frames = 0.50 s** after the lock cue. Do not use a separate real-time timer. If the attack is interrupted before frame 42, do not play it.
++
++- **Rifle beam.** Startup is 72f (1.20 s). The sight sweeps on frames 0-42 and locks on frame 42 (0.70 s), then stays locked for 30f (0.50 s). Play `robot_plasma_sight_tick_01` every 6f (0.10 s) during frames 0-42 (proposed), seven ticks, the last at 0.60 s.
++- **Saw rev.** `robot_saw_rev_01` is trimmed to exactly 1.00 s (48,000 samples), matching the red grind and grab startups (60f), with an 80 ms fade to silence. The white slam startup is 1.10 s (66f), so for that move the rev ends 0.10 s before the active frame. Still stop or fade the rev on `OnEnemyAttackActive` and on interruption. It is the same sound for white and red moves.
++- **Saw grind.** `robot_saw_grind_loop_01` is a 0.40 s loop. Start it on `OnEnemyAttackActive` for `saw_grind` and stop it at the end of the 24 active frames (0.40 s), or earlier if the attack ends.
++- **Pistol blip.** 0.11 s, so it ends well before the next shot in a burst (0.60 s apart for the sidearm, 0.50 s for the twins).
++- **Beam fire.** The sustained part lasts the 12 active frames (0.20 s), followed by a tail.
++- **Glyph charge.** 1.20 s, matching the 72f startup. It is mastered at -19 dBFS peak so the red trap alarm stays clear.
++
++## Reflections
++
++Use the existing set 22 `Assets/_Game/Audio/sfx/2027-01-01-set22/gunner_shot_reflect_01.wav` for every default plasma reflection: Plasma bolt, sidearm shots, twin pistol shots and homing orbs, on `OnParryResolved(result = Perfect)`. It replaces the deleted `robot_plasma_reflect_01`, which the spec suggested for this purpose. The reflected hit on a robot still uses `robot_plasma_reflect_hit_01`. `robot_orb_reflect_01` is an optional alternative for orbs, Target only; play one or the other, never both.
++
++## MVP extras and fallbacks (spec §7)
++
++| Audio ID | Event | Fallback |
++| --- | --- | --- |
++| `robot_eblade_on_01` | Existing spawn; three flat segments extend from the bracer | No sound, or a very short quiet mechanical click |
++| `robot_saw_grind_loop_01` | `OnEnemyAttackActive` → end of active frames | `lowSweepScrape` |
++| `robot_saw_armor_clang_01` | `OnPlayerAttackResolved`, Heavy Striker armour | `enemyArmoredHit` |
++| `robot_saw_stall_01` | `OnParryResolved`, stagger stops the saw | `enemyBlock` |
++
++The Target extras were not made.
++
++## Verification
++
++- All 34 files (26 MVP, 8 Target) are 48 kHz, 24-bit PCM, mono. Sample counts match the listed durations exactly.
++- No clipping: the highest true peak is -3.7 dBFS. Every one-shot starts and ends at zero.
++- No clicks were found by the second-difference detector, including across loop seams.
++- Loops are built only from components that complete whole cycles, so they are periodic. Played three times in a row, no seam step or curvature stands out from the loop's own interior, and no click is detected at the seam.
++- Telegraph clarity was measured at the proposed gains (primary warning 1.00, loops 0.60, cosmetic layers 0.50, pistol blip and sight tick 0.60), in the white band (850-6000 Hz) or red band (110-1500 Hz). The primary warning stays at least 12.6 dB above the loops and layers in every scenario, measured over its active 50 ms windows:
++
++| Scenario | Overall | Worst active 50 ms |
++| --- | --- | --- |
++| Blade slash, white, over blade idle | 37.2 dB | 31.8 dB |
++| Delayed cut, white, over blade idle | 42.4 dB | 38.0 dB |
++| Low sweep, red, over blade idle | 83.0 dB | 77.8 dB |
++| Plasma bolt, white, over blade idle and bolt charge | 32.5 dB | 27.5 dB |
++| Rifle beam, red, over beam charge and sweep ticks | 20.7 dB | 17.1 dB |
++| Pistol shot, white plus blip, over blade idle | 17.8 dB | 12.6 dB |
++| Saw slam, white, over saw idle and rev | 36.2 dB | 29.7 dB |
++| Saw grind, red, over saw idle and rev | 19.7 dB | 16.0 dB |
++| Saw grab, red, over saw idle and rev | 19.4 dB | 14.2 dB |
++| Chakram outbound, white, over chakram whir | 27.0 dB | 21.6 dB |
++| Chakram return, red, over hover whir | 31.7 dB | 29.0 dB |
++| Glyph, red, over glyph charge | 21.7 dB | 14.7 dB |
++| Orb, white, over orb hum | 32.8 dB | 28.3 dB |
++| White slash, over saw grind | 29.8 dB | 24.9 dB |
++| White projectile, over saw grind | 33.3 dB | 29.3 dB |
++| Red sweep, over saw grind | 34.6 dB | 33.0 dB |
++| Red laser, over saw grind and saw idle | 32.9 dB | 30.8 dB |
++| White ring, over saw grind and saw idle | 30.9 dB | 26.3 dB |
++| Pistol shot, white plus blip, over saw grind | 17.7 dB | 12.6 dB |
++
++Every one of the 31 existing set 13 warnings was also checked over the saw grind loop alone. The lowest active 50 ms margin was 22.1 dB.
++
++## Open points and differences from the spec
++
++- The spec gives the blade "no constant low musical hum". The high electrical shimmer idle loop, `robot_eblade_idle_loop` (proposed), is approved as is.
++- `robot_eblade_clash_01`, `robot_plasma_sight_tick_01`, `robot_plasma_beam_lock_01`, `robot_chakram_hover_loop` and `robot_orb_reflect_01` are proposed names.
++- `robot_saw_slam_01` is placed on `OnEnemyAttackActive` as the floor impact (proposed). If the slam hits the hero, contact audio still comes only from `OnParryResolved`.
++- `robot_eblade_swing_03` is mapped to the low sweep as a proposed reuse. The spec lists swings 01-03 without assigning them.
++- Target extras not made: `robot_chakram_knockdown_01`, `robot_chakram_catch_01`, `robot_orb_charge_01`, `robot_orb_launch_01`, `robot_loom_swipe_01` and `robot_offscreen_cue_01` (the off-screen cue applies to any weapon). The spec lists fallbacks for all of them.
++- Nothing has been heard in the game yet.
++
++Run `python make_sfx_2027-01-01_arsenal.py` (Python 3 with numpy, scipy and soundfile) to regenerate. It writes into its own folder, or into the folder passed as its first argument.
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/README.md.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/README.md.meta
+new file mode 100644
+index 0000000..8b3f372
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/README.md.meta
+@@ -0,0 +1,7 @@
++fileFormatVersion: 2
++guid: 9e865d9ce1a84a77b878290f0ca3b771
++TextScriptImporter:
++  externalObjects: {}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/make_sfx_2027-01-01_arsenal.py b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/make_sfx_2027-01-01_arsenal.py
+new file mode 100644
+index 0000000..d9241bf
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/make_sfx_2027-01-01_arsenal.py
+@@ -0,0 +1,659 @@
++#!/usr/bin/env python3
++"""Robot arsenal set: original procedural SFX for docs/design/robot-arsenal-spec.md (GDD v0.7.0).
++No third-party samples, no voices, no music.
++Usage: python make_sfx_2027-01-01_arsenal.py [output_dir]
++"""
++import os, sys
++import numpy as np
++import soundfile as sf
++from scipy import signal
++SEED=24000
++P="(proposed)"
++# ---- shared synthesis helpers (from the set 7 generator) ----
++SR = 48000
++rng = np.random.default_rng(SEED)
++
++def midi(n):
++    return 440.0 * 2 ** ((n - 69) / 12)
++
++def N(d):
++    return int(round(d * SR))
++
++def T(d):
++    return np.arange(N(d)) / SR
++
++def U(d):
++    return np.linspace(0, 1, N(d))
++
++def filt(x, kind, f, order=3):
++    return signal.sosfilt(signal.butter(order, f, btype=kind, fs=SR, output="sos"), x)
++
++def noise(d, lo, hi):
++    x = filt(rng.standard_normal(N(d)), "bandpass", [lo, hi], 2)
++    return x / (np.std(x) + 1e-12)
++
++def put(dst, x, at=0.0, g=1.0):
++    i = N(at)
++    n = min(len(x), len(dst) - i)
++    if n > 0:
++        dst[i:i+n] += g * x[:n]
++
++def ad(d, a=.003, dec=.1):
++    t = T(d)
++    attack = np.sin(.5 * np.pi * np.minimum(t / a, 1)) ** 2
++    end = np.minimum((d - t) / min(.015, d / 4), 1)
++    return attack * np.exp(-t / dec) * np.clip(end, 0, 1)
++
++def tone(d, m, a=.003, dec=.1, harm=(1, .25, .08), end=None):
++    t = T(d)
++    f0 = midi(m)
++    f1 = midi(m if end is None else end)
++    f = f0 * (f1 / f0) ** (t / d)
++    ph = 2 * np.pi * np.cumsum(f) / SR
++    return sum(h * np.sin((k+1) * ph) for k, h in enumerate(harm)) * ad(d, a, dec)
++
++def sweep_noise(d, centers, width=.55):
++    u = U(d)
++    pos = np.linspace(0, 1, len(centers))
++    bands = [noise(d, max(40, c * 2 ** -width), min(18000, c * 2 ** width)) for c in centers]
++    x = bands[0].copy()
++    for j in range(len(centers)-1):
++        w = np.clip((u-pos[j]) / (pos[j+1]-pos[j]), 0, 1)
++        mask = (u >= pos[j]) & (u <= pos[j+1])
++        x[mask] = (np.cos(.5*np.pi*w[mask]) * bands[j][mask] +
++                   np.sin(.5*np.pi*w[mask]) * bands[j+1][mask])
++    return x
++
++def swell(d, peak=.4):
++    u = U(d)
++    x = np.where(u < peak, np.sin(.5*np.pi*u/peak), np.cos(.5*np.pi*(u-peak)/(1-peak)))
++    return x ** 2
++
++def pnoise(d, lo, hi, tilt=0):
++    n = N(d)
++    f = np.fft.rfftfreq(n, 1/SR)
++    ff = np.maximum(f, 1)
++    shape = 1 / np.sqrt(1+(lo/ff)**8) / np.sqrt(1+(ff/hi)**8)
++    shape *= (ff/500) ** tilt
++    shape[0] = 0
++    X = np.fft.rfft(rng.standard_normal(n)) * shape
++    x = np.fft.irfft(X, n=n)
++    return x / (np.std(x)+1e-12)
++
++def q(f, d):
++    return round(f*d)/d
++
++def room(x, amount=.12, length=.35, cutoff=3500):
++    d = min(length, len(x)/SR)
++    ir = noise(d, 180, cutoff) * np.exp(-T(d)/(d/5))
++    ir[:N(.006)] *= np.linspace(0, 1, N(.006))
++    wet = signal.fftconvolve(x, ir)[:len(x)]
++    wet *= (np.std(x) / (np.std(wet)+1e-12)) if np.std(wet) else 0
++    return x + amount * wet
++
++sounds = []
++def add(name, x, peak, desc, event, loop=False):
++    sounds.append((name, np.asarray(x, dtype=float), peak, desc, event, loop))
++
++def metal(d, base, dec=.15, bright=1.0):
++    t=T(d); x=np.zeros(N(d))
++    for k,(r,a) in enumerate([(1,1),(1.506,.55),(2.017,.42),(2.713,.25*bright),(3.61,.16*bright)]):
++        x += a*np.sin(2*np.pi*base*r*t+rng.uniform(0,.5))*ad(d,.0015,dec/(1+.18*k))
++    return x
++
++def glide(d, points, harm=(1,.3,.1)):
++    t=T(d); u=t/d
++    f=np.exp(np.interp(u,np.linspace(0,1,len(points)),np.log(points)))
++    ph=2*np.pi*np.cumsum(f)/SR
++    return sum(a*np.sin((k+1)*ph) for k,a in enumerate(harm))
++
++def grains(d, count, lo, hi, dec=.5, at_rise=False):
++    x=np.zeros(N(d))
++    for _ in range(count):
++        at=float(rng.uniform(.01,max(.02,d-.06)))
++        gd=float(rng.uniform(.025,.055))
++        amp=float(rng.uniform(.3,1))*(np.sin(np.pi*at/d) if at_rise else np.exp(-at/dec))
++        put(x,noise(gd,lo,hi)*ad(gd,.003,gd/4),at,amp)
++    return x
++
++def sub(d, start=63, end=43, hold=.12, dec=.30):
++    t=T(d)
++    f=end+(start-end)*np.exp(-t/.075)
++    x=np.sin(2*np.pi*np.cumsum(f)/SR)
++    e=np.sin(.5*np.pi*np.minimum(t/.004,1))**2
++    e *= np.where(t<hold,1,np.exp(-np.maximum(t-hold,0)/dec))
++    e *= np.clip((d-t)/.08,0,1)
++    return np.tanh(1.35*x*e)/np.tanh(1.35)
++
++def clear_mud(x, db=-7):
++    A=10**(db/40); w=2*np.pi*220/SR; alpha=np.sin(w)/(2*.8)
++    b=np.array([1+alpha*A,-2*np.cos(w),1-alpha*A])
++    a=np.array([1+alpha/A,-2*np.cos(w),1-alpha/A])
++    return signal.lfilter(b/a[0],a/a[0],x,axis=0)
++
++def impact(d, heavy=1.0, metallic=650):
++    x=np.zeros(N(d))
++    put(x,sub(d,64,42 if heavy>1 else 45,hold=.10+.06*heavy,dec=.22+.13*heavy),0,.85)
++    crack=noise(d,700,6500)*ad(d,.002,.035)
++    body=noise(d,500,2400)*ad(d,.004,.18+.05*heavy)
++    armor=metal(d,metallic,.28+.08*heavy)
++    upper=np.zeros(N(d))
++    put(upper,np.tanh(.45*crack),0,.32)
++    put(upper,np.tanh(.45*body),0,.48)
++    put(upper,armor/max(np.max(abs(armor)),1e-9),0,.40)
++    debris=grains(d,int(12+8*heavy),800,5000,dec=.35+.1*heavy)
++    put(upper,np.tanh(.25*debris),0,.16)
++    x+=upper*(2.2 if heavy<1.3 else 2.5)
++    return x
++
++def whoosh(d, centers, peak_at=.4, width=.5):
++    """Air whoosh with nothing below 250 Hz."""
++    return filt(sweep_noise(d, centers, width) * swell(d, peak_at), "highpass", 250, 4)
++
++def norm(x):
++    return x / (np.max(np.abs(x)) + 1e-12)
++
++SHORT_FADE = set()
++
++def finish(name,x,peak,loop):
++    x=np.asarray(x,dtype=float).copy()
++    if loop:
++        x-=np.mean(x,axis=0)
++        return x/np.max(np.abs(x))*10**(peak/20)
++    x=filt(x,"highpass",32,3)
++    fi=min(N(.0015),len(x)//8)
++    fo=min(N(.06),len(x)//5)
++    if name in SHORT_FADE:
++        fo=N(.015)
++    e=np.ones(len(x))
++    e[:fi]=np.sin(np.linspace(0,np.pi/2,fi))**2
++    e[-fo:]=np.cos(np.linspace(0,np.pi/2,fo))**2
++    x*=e if x.ndim==1 else e[:,None]
++    x[0]=0;x[-1]=0
++    return x/np.max(np.abs(x))*10**(peak/20)
++
++def write_all(outdir, readme_text):
++    os.makedirs(outdir,exist_ok=True)
++    script=os.path.basename(__file__)
++    rows=[]
++    for name,x,peak,desc,event,loop in sounds:
++        y=finish(name,x,peak,loop)
++        sf.write(os.path.join(outdir,name+".wav"),y,SR,subtype="PCM_24")
++        ch="mono" if y.ndim==1 else "stereo"
++        rows.append(f"| {name}.wav | {len(y)/SR:.3f} s | {ch} | {desc} | {event} | {'yes' if loop else 'no'} | procedural, generated by {script}, original work |")
++    with open(os.path.join(outdir,"README.md"),"w") as fh:
++        fh.write(readme_text.replace("{ROWS}","\n".join(rows)).replace("{COUNT}",str(len(sounds))).replace("{SCRIPT}",script))
++
++
++def band(x,lo=None,hi=None):
++    """Zero-phase spectral band limiting."""
++    f=np.fft.rfftfreq(len(x),1/SR)
++    h=np.ones(len(f))
++    if lo: h/=np.sqrt(1+(lo/np.maximum(f,1e-9))**8)
++    if hi: h/=np.sqrt(1+(f/hi)**8)
++    h[0]=0
++    return np.fft.irfft(np.fft.rfft(x)*h,n=len(x))
++
++def bell(d,f,dec=.2):
++    t=T(d)
++    x=sum(a*np.sin(2*np.pi*f*r*t)*np.exp(-t/(dec/k)) for r,a,k in [(1,1,1),(2,.25,1.8),(3,.08,2.6)])
++    return x*np.sin(.5*np.pi*np.minimum(t/.008,1))**2*np.clip((d-t)/min(.03,d/4),0,1)
++
++def clack(f=900,d=.10):
++    return .55*metal(d,f,.025,.8)+.35*noise(d,700,4500)*ad(d,.002,.012)
++
++def env(d,points):
++    a=np.array(points,dtype=float)
++    return np.interp(T(d),a[:,0],a[:,1])
++
++S="OnEnemyAttackStarted(enemyId, attackId, telegraphColor)"
++A="OnEnemyAttackActive(enemyId, attackId)"
++
++
++import json
++META=[]
++tier=""
++
++# ---- robot arsenal set ----
++META=[]
++tier=""
++def z(d): return np.zeros(N(d))
++
++PEAK={"loop":-24,"layer":-13,"tell":-12,"active":-9,"reflect":-7,"impact":-4,"tick":-14,"lock":-9}
++
++def cue(name,x,desc,event,group,kind,aid=None,loop=False,spec_id=True):
++    pk=PEAK[kind]
++    if name=="robot_glyph_charge_01": pk=-19  # keep the red trap alarm clear (worst active window)
++    add(name,np.asarray(x,float),pk,desc,event,loop)
++    META.append(dict(name=name,tier=tier,desc=desc,event=event,group=group,kind=kind,
++                     aid=aid or name.removesuffix("_01").removesuffix("_loop"),loop=loop,
++                     duration=len(x)/SR,spec_id=spec_id))
++
++def fm(d,points,ratio=1.41,index=2.,dec=.15,attack=.004):
++    t=T(d);u=t/d
++    f=np.exp(np.interp(u,np.linspace(0,1,len(points)),np.log(points)))
++    ph=2*np.pi*np.cumsum(f)/SR
++    return np.sin(ph+index*np.exp(-t/max(dec*1.5,.01))*np.sin(ratio*ph))*ad(d,attack,dec)
++
++def glide(d, points, harm=(1,.3,.1)):
++    t=T(d); u=t/d
++    f=np.exp(np.interp(u,np.linspace(0,1,len(points)),np.log(points)))
++    ph=2*np.pi*np.cumsum(f)/SR
++    return sum(a*np.sin((k+1)*ph) for k,a in enumerate(harm))
++
++def band(x,lo=None,hi=None):
++    f=np.fft.rfftfreq(len(x),1/SR)
++    h=np.ones(len(f))
++    if lo: h/=np.sqrt(1+(lo/np.maximum(f,1e-9))**8)
++    if hi: h/=np.sqrt(1+(f/hi)**8)
++    h[0]=0
++    return np.fft.irfft(np.fft.rfft(x)*h,n=len(x))
++
++def metal(d, base, dec=.15, bright=1.0):
++    t=T(d); x=np.zeros(N(d))
++    for k,(r,a) in enumerate([(1,1),(1.506,.55),(2.017,.42),(2.713,.25*bright),(3.61,.16*bright)]):
++        x += a*np.sin(2*np.pi*base*r*t+rng.uniform(0,.5))*ad(d,.0015,dec/(1+.18*k))
++    return x
++
++def click(d=.05,lo=1800,hi=7000,dec=.006):
++    return noise(d,lo,hi)*ad(d,.0006,dec)
++
++def norm(x): return x/(np.max(np.abs(x))+1e-12)
++
++def whoosh(d, centers, peak_at=.4, width=.5):
++    return filt(sweep_noise(d, centers, width) * swell(d, peak_at), "highpass", 250, 4)
++
++def refl(d,points,ratio,index,air,dec=.13,mod=0,crackle=0):
++    """Set 22 reflection family."""
++    x=.65*fm(d,points,ratio,index,dec)
++    x+=.7*norm(whoosh(d,air,.32,.5))
++    put(x,.3*noise(.035,2500,9000)*ad(.035,.002,.008),0)
++    if mod: x*=1-.35*(.5+.5*np.sin(2*np.pi*mod*T(d)))
++    if crackle: x+=crackle*norm(grains(d,14,1800,9000,.15))
++    return band(x,220,12000)
++
++def sub(d, start=63, end=43, hold=.12, dec=.30):
++    t=T(d)
++    f=end+(start-end)*np.exp(-t/.075)
++    x=np.sin(2*np.pi*np.cumsum(f)/SR)
++    e=np.sin(.5*np.pi*np.minimum(t/.004,1))**2
++    e *= np.where(t<hold,1,np.exp(-np.maximum(t-hold,0)/dec))
++    e *= np.clip((d-t)/.08,0,1)
++    return np.tanh(1.35*x*e)/np.tanh(1.35)
++
++# Periodic (seamless) loop helpers: every component completes whole cycles in d.
++def pnoise(d, lo, hi, tilt=0):
++    n=N(d); f=np.fft.rfftfreq(n,1/SR); ff=np.maximum(f,1)
++    shape=1/np.sqrt(1+(lo/ff)**8)/np.sqrt(1+(ff/hi)**8)
++    shape*=(ff/500)**tilt; shape[0]=0
++    ph=rng.uniform(0,2*np.pi,len(f))
++    x=np.fft.irfft(shape*np.exp(1j*ph),n=n)
++    return x/(np.std(x)+1e-12)
++
++def q(f,d): return round(f*d)/d
++
++def psine(d,f,ph=0.0): return np.sin(2*np.pi*q(f,d)*T(d)+ph)
++
++def plfo(d,rate,depth,ph=0.0): return 1-depth*(.5+.5*np.sin(2*np.pi*q(rate,d)*T(d)+ph))
++
++def pulse_train(d, rate, width, shape_hz=None):
++    """Periodic train of short pulses at an integer-cycle rate."""
++    t=T(d); r=q(rate,d)
++    ph=(t*r)%1.0
++    p=np.exp(-ph/(width*r))
++    if shape_hz: p*=np.sin(2*np.pi*q(shape_hz,d)*t)
++    return p-np.mean(p)
++
++def telegraph_notch(x, depth_db=-14):
++    """Circular (zero-phase, seam-preserving) reduction of 150-5200 Hz in loops."""
++    f=np.fft.rfftfreq(len(x),1/SR)
++    g=np.full(len(f),float(depth_db))
++    a=f<150; g[a]=depth_db*(f[a]/150)**2*0  # keep lows
++    a=(f>=90)&(f<150); g[a]=depth_db*(f[a]-90)/60
++    g[f<90]=0
++    a=(f>5200)&(f<6500); g[a]=depth_db*(1-(f[a]-5200)/1300)
++    g[f>=6500]=0
++    g[f>15000]=-12
++    return np.fft.irfft(np.fft.rfft(x)*10**(g/20),n=len(x))
++
++ROBOT="SFX/SFX_Enemy/SFX_Enemy_Robot"
++TEL="SFX/SFX_Telegraph"
++PARRY="SFX/SFX_Combat/SFX_Parry"
++HITG="SFX/SFX_Combat/SFX_Hit"
++S="OnEnemyAttackStarted"
++A="OnEnemyAttackActive"
++PR="OnParryResolved"
++
++# ======================= MVP 1: Shardline Edge =======================
++tier="MVP 1: Shardline Edge (energy blade)"
++d=2.0
++x=(.55*pnoise(d,6500,11000)*plfo(d,3,.35)+.25*pnoise(d,11000,15000)*plfo(d,7,.5)
++   +.18*psine(d,7200)*plfo(d,2,.4)+.10*psine(d,9630,1.1)*plfo(d,5,.6))
++x+= .05*pulse_train(d,11,.004)*pnoise(d,7000,13000)
++cue("robot_eblade_idle_loop",telegraph_notch(x,-10),
++ "Shardline Edge idle: 2.00 s quiet high electrical shimmer and faint crackle above 6.5 kHz. Deliberately not a low musical hum (spec §1).",
++ "Robot spawn/enable for r1_striker, r1_sidearm and R-6 Captain (proposed); stop on shutdown, death or reset; limit to robots within 12 m (proposed, as for the saw)",
++ ROBOT,"loop",loop=True,spec_id=False)
++
++def ezip(d,f0,f1,clickf=2600,tail=.5):
++    x=z(d)
++    put(x,click(.03,2200,8000,.004),0,.9)
++    put(x,metal(.05,clickf,.012,.6),0,.35)
++    zz=fm(d,[f0,f1,f1*.8],ratio=2.0,index=1.6,dec=d*tail,attack=.004)
++    zz+=.45*norm(whoosh(d,[f0*.8,f1,f1*1.3,f0],.3,.45))
++    put(x,zz,.004,1.0)
++    return band(x,300,14000)
++
++cue("robot_eblade_swing_01",ezip(.26,1800,4200,2600),"Shardline Edge swing 1: dry electronic zip rising over a short mechanical click.",
++ f"{A}, r1_striker / r1_sidearm / R-6 Captain, slash_1",ROBOT,"active")
++cue("robot_eblade_swing_02",ezip(.28,3600,1900,3000,.45),
++ "Shardline Edge swing 2: dry electronic zip falling back, with a short mechanical click.",
++ f"{A}, r1_striker / r1_sidearm / R-6 Captain, slash_2",ROBOT,"active")
++cue("robot_eblade_swing_03",ezip(.25,2100,5200,2800,.4),"Shardline Edge swing 3: quick high electronic zip and click.",
++ f"{A}, r1_striker / r1_sidearm / R-6 Captain, low_sweep (proposed reuse)",ROBOT,"active")
++d=.36;x=ezip(d,1200,3400,1900,.7); put(x,.5*fm(.18,[900,1500],1.5,2.2,.08),.02)
++cue("robot_eblade_swing_heavy_01",x,"Shardline Edge delayed cut: heavier, longer electronic zip with a lower body and the mechanical click.",
++ f"{A}, r1_striker / r1_sidearm / R-6 Captain, delayed_cut",ROBOT,"active")
++
++d=.32;x=z(d)
++put(x,click(.02,3000,11000,.003),0,1)
++put(x,metal(d,1850,.07,1.2),0,.55)
++put(x,metal(d,2930,.05,1.0),.002,.35)
++put(x,fm(.16,[3200,1400],2.7,3.0,.05),0,.6)
++put(x,norm(grains(.24,10,3000,11000,.08)),.01,.25)
++cue("robot_eblade_clash_01",band(x,500,15000),"Shardline Edge clash (proposed): hard ceramic-edged energy crack, short bright ring and a spray of crackle.",
++ f"{PR}(result = Normal or Perfect), hero parries a Shardline Edge attack: slash_1, slash_2, delayed_cut (proposed). Layer with the shared parry, or replace it (proposed)",PARRY,"reflect",spec_id=False)
++
++# ======================= MVP 2: Longspur Projector =======================
++tier="MVP 2: Longspur Projector (plasma rifle)"
++d=.07;x=z(d)
++put(x,click(.012,3500,9000,.0018),0,1)
++put(x,fm(.05,[2600,3100],3.1,.8,.012),0,.5)
++cue("robot_plasma_sight_tick_01",band(x,1500,14000),"Longspur sight-sweep tick (proposed): tiny dry electronic tick while the red dashed sight sweeps.",
++ f"{S}, red, r3_gunner rifle_beam, repeated every 6f (0.10 s) (proposed) during frames 0-42 (0-0.70 s); stop at frame 42",
++ ROBOT,"tick",spec_id=False)
++
++d=.16;x=z(d)
++put(x,metal(.06,1500,.015,.7),0,.7)
++put(x,click(.015,2000,7000,.003),0,.5)
++put(x,fm(.13,[520,520],1.0,.6,.05),.012,.8)
++put(x,fm(.09,[780,760],1.0,.4,.04),.05,.45)
++cue("robot_plasma_beam_lock_01",band(x,250,12000),"Longspur lock-on cue (proposed): mechanical latch clack and a short steady two-part lock tone, clearly not a chime or alarm.",
++ f"Fires off the 60 Hz startup clock at frame 42 (0.70 s after OnEnemyAttackStarted), r3_gunner rifle_beam, when the sight locks into the solid red lane; exactly 0.50 s (30 frames) before the beam on {A} at frame 72",
++ ROBOT,"lock",spec_id=False)
++
++d=1.0;u=U(d)
++x=(.6*glide(d,[300,520,900],(1,.35,.15))+.35*norm(sweep_noise(d,[500,900,1600,2600],.5)))*(.15+.85*u**1.4)
++x*=1-.25*(.5+.5*np.sin(2*np.pi*18*T(d)))
++put(x,click(.02,2000,6000,.004),0,.4)
++cue("robot_plasma_charge_01",band(x,180,12000),"Longspur plasma bolt charge: rising capacitor whine with a light flutter, ending at the firing frame.",
++ f"{S}, white, r3_gunner aimed_shot (Plasma bolt), startup 60f (1.00 s); layer under sfx_telegraph_white_projectile_01; stop on {A} or interruption",
++ ROBOT,"layer")
++
++d=1.2;t=T(d);u=U(d)
++f=np.where(t<.7,140+90*(t/.7),230+40*((t-.7)/.5))
++x=sum(a*np.sin(2*np.pi*np.cumsum(f*(k+1))/SR) for k,a in enumerate([1,.5,.3,.18]))
++x*= (.2+.8*u**1.2)
++x*= np.where(t<.7, 1-.3*(.5+.5*np.sin(2*np.pi*9*t)), 1.0)
++x+= .25*norm(sweep_noise(d,[300,500,800,1100],.6))*u
++put(x,click(.02,1500,5000,.004),0,.35)
++cue("robot_plasma_beam_charge_01",band(x,90,6000),"Longspur beam charge: low capacitor drone that climbs while the sight sweeps (0-0.70 s), then holds steadier through the 0.50 s lock. Cosmetic layer under the red alarm.",
++ f"{S}, red, r3_gunner rifle_beam, startup 72f (1.20 s); layer under sfx_telegraph_red_laser_01; stop on {A} or interruption",
++ ROBOT,"layer")
++
++d=.38;x=z(d)
++put(x,fm(d,[1500,700,380],1.5,2.5,.09),0,1)
++put(x,norm(whoosh(d,[2500,1400,700],.08,.5)),0,.4)
++put(x,click(.02,2500,8000,.003),0,.5)
++cue("robot_plasma_rifle_fire_01",band(x,200,13000),"Longspur plasma bolt fire: compact electric discharge snapping downward.",
++ f"{A}, r3_gunner aimed_shot (Plasma bolt), firing frame",ROBOT,"active")
++
++d=.60;t=T(d)
++sus=np.clip(t/.01,0,1)*np.clip((.20+.12-t)/.12,0,1)
++beam=(glide(d,[190,180,170],(1,.6,.4,.25,.15))+.5*norm(pnoise(d,900,5000))*0)*sus
++beam+= .35*noise(d,1200,6000)*sus
++beam*= 1-.2*(.5+.5*np.sin(2*np.pi*70*t))
++x=beam
++put(x,fm(.12,[900,400],1.41,3,.04),0,.8)
++put(x,sub(.4,70,45,.05,.12),0,.5)
++put(x,norm(grains(.25,8,2000,8000,.1)),.2,.15)
++cue("robot_plasma_beam_fire_01",band(x,40,13000),"Longspur beam fire: hard ignition crack, a straight sustained beam for the 12 active frames (0.20 s), then a short crackling tail.",
++ f"{A} to end of active frames, r3_gunner rifle_beam (12f, 0.20 s); stop on OnEnemyAttackEnded",ROBOT,"active")
++
++# ======================= MVP 3: plasma pistols =======================
++tier="MVP 3: Flickerpump P35 sidearm and Skipjack Pair (plasma pistols)"
++d=.11;x=z(d)
++put(x,glide(.10,[1760,2350],(1,.15))*ad(.10,.002,.035),0,1)
++put(x,click(.008,4000,10000,.0015),0,.35)
++cue("robot_plasma_pistol_tell_01",band(x,850,14000),"Plasma pistol per-shot warning blip: very short bright rising chirp in the white language (high and rising), quieter than the primary white chime.",
++ f"{S}, white, each pistol shot: sidearm_1-3 and twinpistols_1-4; cosmetic layer under the primary white warning (proposed: sfx_telegraph_white_projectile_01)",
++ TEL,"tell")
++
++def pshot(d,f0,f1,body):
++    x=z(d)
++    put(x,fm(d,[f0,f1,f1*.7],1.9,2.8,.05),0,1)
++    put(x,metal(.05,body,.012,.6),0,.35)
++    put(x,click(.012,3000,9000,.002),0,.6)
++    return band(x,250,14000)
++cue("robot_plasma_pistol_fire_01",pshot(.20,1900,650,1100),"Plasma pistol shot 1: short boxy plasma pop with a metallic vent tick.",
++ f"{A}, sidearm_1 or twinpistols_1 (firing frame)",ROBOT,"active")
++cue("robot_plasma_pistol_fire_02",pshot(.20,2100,720,1250),"Plasma pistol shot 2: slightly higher plasma pop variant.",
++ f"{A}, sidearm_2 or twinpistols_2 (firing frame)",ROBOT,"active")
++cue("robot_plasma_pistol_fire_03",pshot(.21,1750,600,1000),"Plasma pistol shot 3: slightly lower plasma pop variant; reuse for twinpistols_4.",
++ f"{A}, sidearm_3, twinpistols_3 or twinpistols_4 (firing frame)",ROBOT,"active")
++
++# Removed robot_plasma_reflect_01: every default plasma reflect uses set 22 gunner_shot_reflect_01.
++# Keep the random sequence of the later sounds unchanged by rendering the old variant and discarding it.
++_discard = refl(.36,[800,2400,1300],.5,2.8,[1000,3200,6500,2000],.10)
++
++d=.30;x=z(d)
++put(x,click(.015,2500,9000,.003),0,.8)
++put(x,fm(.2,[1300,500],2.3,2.5,.06),0,.7)
++put(x,metal(d,700,.06,.8),0,.5)
++put(x,norm(grains(.22,8,2500,9000,.08)),.01,.25)
++cue("robot_plasma_reflect_hit_01",band(x,200,13000),"Reflected plasma shot hitting a robot: electric burst and armour spark crackle.",
++ "Reflected shot or orb hits a robot (proposed event: reflected-projectile impact); contact audio stays on the parry/contact path",HITG,"impact")
++
++# ======================= MVP 4: Gristmill Saw =======================
++tier="MVP 4: Gristmill Saw (Heavy Striker chainsaw greatsword)"
++d=2.0;t=T(d)
++teeth=pulse_train(d,32,.010)
++motor=(.5*psine(d,64)+.3*psine(d,128,0.7)+.18*psine(d,192,1.3))
++chain=norm(teeth)*pnoise(d,700,3500)
++x=motor+.35*chain+.25*pnoise(d,40,140)+.12*psine(d,6600)*plfo(d,1,.3)
++x*=plfo(d,2,.08)
++cue("robot_saw_idle_loop_01",telegraph_notch(x,-12),"Gristmill Saw idle: 2.00 s heavy motor drone with a slow toothed-belt chatter.",
++ "Heavy Striker spawn/enable; stop on shutdown, death or reset; only for Heavy Strikers within 12 m",ROBOT,"loop",loop=True)
++
++d=1.10;t=T(d);u=U(d)
++f=70*np.exp(u*np.log(3.2))
++rev=sum(a*np.sin(2*np.pi*np.cumsum(f*(k+1))/SR+k) for k,a in enumerate([1,.55,.35,.2,.12]))
++rate=18+30*u
++ph=np.cumsum(rate)/SR
++teeth=np.exp(-((ph%1.0))*6)
++x=rev*(.25+.75*u**1.1)+.35*norm(teeth)*norm(sweep_noise(d,[600,1200,2200,3000],.6))*(.2+.8*u)
++x+=.2*norm(sweep_noise(d,[300,700,1400,2000],.6))*u**1.5
++put(x,metal(.08,420,.03,.6),0,.4)
++# Trim the original 1.10 s rev to the 1.00 s red startup, with an 80 ms cosine fade to silence.
++x=band(x,60,7000)[:N(1.00)].copy()
++fade=N(.08)
++x[-fade:]*=np.cos(np.linspace(0,np.pi/2,fade))**2
++cue("robot_saw_rev_01",x,"Gristmill Saw rev windup: trimmed to 1.00 s (48,000 samples) with a clean 80 ms fade-out, matching the red startup. Motor climbs from idle to a strained rev while the belt teeth accelerate. Same sound for white and red moves; always under the normal chime or alarm.",
++ f"{S}, same frame as the white or red telegraph, r1_heavy saw_slam (66f), saw_grind (60f) or saw_grab (60f); stop on {A} or interruption",
++ ROBOT,"layer")
++
++d=.45;x=z(d)
++put(x,metal(.10,900,.02,.8),0,.6)
++put(x,norm(whoosh(.30,[700,1400,900],.3,.5)),0,.5)
++put(x,glide(.30,[260,200],(1,.5,.3))*ad(.30,.01,.12),.02,.5)
++cue("robot_saw_lunge_01",band(x,80,9000),"Gristmill Saw grab lunge: servo launch clank and a short revving rush forward.",
++ f"{A}, r1_heavy saw_grab, first active frame",ROBOT,"active")
++
++d=.55;x=z(d)
++put(x,metal(.12,520,.035,.8),0,.9)
++put(x,metal(.10,780,.03,.7),.015,.5)
++put(x,noise(.08,400,2500)*ad(.08,.002,.02),0,.5)
++grip=pulse_train(.30,28,.01)*norm(pnoise(.30,500,3000))
++put(x,.45*norm(grip)*np.linspace(1,.3,N(.30)),.05)
++put(x,sub(.4,80,48,.04,.12),.0,.6)
++put(x,norm(whoosh(.25,[1200,600,350],.2,.5)),.22,.45)
++cue("robot_saw_grab_shove_01",band(x,40,10000),"Gristmill Saw grab and shove: heavy clamp clack, a brief grinding grip, then a shoving push.",
++ f"{PR}(result = Hit), r1_heavy saw_grab contact; the grab holds 30f and shoves 2 m",HITG,"impact")
++
++d=.75;x=z(d)
++put(x,sub(d,75,40,.10,.22),0,.9)
++put(x,noise(.10,300,3000)*ad(.10,.002,.03),0,.6)
++put(x,metal(d,240,.18,.7),0,.5)
++sawb=pulse_train(.35,34,.01)*norm(pnoise(.35,400,2800))
++put(x,.5*norm(sawb)*np.exp(-T(.35)/.12),.01)
++put(x,norm(grains(.5,14,1500,6000,.2)),.02,.2)
++cue("robot_saw_slam_01",band(x,35,11000),"Gristmill Saw overhead slam impact: deep floor thud, heavy steel clang and a short burst of saw teeth biting.",
++ f"{A}, r1_heavy saw_slam, first active frame (floor impact) (proposed); hero contact stays on {PR}",ROBOT,"impact")
++
++# ======================= Target: Returnwheel =======================
++tier="Target: Returnwheel (chakram)"
++d=.42;x=z(d)
++put(x,metal(.06,1300,.02,.6),0,.5)
++put(x,norm(whoosh(d,[900,2200,3600,2000],.3,.5)),0,.8)
++put(x,glide(d,[700,1300,1100],(1,.2))*swell(d,.3),.0,.25)
++x*=1-.3*(.5+.5*np.sin(2*np.pi*26*T(d)))
++cue("robot_chakram_throw_01",band(x,250,12000),"Returnwheel throw: release clack and a spinning whir launching outward.",
++ f"{A}, r2_lancer chakram_out, release",ROBOT,"active")
++
++d=1.0
++x=(pnoise(d,1200,5000)*plfo(d,22,.55)+.35*pnoise(d,400,1200)*plfo(d,11,.4)+.2*psine(d,1450)*plfo(d,22,.6))
++cue("robot_chakram_loop_01",telegraph_notch(x,-10),"Returnwheel flight whir: 1.00 s spinning ring whir with a fast blade flutter.",
++ "During chakram flight, outbound and return; attached to the chakram; stop on knockdown, shatter, catch or OnEnemyAttackEnded",ROBOT,"loop",loop=True)
++
++d=1.0
++x=(.6*pnoise(d,900,3200)*plfo(d,9,.45)+.3*psine(d,880)*plfo(d,9,.5)+.25*pnoise(d,3500,7000)*plfo(d,4,.5))
++x*=(.9+.1*np.cos(2*np.pi*T(d)/d))
++cue("robot_chakram_hover_loop",telegraph_notch(x,-10),"Returnwheel hover whir (proposed): 1.00 s slower, lighter hovering flutter for the harmless 60f hover before the red return.",
++ f"{A} end of chakram_out at the far endpoint; runs through the 60f (1.00 s) hover; the red return warning {S} chakram_return fires when the hover begins (spec §7); stop when the return launches",
++ ROBOT,"loop",loop=True,spec_id=False)
++
++d=.55;x=z(d)
++put(x,norm(whoosh(d,[3000,2000,1200,800],.15,.5)),0,.9)
++fl=glide(d,[1500,900,600],(1,.3,.15))*swell(d,.15)
++put(x,fl*(1-.45*(.5+.5*np.sin(2*np.pi*30*T(d)))),.0,.5)
++put(x,metal(.05,1000,.015,.6),0,.35)
++cue("robot_chakram_return_01",band(x,200,12000),"Returnwheel return: descending spinning flutter as the ring drops low and launches back along the lane.",
++ f"{A}, r2_lancer chakram_return, first active frame (return launch). Layer irisRingReturnFlutter fallback",ROBOT,"active")
++
++# ======================= Target: Tessera Loom =======================
++tier="Target: Tessera Loom (techno-sorcery)"
++d=1.2;t=T(d);u=U(d)
++steps=np.floor(t*10)/10
++f=900*2**(-0.9*steps)
++x=sum(a*np.sin(2*np.pi*np.cumsum(f*(k+1))/SR) for k,a in enumerate([1,.4,.25,.12]))
++gate=.55+.45*np.cos(2*np.pi*(t*10)%1.0)
++x*=gate*(.25+.75*u)
++x+=.3*norm(sweep_noise(d,[2500,1800,1200,800],.5))*u**1.3
++x+=.2*glide(d,[300,220],(1,.3))*u
++cue("robot_glyph_charge_01",band(x,120,8000),"Tessera Loom glyph charge: stepped digital pattern tightening downward over 1.20 s with a rising circuit hiss. Cosmetic layer under the red trap alarm.",
++ f"{S}, red, r2_sorcerer glyph, startup 72f (1.20 s); layer under sfx_telegraph_red_trap_01; stop on {A} or interruption",
++ ROBOT,"layer")
++
++d=.70;x=z(d)
++put(x,sub(d,90,45,.06,.18),0,.8)
++put(x,noise(.25,600,5000)*ad(.25,.002,.07),0,.7)
++put(x,fm(.35,[1800,600,300],2.2,3,.1),0,.6)
++put(x,norm(grains(.55,16,2000,9000,.2)),.03,.3)
++put(x,metal(.4,520,.12,.8),0,.3)
++cue("robot_glyph_erupt_01",band(x,35,13000),"Tessera Loom glyph eruption: vertical burst of crackling geometric energy with a short low thump.",
++ f"{A}, r2_sorcerer glyph, eruption (8 active frames)",ROBOT,"impact")
++
++d=1.5
++x=(.5*psine(d,520)*plfo(d,6,.3)+.25*psine(d,1040,0.5)*plfo(d,4,.4)+.3*pnoise(d,1500,4200)*plfo(d,8,.4)+.12*pnoise(d,6500,9500))
++cue("robot_orb_loop_01",telegraph_notch(x,-10),"Homing orb hum: 1.50 s soft hovering energy hum with a gentle digital shimmer.",
++ "Each orb from launch until contact, reflection, expiry or OnEnemyAttackEnded; attached to the orb",ROBOT,"loop",loop=True)
++
++cue("robot_orb_reflect_01",refl(.44,[500,1200,1900,1000],2,2.6,[700,2000,4200,1300],.15,mod=18),
++ "Homing orb reflect (proposed), optional alternative, Target only: set 22 reflection family; rounded upward plasma sweep with a soft flutter, related to astra_bolt_reflect_01.",
++ f"Optional alternative, Target only: {PR}(result = Perfect), r2_sorcerer orb_1 or orb_2. Default for every orb reflect is set 22 gunner_shot_reflect_01; play one or the other, never both",PARRY,"reflect",spec_id=False)
++
++
++# ======================= MVP extras =======================
++rng=np.random.default_rng(24001)
++tier="MVP 1: Shardline Edge (energy blade)"
++d=.36;x=z(d)
++for k in range(3):
++    at=.06*k
++    put(x,click(.025,2200+400*k,9000,.004),at,.7)
++    put(x,metal(.05,2400+350*k,.012,.6),at,.3)
++    ld=.10 if k<2 else .20
++    put(x,fm(ld,[1500+300*k,2300+400*k],2.0,1.2,.04),at+.004,.35)
++put(x,noise(.30,6500,11000)*swell(.30,.3),.03,.12)
++cue("robot_eblade_on_01",band(x,600,14000),"Shardline Edge power-on: three short dry electronic ticks in rising steps, one per flat segment, ending in a brief high electrical shimmer.",
++ "Existing spawn, r1_striker / r1_sidearm / R-6 Captain (Captain shares the blade as a visual reskin), once, as the three flat segments extend from the bracer; then fade in robot_eblade_idle_loop (proposed). Fallback: no sound, or a very short quiet mechanical click",
++ ROBOT,"layer")
++
++tier="MVP 4: Gristmill Saw (Heavy Striker chainsaw greatsword)"
++d=.40;t=T(d)
++# Smooth periodic tooth envelope, so there is no discontinuity at any tooth or at the seam.
++tooth=(.5+.5*np.cos(2*np.pi*50*t))**3
++x=(.55*pnoise(d,700,2200)*(.35+.65*tooth)
++   +.35*pnoise(d,2500,5200)*(.5+.5*tooth)
++   +.30*psine(d,70)+.18*psine(d,140,.6)
++   +.30*pnoise(d,5500,10000)*plfo(d,15,.5))
++cue("robot_saw_grind_loop_01",telegraph_notch(x,-8),"Gristmill Saw grind: 0.40 s seamless loop of a rough saw biting into the floor, with low motor rumble and high spark hiss; reduced in the telegraph range.",
++ f"{A}, r1_heavy saw_grind -> end of active frames (24f, 0.40 s); stop on OnEnemyAttackEnded, interruption, stagger, shutdown, death or reset, with a short fade. Fallback: lowSweepScrape",
++ ROBOT,"loop",loop=True)
++
++d=.38;x=z(d)
++put(x,noise(d,300,2200)*ad(d,.0015,.025),0,.6)
++put(x,metal(d,310,.09,.35),0,.8)
++put(x,metal(d,465,.06,.3),.003,.35)
++put(x,sub(d,85,55,.01,.06),0,.35)
++put(x,norm(grains(.25,7,1200,4500,.08)),.015,.18)
++cue("robot_saw_armor_clang_01",band(x,45,6500),"Heavy Striker armour clang: dull, short steel clang with a low knock and a few small armour chips. No deep bass hit.",
++ "OnPlayerAttackResolved, hero hits r1_heavy during startup or active frames (Armored); no flinch. Replaces enemyArmoredHit for this contact (proposed). Fallback: enemyArmoredHit",
++ "SFX/SFX_Combat/SFX_Miss","active")
++
++d=.70;t=T(d);u=U(d)
++f=210*np.exp(-np.log(210/45)*np.minimum(u/.75,1))
++ph=2*np.pi*np.cumsum(f)/SR
++motor=sum(a*np.sin((k+1)*ph) for k,a in enumerate([1,.55,.35,.2]))
++rate=f*.25
++tp=np.cumsum(rate)/SR
++tooth=np.exp(-((tp%1.0))*6)
++x=(motor+.5*tooth*noise(d,500,2500))*np.clip(1-u/.78,0,1)**1.2
++put(x,click(.02,1200,6000,.004),0,.8)
++put(x,metal(.15,700,.035,.7),0,.5)
++put(x,metal(.15,280,.04,.4),.52,.45)
++put(x,noise(.04,700,3000)*ad(.04,.001,.01),.52,.3)
++cue("robot_saw_stall_01",band(x,40,7000),"Gristmill Saw stall: jolt, a strained motor and belt running down, then a final dead mechanical clunk.",
++ f"{PR}(result = Perfect or Normal), r1_heavy saw_slam (perfect 72f, normal 48f stagger), and any posture break of r1_heavy (proposed). Stagger stops the saw: fade out rev, grind and idle loops; restart the idle loop when the stagger ends (proposed). Fallback: enemyBlock",
++ ROBOT,"active")
++
++# ---------------- README ----------------
++ORDER=["MVP 1: Shardline Edge (energy blade)","MVP 2: Longspur Projector (plasma rifle)",
++ "MVP 3: Flickerpump P35 sidearm and Skipjack Pair (plasma pistols)","MVP 4: Gristmill Saw (Heavy Striker chainsaw greatsword)",
++ "Target: Returnwheel (chakram)","Target: Tessera Loom (techno-sorcery)"]
++README_HEAD=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"README_head.md")).read() if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),"README_head.md")) else ""
++
++def build_readme(outdir):
++    script=os.path.basename(__file__)
++    L=[README_HEAD.rstrip(),"","{COUNT} original procedural sounds. All files are 48 kHz, 24-bit PCM mono WAV. No third-party samples, no real or synthesized voices, no music, and no AI music tools were used. Source: docs/design/robot-arsenal-spec.md (GDD v0.7.0, PROPOSED tuning), added to claude-mode in e0fef87.",""]
++    txt="\n".join(L).replace("{COUNT}",str(len(sounds)))
++    out=[txt]
++    for t in ORDER:
++        out.append(f"## {t}\n\n| File | Duration | Description | Event | Loop | Source / license |\n| --- | --- | --- | --- | --- | --- |")
++        for (name,x,peak,desc,event,loop),m in zip(sounds,META):
++            if m["tier"]!=t: continue
++            y=finish(name,x,peak,loop)
++            sf.write(os.path.join(outdir,name+".wav"),y,SR,subtype="PCM_24")
++            out.append(f"| {name}.wav | {len(y)/SR:.3f} s | {desc} | {event} | {'yes' if loop else 'no'} | procedural, generated by {script}, original work |")
++        out.append("")
++    tail=os.path.join(os.path.dirname(os.path.abspath(__file__)),"README_tail.md")
++    if os.path.exists(tail): out.append(open(tail).read())
++    with open(os.path.join(outdir,"README.md"),"w") as fh: fh.write("\n".join(out))
++    built=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","build-2027-01-01-arsenal")
++    if os.path.isdir(built):
++        json.dump(META,open(os.path.join(built,"meta.json"),"w"),indent=1)
++
++if __name__=="__main__":
++    outdir=sys.argv[1] if len(sys.argv)>1 else os.path.dirname(os.path.abspath(__file__))
++    os.makedirs(outdir,exist_ok=True)
++    build_readme(outdir)
++    print(len(sounds),"files")
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/make_sfx_2027-01-01_arsenal.py.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/make_sfx_2027-01-01_arsenal.py.meta
+new file mode 100644
+index 0000000..cf850d7
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/make_sfx_2027-01-01_arsenal.py.meta
+@@ -0,0 +1,7 @@
++fileFormatVersion: 2
++guid: 06614891b2c541dbadc395fde8449c1b
++TextScriptImporter:
++  externalObjects: {}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_hover_loop.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_hover_loop.wav
+new file mode 100644
+index 0000000..1b03599
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_hover_loop.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:d2b8427740593070c565b463202c275d970ea8bfc6960c7b68c3c2d26f5f1709
++size 144044
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_hover_loop.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_hover_loop.wav.meta
+new file mode 100644
+index 0000000..ceb39c4
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_hover_loop.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 74d3d5428d2849fe910a57a058db9ad9
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_loop_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_loop_01.wav
+new file mode 100644
+index 0000000..36e1d52
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_loop_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:d007924aea84a463bea3d578ecd1607d2d481101a0b75c8140cc8847bd4bf48a
++size 144044
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_loop_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_loop_01.wav.meta
+new file mode 100644
+index 0000000..f874517
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_loop_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 0830243b29ee4063a9198d797d57fc53
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_return_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_return_01.wav
+new file mode 100644
+index 0000000..977ed5a
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_return_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:3bc2c793d89c77a4d2f2229ff6618b4b2932593d8afdcd98fa50f6e80f595624
++size 79244
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_return_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_return_01.wav.meta
+new file mode 100644
+index 0000000..89e710c
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_return_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: a05fba01474443a48c552354dcc20f7f
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_throw_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_throw_01.wav
+new file mode 100644
+index 0000000..abc6d51
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_throw_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:b02f2a6508e4b7b4b55b27a0f6800054d975159c595f698a32f434a7ec8c19f8
++size 60524
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_throw_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_throw_01.wav.meta
+new file mode 100644
+index 0000000..20b4efc
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_throw_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 20457dc156f24c5a8327858e7bf96f6b
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_clash_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_clash_01.wav
+new file mode 100644
+index 0000000..77d0d63
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_clash_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:ab208afd7cbba97949f5636a1e6f993cd76a0cf92834dc20ac4d9e0a7138363e
++size 46124
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_clash_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_clash_01.wav.meta
+new file mode 100644
+index 0000000..2925a53
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_clash_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 73b219400172432dbaf48d97a8c71892
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_idle_loop.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_idle_loop.wav
+new file mode 100644
+index 0000000..c2b14f7
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_idle_loop.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:ded4fe3e7b151e1bb5343427f8039192eae3032f92e536de50b6e9c206dd4b25
++size 288044
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_idle_loop.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_idle_loop.wav.meta
+new file mode 100644
+index 0000000..4c34465
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_idle_loop.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: efe0340fca67489fbd74f7fa3e459af4
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_on_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_on_01.wav
+new file mode 100644
+index 0000000..5fbd884
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_on_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:1bf98bbfb01e12d672ecf37b5a6650110594115cc9223c330f8e007a6ff33bf1
++size 51884
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_on_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_on_01.wav.meta
+new file mode 100644
+index 0000000..2c2ee88
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_on_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: dd42a2be0cd8471a911090bb08a434a9
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_01.wav
+new file mode 100644
+index 0000000..531e9a1
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:73ee434c449793bc70f6ae61b15ec5402c9554bc185bb41a03fcc726312c46c5
++size 37484
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_01.wav.meta
+new file mode 100644
+index 0000000..2cc0d6d
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: ed7b3605731c4a2f869e9e2b330ce047
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_02.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_02.wav
+new file mode 100644
+index 0000000..77e3feb
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_02.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:f35381fc3bf80e94aa5e2068044418f2235bb210f1fabbefd6a3d5d008edbcd0
++size 40364
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_02.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_02.wav.meta
+new file mode 100644
+index 0000000..6374067
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_02.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 6b78dafc3b4b4158b7cd12ab4c4031f6
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_03.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_03.wav
+new file mode 100644
+index 0000000..a87af12
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_03.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:f3a7da577acb5a0f5e3adfd1fa47513fe45e3e8072aa65d43a4353043a85e79a
++size 36044
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_03.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_03.wav.meta
+new file mode 100644
+index 0000000..1f0b811
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_03.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 952dedeab165435daff3b553f3cac6d2
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_heavy_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_heavy_01.wav
+new file mode 100644
+index 0000000..637ac27
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_heavy_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:3676f55938c66253389535e4f5be850b51742d60667cd354fae3aaf184e1a413
++size 51884
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_heavy_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_heavy_01.wav.meta
+new file mode 100644
+index 0000000..d1ca492
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_heavy_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: fbb9b51643b04be0904ac90ce5fd79d7
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_glyph_charge_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_glyph_charge_01.wav
+new file mode 100644
+index 0000000..a1ae192
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_glyph_charge_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:f4902c24db40a86845f9edfcf084236a671a3366a9449273789a65ecc796bf46
++size 172844
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_glyph_charge_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_glyph_charge_01.wav.meta
+new file mode 100644
+index 0000000..3134804
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_glyph_charge_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: f25fb31dc69e46edacc37756ad603888
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_glyph_erupt_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_glyph_erupt_01.wav
+new file mode 100644
+index 0000000..927a8e0
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_glyph_erupt_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:efa78db863b9196e487bc8e1cf282e967f4203d665c6d861b02b4defc5e8c4ea
++size 100844
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_glyph_erupt_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_glyph_erupt_01.wav.meta
+new file mode 100644
+index 0000000..9a6f20c
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_glyph_erupt_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 6a802199a74b43dfba7ecd6c929a414f
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_orb_loop_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_orb_loop_01.wav
+new file mode 100644
+index 0000000..4469f1d
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_orb_loop_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:b493a78340114e5c744807b9a3631b2be98d3822a5c5d14cd825cc263b9019d8
++size 216044
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_orb_loop_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_orb_loop_01.wav.meta
+new file mode 100644
+index 0000000..b155189
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_orb_loop_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: b1b98ec1e0304512a6d73a54eeae1ff3
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_orb_reflect_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_orb_reflect_01.wav
+new file mode 100644
+index 0000000..314d30c
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_orb_reflect_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:a2d8477a966e1d30509e639a8053792e2368e2ec04dc4ad834bc844a81507562
++size 63404
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_orb_reflect_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_orb_reflect_01.wav.meta
+new file mode 100644
+index 0000000..df951e7
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_orb_reflect_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 99cccd63db564c9aa3df5f073b476c5f
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_charge_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_charge_01.wav
+new file mode 100644
+index 0000000..86beb98
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_charge_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:7ee479da15f831a01ef33205d59041aeecac7d83d19438df3d9b157c1da28e87
++size 172844
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_charge_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_charge_01.wav.meta
+new file mode 100644
+index 0000000..f81a403
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_charge_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 2ebeeefbd3c1493288eadaf4f83247ef
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_fire_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_fire_01.wav
+new file mode 100644
+index 0000000..28d6c50
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_fire_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:95eada909f9a99e39f8e30476c1afd2a0a9eb3734a146203ec06a9b110a63247
++size 86444
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_fire_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_fire_01.wav.meta
+new file mode 100644
+index 0000000..717ce0b
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_fire_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 48acbefae3da43fd9df03d2e58336be8
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_lock_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_lock_01.wav
+new file mode 100644
+index 0000000..4ec0bcb
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_lock_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:6a178a78d866b8b4a385b46c505f5c135ea92cf18cb2ce9960d35431984e74c9
++size 23084
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_lock_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_lock_01.wav.meta
+new file mode 100644
+index 0000000..b5c7e76
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_lock_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 1164395870094506b1e2e0cef00b04ae
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_charge_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_charge_01.wav
+new file mode 100644
+index 0000000..ab41561
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_charge_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:693986fb6efa3bcf355f41b550a29fcb44960ed2d157f3715cef2781930ce503
++size 144044
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_charge_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_charge_01.wav.meta
+new file mode 100644
+index 0000000..7e618ec
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_charge_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 3e1e8d7edf1d46bab02d6bdd730e2cc5
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_01.wav
+new file mode 100644
+index 0000000..766e8d6
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:737bf11e33800e9168189cd099ed766c760c64b19f79353c6da8544ef98829ee
++size 28844
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_01.wav.meta
+new file mode 100644
+index 0000000..953b40f
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 232c39ef8b5a43e0ac170f8ea3bc1f3c
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_02.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_02.wav
+new file mode 100644
+index 0000000..2c3a160
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_02.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:430f79a1e38acfaeae52bb0696012e8bd7b9db26ad9407648bd368d5ab7c3fc3
++size 28844
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_02.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_02.wav.meta
+new file mode 100644
+index 0000000..d937a84
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_02.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 5a6dc755e4d147d0bf4084aea6e238d9
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_03.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_03.wav
+new file mode 100644
+index 0000000..11fe527
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_03.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:fb0955c5a5f4c23d53140b13a66bbb663b0ac735dd7aecd91a0fcb716561ac9f
++size 30284
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_03.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_03.wav.meta
+new file mode 100644
+index 0000000..f9b99be
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_03.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 77d81d46d06b417a8d5f68aff17974bd
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_tell_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_tell_01.wav
+new file mode 100644
+index 0000000..952185f
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_tell_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:b7e80369f4084844dc42197a3212d8e4d684004b0c4d704f52173068ca524a17
++size 15884
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_tell_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_tell_01.wav.meta
+new file mode 100644
+index 0000000..2ecec9c
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_tell_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 5e81b6853786473cb40ac976f8721359
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_reflect_hit_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_reflect_hit_01.wav
+new file mode 100644
+index 0000000..4604d07
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_reflect_hit_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:8ac22e7e593e2cb10e3b9a44240576ffbf7209166e93ea9814eed6f42f20aeb2
++size 43244
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_reflect_hit_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_reflect_hit_01.wav.meta
+new file mode 100644
+index 0000000..b78261c
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_reflect_hit_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 31434ac3eace4da2a1dcbafbd4ce9928
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_rifle_fire_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_rifle_fire_01.wav
+new file mode 100644
+index 0000000..6cfd9a0
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_rifle_fire_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:011eac2cb8f1374a0020ad1bd4591aeb437182be09e58153ec68f81f47d85723
++size 54764
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_rifle_fire_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_rifle_fire_01.wav.meta
+new file mode 100644
+index 0000000..ba27e23
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_rifle_fire_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 2ceedc107cc54d328cf4efc302422663
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_sight_tick_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_sight_tick_01.wav
+new file mode 100644
+index 0000000..acc6884
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_sight_tick_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:dd4cd996ba1ab0101b927c782da750b8822d0bae16946da3b4b24522e4204891
++size 10124
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_sight_tick_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_sight_tick_01.wav.meta
+new file mode 100644
+index 0000000..839b082
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_sight_tick_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 8a2f104a2eac408898b558adfe860dce
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_armor_clang_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_armor_clang_01.wav
+new file mode 100644
+index 0000000..61efba3
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_armor_clang_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:075da691de316c8ad1c726a70e443b56ca9197e439d964f5217d9a1981e1a2b4
++size 54764
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_armor_clang_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_armor_clang_01.wav.meta
+new file mode 100644
+index 0000000..0124624
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_armor_clang_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: eebaa8ccacae4d488e7dad014c326608
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_grab_shove_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_grab_shove_01.wav
+new file mode 100644
+index 0000000..b983d83
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_grab_shove_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:1dc7b1be3765d9af90df3c1b576c8b76887755ef3910f8bcdcb189e8c2eb09e4
++size 79244
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_grab_shove_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_grab_shove_01.wav.meta
+new file mode 100644
+index 0000000..e4ab614
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_grab_shove_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 600d8c504f2042119eb2f3e852066881
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_grind_loop_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_grind_loop_01.wav
+new file mode 100644
+index 0000000..227a6c9
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_grind_loop_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:71db96005277a67a1a36264c1694f318b36bde61d315aa2d496ae3d41c7d59e6
++size 57644
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_grind_loop_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_grind_loop_01.wav.meta
+new file mode 100644
+index 0000000..10aa37a
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_grind_loop_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 6f1d583fb7a5414dbab7b4f1bf75991a
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_idle_loop_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_idle_loop_01.wav
+new file mode 100644
+index 0000000..104282d
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_idle_loop_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:4e8181eba751f79056ee0f36644b74c2b8df976ff34ae53283268bb6150c0ebd
++size 288044
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_idle_loop_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_idle_loop_01.wav.meta
+new file mode 100644
+index 0000000..3a9a52d
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_idle_loop_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 1b8cfc4f15e8411c94c6f56d73083e33
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_lunge_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_lunge_01.wav
+new file mode 100644
+index 0000000..46a16cc
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_lunge_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:fa62386cdce4969451c40e02f73bd1c686e246fe3284bd02e5f14bd4eb385fe5
++size 64844
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_lunge_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_lunge_01.wav.meta
+new file mode 100644
+index 0000000..109ca1c
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_lunge_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: d56164fddcee4ac995c321dd0e8902ff
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_rev_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_rev_01.wav
+new file mode 100644
+index 0000000..cb644d7
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_rev_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:5a4c1069b09511874aaa8f13f552449323b2db995e96ee804f856c7679f10630
++size 144044
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_rev_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_rev_01.wav.meta
+new file mode 100644
+index 0000000..d616a59
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_rev_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 2c1d275cccdc42099e4aa60efc680e44
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_slam_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_slam_01.wav
+new file mode 100644
+index 0000000..bd6a907
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_slam_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:7b03b93071f6fc29c2c51dd825586bfb1113f414a771f761a99c74d2334b6816
++size 108044
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_slam_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_slam_01.wav.meta
+new file mode 100644
+index 0000000..cfc487c
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_slam_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 4b7ad09b74e34feabd54b6902ab931f3
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_stall_01.wav b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_stall_01.wav
+new file mode 100644
+index 0000000..6c1cb23
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_stall_01.wav
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:7816d2a3b1ec5f866d98cd5f46a48253507456024cdb5eb75d17d1e3ed40c046
++size 100844
+diff --git a/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_stall_01.wav.meta b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_stall_01.wav.meta
+new file mode 100644
+index 0000000..767def0
+--- /dev/null
++++ b/Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_stall_01.wav.meta
+@@ -0,0 +1,22 @@
++fileFormatVersion: 2
++guid: 8ba34c72ccf1446e8bbee42361d4a49b
++AudioImporter:
++  externalObjects: {}
++  serializedVersion: 7
++  defaultSettings:
++    loadType: 0
++    sampleRateSetting: 0
++    sampleRateOverride: 44100
++    compressionFormat: 1
++    quality: 1
++    conversionMode: 0
++  platformSettingOverrides: {}
++  forceToMono: 1
++  normalize: 0
++  preloadAudioData: 1
++  loadInBackground: 0
++  ambisonic: 0
++  3D: 1
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/docs/audio/unity-audio-integration.md b/docs/audio/unity-audio-integration.md
+index d8d2ecf..7c30762 100644
+--- a/docs/audio/unity-audio-integration.md
++++ b/docs/audio/unity-audio-integration.md
+@@ -1158,3 +1158,55 @@ Stop all lethal audio with a 20 ms fade on `OnCurseLethalWarningCleared`, `OnMiy
+ | 23 | `vo_miyako_defeat` | Placeholder, no audio file |
+ | 24 | `vo_miyako_gear_tear` | Placeholder, no audio file |
+ <!-- set23:end -->
++
++<!-- arsenal:start -->
++## Appendix: Robot arsenal SFX
++
++Intended location: `Assets/_Game/Audio/sfx/2027-01-01-arsenal/`. 34 original procedural files, 48 kHz, 24-bit mono: 26 MVP and 8 Target. Source: `docs/design/robot-arsenal-spec.md` (GDD v0.7.0, PROPOSED tuning) on claude-mode at `e0fef87`. Import one-shots as ADPCM or PCM, Decompress On Load, Force to Mono, Normalize off. Use PCM or high-quality Vorbis for the six loops, `loop = true`, each on a dedicated looping AudioSource. Weapon sounds use the SFX bus; looping sounds stop on `OnEnemyAttackEnded`, shutdown, death and reset (spec §7).
++
++**Telegraphs.** Every colored arsenal attack keeps its existing primary warning on `SFX/SFX_Telegraph`, pitch 1.00, volume 1.00. The sounds below are weapon sounds or quieter cosmetic layers and never replace a warning. Mapping: blade slash_1/slash_2 `sfx_telegraph_white_robot_slash_01`, delayed_cut `sfx_telegraph_white_delayed_01`, low_sweep `sfx_telegraph_red_sweep_01`; Plasma bolt, pistol shots and orbs `sfx_telegraph_white_projectile_01` (proposed for pistols and orbs); rifle_beam `sfx_telegraph_red_laser_01`; saw_slam `sfx_telegraph_white_robot_slash_01` (proposed); saw_grind and chakram_return `sfx_telegraph_red_sweep_01`; saw_grab `sfx_telegraph_red_grab_01` (proposed); chakram_out `sfx_telegraph_white_ring_01` (proposed); glyph `sfx_telegraph_red_trap_01`. The saw rev starts on the same frame as the telegraph and plays underneath it, the same sound for white and red (spec §4.6). The pistol blip is a short rising chirp in the white language, layered under the primary white warning.
++
++> **Unity note: beam lock.** Trigger `robot_plasma_beam_lock_01` once from the rifle beam's 60 Hz startup clock (**CombatClock**). Frame 0 is `OnEnemyAttackStarted` for `rifle_beam`. At **frame 42 (0.70 s)**, when the sight locks, play the lock cue and stop the sight ticks. The beam fires on `OnEnemyAttackActive` at **frame 72 (1.20 s)**, exactly **30 frames = 0.50 s** after the lock cue. Do not use a separate real-time timer. If the attack is interrupted before frame 42, do not play it.
++
++**Reflections.** Use set 22 `gunner_shot_reflect_01` for every default plasma reflection: Plasma bolt, sidearm and twin pistol shots, and homing orbs. `robot_plasma_reflect_01` was removed; `robot_plasma_reflect_hit_01` remains the sound when a reflected shot hits a robot. `robot_orb_reflect_01` is an optional alternative, Target only.
++
++**Decisions and remaining gaps.** The high shimmer `robot_eblade_idle_loop` is approved as is. Target extras not made, with spec fallbacks: `robot_chakram_knockdown_01`, `robot_chakram_catch_01`, `robot_orb_charge_01`, `robot_orb_launch_01`, `robot_loom_swipe_01`, `robot_offscreen_cue_01`.
++
++| File | Trigger | Mixer group | Variation | Pitch / volume | Spatial |
++| --- | --- | --- | --- | --- | --- |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_on_01.wav` | Existing spawn, r1_striker / r1_sidearm / R-6 Captain (Captain uses the blade as a visual reskin), once, as the three flat segments extend from the bracer; then fade in robot_eblade_idle_loop (proposed). Fallback: no sound, or a very short quiet mechanical click | `SFX/SFX_Enemy/SFX_Enemy_Robot` | robot_eblade_on_01 | Pitch 1.00; vol 0.60 | 3D, 0.8 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_idle_loop.wav` | Robot spawn/enable for r1_striker, r1_sidearm and R-6 Captain (proposed); stop on shutdown, death or reset; limit to robots within 12 m (proposed) | `SFX/SFX_Enemy/SFX_Enemy_Robot` | robot_eblade_idle_loop (proposed) | Pitch 1.00; vol 0.60 | 3D, 0.8 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_01.wav` | OnEnemyAttackActive, r1_striker / r1_sidearm / R-6 Captain, slash_1; replaces set 4 striker_swing_01-02 for this hit | `SFX/SFX_Enemy/SFX_Enemy_Robot` | robot_eblade_swing (01-03) | Pitch 0.97-1.03; vol 0.85 | 3D, 0.7 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_02.wav` | OnEnemyAttackActive, r1_striker / r1_sidearm / R-6 Captain, slash_2 | `SFX/SFX_Enemy/SFX_Enemy_Robot` | robot_eblade_swing (01-03) | Pitch 0.97-1.03; vol 0.85 | 3D, 0.7 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_03.wav` | OnEnemyAttackActive, r1_striker / r1_sidearm / R-6 Captain, low_sweep (proposed reuse) | `SFX/SFX_Enemy/SFX_Enemy_Robot` | robot_eblade_swing (01-03) | Pitch 0.97-1.03; vol 0.85 | 3D, 0.7 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_heavy_01.wav` | OnEnemyAttackActive, r1_striker / r1_sidearm / R-6 Captain, delayed_cut; replaces set 4 striker_swing_03 | `SFX/SFX_Enemy/SFX_Enemy_Robot` | Fixed | Pitch 0.97-1.03; vol 0.90 | 3D, 0.7 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_clash_01.wav` | OnParryResolved(result = Normal or Perfect), hero parries slash_1, slash_2 or delayed_cut of a Shardline Edge (proposed); layer with the shared parry at this level (proposed) | `SFX/SFX_Combat/SFX_Parry` | robot_eblade_clash (proposed) | Pitch 0.97-1.03; vol 0.70 | Partial 3D, 0.3 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_sight_tick_01.wav` | rifle_beam startup frames 0-42, every 6f (0.10 s) (proposed); stop at frame 42 | `SFX/SFX_Enemy/SFX_Enemy_Robot` | robot_plasma_sight_tick (proposed) | Pitch 1.00; vol 0.60 | 3D, 0.6 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_lock_01.wav` | Fires once off the 60 Hz startup clock (CombatClock) at frame 42 (0.70 s after OnEnemyAttackStarted), rifle_beam, when the sight locks; exactly 0.50 s (30 frames) before the beam fires on OnEnemyAttackActive at frame 72. Do not play if interrupted before frame 42 | `SFX/SFX_Enemy/SFX_Enemy_Robot` | robot_plasma_beam_lock (proposed) | Pitch 1.00; vol 0.85 | Partial 3D, 0.4 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_charge_01.wav` | OnEnemyAttackStarted, white, r3_gunner aimed_shot (Plasma bolt), 60f; layer under sfx_telegraph_white_projectile_01; stop on OnEnemyAttackActive or interruption | `SFX/SFX_Enemy/SFX_Enemy_Robot` | Fixed | Pitch 1.00; vol 0.50 | 3D, 0.7 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_charge_01.wav` | OnEnemyAttackStarted, red, r3_gunner rifle_beam, 72f; layer under sfx_telegraph_red_laser_01; stop on OnEnemyAttackActive or interruption | `SFX/SFX_Enemy/SFX_Enemy_Robot` | Fixed | Pitch 1.00; vol 0.50 | 3D, 0.7 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_rifle_fire_01.wav` | OnEnemyAttackActive, r3_gunner aimed_shot (Plasma bolt), firing frame; replaces set 4 gunner_laser_shot for this loadout | `SFX/SFX_Enemy/SFX_Enemy_Robot` | Fixed | Pitch 0.97-1.03; vol 0.85 | 3D, 0.7 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_fire_01.wav` | OnEnemyAttackActive, r3_gunner rifle_beam; sustained part covers the 12 active frames; stop on OnEnemyAttackEnded | `SFX/SFX_Enemy/SFX_Enemy_Robot` | Fixed | Pitch 1.00; vol 0.90 | 3D, 0.6 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_tell_01.wav` | OnEnemyAttackStarted, white, each of sidearm_1-3 and twinpistols_1-4; layer under the primary white warning (proposed sfx_telegraph_white_projectile_01) | `SFX/SFX_Telegraph` | Fixed | Pitch 1.00; vol 0.60 | Partial 3D, 0.4; 2D if off-screen |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_01.wav` | OnEnemyAttackActive, sidearm_1 or twinpistols_1, firing frame | `SFX/SFX_Enemy/SFX_Enemy_Robot` | robot_plasma_pistol_fire (01-03) | Pitch 0.97-1.03; vol 0.85 | 3D, 0.7 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_02.wav` | OnEnemyAttackActive, sidearm_2 or twinpistols_2, firing frame | `SFX/SFX_Enemy/SFX_Enemy_Robot` | robot_plasma_pistol_fire (01-03) | Pitch 0.97-1.03; vol 0.85 | 3D, 0.7 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_03.wav` | OnEnemyAttackActive, sidearm_3, twinpistols_3 or twinpistols_4, firing frame | `SFX/SFX_Enemy/SFX_Enemy_Robot` | robot_plasma_pistol_fire (01-03) | Pitch 0.97-1.03; vol 0.85 | 3D, 0.7 |
++| `Assets/_Game/Audio/sfx/2027-01-01-set22/gunner_shot_reflect_01.wav` | Reused set 22 file; default for every plasma reflect. OnParryResolved(result = Perfect), Plasma bolt (aimed_shot), sidearm_1-3, twinpistols_1-4, orb_1 and orb_2; replaces the shared perfect parry for that contact | `SFX/SFX_Combat/SFX_Parry` | gunner_shot_reflect (existing set 22) | Pitch 0.98-1.02; vol 0.95 | Partial 3D, 0.3 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_reflect_hit_01.wav` | Reflected plasma shot or orb hits a robot (proposed event: reflected-projectile impact) | `SFX/SFX_Combat/SFX_Hit` | Fixed | Pitch 0.97-1.03; vol 0.90 | 3D, 0.7 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_idle_loop_01.wav` | Heavy Striker spawn/enable; stop on shutdown, death or reset; only for Heavy Strikers within 12 m | `SFX/SFX_Enemy/SFX_Enemy_Robot` | Fixed | Pitch 1.00; vol 0.60 | 3D, 0.8 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_rev_01.wav` | OnEnemyAttackStarted, same frame as the white or red telegraph, saw_slam, saw_grind or saw_grab; same sound for both colors; 1.00 s clip matching the red startup, ending in an 80 ms fade; stop on OnEnemyAttackActive or interruption | `SFX/SFX_Enemy/SFX_Enemy_Robot` | Fixed | Pitch 1.00; vol 0.50 | 3D, 0.7 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_lunge_01.wav` | OnEnemyAttackActive, r1_heavy saw_grab, first active frame | `SFX/SFX_Enemy/SFX_Enemy_Robot` | Fixed | Pitch 1.00; vol 0.85 | 3D, 0.7 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_grab_shove_01.wav` | OnParryResolved(result = Hit), r1_heavy saw_grab contact | `SFX/SFX_Combat/SFX_Hit` | Fixed | Pitch 0.97-1.03; vol 0.95 | Partial 3D, 0.4 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_slam_01.wav` | OnEnemyAttackActive, r1_heavy saw_slam, first active frame, floor impact (proposed); hero contact stays on OnParryResolved | `SFX/SFX_Enemy/SFX_Enemy_Robot` | Fixed | Pitch 0.97-1.03; vol 0.95 | 3D, 0.7 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_grind_loop_01.wav` | OnEnemyAttackActive, r1_heavy saw_grind -> end of active frames (24f, 0.40 s); loop; stop on OnEnemyAttackEnded, interruption, stagger, shutdown, death or reset with a short fade. Fallback: lowSweepScrape | `SFX/SFX_Enemy/SFX_Enemy_Robot` | robot_saw_grind_loop_01 | Pitch 1.00; vol 0.60 | 3D, 0.7 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_armor_clang_01.wav` | OnPlayerAttackResolved, hero hits r1_heavy during startup or active frames (Armored); grey armour chips, no flinch. Replaces enemyArmoredHit for this contact (proposed). Fallback: enemyArmoredHit | `SFX/SFX_Combat/SFX_Miss` | robot_saw_armor_clang_01 | Pitch 0.97-1.03; vol 0.90 | Partial 3D, 0.4 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_stall_01.wav` | OnParryResolved(result = Perfect or Normal), r1_heavy saw_slam (perfect 72f, normal 48f stagger), and any posture break of r1_heavy (proposed). Stagger stops the saw: fade out rev, grind and idle loops; restart the idle loop when the stagger ends (proposed). Fallback: enemyBlock | `SFX/SFX_Enemy/SFX_Enemy_Robot` | robot_saw_stall_01 | Pitch 1.00; vol 0.85 | 3D, 0.7 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_throw_01.wav` | OnEnemyAttackActive, r2_lancer chakram_out, release | `SFX/SFX_Enemy/SFX_Enemy_Robot` | Fixed | Pitch 0.97-1.03; vol 0.85 | 3D, 0.7 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_loop_01.wav` | Chakram flight, outbound and return, attached to the chakram; stop on knockdown, shatter, catch or OnEnemyAttackEnded | `SFX/SFX_Enemy/SFX_Enemy_Robot` | Fixed | Pitch 1.00; vol 0.60 | 3D, 0.8 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_hover_loop.wav` | Far endpoint of chakram_out, through the 60f (1.00 s) hover; stop when the return launches, or on knockdown or interruption (proposed) | `SFX/SFX_Enemy/SFX_Enemy_Robot` | robot_chakram_hover_loop (proposed) | Pitch 1.00; vol 0.60 | 3D, 0.8 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_return_01.wav` | OnEnemyAttackActive, r2_lancer chakram_return, return launch | `SFX/SFX_Enemy/SFX_Enemy_Robot` | Fixed | Pitch 1.00; vol 0.85 | 3D, 0.7 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_glyph_charge_01.wav` | OnEnemyAttackStarted, red, r2_sorcerer glyph, 72f; layer under sfx_telegraph_red_trap_01; stop on OnEnemyAttackActive or interruption | `SFX/SFX_Enemy/SFX_Enemy_Robot` | Fixed | Pitch 1.00; vol 0.50 | 3D, 0.7 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_glyph_erupt_01.wav` | OnEnemyAttackActive, r2_sorcerer glyph, eruption | `SFX/SFX_Enemy/SFX_Enemy_Robot` | Fixed | Pitch 1.00; vol 0.95 | 3D, 0.6 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_orb_loop_01.wav` | Each orb from launch until contact, reflection, expiry or OnEnemyAttackEnded; attached to the orb | `SFX/SFX_Enemy/SFX_Enemy_Robot` | Fixed | Pitch 1.00; vol 0.60 | 3D, 0.8 |
++| `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_orb_reflect_01.wav` | Optional alternative, Target only. OnParryResolved(result = Perfect), orb_1 or orb_2; default is set 22 gunner_shot_reflect_01; play one or the other, never both | `SFX/SFX_Combat/SFX_Parry` | robot_orb_reflect (proposed) | Pitch 0.98-1.02; vol 0.95 | Partial 3D, 0.3 |
++<!-- arsenal:end -->

@@ -1,0 +1,21 @@
+--- (local) 16:03:45.369702073 -0500
++++ (local) 16:04:28.653397264 -0500
+@@ -1,5 +1,7 @@
+ # Unity URP first-open smoke test
+ 
++> **QA Re-review 32 (main 686cd99, claude-mode f3eea4b), Jan 1, 2027:** NOT READY — stay on **45006d2**. The Sector 4 spawn double-height bug is fixed, but after the Sector 3 boss the exit requires x >= 36 while the arena floor ends at x = 24, and the post-boss printer at x = 32 is over the void.
++
+ > **QA Re-review 31 (`4816ddd`), Jan 1, 2027:** READY on static review — Peter can move from **`45006d2`** to **`4816ddd`**. Sector 4 squad decks now have side walls, and the simulated corner escapes are blocked. Confirm a clean Console on the first Editor open.
+ 
+ > **QA Re-review 30 (`3374d76`), Jan 1, 2027:** NOT READY — stay on **`45006d2`**. The Sector 3 fall planes, Sector 3 squad barriers and triggers are fixed, and the previous Sector 4 curb jump is blocked. Sector 4 squads can still be skipped by double jumping and dashing around the outer ends of their exit barriers.
+@@ -641,3 +643,10 @@
+ 3. Clear the squad and confirm both side walls disable with the exit. Before the next checkpoint, die and Retry, then use Pause → Restart Checkpoint; the cleared squad's locks and side walls must remain disabled.
+ 4. Die or fall during another Sector 4 fight and confirm the squad resets with the entry open and the exit and side walls active.
+ 5. From the S4-C1 lane, optionally double jump to the S4-O1 cache, return, and cross the 8 m gap. Later, confirm the drop shaft is unobstructed.
++
++## Re-review 32 checks (686cd99 / f3eea4b, NOT READY), Jan 1, 2027
++
++1. After the Sector 3 boss gear-tear, walk east through the exit arch. The floor ends at x = 24. Confirm whether the player can reach x >= 36 without falling, and whether the printer at x = 32 can be used. Static review: walking and jumping without a dash miss; a jump plus air dash can reach x = 36 in the air.
++2. In Sector 4, confirm all 18 squad robots stand on the decks, not under them. Feet are about 0.8 m above the deck.
++3. Retry Miyako and confirm she is not floating. Dash through a ward lantern while cursed and confirm the 8 s cooldown.
++4. On claude-mode, from Sector 2 onward, watch a Gunner rifle beam: red sight, lock, and a sideways dash out of the lane. Sector 1 Gunners should still fire white shots.

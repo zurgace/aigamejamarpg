@@ -1945,9 +1945,9 @@ Stay on **45006d2** for the recorded run and friend build. Fix: (1) remove the d
   - Mid-shaft Pause → Restart Checkpoint reloads `Sector4Scene` cleanly at `S4_CP3`.
   - **Broken:** cleared squad barriers stay solid on Retry / Restart Checkpoint (#2 above). Minor: `Sector4LanternWardBootstrap.cs:196` `if (!_dropping && player.transform.position.z < 218f) _dropping = false;` is a no-op (`!_dropping` should be `_dropping`).
 
-### 4. S3 Crown Spire & S4 C1 Gap Simulation (`docs/qa/sim/results-rereview28.txt`)
+### 4. S3 Crown Spire & S4 C1 Gap Simulation (`(local)`)
 
-Updated `docs/qa/sim/run_s3_crown_spire_rr28.py` against `MovementTuning.asset` (single-jump apex 2.20 m, double-jump apex 3.80 m):
+Updated `(local)` against `MovementTuning.asset` (single-jump apex 2.20 m, double-jump apex 3.80 m):
 - **S3-A cliff dive (route 0 → 12):** 0 m horizontal gap, -8 m drop onto `s3_s3a_hard_floor_6x8` (PASS).
 - **Tier 1 & Tier 2 4 m gap (-2 m drop):** intended single jump **PASS** (+2.48 m); sloppy 1.0 m early full jump **PASS** (+1.52 m).
 - **Tier 1 & Tier 2 8 m gap (-2 m drop) & S4 C1 8 m gap (-2 m drop):** intended double jump **PASS** (+1.68 m); sloppy 0.8 m early single jump + air dash **PASS** (+2.84 m).
@@ -2052,7 +2052,7 @@ Roslyn C# 9 build against NuGet UnityEngine.Modules 2021.3.33 with the existing 
 
 ### 7. Sector 3 simulation
 
-`docs/qa/sim/run_s3_crown_spire_rr29.py`, results in `docs/qa/sim/results-rereview29.txt`. Apex 2.20 m single and 3.80 m double. All intended crossings match Re-review 28: 4 m single jumps, 8 m double jumps, the 12 m S3-B double jump with dash (double jump alone still fails, as intended), the 22 m S3-C wall run, and the S4 8 m gap.
+`(local)`, results in `(local)`. Apex 2.20 m single and 3.80 m double. All intended crossings match Re-review 28: 4 m single jumps, 8 m double jumps, the 12 m S3-B double jump with dash (double jump alone still fails, as intended), the 22 m S3-C wall run, and the S4 8 m gap.
 
 ### 8. P0 animation batches 2 and 3 — PASS, with one correction
 
@@ -2138,7 +2138,7 @@ Nothing in `Bosses/`, `Player/`, `Combat/`, `Enemies/` or `Flow/` changed in thi
 
 ### 5. Crown Spire simulation — PASS
 
-`docs/qa/sim/run_s3_crown_spire_rr30.py`; results in `docs/qa/sim/results-rereview30.txt`, with follow-up checks from `docs/qa/sim/rr30_followup.py` appended. Every intended crossing matches Re-review 29: 4 m single jumps, 8 m double jumps, the 12 m S3-B double jump plus dash, all four 22 m S3-C wall-run cases, and the S4 8 m gap. The S3-B double jump without a dash still fails, as intended. All three lifts remain continuous.
+`(local)`; results in `(local)`, with follow-up checks from `(local)` appended. Every intended crossing matches Re-review 29: 4 m single jumps, 8 m double jumps, the 12 m S3-B double jump plus dash, all four 22 m S3-C wall-run cases, and the S4 8 m gap. The S3-B double jump without a dash still fails, as intended. All three lifts remain continuous.
 
 ### 6. Disclosure and committed documentation — PASS
 
@@ -2151,7 +2151,7 @@ Nothing in `Bosses/`, `Player/`, `Combat/`, `Enemies/` or `Flow/` changed in thi
 - `Packages/manifest.json:40` requests `com.unity.test-framework` 1.9.0. `Packages/packages-lock.json:158-162` locks 1.9.0 and its dependency on `com.unity.ext.nunit`; `:36` resolves `com.unity.ext.nunit` 2.1.1. Packages did not change in this range.
 - As recorded in Re-review 25, Unity's predefined Editor assembly automatically references the precompiled NUnit plugin. An external C# build has to add that reference itself, which explains why the coordinator's harness excluded the tests. Their harness logs were not provided, so this cannot be confirmed from their actual error.
 - Unity's current manual documents a dedicated test assembly as the supported setup. Adding an Editor-only test `.asmdef` that references NUnit, Unity Test Runner and the game assembly would make this explicit, but the game would then also need an assembly definition. This is optional.
-- My Roslyn C# 9 build against NuGet UnityEngine.Modules 2021.3.33 with NUnit 3.14.0 and the existing shims: unmodified runtime and Editor builds report only the same old-API mismatches as Re-review 29 (20 and 21: `FindObjectsByType` and `EditorApplication.isPlaying`). No NUnit error occurred. The compatibility copies of both runtime and Editor build with **0 errors and 0 warnings**. The compiled Editor assembly contains both test classes. The tests themselves were not executed, and Unity Editor was not run. Logs: `docs/qa/rr30-compile/`.
+- My Roslyn C# 9 build against NuGet UnityEngine.Modules 2021.3.33 with NUnit 3.14.0 and the existing shims: unmodified runtime and Editor builds report only the same old-API mismatches as Re-review 29 (20 and 21: `FindObjectsByType` and `EditorApplication.isPlaying`). No NUnit error occurred. The compatibility copies of both runtime and Editor build with **0 errors and 0 warnings**. The compiled Editor assembly contains both test classes. The tests themselves were not executed, and Unity Editor was not run. Logs: `(local)`.
 
 ### 8. Asset integrity — PASS
 
@@ -2181,7 +2181,7 @@ No changes to bosses, player combat, enemies or flow. `Player/KatanaCombatContro
 
 - **No gaps:** each wall's inner face meets the end of the 20 m or 22 m lock span at the deck edge. The locks are 0.4 m thick, ±0.2 m around each end, and the side walls extend from 0.4 m before the entry to 0.4 m after the exit. All 12 joints touch along the full 0.4 m lock thickness and the full 6 m height.
 - **Height:** 6 m, which is 1.24 m above the 4.76 m double jump from the 1 m curb. The walls are created by `GreyboxPlay.Box` and are not put on layer 8 or tagged `WallRunnable`, so they cannot be wall-run.
-- **Corner simulation:** `docs/qa/sim/run_s4_rr31.py` reuses the edge search called by `rr30_followup.py`. On the old geometry it reproduces 15 escapes from valid starts on S4_S1 and 3 each on S4_S2 and S4_S3. With the new walls, all three decks have **0 escapes**. An additional 1,996 trials jumped from both sides at the entry corners, middle sides and exit corners, and from the incoming lane, before and after triggering. None reached the exit lane or the S4-O1 cache. The remaining skipped starts were positions outside the incoming lane next to a closed entry lock.
+- **Corner simulation:** `(local)` reuses the edge search called by `rr30_followup.py`. On the old geometry it reproduces 15 escapes from valid starts on S4_S1 and 3 each on S4_S2 and S4_S3. With the new walls, all three decks have **0 escapes**. An additional 1,996 trials jumped from both sides at the entry corners, middle sides and exit corners, and from the incoming lane, before and after triggering. None reached the exit lane or the S4-O1 cache. The remaining skipped starts were positions outside the incoming lane next to a closed entry lock.
 
 ### 3. Intended paths and initial state — PASS
 
@@ -2201,7 +2201,7 @@ No changes to bosses, player combat, enemies or flow. `Player/KatanaCombatContro
 
 ### 5. Compile and assets — PASS
 
-- Roslyn C# 9 offline build: the unmodified runtime and Editor builds report only the same 20 and 21 mismatches with the older Unity 2021 reference assemblies. Compatibility builds of runtime and Editor, including `CradleEntranceTests` and `DeathblowPromptTests`, have **0 errors and 0 warnings**. Logs: `docs/qa/rr31-compile/`.
+- Roslyn C# 9 offline build: the unmodified runtime and Editor builds report only the same 20 and 21 mismatches with the older Unity 2021 reference assemblies. Compatibility builds of runtime and Editor, including `CradleEntranceTests` and `DeathblowPromptTests`, have **0 errors and 0 warnings**. Logs: `(local)`.
 - No asset, package or disclosure changes. The asset audit from Re-review 30 still applies: 2,031 files, 421.52 MiB, valid LFS, no missing metas and no duplicate GUIDs.
 - Previous non-blocking notes remain, including the invisible Sector 4 barriers and the optional S3-D side access.
 
@@ -2218,3 +2218,122 @@ Re-review 31 cleared `4816ddd` as READY. **That verdict was wrong and is withdra
 - Why it was missed: rr27–rr31 traced the barrier, trigger and Retry logic, but never checked the final world-space spawn positions against the deck heights.
 - **New standing check, starting now:** for every squad in every sector, compute each slot's final world position and confirm it sits on its deck surface, within 0–1.5 m above it, and inside the deck bounds.
 - The cleared build goes back to `45006d2` until rr32.
+
+
+---
+
+## Re-review 32 (written Jan 1, 2027, 4:05 PM EST)
+
+Static review only. Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs.
+
+Scope: main `686cd99` (`91db99d..686cd99`) gates the friend alpha. claude-mode moved during the review from `e0fef87` to `f3eea4b`. Part B covers `686cd99..f3eea4b`, including the later animation, audio, idle and Glaive_Salute commits.
+
+### Verdicts
+
+- **main `686cd99`: NOT READY** as the friend alpha and recorded-run build. Stay on `45006d2`.
+- **claude-mode `f3eea4b` (and `e0fef87`): NOT READY.** It carries the same Sector 3 arena exit.
+
+### Blocker
+
+After the Sector 3 gear-tear, the route no longer loads the next scene. `Flow/Sector3Flow.cs:42` passes `""`. `Greybox/Sector3ArenaBootstrap.cs:41-55` loads the next scene only when the boss is dead and `player.x >= 36`.
+
+The arena floor halves end at x = 24 (`s3_arena_floor_half_48m` collision x 0..24, and the 180° copy covers the other half). `s3_exit_bridge_4x8` exists but no bootstrap places it. The post-boss printer is at (32, 0, 4) (`Sector3ArenaBootstrap.cs:72-73`), over the void, so it cannot be walked to.
+
+`sim/rr32_s3_exit.py` / `sim/results-rr32-s3-exit.txt`: running off the edge reaches x 29.35 before the fall plane (center y < -8). A double jump without a dash tops out at x 35.85 and misses. A jump plus air dash can reach x 36.01 before falling, so the exit is not strictly impossible, but it requires leaping off the arena into the void, and the printer the change was meant to expose is unreachable on foot. Both the Miyako route and the picked-Miyako route leave through this exit.
+
+### Claimed main fixes
+
+- **S4 spawn fix: PASS.** `Enemies/SquadTrigger.cs:250-293` no longer passes `origin.y` into `Slot()`. Default `y = 0.9`.
+- **Miyako Retry grounding: PASS.** `Bosses/MiyakoBossController.cs:97` sets `transform.position = _arenaCenter`, which is (0, -49.1, 182), 0.9 m above the -50 floor. The old `+0.9` is gone.
+- **S4-S1 bonus 0: PASS.** `Greybox/Sector4LanternWardBootstrap.cs:347` passes 0. `Enemies/SquadDirector.cs:151` now awards `ClearBonusXp` directly instead of treating 0 as 10. Other directors still set their own bonuses; the field default remains 10 (`SquadDirector.cs:19`, `SquadTrigger.cs:28`).
+- **Lanterns: PASS.** Posts at (±14, -50, 182) (`Sector4LanternWardBootstrap.cs:113-114`). Trigger radius 2 (`:201-202`). Cleanse requires a dash and horizontal distance ≤ 2, then an 8 s cooldown (`:446-456`). `_readyAt` is per lantern (`:401`).
+- **8-rival kidnapping: PASS.** `Flow/FlowScene.cs:287` says "The other eight surround". `PairingLoungeBootstrap.cs:21,286-288` uses 8 rivals. There are 9 girl assets.
+- **Heal-cap reset: PASS on death Retry.** `Player/KatanaCombatController.cs:1214-1218` clears the lantern heal state. `ThirdPersonPlayerController.cs:605` calls `ResetForRetry` before the boss-specific returns, so Heptarch Retry is included. Fall `Respawn` (`:576-588`) does not call it. Non-blocking.
+- **Heal threshold: PASS.** The cursed && HP < 85% branch is removed from Miyako `ChooseMove`. Heal lines stay 0.60, or 0.40 in phase 3.
+- **S4 cache XP: PASS with a note.** `s4_cache_o1` at (13, -47, 46) gets `ScrapPickup` `s4_o1`, amount 30 (`Sector4LanternWardBootstrap.cs:66-75`). The root has no collider in the FBX (COL is a separate mesh), so the added root collider is a trigger and the child COL mesh stays solid. Not confirmed in the Editor.
+- **S3 gear-tear through the printer: FAIL.** See the blocker. Staying in the arena is intentional, but the exit and printer are past the floor edge.
+
+### AddXp
+
+`Flow/RunState.cs:364-373`: XP is added even at level 10, then the function returns if `Level >= 10`. The loop is `while (Level < 10 && Xp >= LevelXp[Level + 1])`. `LevelXp` has indices 0..10, so `Level + 1` stays in range. Level cannot exceed 10. Stats use `Level` (`PlayerVitals.cs:37`), not the XP counter, so stats do not grow past the cap. The counter itself now keeps rising past 840 instead of freezing. That matches the GDD note that further scrap still triggers intake but grants no additional level.
+
+`sim/rr32_xp.py`, `sim/results-rr32-xp.txt`:
+
+| Route | XP | Level |
+|---|---:|---:|
+| Miyako picked, no optional caches | 842 | 10 |
+| Miyako picked, optional caches | 937 | 10 |
+| With S4, no optional caches | 1,129 | 10 |
+| With S4, all optional caches including S4-O1 | 1,254 | 10 |
+| Old S4-S1 fallback (+10) | 1,139 | 10 |
+
+With S4, level 9 arrives at S4 squad 2 (828) and level 10 at S4 squad 3 (894). Without S4, level 9 arrives at final squad 1 (781) and level 10 at final squad 2 (842). These match the GDD.
+
+### Standing check 2 — spawn heights
+
+`sim/spawn_height_check_rr32.py`. Results: `sim/results-spawn-height-rr32-main.txt` and `sim/results-spawn-height-rr32-claude.txt` (same slots).
+
+81 placed slots: S1 10, S2 13, S3 18, S4 18, Final 12, greybox 10. None spawn tens of meters off. All are inside the deck bounds used by the check.
+
+- Default slots: center 0.90 m above the floor, feet 0.10 m into the floor. Counted as pass under a -0.15 m tolerance. Minor embed.
+- S1 S2 gunner with y = 1: feet on the floor.
+- S4: origin is already 0.9 m above the deck, and `Slot()` adds 0.9, so the center is 1.80 m above the deck and the feet are 0.80 m above the deck. Feet are within 0–1.5 m. The robots stay on the deck and can be fought. Minor float, not the old 47 m drop.
+- `BuildS3MvpS4` is defined and not placed.
+
+Pre-existing obstacle overlaps, not introduced by `686cd99` (`sim/rr32_s3_obstacles.py`): `S3_S3_Striker_D` is inside a barricade; `S3_S1_Striker_A` and `S3_S3_Striker_A` stand on 1 m combat pads. Robots hold spawn height. Noted, not treated as a new blocker.
+
+### Standing check 1 — bosses
+
+Conductor, Duelist, Heptarch, Iris, Kaede, Miyako and Rhea still register with `CombatRegistry` and subscribe to `ParryResolver.OnParryResolved`. Each `CanReceiveDeathblow` still requires broken and alive. Deathblow selection still reads `CombatRegistry.DeathblowTargets`. PASS.
+
+### Other main checks
+
+- Retry and Restart Checkpoint: scene reload and squad reset logic are unchanged except Miyako's Retry position and the lantern heal reset. S3 checkpoints remain S3_Start, C1, C2, C3, S3_CP1, S3_GATE and S3_ARENA. S4 checkpoints remain S4_CP0, S4_C1, S4_C2, S4_CP1, S4_CP2 and S4_CP3. Restart Checkpoint still reloads the scene (`PauseMenu.cs:236-243`).
+- S3 seals, lifts and fall planes are unchanged in this range. Fall planes remain -28 default, C1 -38, C2 -54, C3/S3_CP1/S3_GATE -60 (`Sector3ApproachBootstrap.cs:97-108`).
+- S4 walls and locks are unchanged except the cache collider note.
+- Compile: compatibility runtime and Editor builds, including `CradleEntranceTests` and `DeathblowPromptTests`, succeeded with 0 errors and 0 warnings for main and for claude-mode `e0fef87`. The unmodified builds still fail only on older Unity 2021 reference APIs, plus the hero validator's `AnimationMode` / `LoadAssetAtPath` shims. Logs: `(local)` and `rr32-compile-claude/`. No scripts changed after `e0fef87`.
+- Assets `91db99d..686cd99`: 10 script blobs match, no duplicate GUIDs. `sim/results-rr32-assets-main.txt`.
+
+### Part B — claude-mode through `f3eea4b`
+
+- **6466d10 merge:** parents `6c0b4da` and `686cd99`. No conflict markers. Main gameplay fixes are present. Katana Retry sheathe survived: `KatanaVisibility`, `SheatheKatanaVisibility`, and the `ResetForRetry` call. Combat take names remain `takeName: Scene`.
+- **8b71530:** docs only.
+- **f9740bd:** three arsenal PNGs, LFS hashes match, real PNGs. Disclosure dated 2027-01-01, placeholders.
+- **78bf852:** Striker teal blade cube, collider disabled. Red telegraph uses #E0402F.
+- **71d5aaa arsenal step 2:** rifle beam is added only when `RifleEnabled()` sees Sector 2, Sector 3, Sector 3 arena, Sector 4 or Final (`EnemyContentFactory.cs`). Beam startup is 72 frames, lock 30 frames, red and unparryable. Lateral hit width 0.6 m, so a sideways dash can leave the lane. Sight is a `LineRenderer`. One raycast per sight/hit update. `FindObjectsByType<SquadDirector>` runs when ranged/red activity is queried, which allocates. Ranged and red tokens are scene-wide; the normal cap stays `min(2, maxAttackers)` per director. Red ownership follows the current move, so it lasts through beam recovery. Sector 1 does not get the beam, but the Gunner attack gate changed from 3–20 m to 2–20 m (`SquadRobot.cs:331`), and the new ranged-token limit also applies to Sector 1 shots. Not a soft-lock. Step 2 does not implement the later arsenal steps.
+- **e0fef87:** adds `docs/design/robot-arsenal-spec.md`.
+- Later commits e6eb0c0, 8438472, 6788313, 556f613 and d78093a add Miyako art, audio set 23, material passes and style boards. No `*.cs` changes after `e0fef87`. Sampled S3 collision bounds are unchanged. S1 pad collision bounds are unchanged; only LOD vertex counts changed.
+
+### 71fb5d9 — 44 animation FBXs
+
+Compared with `d78093a`. All 44 LFS pointers resolve and match the stored objects. No `.meta` or `.events.json` changed. Where the meta has `takeName`, it is `Scene`. Clip frame ranges, fps (30) and bone names/parents are unchanged. No event time is past the clip end. The action name is `Armature|Scene`.
+
+None of the 44 clip GUIDs is referenced by an Animator controller, prefab, scene or asset. The live protagonist controller uses the idle FBX `c44c80a3d1a54422b4c5f796547c9e85`. Results: `sim/results-rr32-anim-lfs.txt`, `sim/results-rr32-anim-audit.txt`, `sim/results-rr32-anim-refs.txt`.
+
+### 5ef3702 — arsenal SFX
+
+34 WAVs. LFS hashes match. Metas exist and GUIDs are unique. Import: `loadType: 0` (decompress on load), `compressionFormat: 1` (Vorbis), mono, 48 kHz, 0.07–2.00 s. Sane for short SFX. No asset or script references the GUIDs or clip names. Source size 2.93 MiB. Disclosure dated 2027-01-01 says 34 procedural sounds, no third-party samples or voices. `sim/results-rr32-arsenal-sfx.txt`.
+
+### 6ffb49a — live idle
+
+`protagonist_rigged_idle_hairslot.fbx` GUID `c44c80a3d1a54422b4c5f796547c9e85` and the meta are unchanged. `takeName: Scene`, first frame 1, last frame 423, `loopTime: 1`, meta `events: []`. Parsed action `Armature|Scene` runs from frame 1 to 423 at 24 fps, same as the previous file. The new file has 69 bones, identical in name and parent to `protagonist_rigged_hairslot.fbx`. The previous idle had 67; the two added bones are `Katana_Hand` under `Right_Hand` and `Katana_Hip` under `Hips`.
+
+`Katana_Hand` and `Katana_Hip` scale stays 1 on all 423 frames. Drawn-blade visibility is still `KatanaVisibility`, which enables or disables the `Katana_Drawn` and `Katana_Hilt` renderers.
+
+Foot drift, FK from the imported bones: new idle Left_Foot drift 0.00001 m, Right_Foot 0.00021 m, toe ends under 0.01 m. Previous idle drifted 0.047–0.076 m from frame 1. `sim/results-rr32-idle-audit.txt`, `sim/results-rr32-idle-feet.txt`.
+
+Editor or Play Mode still needs to confirm the Humanoid avatar import, idle looping, sheath visibility, and visible foot slide. A headless Actions build can only show import warnings.
+
+### f3eea4b — Glaive_Salute
+
+Eight Lian and Iris model FBXs. GUIDs unchanged. The only meta change is `extraExposedTransformPaths`, set to `Armature/Hips/Spine/Chest/UpperChest/Right_Shoulder/Right_UpperArm/Right_LowerArm/Right_Hand/Glaive_Salute`. That string matches the parsed bone path in all eight files. Each file adds only `Glaive_Salute` under `Right_Hand` (67 → 68 bones).
+
+`girl_shared_intro_salute` and `lian_intro_salute` contain `Glaive_Salute` location, rotation and scale curves. Both metas are Humanoid (`animationType: 3`) with `clipAnimations: []` and no transform mask. Humanoid import drops non-human bone curves unless a mask includes them, so the salute will not animate `Glaive_Salute` as currently imported. The TODO doc says the same.
+
+Lian's embedded `Glaive` mesh is weighted only to `Hips`, so it will not follow the hand.
+
+Not live: `LianVisual.UseModel` and `IrisVisual.UseModel` default false and are never assigned true. `Resources.Load` asks for `Lian/Lian_Outfit` and `Iris/Iris_Outfit`, and those prefabs are not in Resources.
+
+Editor check still needed if the models are enabled: avatar import, exposed path, and whether a mask later keeps the salute curves. `sim/results-rr32-glaive.txt`.
+
+Asset audit `686cd99..f3eea4b`: `sim/results-rr32-assets-claude-head.txt`, failures 0.

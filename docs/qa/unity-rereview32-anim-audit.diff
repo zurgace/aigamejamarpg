@@ -1,0 +1,639 @@
+diff --git a/AI_DISCLOSURE.md b/AI_DISCLOSURE.md
+index b96372a..90638fd 100644
+--- a/AI_DISCLOSURE.md
++++ b/AI_DISCLOSURE.md
+@@ -4034,3 +4034,5 @@ The exact text of the pass 1 prompts and of the cyberpunk pass 2 and pass 3 prom
+ 
+ ## Post-processing
+ The finals were only converted from the generator's JPG to PNG. No recolouring or painting was done. Labels on the grid and crop sheets were drawn with Pillow.
++
++Body-mechanics audit pass on 44 clips by the Jam 3D Character Modeler (Blender scripting: hinge IK, joint clamps, foot locks, local smoothing). Key poses, timing and events preserved.
+diff --git a/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_break_enter.fbx b/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_break_enter.fbx
+index 3b69273..266dbe7 100644
+--- a/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_break_enter.fbx
++++ b/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_break_enter.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:775eaa0a0fd4920da6a4eca060ba28072fffa60e8350f9b567755f5257a09dcf
+-size 1522348
++oid sha256:949388a7ef57261c12c249068eb5356b5fec0256e6bbc002f6da398aacf73096
++size 1524796
+diff --git a/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_break_recover.fbx b/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_break_recover.fbx
+index 1962f5f..730a3a2 100644
+--- a/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_break_recover.fbx
++++ b/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_break_recover.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:0916bb5e81c4ff74446849819ba533a585487ac76088448ec53c7c1ea2f12b55
+-size 1581100
++oid sha256:e443244d592d565234e9681baf9b5ffa45cc2329a6c5a863bba39feff57c5938
++size 1583548
+diff --git a/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_defeat_kneel.fbx b/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_defeat_kneel.fbx
+index 62a5860..af1959a 100644
+--- a/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_defeat_kneel.fbx
++++ b/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_defeat_kneel.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:2fabaefd628ce346af6c67ba1e8f8ee45ba6b874427b0a9beda82b285bd635cb
+-size 1658780
++oid sha256:872c6d75b57451ac78ae4b5066cafcdcaf39b956899f7c4a341ba95ce58135f0
++size 1662060
+diff --git a/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_intro_salute.fbx b/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_intro_salute.fbx
+index 464b323..3c21a30 100644
+--- a/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_intro_salute.fbx
++++ b/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_intro_salute.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:de1a53666d106f00b120ac93eb04c9cf7b46d0727ec6903b184f392b71457444
+-size 1869292
++oid sha256:c983613dba9048f21a8c4f6530c204477ed8cf66d0c7319eed19ac52b0a5f93f
++size 1872924
+diff --git a/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_parry_recoil.fbx b/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_parry_recoil.fbx
+index 2ac011c..aa30c34 100644
+--- a/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_parry_recoil.fbx
++++ b/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_parry_recoil.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:510cd9119c3a5e61a1b06546f3ebee3add3237de11a6a938f2183e4819d0d565
+-size 1559068
++oid sha256:ed8cdf2a1dcf25a11ddd63cfa3c19896225c0979f824074b253b341c68dd2683
++size 1561516
+diff --git a/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_phase_transition.fbx b/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_phase_transition.fbx
+index 86e58fd..1933232 100644
+--- a/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_phase_transition.fbx
++++ b/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_phase_transition.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:c30fe5119f6a3273db07a869d2e50e988fb5c90e4e7a1f60f6e29d6351e87cb0
+-size 1737324
++oid sha256:f13243f846a69cba64893e6c12024964092e5c17e80b9b45bf21fcdc3dd44e3a
++size 1741084
+diff --git a/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_run.fbx b/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_run.fbx
+index 36f42c0..019308d 100644
+--- a/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_run.fbx
++++ b/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_run.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:784716938e3c3c3d3b1467bbd5cb3501ca74baf604fdde2c599ad22e9a2d6843
+-size 1586076
++oid sha256:ed4729fe76c8774f606b6a1e81e4b47b115cbb20c070cd4c36c52e3d9a9660b1
++size 1589164
+diff --git a/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_stagger.fbx b/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_stagger.fbx
+index db6fab4..1ef66a4 100644
+--- a/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_stagger.fbx
++++ b/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_stagger.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:e888e5a57ea2b20c8ce930cd1993e70d7ee835ec1ed20a0617cb9e2c3eb24af9
+-size 1703532
++oid sha256:6876598dcd3db2bd16996ae5964e66ff667ed66c2138b3cfe702db5301331b1f
++size 1707132
+diff --git a/Assets/_Game/Characters/Lian/Animations/lian_charge_loop.fbx b/Assets/_Game/Characters/Lian/Animations/lian_charge_loop.fbx
+index 31d5f10..d178fee 100644
+--- a/Assets/_Game/Characters/Lian/Animations/lian_charge_loop.fbx
++++ b/Assets/_Game/Characters/Lian/Animations/lian_charge_loop.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:cae3aa3120759e5c6541e76d5cd870c3752a35b75fe0a824616c541248129b6e
+-size 1537036
++oid sha256:350568143836517e00d22cff0d2d7f4435051efcf6b09773623f06ec6f30c385
++size 1539308
+diff --git a/Assets/_Game/Characters/Lian/Animations/lian_charge_recover.fbx b/Assets/_Game/Characters/Lian/Animations/lian_charge_recover.fbx
+index bdddf87..fff2633 100644
+--- a/Assets/_Game/Characters/Lian/Animations/lian_charge_recover.fbx
++++ b/Assets/_Game/Characters/Lian/Animations/lian_charge_recover.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:ef1353cbec78f2821aad1b42a672ca5a1143fa3adf3e29fbc9b348359c0b41fb
+-size 1644140
++oid sha256:cb31632a6cbc2488ce09f39b4951630764dfa2c1a60b7112a03c5074c69db648
++size 1646412
+diff --git a/Assets/_Game/Characters/Lian/Animations/lian_charge_start.fbx b/Assets/_Game/Characters/Lian/Animations/lian_charge_start.fbx
+index 79765f7..1995dec 100644
+--- a/Assets/_Game/Characters/Lian/Animations/lian_charge_start.fbx
++++ b/Assets/_Game/Characters/Lian/Animations/lian_charge_start.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:0904b6d80d48a4ae73cb3c7ec54016a7abbeae92fa8e40baee137ce310c9ed15
+-size 1624556
++oid sha256:d9835429c48eb0017b3004f4b4a1cb03908d804dc8bc54ee22d145c71369e0a7
++size 1626828
+diff --git a/Assets/_Game/Characters/Lian/Animations/lian_glaive_combo_1.fbx b/Assets/_Game/Characters/Lian/Animations/lian_glaive_combo_1.fbx
+index 0691f01..8e21062 100644
+--- a/Assets/_Game/Characters/Lian/Animations/lian_glaive_combo_1.fbx
++++ b/Assets/_Game/Characters/Lian/Animations/lian_glaive_combo_1.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:fcf5d287a9e52a0d320d05d01af42145476d95ee594f265de1f4172cc58aa43a
+-size 1605580
++oid sha256:e29734e6a5632ba4c3c856588f17bab08a9ac188e37654e3f46ad312f91cc519
++size 1607852
+diff --git a/Assets/_Game/Characters/Lian/Animations/lian_glaive_combo_2.fbx b/Assets/_Game/Characters/Lian/Animations/lian_glaive_combo_2.fbx
+index cc36b5c..aee81b6 100644
+--- a/Assets/_Game/Characters/Lian/Animations/lian_glaive_combo_2.fbx
++++ b/Assets/_Game/Characters/Lian/Animations/lian_glaive_combo_2.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:808f2c6ce4f68cfaebb02ebec6e938a6fb88cfc05d2785903e4dfbd3dbe95725
+-size 1581100
++oid sha256:aa6973c91a3f22e58fe92283447e4619f768e24dba4b68f95455d984bd4243b9
++size 1583372
+diff --git a/Assets/_Game/Characters/Lian/Animations/lian_glaive_combo_3.fbx b/Assets/_Game/Characters/Lian/Animations/lian_glaive_combo_3.fbx
+index 72d8a2c..4faee84 100644
+--- a/Assets/_Game/Characters/Lian/Animations/lian_glaive_combo_3.fbx
++++ b/Assets/_Game/Characters/Lian/Animations/lian_glaive_combo_3.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:f64e817f1c085ac209e3d3e3639d012e9a9e2d140ba53965475ce792fc30d984
+-size 1733084
++oid sha256:5b1bdbe15a20ac121c2f4443da6014eb985f9f07327c0d207073d1968ce7fe4c
++size 1736284
+diff --git a/Assets/_Game/Characters/Lian/Animations/lian_glaive_low_sweep.fbx b/Assets/_Game/Characters/Lian/Animations/lian_glaive_low_sweep.fbx
+index 177e462..2214273 100644
+--- a/Assets/_Game/Characters/Lian/Animations/lian_glaive_low_sweep.fbx
++++ b/Assets/_Game/Characters/Lian/Animations/lian_glaive_low_sweep.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:91159428d1686fccee28ee7ee018aa38360f7df1dba3318315543ffa7773188d
+-size 1724796
++oid sha256:bd72a2cd81711a32279c5b2363508f467d546932141e3f5774c01dca1869568a
++size 1728780
+diff --git a/Assets/_Game/Characters/Lian/Animations/lian_intro_salute.fbx b/Assets/_Game/Characters/Lian/Animations/lian_intro_salute.fbx
+index 174c837..d5c3f0e 100644
+--- a/Assets/_Game/Characters/Lian/Animations/lian_intro_salute.fbx
++++ b/Assets/_Game/Characters/Lian/Animations/lian_intro_salute.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:d16c5ae45901cd6ed50a86f0bc50afe9574b5fc955f734bc77a8a0afd6623d44
+-size 1869292
++oid sha256:5751099155e6024539e6595bbc26c33f76b2cf4e65bc23810145f0278c052430
++size 1872748
+diff --git a/Assets/_Game/Characters/Lian/Animations/lian_leap_air.fbx b/Assets/_Game/Characters/Lian/Animations/lian_leap_air.fbx
+index dd10422..f338e23 100644
+--- a/Assets/_Game/Characters/Lian/Animations/lian_leap_air.fbx
++++ b/Assets/_Game/Characters/Lian/Animations/lian_leap_air.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:03cf909b53839a6857dfce2560e5549478f959f84cfa3c49653da265b6600cb8
+-size 1579948
++oid sha256:91970517c2eaeac9fffd27bbf14bc387a11ee2ac59762689cbe43b9a48737fca
++size 1582860
+diff --git a/Assets/_Game/Characters/Lian/Animations/lian_leap_land.fbx b/Assets/_Game/Characters/Lian/Animations/lian_leap_land.fbx
+index 6386707..bf53a24 100644
+--- a/Assets/_Game/Characters/Lian/Animations/lian_leap_land.fbx
++++ b/Assets/_Game/Characters/Lian/Animations/lian_leap_land.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:b0e88ab7955c3c582b993ddb03f25d41b9c5040c88f22f63fccba73df224cc59
+-size 1660380
++oid sha256:d6842d3c1631155ad17a63d23b0b17405f494034ff4fa2080f6e5cc95adf636e
++size 1663708
+diff --git a/Assets/_Game/Characters/Lian/Animations/lian_leap_rise.fbx b/Assets/_Game/Characters/Lian/Animations/lian_leap_rise.fbx
+index 37c2582..b622059 100644
+--- a/Assets/_Game/Characters/Lian/Animations/lian_leap_rise.fbx
++++ b/Assets/_Game/Characters/Lian/Animations/lian_leap_rise.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:09b6fade2704fcabf93e74a7349f6ec91c35d8655c308ec74a7f7dd1d2e2323b
+-size 1557916
++oid sha256:91897ca1a8cbaa23ccf14ffad0add31ea795f54a79828077912154d1ef1dc527
++size 1560828
+diff --git a/Assets/_Game/Characters/Lian/Animations/lian_phase_flourish.fbx b/Assets/_Game/Characters/Lian/Animations/lian_phase_flourish.fbx
+index db1b2db..2923a1a 100644
+--- a/Assets/_Game/Characters/Lian/Animations/lian_phase_flourish.fbx
++++ b/Assets/_Game/Characters/Lian/Animations/lian_phase_flourish.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:1107ab38f1086b09ea12097e8e8fa547035b654aa6167c0fac6a38fb0cf71bae
+-size 1738732
++oid sha256:1966288205adbb3d5ea3fa1c3323c497a49db347ee338954b842bbb6ade4f2eb
++size 1741980
+diff --git a/Assets/_Game/Characters/Lian/Animations/lian_thrust_final.fbx b/Assets/_Game/Characters/Lian/Animations/lian_thrust_final.fbx
+index 210e9ca..abc0e27 100644
+--- a/Assets/_Game/Characters/Lian/Animations/lian_thrust_final.fbx
++++ b/Assets/_Game/Characters/Lian/Animations/lian_thrust_final.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:741a284f249ebedb5ecd5be522d01e4175efb3d8561a86c07229ab3195afebdd
+-size 1748700
++oid sha256:f0a2df197516932023feff7c14238413f8c402c627a9744f872d9c1832170133
++size 1752300
+diff --git a/Assets/_Game/Characters/Lian/Animations/lian_thrust_repeat.fbx b/Assets/_Game/Characters/Lian/Animations/lian_thrust_repeat.fbx
+index 611885b..32162cc 100644
+--- a/Assets/_Game/Characters/Lian/Animations/lian_thrust_repeat.fbx
++++ b/Assets/_Game/Characters/Lian/Animations/lian_thrust_repeat.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:b75301a0c98e99196a4e9628bdaa07e4b1f4db0d503b38d6fbb5bf374fb33107
+-size 1559068
++oid sha256:39a79799042896af1faac72f22dfc82a7d2bda07b6036ee58ed07ab4e85d84ff
++size 1561340
+diff --git a/Assets/_Game/Characters/Lian/Animations/lian_thrust_start.fbx b/Assets/_Game/Characters/Lian/Animations/lian_thrust_start.fbx
+index 50f27e1..3ea2007 100644
+--- a/Assets/_Game/Characters/Lian/Animations/lian_thrust_start.fbx
++++ b/Assets/_Game/Characters/Lian/Animations/lian_thrust_start.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:d320b98c381fc5fe30e273fdfdd1a54ebc8b8c137bfcaa5c36a8105ca4ebfb57
+-size 1605580
++oid sha256:27ccd74daafffdfa14a70c547abe1e3f6b41c336cbc0b8a982352a76c748f75e
++size 1607852
+diff --git a/Assets/_Game/Characters/Protagonist/Animations/Hero_CliffDive.fbx b/Assets/_Game/Characters/Protagonist/Animations/Hero_CliffDive.fbx
+index c9dd3b7..34ff916 100644
+--- a/Assets/_Game/Characters/Protagonist/Animations/Hero_CliffDive.fbx
++++ b/Assets/_Game/Characters/Protagonist/Animations/Hero_CliffDive.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:01a702e13ea48c6b2970c714433145ae6cbb676809dc0e09ec7258303b166108
+-size 1271996
++oid sha256:14c93dd9588923ce40213dcd3ef19d83990af19973188999145398e90b44bfd4
++size 1273708
+diff --git a/Assets/_Game/Characters/Protagonist/Animations/Hero_SelfCatch.fbx b/Assets/_Game/Characters/Protagonist/Animations/Hero_SelfCatch.fbx
+index 1908396..77a17a0 100644
+--- a/Assets/_Game/Characters/Protagonist/Animations/Hero_SelfCatch.fbx
++++ b/Assets/_Game/Characters/Protagonist/Animations/Hero_SelfCatch.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:588efbc7f965046a8f0f7dfcf2eb2713d269ea5865003551dcda94ff6290b482
+-size 1375420
++oid sha256:6b2fadf5b53a590a40f3fa79df61a1c5ba8feef4b959d12526e4aa8966a2a28d
++size 1377132
+diff --git a/Assets/_Game/Characters/Protagonist/Animations/Hero_WallJump.fbx b/Assets/_Game/Characters/Protagonist/Animations/Hero_WallJump.fbx
+index 8401edd..a1cef56 100644
+--- a/Assets/_Game/Characters/Protagonist/Animations/Hero_WallJump.fbx
++++ b/Assets/_Game/Characters/Protagonist/Animations/Hero_WallJump.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:e2737493f937d8fbb59c763e072d87ec5c47fe47e390f772bfdb672c042e42f5
+-size 1337468
++oid sha256:877240522c107ba8ffea8dc6d6764299f0aadcc78b4bd322ffbb06394883eeba
++size 1339196
+diff --git a/Assets/_Game/Characters/Protagonist/Animations/Hero_WallRun.fbx b/Assets/_Game/Characters/Protagonist/Animations/Hero_WallRun.fbx
+index 4865190..d82f738 100644
+--- a/Assets/_Game/Characters/Protagonist/Animations/Hero_WallRun.fbx
++++ b/Assets/_Game/Characters/Protagonist/Animations/Hero_WallRun.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:5717292c59c9788ab54b54f0950df9b15394e12ed5c447622baf0213d900c292
+-size 1312380
++oid sha256:1a88ddb28fecf50faaef406fb9f34ca0bc81b281f90a7cb95dbd2961dce0c85d
++size 1314108
+diff --git a/Assets/_Game/Characters/Protagonist/Animations/hero_dash_b.fbx b/Assets/_Game/Characters/Protagonist/Animations/hero_dash_b.fbx
+index 5d47b3d..4e5536f 100644
+--- a/Assets/_Game/Characters/Protagonist/Animations/hero_dash_b.fbx
++++ b/Assets/_Game/Characters/Protagonist/Animations/hero_dash_b.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:4b94cfc94bb50b505461f77b6642ee5f189855b5d91497e70e77832265ae7b98
+-size 1242556
++oid sha256:5b4d3c7a6df6b7e911ac2caaa00c7ff478d9a6206879197a443a3df79857e4ac
++size 1244300
+diff --git a/Assets/_Game/Characters/Protagonist/Animations/hero_dash_f.fbx b/Assets/_Game/Characters/Protagonist/Animations/hero_dash_f.fbx
+index 28a5003..beaee62 100644
+--- a/Assets/_Game/Characters/Protagonist/Animations/hero_dash_f.fbx
++++ b/Assets/_Game/Characters/Protagonist/Animations/hero_dash_f.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:347f8a20d8e5e0f8a638ca32ad1b5ea50aac1cbb495a36beded19aa2a323c251
+-size 1242556
++oid sha256:9e0b2d7e47125bc0fdac05a736e21ad4ae4ee7ea111d53d7ca545a5f4dea0ba5
++size 1244300
+diff --git a/Assets/_Game/Characters/Protagonist/Animations/hero_dash_l.fbx b/Assets/_Game/Characters/Protagonist/Animations/hero_dash_l.fbx
+index 49c9cb2..fbcb458 100644
+--- a/Assets/_Game/Characters/Protagonist/Animations/hero_dash_l.fbx
++++ b/Assets/_Game/Characters/Protagonist/Animations/hero_dash_l.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:7a925984b13f36378546f467b903054daf6b345dc42cbac719503f2470ad306f
+-size 1242556
++oid sha256:23ce267d2f32e6f0ae79b98d41e96a4598051f1415718fab4e9cef8502346695
++size 1244300
+diff --git a/Assets/_Game/Characters/Protagonist/Animations/hero_dash_r.fbx b/Assets/_Game/Characters/Protagonist/Animations/hero_dash_r.fbx
+index c7cb545..9988f15 100644
+--- a/Assets/_Game/Characters/Protagonist/Animations/hero_dash_r.fbx
++++ b/Assets/_Game/Characters/Protagonist/Animations/hero_dash_r.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:7753321ed64b946e39f7361a72bcb45b0b02d4f7d631d229d8544b0fd07f766f
+-size 1242556
++oid sha256:61fadb1c8e41f46a564e480e20fec55433a6e0d3a528fbdcf1ad05eb1a1d223c
++size 1244300
+diff --git a/Assets/_Game/Characters/Protagonist/Animations/hero_deathblow.fbx b/Assets/_Game/Characters/Protagonist/Animations/hero_deathblow.fbx
+index c3d145c..832e3a1 100644
+--- a/Assets/_Game/Characters/Protagonist/Animations/hero_deathblow.fbx
++++ b/Assets/_Game/Characters/Protagonist/Animations/hero_deathblow.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:d4771afc534f99de5142003e224c5c3f9ddd6854db443fc60c4639ef9c2f450a
+-size 1527964
++oid sha256:f3d7a1743b3ec4b098c39b086120bac27759751188aa0e2138a394adb8e3d4e7
++size 1529884
+diff --git a/Assets/_Game/Characters/Protagonist/Animations/hero_fall.fbx b/Assets/_Game/Characters/Protagonist/Animations/hero_fall.fbx
+index a5f93b8..48ee4ec 100644
+--- a/Assets/_Game/Characters/Protagonist/Animations/hero_fall.fbx
++++ b/Assets/_Game/Characters/Protagonist/Animations/hero_fall.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:8594f67f3363b94d7ee466af48f4f22c96a159192bc527b0997226dce0bc0cf1
+-size 1375356
++oid sha256:67c520208b06e27a6bc8448b9dca2dcb26fa3b26bc0f83329b2a04be18f78da5
++size 1377100
+diff --git a/Assets/_Game/Characters/Protagonist/Animations/hero_heavy_rising.fbx b/Assets/_Game/Characters/Protagonist/Animations/hero_heavy_rising.fbx
+index 9378970..9e98d3b 100644
+--- a/Assets/_Game/Characters/Protagonist/Animations/hero_heavy_rising.fbx
++++ b/Assets/_Game/Characters/Protagonist/Animations/hero_heavy_rising.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:cf5273ad8404e9ac874829aa8a1379cc4990e93ebeab4d35307c7e38a23881fc
+-size 1527964
++oid sha256:82cd6cf72899b7065981d17f1eaa366f531198251b49a2cccd52de45eac4e8c6
++size 1529884
+diff --git a/Assets/_Game/Characters/Protagonist/Animations/hero_idle_combat.fbx b/Assets/_Game/Characters/Protagonist/Animations/hero_idle_combat.fbx
+index 6734abc..6f9e0ec 100644
+--- a/Assets/_Game/Characters/Protagonist/Animations/hero_idle_combat.fbx
++++ b/Assets/_Game/Characters/Protagonist/Animations/hero_idle_combat.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:c09311cf2d900eb29dedf37a9a6a6023d7597397551c6ba29ade46a32e92f237
+-size 1597916
++oid sha256:9e2de3546fa3d4aaa0f386b22cc48d7c4201e67a310efe6efe2553847c51bd8d
++size 1602892
+diff --git a/Assets/_Game/Characters/Protagonist/Animations/hero_jump.fbx b/Assets/_Game/Characters/Protagonist/Animations/hero_jump.fbx
+index 831577d..264e7c6 100644
+--- a/Assets/_Game/Characters/Protagonist/Animations/hero_jump.fbx
++++ b/Assets/_Game/Characters/Protagonist/Animations/hero_jump.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:8a3f2983be39d665aa495b3f2e06d3021ba5565e2d514910f13121bc844280b2
+-size 1264588
++oid sha256:e1d09044abeb4578b85af422feb988e2a0d7155b6b66e8e1db779012aa38d1ea
++size 1266332
+diff --git a/Assets/_Game/Characters/Protagonist/Animations/hero_land.fbx b/Assets/_Game/Characters/Protagonist/Animations/hero_land.fbx
+index ba42619..4a97439 100644
+--- a/Assets/_Game/Characters/Protagonist/Animations/hero_land.fbx
++++ b/Assets/_Game/Characters/Protagonist/Animations/hero_land.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:c629f1874960a933ad4173125091abd0fa8826086f1e64dbb5c54efb94e82596
+-size 1227868
++oid sha256:e555fae4ae335f8001954c70ca7a2b9a13354057fb076204311e6bfd982ab456
++size 1229612
+diff --git a/Assets/_Game/Characters/Protagonist/Animations/hero_light_1.fbx b/Assets/_Game/Characters/Protagonist/Animations/hero_light_1.fbx
+index 05e926b..4fac724 100644
+--- a/Assets/_Game/Characters/Protagonist/Animations/hero_light_1.fbx
++++ b/Assets/_Game/Characters/Protagonist/Animations/hero_light_1.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:243e41bb811b791d2db6c3bb660ddc70a7175ab40a6d811143db70926a6129fb
+-size 1440396
++oid sha256:a3a16b2da3be443f6a0a504df9864bb296bc3922dc12aca23026883bbb484c4b
++size 1442316
+diff --git a/Assets/_Game/Characters/Protagonist/Animations/hero_light_2.fbx b/Assets/_Game/Characters/Protagonist/Animations/hero_light_2.fbx
+index ea9568c..1b44d93 100644
+--- a/Assets/_Game/Characters/Protagonist/Animations/hero_light_2.fbx
++++ b/Assets/_Game/Characters/Protagonist/Animations/hero_light_2.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:a11ffe2d3cdd954dd7159ad1ae3af5f8e8553f978c56bd008f4dcd7cf2286850
+-size 1432828
++oid sha256:c9a3d98bad7fba30a36c2ff73ab19933fc8f20bcee6ecb487cf241262be4649e
++size 1434764
+diff --git a/Assets/_Game/Characters/Protagonist/Animations/hero_light_3.fbx b/Assets/_Game/Characters/Protagonist/Animations/hero_light_3.fbx
+index 5371c59..cbe04fc 100644
+--- a/Assets/_Game/Characters/Protagonist/Animations/hero_light_3.fbx
++++ b/Assets/_Game/Characters/Protagonist/Animations/hero_light_3.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:2b3b1fdf9bb50f2fd63b17d349c25115b1cb32cbf644cfe8f5ffd17653c89c69
+-size 1456764
++oid sha256:9ae32516918117e0f82f121ce84b04916bebe776fd7cab3ad30685d0630eb9bd
++size 1458700
+diff --git a/Assets/_Game/Characters/Protagonist/Animations/hero_parry.fbx b/Assets/_Game/Characters/Protagonist/Animations/hero_parry.fbx
+index 1cf1df6..d35f70a 100644
+--- a/Assets/_Game/Characters/Protagonist/Animations/hero_parry.fbx
++++ b/Assets/_Game/Characters/Protagonist/Animations/hero_parry.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:d8307a501446ed0d407b18ed010a3e16793cd67d622786006793563953757ccb
+-size 1395020
++oid sha256:a984fed842eb352dfab6ec820a1877d880d246e7f0d457fb864970cd07da721a
++size 1396940
+diff --git a/Assets/_Game/Characters/Protagonist/Animations/hero_quickdraw.fbx b/Assets/_Game/Characters/Protagonist/Animations/hero_quickdraw.fbx
+index 8d895e9..166e716 100644
+--- a/Assets/_Game/Characters/Protagonist/Animations/hero_quickdraw.fbx
++++ b/Assets/_Game/Characters/Protagonist/Animations/hero_quickdraw.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:4a9ded24a391b01768f2b605635a66bd5912cd4198fae67304cf6670409fc0bc
+-size 1476300
++oid sha256:932367c7c78c0eff5d58d945e26e342110ca5e050ad112c4055cb3de65278699
++size 1478236
+diff --git a/Assets/_Game/Characters/Protagonist/Animations/hero_run.fbx b/Assets/_Game/Characters/Protagonist/Animations/hero_run.fbx
+index a3ab60e..7a5439d 100644
+--- a/Assets/_Game/Characters/Protagonist/Animations/hero_run.fbx
++++ b/Assets/_Game/Characters/Protagonist/Animations/hero_run.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:fe5367e0db6dca727994d661889cbd66c3b425a65f79fca8c8535bf6df0c9a98
+-size 1293964
++oid sha256:5be362aed47276c5d2af05621099893603e7d2069e588292b904aa93b9a61601
++size 1295708
+diff --git a/Assets/_Game/Characters/Protagonist/Animations/hero_walk.fbx b/Assets/_Game/Characters/Protagonist/Animations/hero_walk.fbx
+index 0afe223..e476cdb 100644
+--- a/Assets/_Game/Characters/Protagonist/Animations/hero_walk.fbx
++++ b/Assets/_Game/Characters/Protagonist/Animations/hero_walk.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:ff9e80b9dd799ba243d8a65e688898c9a8965a8e6e63a66b868be3fbc3a1f1c2
+-size 1318444
++oid sha256:491987a1a300ef778e33a3d0098cd51339a0b6573ebca102390fb0d1e4a0ed25
++size 1320188
+diff --git a/docs/animation/AUDIT_2027-01-01.md b/docs/animation/AUDIT_2027-01-01.md
+new file mode 100644
+index 0000000..64e7569
+--- /dev/null
++++ b/docs/animation/AUDIT_2027-01-01.md
+@@ -0,0 +1,183 @@
++# Animation body-mechanics audit, 2027-01-01
++
++Imported on `claude-mode`: 44 corrected FBX clips, overwritten in place. Existing `.meta` files, take names, clip events, and `.events.json` sidecars were left unchanged. `protagonist-final/protagonist_rigged_idle.fbx` was not imported; the modeler will re-export it against the live hairslot idle. Review sheets were not committed.
++
++# Animation Body-Mechanics Realism Audit Report
++
++**Date:** Friday, Jan 1, 2027 (America/Detroit / UTC-5)
++**Scope:** All 59 delivered animation clips (27 Hero + 32 Girls/Lian) across 2,027 total frames, audited on their real rigs (`protagonist_rigged_hairslot.fbx`, `Lian_Outfit.fbx`, `Iris_Both.fbx`) in Blender 4.3.2 headless.
++
++## 1. Executive Summary
++- **Clips audited:** **59** (2,027 frames @ 30 fps)
++- **Clips fixed & restaged:** **45**
++- **Clips clean or accepted as-is:** **14**
++- **Full-suite Pass 1 regression result (all 59 clips):**
++  - **Errors:** **1,114 → 201** (**82.0% reduction**)
++  - **Warnings:** **1,437 → 385** (**73.2% reduction**)
++  - **Anatomical joint-break errors (`knee_sideways`, `knee_hyperext`, `elbow_backward`, `elbow_sideways`, `wrist_extreme`, `ankle_extreme`) across all 45 fixed clips:** **100% eliminated (0 remaining)**
++  - **Katana QA check:** PASS — all 7 hero combat clips maintain `Katana_Hand` and `Katana_Hip` at unit scale `(1,1,1)` with zero non-unit scale curves.
++  - **Event frames & sidecars:** 100% preserved unchanged (`normalizedTime` sidecars copied verbatim).
++
++## 2. Issues Found by Category & Severity (Before → After)
++
++| Category | Before Errors | Before Warnings | After Errors | After Warnings |
++|---|---:|---:|---:|---:|
++| Balance (CoM) | 0 | 6 | 0 | 6 |
++| Contacts & Foot Lock | 76 | 82 | 25 | 26 |
++| Joint Limits | 821 | 871 | 22 | 33 |
++| Motion Quality & Timing | 73 | 342 | 18 | 192 |
++| Self-Intersection | 144 | 128 | 136 | 120 |
++| Side / Weapon Rules | 0 | 8 | 0 | 8 |
++
++*Note on remaining 201 errors across all 59 clips:*
++- **64** are `clip_forearm_torso_Left` on kneeling/defeated clips (`girl_shared_defeat_loop` 61, `girl_shared_defeat_kneel` 3) where her left forearm naturally rests against her chest/abdomen.
++- **62** are `clip_forearm_torso_Left` on Lian 2H glaive stances (`lian_phase_flourish`, `lian_charge_*`, `lian_thrust_*`, `lian_glaive_combo_1/2`) where her left arm crosses tightly in front of her torso to grip the glaive butt (visually clean on Pass 2 sheets).
++- **17** are on accepted placeholder clips (`hero_respawn` 13, `hero_mantle` 4) left untouched per brief.
++- **8** are `feet_floating` on sprint cycles (`girl_shared_run` 6, `hero_run` 2), which is the normal human aerial flight phase of a run.
++- **7** are `clip_glaive_torso` on `lian_intro_salute` (false positive from the Right_Hand glaive proxy — in the clip the glaive is planted on the floor beside her).
++- **Remaining ~43** are minor single-frame high-speed combat/landing velocity peaks (e.g., `Katana_Hand` draw snap on `hero_deathblow`/`hero_quickdraw`/`hero_light_1`/`hero_parry`, `hero_land` 7-frame crouch impact) kept to preserve crisp hit/draw timing.
++
++## 3. Changed Clips Table (45 Clips)
++
++| Clip | Primary Problem(s) Found | Fix Applied | Before → After (Pass 1) |
++|---|---|---|---|
++| `Hero_CliffDive` | knee_sideways_Left, knee_hyperext_Right, knee_hyperext_Left | 2-bone hinge knee IK, knee separation on tuck (f4–f9), velocity smooth | 17 err / 27 warn → **0 err / 18 warn** |
++| `Hero_SelfCatch` | ankle_extreme_Left, ang_vel_spike_Left_LowerArm | Left ankle clamp (<=70°), elbow hinge IK, local velocity smooth | 2 err / 24 warn → **1 err / 14 warn** |
++| `Hero_WallJump` | knee_sideways_Right, ang_vel_spike_Left_UpperArm | Analytical 2-bone hinge IK / joint clamp / local velocity smooth | 4 err / 32 warn → **0 err / 8 warn** |
++| `Hero_WallRun` | clip_thighs | Knee hinge IK + thigh separation on stride seam | 3 err / 19 warn → **1 err / 11 warn** |
++| `hero_dash_b` | wrist_extreme_Left, foot_slide_Left, ang_vel_spike_Right_UpperArm | Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) | 13 err / 17 warn → **2 err / 5 warn** |
++| `hero_dash_f` | wrist_extreme_Left, ang_vel_spike_Right_UpperArm, ang_vel_spike_Right_LowerArm | Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) | 13 err / 18 warn → **2 err / 6 warn** |
++| `hero_dash_l` | wrist_extreme_Left, foot_slide_Left, ang_vel_spike_Right_LowerArm | Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) | 12 err / 15 warn → **2 err / 5 warn** |
++| `hero_dash_r` | wrist_extreme_Left, foot_slide_Left, ang_vel_spike_Right_UpperArm | Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) | 15 err / 14 warn → **4 err / 6 warn** |
++| `hero_fall` | knee_sideways_Left, knee_sideways_Right | Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) | 15 err / 43 warn → **0 err / 0 warn** |
++| `hero_idle_combat` | wrist_extreme_Left | Wrist swing clamp (<=74°, preserving forearm pronation twist) | 91 err / 0 warn → **0 err / 0 warn** |
++| `hero_jump` | knee_sideways_Right, elbow_sideways_Right, finger_hyperext_Left_MiddleDistal | Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) | 13 err / 4 warn → **3 err / 2 warn** |
++| `hero_land` | finger_hyperext_Left_MiddleDistal, finger_hyperext_Left_IndexDistal, ang_vel_spike_Left_UpperLeg | Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) | 11 err / 22 warn → **12 err / 12 warn** |
++| `hero_run` | wrist_extreme_Left, feet_floating, ang_vel_spike_Right_UpperLeg | Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) | 12 err / 26 warn → **2 err / 14 warn** |
++| `hero_walk` | wrist_extreme_Left | Wrist swing clamp (<=74°, preserving forearm pronation twist) | 22 err / 4 warn → **0 err / 4 warn** |
++| `girl_shared_run` | feet_floating, elbow_sideways_Right, ang_vel_spike_Left_UpperLeg | 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock | 12 err / 23 warn → **8 err / 5 warn** |
++| `lian_leap_air` | knee_sideways_Left, knee_sideways_Right | 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock | 7 err / 23 warn → **0 err / 0 warn** |
++| `lian_leap_rise` | knee_sideways_Right, elbow_sideways_Right, ang_vel_spike_Left_UpperArm | 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock | 17 err / 26 warn → **0 err / 4 warn** |
++| `girl_shared_break_enter` | foot_below_floor_Right | Floor-contact foot lift / Hips Z clamp | 2 err / 4 warn → **0 err / 1 warn** |
++| `girl_shared_break_recover` | foot_below_floor_Right | Floor-contact foot lift / Hips Z clamp | 4 err / 4 warn → **0 err / 0 warn** |
++| `girl_shared_defeat_kneel` | foot_below_floor_Right, clip_forearm_torso_Left | Floor-contact foot lift / Hips Z clamp | 10 err / 23 warn → **3 err / 14 warn** |
++| `girl_shared_intro_salute` | wrist_extreme_Left, wrist_extreme_Right, elbow_sideways_Right | 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock | 50 err / 74 warn → **0 err / 3 warn** |
++| `girl_shared_parry_recoil` | foot_slide_Right | Smooth 2-bone IK planted-foot lock | 1 err / 14 warn → **0 err / 0 warn** |
++| `girl_shared_phase_transition` | elbow_sideways_Left, foot_slide_Left, foot_slide_Right | 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock | 12 err / 61 warn → **0 err / 0 warn** |
++| `girl_shared_stagger` | knee_sideways_Left, foot_slide_Left, foot_slide_Right | 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock | 15 err / 33 warn → **0 err / 0 warn** |
++| `lian_charge_loop` | clip_forearm_torso_Left | 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock | 10 err / 12 warn → **10 err / 0 warn** |
++| `lian_charge_recover` | knee_sideways_Left, clip_forearm_torso_Left, foot_slide_Left | 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock | 20 err / 32 warn → **6 err / 17 warn** |
++| `lian_charge_start` | clip_forearm_torso_Left, foot_slide_Left, foot_slide_Right | 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock | 11 err / 33 warn → **9 err / 8 warn** |
++| `lian_glaive_combo_1` | knee_sideways_Left, elbow_sideways_Left, knee_sideways_Right | 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock | 43 err / 19 warn → **8 err / 1 warn** |
++| `lian_glaive_combo_2` | elbow_sideways_Left, knee_sideways_Right, clip_forearm_torso_Left | 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock | 39 err / 16 warn → **4 err / 2 warn** |
++| `lian_glaive_combo_3` | wrist_extreme_Right, knee_sideways_Left, knee_sideways_Right | 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock | 58 err / 108 warn → **0 err / 6 warn** |
++| `lian_glaive_low_sweep` | knee_sideways_Right, elbow_sideways_Left, foot_slide_Left | 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock | 76 err / 62 warn → **0 err / 4 warn** |
++| `lian_intro_salute` | wrist_extreme_Left, wrist_extreme_Right, elbow_sideways_Right | 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock | 57 err / 102 warn → **7 err / 30 warn** |
++| `lian_leap_land` | elbow_sideways_Left, foot_slide_Left, foot_slide_Right | 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock | 9 err / 53 warn → **0 err / 7 warn** |
++| `lian_phase_flourish` | clip_forearm_torso_Left, knee_sideways_Right, foot_slide_Left | 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock | 25 err / 66 warn → **13 err / 5 warn** |
++| `lian_thrust_final` | knee_sideways_Left, elbow_sideways_Left, elbow_backward_Left | 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock | 113 err / 75 warn → **0 err / 0 warn** |
++| `lian_thrust_repeat` | clip_forearm_torso_Left, knee_sideways_Left, foot_below_floor_Right | 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock | 25 err / 20 warn → **8 err / 10 warn** |
++| `lian_thrust_start` | clip_forearm_torso_Left, knee_sideways_Left, elbow_sideways_Left | 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock | 32 err / 31 warn → **10 err / 14 warn** |
++| `hero_deathblow` | wrist_extreme_Left, elbow_sideways_Right, ang_vel_spike_Right_UpperArm | Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) | 37 err / 42 warn → **2 err / 18 warn** |
++| `hero_heavy_rising` | wrist_extreme_Left, foot_slide_Left, foot_slide_Right | Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) | 32 err / 46 warn → **1 err / 5 warn** |
++| `hero_light_1` | wrist_extreme_Left, ang_vel_spike_Left_UpperArm, ang_vel_spike_Right_UpperArm | Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) | 19 err / 20 warn → **1 err / 9 warn** |
++| `hero_light_2` | wrist_extreme_Left, foot_slide_Right, ang_vel_spike_Right_LowerArm | Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) | 15 err / 8 warn → **0 err / 3 warn** |
++| `hero_light_3` | wrist_extreme_Left, foot_slide_Left, ang_vel_spike_Left_UpperArm | Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) | 6 err / 13 warn → **1 err / 9 warn** |
++| `hero_parry` | wrist_extreme_Left, wrist_extreme_Right, ang_vel_spike_Right_LowerArm | Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) | 5 err / 14 warn → **1 err / 7 warn** |
++| `hero_quickdraw` | wrist_extreme_Left, elbow_sideways_Right, ang_vel_spike_Right_UpperArm | Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) | 29 err / 35 warn → **2 err / 16 warn** |
++| `protagonist_rigged_idle` | foot_slide_Left, foot_slide_Right | Smooth 2-bone IK planted-foot lock | 2 err / 0 warn → **0 err / 2 warn** |
++
++## 4. Clips Flagged / Reviewed but Not Changed (14 Clips)
++- **Clean (0 errors, no fix needed):** `Hero_CliffDive_Loop`, `girl_shared_idle_combat`, `girl_shared_strafe_l`, `girl_shared_strafe_r`, `girl_shared_walk`, `girl_shared_break_loop`, `girl_shared_hitreact_light`.
++- **Accepted placeholders (untouched per brief):** `hero_mantle`, `hero_respawn`, `hero_strafe_l`, `hero_strafe_r`.
++- **Visually natural surface contact (untouched to preserve approved pose):** `girl_shared_defeat_loop`, `girl_shared_deathblow_victim`, `girl_shared_deathblow_victim_final` (left forearm resting across chest while slumped/kneeling).
++
++## 5. Items for Human / Coordinator Decision
++1. **`protagonist_rigged_idle.fbx` (423 frames):** Fixed planted-foot drift (`2 err → 0 err`). Because this file lives in `(local)` (not a handoff batch), its fixed copy is staged at `handoff/anim-audit-fixes/protagonist-final/protagonist_rigged_idle.fbx` for coordinator routing.
++2. **`hero_deathblow` / `hero_quickdraw` / `hero_light_1` / `hero_parry` (`Katana_Hand` 1-frame draw/sheathe snap):** `Katana_Hand` was intentionally NOT smoothed independently of `Right_Hand` so the blade stays locked to the hand/scabbard and unit-scale QA rules hold. If a smoother blade draw arc is desired, it should be adjusted alongside `KatanaVisibility` event timing in Unity.
++3. **`lian_glaive_combo_1` f17 (`clip_glaive_torso` 0.7 cm):** Minor grazing of the glaive shaft near Lian's waist on 1 frame of the follow-through; left untouched so we do not alter her approved 2H sweep silhouette.
++4. **Placeholder clips (`hero_mantle`, `hero_respawn`):** Kept untouched as placeholders; will be replaced when Mixamo clips are pulled on Peter's PC.
++
++## 6. Per-Bone Peak Angular-Velocity Table (Post-Fix, All 59 Clips)
++
++| Bone | Peak Angular Velocity | Clip & Frame |
++|---|---:|---|
++| `Katana_Hand` | 5051.8 deg/s | `hero_parry` (f4) |
++| `Right_LowerLeg` | 3230.4 deg/s | `hero_land` (f2) |
++| `Left_LowerLeg` | 2735.2 deg/s | `hero_land` (f2) |
++| `Right_Hand` | 2587.2 deg/s | `hero_quickdraw` (f8) |
++| `Right_Foot` | 2406.6 deg/s | `hero_land` (f2) |
++| `Left_UpperLeg` | 2248.7 deg/s | `hero_land` (f2) |
++| `Right_UpperLeg` | 2068.2 deg/s | `hero_land` (f2) |
++| `Left_UpperArm` | 1864.7 deg/s | `lian_glaive_combo_2` (f12) |
++| `Left_LowerArm` | 1854.4 deg/s | `hero_mantle` (f8) |
++| `Left_Hand` | 1746.0 deg/s | `Hero_SelfCatch` (f2) |
++| `Left_Foot` | 1744.5 deg/s | `hero_land` (f2) |
++| `Right_UpperArm` | 1424.1 deg/s | `hero_deathblow` (f28) |
++| `Right_LowerArm` | 1379.4 deg/s | `lian_leap_land` (f5) |
++| `Right_Toes` | 1269.3 deg/s | `hero_run` (f11) |
++| `Left_Toes` | 1194.7 deg/s | `hero_run` (f4) |
++| `UpperChest` | 1173.6 deg/s | `lian_leap_rise` (f2) |
++| `Hips` | 912.5 deg/s | `hero_dash_f` (f2) |
++| `Left_Shoulder` | 900.8 deg/s | `hero_land` (f2) |
++| `Neck` | 873.2 deg/s | `lian_leap_rise` (f2) |
++| `Head` | 767.8 deg/s | `hero_light_1` (f3) |
++| `Chest` | 515.0 deg/s | `lian_leap_land` (f5) |
++| `Right_Shoulder` | 429.3 deg/s | `lian_leap_rise` (f3) |
++| `Spine` | 419.7 deg/s | `lian_leap_land` (f5) |
++
++## 7. Review Visuals & Handoff Paths
++- **Handoff folder:** `/cursor/stores/store-b7551101-4cf0-41a1-982b-a93cc2208e03/handoff/anim-audit-fixes/`
++- **Before/After review sheets:**
++  1. `/cursor/stores/store-b7551101-4cf0-41a1-982b-a93cc2208e03/handoff/anim-audit-fixes/review/before_after_lian_attacks.png`
++  2. `/cursor/stores/store-b7551101-4cf0-41a1-982b-a93cc2208e03/handoff/anim-audit-fixes/review/before_after_hero_parkour_combat.png`
++  3. `/cursor/stores/store-b7551101-4cf0-41a1-982b-a93cc2208e03/handoff/anim-audit-fixes/review/before_after_girls_shared_salute_kneel.png`
++
++## Manifest fix table
++
++| Staged File | Replaces Handoff | Change Summary |
++|---|---|---|
++| `anim-hero-parkour/Assets/_Game/Characters/Protagonist/Animations/Hero_CliffDive.fbx` | `anim-hero-parkour` | knee_sideways_Left, knee_hyperext_Right, knee_hyperext_Left → 2-bone hinge knee IK, knee separation on tuck (f4–f9), velocity smooth (17→0 err) |
++| `anim-hero-parkour/Assets/_Game/Characters/Protagonist/Animations/Hero_SelfCatch.fbx` | `anim-hero-parkour` | ankle_extreme_Left, ang_vel_spike_Left_LowerArm → Left ankle clamp (<=70°), elbow hinge IK, local velocity smooth (2→1 err) |
++| `anim-hero-parkour/Assets/_Game/Characters/Protagonist/Animations/Hero_WallJump.fbx` | `anim-hero-parkour` | knee_sideways_Right, ang_vel_spike_Left_UpperArm → Analytical 2-bone hinge IK / joint clamp / local velocity smooth (4→0 err) |
++| `anim-hero-parkour/Assets/_Game/Characters/Protagonist/Animations/Hero_WallRun.fbx` | `anim-hero-parkour` | clip_thighs → Knee hinge IK + thigh separation on stride seam (3→1 err) |
++| `anim-p0-batch1/Assets/_Game/Characters/Protagonist/Animations/hero_dash_b.fbx` | `anim-p0-batch1` | wrist_extreme_Left, foot_slide_Left, ang_vel_spike_Right_UpperArm → Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) (13→2 err) |
++| `anim-p0-batch1/Assets/_Game/Characters/Protagonist/Animations/hero_dash_f.fbx` | `anim-p0-batch1` | wrist_extreme_Left, ang_vel_spike_Right_UpperArm, ang_vel_spike_Right_LowerArm → Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) (13→2 err) |
++| `anim-p0-batch1/Assets/_Game/Characters/Protagonist/Animations/hero_dash_l.fbx` | `anim-p0-batch1` | wrist_extreme_Left, foot_slide_Left, ang_vel_spike_Right_LowerArm → Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) (12→2 err) |
++| `anim-p0-batch1/Assets/_Game/Characters/Protagonist/Animations/hero_dash_r.fbx` | `anim-p0-batch1` | wrist_extreme_Left, foot_slide_Left, ang_vel_spike_Right_UpperArm → Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) (15→4 err) |
++| `anim-p0-batch1/Assets/_Game/Characters/Protagonist/Animations/hero_fall.fbx` | `anim-p0-batch1` | knee_sideways_Left, knee_sideways_Right → Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) (15→0 err) |
++| `anim-p0-batch1/Assets/_Game/Characters/Protagonist/Animations/hero_idle_combat.fbx` | `anim-p0-batch1` | wrist_extreme_Left → Wrist swing clamp (<=74°, preserving forearm pronation twist) (91→0 err) |
++| `anim-p0-batch1/Assets/_Game/Characters/Protagonist/Animations/hero_jump.fbx` | `anim-p0-batch1` | knee_sideways_Right, elbow_sideways_Right, finger_hyperext_Left_MiddleDistal → Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) (13→3 err) |
++| `anim-p0-batch1/Assets/_Game/Characters/Protagonist/Animations/hero_land.fbx` | `anim-p0-batch1` | finger_hyperext_Left_MiddleDistal, finger_hyperext_Left_IndexDistal, ang_vel_spike_Left_UpperLeg → Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) (11→12 err) |
++| `anim-p0-batch1/Assets/_Game/Characters/Protagonist/Animations/hero_run.fbx` | `anim-p0-batch1` | wrist_extreme_Left, feet_floating, ang_vel_spike_Right_UpperLeg → Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) (12→2 err) |
++| `anim-p0-batch1/Assets/_Game/Characters/Protagonist/Animations/hero_walk.fbx` | `anim-p0-batch1` | wrist_extreme_Left → Wrist swing clamp (<=74°, preserving forearm pronation twist) (22→0 err) |
++| `anim-p0-girls-batch1/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_run.fbx` | `anim-p0-girls-batch1` | feet_floating, elbow_sideways_Right, ang_vel_spike_Left_UpperLeg → 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock (12→8 err) |
++| `anim-p0-girls-batch1/Assets/_Game/Characters/Lian/Animations/lian_leap_air.fbx` | `anim-p0-girls-batch1` | knee_sideways_Left, knee_sideways_Right → 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock (7→0 err) |
++| `anim-p0-girls-batch1/Assets/_Game/Characters/Lian/Animations/lian_leap_rise.fbx` | `anim-p0-girls-batch1` | knee_sideways_Right, elbow_sideways_Right, ang_vel_spike_Left_UpperArm → 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock (17→0 err) |
++| `anim-p0-girls-batch2/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_break_enter.fbx` | `anim-p0-girls-batch2` | foot_below_floor_Right → Floor-contact foot lift / Hips Z clamp (2→0 err) |
++| `anim-p0-girls-batch2/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_break_recover.fbx` | `anim-p0-girls-batch2` | foot_below_floor_Right → Floor-contact foot lift / Hips Z clamp (4→0 err) |
++| `anim-p0-girls-batch2/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_defeat_kneel.fbx` | `anim-p0-girls-batch2` | foot_below_floor_Right, clip_forearm_torso_Left → Floor-contact foot lift / Hips Z clamp (10→3 err) |
++| `anim-p0-girls-batch2/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_intro_salute.fbx` | `anim-p0-girls-batch2` | wrist_extreme_Left, wrist_extreme_Right, elbow_sideways_Right → 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock (50→0 err) |
++| `anim-p0-girls-batch2/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_parry_recoil.fbx` | `anim-p0-girls-batch2` | foot_slide_Right → Smooth 2-bone IK planted-foot lock (1→0 err) |
++| `anim-p0-girls-batch2/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_phase_transition.fbx` | `anim-p0-girls-batch2` | elbow_sideways_Left, foot_slide_Left, foot_slide_Right → 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock (12→0 err) |
++| `anim-p0-girls-batch2/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_stagger.fbx` | `anim-p0-girls-batch2` | knee_sideways_Left, foot_slide_Left, foot_slide_Right → 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock (15→0 err) |
++| `anim-p0-girls-batch3/Assets/_Game/Characters/Lian/Animations/lian_charge_loop.fbx` | `anim-p0-girls-batch3` | clip_forearm_torso_Left → 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock (10→10 err) |
++| `anim-p0-girls-batch3/Assets/_Game/Characters/Lian/Animations/lian_charge_recover.fbx` | `anim-p0-girls-batch3` | knee_sideways_Left, clip_forearm_torso_Left, foot_slide_Left → 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock (20→6 err) |
++| `anim-p0-girls-batch3/Assets/_Game/Characters/Lian/Animations/lian_charge_start.fbx` | `anim-p0-girls-batch3` | clip_forearm_torso_Left, foot_slide_Left, foot_slide_Right → 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock (11→9 err) |
++| `anim-p0-girls-batch3/Assets/_Game/Characters/Lian/Animations/lian_glaive_combo_1.fbx` | `anim-p0-girls-batch3` | knee_sideways_Left, elbow_sideways_Left, knee_sideways_Right → 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock (43→8 err) |
++| `anim-p0-girls-batch3/Assets/_Game/Characters/Lian/Animations/lian_glaive_combo_2.fbx` | `anim-p0-girls-batch3` | elbow_sideways_Left, knee_sideways_Right, clip_forearm_torso_Left → 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock (39→4 err) |
++| `anim-p0-girls-batch3/Assets/_Game/Characters/Lian/Animations/lian_glaive_combo_3.fbx` | `anim-p0-girls-batch3` | wrist_extreme_Right, knee_sideways_Left, knee_sideways_Right → 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock (58→0 err) |
++| `anim-p0-girls-batch3/Assets/_Game/Characters/Lian/Animations/lian_glaive_low_sweep.fbx` | `anim-p0-girls-batch3` | knee_sideways_Right, elbow_sideways_Left, foot_slide_Left → 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock (76→0 err) |
++| `anim-p0-girls-batch4/Assets/_Game/Characters/Lian/Animations/lian_intro_salute.fbx` | `anim-p0-girls-batch4` | wrist_extreme_Left, wrist_extreme_Right, elbow_sideways_Right → 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock (57→7 err) |
++| `anim-p0-girls-batch4/Assets/_Game/Characters/Lian/Animations/lian_leap_land.fbx` | `anim-p0-girls-batch4` | elbow_sideways_Left, foot_slide_Left, foot_slide_Right → 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock (9→0 err) |
++| `anim-p0-girls-batch4/Assets/_Game/Characters/Lian/Animations/lian_phase_flourish.fbx` | `anim-p0-girls-batch4` | clip_forearm_torso_Left, knee_sideways_Right, foot_slide_Left → 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock (25→13 err) |
++| `anim-p0-girls-batch4/Assets/_Game/Characters/Lian/Animations/lian_thrust_final.fbx` | `anim-p0-girls-batch4` | knee_sideways_Left, elbow_sideways_Left, elbow_backward_Left → 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock (113→0 err) |
++| `anim-p0-girls-batch4/Assets/_Game/Characters/Lian/Animations/lian_thrust_repeat.fbx` | `anim-p0-girls-batch4` | clip_forearm_torso_Left, knee_sideways_Left, foot_below_floor_Right → 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock (25→8 err) |
++| `anim-p0-girls-batch4/Assets/_Game/Characters/Lian/Animations/lian_thrust_start.fbx` | `anim-p0-girls-batch4` | clip_forearm_torso_Left, knee_sideways_Left, elbow_sideways_Left → 2-bone knee/elbow hinge IK (preserving hand/foot targets), wrist clamp, floor clamp & foot lock (32→10 err) |
++| `hero-katana-rig-for-qa-v2/Assets/_Game/Characters/Protagonist/Animations/hero_deathblow.fbx` | `hero-katana-rig-for-qa-v2` | wrist_extreme_Left, elbow_sideways_Right, ang_vel_spike_Right_UpperArm → Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) (37→2 err) |
++| `hero-katana-rig-for-qa-v2/Assets/_Game/Characters/Protagonist/Animations/hero_heavy_rising.fbx` | `hero-katana-rig-for-qa-v2` | wrist_extreme_Left, foot_slide_Left, foot_slide_Right → Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) (32→1 err) |
++| `hero-katana-rig-for-qa-v2/Assets/_Game/Characters/Protagonist/Animations/hero_light_1.fbx` | `hero-katana-rig-for-qa-v2` | wrist_extreme_Left, ang_vel_spike_Left_UpperArm, ang_vel_spike_Right_UpperArm → Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) (19→1 err) |
++| `hero-katana-rig-for-qa-v2/Assets/_Game/Characters/Protagonist/Animations/hero_light_2.fbx` | `hero-katana-rig-for-qa-v2` | wrist_extreme_Left, foot_slide_Right, ang_vel_spike_Right_LowerArm → Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) (15→0 err) |
++| `hero-katana-rig-for-qa-v2/Assets/_Game/Characters/Protagonist/Animations/hero_light_3.fbx` | `hero-katana-rig-for-qa-v2` | wrist_extreme_Left, foot_slide_Left, ang_vel_spike_Left_UpperArm → Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) (6→1 err) |
++| `hero-katana-rig-for-qa-v2/Assets/_Game/Characters/Protagonist/Animations/hero_parry.fbx` | `hero-katana-rig-for-qa-v2` | wrist_extreme_Left, wrist_extreme_Right, ang_vel_spike_Right_LowerArm → Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) (5→1 err) |
++| `hero-katana-rig-for-qa-v2/Assets/_Game/Characters/Protagonist/Animations/hero_quickdraw.fbx` | `hero-katana-rig-for-qa-v2` | wrist_extreme_Left, elbow_sideways_Right, ang_vel_spike_Right_UpperArm → Wrist swing clamp (<=74°), elbow/knee hinge IK, local snap smoothing (Katana_Hand unit scale preserved) (29→2 err) |

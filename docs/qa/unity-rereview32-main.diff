@@ -1,0 +1,318 @@
+diff --git a/Assets/_Game/Scripts/Bosses/MiyakoBossController.cs b/Assets/_Game/Scripts/Bosses/MiyakoBossController.cs
+index 2d239d6..7f2acbd 100644
+--- a/Assets/_Game/Scripts/Bosses/MiyakoBossController.cs
++++ b/Assets/_Game/Scripts/Bosses/MiyakoBossController.cs
+@@ -94,7 +94,7 @@ public void RetryEncounter()
+                 return;
+             }
+             _introSeen = true;
+-            transform.position = _arenaCenter + new Vector3(0f, 0.9f, 0f);
++            transform.position = _arenaCenter;
+             ResetEncounter();
+         }
+ 
+@@ -216,12 +216,9 @@ void Update()
+         Move ChooseMove()
+         {
+             float dist = _player != null ? Vector3.Distance(Flat(transform.position), Flat(_player.position)) : 8f;
+-            bool cursed = _playerVitals != null && _playerVitals.CurseStacks > 0;
+             float healLine = _phase >= 3 ? 0.40f : 0.60f;
+             if (_healCooldown <= 0f && _hp < MaxHp * healLine && _hp > 0f)
+                 return _phase >= 3 ? Move.DesperateHeal : Move.Heal;
+-            if (cursed && _healCooldown <= 0f && _hp < MaxHp * 0.85f)
+-                return _phase >= 3 ? Move.DesperateHeal : Move.Heal;
+             if (_phase >= 3 && dist > 10f)
+                 return Move.Fan;
+             if (_phase >= 3 && dist > 6f)
+diff --git a/Assets/_Game/Scripts/Enemies/SquadDirector.cs b/Assets/_Game/Scripts/Enemies/SquadDirector.cs
+index a2404c1..7f3ebc6 100644
+--- a/Assets/_Game/Scripts/Enemies/SquadDirector.cs
++++ b/Assets/_Game/Scripts/Enemies/SquadDirector.cs
+@@ -148,7 +148,7 @@ void MaybeAdvanceWaves()
+                 var run = Game.Flow.RunState.Ensure();
+                 run.MarkSquadCleared(SquadId);
+                 if (!SuppressScrap)
+-                    run.AddXp(ClearBonusXp > 0 ? ClearBonusXp : 10);
++                    run.AddXp(ClearBonusXp);
+                 Hint = $"{SquadId} cleared. Scrap {Game.Flow.RunState.Ensure().Scrap}.";
+             }
+         }
+diff --git a/Assets/_Game/Scripts/Enemies/SquadTrigger.cs b/Assets/_Game/Scripts/Enemies/SquadTrigger.cs
+index a27f791..2790d3f 100644
+--- a/Assets/_Game/Scripts/Enemies/SquadTrigger.cs
++++ b/Assets/_Game/Scripts/Enemies/SquadTrigger.cs
+@@ -252,13 +252,13 @@ public static SquadWave[] BuildS4MvpS1(string squadId, Vector3 origin)
+             return new[]
+             {
+                 Wave(WaveTrigger.OnArenaTrigger, 2, 30,
+-                    Slot(squadId + "_Striker_A", RobotKind.Striker, origin, -4f, 2f, origin.y),
+-                    Slot(squadId + "_Striker_B", RobotKind.Striker, origin, 4f, 2f, origin.y),
+-                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, -6f, 8f, origin.y)),
++                    Slot(squadId + "_Striker_A", RobotKind.Striker, origin, -4f, 2f),
++                    Slot(squadId + "_Striker_B", RobotKind.Striker, origin, 4f, 2f),
++                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, -6f, 8f)),
+                 Wave(WaveTrigger.OnFirstDeathInWave, 2, 30,
+-                    Slot(squadId + "_Striker_C", RobotKind.Striker, origin, -2f, 4f, origin.y),
+-                    Slot(squadId + "_Striker_D", RobotKind.Striker, origin, 2f, 4f, origin.y),
+-                    Slot(squadId + "_Gunner_B", RobotKind.Gunner, origin, 6f, 8f, origin.y))
++                    Slot(squadId + "_Striker_C", RobotKind.Striker, origin, -2f, 4f),
++                    Slot(squadId + "_Striker_D", RobotKind.Striker, origin, 2f, 4f),
++                    Slot(squadId + "_Gunner_B", RobotKind.Gunner, origin, 6f, 8f))
+             };
+         }
+ 
+@@ -267,12 +267,12 @@ public static SquadWave[] BuildS4MvpS2(string squadId, Vector3 origin)
+             return new[]
+             {
+                 Wave(WaveTrigger.OnArenaTrigger, 2, 30,
+-                    Slot(squadId + "_Striker_A", RobotKind.Striker, origin, -4f, 2f, origin.y),
+-                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, 0f, 8f, origin.y)),
++                    Slot(squadId + "_Striker_A", RobotKind.Striker, origin, -4f, 2f),
++                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, 0f, 8f)),
+                 Wave(WaveTrigger.OnFirstDeathInWave, 2, 30,
+-                    Slot(squadId + "_Striker_B", RobotKind.Striker, origin, 4f, 2f, origin.y),
+-                    Slot(squadId + "_Striker_C", RobotKind.Striker, origin, -2f, 4f, origin.y),
+-                    Slot(squadId + "_Gunner_B", RobotKind.Gunner, origin, 6f, 8f, origin.y))
++                    Slot(squadId + "_Striker_B", RobotKind.Striker, origin, 4f, 2f),
++                    Slot(squadId + "_Striker_C", RobotKind.Striker, origin, -2f, 4f),
++                    Slot(squadId + "_Gunner_B", RobotKind.Gunner, origin, 6f, 8f))
+             };
+         }
+ 
+@@ -281,14 +281,14 @@ public static SquadWave[] BuildS4MvpS3(string squadId, Vector3 origin)
+             return new[]
+             {
+                 Wave(WaveTrigger.OnArenaTrigger, 2, 30,
+-                    Slot(squadId + "_Striker_A", RobotKind.Striker, origin, -4f, 2f, origin.y),
+-                    Slot(squadId + "_Striker_B", RobotKind.Striker, origin, 0f, 2f, origin.y),
+-                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, 6f, 8f, origin.y)),
++                    Slot(squadId + "_Striker_A", RobotKind.Striker, origin, -4f, 2f),
++                    Slot(squadId + "_Striker_B", RobotKind.Striker, origin, 0f, 2f),
++                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, 6f, 8f)),
+                 Wave(WaveTrigger.OnFirstDeathInWave, 2, 30,
+-                    Slot(squadId + "_Striker_C", RobotKind.Striker, origin, 4f, 4f, origin.y),
+-                    Slot(squadId + "_Striker_D", RobotKind.Striker, origin, -6f, 4f, origin.y),
+-                    Slot(squadId + "_Striker_E", RobotKind.Striker, origin, 2f, 6f, origin.y),
+-                    Slot(squadId + "_Gunner_B", RobotKind.Gunner, origin, -4f, 8f, origin.y))
++                    Slot(squadId + "_Striker_C", RobotKind.Striker, origin, 4f, 4f),
++                    Slot(squadId + "_Striker_D", RobotKind.Striker, origin, -6f, 4f),
++                    Slot(squadId + "_Striker_E", RobotKind.Striker, origin, 2f, 6f),
++                    Slot(squadId + "_Gunner_B", RobotKind.Gunner, origin, -4f, 8f))
+             };
+         }
+ 
+diff --git a/Assets/_Game/Scripts/Flow/FlowScene.cs b/Assets/_Game/Scripts/Flow/FlowScene.cs
+index 0c09fc9..177547f 100644
+--- a/Assets/_Game/Scripts/Flow/FlowScene.cs
++++ b/Assets/_Game/Scripts/Flow/FlowScene.cs
+@@ -284,7 +284,7 @@ void DrawKidnapping()
+             string sector2 = run.BossNameForSector("sector2");
+             string sector3 = run.BossNameForSector("sector3");
+             string body =
+-                "The other seven surround " + chosen + ".\n" +
++                "The other eight surround " + chosen + ".\n" +
+                 "Sector 1 fight: " + sector1 + "\n" +
+                 "Sector 2 fight: " + sector2 + "\n" +
+                 "Sector 3 fight: " + sector3 + "\n" +
+diff --git a/Assets/_Game/Scripts/Flow/RunState.cs b/Assets/_Game/Scripts/Flow/RunState.cs
+index a74a275..c6ef526 100644
+--- a/Assets/_Game/Scripts/Flow/RunState.cs
++++ b/Assets/_Game/Scripts/Flow/RunState.cs
+@@ -363,9 +363,11 @@ public bool CollectCache(string cacheId, int amount)
+ 
+         public void AddXp(int amount)
+         {
+-            if (amount <= 0 || Level >= 10)
++            if (amount <= 0)
+                 return;
+             Xp += amount;
++            if (Level >= 10)
++                return;
+             int before = Level;
+             while (Level < 10 && Xp >= LevelXp[Level + 1])
+                 Level++;
+diff --git a/Assets/_Game/Scripts/Flow/Sector3Flow.cs b/Assets/_Game/Scripts/Flow/Sector3Flow.cs
+index ddccea4..a574264 100644
+--- a/Assets/_Game/Scripts/Flow/Sector3Flow.cs
++++ b/Assets/_Game/Scripts/Flow/Sector3Flow.cs
+@@ -39,7 +39,7 @@ void Update()
+                     boss != null ? boss.transform : null,
+                     120,
+                     "sector3_boss",
+-                    Sector4Route.AfterSector3());
++                    "");
+             }
+         }
+     }
+diff --git a/Assets/_Game/Scripts/Greybox/PairingLoungeBootstrap.cs b/Assets/_Game/Scripts/Greybox/PairingLoungeBootstrap.cs
+index 2c1272b..ccb2ec4 100644
+--- a/Assets/_Game/Scripts/Greybox/PairingLoungeBootstrap.cs
++++ b/Assets/_Game/Scripts/Greybox/PairingLoungeBootstrap.cs
+@@ -18,7 +18,7 @@ public class PairingLoungeBootstrap : MonoBehaviour
+         Transform _hatchLeafA;
+         Transform _hatchLeafB;
+         Transform _katana;
+-        readonly Transform[] _rivals = new Transform[7];
++        readonly Transform[] _rivals = new Transform[8];
+         float _time;
+         bool _playing;
+         bool _sweet;
+@@ -283,9 +283,9 @@ void PlaceKidnapping()
+             int rival = 0;
+             foreach (var girl in run.Girls())
+             {
+-                if (girl == null || girl.id == run.ChosenId || rival >= 7)
++                if (girl == null || girl.id == run.ChosenId || rival >= 8)
+                     continue;
+-                float angle = (180f + (rival + 0.5f) * 360f / 7f) * Mathf.Deg2Rad;
++                float angle = (180f + (rival + 0.5f) * 360f / 8f) * Mathf.Deg2Rad;
+                 var body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+                 body.name = "Rival_" + girl.displayName;
+                 body.transform.position = new Vector3(Mathf.Sin(angle) * 3.6f, 0.9f, Mathf.Cos(angle) * 3.6f);
+diff --git a/Assets/_Game/Scripts/Greybox/Sector3ArenaBootstrap.cs b/Assets/_Game/Scripts/Greybox/Sector3ArenaBootstrap.cs
+index 3bbd07b..002f959 100644
+--- a/Assets/_Game/Scripts/Greybox/Sector3ArenaBootstrap.cs
++++ b/Assets/_Game/Scripts/Greybox/Sector3ArenaBootstrap.cs
+@@ -38,6 +38,22 @@ void Awake()
+                 new GameObject("Sector3Flow").AddComponent<Sector3Flow>();
+         }
+ 
++        void Update()
++        {
++            var run = RunState.Instance;
++            var player = FindAnyObjectByType<ThirdPersonPlayerController>();
++            if (run == null || !run.InRun || player == null || PauseMenu.IsPaused || GearTearSequence.IsPlaying)
++                return;
++            var boss = FindAnyObjectByType<ConductorBossController>();
++            if (boss != null && boss.IsAlive)
++                return;
++            if (player.transform.position.x < 36f)
++                return;
++            string next = Sector4Route.AfterSector3();
++            run.SetCheckpoint(next == GameFlow.Sector4Scene ? "S4_CP0" : "Final_Start", next, next == GameFlow.Sector4Scene ? new Vector3(0f, -47.1f, 4f) : new Vector3(0f, 0.9f, -76f));
++            GameFlow.Load(next);
++        }
++
+         void BuildArenaKit()
+         {
+             var kit = Resources.Load<Sector3KitCatalog>("Boss/Sector3Kit");
+diff --git a/Assets/_Game/Scripts/Greybox/Sector4LanternWardBootstrap.cs b/Assets/_Game/Scripts/Greybox/Sector4LanternWardBootstrap.cs
+index c551f47..9829665 100644
+--- a/Assets/_Game/Scripts/Greybox/Sector4LanternWardBootstrap.cs
++++ b/Assets/_Game/Scripts/Greybox/Sector4LanternWardBootstrap.cs
+@@ -63,7 +63,17 @@ void BuildRoute()
+             Place("s4_lane_4x12", new Vector3(0f, -48f, 40f), 0f);
+             Place("s4_gap_takeoff_4x4", new Vector3(0f, -48f, 48f), 0f);
+             Place("s4_gap_landing_4x8", new Vector3(0f, -50f, 60f), 0f);
+-            Place("s4_cache_o1", new Vector3(13f, -47f, 46f), 0f);
++            var cache = Place("s4_cache_o1", new Vector3(13f, -47f, 46f), 0f);
++            var cacheCollider = cache.GetComponent<Collider>();
++            if (cacheCollider == null)
++                cacheCollider = cache.AddComponent<BoxCollider>();
++            cacheCollider.isTrigger = true;
++            var cachePickup = cache.GetComponent<ScrapPickup>();
++            if (cachePickup == null)
++                cachePickup = cache.AddComponent<ScrapPickup>();
++            cachePickup.cacheId = "s4_o1";
++            cachePickup.amount = 30;
++            cachePickup.collectRadius = 1.2f;
+             Place("s4_squad_deck_s2_s3", new Vector3(0f, -50f, 68f), 0f);
+             PlaceLock(2, 68f, -50f);
+             PlaceLock(3, 90f, -50f);
+@@ -100,8 +110,8 @@ void BuildRoute()
+             PlaceCheckpoint("S4_CP2", new Vector3(0f, -49f, 158f), new Vector3(0f, -49.1f, 158f));
+             SpawnMiyako();
+             PlaceLanternPosts();
+-            PlaceWardLantern(new Vector3(10f, -50f, 182f));
+-            PlaceWardLantern(new Vector3(-10f, -50f, 182f));
++            PlaceWardLantern(new Vector3(14f, -50f, 182f));
++            PlaceWardLantern(new Vector3(-14f, -50f, 182f));
+ 
+             PlaceCheckpoint("S4_CP0", new Vector3(0f, -47f, 4f), new Vector3(0f, -47.1f, 4f));
+             PlaceCheckpoint("S4_C1", new Vector3(0f, -47f, 46f), new Vector3(0f, -47.1f, 46f));
+@@ -183,9 +193,14 @@ void PlaceWardLantern(Vector3 position)
+                 var collider = filter.GetComponent<Collider>();
+                 if (collider != null)
+                     collider.isTrigger = true;
+-                filter.gameObject.AddComponent<WardLanternCleanse>();
+             }
+-            lantern.AddComponent<WardLanternCleanse>();
++            var cleanse = lantern.AddComponent<WardLanternCleanse>();
++            var reach = lantern.GetComponent<SphereCollider>();
++            if (reach == null)
++                reach = lantern.AddComponent<SphereCollider>();
++            reach.isTrigger = true;
++            reach.radius = 2f;
++            cleanse.Bind(reach);
+         }
+ 
+         void Update()
+@@ -383,12 +398,20 @@ static void PlaceCheckpoint(string id, Vector3 trigger, Vector3 respawn)
+ 
+     public class WardLanternCleanse : MonoBehaviour
+     {
+-        static float _readyAt;
++        float _readyAt;
+         static PlayerVitals _vitals;
+         Renderer[] _cores;
+         MaterialPropertyBlock _block;
+         bool _lit;
+ 
++        public void Bind(SphereCollider reach)
++        {
++            if (reach == null)
++                return;
++            reach.isTrigger = true;
++            reach.radius = Mathf.Max(2f, reach.radius);
++        }
++
+         void Awake()
+         {
+             _cores = GetComponentsInChildren<Renderer>();
+@@ -400,6 +423,7 @@ void Update()
+             if (_vitals == null)
+                 _vitals = FindAnyObjectByType<PlayerVitals>();
+             bool lit = _vitals != null && _vitals.CurseStacks > 0 && Time.time >= _readyAt;
++            TryCleanse(_vitals);
+             if (_cores == null || lit == _lit)
+                 return;
+             _lit = lit;
+@@ -415,9 +439,19 @@ void Update()
+ 
+         void OnTriggerEnter(Collider other)
+         {
+-            var vitals = other.GetComponentInParent<PlayerVitals>();
+-            var motor = other.GetComponentInParent<ThirdPersonPlayerController>();
+-            if (vitals == null || motor == null || !motor.IsDashing || vitals.CurseStacks <= 0 || Time.time < _readyAt)
++            TryCleanse(other.GetComponentInParent<PlayerVitals>());
++        }
++
++        void TryCleanse(PlayerVitals vitals)
++        {
++            if (vitals == null || vitals.CurseStacks <= 0 || Time.time < _readyAt)
++                return;
++            var motor = vitals.GetComponent<ThirdPersonPlayerController>();
++            if (motor == null || !motor.IsDashing)
++                return;
++            Vector3 delta = vitals.transform.position - transform.position;
++            delta.y = 0f;
++            if (delta.magnitude > 2f)
+                 return;
+             vitals.StripCurseStack();
+             _readyAt = Time.time + 8f;
+diff --git a/Assets/_Game/Scripts/Player/KatanaCombatController.cs b/Assets/_Game/Scripts/Player/KatanaCombatController.cs
+index eb431e3..ddc313d 100644
+--- a/Assets/_Game/Scripts/Player/KatanaCombatController.cs
++++ b/Assets/_Game/Scripts/Player/KatanaCombatController.cs
+@@ -1211,6 +1211,11 @@ public void ResetForRetry()
+             _windowScale = 1f;
+             CurrentDeathblowTarget = null;
+             DeathblowPromptVisible = false;
++            _lanternHealed = 0f;
++            _lanternCooldown = 0f;
++            _lanternStartup = 0f;
++            _lanternMark = null;
++            _lanternMarkLeft = 0f;
+         }
+ 
+         void CancelCombat()

@@ -1,0 +1,23 @@
+diff --git a/Assets/_Game/Characters/Protagonist/protagonist_rigged_idle_hairslot.fbx b/Assets/_Game/Characters/Protagonist/protagonist_rigged_idle_hairslot.fbx
+index e5f0e68..51ed7e3 100644
+--- a/Assets/_Game/Characters/Protagonist/protagonist_rigged_idle_hairslot.fbx
++++ b/Assets/_Game/Characters/Protagonist/protagonist_rigged_idle_hairslot.fbx
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:79aa0d74b8c27d13708d703edaef70efe7fd0f6a15aeab9d3147eec98f3208e7
+-size 11077788
++oid sha256:808a8cab7b9bd41b517f71ac8442f7d14dcd81341519017256426068193f17c0
++size 2597132
+diff --git a/docs/animation/AUDIT_2027-01-01.md b/docs/animation/AUDIT_2027-01-01.md
+index 64e7569..4f99c76 100644
+--- a/docs/animation/AUDIT_2027-01-01.md
++++ b/docs/animation/AUDIT_2027-01-01.md
+@@ -2,6 +2,8 @@
+ 
+ Imported on `claude-mode`: 44 corrected FBX clips, overwritten in place. Existing `.meta` files, take names, clip events, and `.events.json` sidecars were left unchanged. `protagonist-final/protagonist_rigged_idle.fbx` was not imported; the modeler will re-export it against the live hairslot idle. Review sheets were not committed.
+ 
++Imported the hairslot idle foot-lock fix on the 69-bone katana-v2 rig (423 frames, 24 fps, take Scene); the existing meta, GUID, takeName and avatar settings were left unchanged.
++
+ # Animation Body-Mechanics Realism Audit Report
+ 
+ **Date:** Friday, Jan 1, 2027 (America/Detroit / UTC-5)

@@ -1,0 +1,28 @@
+Sector 3 arena exit reach, 686cd99
+floor edge x=24; trigger x>=36; fall respawn when center y < -8
+MISS  | jump_at=22.0 double=False dash=False max_x_before_fall=30.65 end_y=-8.09 dead=True
+MISS  | jump_at=22.0 double=False dash=True max_x_before_fall=35.78 end_y=-8.04 dead=True
+MISS  | jump_at=22.0 double=True dash=False max_x_before_fall=33.65 end_y=-8.09 dead=True
+REACH | jump_at=22.0 double=True dash=True max_x_before_fall=36.01 end_y=1.01 dead=False
+MISS  | jump_at=23.0 double=False dash=False max_x_before_fall=31.65 end_y=-8.09 dead=True
+REACH | jump_at=23.0 double=False dash=True max_x_before_fall=36.01 end_y=-5.09 dead=False
+MISS  | jump_at=23.0 double=True dash=False max_x_before_fall=34.65 end_y=-8.09 dead=True
+REACH | jump_at=23.0 double=True dash=True max_x_before_fall=36.01 end_y=2.92 dead=False
+MISS  | jump_at=23.5 double=False dash=False max_x_before_fall=32.15 end_y=-8.09 dead=True
+REACH | jump_at=23.5 double=False dash=True max_x_before_fall=36.01 end_y=-3.48 dead=False
+MISS  | jump_at=23.5 double=True dash=False max_x_before_fall=35.15 end_y=-8.09 dead=True
+REACH | jump_at=23.5 double=True dash=True max_x_before_fall=36.01 end_y=3.61 dead=False
+MISS  | jump_at=23.9 double=False dash=False max_x_before_fall=32.55 end_y=-8.09 dead=True
+REACH | jump_at=23.9 double=False dash=True max_x_before_fall=36.01 end_y=-2.32 dead=False
+MISS  | jump_at=23.9 double=True dash=False max_x_before_fall=35.55 end_y=-8.09 dead=True
+REACH | jump_at=23.9 double=True dash=True max_x_before_fall=36.01 end_y=4.04 dead=False
+MISS  | jump_at=24.0 double=False dash=False max_x_before_fall=32.65 end_y=-8.09 dead=True
+REACH | jump_at=24.0 double=False dash=True max_x_before_fall=36.01 end_y=-2.05 dead=False
+MISS  | jump_at=24.0 double=True dash=False max_x_before_fall=35.65 end_y=-8.09 dead=True
+REACH | jump_at=24.0 double=True dash=True max_x_before_fall=36.01 end_y=4.13 dead=False
+MISS  | jump_at=24.2 double=False dash=False max_x_before_fall=32.85 end_y=-8.09 dead=True
+REACH | jump_at=24.2 double=False dash=True max_x_before_fall=36.01 end_y=-1.52 dead=False
+MISS  | jump_at=24.2 double=True dash=False max_x_before_fall=35.85 end_y=-8.09 dead=True
+REACH | jump_at=24.2 double=True dash=True max_x_before_fall=36.01 end_y=4.29 dead=False
+MISS  | run off edge, no jump: max_x_before_fall=29.35
+best max x before fall plane: 36.01; needed 36.00; shortfall -0.01 m

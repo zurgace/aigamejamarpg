@@ -100,7 +100,12 @@ namespace Game.Greybox
             Checkpoint("CP1", new Vector3(0f, -25.1f, 626f), new Vector3(0f, -25f, 624f));
             RecolorRoom();
             Game.Flow.PrinterStation.Create("sector1_k1", new Vector3(-4f, -26f, 630f), new Vector3(-1f, -25.1f, 630f), 1);
+            var glow = GameObject.Find("PrinterGlow");
+            if (glow != null)
+                glow.SetActive(false);
+            HeroPropVisual.Place("hp_printer_core", new Vector3(-4f, -26f, 630f), -90f, true);
             Gate();
+            HeroPropVisual.Place("hp_boss_gate_seal", new Vector3(0f, -20f, 647.5f), 0f, false);
             BackWall();
         }
 

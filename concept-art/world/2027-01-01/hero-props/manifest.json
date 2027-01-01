@@ -1,0 +1,516 @@
+{
+  "blender": "5.3.1",
+  "source": "hero_props.blend",
+  "units": "meters",
+  "assets": [
+    {
+      "name": "hp_boss_gate_seal",
+      "source_type": "collection",
+      "pivot_blender": [
+        12.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/hp_boss_gate_seal.glb",
+        "fbx": "fbx/hp_boss_gate_seal.fbx"
+      },
+      "parts": [
+        {
+          "source": "hp_boss_gate_seal_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 118,
+          "bounds_blender": {
+            "min": [
+              -1.790552,
+              -0.38367,
+              -1.8
+            ],
+            "max": [
+              1.790552,
+              0.38367,
+              1.8
+            ],
+            "size": [
+              3.581103,
+              0.76734,
+              3.6
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "hp_boss_gate_seal-colonly"
+            ],
+            "fbx": [
+              "hp_boss_gate_seal_COL"
+            ]
+          }
+        },
+        {
+          "source": "hp_boss_gate_seal_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 2352,
+          "bounds_blender": {
+            "min": [
+              -1.790552,
+              -0.38367,
+              -1.8
+            ],
+            "max": [
+              1.790552,
+              0.38367,
+              1.8
+            ],
+            "size": [
+              3.581103,
+              0.76734,
+              3.6
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "hp_boss_gate_seal_LOD0"
+            ],
+            "fbx": [
+              "hp_boss_gate_seal_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "hp_boss_gate_seal_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 1176,
+          "bounds_blender": {
+            "min": [
+              -1.788904,
+              -0.38367,
+              -1.776893
+            ],
+            "max": [
+              1.790552,
+              0.38367,
+              1.783778
+            ],
+            "size": [
+              3.579455,
+              0.76734,
+              3.560671
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "hp_boss_gate_seal_LOD1"
+            ],
+            "fbx": [
+              "hp_boss_gate_seal_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "hp_printer_core",
+      "source_type": "collection",
+      "pivot_blender": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/hp_printer_core.glb",
+        "fbx": "fbx/hp_printer_core.fbx"
+      },
+      "parts": [
+        {
+          "source": "hp_printer_core_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 36,
+          "bounds_blender": {
+            "min": [
+              -1.922241,
+              -1.612639,
+              0.0
+            ],
+            "max": [
+              1.922241,
+              1.612671,
+              3.451095
+            ],
+            "size": [
+              3.844482,
+              3.22531,
+              3.451095
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "hp_printer_core-colonly"
+            ],
+            "fbx": [
+              "hp_printer_core_COL"
+            ]
+          }
+        },
+        {
+          "source": "hp_printer_core_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 2842,
+          "bounds_blender": {
+            "min": [
+              -1.922241,
+              -1.612639,
+              0.0
+            ],
+            "max": [
+              1.922241,
+              1.612671,
+              4.001095
+            ],
+            "size": [
+              3.844482,
+              3.22531,
+              4.001095
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "hp_printer_core_LOD0"
+            ],
+            "fbx": [
+              "hp_printer_core_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "hp_printer_core_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 1420,
+          "bounds_blender": {
+            "min": [
+              -1.915405,
+              -1.612639,
+              -0.000597
+            ],
+            "max": [
+              1.922241,
+              1.611572,
+              4.001095
+            ],
+            "size": [
+              3.837646,
+              3.224211,
+              4.001692
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "hp_printer_core_LOD1"
+            ],
+            "fbx": [
+              "hp_printer_core_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "hp_s2_foundry_crucible_gantry",
+      "source_type": "collection",
+      "pivot_blender": [
+        24.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/hp_s2_foundry_crucible_gantry.glb",
+        "fbx": "fbx/hp_s2_foundry_crucible_gantry.fbx"
+      },
+      "parts": [
+        {
+          "source": "hp_s2_foundry_crucible_gantry_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 48,
+          "bounds_blender": {
+            "min": [
+              -1.979362,
+              -1.091823,
+              0.0
+            ],
+            "max": [
+              1.97937,
+              1.091553,
+              3.988163
+            ],
+            "size": [
+              3.958732,
+              2.183375,
+              3.988163
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "hp_s2_foundry_crucible_gantry-colonly"
+            ],
+            "fbx": [
+              "hp_s2_foundry_crucible_gantry_COL"
+            ]
+          }
+        },
+        {
+          "source": "hp_s2_foundry_crucible_gantry_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 2842,
+          "bounds_blender": {
+            "min": [
+              -1.979362,
+              -1.091823,
+              -7.8e-05
+            ],
+            "max": [
+              1.97937,
+              1.091553,
+              3.988163
+            ],
+            "size": [
+              3.958732,
+              2.183375,
+              3.988241
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "hp_s2_foundry_crucible_gantry_LOD0"
+            ],
+            "fbx": [
+              "hp_s2_foundry_crucible_gantry_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "hp_s2_foundry_crucible_gantry_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 1420,
+          "bounds_blender": {
+            "min": [
+              -1.96341,
+              -1.07207,
+              0.000361
+            ],
+            "max": [
+              1.960835,
+              1.089677,
+              3.971431
+            ],
+            "size": [
+              3.924245,
+              2.161747,
+              3.97107
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "hp_s2_foundry_crucible_gantry_LOD1"
+            ],
+            "fbx": [
+              "hp_s2_foundry_crucible_gantry_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "hp_s2_foundry_stack_chunk",
+      "source_type": "collection",
+      "pivot_blender": [
+        36.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/hp_s2_foundry_stack_chunk.glb",
+        "fbx": "fbx/hp_s2_foundry_stack_chunk.fbx"
+      },
+      "parts": [
+        {
+          "source": "hp_s2_foundry_stack_chunk_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 192,
+          "bounds_blender": {
+            "min": [
+              -2.27002,
+              -2.085693,
+              -0.001735
+            ],
+            "max": [
+              2.270113,
+              2.088029,
+              7.999268
+            ],
+            "size": [
+              4.540133,
+              4.173722,
+              8.001003
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "hp_s2_foundry_stack_chunk-colonly"
+            ],
+            "fbx": [
+              "hp_s2_foundry_stack_chunk_COL"
+            ]
+          }
+        },
+        {
+          "source": "hp_s2_foundry_stack_chunk_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 2842,
+          "bounds_blender": {
+            "min": [
+              -2.27002,
+              -2.085693,
+              -0.001735
+            ],
+            "max": [
+              2.270113,
+              2.088029,
+              7.999268
+            ],
+            "size": [
+              4.540133,
+              4.173722,
+              8.001003
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "hp_s2_foundry_stack_chunk_LOD0"
+            ],
+            "fbx": [
+              "hp_s2_foundry_stack_chunk_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "hp_s2_foundry_stack_chunk_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 1420,
+          "bounds_blender": {
+            "min": [
+              -2.27002,
+              -2.085693,
+              -0.002492
+            ],
+            "max": [
+              2.244786,
+              2.088029,
+              7.998291
+            ],
+            "size": [
+              4.514805,
+              4.173722,
+              8.000783
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "hp_s2_foundry_stack_chunk_LOD1"
+            ],
+            "fbx": [
+              "hp_s2_foundry_stack_chunk_LOD1"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

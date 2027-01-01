@@ -3307,3 +3307,37 @@ Placeholder faceless protagonist for the Asmongold AI Game Jam 2027 entry (Unity
 - **External or licensed assets:** none.
 - **Prior assets reused:** none. Nothing from `zurgace/placeholder-mmo`. Sector 1 kit conventions were followed, but its geometry and textures were not copied.
 - **References consulted:** GDD v0.6.3, `docs/design/sector2-greybox-spec.md`, `docs/design/boss-sector2-iris.md`, Sector 1 kit README, and Sector 2 concept art for palette only.
+
+# AI_DISCLOSURE entry — Hero props (Tripo), 2027-01-01
+
+| Date | Asset(s) | Tool | Plan / licence | Model / version | Inputs | Output use |
+|---|---|---|---|---|---|---|
+| 2027-01-01 | `hp_printer_core` | Tripo AI (Tripo Studio via the `user-tripo` connector), text-to-3D | Peter Youn's paid Tripo plan (rights in generated content belong to him) | HD `v3.1-20260211`, face_limit 5000, texture off | Text prompt (below) | Raw mesh, cleaned in Blender |
+| 2027-01-01 | `hp_boss_gate_seal` | Tripo AI, text-to-3D | paid plan | HD `v3.1-20260211`, face_limit 5000, texture off | Text prompt (below) | same |
+| 2027-01-01 | `hp_s2_foundry_crucible_gantry` | Tripo AI, text-to-3D | paid plan | HD `v3.1-20260211`, face_limit 5000, texture off | Text prompt (below) | same |
+| 2027-01-01 | `hp_s2_foundry_stack_chunk` | Tripo AI, text-to-3D | paid plan | HD `v3.1-20260211`, face_limit 5000, texture off | Text prompt (below) | same |
+| 2027-01-01 | all four | Blender 5.3.1 cleanup, export and preview scripts | n/a | n/a | raw Tripo GLBs, kit atlases | Scripts written by an AI assistant (Grok Bot) |
+
+Meshy: **not used**.
+
+## Tripo calls
+- 4 × `tripo_text_to_model` (one attempt per prop, no retries), submitted 2027-01-01 12:42 PM ET. Task ids:
+  - printer: `01a2d258-58cf-7ad9-b7fc-b8caad82715b` → model `01a2d259-b6a4-793f-9ce6-5f598d26985f`
+  - gate: `01a2d258-5fac-70ee-92bd-6145d0106ad2` → model `01a2d259-662e-7f1d-b8b2-0de30a6e825a`
+  - crucible: `01a2d258-65df-7a49-b464-18bc54a8a22c` → model `01a2d259-885b-7371-9901-e69387b59a8a`
+  - stack: `01a2d258-7135-7328-9555-d445fe5433a4` → model `01a2d259-7d42-78ec-8aa7-c193384535e1`
+- 4 × `tripo_export_model` (GLB download of each pick).
+- Status reads (`tripo_get_model_task`, `tripo_get_model_asset`, `tripo_get_model_export`) only.
+- Credits: the Tripo connector responses did not show a credit charge or balance. By Tripo's published API table, HD text-to-3D without texture is the cheapest option (listed as 10 credits for H2/H3), so about 40 credits for 4 generations is the reference estimate, not a confirmed charge.
+
+## Prompts (verbatim)
+Negative prompt for all four: `red, text, letters, logo, brand, people, characters, background scenery, ground plane`
+
+1. printer: `Single isolated game prop, stylized cel-shaded anime sci-fi 3D printer core: a compact gantry with two vertical brushed steel posts and a top crossbeam, a detailed print head hanging in the middle of the beam with a nozzle, and a round raised print bed below with a glowing cyan ring. A small angled control console at the front with a glowing purple screen panel. Brushed steel, black hexagonal heat tiles, thin gold trim. Clean hard-surface shapes, plain background.`
+2. gate: `Single isolated game prop, stylized cel-shaded anime sci-fi boss gate energy seal: a flat circular ornate ring, brushed steel outer frame, black hexagonal heat tile band, intricate gold filigree ring, and a glowing purple energy core disc in the centre with a hexagonal lattice. Front facing, symmetrical, clean hard-surface shapes, plain background.`
+3. crucible: `Single isolated game prop, stylized cel-shaded anime industrial foundry: a heavy charcoal steel pouring ladle crucible with a spout, filled with glowing furnace-orange molten metal, hung by a steel yoke and hook from a short overhead gantry beam on two legs. Gold trim bands, black hexagonal heat tiles, rivets. Clean hard-surface shapes, plain background.`
+4. stack: `Single isolated game prop, stylized cel-shaded anime industrial foundry furnace stack hero chunk: a tall tapered charcoal steel smelter tower with a wide arched furnace mouth glowing furnace orange at the base, gold trim bands, black hexagonal heat tile panels, side pipes and a short chimney top. Clean hard-surface shapes, plain background.`
+
+No image inputs were uploaded. The concept images (05_printer_hub.jpg, boss_gate_sector1_v2.jpg, Sector 2 v2 images) were used only as human/AI visual reference for the prompts and palette.
+
+Unity paths: `Assets/_Game/Environment/HeroProps/` and `concept-art/world/2027-01-01/hero-props/`.

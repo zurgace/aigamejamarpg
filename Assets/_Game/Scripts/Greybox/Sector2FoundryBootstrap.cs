@@ -104,16 +104,17 @@ namespace Game.Greybox
             Lanes(86f, 94f);
             Lanes(94f, 106f);
             Place("s2_k1_printer_room_14x16", new Vector3(0f, 0f, 106f));
-            Place("s2_c20_printer_4x4", new Vector3(-4f, 0f, 114f), -90f);
+            PlacePrinter("s2_c20_printer_4x4", new Vector3(-4f, 0f, 114f));
             Place("s2_c21_checkpoint_pad_2x2", new Vector3(0f, 0f, 110f));
             Place("s2_c24_k2_corridor_6x10", new Vector3(0f, 0f, 122f));
             Place("s2_c21_checkpoint_pad_2x2", new Vector3(0f, 0f, 130f));
             Place("s2_c23_boss_gate_6x6", new Vector3(0f, 0f, 132f));
+            HeroPropVisual.Place("hp_boss_gate_seal", new Vector3(0f, 3f, 131.5f), 0f, false);
             Place("s2_arena_connector_6x2", new Vector3(0f, 0f, 134f), 180f);
             BuildArena(148f);
             Place("s2_arena_connector_6x2", new Vector3(0f, 0f, 164f));
             Place("s2_k1_printer_room_14x16", new Vector3(0f, 0f, 164f));
-            Place("s2_c20_printer_4x4", new Vector3(-4f, 0f, 172f), -90f);
+            PlacePrinter("s2_c20_printer_4x4", new Vector3(-4f, 0f, 172f));
             Place("s2_c21_checkpoint_pad_2x2", new Vector3(0f, 0f, 168f));
             Place("s2_deck_arrival_8x8", new Vector3(0f, 0f, 184f));
             Place("s2_g2_wall_left_12x10", new Vector3(-2f, 0f, 186f), 0f, true, true);
@@ -133,6 +134,9 @@ namespace Game.Greybox
             Place("s2_cache_platform_4x4", new Vector3(-12f, 5f, 90f));
             Place("s2_bg_stack_cluster", new Vector3(-50f, -20f, 60f), 20f, false);
             Place("s2_bg_foundry_stack_24m", new Vector3(40f, -16f, 20f), 0f, false);
+            Place("s2_fd7_furnace_wall_8x12", new Vector3(12f, 0f, 100f), -90f, false);
+            HeroPropVisual.Place("hp_s2_foundry_crucible_gantry", new Vector3(10.5f, 0f, 100f), -90f, false);
+            HeroPropVisual.Place("hp_s2_foundry_stack_chunk", new Vector3(11f, 0f, 22f), 180f, false);
 
             PrinterStation.Create("sector2_preboss", new Vector3(-4f, 0f, 114f), new Vector3(-1f, 0.9f, 114f), 2);
             PrinterStation.Create("sector2_postboss", new Vector3(-4f, 0f, 172f), new Vector3(-1f, 0.9f, 172f), 2);
@@ -201,7 +205,14 @@ namespace Game.Greybox
             Place("s2_b5_barrier_tall_4x2", new Vector3(6f, 0f, zc - 4f));
         }
 
-        void Place(string piece, Vector3 position, float yaw = 0f, bool collide = true, bool wallRun = false)
+        void PlacePrinter(string piece, Vector3 position)
+        {
+            var printer = Place(piece, position, -90f);
+            HeroPropVisual.HidePrinterColumn(printer);
+            HeroPropVisual.Place("hp_printer_core", position, -90f, true);
+        }
+
+        GameObject Place(string piece, Vector3 position, float yaw = 0f, bool collide = true, bool wallRun = false)
         {
             GameObject prefab = _kit != null ? _kit.Find(piece) : null;
             GameObject go;
@@ -224,6 +235,7 @@ namespace Game.Greybox
                 go.layer = 8;
                 go.tag = "WallRunnable";
             }
+            return go;
         }
 
         static void PrepareColliders(GameObject root, bool collide)

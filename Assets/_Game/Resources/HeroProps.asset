@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a071ba651b8f45f99f8aeb45820fb14c, type: 3}
+  m_Name: HeroProps
+  m_EditorClassIdentifier: 
+  props:
+  - {fileID: 100100000, guid: b7ad741ee8d1448d91dd9778719e6b32, type: 3}
+  - {fileID: 100100000, guid: 2f0b8ca0d6ee4770a73ce243fe431f57, type: 3}
+  - {fileID: 100100000, guid: 777e0d83268c4adea7958c07abb0e0e8, type: 3}
+  - {fileID: 100100000, guid: 22dca02006ed45b18a276b2cbf366ce0, type: 3}

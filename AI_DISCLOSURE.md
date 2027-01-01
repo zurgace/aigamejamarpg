@@ -74,3 +74,44 @@ Repo: `concept-art/placeholders/2027-01-01/`
 - **Other tools (not AI):** Blender 5.2.6 for building and export, three.js 0.170.0 (MIT) for the viewer.
 - **Not used:** image or 3D generators, motion capture, Mixamo, or assets, animations or code from any game.
 - **Reference:** written descriptions, public frame data and guides for Sekiro, Metal Gear Rising, Guilty Gear Strive, Tekken 7 and 8, Street Fighter 6 and Melee.
+
+# 2027-01-01: Stand-in humanoid robot concept
+
+**Placeholder.** An original generic humanoid robot stand-in for NPCs, enemies and mannequins in the Asmongold AI Game Jam 2027 entry. The prompts were written from scratch on 2027-01-01 and name no company, product or existing character. No reference images and no LoRA were used.
+
+## Tools and models
+
+Generated locally on Peter's Framework Desktop (user `halo`) with stable-diffusion.cpp, commit `bb5af6a`, launched through `/home/halo/entertainerllm/deploy/systemd/image-run.sh`.
+
+- Diffusion model: `anima-aesthetic-v1.1.safetensors`
+- Text encoder: `qwen_3_06b_base.safetensors`
+- VAE: `qwen_image_vae.safetensors`
+- Settings: 30 steps, CFG 4.5, euler, 832x1216
+- Contact sheet: Python with Pillow 13.0.0 on the box (not an AI tool)
+- No second-pass image edit was run.
+
+## Seeds and pick
+
+- Seeds: 3101, 3102, 3103, 3104
+- Picked: **3101**, for its clean silhouette, readable panel shapes and relatively clear articulated hands.
+
+## Prompt
+
+A sleek, minimalist humanoid robot with adult human proportions, about seven heads tall, and a neutral athletic build. Glossy white shell panels and matte black shell panels cover dark grey mechanical joints. The head is smooth and faceless, shaped like a rounded helmet with swept-back side fins, and has a black visor with a single soft glowing cyan line across it. The torso is clean and segmented, with a white chest plate divided into a few simple sections, black side panels, and a dark grey mechanical midsection connecting to the hips. Articulated hands with five clearly separated fingers, open and empty. Simple plated legs and flat armoured feet. No weapons, no logos, no text, no symbols. Stylized anime character design. Clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, no gradients, no painterly texture. Full body, front view, standing upright and symmetrical, both arms relaxed and held slightly away from the body, both feet slightly apart. Plain light grey background, character-sheet framing, one character only, entire robot visible from head to feet.
+
+## Negative prompt
+
+worst quality, low quality, blurry, jpeg artifacts, text, watermark, signature, logo, brand, symbol, realistic, photorealistic, painterly, gradients, human face, eyes, mouth, hair, clothing, weapons, extra fingers, missing fingers, fused fingers, deformed hands, extra limbs, cropped, multiple characters, busy background
+
+## Paths
+
+Framework: `/home/halo/Pictures/jam-concepts/robot-standin/2027-01-01/`
+- `fronts/robot_seed3101.png`, `fronts/robot_seed3102.png`, `fronts/robot_seed3103.png`, `fronts/robot_seed3104.png`
+- Prompts in `prompts/`, generation script `run_robot.sh`, logs in `run_robot.log` and `fronts/*.log`
+
+Box: `/workspace/jam-style-tests/robot-standin-2027-01-01/`
+- All four fronts and the other original files: `2027-01-01/`
+- Pick: `concept-art/placeholders/2027-01-01/robot-standin/robot_pick_seed3101.png`
+- Contact sheet: `robot_contact_sheet.png`
+
+The pick copy and contact sheet were created on the box only.

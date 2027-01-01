@@ -1,9 +1,25 @@
-# [TITLE] — Game Design Document v0.7.1 (revised draft)
+# [TITLE] — Game Design Document v0.7.3 (revised draft)
 
 > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
+
+## Changelog v0.7.3 (Jan 1, 2027)
+
+- **Stolen signature moves (Peter approved building them as real moves, 4:25 PM ET):** added [signature-moves-spec.md](signature-moves-spec.md) and [unity-brief-signature-moves.md](unity-brief-signature-moves.md). §10.2 now lists the per-move mana costs (Command Sweep 25, Wheelstep Rhythm 25, Pocket Astrolabe 25, Foldstep Draw 25, Second Step 25, Foundry Piston 35, Catchline Draw 15, Field Prism 35, Lantern Exchange 35; PROPOSED), the build status at `f716ecc`, and the slot fill order. §4.4.1 points to the assigned costs. §10.2 now records that Sector 3 granting is fixed.
+- **Unity integration (§13.1):** row 11 adds the signature-move routing fix. The current status adds two OPEN rows: five signature abilities fall through to the quick draw (`Player/KatanaCombatController.cs:544`) and all signatures fire from V / D-pad Right; Field Prism is an instant burst. The Miyako reward row now says the Lantern Exchange heal cap resets only on death retry.
+- AI tools: **Grok Bot**.
+
+## Changelog v0.7.2 (Jan 1, 2027)
+
+- **Sector structure — DECIDED by Peter, 4:19 PM ET:** every sector runs **hallway map → rest checkpoint → hallway map → jump-quest map → printer + boss**, "rinse and repeat, with liberties on size of hallway maps and jump quest maps". Robots fight only in the hallways. S1's skybridge gaps become S1's jump quest (jump and dash only), S3's spiral stays S3's jump quest, S2 gets a new wall-run and wall-jump jump quest, and S4 follows the same pattern. The final approach becomes hallway → rest → Cradle (§2, §5, §8.5, §11). Full layout: [sector-structure-spec.md](sector-structure-spec.md).
+- **Resources — DECIDED by Peter, 4:24 PM ET:** rest stops "replenish mana, stamina, health"; "special moves should cost some mana, and stamina is used for the 'parkour' moves". Adds a **mana** bar for Reversed Tide and stolen signature moves, and a **stamina** bar for double jump, air dash, wall run, wall jump, cliff dive and self-catch (§3, §4.4.1, §4.9, §5, §10.1). Full spec: [resources-spec.md](resources-spec.md).
+- **Rest checkpoints** get the same instant base link and one-button return as the post-boss printers (§10.1).
+- **PROPOSED tuning:** sector sizes, squad placement, rest-stop minutes, the S2 wall-run **trial** (recommended, flagged for Peter), mana and stamina numbers, the free ground dodge, the soft-lock guard and HUD colours.
+- **Pacing (§11):** rest stops and new jump quests add about **+1.85 / +3.15 min** skilled / first-timer when Miyako is fought and **+1.20 / +2.10** when she is picked. MVP estimates: **37.6 / 60.7** fought, **31.3 / 51.0** picked. XP unchanged at **1,129 / 842**.
+- **Signature moves:** Peter approved building the 8 stolen signature moves as real moves (4:25 PM). Per-move mana costs live in the separate signature-moves-spec.md; this GDD gives cost bands only.
+- AI tools: **Grok Bot**.
 
 ## Changelog v0.7.1 (Jan 1, 2027)
 
@@ -242,7 +258,7 @@ NEXT SECTOR ... → FINAL BOSS → RESCUE → MASK-SLIP ENDING
 - Combat: read telegraphs, parry instead of dodging when safe, break posture, deathblow.
 - Progression: gain levels from collected scrap and refine stolen abilities before the next boss.
 
-**Session structure:** linear sectors connected by traversal lanes. Each sector ends at a boss gate with a printer checkpoint just before it. Death respawns at the last checkpoint (printer or sector start) with scrap kept; deaths during a boss fight respawn at the boss gate checkpoint (§4.3).
+**Session structure:** linear sectors connected by traversal lanes. **v0.7.2 — DECIDED (Peter, 4:19 PM):** each sector runs **hallway map → rest checkpoint → hallway map → jump-quest map → printer + boss**; robots fight only in the hallways. Each sector ends at a boss gate with a printer checkpoint just before it. Death respawns at the last checkpoint (printer, rest checkpoint, jump-quest start or sector start) with scrap kept; deaths during a boss fight respawn at the boss gate checkpoint (§4.3).
 
 
 ### 2.1 Protagonist, astral left hand and scrap intake (v0.6.0)
@@ -390,6 +406,8 @@ The same rule applies in §4.1, §4.5 and §10.5.
 
 Rebinding in settings (target tier).
 
+**Resources (v0.7.2, DECIDED by Peter, 4:24 PM; costs PROPOSED):** no new buttons. **Mana** powers Reversed Tide (V / D-pad Right) and the stolen-ability slots (F, R, C). **Stamina** powers double jump, air dash, wall run, wall jump, cliff dive and self-catch on the existing movement buttons. Basic katana attacks, parry, guard, single jump and the ground dodge stay free. See §4.4.1 and §4.9.
+
 ---
 
 ## 4. Katana combat
@@ -477,6 +495,16 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 
 - Focus 0–100. Gain: +10 per perfect parry, +4 per hit landed, +2 per normal parry.
 - **v0.6.1:** the former stretch **Iaido Draw** is superseded by the starter quick draw **Reversed Tide** (§4.7), which costs no Focus. No Focus move is required for the MVP.
+
+### 4.4.1 Mana (v0.7.2, PROPOSED tuning)
+
+Mana replaces Focus as the resource for special moves. Full spec: [resources-spec.md](resources-spec.md) §1.
+
+- **Max mana:** **100** at level 1, **+5 per level**, **145** at level 10.
+- **Costs:** Reversed Tide **15**, keeping its **4.0 s** cooldown (**3.0 s** from level 7). Signature moves use bands: **light 15**, **medium 25**, **heavy 35**; per-move costs live in [signature-moves-spec.md](signature-moves-spec.md) §4: Command Sweep 25, Wheelstep Rhythm 25, Pocket Astrolabe 25, Foldstep Draw 25, Second Step 25, Foundry Piston 35, Catchline Draw 15, Field Prism 35, Lantern Exchange 35 (PROPOSED). Level-up moves cost no mana.
+- **Gains:** **+6** per perfect parry, **+15** per deathblow. Full at rest checkpoints, printers, respawn and Retry.
+- Not enough mana: the move does not start and no cooldown starts.
+- Focus stays in saves for compatibility but is hidden and not spent.
 
 ### 4.5 Combat tuning table (single place for implementers)
 
@@ -729,6 +757,25 @@ From `mapping.md`, in priority order:
 
 ---
 
+### 4.9 Stamina (v0.7.2, PROPOSED tuning)
+
+Full spec: [resources-spec.md](resources-spec.md) §2–3.
+
+| Item | Value |
+|---|---|
+| Max stamina | **100**, fixed |
+| Double jump / air dash | **12 / 15** |
+| Wall run | **6** on attach + **8 per second** |
+| Wall jump / cliff dive / self-catch | **8 / 6 / 6** |
+| Single jump, ground dodge, ledge grab, rails, lifts | **0** |
+| Regeneration | Grounded, after **0.25 s**, **50 per second**; none in the air or on a wall |
+
+- **Dodge:** the ground dodge stays **free**, because it answers red attacks and already has i-frames and a 0.45 s cooldown. Only the air dash, the parkour use of the same button, costs stamina.
+- **Soft-lock guard:** jump-quest starts, landing pads (after 0.25 s standing), fall recovery and respawn refill stamina to full; a move required by the current gap is never refused for low stamina. Each required chain between pads costs at most **60**.
+- **HUD (PROPOSED):** mana bar **#4F7CFF** and stamina bar **#FF9F1C**, labelled, under posture in the top-left panel.
+
+---
+
 ## 5. Movement and traversal
 
 Target feel: fast, momentum-friendly, forgiving landings, readable arcs. Reference feel only; build from scratch.
@@ -758,7 +805,7 @@ Camera: third-person orbit, 4.5 m behind, collision pull-in, lock-on for combat.
 
 - **External pull input (PROPOSED):** the player controller accepts one **external horizontal velocity** vector, used by Vela's gravity well (§6.4). Add it after normal movement integration, then resolve collisions and clamp to the arena. Ignore it during the 0.18 s dodge or air dash; apply it in the air without changing vertical physics; during a wall run apply only its component along the wall. Within 1.0 m of the arena perimeter, Vela's well applies no pull. Clear the input when the well ends and on break, stagger, misfire, deathblow, player death or reset. It does not change facing, lock inputs, consume dashes or reset jumps.
 
-**Traversal lanes:** each sector is a linear corridor (2–3 min) with 1–2 optional side caches. Each later sector teaches the traversal power stolen from the previous boss (§5.1).
+**Traversal lanes:** each sector is a linear corridor (2–3 min) with 1–2 optional side caches. **v0.7.2 (DECIDED, Peter, 4:19 PM):** each sector is split into hallway A → rest checkpoint → hallway B → jump-quest map → printer + boss ([sector-structure-spec.md](sector-structure-spec.md)). Each later sector teaches the traversal power stolen from the previous boss (§5.1).
 
 ### 5.1 Traversal unlocks and gating (v0.6.1)
 
@@ -771,6 +818,7 @@ Traversal powers come only from boss steals and are **permanently available in p
 | **Wall jump** | Whoever fills **slot 2** | `OnAbilityAcquired(WallJump, girlId, 2)` | Jump during a wall run: **2.2 m** high, **6 m/s** away from the wall. Without along-wall input, launch angle is **62.6° above horizontal**. With along-wall input, also **8.0 m/s** tangent. Up to 3 wall runs per airtime |
 | **Cliff dive and self-catch** | Whoever fills **slot 2** | `OnAbilityAcquired(CliffDiveSelfCatch, girlId, 2)` | **PROPOSED:** dive from an edge when solid ground is at least **6 m** below. Walking off a marked dive cliff starts the dive after coyote time; elsewhere, press **Left Ctrl / L3** while airborne. After a **0.10 s** tuck, descend at **10 m/s** and move forward at up to **4 m/s**. Press **Jump** from **0.10 s after the dive starts until 0.2 m above the ground** to self-catch |
 
+- **Sector 2 jump-quest trial (v0.7.2, PROPOSED, flagged for Peter):** the S2 jump quest comes before the slot 2 boss, so wall run is not yet unlocked. Recommended: a trial pylon at the jump-quest entrance allows wall run and wall jump **only inside the S2 jump-quest map**. The trial ends at the exit gate before the pre-boss printer, never grants cliff dive, and is never saved as an unlock. The permanent acrobatics pack still comes from slot 2. Fallback: the S2 jump quest requires double jump only.
 - **Double-jump flavours:** Lian's command-seal step, Kaede's quick turning step, or Mireille's ballet-like second leap. Same physics for all three. Slot 1 also fires `OnAbilityAcquired` for her signature ability.
 - **Flags:** `DoubleJumpUnlocked` and `AcrobaticsUnlocked` default to false. Set them only at the 1.30 s acquisition point in §2.2, once. The acrobatics flag covers wall run, wall jump, cliff dive and self-catch.
 - **Coyote time and buffer:** keep **0.12 s** coyote time and **0.12 s** jump buffer. A press during coyote time after walking off a normal ledge is the ground jump. After that, a fresh press uses double jump if unlocked. Before double jump unlocks, an early air press is buffered only if landing occurs within 0.12 s.
@@ -1547,6 +1595,8 @@ E = engine start; + = center; 1–5 = operator plinths.
 
 ### 8.5 Stretch Sector 4 — Lantern Ward (v0.6.9)
 
+- **v0.7.2 structure (DECIDED, Peter, 4:19 PM):** Sector 4 follows the same pattern: hallway A (S4-S1) → rest checkpoint → hallway B (S4-S2, S4-S3) → jump quest → printer + Miyako. **PROPOSED jump quest, the Lantern Span:** a 12 m double-jump gap, a 20 m wall-run and wall-jump gap, and an 8 m cliff dive with self-catch, about 100 m. All are guaranteed after slot 2.
+
 - **Decided by Peter (v0.6.9):** insert stretch Sector 4, the **Lantern Ward**, **after the Sector 3 post-boss printer and before the drop shaft to the Bottom**. It is Miyako's sector (§6.5) and is skipped, with no replacement, when Miyako is picked. The earlier placement before the Crown Spire was not chosen. She is not in the main ordered list and does not change the main-slot lineup or its operators. The **Heptarch Engine remains the final boss**. Miyako grants **Lantern Exchange** on defeat.
 
 ### 8.6 Sector 2–3 environmental hazards (proposed)
@@ -1708,13 +1758,14 @@ Rules: at most 2 robots attack at once (attack tokens), and at most one of them 
 - **Home-base starter cache (v0.5.8, adopted):** one gold **#F2C94C** cache at local **(−4, 0, 3)** in the home-base printer room only, with **30 XP/scrap**. Cache body **0.8 × 0.8 × 0.8 m** (World's PROPOSED size, adopted). It is collected automatically within 1 m and does not reset on death or scene load. It adds **30 XP** and does not yet cause a level-up. The home-base printer shows how stolen abilities will be refined; the player interacts once to unlock the exit. The T0 training Striker drops no XP/scrap.
 - **Sector 1:** in both builds, main-path robot drops give **78 XP/scrap**, plus **30** from squad clears = **108**. Optional detours add up to **65 XP/scrap**, and the boss gives **80 XP/scrap**.
 - Printers: the home base after T0 and before Sector 1, and one checkpoint before each boss gate (and after each boss). No other printer room has a scrap cache.
+- **Rest checkpoints (v0.7.2, DECIDED, Peter, 4:19 and 4:24 PM):** each sector's rest checkpoint links instantly to the home base with the one-button return, and replenishes mana, stamina and health. Rest stops give no XP or scrap.
 - **Home-base link — decided (Peter, 3:55 PM):** every post-boss printer links instantly to the home base, with a one-button return to the same spot. The final-approach printer also links (**DECIDED (coordinator), open to change if Peter objects**). Details in §10.6.
 
 ### 10.2 Stolen boss gear and abilities (v0.6.1)
 
 After the **final deathblow**, the hero's astral hand takes the defeated girl's signature armor and tech (§2.2). She remains in her full-coverage plug suit (§2.3). The hero immediately modifies that gear and attaches it to his own equipment and **gains her ability at level 1, for free**. This replaces the former boss-gear blueprint system. The signature ability belongs to **the defeated girl**; traversal packs belong to the **boss slot** (§7.2). Robots still drop scrap (§10.1). Boss scrap awards are unchanged.
 
-**Signature abilities by girl:** **Kaede — Foldstep Draw** (`FoldstepDraw`), **Mireille — Second Step** (`SecondStep`), **Iris — Wheelstep Rhythm** (`WheelstepRhythm`), **Noa — Catchline Draw** (`CatchlineDraw`), **Vela — Field Prism** (`FieldPrism`), **Astra — Pocket Astrolabe** (`PocketAstrolabe`). Also **Lian — Command Sweep** and **Rhea — Foundry Piston**. At `4774a77`, `GearTearSequence.Acquire()` grants abilities for Sector 1 and Sector 2 only; Sector 3 stores the gear and credits 120 XP/scrap but does not yet grant Pocket Astrolabe or Field Prism.
+**Signature abilities by girl:** **Kaede — Foldstep Draw** (`FoldstepDraw`), **Mireille — Second Step** (`SecondStep`), **Iris — Wheelstep Rhythm** (`WheelstepRhythm`), **Noa — Catchline Draw** (`CatchlineDraw`), **Vela — Field Prism** (`FieldPrism`), **Astra — Pocket Astrolabe** (`PocketAstrolabe`). Also **Lian — Command Sweep** and **Rhea — Foundry Piston**. Sector 3 granting is **FIXED** since `b5ecd6c`: at `f716ecc`, `GearTearSequence.Acquire()` grants and announces Pocket Astrolabe or Field Prism (`Flow/GearTearSequence.cs:148-153`).
 
 **Every ability value and input below is PROPOSED.** A target run gives **3 abilities**, one from each sector boss; MVP gives the Sector 1 and Sector 2 abilities, plus the Conductor ability if built. Each ability works on its own, and any combination of three works without requiring a synergy.
 
@@ -1740,10 +1791,12 @@ After the **final deathblow**, the hero's astral hand takes the defeated girl's 
 - White `#FFFFFF` and red `#E0402F` remain **enemy** telegraphs only. Hero abilities use the source girl's palette mixed with cyan astral traces. **Enemies, including robots and bosses, do not parry hero abilities.** Mireille's counter stance is the exception only in her own fight: if the player hits her counter, she still counters as before.
 - Against a Bulwark, abilities not listed as breaking or bypassing its frontal shield are blocked and fire `OnPlayerAttackResolved(Blocked)`. Other hits use the existing player-hit resolution. Rhea's boss super armor still applies: full HP damage and 50% posture. Abilities follow the boss death rule and never kill a boss without a deathblow.
 - No ability stuns or interrupts a boss during a red attack, a phase transition or the giant-punch spectacle.
+- **Mana (Peter, 4:24 PM; costs PROPOSED):** each signature move costs mana from the bands in [resources-spec.md](resources-spec.md) §1.2: Command Sweep 25, Wheelstep Rhythm 25, Pocket Astrolabe 25, Foldstep Draw 25, Second Step 25, Foundry Piston 35, Catchline Draw 15, Field Prism 35, Lantern Exchange 35. Cooldowns stay. Full values and frame data: [signature-moves-spec.md](signature-moves-spec.md).
+- **Build status (Peter approved building the stolen signature moves as real moves, 4:25 PM):** at `f716ecc`, Foldstep Draw, Second Step, Command Sweep, Catchline Draw and Wheelstep Rhythm fall through to the Reversed Tide quick draw (`Player/KatanaCombatController.cs:544`), and every signature is fired from **V / D-pad Right** because F, R and C are not bound. Foundry Piston, Pocket Astrolabe and Lantern Exchange are implemented; Field Prism applies six instant hits instead of deploying a turret. Build order: [unity-brief-signature-moves.md](unity-brief-signature-moves.md).
 
 **Input model (PROPOSED):**
 - **MVP: one slot.** A newly stolen ability **auto-equips**, replacing the current one. All acquired abilities remain owned, and the player can switch for free at any printer.
-- **Target: three slots.** Each new ability fills an empty slot. If an optional fourth boss gives a fourth ability, the newest fills storage and the player chooses at the next printer; the player may also swap abilities for free at any printer.
+- **Target: three slots.** Each new ability fills the lowest empty slot, in acquisition order: Sector 1, Sector 2, Sector 3, then Sector 4. If an optional fourth boss gives a fourth ability, the newest fills storage and the player chooses at the next printer; the player may also swap abilities for free at any printer. Cooldowns belong to the ability, not the slot. **V / D-pad Right** never holds a signature; it always plays Reversed Tide.
 
 | Slot | Keyboard | Gamepad | Tier |
 |---|---|---|---|
@@ -1859,6 +1912,7 @@ Levels **1–10**. Each level above 1 adds **+10 max HP** and **+5 max posture**
 | 9 | 780 | **+10% basic katana damage**, beyond the HP and posture increase |
 | 10 | 840 | **+10% basic katana posture damage** |
 
+- **Mana growth (v0.7.2, PROPOSED):** max mana is 100 at level 1 and grows by 5 per level to 145 at level 10 (§4.4.1). No level unlocks traversal or changes stamina.
 **Level 9 and 10 bonuses (v0.6.7, PROPOSED):** level 9 adds **10% HP damage** and level 10 adds **10% posture damage** to every included attack below. Level 9 changes damage only; level 10 keeps that damage bonus and adds the posture bonus.
 
 | Attack | Receives level 9 and 10 bonuses | Level 10 values: damage / posture |
@@ -1955,6 +2009,19 @@ Full spec: [home-base-spec.md](home-base-spec.md). Structure **decided by Peter,
 ---
 
 ## 11. Pacing: 45–60 min target
+
+**v0.7.2 sector structure (DECIDED, Peter, 4:19 PM):** each sector runs hallway A → rest checkpoint → hallway B → jump quest → printer + boss; the final approach runs hallway → rest → Cradle. Layouts: [sector-structure-spec.md](sector-structure-spec.md) §4.
+
+| Route | Before v0.7.2 (skilled / first-timer) | After v0.7.2 (skilled / first-timer) |
+|---|---:|---:|
+| MVP, Miyako fought | 35.7 / 57.5 | **37.6 / 60.7** |
+| MVP, Miyako picked | 30.1 / 48.9 | **31.3 / 51.0** |
+| Target, Miyako fought | 35.8 / 57.6 | **37.7 / 60.8** |
+| Target, Miyako picked | 30.2 / 48.9 | **31.4 / 51.0** |
+
+- Added time when Miyako is fought: rest stops 5 × 0.15 / 0.25 = +0.75 / +1.25; S2 jump quest +0.40 / +0.70; S4 Lantern Span +0.50 / +0.80; S1 reorder +0.10 / +0.15; S3 halls +0.10 / +0.15; resources +0.00 / +0.10. Total **+1.85 / +3.15**. When Miyako is picked: 4 rest stops +0.60 / +1.00, no S4, total **+1.20 / +2.10**. PROPOSED estimates.
+- Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** All four estimates clear it. The 30+ minute floor and 45–60 minute target are our own. First-timer runs with Miyako fought sit at about 60–61 min, at the top of our target.
+- XP/scrap unchanged: **1,129** fought, **842** picked.
 
 **Full flow for MVP and Target:** Title → Pairing Lounge (pick 1 of 9) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway → Sector 2 Foundry Stacks (shortened in MVP) → Sector 3 Crown Spire → final approach → Heptarch Engine → ending. **With stretch Sector 4 (v0.6.9):** Sector 3 Crown Spire → Sector 3 post-boss printer → **Sector 4 Lantern Ward** → drop shaft to the Bottom → final approach. Sector 4 is skipped when Miyako is picked. Segments 1, 2 and 2a are the **intro segment, 7 min** in total (§6.2.1).
 
@@ -2160,6 +2227,13 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 - **Story state:** a runtime run-state object saved to JSON holds the `RunLineup` (roster version, picked girl, sector bosses, final operators, forced flag), `claimed_gear`, `totalXp`, `level`, traversal flags, abilities, ability levels and refinement charges. Save scrap only as `totalXp`; there is no separate spendable scrap balance.
 - **Greybox first:** capsule hero, primitive bosses, readable telegraph colors (white = parryable, red = unparryable). Build the vertical slice with one girl, then add a second girl of the same archetype to verify the modular framework before producing all eight.
 
+### 13.2 Sector structure and resources (v0.7.2, PROPOSED build notes)
+
+- **Sector structure:** [unity-brief-sector-structure.md](unity-brief-sector-structure.md). Order: rest checkpoint prefab → Sector 2 with the wall-run trial → Sector 1 → Sector 3 → final-approach rest → Sector 4 (stretch) → checkpoint/Retry/save pass. About **5.9 person-days**. World layout list: [world-brief-sector-structure.md](world-brief-sector-structure.md).
+- **Resources:** [unity-brief-resources.md](unity-brief-resources.md). Order: stamina bar + soft-lock guard → mana bar + Reversed Tide cost → signature move mana costs → gains and refills → level growth, save and HUD polish. About **2.4 person-days**. New Player/PlayerResources.cs.
+- **HUD:** mana bar **#4F7CFF** and stamina bar **#FF9F1C** under posture in the top-left panel, with labels and icons, on a dark panel.
+- **Current placements at 58a5f9b:** Sector 1 squads Greybox/Sector1SkybridgeBootstrap.cs:117-119; Sector 2 squads Greybox/Sector2FoundryBootstrap.cs:313-314; Sector 3 squads on the spiral Greybox/Sector3ApproachBootstrap.cs:280-282; Sector 4 squads Greybox/Sector4LanternWardBootstrap.cs:349-351; final approach Greybox/CradleChamberBootstrap.cs:130,146-147. Base links Flow/HomeBaseTravel.cs:31-38.
+
 ### 13.1 Unity changes for v0.6.0–v0.6.3 (PROPOSED)
 
 This list is based on the `claude-mode` build as of Jan 1, 2027.
@@ -2176,7 +2250,7 @@ This list is based on the `claude-mode` build as of Jan 1, 2027.
 | 8 | **Starter kit — playtest priority** | Reuse existing light, heavy, single jump, dash and parry/guard from 4f55c04. Add fixed forward steps and **Reversed Tide** on **V / D-pad Right**. Set dash i-frames to **0.00–0.20 s**. Keep cooldown 0.45 s from dash start and deathblow approach 0.12 s. Lock all non-starter moves at level 1 (§4.7) |
 | 9 | **BossSlotResolver** | Replace the lineup roller with `BossSlotResolver` and an ordered `BossRoster` list: **Lian, Kaede, Mireille, Iris, Rhea, Noa, Astra, Vela**. Resolve by `GirlData.bossSlot`. Remove seed display from results and pause screens. Keep saved `RunLineup` |
 | 10 | **GirlData and slots** | Add `bossSlot`, `isOptionalSector4` (Miyako, G9, stretch Sector 4; v0.6.9), `stolenAbility`, hero attachment socket and `unlockedAbilityPrefab`. Set Iris to slot 2, Rhea and Noa to slot 2, Astra and Vela to slot 3. Resolve Titan growth from the **sector slot**, not from Iris's fighting style. Do not renumber the existing `FightingStyle` enum; Iris may retain Conductor as her animation base while `bossSlot = 2` |
-| 11 | **Ability system** | Add an ability inventory and controller with cooldowns, passive traversal slots, one MVP active slot and three Target active slots. Bind **F / RT, R / LT, C / D-pad Down**. Add `OnAbilityAcquired(abilityId, girlId, slot)` and `OnAbilityUsed(abilityId, slot)`. The 1.30 s gear-tear point attaches the stolen gear to the hero and grants abilities instead of unlocking a blueprint. Keep the implemented order in `GearTearSequence.Acquire()`: **abilities first** (slot traversal, then signature ability), **then scrap credit**, **then `OnBossGearAcquired(bossId, gearId)`** and `OnBossRewardsGranted` (§2.2). Add the missing Sector 3 abilities. Make all grants idempotent by boss ID |
+| 11 | **Ability system** | Add an ability inventory and controller with cooldowns, passive traversal slots, one MVP active slot and three Target active slots. Bind **F / RT, R / LT, C / D-pad Down**. Add `OnAbilityAcquired(abilityId, girlId, slot)` and `OnAbilityUsed(abilityId, slot)`. The 1.30 s gear-tear point attaches the stolen gear to the hero and grants abilities instead of unlocking a blueprint. Keep the implemented order in `GearTearSequence.Acquire()`: **abilities first** (slot traversal, then signature ability), **then scrap credit**, **then `OnBossGearAcquired(bossId, gearId)`** and `OnBossRewardsGranted` (§2.2). Add the missing Sector 3 abilities. Make all grants idempotent by boss ID. **Signature moves (4:25 PM):** route each equipped ability to its own move instead of `TryStartQuickDraw()` (`Player/KatanaCombatController.cs:544`), move signatures off V / D-pad Right onto the ability slots, give each ability its own cooldown, and charge mana per [resources-spec.md](resources-spec.md) §1.2 |
 | 12 | **Ability slot UI** | Show equipped signature abilities, cooldown sweeps and key/gamepad prompts. Show passive traversal unlocks in a small notification and in the pause menu. Empty MVP slots are hidden |
 | 13 | **Traversal** | Add saved `DoubleJumpUnlocked` and `AcrobaticsUnlocked`, false by default. Existing wall run and wall jump in `ThirdPersonPlayerController.cs` must check `AcrobaticsUnlocked`. Add double jump, cliff dive, self-catch and marked hard-landing damage. IDs: `DoubleJump`, `WallRun`, `WallJump`, `CliffDiveSelfCatch`. Update greybox routes |
 | 14 | **XP and levels** | Add saved total XP and level, an **XP bar** and level number on the HUD, and `OnLevelUp(previousLevel, newLevel)`. Create a `ProgressionTable` ScriptableObject containing cumulative thresholds and unlocks for levels 1–10, plus robot, squad-clear and boss rewards. Check unlocks before every level-gated attack. Set cumulative XP/scrap thresholds to **0, 60, 135, 210, 290, 440, 550, 720, 780, 840**. Retain the serialized `scrap` fields and label their values **XP/scrap**; `Sector3.asset.scrap = 120` credits 120 XP. Remove the former MVP transition award; retain support for the optional short-route bonus in §10.5 **At `4774a77`:** `RunState.LevelXp` matches these thresholds; level 3–6 moves and the level-up toast were added in `4fd6905`. |
@@ -2223,6 +2297,8 @@ Checked read-only on `claude-mode` at **`6c0b4da`**, newer than **`c17d05b`**; `
 | Sector 2 Target HP missing | **FIXED** | `ab10d47`, `ac82335` | `Assets/_Game/Resources/Boss/Sector2.asset:17-19` stores 360 Target and 280 MVP HP per segment; `Data/SectorData.cs:14` selects by `Flow/BuildProfile.cs:12-29`. The default profile is still MVP; enable `TARGET_BUILD` or `Resources/BuildProfile` for Target |
 | Noa debug spawn and availability checks | **FIXED** | `43227fb`, `4e9f7db` | `Flow/BossSlotResolver.cs:12-36` checks Rhea and Noa availability; development-only F7 and pause override at `Greybox/Sector2FoundryBootstrap.cs:59-66`, `:334-338` and `Flow/PauseMenu.cs:187-196`, refused when Noa was picked; cleared at `Flow/RunState.cs:167` and `:203`. Noa still uses `IrisBossController` (`Sector2FoundryBootstrap.cs:368`), and `NoaAvailable` defaults to false |
 | Sector 3 signature abilities not granted | **FIXED** | `b5ecd6c` | `Flow/GearTearSequence.cs:148-153` grants and announces Pocket Astrolabe or Field Prism; `Player/KatanaCombatController.cs:529-537` starts them |
+| Stolen signature moves fall through to the quick draw | **OPEN** | checked `f716ecc` | `Player/KatanaCombatController.cs:521-545`: Foldstep Draw, Second Step, Command Sweep, Catchline Draw and Wheelstep Rhythm reach `TryStartQuickDraw()` at `:544`. They play Reversed Tide, scaled by the ability's refinement level (`FallbackSignatureScale`, `:1229-1244`). All signatures start from V / D-pad Right (`Input/GameInputReader.cs:148`); F, R and C are not bound |
+| Field Prism is an instant burst | **OPEN** | checked `f716ecc` | `Player/KatanaCombatController.cs:684-722` applies six hits of 4 / 3 in one frame to the nearest target within 10 m, with no turret, lifetime or visibility check. Foundry Piston, Pocket Astrolabe and Field Prism share `_pistonCooldown` (`:626`, `:655`, `:689`), and Foundry Piston tags its hit `RedUnparryable` (`:741`) |
 | Phase-transition timer and stinger offset differ | **FIXED** | `629bd34`, `1b5d6f8` | `Bosses/DuelistBossController.cs:149-151`, `:351` and `:168-171` count the 8/3 s from the deathblow press, excluding pause time; `Audio/PrototypeAudio.cs:495-504` starts the stinger at the same point. Scope is Sector 1, as before |
 | Hide ending subtitles | **FIXED** | `db595cb` | `Flow/CaptureSettings.cs:20`, `Flow/PauseMenu.cs:144-146`, `Flow/EndingBeat.cs:84` |
 | Sector 4 never entered from Sector 3 (handoff step 1) | **FIXED** | `2832175`, `c8ff672` | `Flow/RunState.cs:137` sets `Sector4Enabled` and the old overwrite is gone (`:151-152`); `Flow/Sector4Route.cs:8-17` routes to `Cradle_Chamber` when the flag is off. Both routes go there directly after the Sector 3 gear-tear (`Flow/Sector3Flow.cs:35-42`), without stopping at the Sector 3 post-boss printer |
@@ -2241,7 +2317,7 @@ Checked read-only on `claude-mode` at **`6c0b4da`**, newer than **`c17d05b`**; `
 | Curse-lethal warning and death tip (handoff step 8) | **OPEN** | `d6c4b0e`, `8f20152` | The lead time works: `Bosses/MiyakoBossController.cs:323-324` and `:357-375` hold the heal until the warning has lasted **1.0 s**. The visual is only a flashing chartreuse HP bar (`UI/CombatHud.cs:80-83`): **no hatched overlay** and no "CURSE LETHAL" text. There is no `miyako_curse_lethal_warning_01` or other Miyako audio. `Flow/DeathScreen.cs:73-93` has no curse death tip and shows only the checkpoint for Miyako. Curse stacks are not cleared at the end of the fight; they expire after up to 10 s (`Player/PlayerVitals.cs:119-124`) |
 | Ward lantern cleanse | **OPEN** | `34c4984`, `635e317` | Dodging through a lit lantern cleanses one stack (`Greybox/Sector4LanternWardBootstrap.cs:416-424`). Differences: one **static** 8 s cooldown darkens both lanterns (`:386`, `:423`); lanterns stand at radius **10 m** (`:103-104`) instead of 14 m; only an entry into the small collider counts (`:416-420`), not a dodge passing within 2.0 m; starting a dodge while already inside does nothing |
 | Miyako gear-tear (handoff step 9) | **FIXED** | `f5df3a4` | `Flow/Sector4Flow.cs:31-43` starts the shared 2.50 s gear-tear and stays in Sector 4. `Flow/GearTearSequence.cs:105-114` detaches the gear, `:259-264` applies the plug-suit colour, and `:155-168` grants Lantern Exchange, then scrap, then gear acquired |
-| Miyako reward ability (handoff step 10) | **OPEN** | `4a76935` | Lantern Exchange is usable: 15 HP heal, 12 s cooldown, three ticks of 5 / 4 (`Player/KatanaCombatController.cs:547-617`). `_lanternHealed` is **never reset** (`:67`, `:591-598`), so the 45 HP cap lasts for the whole scene instead of each boss encounter, including Heptarch retries. It also counts overhealing and silently replaces the Sector 3 signature ability (`Flow/GearTearSequence.cs:159`); the spec stores the extra ability for a printer choice |
+| Miyako reward ability (handoff step 10) | **OPEN** | `4a76935` | Lantern Exchange is usable: 15 HP heal, 12 s cooldown, three ticks of 5 / 4 (`Player/KatanaCombatController.cs:547-617`). `_lanternHealed` is reset only in `ResetForRetry()` (`:1283`), which runs on death retry (`ThirdPersonPlayerController.cs:619`), so the 45 HP cap lasts across boss encounters until the player dies. It also counts overhealing and silently replaces the Sector 3 signature ability (`Flow/GearTearSequence.cs:159`); the spec stores the extra ability for a printer choice |
 | XP ending at 1,129, or 842 when Miyako is picked | **FIXED** | `686cd99`; originally `f001725`, fallback from `45da707` | **Miyako picked: 842. Miyako fought: 1,129.** At `71fb5d9`, `Enemies/SquadDirector.cs:187-188` awards `ClearBonusXp` as set, and S4-S1 keeps its 0 (`Greybox/Sector4LanternWardBootstrap.cs:347`); the old fallback of 10, which gave **1,139**, is removed. The same commit made `Xp` keep counting past level 10 (`Flow/RunState.cs:364-370`) and gave S4-O1 its 30 XP pickup (`Sector4LanternWardBootstrap.cs:66-76`). Remaining display and wallet work: clear bonuses still add XP only, so the HUD's `Scrap` counter is **65** below XP on the main route and **54** below when Miyako is picked. The new wallet must credit them (§10.6). |
 | Camera step 1 and related fixes | **IN PROGRESS** | reported by coordinator, Jan 1, 2027 | Unity has started camera step 1, the exploration rig (§5.2), plus three fixes: add Miyako to the lock-on search, measure lock-on release from the boss root, and set Iris’s intro to **6 s** instead of 2.67 s. Verify after completion that Miyako can be locked on, Iris releases beyond 30 m, and Iris’s intro lasts 6 s. |
 | Printer still offers retired upgrades | **OPEN** | checked at `71fb5d9` | `Flow/PrinterStation.cs:22-31` and `:152-163` still list the retired Tempered Edge, Posture Breaker, Reinforced Plating and Twin Thrusters, and spending a refinement charge raises those (`PrinterStation.cs:247`, `Flow/RunState.cs:305-311`). The GDD says refinements raise stolen abilities (§10.2); the generic purchases were retired in §10.4. Unused legacy prices remain in `PrinterStation.NextCost` (`:304-311`). Switch refinement charges to stolen abilities, and do not wire the new home-base tiers to these legacy upgrades (§10.6). |
@@ -2360,6 +2436,15 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 
 ### For Peter (REX MODE)
 
+**v0.7.2 open questions:**
+1. Sector 2 wall run: approve the jump-quest **trial** (recommended), or use the fallback where the S2 jump quest requires double jump only?
+2. Final approach as hallway → rest → Cradle, with the existing final-approach printer as the rest stop?
+3. Sector 1: OK to move the skybridge gaps after the city so the jump quest comes fourth?
+4. First-timer runs with Miyako fought reach about 60–61 min, at the top of our 45–60 target. OK, or shorten the new jump quests?
+5. Ground dodge free (recommended)?
+6. Reversed Tide: keep the 4 s cooldown along with the 15 mana cost (recommended)?
+7. Printers refill mana and stamina; should they also refill HP?
+
 0. **v0.5.8 open decisions:** fixed vs random boss assignment: **closed, fixed slots with replacement (v0.6.1)**; the full personality mapping; whether Miyako (G9) is added, and whether she is selectable: **closed, added and pickable (Peter, 1:37 PM ET, v0.6.9)** (§6.5); Boss #1 tempo: closed in v0.5.9 (Sector 1 stays at 180 BPM). Music production ownership is still open between Peter and Elf.
 1. **Boss count:** **closed (v0.6.2):** 3 sector bosses + final in both MVP and Target, with a shortened Sector 2 in MVP.
 2. **Focus meter:** optional remaining target feature; the starter Reversed Tide quick draw uses a cooldown (§4.7).
@@ -2386,6 +2471,7 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 | Tool | What it produced | Date |
 |---|---|---|
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.1 first draft, based on the repo, Peter's pre-kickoff team plan and pre-kickoff planning notes | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.7.2: sector structure (hallway → rest → hallway → jump quest → printer + boss), rest checkpoints, mana and stamina | Jan 1, 2027 (America/New_York) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.2 revision: Unity URP implementation, modular boss structure drawing bosses from the seven unpicked girls, and deathblow-only boss kills | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.3 revision: seeded random boss selection, seed display and debug override, data-driven final-boss banter and portraits, and updated QA plan | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | Player controller tuning spec (source of the v0.4 tuning decisions) and Boss #1 Duelist spec; alignment of the Boss #1 retry and combat rules with GDD v0.4 | Jan 1, 2027 (America/Detroit) |

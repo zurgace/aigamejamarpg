@@ -1,0 +1,202 @@
+# Resources spec: mana for special moves, stamina for parkour
+
+> **Status:** the resource rules are **DECIDED by Peter, Jan 1, 2027, 4:24 PM ET**: rest stops "replenish mana, stamina, health"; "special moves should cost some mana, and stamina is used for the 'parkour' moves". Every number, the dodge decision, refill gains and HUD colours are **PROPOSED**.
+> **Written by:** Jam Game & Boss Designer (Grok Bot), Jan 1, 2027, America/New_York.
+> **Checked against:** GDD v0.7.1 (§3, §4.2, §4.4, §4.7, §5, §5.1, §10.2, §10.5, §10.6), `player-controller-tuning.md` §10.3, `levelup-unlocks-lv3-6.md`, `home-base-spec.md` §4, `camera-spec.md`, `sector4-miyako-stretch-spec.md` §4, and `claude-mode` at **`58a5f9b`** (read-only).
+> **Signature moves:** Peter approved building the stolen signature moves as real moves (4:25 PM). This spec defines the mana system and **cost bands**; the per-move costs are assigned in `signature-moves-spec.md` §4 and repeated in §1.2 below so both stay in sync.
+> **Companion:** [sector-structure-spec.md](sector-structure-spec.md). Build brief: [unity-brief-resources.md](unity-brief-resources.md).
+
+## 0. Summary
+
+| Resource | Used by | Max | Refill |
+|---|---|---|---|
+| **Mana** | Reversed Tide quick draw, every stolen signature move | **100** at level 1, **+5 per level**, **145** at level 10 | Rest checkpoints, printers, respawn; **+6** per perfect parry, **+15** per deathblow |
+| **Stamina** | Double jump, air dash, wall run, wall jump, cliff dive, self-catch | **100**, fixed | Grounded regeneration **50/s** after **0.25 s**; rest checkpoints, printers, respawn, landing pads |
+
+**Free and unchanged:** basic katana attacks (light string, heavy, charged heavy, dash strike, air attacks, riposte), parry and guard, the single jump, and the **ground dodge**.
+
+## 1. Mana
+
+### 1.1 Maximum and growth (PROPOSED)
+
+| Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Max mana | 100 | 105 | 110 | 115 | 120 | 125 | 130 | 135 | 140 | 145 |
+
+- A level-up raises max mana by 5 and adds 5 mana, like the HP rule (GDD §10.5).
+- Mana starts full at the start of a run, after T0 and at the home base.
+
+### 1.2 Costs (PROPOSED)
+
+| Move | Cost | Cooldown |
+|---|---:|---|
+| **Reversed Tide** quick draw (V / D-pad Right) | **15** | **Kept:** 4.0 s, 3.0 s from level 7 |
+| Signature move, **light** band | **15** | Its own cooldown, unchanged |
+| Signature move, **medium** band | **25** | Its own cooldown, unchanged |
+| Signature move, **heavy** band | **35** | Its own cooldown, unchanged |
+| Level-up moves (Dash strike, Closing Current, Anvil Rise, Crosswind Pair, Drop Anchor, Backcurrent) | **0** | — |
+
+- **Per-move band assignment and exact costs live in `signature-moves-spec.md` §4.** Bands are a guide: a cheap, frequent move is light; a standard attack is medium; a strong or lasting effect is heavy. Assigned costs (PROPOSED):
+
+| Move (ID) | Girl | Band | Mana |
+|---|---|---|---:|
+| Command Sweep (`CommandSweep`) | Lian | Medium | 25 |
+| Wheelstep Rhythm (`WheelstepRhythm`) | Iris | Medium | 25 |
+| Pocket Astrolabe (`PocketAstrolabe`) | Astra | Medium | 25 |
+| Foldstep Draw (`FoldstepDraw`) | Kaede | Medium | 25 |
+| Second Step (`SecondStep`) | Mireille | Medium | 25 |
+| Foundry Piston (`FoundryPiston`) | Rhea | Heavy | 35 |
+| Catchline Draw (`CatchlineDraw`) | Noa | Light | 15 |
+| Field Prism (`FieldPrism`) | Vela | Heavy | 35 |
+| Lantern Exchange (`LanternExchange`) | Miyako | Heavy | 35 |
+- **Why Reversed Tide keeps its cooldown:** the cooldown sets its rhythm inside a combo, and mana sets how often specials can be chained across a fight. With both, a full bar gives at most 6 quick draws (90 mana) before refills, and never faster than one per 4 s. Removing the cooldown would let a player dump the bar in a few seconds.
+- **Not enough mana:** the move does not start, no cooldown starts, and the mana bar flashes once with a short dry "empty" click. Buffered presses follow the existing buffers and are dropped if mana is still short when they would execute.
+- Mana is spent when the move starts. If the move is cancelled before its active frames by a hit, stagger or the giant-punch spectacle, refund **half** the cost (PROPOSED). Lantern Exchange already cancels without cooldown if hit during startup (GDD §10.2); it also refunds all mana in that case.
+- Ability refinements (levels 2–3) raise damage only (GDD §10.2) and do not change mana cost.
+
+### 1.3 Gains and refills (PROPOSED)
+
+| Source | Mana |
+|---|---:|
+| Perfect parry | **+6** |
+| Normal parry | 0 |
+| Deathblow (robot or boss segment) | **+15** |
+| Rest checkpoint | full |
+| Any printer, including the home base | full |
+| Respawn after death or Retry | full |
+| Home base arrival | full |
+
+- Gains never exceed max mana.
+- **Focus:** the old target-tier Focus resource (GDD §4.4; `Player/PlayerVitals.cs:39`, `Data/CombatTuning.cs:27-30`) is **superseded by mana** for special moves. Keep the Focus field in saves for compatibility, hide it from the HUD, and do not spend it.
+
+### 1.4 Combat flow check
+
+A typical squad fight: 3–5 perfect parries (+18 to +30) and 3 deathblows (+45) give about **+63 to +75** mana, so a player who parries well can keep using specials. A player who never parries relies on deathblows and rest stops. Mana never blocks basic attacks, parry or dodge, so an empty bar never stops the core combat loop.
+
+## 2. Stamina
+
+### 2.1 Costs (PROPOSED)
+
+| Move | Cost | Notes |
+|---|---:|---|
+| Single jump | **0** | Free |
+| Ground dodge | **0** | §2.3 |
+| Air dash | **15** | Same button as dodge, used in the air |
+| Double jump | **12** | |
+| Wall run | **6** on attach + **8 per second** on the wall | A full 1.6 s wall run costs 18.8 |
+| Wall jump | **8** | |
+| Cliff dive | **6** | |
+| Self-catch | **6** | |
+| Ledge grab / mantle, grind rail, lifts, car rides | **0** | |
+
+### 2.2 Regeneration (PROPOSED)
+
+- **Grounded:** regeneration starts **0.25 s** after landing or after the last stamina spend on the ground, at **50 per second**. Empty to full takes 2.0 s.
+- **Airborne, not on a wall:** no regeneration.
+- **Wall-running:** no regeneration; the wall-run drain applies.
+- **Coyote time:** while coyote time runs, the hero counts as grounded for regeneration.
+- Regeneration uses scaled gameplay time and pauses during hit-stop and pause.
+
+### 2.3 Dodge decision: ground dodge stays free (recommended)
+
+- The dodge is the answer to **red** attacks, which must be dodged or jumped (GDD §4.2). If dodging cost stamina, a player who spent stamina on parkour, or who dodged several times in a row, could be unable to answer a red attack. That would make a fair hit feel unfair and blur the white/red reading.
+- Dodge i-frames (0.00–0.20 s) and the 0.45 s cooldown already limit dodge spam (GDD §4.7).
+- Peter said stamina is for the "parkour" moves. The ground dodge is a combat move; the **air dash** is the parkour use of the same button, so only the air dash costs stamina.
+- Fallback if Peter wants the dodge to cost something: **5 stamina, with a floor**: the dodge always works if stamina is above 0, and stamina never drops below 0. Not recommended.
+
+### 2.4 Not enough stamina
+
+- A parkour move that costs more than the current stamina does not start, except under the soft-lock guard (§3).
+- The stamina bar flashes once. No sound louder than the mana click.
+
+## 3. Soft-lock guard (PROPOSED)
+
+Stamina must never trap the player in a jump quest. Four layers:
+
+1. **Full at the start:** entering a jump quest (its start checkpoint) sets stamina to full. Rest checkpoints and printers before it also refill.
+2. **Landing pads refill:** every safe landing deck inside a jump quest is a **landing pad**. Standing on it for **0.25 s** refills stamina to full. Every jump-quest gap in the layouts lands on such a deck, so each required gap starts from full stamina.
+3. **Required moves never refused:** a traversal move that the current gap requires is never blocked by low stamina. If stamina is short, the move still happens and stamina drops to 0. This covers edge cases such as a double jump used in combat just before a gap.
+4. **Respawn refills:** fall recovery, death and Retry refill stamina to full.
+
+**Budget rule:** each required chain between two landing pads must cost **at most 60** stamina, leaving a 40 margin on a full 100 bar.
+
+### 3.1 Worst-case chains per jump quest
+
+Costs: air dash 15, double jump 12, wall run 6 + 8/s, wall jump 8, cliff dive 6, self-catch 6.
+
+| Jump quest | Required chain between pads | Cost | Margin from 100 |
+|---|---|---:|---:|
+| **S1** skybridge gaps | Longest air-dash gap (G02, G04, G05, G06, G16, G20): jump + air dash | 15 | 85 |
+| S1 | Timed shuttle gap with a correction: jump + air dash, and a second air dash is impossible in one airtime anyway (1 charge) | 15 | 85 |
+| S1 | Facade stepping platforms G09–G11: single jumps | 0 | 100 |
+| **S2** | G1: jump + double jump + air dash | 27 | 73 |
+| S2 | W1: jump + wall run ~1.2 s (6 + 9.6) + air dash to be safe | 30.6 | 69.4 |
+| S2 | W2: jump + wall run ~0.9 s (13.2) + wall jump (8) + wall run ~1.2 s (15.6) | 36.8 | 63.2 |
+| **S3** | S3-A: cliff dive + self-catch | 12 | 88 |
+| S3 | S3-B: jump + double jump + air dash | 27 | 73 |
+| S3 | S3-C: jump + wall run ~1.2 s (15.6) + wall jump (8) + wall run ~1.3 s (16.4) | 40 | 60 |
+| **S4** | L1 double jump + air dash | 27 | 73 |
+| S4 | L2 wall run + wall jump + wall run | ~37 | ~63 |
+| S4 | L3 cliff dive + self-catch | 12 | 88 |
+
+Every chain is within the 60 budget. Optional caches may cost more; a player who runs dry on an optional route can drop back, and fall recovery refills stamina.
+
+**Air dash in combat:** air dashes in squad fights cost stamina too. Squad decks are flat, so this never blocks progress; landing restores stamina within about 2 s.
+
+## 4. Rest checkpoints and printers
+
+- **Rest checkpoint:** on entering the rest room, or on touching the rest pad, set **HP, mana and stamina to full** and posture to 0. Show "Rested" for 1.5 s. Peter: rest stops "replenish mana, stamina, health".
+- **Printers:** opening any printer UI, on the route or in the base, also refills mana and stamina to full. HP at printers follows the existing printer tier perks (P1 +15 HP, P3 full) and is otherwise unchanged.
+- **Home base:** arriving at the base refills mana and stamina; HP follows the printer rules.
+- Rest stops give no XP or scrap.
+
+## 5. Consistency checks
+
+| Rule | Check | Result |
+|---|---|---|
+| **Lantern Exchange 45 HP heal cap** (`Player/KatanaCombatController.cs:594`) | Mana pays for the cast; the heal amount and the 45 HP cap per boss encounter are unchanged. Rest-stop healing is separate and does not count toward the cap | Consistent |
+| **0.12 s input buffers** (jump buffer `Data/MovementTuning.cs:23`; parry and dash 0.12 s proposed in `player-controller-tuning.md` §10.3) | Resource checks happen when a buffered move executes, not when it is pressed. Buffers are not shortened or lengthened. Note: the dash currently uses `actionBuffer` **0.20 s** (`Data/MovementTuning.cs:31`); this spec does not change it | Consistent |
+| **Miyako's curse and heal** | Curse damage and healing ignore mana and stamina. Rest stops are outside her arena, so curse stacks (10 s) expire before any rest. Retry refills mana and stamina and clears curse as today | Consistent |
+| **Home-base printer and caster perks** | No tier changes parry windows or telegraph timing (`home-base-spec.md` §4.4). **No new tier.** Optional cheap add-on: P1 field repair also refills mana, which printers already do under §4, so no change is needed | No change proposed |
+| **Level 7 quick-draw cooldown** | Still 3.0 s; mana cost stays 15 | Consistent |
+| **Giant-punch spectacle parry** | Costs nothing | Consistent |
+| **Camera HUD** | §6 | Consistent |
+
+## 6. HUD placement and colours (PROPOSED)
+
+Current HUD: a top-left prototype panel (`UI/CombatHud.cs:84`) with HP at y 44 (`:92`), curse pips at y 62 (`:93`), posture at y 78 (`:94`) and the level/XP/wallet line at y 100 (`:106`).
+
+**Placement:**
+- Expand the top-left panel downward.
+- **Mana bar:** directly under posture, at y ≈ 100, same width as HP; move the level/XP/wallet line to y ≈ 122.
+- **Stamina bar:** directly under mana, at y ≈ 118, same width; level line moves to y ≈ 140. Panel height grows from 184 to about 224.
+- Stamina bar **fades to 40% opacity 2.0 s after it refills to full** while grounded, and returns at once when stamina is spent. Mana is always visible once Reversed Tide is available.
+- Labels "MANA" and "STA" sit inside the bars, so colour is not the only cue. Mana gets a small diamond icon; stamina gets a chevron icon.
+- Low mana or stamina: the bar outline pulses once when a move is refused.
+
+**Colours:**
+
+| Bar | Colour | Notes |
+|---|---|---|
+| **Mana** | **#4F7CFF** (periwinkle blue) | Not white, red, astral cyan, printer purple, chartreuse or magenta |
+| **Stamina** | **#FF9F1C** (orange) | Same exclusions |
+| Panel background | dark **#10141C** at 80% | Keeps both bars readable against the Synthwave cyan grid |
+
+CIE76 distance (ΔE) to reserved and nearby colours:
+
+| Colour | white | red #E0402F | astral #00F0FF | purple #8E5BD8 | chartreuse #B6FF3B | magenta #E83BD0 | HP bar | posture gold | grid cyan #20C8D8 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Mana #4F7CFF | 87 | 121 | 90 | **24** | 171 | 60 | 105 | 139 | 81 |
+| Stamina #FF9F1C | 83 | 49 | 118 | 134 | 79 | 126 | 59 | **27** | 111 |
+
+- Mana is closest to printer purple (ΔE 24), but purple is used on world interactables, not on HUD bars, and the mana bar carries its label and icon.
+- Stamina is closest to the posture gold (ΔE 27) and cache gold; the label, icon and position separate them.
+- Neither colour is used for telegraphs, and neither bar overlaps the safe frame rules in `camera-spec.md` §2.4, because the panel is a fixed HUD area.
+- Elf owns final UI colours.
+
+## 7. Open questions for Peter
+
+1. Ground dodge free (recommended), or cheap with a floor?
+2. Reversed Tide: keep the 4 s cooldown together with the 15 mana cost (recommended)?
+3. Should printers refill HP as well, or only mana and stamina?
+4. Mana and stamina HUD colours OK, pending Elf?

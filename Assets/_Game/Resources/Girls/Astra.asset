@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23df042833a251c7cf64b49e84b824f7, type: 3}
+  m_Name: Astra
+  m_EditorClassIdentifier: 
+  id: G3
+  order: 3
+  displayName: Astra
+  style: 2
+  palettePrimary: {r: 0.1, g: 0.14, b: 0.32, a: 1}
+  paletteAccent: {r: 0.78, g: 0.66, b: 0.28, a: 1}
+  kidnapping: Take {chosen}. Nothing will get past me.
+  bossIntro: {chosen} was never going to leave this tower with you.
+  phaseChange: I recalculate. You are harder to predict.
+  defeat: She told us exactly when you'd arrive...
+  overridesGameplayTimings: 0

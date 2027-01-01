@@ -2397,3 +2397,16 @@ Clean thin dark outlines, crisp two-tone cel shading with one darker tone per co
 
 Redraw the first reference image as ONE full-body figure only: the same swordswoman in true left-facing side profile, facing left, on a plain light grey background. Correct her arms: in the first reference her arm hangs straight down beside her thigh. Both arms must be in the same A-pose. In a true side profile both arms overlap, so only ONE arm is visible: a straight arm angled forward and downward about 35 degrees below horizontal, with the open empty hand held out in front of the thigh, and clear grey background between that arm and the body. At the hip and beside the thigh there is only the white coat and trousers, no second arm and no second hand. Use the second reference image only as the arm-pose guide: its side-view arm reaches forward and down in A-pose.
 Keep everything else exactly as the first reference: clearly adult woman in her late twenties, hourglass figure, long straight dark indigo-black hair to the waist, tailored fitted white long coat with saturated deep indigo panels, high closed collar, long fitted sleeves, split-tail coat, fitted white trousers, white knee-high heeled boots with indigo trim and one slim heel, one long curved sword in a white-and-indigo scabbard at her hip. Her face stays pure, serene, gentle and elegant, with a quiet calm expression. Fully covered, opaque fabric, no cleavage. Same clean flat cel-shaded anime style, clean thin dark outlines, two-tone cel shading. No text.
+
+## Added 2027-01-01: SFX set 6 and infiltrator foley
+
+30 original procedural sounds in Assets/_Game/Audio/sfx/2027-01-01-set6/: selection hover and confirmation, capture drone and capture sting, printer, pause, ending ceramic crack and red-light shift, and eight infiltrator walk/run footsteps. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Existing UI and scrap sounds from sets 2 and 3 are reused where unchanged.
+
+| Tool | Version / model | What it produced | Date | License / terms link |
+| --- | --- | --- | --- | --- |
+| Grok Bot (AI) | Not shown | make_sfx_2027-01-01_set6.py, 30 procedural set 6 SFX, set 6 README, and unity-audio-integration.md updates for GDD v0.5.5 | 2027-01-01 (ET) | [Verify official terms before submission](https://x.ai/legal/terms-of-service) |
+| Python | 3.13.5 | Ran synthesis and verification scripts | 2027-01-01 (ET) | [PSF License](https://docs.python.org/3/license.html) |
+| NumPy | 2.6.0 | Procedural synthesis | 2027-01-01 (ET) | [BSD-3-Clause](https://numpy.org/doc/stable/license.html) |
+| SciPy | 1.18.1 | Verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
+| python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
+| FFmpeg / ffprobe | 7.1.6-0+deb13u1 | Measured loudness and true peak; verified formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |

@@ -89,3 +89,36 @@ MonoBehaviour:
   gunnerShot:
   - {fileID: 8300000, guid: 5e8e10d5c78c4b1e9136555d9221d216, type: 3}
   - {fileID: 8300000, guid: 5f8363b55c3f4970b149bf7ea02abdaf, type: 3}
+  selectHover:
+  - {fileID: 8300000, guid: 0cf973c54a374ce4a4a239998fd6de03, type: 3}
+  - {fileID: 8300000, guid: b7c0f1cfd27c4f6cbaf53c48dae034ba, type: 3}
+  - {fileID: 8300000, guid: e8dcb60c46f642b89cde0c7d4863ffcf, type: 3}
+  - {fileID: 8300000, guid: 30b6efec2c6a4d2bbc364ee13aa0793c, type: 3}
+  - {fileID: 8300000, guid: dab56ffac7df4ac38f2a7cd549062c21, type: 3}
+  - {fileID: 8300000, guid: 10c9b5e45a414b9e8328e660f885be8e, type: 3}
+  - {fileID: 8300000, guid: 1bdfd48fc4724a40bd81122528115663, type: 3}
+  - {fileID: 8300000, guid: 9420eab0c0c94ba39b688081407526fa, type: 3}
+  selectConfirm: {fileID: 8300000, guid: 6b99afe26e6c489a8b7a36aa2d4fe37f, type: 3}
+  pauseIn: {fileID: 8300000, guid: c9224add2e2d4f9c93e0f58fc5f8dd2b, type: 3}
+  pauseOut: {fileID: 8300000, guid: b1d3aba61f4e4b729dc00a301dfc28d8, type: 3}
+  captureDroneHoverLoop: {fileID: 8300000, guid: bab09002b6364849a80591a3e0d38764, type: 3}
+  captureDroneTractor: {fileID: 8300000, guid: 67b504ebeb91465e8983929913aafa17, type: 3}
+  captureImpact: {fileID: 8300000, guid: 4be12076c9a04f58a73fd952b53e81ea, type: 3}
+  captureDroneFlyoff: {fileID: 8300000, guid: 4431a92231de4ba6b862ff460b1ad706, type: 3}
+  printerUiOpen: {fileID: 8300000, guid: c43ba37aa38c406e80000de13431877a, type: 3}
+  printerUiClose: {fileID: 8300000, guid: efc5c2f196024e28bfb59541e7d1bb2d, type: 3}
+  printerPurchase: {fileID: 8300000, guid: 8ed55e37ff2d4a909e2a9a1c21e99c64, type: 3}
+  printerPrint: {fileID: 8300000, guid: 64c43acda2634c9a85f0d76298f2acc6, type: 3}
+  printerComplete: {fileID: 8300000, guid: 5e33f8f1b5c646adaef8eae8626811a9, type: 3}
+  endingCeramicCrack: {fileID: 8300000, guid: 7967db7e15a441878fda404a7e04545c, type: 3}
+  endingRedShift: {fileID: 8300000, guid: 85b9669b31c846c6ac27b7c5dfbc7d90, type: 3}
+  infiltratorWalk:
+  - {fileID: 8300000, guid: f332b8ced4f24621befefaaefd0366ba, type: 3}
+  - {fileID: 8300000, guid: 17b745470e9a475eb340c229e4ec2f56, type: 3}
+  - {fileID: 8300000, guid: 488aa64ce6734bf58151f859ecbbee4c, type: 3}
+  - {fileID: 8300000, guid: ce8c5d322f4344178df4e6c667228f69, type: 3}
+  infiltratorRun:
+  - {fileID: 8300000, guid: 97a4f297b795412db1305798e575adb5, type: 3}
+  - {fileID: 8300000, guid: da43aac04ba44d3f9f0bbba46b991a93, type: 3}
+  - {fileID: 8300000, guid: 5fdcc2ef512d4702a486bdd443de8c60, type: 3}
+  - {fileID: 8300000, guid: 062131f34d904a8cb091838902ddcb4c, type: 3}

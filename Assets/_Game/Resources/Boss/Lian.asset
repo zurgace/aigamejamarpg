@@ -18,6 +18,7 @@ MonoBehaviour:
   style: 0
   palettePrimary: {r: 0.72, g: 0.12, b: 0.16, a: 1}
   paletteAccent: {r: 0.72, g: 0.52, b: 0.22, a: 1}
+  kidnapping: Take {chosen} below. I'll make sure nobody follows.
   bossIntro: You came all this way for {chosen}. Show me your discipline.
   phaseChange: Keep your guard up. I won't ask twice.
   defeat: Go on. But ask her how she knew you'd win.

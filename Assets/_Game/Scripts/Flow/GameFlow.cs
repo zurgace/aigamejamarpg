@@ -1,0 +1,31 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace Game.Flow
+{
+    public static class GameFlow
+    {
+        public const string TitleScene = "Title";
+        public const string OpeningScene = "Opening";
+        public const string Sector1Scene = "Greybox_Arena";
+        public const string Sector3Scene = "Sector3_Placeholder";
+        public const string FinalScene = "Final_Placeholder";
+        public const string EndingScene = "Ending";
+
+        public static void Load(string sceneName)
+        {
+            PauseMenu.ForceResume();
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(sceneName);
+        }
+
+        public static void QuitGame()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
+    }
+}

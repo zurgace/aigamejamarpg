@@ -132,8 +132,9 @@ namespace Game.Bosses
             }
 
             // Intro and the 2.67 s phase sequence follow unscaled time so hit-stop
-            // does not push Phase 2 off the scheduled downbeat.
-            TickSequence(Time.unscaledDeltaTime);
+            // does not push Phase 2 off the scheduled downbeat. Pause freezes them.
+            if (!Game.Flow.PauseMenu.IsPaused)
+                TickSequence(Time.unscaledDeltaTime);
 
             CombatClock.Ensure();
             for (int step = 0; step < CombatClock.StepsThisFrame; step++)

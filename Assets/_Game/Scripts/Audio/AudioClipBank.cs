@@ -41,5 +41,22 @@ namespace Game.Audio
         public AudioClip gunnerChargeTwin1;
         public AudioClip gunnerChargeTwin2;
         public AudioClip[] gunnerShot;
+        public AudioClip[] selectHover;
+        public AudioClip selectConfirm;
+        public AudioClip pauseIn;
+        public AudioClip pauseOut;
+        public AudioClip captureDroneHoverLoop;
+        public AudioClip captureDroneTractor;
+        public AudioClip captureImpact;
+        public AudioClip captureDroneFlyoff;
+        public AudioClip printerUiOpen;
+        public AudioClip printerUiClose;
+        public AudioClip printerPurchase;
+        public AudioClip printerPrint;
+        public AudioClip printerComplete;
+        public AudioClip endingCeramicCrack;
+        public AudioClip endingRedShift;
+        public AudioClip[] infiltratorWalk;
+        public AudioClip[] infiltratorRun;
     }
 }

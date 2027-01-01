@@ -44,7 +44,8 @@ namespace Game.Combat
             if (_remaining <= 0f)
             {
                 _remaining = 0f;
-                Time.timeScale = _savedScale;
+                if (!Game.Flow.PauseMenu.IsPaused)
+                    Time.timeScale = _savedScale;
             }
         }
     }

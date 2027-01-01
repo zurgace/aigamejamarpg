@@ -83,7 +83,7 @@ namespace Game.UI
                 DrawBar(x + 12, 168, 256, 16, boss.Posture / Mathf.Max(1f, boss.MaxPosture), new Color(0.85f, 0.7f, 0.2f), $"Posture {boss.Posture:0}/{boss.MaxPosture:0}");
                 GUI.Label(new Rect(x + 12, 190, 256, 20), $"Perfect streak {boss.PerfectParryCount}/3");
                 if (!string.IsNullOrEmpty(boss.LastBanter))
-                    GUI.Label(new Rect(x + 12, 208, 256, 20), boss.LastBanter);
+                    GUI.Label(new Rect(x + 12, 208, 256, 20), Game.Flow.Banter.Format(boss.LastBanter));
                 if (boss.NameplateVisible)
                     GUI.Label(new Rect(Screen.width * 0.5f - 160, 48, 320, 28), $"{boss.DisplayName} — Sector 1");
                 if (boss.CurrentTelegraph == TelegraphKind.WhiteParryable)

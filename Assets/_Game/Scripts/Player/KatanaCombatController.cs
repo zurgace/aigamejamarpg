@@ -39,6 +39,13 @@ namespace Game.Player
         float _timeSinceParryPress = 999f;
         float _deathblowTimer;
         bool _performingDeathblow;
+        bool _deathblowImpactFired;
+        Vector3 _deathblowApproachFrom;
+        Vector3 _deathblowApproachTo;
+        bool _parryPressedLatched;
+        bool _deathblowPressedLatched;
+        bool _lightPressedLatched;
+        bool _heavyPressedLatched;
 
         public void Configure(CombatTuning combatTuning)
         {
@@ -57,7 +64,27 @@ namespace Game.Player
             if (tuning == null || _input == null)
                 return;
 
-            float dt = Time.deltaTime;
+            if (_input.ParryPressed)
+                _parryPressedLatched = true;
+            if (_input.DeathblowPressed)
+                _deathblowPressedLatched = true;
+            if (_input.LightPressed)
+                _lightPressedLatched = true;
+            if (_input.HeavyPressed)
+                _heavyPressedLatched = true;
+
+            CombatClock.Ensure();
+            for (int step = 0; step < CombatClock.StepsThisFrame; step++)
+                TickCombat(CombatClock.StepSeconds);
+
+            _parryPressedLatched = false;
+            _deathblowPressedLatched = false;
+            _lightPressedLatched = false;
+            _heavyPressedLatched = false;
+        }
+
+        void TickCombat(float dt)
+        {
             _timeSinceParryPress += dt;
             if (_timeSinceParryPress >= tuning.parryWindowRecoverTime)
                 _windowScale = 1f;
@@ -78,18 +105,19 @@ namespace Game.Player
             UpdateParry(dt);
             UpdateDeathblowPrompt();
 
-            if (_input.DeathblowPressed && CurrentDeathblowTarget != null)
+            if (_deathblowPressedLatched && CurrentDeathblowTarget != null)
             {
                 BeginDeathblow();
+                _deathblowPressedLatched = false;
                 return;
             }
 
             bool attackLocked = _phase == AttackPhase.Startup || _phase == AttackPhase.Active;
-            if ((_input.ParryPressed || _parryBuffered) && attackLocked)
+            if ((_parryPressedLatched || _parryBuffered) && attackLocked)
             {
                 _parryBuffered = true;
             }
-            else if (_input.ParryPressed || IsGuarding)
+            else if (_parryPressedLatched || IsGuarding)
             {
                 if (_phase == AttackPhase.Recovery)
                     CancelAttack();
@@ -105,6 +133,8 @@ namespace Game.Player
                 BeginParryWindow();
                 _parryBuffered = false;
             }
+
+            _parryPressedLatched = false;
         }
 
         public ParryResult EvaluateIncomingAttack(in AttackInfo attack)
@@ -152,7 +182,7 @@ namespace Game.Player
         void UpdateParry(float dt)
         {
             bool attackLocked = _phase == AttackPhase.Startup || _phase == AttackPhase.Active;
-            if (_input.ParryPressed && !attackLocked)
+            if (_parryPressedLatched && !attackLocked)
                 BeginParryWindow();
 
             if (_parryWindowActive)
@@ -199,12 +229,12 @@ namespace Game.Player
 
         void BufferInputs(float dt)
         {
-            if (_input.LightPressed)
+            if (_lightPressedLatched)
             {
                 _queuedLight = true;
                 _comboBufferTimer = tuning.comboBuffer;
             }
-            if (_input.HeavyPressed || (_input.HeavyHeld && _phase == AttackPhase.Idle))
+            if (_heavyPressedLatched || (_input.HeavyHeld && _phase == AttackPhase.Idle))
             {
                 _queuedHeavy = true;
                 _comboBufferTimer = tuning.comboBuffer;
@@ -355,6 +385,8 @@ namespace Game.Player
                 float range = boss != null && boss.ForcedBreak ? 6.0f : tuning.deathblowRange;
                 ConsiderDeathblow(boss, range, ref best, ref chosen);
             }
+            foreach (var robot in FindObjectsByType<SquadRobot>())
+                ConsiderDeathblow(robot, tuning.deathblowRange, ref best, ref chosen);
 
             CurrentDeathblowTarget = chosen;
             DeathblowPromptVisible = chosen != null;
@@ -375,22 +407,66 @@ namespace Game.Player
         void BeginDeathblow()
         {
             _performingDeathblow = true;
+            _deathblowImpactFired = false;
             _deathblowTimer = 0f;
             _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Deathblow, true);
+            CurrentDeathblowTarget?.BeginDeathblowLock(gameObject);
             LastCombatEvent = "Deathblow";
+
+            _deathblowApproachFrom = transform.position;
+            _deathblowApproachTo = transform.position;
+            if (CurrentDeathblowTarget != null)
+            {
+                Vector3 target = CurrentDeathblowTarget.Transform.position;
+                Vector3 away = transform.position - target;
+                away.y = 0f;
+                if (away.sqrMagnitude < 0.001f)
+                    away = -CurrentDeathblowTarget.Transform.forward;
+                away.Normalize();
+                _deathblowApproachTo = target + away * tuning.deathblowStandDistance;
+                _deathblowApproachTo.y = transform.position.y;
+            }
         }
 
         void TickDeathblow(float dt)
         {
             _deathblowTimer += dt;
+
+            if (_deathblowTimer <= tuning.deathblowApproachTime)
+            {
+                float t = Mathf.Clamp01(_deathblowTimer / Mathf.Max(0.01f, tuning.deathblowApproachTime));
+                transform.position = Vector3.Lerp(_deathblowApproachFrom, _deathblowApproachTo, t);
+            }
+
+            // Prototype stand-in for the hero clip event. The public method is the
+            // animation-event entry point; both paths apply the cut only once.
+            if (!_deathblowImpactFired && _deathblowTimer >= tuning.deathblowImpactTime)
+                OnDeathblowImpact();
+
             if (_deathblowTimer >= tuning.deathblowDuration)
             {
-                CurrentDeathblowTarget?.ReceiveDeathblow(gameObject);
+                CurrentDeathblowTarget?.EndDeathblowLock();
                 _performingDeathblow = false;
                 _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Deathblow, false);
                 CurrentDeathblowTarget = null;
                 DeathblowPromptVisible = false;
             }
+        }
+
+        /// <summary>
+        /// Hero animation event at 0.40 s. Removes the segment or kills the robot once.
+        /// </summary>
+        public void OnDeathblowImpact()
+        {
+            if (!_performingDeathblow || _deathblowImpactFired)
+                return;
+            _deathblowImpactFired = true;
+            var boss = CurrentDeathblowTarget as Game.Bosses.DuelistBossController;
+            int segment = boss != null ? boss.Segment : 0;
+            CurrentDeathblowTarget?.ReceiveDeathblow(gameObject);
+            bool isFinal = boss != null && !boss.IsAlive;
+            DeathblowFeedback.Fire(segment, isFinal);
+            LastCombatEvent = "Deathblow impact";
         }
 
         void CancelAttack()

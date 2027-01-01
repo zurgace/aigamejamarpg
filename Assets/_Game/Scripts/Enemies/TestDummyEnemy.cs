@@ -49,6 +49,29 @@ namespace Game.Enemies
             ResetDummy();
         }
 
+        public event System.Action<GameObject, GameObject, int> OnEnemyParried;
+
+        void OnEnable()
+        {
+            ParryResolver.OnParryResolved += HandleParryResolved;
+        }
+
+        void OnDisable()
+        {
+            ParryResolver.OnParryResolved -= HandleParryResolved;
+        }
+
+        void HandleParryResolved(ContactResult result, GameObject attacker, GameObject defender, int attackId)
+        {
+            if (attacker != gameObject)
+                return;
+            if (result == ContactResult.Perfect || result == ContactResult.Normal)
+            {
+                NotifyParried(result == ContactResult.Perfect ? ParryResult.Perfect : ParryResult.Normal, defender);
+                OnEnemyParried?.Invoke(attacker, defender, attackId);
+            }
+        }
+
         void Awake()
         {
             if (bodyRenderer == null)
@@ -68,7 +91,13 @@ namespace Game.Enemies
             if (tuning == null || _shutdown)
                 return;
 
-            float dt = Time.deltaTime;
+            CombatClock.Ensure();
+            for (int step = 0; step < CombatClock.StepsThisFrame; step++)
+                TickCombat(CombatClock.StepSeconds);
+        }
+
+        void TickCombat(float dt)
+        {
             if (_recoilTimer > 0f)
                 _recoilTimer -= dt;
 

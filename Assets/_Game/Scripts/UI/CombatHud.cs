@@ -84,10 +84,22 @@ namespace Game.UI
                 GUI.Label(new Rect(x + 12, 190, 256, 20), $"Perfect streak {boss.PerfectParryCount}/3");
                 if (!string.IsNullOrEmpty(boss.LastBanter))
                     GUI.Label(new Rect(x + 12, 208, 256, 20), boss.LastBanter);
+                if (boss.NameplateVisible)
+                    GUI.Label(new Rect(Screen.width * 0.5f - 160, 48, 320, 28), $"{boss.DisplayName} — Sector 1");
                 if (boss.CurrentTelegraph == TelegraphKind.WhiteParryable)
                     GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "WHITE  —  PARRY");
                 else if (boss.CurrentTelegraph == TelegraphKind.RedUnparryable)
                     GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "RED  —  DODGE / JUMP");
+            }
+
+            var squads = FindObjectsByType<SquadTrigger>();
+            float squadY = 250f;
+            foreach (var squad in squads)
+            {
+                if (squad == null || squad.Director == null)
+                    continue;
+                GUI.Label(new Rect(16, squadY, 520, 20), squad.Director.Hint ?? squad.Director.SquadId);
+                squadY += 18f;
             }
 
             GUI.Label(new Rect(16, Screen.height - 72, 720, 56),

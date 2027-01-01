@@ -19,7 +19,9 @@ namespace Game.Player
             None = 0,
             Dash = 1 << 0,
             Deathblow = 1 << 1,
-            Respawn = 1 << 2
+            Respawn = 1 << 2,
+            Intro = 1 << 3,
+            PhaseTransition = 1 << 4
         }
         public bool IsStaggered { get; private set; }
         public bool IsGuarding { get; set; }
@@ -29,7 +31,7 @@ namespace Game.Player
         public float MaxPosture => tuning != null ? tuning.playerPostureMax : 100f;
         public float Focus { get; private set; }
 
-        public event System.Action<ParryResult, AttackInfo> AttackResolved;
+        ParryResolver _resolver;
 
         float _hp;
         float _posture;
@@ -55,6 +57,9 @@ namespace Game.Player
         void Awake()
         {
             _combat = GetComponent<KatanaCombatController>();
+            _resolver = GetComponent<ParryResolver>();
+            if (_resolver == null)
+                _resolver = gameObject.AddComponent<ParryResolver>();
             ResetVitals();
         }
 
@@ -103,44 +108,40 @@ namespace Game.Player
 
         public void ReceiveAttack(in AttackInfo attack)
         {
+            // A dodge, i-frame or miss is not a contact, so it fires no OnParryResolved.
             if (!IsAlive || IsInvulnerable)
-            {
-                AttackResolved?.Invoke(ParryResult.Dodged, attack);
                 return;
-            }
 
             ParryResult result = ParryResult.Hit;
             if (_combat != null)
                 result = _combat.EvaluateIncomingAttack(attack);
 
-            AttackResolved?.Invoke(result, attack);
-
             switch (result)
             {
                 case ParryResult.Perfect:
                     AddFocus(tuning.perfectParryFocusRestore);
-                    attack.Attacker?.GetComponent<ICombatTarget>()
-                        ?.NotifyParried(result, gameObject);
                     break;
                 case ParryResult.Normal:
                     AddPosture(attack.PostureDamage * tuning.normalParryPlayerPostureFrac);
                     AddFocus(tuning.normalParryFocusGain);
-                    attack.Attacker?.GetComponent<ICombatTarget>()
-                        ?.NotifyParried(result, gameObject);
                     break;
                 case ParryResult.Guarded:
                     AddPosture(attack.PostureDamage * tuning.guardPlayerPostureFrac);
-                    attack.Attacker?.GetComponent<Game.Bosses.DuelistBossController>()?.NotifyGuardedOrHit();
                     break;
+                case ParryResult.Dodged:
+                    return;
                 default:
                     float damage = attack.Damage;
                     if (IsStaggered)
                         damage *= tuning.staggerDamageTakenMultiplier;
                     _hp = Mathf.Max(0f, _hp - damage);
                     AddPosture(attack.PostureDamage);
-                    attack.Attacker?.GetComponent<Game.Bosses.DuelistBossController>()?.NotifyGuardedOrHit();
+                    result = ParryResult.Hit;
                     break;
             }
+
+            int attackId = attack.AttackId != 0 ? attack.AttackId : (_resolver != null ? _resolver.NextAttackId() : 0);
+            _resolver?.Emit(ParryResolver.FromParry(result), attack.Attacker, gameObject, attackId);
         }
 
         public void ApplyFallDamage(float fraction)

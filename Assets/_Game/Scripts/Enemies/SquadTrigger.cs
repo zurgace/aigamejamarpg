@@ -1,0 +1,133 @@
+using Game.Combat;
+using Game.Data;
+using Game.Player;
+using UnityEngine;
+
+namespace Game.Enemies
+{
+    /// <summary>
+    /// Full-width arena trigger. Latches on the player, then starts the squad director.
+    /// Greybox prototype places S1, S2 and S3 on the existing arena floor.
+    /// </summary>
+    public class SquadTrigger : MonoBehaviour
+    {
+        [SerializeField] string squadId = "S1";
+        [SerializeField] int fightIndex = 1;
+        [SerializeField] float spawnDelay = 0.8f;
+
+        SquadDirector _director;
+        Transform _player;
+        bool _latched;
+        float _delay;
+        SquadWave[] _waves;
+
+        public SquadDirector Director => _director;
+        public bool Latched => _latched;
+
+        public void Configure(string id, int fight, Transform player, Vector3 center, Vector3 size, SquadWave[] waves)
+        {
+            squadId = id;
+            fightIndex = fight;
+            _player = player;
+            _waves = waves;
+            transform.position = center;
+            var box = gameObject.GetComponent<BoxCollider>();
+            if (box == null)
+                box = gameObject.AddComponent<BoxCollider>();
+            box.isTrigger = true;
+            box.size = size;
+        }
+
+        void Update()
+        {
+            if (_director != null)
+            {
+                for (int i = 0; i < CombatClock.StepsThisFrame; i++)
+                    _director.TickCombat();
+            }
+
+            if (!_latched || _director != null)
+                return;
+
+            _delay -= Time.deltaTime;
+            if (_delay <= 0f)
+                StartSquad();
+        }
+
+        void OnTriggerEnter(Collider other)
+        {
+            if (_latched)
+                return;
+            if (other.GetComponentInParent<PlayerVitals>() == null)
+                return;
+            _latched = true;
+            _delay = spawnDelay;
+        }
+
+        void StartSquad()
+        {
+            var go = new GameObject(squadId + "_Director");
+            go.transform.SetParent(transform, false);
+            _director = go.AddComponent<SquadDirector>();
+            _director.Begin(squadId, fightIndex, _player, _waves);
+        }
+
+        public static SquadWave[] BuildS1(Vector3 origin)
+        {
+            return new[]
+            {
+                Wave(WaveTrigger.OnArenaTrigger, 1, 0, Slot("S1_Striker_A", RobotKind.Striker, origin, 0f, 12f)),
+                Wave(WaveTrigger.OnWaveCleared, 1, 0,
+                    Slot("S1_Striker_B", RobotKind.Striker, origin, -4f, 10f),
+                    Slot("S1_Striker_C", RobotKind.Striker, origin, 4f, 10f))
+            };
+        }
+
+        public static SquadWave[] BuildS2(Vector3 origin)
+        {
+            var striker = Slot("S2_Striker_A", RobotKind.Striker, origin, -4f, 8f);
+            striker.forceRedOpener = true;
+            return new[]
+            {
+                Wave(WaveTrigger.OnArenaTrigger, 1, 0, striker),
+                Wave(WaveTrigger.OnWaveCleared, 2, 45,
+                    Slot("S2_Striker_B", RobotKind.Striker, origin, 4f, 8f),
+                    Slot("S2_Gunner_A", RobotKind.Gunner, origin, 0f, 16f, 1f))
+            };
+        }
+
+        public static SquadWave[] BuildS3(Vector3 origin)
+        {
+            var lancerB = Slot("S3_Lancer_B", RobotKind.Lancer, origin, 4f, 12f);
+            lancerB.canCloak = true;
+            return new[]
+            {
+                Wave(WaveTrigger.OnArenaTrigger, 2, 30,
+                    Slot("S3_Lancer_A", RobotKind.Lancer, origin, -4f, 12f),
+                    Slot("S3_Striker_A", RobotKind.Striker, origin, 0f, 16f)),
+                Wave(WaveTrigger.OnFirstDeathInWave, 2, 30, lancerB)
+            };
+        }
+
+        static SquadWave Wave(WaveTrigger trigger, int maxAttackers, int gap, params SquadSlot[] slots)
+        {
+            return new SquadWave
+            {
+                trigger = trigger,
+                maxAttackers = maxAttackers,
+                minGapFrames = gap,
+                slots = slots
+            };
+        }
+
+        static SquadSlot Slot(string id, RobotKind kind, Vector3 origin, float x, float z, float y = 0.9f)
+        {
+            return new SquadSlot
+            {
+                slotId = id,
+                kind = kind,
+                worldPosition = origin + new Vector3(x, y, z)
+            };
+        }
+    }
+}

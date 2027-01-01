@@ -22,6 +22,9 @@ namespace Game.Bosses
         public bool IsAlive => _state != BossState.Shutdown;
         public bool IsBroken => _state == BossState.Broken || _state == BossState.ForcedBroken;
         public bool IsInvulnerable => _state == BossState.PhaseTransition || _state == BossState.Deathblow || _state == BossState.Intro;
+        public bool NameplateVisible { get; private set; }
+        public bool IntroIsRetry { get; private set; }
+        public event System.Action<GameObject, GameObject, int> OnBossParried;
         public bool CanReceiveDeathblow => IsBroken && IsAlive;
         public bool ForcedBreak => _state == BossState.ForcedBroken;
         public TelegraphKind CurrentTelegraph { get; private set; }
@@ -65,6 +68,13 @@ namespace Game.Bosses
         Material _runtimeMaterial;
         Vector3 _chargeDir;
         System.Random _rng = new System.Random(17);
+        bool _introSeen;
+        bool _deathblowApplied;
+        bool _pendingShutdown;
+        bool _pendingTransition;
+        float _sequenceStartUnscaled;
+        float _introElapsed;
+        PlayerVitals _playerVitals;
 
         public void Configure(BossArchetypeData moveset, SectorData sectorData, GirlData girlData, CombatTuning tuning, Transform playerTransform, Renderer renderer)
         {
@@ -92,16 +102,110 @@ namespace Game.Bosses
             ResetEncounter();
         }
 
+        void OnEnable()
+        {
+            ParryResolver.OnParryResolved += HandleParryResolved;
+        }
+
+        void OnDisable()
+        {
+            ParryResolver.OnParryResolved -= HandleParryResolved;
+        }
+
         void Update()
         {
             if (player == null)
             {
                 var vitals = FindAnyObjectByType<PlayerVitals>();
                 if (vitals != null)
+                {
                     player = vitals.transform;
+                    _playerVitals = vitals;
+                }
             }
 
-            float dt = Time.deltaTime;
+            // Intro and the 2.67 s phase sequence follow unscaled time so hit-stop
+            // does not push Phase 2 off the scheduled downbeat.
+            TickSequence(Time.unscaledDeltaTime);
+
+            CombatClock.Ensure();
+            for (int step = 0; step < CombatClock.StepsThisFrame; step++)
+                TickCombat(CombatClock.StepSeconds);
+        }
+
+        void TickSequence(float unscaledDt)
+        {
+            if (_state == BossState.Intro)
+            {
+                _introElapsed += unscaledDt;
+                float nameplateAt = IntroIsRetry ? 0f : 8f / 3f;
+                float duration = IntroIsRetry ? 8f / 3f : 16f / 3f;
+                NameplateVisible = _introElapsed >= nameplateAt;
+                SetPlayerIntroLock(true);
+
+                bool skip = IntroIsRetry && _introElapsed >= 0.5f && SkipPressed();
+                if (skip || _introElapsed >= duration)
+                    FinishIntro();
+                return;
+            }
+
+            if (_state == BossState.PhaseTransition)
+            {
+                SetPlayerIntroLock(true);
+                if (Time.unscaledTime - _sequenceStartUnscaled >= 8f / 3f)
+                {
+                    _phase = 2;
+                    _armorTimer = archetype != null ? archetype.armorSeconds : 1f;
+                    SetPlayerIntroLock(false);
+                    EnterIdle();
+                }
+            }
+        }
+
+        static bool SkipPressed()
+        {
+            var keyboard = UnityEngine.InputSystem.Keyboard.current;
+            return keyboard != null && keyboard.anyKey.wasPressedThisFrame;
+        }
+
+        void FinishIntro()
+        {
+            _introSeen = true;
+            NameplateVisible = false;
+            SetPlayerIntroLock(false);
+            EnterIdle();
+        }
+
+        void SetPlayerIntroLock(bool locked)
+        {
+            if (_playerVitals == null && player != null)
+                _playerVitals = player.GetComponent<PlayerVitals>();
+            if (_playerVitals == null)
+                return;
+            var source = _state == BossState.PhaseTransition
+                ? PlayerVitals.InvulnerabilitySource.PhaseTransition
+                : PlayerVitals.InvulnerabilitySource.Intro;
+            _playerVitals.SetInvulnerable(source, locked);
+        }
+
+        void HandleParryResolved(ContactResult result, GameObject attacker, GameObject defender, int attackId)
+        {
+            if (attacker != gameObject)
+                return;
+
+            if (result == ContactResult.Perfect || result == ContactResult.Normal)
+            {
+                NotifyParried(result == ContactResult.Perfect ? ParryResult.Perfect : ParryResult.Normal, defender);
+                OnBossParried?.Invoke(attacker, defender, attackId);
+            }
+            else
+            {
+                NotifyGuardedOrHit();
+            }
+        }
+
+        void TickCombat(float dt)
+        {
             TickCooldowns(dt);
             if (_armorTimer > 0f)
                 _armorTimer -= dt;
@@ -109,7 +213,7 @@ namespace Game.Bosses
             switch (_state)
             {
                 case BossState.Intro:
-                    TickIntro(dt);
+                    FacePlayer(dt);
                     break;
                 case BossState.Idle:
                 case BossState.Approach:
@@ -140,12 +244,6 @@ namespace Game.Bosses
                     SetTint(new Color(1f, 0.55f, 0.15f));
                     break;
                 case BossState.PhaseTransition:
-                    _stateTimer -= dt;
-                    if (_stateTimer <= 0f)
-                    {
-                        _armorTimer = archetype.armorSeconds;
-                        EnterIdle();
-                    }
                     break;
             }
         }
@@ -218,32 +316,61 @@ namespace Game.Bosses
             _perfectCount = 0;
         }
 
+        public void BeginDeathblowLock(GameObject attacker)
+        {
+            if (!CanReceiveDeathblow && _state != BossState.Deathblow)
+                return;
+            _state = BossState.Deathblow;
+            _deathblowApplied = false;
+            _pendingShutdown = false;
+            _pendingTransition = false;
+            _sequenceStartUnscaled = Time.unscaledTime;
+            CurrentTelegraph = TelegraphKind.None;
+        }
+
         public void ReceiveDeathblow(GameObject attacker)
         {
-            if (!CanReceiveDeathblow)
+            if (_deathblowApplied)
+                return;
+            if (_state != BossState.Deathblow && !CanReceiveDeathblow)
                 return;
 
+            _deathblowApplied = true;
             _state = BossState.Deathblow;
             CurrentTelegraph = TelegraphKind.None;
             if (_segment < (sector != null ? sector.healthSegments : 2))
             {
-                _segment++;
-                _phase = 2;
-                _hp = MaxHp;
-                _posture = 0f;
-                _perfectCount = 0;
+                _pendingTransition = true;
                 LastBanter = girl != null ? girl.phaseChange : "";
-                _state = BossState.PhaseTransition;
-                _stateTimer = archetype.phaseTransitionSeconds;
-                SetTint(girl != null ? girl.paletteAccent : Color.gray);
             }
             else
             {
-                _state = BossState.Shutdown;
+                _pendingShutdown = true;
                 LastBanter = girl != null ? girl.defeat : "";
-                SetTint(new Color(0.12f, 0.12f, 0.13f));
             }
-            RaisePosture();
+        }
+
+        public void EndDeathblowLock()
+        {
+            if (_pendingShutdown)
+            {
+                _state = BossState.Shutdown;
+                SetTint(new Color(0.12f, 0.12f, 0.13f));
+                SetPlayerIntroLock(false);
+                RaisePosture();
+                return;
+            }
+
+            if (_pendingTransition)
+            {
+                _segment++;
+                _hp = MaxHp;
+                _posture = 0f;
+                _perfectCount = 0;
+                _state = BossState.PhaseTransition;
+                SetTint(girl != null ? girl.paletteAccent : Color.gray);
+                RaisePosture();
+            }
         }
 
         public void ResetEncounter()
@@ -255,8 +382,11 @@ namespace Game.Bosses
             _perfectCount = 0;
             _armorTimer = 0f;
             _state = BossState.Intro;
-            _stateTimer = 1.0f;
-            LastBanter = girl != null ? girl.bossIntro : "";
+            IntroIsRetry = _introSeen;
+            _introElapsed = 0f;
+            NameplateVisible = IntroIsRetry;
+            _stateTimer = IntroIsRetry ? 8f / 3f : 16f / 3f;
+            LastBanter = IntroIsRetry ? "" : (girl != null ? girl.bossIntro : "");
             CurrentTelegraph = TelegraphKind.None;
             ApplyPalette();
             RaisePosture();

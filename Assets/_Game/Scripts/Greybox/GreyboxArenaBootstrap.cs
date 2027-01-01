@@ -23,12 +23,14 @@ namespace Game.Greybox
 
         void Awake()
         {
+            Game.Combat.CombatClock.Ensure();
             EnsureTuning();
             EnsureLighting();
             EnsureArenaGeometry();
             var player = EnsurePlayer();
             EnsureDummy(player.transform);
             EnsureDuelist(player.transform);
+            EnsureSquads(player.transform);
             EnsureHud(player);
             EnsureCamera(player);
         }
@@ -128,9 +130,9 @@ namespace Game.Greybox
             if (existing != null)
             {
                 existing.Configure(
-                    Game.Bosses.DuelistContentFactory.CreateDuelistArchetype(),
-                    Game.Bosses.DuelistContentFactory.CreateSector1(),
-                    Game.Bosses.DuelistContentFactory.CreateLian(),
+                    LoadBossArchetype(),
+                    LoadSector1(),
+                    LoadLian(),
                     combatTuning,
                     player,
                     existing.GetComponentInChildren<Renderer>());
@@ -144,12 +146,47 @@ namespace Game.Greybox
             ApplyMaterial(boss, dummyMaterial);
             var controller = boss.AddComponent<Game.Bosses.DuelistBossController>();
             controller.Configure(
-                Game.Bosses.DuelistContentFactory.CreateDuelistArchetype(),
-                Game.Bosses.DuelistContentFactory.CreateSector1(),
-                Game.Bosses.DuelistContentFactory.CreateLian(),
+                LoadBossArchetype(),
+                LoadSector1(),
+                LoadLian(),
                 combatTuning,
                 player,
                 boss.GetComponent<Renderer>());
+        }
+
+        void EnsureSquads(Transform player)
+        {
+            if (FindAnyObjectByType<SquadTrigger>() != null)
+                return;
+
+            PlaceSquad("SquadTrigger_S1", 1, player, new Vector3(-12f, 1f, -14f), SquadTrigger.BuildS1(new Vector3(-12f, 0f, -16f)));
+            PlaceSquad("SquadTrigger_S2", 2, player, new Vector3(0f, 1f, -14f), SquadTrigger.BuildS2(new Vector3(0f, 0f, -16f)));
+            PlaceSquad("SquadTrigger_S3", 3, player, new Vector3(12f, 1f, -14f), SquadTrigger.BuildS3(new Vector3(12f, 0f, -16f)));
+        }
+
+        static void PlaceSquad(string name, int fight, Transform player, Vector3 triggerCenter, SquadWave[] waves)
+        {
+            var go = new GameObject(name);
+            var trigger = go.AddComponent<SquadTrigger>();
+            trigger.Configure(name.Replace("SquadTrigger_", ""), fight, player, triggerCenter, new Vector3(10f, 3f, 2f), waves);
+        }
+
+        static BossArchetypeData LoadBossArchetype()
+        {
+            var asset = Resources.Load<BossArchetypeData>("Boss/DuelistArchetype");
+            return asset != null ? asset : Game.Bosses.DuelistContentFactory.CreateDuelistArchetype();
+        }
+
+        static SectorData LoadSector1()
+        {
+            var asset = Resources.Load<SectorData>("Boss/Sector1");
+            return asset != null ? asset : Game.Bosses.DuelistContentFactory.CreateSector1();
+        }
+
+        static GirlData LoadLian()
+        {
+            var asset = Resources.Load<GirlData>("Boss/Lian");
+            return asset != null ? asset : Game.Bosses.DuelistContentFactory.CreateLian();
         }
 
         void EnsureHud(GameObject player)

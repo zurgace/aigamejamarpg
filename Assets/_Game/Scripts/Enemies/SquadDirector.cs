@@ -1,0 +1,239 @@
+using System.Collections.Generic;
+using Game.Combat;
+using Game.Data;
+using UnityEngine;
+
+namespace Game.Enemies
+{
+    /// <summary>
+    /// Owns one Sector 1 squad: waves, the two-attacker token cap and scrap.
+    /// </summary>
+    public class SquadDirector : MonoBehaviour
+    {
+        public string SquadId { get; private set; }
+        public int ScrapAwarded { get; private set; }
+        public bool Cleared { get; private set; }
+        public bool Active { get; private set; }
+        public string Hint { get; private set; }
+        public bool RedAttackActive
+        {
+            get
+            {
+                foreach (var robot in _robots)
+                {
+                    if (robot != null && robot.HoldsToken && robot.CurrentTelegraph == TelegraphKind.RedUnparryable)
+                        return true;
+                }
+                return false;
+            }
+        }
+
+        readonly List<SquadRobot> _robots = new List<SquadRobot>();
+        readonly List<GunnerProjectile> _shots = new List<GunnerProjectile>();
+        readonly HashSet<string> _killedSlots = new HashSet<string>();
+        Transform _player;
+        int _fightIndex;
+        int _wave;
+        int _maxAttackers = 1;
+        int _minGapFrames;
+        int _gapTimer;
+        bool _wave2Started;
+        SquadWave[] _waves;
+
+        public void Begin(string squadId, int fightIndex, Transform player, SquadWave[] waves)
+        {
+            SquadId = squadId;
+            _fightIndex = fightIndex;
+            _player = player;
+            _waves = waves;
+            Active = true;
+            Cleared = false;
+            Hint = fightIndex == 1
+                ? "White attack: parry. Face the attacker."
+                : fightIndex == 2
+                    ? "Red attack: dash sideways or jump. Cannot parry."
+                    : "Mixed squad: parry white, dodge red.";
+            StartWave(0);
+        }
+
+        public void TickCombat()
+        {
+            if (!Active || Cleared)
+                return;
+
+            if (_gapTimer > 0)
+                _gapTimer--;
+
+            for (int i = _robots.Count - 1; i >= 0; i--)
+            {
+                if (_robots[i] == null)
+                {
+                    _robots.RemoveAt(i);
+                    continue;
+                }
+                _robots[i].TickCombat();
+                _robots[i].TickProjectile(CombatClock.StepSeconds);
+            }
+
+            MaybeAdvanceWaves();
+        }
+
+        public bool TryAcquireToken(SquadRobot robot)
+        {
+            if (robot == null || robot.HoldsToken || Cleared)
+                return false;
+            if (_gapTimer > 0)
+                return false;
+
+            int held = 0;
+            foreach (var other in _robots)
+            {
+                if (other != null && other.HoldsToken)
+                    held++;
+            }
+
+            int cap = Mathf.Min(2, _maxAttackers);
+            if (held >= cap)
+                return false;
+
+            robot.MarkTokenHeld();
+            _gapTimer = _minGapFrames;
+            return true;
+        }
+
+        public void ReleaseToken(SquadRobot robot)
+        {
+        }
+
+        public void RegisterProjectile(GunnerProjectile projectile)
+        {
+            if (projectile != null)
+                _shots.Add(projectile);
+        }
+
+        public void NotifyShutdown(SquadRobot robot)
+        {
+            if (robot == null || _killedSlots.Contains(robot.SlotId))
+                return;
+            _killedSlots.Add(robot.SlotId);
+            ScrapAwarded += robot.Data != null ? robot.Data.scrap : 0;
+            Hint = "Press Deathblow.";
+        }
+
+        void MaybeAdvanceWaves()
+        {
+            if (_waves == null)
+                return;
+
+            if (_wave == 0 && _waves.Length > 1 && !_wave2Started)
+            {
+                var trigger = _waves[1].trigger;
+                bool ready = trigger == WaveTrigger.OnWaveCleared ? WaveDown(0) : FirstDeathInWave(0);
+                if (ready)
+                {
+                    _wave2Started = true;
+                    StartWave(1);
+                }
+            }
+
+            if (AllDead())
+            {
+                Cleared = true;
+                Active = false;
+                Hint = $"{SquadId} cleared. Scrap {ScrapAwarded}.";
+            }
+        }
+
+        void StartWave(int index)
+        {
+            _wave = index;
+            var wave = _waves[index];
+            _maxAttackers = wave.maxAttackers;
+            _minGapFrames = wave.minGapFrames;
+            foreach (var slot in wave.slots)
+            {
+                if (_killedSlots.Contains(slot.slotId))
+                    continue;
+                Spawn(slot);
+            }
+        }
+
+        void Spawn(SquadSlot slot)
+        {
+            var data = EnemyContentFactory.LoadOrCreate(slot.kind);
+
+            var capsule = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            capsule.name = slot.slotId;
+            capsule.transform.position = slot.worldPosition;
+            capsule.layer = 7;
+            var robot = capsule.AddComponent<SquadRobot>();
+            robot.ForceRedOpener = slot.forceRedOpener;
+            robot.CanCloakThisInstance = slot.canCloak;
+            robot.Configure(this, data, slot.slotId, _player, _fightIndex, capsule.GetComponent<Renderer>());
+            _robots.Add(robot);
+        }
+
+        bool WaveDown(int waveIndex)
+        {
+            foreach (var slot in _waves[waveIndex].slots)
+            {
+                if (!_killedSlots.Contains(slot.slotId))
+                    return false;
+            }
+            return true;
+        }
+
+        bool FirstDeathInWave(int waveIndex)
+        {
+            foreach (var slot in _waves[waveIndex].slots)
+            {
+                if (_killedSlots.Contains(slot.slotId))
+                    return true;
+            }
+            return false;
+        }
+
+        bool AllDead()
+        {
+            if (_waves == null)
+                return false;
+            if (_waves.Length > 1 && !_wave2Started)
+                return false;
+            foreach (var wave in _waves)
+            {
+                foreach (var slot in wave.slots)
+                {
+                    if (!_killedSlots.Contains(slot.slotId))
+                        return false;
+                }
+            }
+            return true;
+        }
+    }
+
+    public enum WaveTrigger
+    {
+        OnArenaTrigger,
+        OnWaveCleared,
+        OnFirstDeathInWave
+    }
+
+    [System.Serializable]
+    public class SquadSlot
+    {
+        public string slotId;
+        public RobotKind kind;
+        public Vector3 worldPosition;
+        public bool forceRedOpener;
+        public bool canCloak;
+    }
+
+    [System.Serializable]
+    public class SquadWave
+    {
+        public WaveTrigger trigger;
+        public int maxAttackers = 1;
+        public int minGapFrames;
+        public SquadSlot[] slots;
+    }
+}

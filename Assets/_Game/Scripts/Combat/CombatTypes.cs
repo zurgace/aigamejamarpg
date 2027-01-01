@@ -27,6 +27,7 @@ namespace Game.Combat
         public TelegraphKind Telegraph;
         public Vector3 HitPoint;
         public Vector3 HitDirection;
+        public int AttackId;
         public bool CanBeParried => Telegraph != TelegraphKind.RedUnparryable;
     }
 
@@ -46,5 +47,7 @@ namespace Game.Combat
         bool CanReceiveDeathblow { get; }
         Transform Transform { get; }
         void ReceiveDeathblow(GameObject attacker);
+        void BeginDeathblowLock(GameObject attacker) { }
+        void EndDeathblowLock() { }
     }
 }

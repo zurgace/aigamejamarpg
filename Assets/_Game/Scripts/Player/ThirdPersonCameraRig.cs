@@ -28,6 +28,14 @@ namespace Game.Player
         float _yaw;
         float _pitch = 12f;
         Transform _lockTarget;
+        float _shakeTime;
+        float _shakeAmplitude;
+
+        public void Shake(float amplitude, float seconds)
+        {
+            _shakeAmplitude = amplitude;
+            _shakeTime = seconds;
+        }
 
         public void Configure(Transform target, GameInputReader reader)
         {
@@ -99,7 +107,14 @@ namespace Game.Player
                     _lockTarget = null;
             }
 
-            _pivot.position = followTarget.position + Vector3.up * 1.4f;
+            Vector3 shake = Vector3.zero;
+            if (_shakeTime > 0f)
+            {
+                _shakeTime -= Time.unscaledDeltaTime;
+                shake = Random.insideUnitSphere * _shakeAmplitude;
+            }
+
+            _pivot.position = followTarget.position + Vector3.up * 1.4f + shake;
             _pivot.rotation = Quaternion.Euler(_pitch, _yaw, 0f);
         }
 

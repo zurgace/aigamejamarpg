@@ -49,7 +49,8 @@ ModelImporter:
     animationPositionError: 0.5
     animationScaleError: 0.5
     animationWrapMode: 2
-    extraExposedTransformPaths: []
+    extraExposedTransformPaths:
+    - Armature/Hips/Spine/Chest/UpperChest/Right_Shoulder/Right_UpperArm/Right_LowerArm/Right_Hand/Glaive_Salute
     extraUserProperties: []
     isReadable: 0
   meshes:

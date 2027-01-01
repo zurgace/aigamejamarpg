@@ -3988,3 +3988,49 @@ Peter approved this at 3:34 PM ET on 2027-01-01.
 - Local Blender/Python: scaled to 1.70 m, feet at z = 0; welded seam vertices; warmed the ivory and strengthened the pink lines and gold emblem; recoloured the dark curse branches around the emblem to chartreuse #B6FF3B while keeping the halo gold and the central crystal pink; ensured an opaque material; exported FBX and GLB; rendered previews.
 - `miyako_plugsuit_placeholder`: 19,874 triangles, 67-bone Unity humanoid rig. Bone names and hierarchy exactly match the outfit rig. The plug suit keeps its own Tripo joint positions and weights. Not yet opened in Unity.
 - No GenerateImage or Meshy used for v2. Nothing ran on Peter's PCs. Nothing committed or sent.
+
+# AI_DISCLOSURE entry: world style directions (2027-01-01)
+
+- **Date:** 2027-01-01
+- **Purpose:** concept comparison of four world style directions for Peter to choose from. Not committed.
+- **Tool:** GenerateImage (cloud image generation). The model name was not shown in the tool output.
+- **Other tools:** headless Blender 5.3 on the cloud box for the greybox references, and Python/Pillow for the grids, crops and readability metrics. Nothing ran on Peter's PCs. No Tripo or Meshy credits were used.
+- **Scripts written by an AI assistant:** `source/greybox_common.py`, `source/render_greybox_shots.py`, `source/make_grids.py`, `work/readability_metrics.py`.
+- **Reference renders (Blender greybox, 16:9):** `greybox_refs/greybox_A_s1_hallway.png` (S1 kit v2), `greybox_refs/greybox_B_s2_foundry_arena.png` (S2 Foundry kit), `greybox_refs/greybox_C_cradle.png` (Cradle Chamber greybox built from GDD v0.5.1 §8.4). Each GenerateImage call used the matching greybox as a reference image. The cyberpunk fix passes also used the previous cyberpunk pass as a reference.
+- **Licensed assets:** none. No assets from zurgace/placeholder-mmo were used.
+
+## Pass counts (cap 7 per image)
+
+| Image | Passes | Final pick |
+|---|---|---|
+| d1_futuretech_A_s1_hallway | 1 | pass 1 |
+| d1_futuretech_B_s2_foundry_arena | 1 | pass 1 |
+| d1_futuretech_C_cradle | 1 | pass 1 |
+| d2_cyberpunk_A_s1_hallway | 2 | pass 2 |
+| d2_cyberpunk_B_s2_foundry_arena | 4 | pass 4 |
+| d2_cyberpunk_C_cradle | 2 | pass 2 |
+| d3_darkfuture_A_s1_hallway | 1 | pass 1 |
+| d3_darkfuture_B_s2_foundry_arena | 1 | pass 1 |
+| d3_darkfuture_C_cradle | 1 | pass 1 |
+| d4_synthwave_A_s1_hallway | 1 | pass 1 |
+| d4_synthwave_B_s2_foundry_arena | 1 | pass 1 |
+| d4_synthwave_C_cradle | 1 | pass 1 |
+| **Total** | **17** | |
+
+All passes are kept in `work/` as `<direction>_<shot>_pass<N>.jpg`.
+
+## Prompts
+
+The exact text of the pass 1 prompts and of the cyberpunk pass 2 and pass 3 prompts was not saved to disk, so it cannot be reproduced word for word here. Their content, as recorded in the working notes:
+- **Pass 1 (all 12):** restyle the greybox reference in the given direction while keeping the same camera, layout and composition. Stylized cel-shaded toon game art. Keep the red #E0402F floor telegraphs with white outlines, the original robot enemies in A, and no people, characters, text, brands or logos.
+  - Direction 1: clean, advanced future-tech megastructure.
+  - Direction 2: cyberpunk, neon signage, dense, wet, grimy high-tech.
+  - Direction 3: dark future, dying world, decay, failing power, ash, overgrowth.
+  - Direction 4: synthwave, magenta and cyan grid, sunset gradient, chrome, retro-80s glow.
+- **Cyberpunk passes 2 and 3 (correction prompt):** "IMPORTANT corrections: all neon signs must be purely abstract geometric shapes (circles, hexagons, chevrons, bars, diamonds), and must NOT resemble letters, numerals or writing of any kind. Neon colours only cyan, teal, blue and yellow: NO red, NO pink, NO magenta, NO orange neon anywhere, because red and white are reserved for the floor attack telegraphs. Keep the telegraphs bright saturated red #E0402F with pure white outlines."
+
+**Cyberpunk B pass 4 (exact):**
+> Edit the first reference image (a cyberpunk boss arena concept) and keep its exact camera, composition, layout, wet dark floor, arena walls and the red #E0402F ground telegraph circle and red telegraph line with pure white outlines exactly as they are. The second reference is the greybox layout. ONLY change the neon signage colours: recolour every pink and magenta neon sign (the pink diamond outlines on the towers and the pink rectangular signs with bars on the left and right edges) to cyan or yellow neon. After the edit there must be NO pink, NO magenta, NO red and NO orange neon anywhere in the scene; neon only cyan, teal, blue and yellow. All neon signs stay purely abstract geometric shapes (circles, hexagons, diamonds, chevrons, bars), no letters, numerals or writing. Stylized cel-shaded toon game art, no people, no characters, no text, no logos.
+
+## Post-processing
+The finals were only converted from the generator's JPG to PNG. No recolouring or painting was done. Labels on the grid and crop sheets were drawn with Pillow.

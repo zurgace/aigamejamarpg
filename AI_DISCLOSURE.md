@@ -2,6 +2,31 @@
 
 Entries will be logged from Jan 1, 2027 onward.
 
+## License flags
+
+These licenses restrict the model, the outputs, or both. They matter because the jam prize involves money.
+
+- **FLAG: Anima `anima-aesthetic-v1.1` is non-commercial for the model weights.** CircleStone Labs Non-Commercial License. The license and the model card say generated images (Outputs) may be used commercially, including as concept art or assets for a paid game. Hosting, selling, or embedding the model itself needs a separate commercial license. Anima is also a Derivative Model of NVIDIA Cosmos-Predict2-2B-Text2Image, so the NVIDIA Open Model License applies to the model. NVIDIA does not claim ownership of outputs.
+- **FLAG: FLUX 3 Image Klein restricts commercial use of outputs.** FLUX Kommunity License v1.0. Non-commercial use is allowed. Commercial use of Outputs is allowed only for a Qualifying User (you and your affiliates together under US$5,000,000 gross annualized revenue), and only if Content Filters are used or each Output is reviewed before distribution, with AI disclosures where the law requires them. Outputs may not be used to improve another model that performs a similar function. Other commercial use needs a license from Black Forest Labs.
+- **FLAG: Grok Bot / xAI image and writing outputs need a terms check before commercial use.** The linked terms say the user retains or owns Output, and they also say that when using Output you are required to obtain permission and attribute generation to the Service. An unrestricted commercial-use grant is not stated in plain language.
+
+## Model licenses
+
+Looked up on 2027-01-01 from the publishers' model cards and license files. If a license could not be confirmed, the row says so.
+
+| Component | Source | License | License URL | Outputs commercial use |
+|---|---|---|---|---|
+| Anima `anima-aesthetic-v1.1.safetensors` | [circlestone-labs/Anima](https://huggingface.co/circlestone-labs/Anima) | CircleStone Labs Non-Commercial License (current file is v1.2). Model use is non-commercial. | [LICENSE.md](https://huggingface.co/circlestone-labs/Anima/blob/main/LICENSE.md) | Yes, for Outputs. The model card says generated images may be used commercially, including as game concept art or assets. **FLAG: the model itself is non-commercial.** |
+| NVIDIA Cosmos-Predict2-2B-Text2Image (Anima base) | [nvidia/Cosmos-Predict2-2B-Text2Image](https://huggingface.co/nvidia/Cosmos-Predict2-2B-Text2Image) | NVIDIA Open Model License | [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/) | NVIDIA does not claim ownership of outputs. The Anima card says this NVIDIA license applies to Anima as a Derivative Model. |
+| Text encoder `qwen_3_06b_base.safetensors` | Hosted in the Anima repo; upstream [Qwen/Qwen3-0.6B-Base](https://huggingface.co/Qwen/Qwen3-0.6B-Base) | Apache License 2.0 | [Qwen3-0.6B-Base LICENSE](https://huggingface.co/Qwen/Qwen3-0.6B-Base/blob/main/LICENSE) | Apache 2.0 allows commercial use of the encoder. Image outputs from the Anima pipeline still follow the Anima Output terms above. |
+| VAE `qwen_image_vae.safetensors` | Anima card identifies this as the Qwen-Image VAE. Upstream [Qwen/Qwen-Image](https://huggingface.co/Qwen/Qwen-Image); single-file copy [Comfy-Org/Qwen-Image](https://huggingface.co/Comfy-Org/Qwen-Image) | Apache License 2.0 | [Qwen-Image LICENSE](https://huggingface.co/Qwen/Qwen-Image/blob/main/LICENSE) | Apache 2.0 allows commercial use. |
+| Diffusion model `flux3-image-klein-Q8_0.gguf` | Quantized from [black-forest-labs/flux-3-image-klein](https://huggingface.co/black-forest-labs/flux-3-image-klein). Matching filename published at [leejet/flux-3-image-klein-GGUF](https://huggingface.co/leejet/flux-3-image-klein-GGUF) | FLUX Kommunity License v1.0. Quantized copies follow the original model license. | [FLUX 3 Image Klein LICENSE.md](https://huggingface.co/black-forest-labs/flux-3-image-klein/blob/main/LICENSE.md) | **FLAG: restricted.** Commercial use of Outputs only for a Qualifying User under US$5M revenue, with filtering or review. |
+| Text encoder `Qwen3VL-4B-Instruct-Q8_0.gguf` | [Qwen/Qwen3-VL-4B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF), base [Qwen/Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct). The FLUX 3 Image Klein card also names Qwen3-VL-4B-Instruct as its text encoder and says it is Apache-2.0. | Apache License 2.0 | Hugging Face license tag `apache-2.0` on both repos; [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) | Apache 2.0 allows commercial use of the encoder. Shade-pass images still follow the FLUX Kommunity License Output terms. |
+| VAE `flux2-vae.safetensors` | FLUX.2 autoencoder. Black Forest Labs: [flux2 README](https://github.com/black-forest-labs/flux2) and [FLUX.2-dev `ae.safetensors`](https://huggingface.co/black-forest-labs/FLUX.2-dev/blob/main/ae.safetensors) | Apache License 2.0. BFL states the autoencoder is released under Apache 2.0, separately from the FLUX.2 [dev] Non-Commercial License. | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) as cited by the flux2 README | Apache 2.0 allows commercial use of the autoencoder. Shade-pass images still follow the FLUX Kommunity License Output terms. |
+| stable-diffusion.cpp, commit `bb5af6a` | [leejet/stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) | MIT License | [LICENSE](https://github.com/leejet/stable-diffusion.cpp/blob/master/LICENSE) | Inference software. Image rights follow the model licenses above. |
+
+Unselected seeds, contact sheets, dropped-archetype prompt files, world-concept raw files, world-concept alternates, and staging prompts are kept outside the repository.
+
 # 2027-01-01: Character style tests
 
 **PLACEHOLDERS.** These are quick placeholder style-test concepts for the Asmongold AI Game Jam 2027 entry. They are not final designs. Peter's partner owns the final boss designs.
@@ -10,11 +35,11 @@ Scope after Peter's cut: two placeholder characters only.
 1. **Hero (placeholder):** a young adult male swordsman. Peter did not specify the hero's gender, so making the hero male is an assumption.
 2. **Glaive warrior boss archetype (placeholder):** an adult woman in futuristic armour inspired by ancient Chinese armour.
 
-The brawler and energy-archer boss archetypes were dropped before any image of them was generated. Their prompt files are still in `prompts/` but were never run.
+The brawler and energy-archer boss archetypes were dropped before any image of them was generated. Their prompt files were never run and are kept outside the repository. The prompt text is recorded below.
 
 ## Tools and models
 
-All generation ran on Peter's Framework Desktop (Tailscale `llm`, user `halo`) through stable-diffusion.cpp, commit `bb5af6a`. Every job went through `/home/halo/entertainerllm/deploy/systemd/image-run.sh`, so only one image job ran at a time. The coder service was inactive. No style LoRA was used, and no reference image from the MMO project or from the Dec 31 tests was used. Every prompt was written from scratch on 2027-01-01.
+All generation ran locally through stable-diffusion.cpp, commit `bb5af6a`. Only one image job ran at a time. No style LoRA was used, and no reference image from the MMO project or from the Dec 31 tests was used. Every prompt was written from scratch on 2027-01-01. Licenses for the models, text encoders, and VAEs are in the model-license table above.
 
 | Role | Files | Settings |
 |---|---|---|
@@ -29,7 +54,7 @@ All generation ran on Peter's Framework Desktop (Tailscale `llm`, user `halo`) t
 | Hero (placeholder) | 1101, 1102, 1103, 1104 | **1102** | Cleanest shape. The blade sits on his back, his hands are empty, and he reads clearly adult. |
 | Glaive warrior (placeholder) | 2201, 2202, 2203, 2204 | **2201** | Best hourglass silhouette and a clearly adult face, with empty hands. |
 
-Each pick got one Klein shade pass, using the same seed as the pick (hero 1102, glaive 2201).
+Each pick got one Klein shade pass, using the same seed as the pick (hero 1102, glaive 2201). Unselected seeds (hero 1101, 1103, 1104; glaive 2202, 2203, 2204) and the ImageMagick contact sheet are kept outside the repository.
 
 ## Prompts (full text)
 
@@ -74,6 +99,11 @@ Repo: `concept-art/placeholders/2027-01-01/`
 - **Other tools (not AI):** Blender 5.2.6 for building and export, three.js 0.170.0 (MIT) for the viewer.
 - **Not used:** image or 3D generators, motion capture, Mixamo, or assets, animations or code from any game.
 - **Reference:** written descriptions, public frame data and guides for Sekiro, Metal Gear Rising, Guilty Gear Strive, Tekken 7 and 8, Street Fighter 6 and Melee.
+- **Output terms:**
+  - Cursor Terms of Service, last updated September 3, 2026: the user retains rights in Inputs, and Anysphere assigns to the user all of its right, title, and interest, if any, in Suggestions. [https://cursor.com/terms-of-service](https://cursor.com/terms-of-service). The terms do not add a separate commercial-use ban on Suggestions. Which Cursor agreement applied to this cloud-agent run (standard Terms or an MSA) is needs check.
+  - Anthropic Consumer Terms of Service, effective Oct 8, 2025: as between the user and Anthropic, the user retains rights in Inputs, and Anthropic assigns to the user all of its right, title, and interest, if any, in Outputs. [https://www.anthropic.com/legal/consumer-terms](https://www.anthropic.com/legal/consumer-terms). Anthropic Commercial Terms, effective Jun 17, 2025, say the customer owns Outputs and Anthropic assigns any rights it has in Outputs: [https://www.anthropic.com/legal/commercial-terms](https://www.anthropic.com/legal/commercial-terms). Which Anthropic agreement applied to this Cursor cloud-agent run is needs check.
+  - Blender 5.2.6: the Blender manual says the GPL applies to the Blender application and not the artwork created with it. [https://docs.blender.org/manual/en/latest/getting_started/about/license.html](https://docs.blender.org/manual/en/latest/getting_started/about/license.html). The blender.org license page states that artwork created with Blender is the user's sole property and may be used commercially: [https://www.blender.org/about/license/](https://www.blender.org/about/license/).
+  - Commercial use of the exported FBX, GLB, and `.blend` files is allowed under the Blender artwork statement above. Cursor and Anthropic output ownership is recorded above; the exact account agreement for this run is needs check.
 
 # 2027-01-01: Stand-in humanoid robot concept
 
@@ -81,19 +111,21 @@ Repo: `concept-art/placeholders/2027-01-01/`
 
 ## Tools and models
 
-Generated locally on Peter's Framework Desktop (user `halo`) with stable-diffusion.cpp, commit `bb5af6a`, launched through `/home/halo/entertainerllm/deploy/systemd/image-run.sh`.
+Generated locally with stable-diffusion.cpp, commit `bb5af6a`.
 
 - Diffusion model: `anima-aesthetic-v1.1.safetensors`
 - Text encoder: `qwen_3_06b_base.safetensors`
 - VAE: `qwen_image_vae.safetensors`
 - Settings: 30 steps, CFG 4.5, euler, 832x1216
-- Contact sheet: Python with Pillow 13.0.0 on the box (not an AI tool)
+- Contact sheet: Python with Pillow 13.0.0 (not an AI tool)
 - No second-pass image edit was run.
+- Licenses: see the model-license table above. **FLAG: Anima weights are non-commercial; Anima Outputs may be used commercially.**
 
 ## Seeds and pick
 
 - Seeds: 3101, 3102, 3103, 3104
 - Picked: **3101**, for its clean silhouette, readable panel shapes and relatively clear articulated hands.
+- Unselected seeds 3102, 3103 and 3104, the contact sheet, and the unused prompt files are kept outside the repository.
 
 ## Prompt
 
@@ -105,34 +137,28 @@ worst quality, low quality, blurry, jpeg artifacts, text, watermark, signature, 
 
 ## Paths
 
-Framework: `/home/halo/Pictures/jam-concepts/robot-standin/2027-01-01/`
-- `fronts/robot_seed3101.png`, `fronts/robot_seed3102.png`, `fronts/robot_seed3103.png`, `fronts/robot_seed3104.png`
-- Prompts in `prompts/`, generation script `run_robot.sh`, logs in `run_robot.log` and `fronts/*.log`
+Repo pick: `concept-art/placeholders/2027-01-01/robot-standin/robot_pick_seed3101.png`
 
-Box: `/workspace/jam-style-tests/robot-standin-2027-01-01/`
-- All four fronts and the other original files: `2027-01-01/`
-- Pick: `concept-art/placeholders/2027-01-01/robot-standin/robot_pick_seed3101.png`
-- Contact sheet: `robot_contact_sheet.png`
-
-The pick copy and contact sheet were created on the box only.
+The other three fronts, the prompt files, the generation script, the logs, and the contact sheet are kept outside the repository.
 
 # AI log: world environment concepts, 2027-01-01
 
-For AI_DISCLOSURE.md. Asmongold AI Game Jam 2027 entry, world/environment concept mockups. All prompts were written fresh on 2027-01-01 and name no company, product, brand, franchise or real person.
+Asmongold AI Game Jam 2027 entry, world/environment concept mockups. All prompts were written fresh on 2027-01-01 and name no company, product, brand, franchise or real person.
 
 ## Tool
 
-- **Cloud image tool**: the built-in GenerateImage tool (Grok Bot media generation). Generation ran in the cloud, not on Peter's PCs.
-- Settings exposed by the tool: `aspect_ratio: "16:9"`, `reference_image_paths` (two style references), output filename. The tool does **not** expose or return the model name/version, seed, step count, CFG or sampler, so those cannot be recorded. Output size: 1280x720 JPEG.
+- **Cloud image tool**: Grok Bot's built-in image generation (GenerateImage). Date: 2027-01-01. Generation ran in the cloud.
+- The tool does **not** expose the model name, seed or settings such as step count, CFG or sampler, so those cannot be recorded. Settings the tool did expose: `aspect_ratio: "16:9"`, `reference_image_paths` (two style references), output filename. Output size: 1280x720 JPEG.
+- Terms: [xAI Terms of Service](https://x.ai/legal/terms-of-service). The live consumer terms page, last updated October 27, 2026, identifies the operator as SpaceX Super Intelligence LLC. As between the user and the operator, the user retains ownership rights to User Content, including Output. The same section says that when using Output, permission and attribution are required, as detailed in the Brand Guidelines. **FLAG: commercial use of these images needs check** against those terms before the jam submission. Cursor's Grok Bot Terms ([https://cursor.com/terms/grok-bot](https://cursor.com/terms/grok-bot), last updated October 31, 2026) supplement the Cursor agreement and do not themselves state image-output ownership.
 - Style references (used for rendering style only):
   - `concept-art/placeholders/2027-01-01/picks/hero_pick_seed1102.png` (placeholder hero pick)
   - `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png` (placeholder glaive boss pick)
 - Date: 2027-01-01, generated about 08:23-08:24 AM Eastern (07:23-07:24 AM Central).
-- Contact sheet: made on the box with Python/Pillow (not an AI tool).
+- Contact sheet: made with Python/Pillow (not an AI tool). The contact sheet is kept outside the repository.
 
-## Framework Desktop
+## Local generation
 
-No images were generated on the Framework for this work. A Character Artist turnaround job (sd-cli, Klein) was running there when I checked; I did not touch it and queued nothing. No files were created under `~/Pictures/jam-concepts/world/`. Draft prompts and a runner script were staged only on the box, in `staging/`, and never copied to or run on the Framework.
+No images for this work were generated with the local stable-diffusion.cpp setup. Draft prompts and a runner script were kept outside the repository and were not used for the committed picks.
 
 ## Images
 
@@ -211,7 +237,7 @@ No images were generated on the Framework for this work. A Character Artist turn
 ## Notes
 
 - Modular kit sheet: not generated (brief update prioritised 3-5 strong picks; the three required shots plus boss arena and hub make five).
-- Nothing was committed to the repository.
+- The five selected world images are in `concept-art/world/2027-01-01/`. The raw files named beside each image, the three alternates, the contact sheet, and the staging prompts are kept outside the repository.
 
 ## Added 2027-01-01: combat and movement placeholder SFX set
 
@@ -219,10 +245,33 @@ No images were generated on the Framework for this work. A Character Artist turn
 
 | Tool | Version / model | What it produced | Date | License / terms link |
 | --- | --- | --- | --- | --- |
-| Grok Bot (AI) | Not shown | `make_sfx_2027-01-01.py`, the 20 placeholder SFX and README.md in `audio/sfx/2027-01-01/` | 2027-01-01 (ET) | [Verify official terms before submission](https://x.ai/legal/terms-of-service) |
+| Grok Bot (AI) | Not shown | `make_sfx_2027-01-01.py`, the 20 placeholder SFX and README.md in `audio/sfx/2027-01-01/` | 2027-01-01 (ET) | [xAI Terms of Service](https://x.ai/legal/terms-of-service). User retains ownership of Output; permission and attribution language applies when using Output. Commercial use needs check. |
 | Python | 3.13.5 | Ran synthesis and verification scripts | 2027-01-01 (ET) | [PSF License](https://docs.python.org/3/license.html) |
 | NumPy | 2.6.0 | Procedural synthesis | 2027-01-01 (ET) | [BSD-3-Clause](https://numpy.org/doc/stable/license.html) |
 | SciPy | 1.18.1 | Filtering, STFT synthesis and spectral verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
 | python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit mono WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
 | FFmpeg / ffprobe | 7.1.6 | Verified file formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |
 | Matplotlib | 3.11.2 | Waveform plot used only for checking; not in the game | 2027-01-01 (ET) | [PSF-based](https://matplotlib.org/stable/project/license.html) |
+
+# 2027-01-01: Design documents
+
+`docs/GDD.md` asks for these entries when the doc is committed. Dates below are the dates already written in `docs/GDD.md` and `docs/overview.md`.
+
+| File | Tool | What it produced | Date | Terms |
+|---|---|---|---|---|
+| `docs/GDD.md` | Grok Bot (Jam Game & Boss Designer) | GDD v0.1 first draft, based on the repo, Peter's pre-kickoff team plan and pre-kickoff planning notes | Jan 1, 2027 (America/Detroit) | [xAI Terms of Service](https://x.ai/legal/terms-of-service). Commercial use needs check. |
+| `docs/GDD.md` | Grok Bot (Jam Game & Boss Designer) | GDD v0.2 revision: Unity URP implementation, modular boss structure drawing bosses from the seven unpicked girls, and deathblow-only boss kills | Jan 1, 2027 (America/Detroit) | [xAI Terms of Service](https://x.ai/legal/terms-of-service). Commercial use needs check. |
+| `docs/GDD.md` | Grok Bot (Jam Game & Boss Designer) | GDD v0.3 revision: seeded random boss selection, seed display and debug override, data-driven final-boss banter and portraits, and updated QA plan | Jan 1, 2027 (America/Detroit) | [xAI Terms of Service](https://x.ai/legal/terms-of-service). Commercial use needs check. |
+| `docs/overview.md` | Grok Bot (Jam Game & Boss Designer and the coordinator) | Game overview for the current design (GDD v0.3). The file's own note says "Written with Grok Bot, Jan 1, 2027." | Jan 1, 2027 | [xAI Terms of Service](https://x.ai/legal/terms-of-service). Commercial use needs check. |
+
+# Coding and writing agents
+
+These tools were used on the repository. Add a dated row whenever one of them next touches the repo.
+
+| Tool | Use | Dates | Terms |
+|---|---|---|---|
+| Grok Build cloud agents | Committing assets and docs on this repository | From 2027-01-01 | needs check |
+| Cursor | Cloud agents and repository work, including the hero animation mock-up | 2027-01-01 | [Cursor Terms of Service](https://cursor.com/terms-of-service), last updated September 3, 2026. Suggestions assigned to the user, if Anysphere has any rights. Which agreement applied is needs check. |
+| Claude Code | Repository work. The hero animation mock-up records Claude Opus 5.6 running as a Cursor cloud agent. | 2027-01-01 | Anthropic output ownership is recorded in the animation mock-up section. Which Anthropic agreement applied is needs check. |
+
+Add a dated row for each later use of Grok Build, Cursor, Claude Code, or any other coding or writing agent.

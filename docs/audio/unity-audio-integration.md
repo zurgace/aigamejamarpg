@@ -1,8 +1,8 @@
 # Unity URP audio integration
 
-For the Build lead. Written 2027-01-01 for Unity 6.7 LTS with URP. Sources are the two SFX sets, the ambience set, the Sector 1 / Duelist music direction, and `claude-mode` at `135b6a3`: `docs/GDD.md` v0.4, `docs/design/boss1-duelist-spec.md`, `docs/design/player-controller-tuning.md`, `docs/design/sector1-greybox-spec.md` and the current prototype scripts.
+For the Build lead. Written 2027-01-01 for Unity 6.7 LTS with URP. Sources are the three SFX sets (including set 3), the ambience set, the Sector 1 / Duelist music direction, and the Designer-corrected GDD v0.5 and specs in `docs/` (from `claude-mode`): `docs/GDD.md` v0.5, `docs/design/boss1-duelist-spec.md`, `docs/design/player-controller-tuning.md`, `docs/design/sector1-greybox-spec.md` and the current prototype scripts.
 
-**Where the specs disagree, GDD v0.4 wins.** Any trigger, threshold or mix value that the specs do not define is marked **(assumption)** or described as a suggested default. Boss events such as `OnDeathblowImpact` are the proposed event names from boss spec §10.3; most are not in the current code yet.
+**Where the specs disagree, GDD v0.5 wins.** Any trigger, threshold or mix value that the specs do not define is marked **(assumption)** or described as a suggested default. Boss events such as `OnDeathblowImpact` are the proposed event names from boss spec §10.3; most are not in the current code yet.
 
 ## 1. AudioMixer layout
 
@@ -20,13 +20,13 @@ Master                         user master volume
 │   ├── SFX_Combat
 │   │   ├── SFX_Hit            connected katana hits and robot hits
 │   │   ├── SFX_Miss           whiffs only; never triggers ducking
-│   │   ├── SFX_Parry          parries; future guard sounds
+│   │   ├── SFX_Parry          normal and perfect parries, guard blocks
 │   │   └── SFX_Finisher       posture breaks and deathblows
 │   ├── SFX_Movement           footsteps, dash, sprint, traversal loops, landings
 │   ├── SFX_Enemy
 │   │   ├── SFX_Enemy_Robot
 │   │   └── SFX_Enemy_Boss
-│   ├── SFX_Telegraph          future white/red attack warnings; never ducked
+│   ├── SFX_Telegraph          white/red attack warnings; never ducked
 │   └── SFX_World              scrap pickups, printer, environment one-shots
 ├── UI                         user UI volume; never ducked
 └── Comms                      reserved for comms or loudspeaker cues
@@ -86,6 +86,9 @@ Deliver masters as 48 kHz, 24-bit WAV. In Unity, preserve the original 48 kHz sa
 | Deathblows and robot destruction | **ADPCM**; Vorbis 80% if memory is tight | Decompress On Load | On | On | No loop |
 | Footsteps, landings, dash, air dash, sprint, rail start/stop | **ADPCM** | Decompress On Load | On | On | No loop |
 | Scrap pickup and UI | **ADPCM**; Vorbis 70% acceptable for scrap | Decompress On Load | On | On | No loop |
+| Set 3 boss, player, traversal and UI one-shots (telegraphs, glaive swings, stagger, deathblow prompt, nameplate slam, perfect parries, guard, player damage and death, jump, wall jump, mantle, respawn, checkpoint, UI error) | **ADPCM**; use **PCM** for telegraphs and perfect parries if transient quality matters | Decompress On Load | On | On | No loop |
+| Phase-transition stinger and boss shutdown (2.5–2.67 s) | **ADPCM**, or Vorbis 80% | Decompress On Load | On | On | No loop |
+| Player low-HP loop (3.2 s) | **ADPCM**, or Vorbis 80% | Decompress On Load | On | On | `loop = true`; dedicated looping AudioSource; fade in and out by volume |
 | Wall-run and rail-grind loops (2 s) | **ADPCM**, or Vorbis 80% | Decompress On Load | On | On | `loop = true`; dedicated looping AudioSources |
 | Sector and boss pre-fight ambience (40–48 s) | **Vorbis, quality 70%** | Compressed In Memory | **Off**, keep stereo | On for the current sector; preload boss drone at CP1 | `loop = true`; whole file; two sources for crossfades |
 | Future music stems, synchronized | **Vorbis, quality 70–80%** | Compressed In Memory, as in the music direction | Off, keep stereo | On for the active section; preload boss music at CP1 | All stems `loop = true`, started together with `PlayScheduled()` |
@@ -105,7 +108,7 @@ Approximate size: the five ambience WAVs are about 64 MB as source files. Do not
 
 ## 3. Naming and folders
 
-The SFX sets and ambience now live under `Assets/_Game/Audio/`, which is the folder reserved by `docs/unity-setup.md`. The repository-root `audio/` folder was moved there with `git mv`, so Git LFS tracking and history stay with the WAV files.
+The SFX sets and ambience now live under `Assets/_Game/Audio/`, which is the folder reserved by `docs/unity-setup.md`. The repository-root `audio/` folder was moved there with `git mv`, so Git LFS tracking and history stay with the WAV files. Set 3 is committed alongside the earlier sets at `Assets/_Game/Audio/sfx/2027-01-01-set3/`.
 
 ~~~text
 Assets/_Game/Audio/
@@ -133,13 +136,13 @@ Assets/_Game/Audio/
 - Ambience: `ambience_<location>_loop.wav`, matching the existing files.
 - Music: `music_<section>_<cue>_<stem>_loop.wav`, for example `music_sector1_main_base_loop.wav`; one-shot stings: `music_duelist_deathblow_sting.wav`.
 - Use lowercase snake_case and two-digit variant numbers starting at `01`. Add the suffix `_loop` before the extension to every looping file.
-- Keep the names of the existing 52 files. New variants of an existing pool should follow that pool's existing name, such as `parry_clang_05.wav`.
+- Keep the names of the existing delivered files (sets 1–3 and ambience). New variants of an existing pool should follow that pool's existing name, such as `parry_clang_05.wav`.
 - Rename or move imported assets inside Unity, or move their `.meta` files too, so GUIDs stay intact.
 - Proposed cosmetic animation events: `Anim_FootstepLeft` and `Anim_FootstepRight`. Hit detection stays on the gameplay clock.
 
 ## 4. Mapping of every existing file
 
-One row per file: 47 SFX and 5 ambiences. Paths are the committed paths on `claude-mode`; the same filenames go under `Assets/_Game/Audio/`.
+One row per file: 47 SFX from sets 1–2, 33 SFX from set 3 and 5 ambiences. Paths are the committed paths on `claude-mode` under `Assets/_Game/Audio/`.
 
 Volume is the AudioSource volume multiplier on top of the file's baked level. Pick from a shuffle bag or random pool without immediately repeating the previous variant. Pool names are proposed. "Partial 3D" means `spatialBlend` between 0 and 1. Use Doppler 0 for all gameplay SFX. For 3D sounds, start with min distance 3 m, max distance 30 m and a custom rolloff; extend boss sounds to about 45 m.
 
@@ -149,10 +152,10 @@ Volume is the AudioSource volume multiplier on top of the file's baked level. Pi
 | `Assets/_Game/Audio/sfx/2027-01-01/katana_hit_02.wav` | First confirmed clean light hit on a boss or non-robot target during player `Attack` / `Active`; same frame as hit-stop. Current hook: `KatanaCombatController.TryHit()`; also temporary heavy-hit sound against bosses | `SFX/SFX_Combat/SFX_Hit` | `katana_hit` (01–04) | Pitch 0.95–1.05; vol 0.92–1.00 | Partial 3D, 0.3 |
 | `Assets/_Game/Audio/sfx/2027-01-01/katana_hit_03.wav` | First confirmed clean light hit on a boss or non-robot target during player `Attack` / `Active`; same frame as hit-stop. Current hook: `KatanaCombatController.TryHit()` | `SFX/SFX_Combat/SFX_Hit` | `katana_hit` (01–04) | Pitch 0.95–1.05; vol 0.92–1.00 | Partial 3D, 0.3 |
 | `Assets/_Game/Audio/sfx/2027-01-01/katana_hit_04.wav` | First confirmed clean light hit on a boss or non-robot target during player `Attack` / `Active`; same frame as hit-stop. Current hook: `KatanaCombatController.TryHit()` | `SFX/SFX_Combat/SFX_Hit` | `katana_hit` (01–04) | Pitch 0.95–1.05; vol 0.92–1.00 | Partial 3D, 0.3 |
-| `Assets/_Game/Audio/sfx/2027-01-01/parry_clang_01.wav` | Normal parry resolved: `OnBossAttackResolved` result `normal`, or `PlayerVitals.AttackResolved` with `ParryResult.Normal`. Pool split is **(assumption)** | `SFX/SFX_Combat/SFX_Parry` | `parry_normal` (01, 03) | Pitch 0.97–1.01; vol 0.85–0.90 | Partial 3D, 0.3 |
-| `Assets/_Game/Audio/sfx/2027-01-01/parry_clang_03.wav` | Normal parry resolved: `OnBossAttackResolved` result `normal`, or `PlayerVitals.AttackResolved` with `ParryResult.Normal`. Pool split is **(assumption)** | `SFX/SFX_Combat/SFX_Parry` | `parry_normal` (01, 03) | Pitch 0.97–1.01; vol 0.85–0.90 | Partial 3D, 0.3 |
-| `Assets/_Game/Audio/sfx/2027-01-01/parry_clang_02.wav` | Perfect parry resolved: `OnBossAttackResolved` result `perfect`, or `PlayerVitals.AttackResolved` with `ParryResult.Perfect`. Temporary stand-in for giant-punch spectacle parry. Pool split is **(assumption)** | `SFX/SFX_Combat/SFX_Parry` | `parry_perfect` (02, 04) | Pitch 1.00–1.04; vol 0.97–1.00 | Partial 3D, 0.3 |
-| `Assets/_Game/Audio/sfx/2027-01-01/parry_clang_04.wav` | Perfect parry resolved: `OnBossAttackResolved` result `perfect`, or `PlayerVitals.AttackResolved` with `ParryResult.Perfect`. Temporary stand-in for giant-punch spectacle parry. Pool split is **(assumption)** | `SFX/SFX_Combat/SFX_Parry` | `parry_perfect` (02, 04) | Pitch 1.00–1.04; vol 0.97–1.00 | Partial 3D, 0.3 |
+| `Assets/_Game/Audio/sfx/2027-01-01/parry_clang_01.wav` | Player-side `OnParryResolved` with `result = Normal`. Set 1 `parry_clang` files are the normal parry set (relabeled in set 3) | `SFX/SFX_Combat/SFX_Parry` | `parry_normal` (01-04) | Pitch 0.97–1.01; vol 0.85–0.90 | Partial 3D, 0.3 |
+| `Assets/_Game/Audio/sfx/2027-01-01/parry_clang_03.wav` | Player-side `OnParryResolved` with `result = Normal`. Set 1 `parry_clang` files are the normal parry set (relabeled in set 3) | `SFX/SFX_Combat/SFX_Parry` | `parry_normal` (01-04) | Pitch 0.97–1.01; vol 0.85–0.90 | Partial 3D, 0.3 |
+| `Assets/_Game/Audio/sfx/2027-01-01/parry_clang_02.wav` | Player-side `OnParryResolved` with `result = Normal`. Relabeled from the temporary perfect-parry stand-in; set 3 `perfect_parry` files now cover perfect parries. Temporary stand-in for giant-punch spectacle parry | `SFX/SFX_Combat/SFX_Parry` | `parry_normal` (01-04) | Pitch 0.97-1.01; vol 0.85-0.90 | Partial 3D, 0.3 |
+| `Assets/_Game/Audio/sfx/2027-01-01/parry_clang_04.wav` | Player-side `OnParryResolved` with `result = Normal`. Relabeled from the temporary perfect-parry stand-in; set 3 `perfect_parry` files now cover perfect parries. Temporary stand-in for giant-punch spectacle parry | `SFX/SFX_Combat/SFX_Parry` | `parry_normal` (01-04) | Pitch 0.97-1.01; vol 0.85-0.90 | Partial 3D, 0.3 |
 | `Assets/_Game/Audio/sfx/2027-01-01/katana_whiff_01.wav` | Player `Attack` leaves `Active` for `Recovery` and the swing registered no hit or block. No ducking | `SFX/SFX_Combat/SFX_Miss` | `katana_whiff` (01–04) | Pitch 0.94–1.06; vol 0.85–1.00 | 2D, 0 |
 | `Assets/_Game/Audio/sfx/2027-01-01/katana_whiff_02.wav` | Player `Attack` leaves `Active` for `Recovery` and the swing registered no hit or block. No ducking | `SFX/SFX_Combat/SFX_Miss` | `katana_whiff` (01–04) | Pitch 0.94–1.06; vol 0.85–1.00 | 2D, 0 |
 | `Assets/_Game/Audio/sfx/2027-01-01/katana_whiff_03.wav` | Player `Attack` leaves `Active` for `Recovery` and the swing registered no hit or block. No ducking | `SFX/SFX_Combat/SFX_Miss` | `katana_whiff` (01–04) | Pitch 0.94–1.06; vol 0.85–1.00 | 2D, 0 |
@@ -167,10 +170,10 @@ Volume is the AudioSource volume multiplier on top of the file's baked level. Pi
 | `Assets/_Game/Audio/sfx/2027-01-01/sprint_whoosh_04.wav` | Remain in `Sprint` for 2 s, then at most once every 4–6 s while sprinting **(assumption)** | `SFX/SFX_Movement` | `sprint_rush` (02, 04) | Pitch 0.97–1.03; vol 0.65–0.80 | 2D, 0 |
 | `Assets/_Game/Audio/sfx/2027-01-01-set2/posture_break_01.wav` | `OnBossBroken` (normal or forced); squad robot posture reaches its maximum. Do not replay when an already broken boss changes from `Broken` to `ForcedBroken` **(assumption)**. Temporary reuse when player enters `PostureBroken`, at −4 dB | `SFX/SFX_Combat/SFX_Finisher` | `posture_break` (01–02) | Pitch 0.97–1.03; vol 0.95–1.00 | Partial 3D, 0.4 |
 | `Assets/_Game/Audio/sfx/2027-01-01-set2/posture_break_02.wav` | `OnBossBroken` (normal or forced); squad robot posture reaches its maximum. Do not replay when an already broken boss changes from `Broken` to `ForcedBroken` **(assumption)**. Temporary reuse when player enters `PostureBroken`, at −4 dB | `SFX/SFX_Combat/SFX_Finisher` | `posture_break` (01–02) | Pitch 0.97–1.03; vol 0.95–1.00 | Partial 3D, 0.4 |
-| `Assets/_Game/Audio/sfx/2027-01-01-set2/deathblow_finisher_01.wav` | `OnDeathblowImpact` with `isFinal = false`, frame 24; also squad-robot deathblow impact **(assumption: same frame for robots)** | `SFX/SFX_Combat/SFX_Finisher` | `deathblow_standard` (01) | Pitch 1.00; vol 1.00 | Partial 3D, 0.2 |
-| `Assets/_Game/Audio/sfx/2027-01-01-set2/deathblow_finisher_02.wav` | `OnDeathblowImpact` with `isFinal = true`, frame 24 **(assumption: assign double-cut variant to final kill)** | `SFX/SFX_Combat/SFX_Finisher` | `deathblow_final` (02) | Pitch 1.00; vol 1.00 | Partial 3D, 0.2 |
-| `Assets/_Game/Audio/sfx/2027-01-01-set2/dash_01.wav` | Enter `Dash` with grounded flag; also `OnDeathblowStarted` when `forced` and the hero dashes toward the boss **(assumption)** | `SFX/SFX_Movement` | `dash` (01–02) | Pitch 0.96–1.04; vol 0.90–1.00 | 2D, 0 |
-| `Assets/_Game/Audio/sfx/2027-01-01-set2/dash_02.wav` | Enter `Dash` with grounded flag; also `OnDeathblowStarted` when `forced` and the hero dashes toward the boss **(assumption)** | `SFX/SFX_Movement` | `dash` (01–02) | Pitch 0.96–1.04; vol 0.90–1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set2/deathblow_finisher_01.wav` | `OnDeathblowImpact` with `isFinal = false`, at 0.40 s (frame 24), together with the 0.12 s hit-stop and the deathblow music sting; also squad-robot deathblow impact **(assumption: same frame for robots)** | `SFX/SFX_Combat/SFX_Finisher` | `deathblow_standard` (01) | Pitch 1.00; vol 1.00 | Partial 3D, 0.2 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set2/deathblow_finisher_02.wav` | `OnDeathblowImpact` with `isFinal = true`, at 0.40 s (frame 24), together with the 0.12 s hit-stop and the deathblow music sting **(assumption: assign double-cut variant to final kill)** | `SFX/SFX_Combat/SFX_Finisher` | `deathblow_final` (02) | Pitch 1.00; vol 1.00 | Partial 3D, 0.2 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set2/dash_01.wav` | Enter `Dash` with grounded flag; also `OnDeathblowStarted` when `forced`, for the 0.12 s approach dash that ends 1.0 m from the boss **(assumption)** | `SFX/SFX_Movement` | `dash` (01–02) | Pitch 0.96–1.04; vol 0.90–1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set2/dash_02.wav` | Enter `Dash` with grounded flag; also `OnDeathblowStarted` when `forced`, for the 0.12 s approach dash that ends 1.0 m from the boss **(assumption)** | `SFX/SFX_Movement` | `dash` (01–02) | Pitch 0.96–1.04; vol 0.90–1.00 | 2D, 0 |
 | `Assets/_Game/Audio/sfx/2027-01-01-set2/dash_air_01.wav` | Enter `Dash` with airborne flag, including the second charge from Twin Thrusters | `SFX/SFX_Movement` | `dash_air` (01–02) | Pitch 0.96–1.04; vol 0.90–1.00 | 2D, 0 |
 | `Assets/_Game/Audio/sfx/2027-01-01-set2/dash_air_02.wav` | Enter `Dash` with airborne flag, including the second charge from Twin Thrusters | `SFX/SFX_Movement` | `dash_air` (01–02) | Pitch 0.96–1.04; vol 0.90–1.00 | 2D, 0 |
 | `Assets/_Game/Audio/sfx/2027-01-01-set2/wall_run_loop.wav` | Start on `ThirdPersonPlayerController.WallRunStarted` / entering `WallRun`; fade out over 60 ms on `WallRunEnded` or exiting `WallRun` | `SFX/SFX_Movement` | Loop, fixed | Pitch 1.00; vol 1.00 | 2D, 0 |
@@ -184,8 +187,8 @@ Volume is the AudioSource volume multiplier on top of the file's baked level. Pi
 | `Assets/_Game/Audio/sfx/2027-01-01-set2/robot_enemy_hit_01.wav` | Confirmed clean player hit on a robot-girl squad enemy during `Attack` / `Active`, at hit-stop start; `KatanaCombatController.TryHit()`. Do not use when a Bulwark shield blocks | `SFX/SFX_Combat/SFX_Hit` | `robot_enemy_hit` (01–03) | Pitch 0.95–1.05; vol 0.92–1.00 | Partial 3D, 0.5 |
 | `Assets/_Game/Audio/sfx/2027-01-01-set2/robot_enemy_hit_02.wav` | Confirmed clean player hit on a robot-girl squad enemy during `Attack` / `Active`, at hit-stop start; `KatanaCombatController.TryHit()`. Do not use when a Bulwark shield blocks | `SFX/SFX_Combat/SFX_Hit` | `robot_enemy_hit` (01–03) | Pitch 0.95–1.05; vol 0.92–1.00 | Partial 3D, 0.5 |
 | `Assets/_Game/Audio/sfx/2027-01-01-set2/robot_enemy_hit_03.wav` | Confirmed clean player hit on a robot-girl squad enemy during `Attack` / `Active`, at hit-stop start; `KatanaCombatController.TryHit()`; also temporary heavy-hit sound against robots. Do not use when a Bulwark shield blocks | `SFX/SFX_Combat/SFX_Hit` | `robot_enemy_hit` (01–03) | Pitch 0.95–1.05; vol 0.92–1.00 | Partial 3D, 0.5 |
-| `Assets/_Game/Audio/sfx/2027-01-01-set2/robot_enemy_destroy_01.wav` | Squad robot shuts down because HP reaches 0 or a deathblow kills it; once per robot. Temporary reuse on `OnBossShutdown` at −6 dB **(assumption)** | `SFX/SFX_Enemy/SFX_Enemy_Robot` | `robot_enemy_destroy` (01–02) | Pitch 0.96–1.04; vol 0.92–1.00 | 3D, 0.8 |
-| `Assets/_Game/Audio/sfx/2027-01-01-set2/robot_enemy_destroy_02.wav` | Squad robot shuts down because HP reaches 0 or a deathblow kills it; once per robot. Temporary reuse on `OnBossShutdown` at −6 dB **(assumption)** | `SFX/SFX_Enemy/SFX_Enemy_Robot` | `robot_enemy_destroy` (01–02) | Pitch 0.96–1.04; vol 0.92–1.00 | 3D, 0.8 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set2/robot_enemy_destroy_01.wav` | Squad robot shuts down because HP reaches 0 or a deathblow kills it; once per robot | `SFX/SFX_Enemy/SFX_Enemy_Robot` | `robot_enemy_destroy` (01–02) | Pitch 0.96–1.04; vol 0.92–1.00 | 3D, 0.8 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set2/robot_enemy_destroy_02.wav` | Squad robot shuts down because HP reaches 0 or a deathblow kills it; once per robot | `SFX/SFX_Enemy/SFX_Enemy_Robot` | `robot_enemy_destroy` (01–02) | Pitch 0.96–1.04; vol 0.92–1.00 | 3D, 0.8 |
 | `Assets/_Game/Audio/sfx/2027-01-01-set2/scrap_pickup_01.wav` | Scrap drop or `ScrapCache` is collected; `OnBossRewardsGranted` once for the whole reward **(assumption)**. No sound merely when scrap drops | `SFX/SFX_World` | `scrap_pickup` (01–03) | Pitch 0.98–1.02; vol 0.85–1.00 | 2D, 0 |
 | `Assets/_Game/Audio/sfx/2027-01-01-set2/scrap_pickup_02.wav` | Scrap drop or `ScrapCache` is collected; `OnBossRewardsGranted` once for the whole reward **(assumption)**. No sound merely when scrap drops | `SFX/SFX_World` | `scrap_pickup` (01–03) | Pitch 0.98–1.02; vol 0.85–1.00 | 2D, 0 |
 | `Assets/_Game/Audio/sfx/2027-01-01-set2/scrap_pickup_03.wav` | Scrap drop or `ScrapCache` is collected; `OnBossRewardsGranted` once for the whole reward **(assumption)**. No sound merely when scrap drops | `SFX/SFX_World` | `scrap_pickup` (01–03) | Pitch 0.98–1.02; vol 0.85–1.00 | 2D, 0 |
@@ -197,15 +200,48 @@ Volume is the AudioSource volume multiplier on top of the file's baked level. Pi
 | `Assets/_Game/Audio/ambience/2027-01-01/ambience_crown_spire_loop.wav` | Load or enter Sector 3, Crown Spire; crossfade out at printer or boss gate | `Ambience/Ambience_Bed` | Loop, fixed | Pitch 1; vol 1.00 (−28 LUFS) | 2D, 0 |
 | `Assets/_Game/Audio/ambience/2027-01-01/ambience_printer_hub_idle_loop.wav` | Enter home-base printer hub or a printer checkpoint, such as Sector 1 K1 / `CP1`; crossfade back to sector ambience on leaving | `Ambience/Ambience_Bed` | Loop, fixed | Pitch 1; vol 1.00 (−31 LUFS) | 2D, 0 |
 | `Assets/_Game/Audio/ambience/2027-01-01/ambience_boss_arena_prefight_drone_loop.wav` | Cross `BossGate` and `OnBossIntroStarted`; fade out over 1 s on `OnBossCombatStarted` **(assumption)**. Restart on boss retry | `Ambience/Ambience_Bed` | Loop, fixed | Pitch 1; vol 1.00 (−28 LUFS) | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/telegraph_white_01.wav` | `OnTelegraphStarted` with white/parryable (Blade combo 1-2, Thrust flurry 1-4). Optional lighter repeat on `OnTelegraphFlash`, 0.20 s before impact (proposed spec cue) | `SFX/SFX_Telegraph` | `telegraph_white` (01-02) | Pitch 1.00; vol 1.00 | Partial 3D, 0.4; play 2D if the boss is off-screen |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/telegraph_white_02.wav` | `OnTelegraphStarted` with white/parryable; alternate variant | `SFX/SFX_Telegraph` | `telegraph_white` (01-02) | Pitch 1.00; vol 1.00 | Partial 3D, 0.4; play 2D if the boss is off-screen |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/telegraph_white_long_01.wav` | `OnTelegraphStarted` for delayed white attacks: Blade combo 3 (delayed cut) and Thrust flurry 5 (final thrust), whose tells are a long rising tone | `SFX/SFX_Telegraph` | Fixed | Pitch 1.00; vol 1.00 | Partial 3D, 0.4; play 2D if the boss is off-screen |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/telegraph_red_01.wav` | `OnTelegraphStarted` with red/unparryable (Dash charge, Low spinning sweep, Leaping overhead cut). Never ducked | `SFX/SFX_Telegraph` | `telegraph_red` (01-02) | Pitch 1.00; vol 1.00 | Partial 3D, 0.4; play 2D if the boss is off-screen |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/telegraph_red_02.wav` | `OnTelegraphStarted` with red/unparryable; alternate variant | `SFX/SFX_Telegraph` | `telegraph_red` (01-02) | Pitch 1.00; vol 1.00 | Partial 3D, 0.4; play 2D if the boss is off-screen |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/glaive_swing_01.wav` | `OnHitboxChanged` when a Boss #1 hitbox is enabled (swing audio); stop or cut if the hitbox is disabled on break | `SFX/SFX_Enemy/SFX_Enemy_Boss` | `glaive_swing` (01-03) | Pitch 0.95-1.05; vol 0.85-1.00 | Partial 3D, 0.6 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/glaive_swing_02.wav` | `OnHitboxChanged` when a Boss #1 hitbox is enabled (swing audio); stop or cut if the hitbox is disabled on break | `SFX/SFX_Enemy/SFX_Enemy_Boss` | `glaive_swing` (01-03) | Pitch 0.95-1.05; vol 0.85-1.00 | Partial 3D, 0.6 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/glaive_swing_03.wav` | `OnHitboxChanged` when a Boss #1 hitbox is enabled (swing audio); stop or cut if the hitbox is disabled on break; quicker follow-up hits | `SFX/SFX_Enemy/SFX_Enemy_Boss` | `glaive_swing` (01-03) | Pitch 0.95-1.05; vol 0.85-1.00 | Partial 3D, 0.6 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/boss_stagger_01.wav` | `OnBossStaggered` (3 perfect parries in a row, 1.5 s stagger) | `SFX/SFX_Enemy/SFX_Enemy_Boss` | Fixed | Pitch 0.98-1.02; vol 1.00 | Partial 3D, 0.5 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/deathblow_prompt_01.wav` | `OnBossBroken` (normal or forced), when the deathblow prompt appears. Play about 0.15-0.25 s after `posture_break` so they do not mask each other (assumption) | `SFX/SFX_Combat/SFX_Finisher` | Fixed | Pitch 1.00; vol 1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/phase_transition_stinger_01.wav` | `OnDeathblowStarted` for a non-final deathblow (segment 1). The 2.667 s file spans the deathblow and the phase transition (2.67 s, 2 bars at 180 BPM, from the deathblow start) and ends when Phase 2 starts. Do not play it on the final deathblow **(assumption: start point)** | `Music/Music_Stings` | Fixed | Pitch 1.00; vol 1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/nameplate_slam_01.wav` | `OnBossNameplate`, first intro at 2.67 s (downbeat of bar 3). On retry the nameplate shows at the start of the 2.67 s retry intro (proposed), so play it on `OnBossIntroStarted` with `isRetry = true` **(assumption)** | `SFX/SFX_World` | Fixed | Pitch 1.00; vol 1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/boss_shutdown_01.wav` | `OnBossShutdown`, start of the 2.5 s defeat Timeline. Replaces the temporary `robot_enemy_destroy` reuse | `SFX/SFX_Enemy/SFX_Enemy_Boss` | Fixed | Pitch 1.00; vol 1.00 | Partial 3D, 0.5 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/perfect_parry_01.wav` | Player-side `OnParryResolved` with `result = Perfect`. Replaces the temporary use of `parry_clang_02`/`04` | `SFX/SFX_Combat/SFX_Parry` | `perfect_parry` (01-04) | Pitch 1.00-1.03; vol 0.97-1.00 | Partial 3D, 0.3 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/perfect_parry_02.wav` | Player-side `OnParryResolved` with `result = Perfect`. Replaces the temporary use of `parry_clang_02`/`04` | `SFX/SFX_Combat/SFX_Parry` | `perfect_parry` (01-04) | Pitch 1.00-1.03; vol 0.97-1.00 | Partial 3D, 0.3 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/perfect_parry_03.wav` | Player-side `OnParryResolved` with `result = Perfect`. Replaces the temporary use of `parry_clang_02`/`04` | `SFX/SFX_Combat/SFX_Parry` | `perfect_parry` (01-04) | Pitch 1.00-1.03; vol 0.97-1.00 | Partial 3D, 0.3 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/perfect_parry_04.wav` | Player-side `OnParryResolved` with `result = Perfect`. Replaces the temporary use of `parry_clang_02`/`04` | `SFX/SFX_Combat/SFX_Parry` | `perfect_parry` (01-04) | Pitch 1.00-1.03; vol 0.97-1.00 | Partial 3D, 0.3 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/guard_block_01.wav` | Player-side `OnParryResolved` with `result = Guard`. 0.03 s guard hit-stop | `SFX/SFX_Combat/SFX_Parry` | `guard_block` (01-03) | Pitch 0.96-1.04; vol 0.85-0.95 | Partial 3D, 0.3 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/guard_block_02.wav` | Player-side `OnParryResolved` with `result = Guard`. 0.03 s guard hit-stop | `SFX/SFX_Combat/SFX_Parry` | `guard_block` (01-03) | Pitch 0.96-1.04; vol 0.85-0.95 | Partial 3D, 0.3 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/guard_block_03.wav` | Player-side `OnParryResolved` with `result = Guard`. 0.03 s guard hit-stop | `SFX/SFX_Combat/SFX_Parry` | `guard_block` (01-03) | Pitch 0.96-1.04; vol 0.85-0.95 | Partial 3D, 0.3 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/player_damage_01.wav` | Player-side `OnParryResolved` with `result = Hit` (boss or squad robot attack lands, including red attacks). 0.05 s player-hurt hit-stop | `SFX/SFX_Combat` | `player_damage` (01-03) | Pitch 0.96-1.04; vol 0.92-1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/player_damage_02.wav` | Player-side `OnParryResolved` with `result = Hit` (boss or squad robot attack lands, including red attacks). 0.05 s player-hurt hit-stop | `SFX/SFX_Combat` | `player_damage` (01-03) | Pitch 0.96-1.04; vol 0.92-1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/player_damage_03.wav` | Player-side `OnParryResolved` with `result = Hit` (boss or squad robot attack lands, including red attacks). 0.05 s player-hurt hit-stop | `SFX/SFX_Combat` | `player_damage` (01-03) | Pitch 0.96-1.04; vol 0.92-1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/player_low_hp_loop.wav` | Loop while player HP is below the low-HP threshold (assumption: 30% of max HP; no player threshold in the specs). Fade in about 0.5 s; fade out when healed, on `Dead`, or on respawn | `SFX/SFX_Combat` | Loop, fixed | Pitch 1.00; vol 1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/player_death_01.wav` | Player enters `Dead` (HP 0) | `SFX/SFX_Combat` | Fixed | Pitch 1.00; vol 1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/jump_01.wav` | Enter `JumpRise` from the ground, a coyote jump or a double jump. Not for wall jumps | `SFX/SFX_Movement` | `jump` (01-02) | Pitch 0.95-1.05; vol 0.85-1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/wall_jump_01.wav` | Wall jump: `WallRun` to `JumpRise` via wall jump | `SFX/SFX_Movement` | `wall_jump` (01-02) | Pitch 0.95-1.05; vol 0.85-1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/jump_02.wav` | Enter `JumpRise` from the ground, a coyote jump or a double jump. Not for wall jumps | `SFX/SFX_Movement` | `jump` (01-02) | Pitch 0.95-1.05; vol 0.85-1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/wall_jump_02.wav` | Wall jump: `WallRun` to `JumpRise` via wall jump | `SFX/SFX_Movement` | `wall_jump` (01-02) | Pitch 0.95-1.05; vol 0.85-1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/mantle_01.wav` | Enter `Mantle` (automatic ledge grab, 0.35 s) | `SFX/SFX_Movement` | Fixed | Pitch 0.96-1.04; vol 0.90-1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/respawn_01.wav` | Leave `Respawn` for `Idle` (fall respawn after its 0.30 s transition, or checkpoint respawn after death) (assumption) | `SFX/SFX_Movement` | Fixed | Pitch 1.00; vol 1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/checkpoint_01.wav` | Checkpoint activated (CP0, CP1, CP2), once per activation (assumption: no named event) | `SFX/SFX_World` | Fixed | Pitch 1.00; vol 1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/ui_error_01.wav` | Invalid UI action, such as a print or upgrade request with insufficient scrap (assumption: UI event list) | `UI` | Fixed | Pitch 1.00; vol 1.00 | 2D, 0 |
 
 Notes on shared pools:
 - Play **one** primary impact per target contact. For a clean hit on a robot, the `robot_enemy_hit` pool already contains the katana impact and bass; do not also play `katana_hit`. Use `katana_hit` for bosses and any non-robot target.
-- Heavy attacks have no dedicated clip in these three sets. Temporarily use `katana_hit_02` for heavy boss hits, or `robot_enemy_hit_03` for heavy robot hits, at pitch 0.94–0.97 and volume 1.0 **(assumption)**.
-- The Boss #1 posture sequence in GDD v0.4: four perfect parries in the specified blade-combo sequence break a fresh boss. The third causes a 1.5 s stagger; the fourth causes the break. Trigger sounds from `OnBossStaggered` and `OnBossBroken`, never from a hard-coded parry count. If one parry fills posture, play the parry and the break, not the stagger.
+- Heavy attacks have no dedicated clip in the delivered sets. Temporarily use `katana_hit_02` for heavy boss hits, or `robot_enemy_hit_03` for heavy robot hits, at pitch 0.94–0.97 and volume 1.0 **(assumption)**.
+- The Boss #1 posture sequence in GDD v0.5: four perfect parries in the specified blade-combo sequence break a fresh boss. The third causes a 1.5 s stagger; the fourth causes the break. Trigger sounds from `OnBossStaggered` and `OnBossBroken`, never from a hard-coded parry count. If one parry fills posture, play the parry and the break, not the stagger.
 
 ## 5. Hit-stop, trigger rules and voices
 
-### Hit-stop from GDD v0.4 §4.1
+### Hit-stop from GDD v0.5 §4.1
 
 | Event | Hit-stop (real time, excluding pause) |
 | --- | --- |
@@ -231,9 +267,10 @@ Overlapping hit-stops use the longest remaining duration; they do not add togeth
 6. Play at most one whiff per swing. Evaluate each combo hit and each aerial light separately.
 7. **Plunge:** active until landing. Resolve the landing shockwave and landing sound together; if the plunge hit an enemy, play the heavy hit and a reduced landing sound (−6 dB). If it hit nothing, play the landing sound and one whiff **(assumption)**.
 8. **Interrupted swing:** if an attack is interrupted by player death or hit reaction before Active ends, clear the swing without playing a whiff **(assumption)**. Attacks cannot normally be cancelled into dash or parry until active frames end.
-9. **Parry:** play on the resolved parry, not on pressing Parry. Boss attacks emit `OnBossAttackResolved`, and the current player code emits `PlayerVitals.AttackResolved`. Subscribe to only one of these for a given boss attack, or deduplicate, so each parry sounds once. An avoided attack plays no impact sound.
+9. **Parry, guard and hits on the player:** hook these sounds only to the player-side `OnParryResolved(result, attacker, defender, attackId)` from `ParryResolver`, which fires once per contact. Pick the sound by `result`: `Perfect` plays `perfect_parry`, `Normal` plays `parry_clang`, `Guard` plays `guard_block`, and `Hit` plays `player_damage`. Do not subscribe audio to boss or enemy parry events; `OnBossAttackResolved` and `OnEnemyHitResolved` are removed in GDD v0.5, and `OnBossParried` is an optional non-audio reaction hook. Migrate the prototype `PlayerVitals.AttackResolved` to the resolver. A dodge, jump or miss with no contact fires no contact event and plays no impact sound. The giant-punch spectacle parry resolves as `Perfect`.
 10. **Same-frame break or destruction:** play the initial hit and the break or destruction together, with the initial hit reduced by 3–4 dB if they mask each other **(assumption)**. Limit simultaneous sub-heavy impacts as described below.
-11. **Deathblow:** use `OnDeathblowImpact`, frame 24 (0.40 s) of the boss deathblow. Do not trigger the impact on `OnDeathblowStarted`; that event can start a dash sound if the hero dashes.
+11. **Deathblow:** the cut, segment removal, 0.12 s hit-stop, camera shake and audio sting all fire on `OnDeathblowImpact` at 0.40 s (frame 24). Both fighters stay locked until the 0.90 s animation ends; ending the animation only releases the lock and must not apply the cut. Do not trigger the impact on `OnDeathblowStarted`; that event can start the dash sound for the forced-break approach dash (0.12 s, ending 1.0 m from the boss) and, for a non-final deathblow, the phase-transition stinger.
+12. **Intro and phase timing (Boss #1, 180 BPM, one bar = 1.333 s):** first intro 5.33 s (4 bars), nameplate slam at 2.67 s on `OnBossNameplate`; retry intro 2.67 s (2 bars), skippable after 0.5 s. Non-final deathblow plus phase transition: 2.67 s (2 bars) from the start of the deathblow. `OnPhaseTransitionStarted` fires when the transition begins after the 0.90 s lock; `OnPhaseChanged` fires at the end, 2.67 s after the deathblow started, when Phase 2 and its 1.0 s armor begin.
 
 Animation Events may trigger footsteps and other cosmetic sounds. Keep hit, whiff, parry and deathblow audio on the combat clock and gameplay events.
 
@@ -248,7 +285,7 @@ Animation Events may trigger footsteps and other cosmetic sounds. Keep hit, whif
 | --- | --- | --- |
 | Deathblow and posture break | 2 | 0–16 |
 | Parry | 3 | 16 |
-| Telegraphs (future) | 3 | 16 |
+| Telegraphs | 3 | 16 |
 | Katana and robot hits combined | 4 | 32 |
 | Robot destruction | 2 | 48 |
 | Whiffs, dash, sprint, landings | 4 combined; whiffs max 2 | 96 |
@@ -266,26 +303,29 @@ Animation Events may trigger footsteps and other cosmetic sounds. Keep hit, whif
 
 | Area | Missing sound |
 | --- | --- |
-| Boss #1 telegraphs | White bright chime and rising chime; long rising tone for Blade combo 3 and final thrust; red two-note alarm; scrape for Low spinning sweep. Needed on `OnTelegraphStarted` / `OnTelegraphFlash`. |
-| Boss #1 attacks | Glaive swings on `OnHitboxChanged`, dash-charge rush, leaping jump and heavy landing impact. Player movement sounds could stand in temporarily. |
-| Boss #1 states and cinematics | Intro gate close and glaive plant; stagger on `OnBossStaggered`; recovery on `OnBossRecovered`; deathblow prompt; sheathing at frames 42–54; phase transition on `OnPhaseChanged`; defeat shutdown on `OnBossShutdown` (robot destruction can stand in temporarily). |
+| Boss #1 telegraphs | Scrape for Low spinning sweep (the white chimes, long rising tone and red alarm now exist in set 3). |
+| Boss #1 attacks | Dash-charge rush, leaping jump and heavy landing impact (glaive swings now exist in set 3). Player movement sounds could stand in temporarily. |
+| Boss #1 states and cinematics | Intro gate close and glaive plant; recovery on `OnBossRecovered`; sheathing at frames 42–54. Nameplate slam now exists in set 3. Stagger, deathblow prompt, phase transition and defeat shutdown now exist in set 3. |
 | Per-girl boss audio | Cosmetic audio in `GirlData` for Lian, Kaede, Mireille and other girls; loudspeaker taunt. Dialogue can remain subtitles only. |
-| Player defense | Separate normal and perfect parry sets: existing parries are split as a temporary measure. Also missing: player guard, player takes a hit, player low-health warning, player death, dedicated player posture-break sound, and projectile reflection. |
-| Player attacks | Dedicated heavy / Rising Cut and plunge impact in the three delivered sets; plunge shockwave; boss block and robot shield block; Iaido Draw. The earlier `hit_heavy_boss_01` prototype exists only locally in `/workspace/jam-Assets/_Game/Audio/sfx/proto/` and was not part of the delivered sets. |
+| Player defense | Dedicated player posture-break sound and projectile reflection. Separate perfect parries, guard, player damage, low-health loop and player death now exist in set 3; set 1 `parry_clang` files are the normal parry. |
+| Player attacks | Dedicated heavy / Rising Cut and plunge impact in the three delivered sets; plunge shockwave; boss block and robot shield block; Iaido Draw. The earlier `hit_heavy_boss_01` prototype exists only locally in `proto/` and was not part of the delivered sets. |
 | Robots | Detection and engagement; each robot type's attack sounds; Gunner laser and shots; Bulwark shield bash and shield break; Captain buff; Drone; off-screen attack cue required by GDD §9.2. |
-| Traversal | Jump, double jump and wall jump; wall-run attach and detach; mantle / ledge grab; fall into void and respawn; slide; moving platforms and the soft cue when a floating-building window opens; nearby car pass and car collision. |
-| Pickups and printer | HP and Focus refills; distinct boss gear / blueprint reward; printer start, 2 s printing whir and print completion; insufficient scrap / UI error; checkpoint activation. |
+| Traversal | Wall-run attach and detach; fall into void; slide; moving platforms and the soft cue when a floating-building window opens; nearby car pass and car collision. |
+| Pickups and printer | HP and Focus refills; distinct boss gear / blueprint reward; printer start, 2 s printing whir and print completion. UI error and checkpoint now exist in set 3. |
 | Ambience | Sector 1 underground tunnels; final-boss arena (The Bottom: Cradle Chamber). |
 | Later content | Sector 2, Sector 3 and final-boss attacks and effects, including the giant-punch rumble, slow-motion spectacle parry and Titan growth; final-boss summons; kidnapping, rescue and the mask-slip ceramic crack. |
-| Music | All music stems and stings in the music direction: Sector 1 layers, Duelist intro, phases, posture-break and deathblow stings, victory, defeat and foreshadowing music box. None are part of these three sets. |
+| Music | All music stems and stings in the music direction: Sector 1 layers, Duelist intro, phases, posture-break and deathblow stings, victory, defeat and foreshadowing music box. None are part of the delivered SFX sets. GDD v0.5 asks audio for a 4-bar first-intro sting with an accent at the nameplate slam; `nameplate_slam_01` is an SFX accent, not the music sting. |
 
 ## 7. Conflicts and implementation issues
 
-1. **Earlier audio notes vs. GDD hit-stop.** The prototype README suggested 60–220 ms, and the set-2 README provisionally applied 70 ms to posture breaks and deathblows. GDD v0.4 sets 120 ms for both, and 60 ms for a normal parry. Use section 5.
-2. **Deathblow timing.** The boss spec puts the cut at frame 24 (0.40 s). The prototype `KatanaCombatController.TickDeathblow()` calls `ReceiveDeathblow()` only when the full 0.9 s ends. The controller spec gives the forced-break approach as 0.12 s, while boss spec §7.2 gives 0–9f (0–0.15 s). Use the boss Timeline's `OnDeathblowImpact` for Boss #1 and move the prototype call to the actual cut.
-3. **Intro and transition timing.** Boss spec: intro Timeline 3.5 s, or 1.0 s on retry; music direction: intro sting 2 bars (2.67 s). Boss spec phase transition lasts 2.0 s after the 0.9 s deathblow ends, totaling 2.9 s. The music direction says the transition should fit within 2 bars and phase 2 starts 2.67 s after the deathblow. Decide whether music waits for the gameplay transition or the transition is shortened. Boss event `OnPhaseChanged` does not say whether it fires at the beginning or end of the transition.
-4. **Distinct defense sounds.** GDD §4.6 asks for distinct sounds for normal parry, perfect parry, guard, blocked player hit, player damage, clean hit and posture break. The delivered sets do not fully provide these; see gaps.
-5. **Mixer layout.** The music direction lists `SFX/SFX_Hit`, `SFX/SFX_Miss` and `SFX/SFX_World` directly under SFX. This document nests the first two under `SFX_Combat`. Keeping them flat is also fine if the Build lead prefers the earlier paths.
-6. **Music high-pass.** The music direction renders every Sector 1 and Duelist stem with an 85 Hz high-pass permanently, while this integration uses a runtime high-pass during combat. Both are documented in section 1.
-7. **Duplicate parry events.** Current `PlayerVitals.AttackResolved` and proposed `OnBossAttackResolved` can both describe one boss attack. Pick one source per attack.
-8. **Asset location and versions.** The audio sets now live under `Assets/_Game/Audio/`. The boss spec cites GDD v0.4; the controller spec header still cites GDD v0.3. Their listed hit-stop values agree with GDD v0.4.
+GDD v0.5 resolves the earlier timing conflicts. The values below are the resolved ones.
+
+1. **Earlier audio notes vs. GDD hit-stop.** The prototype README suggested 60–220 ms, and the set-2 README provisionally applied 70 ms to posture breaks and deathblows. GDD v0.5 keeps the v0.4 values: 120 ms for posture breaks and deathblows, and 60 ms for a normal parry. Use section 5.
+2. **Deathblow timing (resolved in GDD v0.5).** The cut, segment removal, 0.12 s hit-stop, camera shake and audio sting fire on `OnDeathblowImpact` at 0.40 s (frame 24). Both fighters stay locked until the 0.90 s animation ends; the end of the animation only releases the lock. The prototype `KatanaCombatController.TickDeathblow()` still calls `ReceiveDeathblow()` when the full 0.9 s ends and must move that call to `OnDeathblowImpact`.
+3. **Approach dash (resolved in GDD v0.5).** The forced-break approach dash is 0.12 s and ends 1.0 m from the boss (`deathblowApproachTime` and `deathblowStandDistance` in `player-controller-tuning.md`, which owns these values). The earlier boss spec value of 0–0.15 s is replaced.
+4. **Parry events (resolved in GDD v0.5).** The player-side `ParryResolver` and its single `OnParryResolved(result, attacker, defender, attackId)` event are the only source for contact audio and VFX. `OnBossAttackResolved` and `OnEnemyHitResolved` are removed, and the prototype `PlayerVitals.AttackResolved` must be migrated. Audio picks the sound by `result` (Perfect, Normal, Guard, Hit).
+5. **Intro and transition timing (resolved in GDD v0.5).** Boss #1 music is 180 BPM, so one bar is 1.333 s. First intro: 5.33 s (4 bars), nameplate slam at 2.67 s. Retry intro: 2.67 s (2 bars), skippable after 0.5 s. Non-final deathblow plus phase transition: 2.67 s (2 bars) from the start of the deathblow, trimmed from 2.9 s; the 1.0 s armor starts at 2.67 s. `OnPhaseTransitionStarted` fires when the transition begins after the 0.90 s lock, and `OnPhaseChanged` fires at the end of the transition. The earlier 3.5 s / 1.0 s intro and 2.0 s transition values are replaced. GDD v0.5 asks for a 4-bar first-intro music sting; the music direction doc is maintained separately.
+6. **Distinct defense sounds.** GDD §4.6 asks for distinct sounds for normal parry, perfect parry, guard, blocked player hit, player damage, clean hit and posture break. Set 3 adds separate perfect parries, guard blocks and player damage, and set 1 `parry_clang` files are the normal parry. Still missing: a blocked player hit (boss block or robot shield block) and a dedicated player posture-break sound; see gaps.
+7. **Mixer layout.** The music direction lists `SFX/SFX_Hit`, `SFX/SFX_Miss` and `SFX/SFX_World` directly under SFX. This document nests the first two under `SFX_Combat`. Keeping them flat is also fine if the Build lead prefers the earlier paths.
+8. **Music high-pass.** The music direction renders every Sector 1 and Duelist stem with an 85 Hz high-pass permanently, while this integration uses a runtime high-pass during combat. Both are documented in section 1.
+9. **Asset location.** The audio sets, including set 3, now live under `Assets/_Game/Audio/`.

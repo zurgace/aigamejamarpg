@@ -1,12 +1,12 @@
 # Trailer cue sheet
 
-Written and revised Jan 1, 2027 (Eastern), against `zurgace/aigamejamarpg`, branch `claude-mode`, `docs/GDD.md` v0.3. GDD v0.3 wins conflicts about the game itself; the official jam rules govern trailer limits, and Peter's later decisions govern the trailer's presentation. Companion files: `trailer-shot-plan.md` and `build-requirements.md` in this folder.
+Written and revised Jan 1, 2027 (Eastern), against GDD v0.5 on `zurgace/aigamejamarpg`, branch `claude-mode`, and the Boss #1 spec. GDD v0.5 wins conflicts about the game itself; the official jam rules govern trailer limits, and Peter's later decisions govern the trailer's presentation. Companion files: `trailer-shot-plan.md` and `build-requirements.md` in this folder.
 
 **Trailer rules:** verified Jan 1, 2027 against the official FAQ at [joinaigamejam.com](https://joinaigamejam.com/). The entire trailer, including titles and credits, must be **60 seconds or less** and include **at least 30 seconds of unedited gameplay** across one or more clips. Splitting is now allowed, but this plan keeps one continuous take.
 
-**Placeholder title and names:** Peter deferred the final game title and character names. **[TITLE]**, **Astra** (the rescued woman) and **Kaede** (the Sector 1 Duelist) are placeholders. The character artist may rename Astra and Kaede; other character names mentioned here are also working names from GDD v0.3.
+**Placeholder title and names:** Peter deferred the final game title and character names. **[TITLE]**, **Astra** (the rescued woman) and **Kaede** (the Sector 1 Duelist) are placeholders. The character artist may rename Astra and Kaede; other character names mentioned here are also working names from GDD v0.5.
 
-**Length:** 0:53.600 (53.600 s, 3216 frames at 60 fps), including the final title. **Unedited take:** 0:06.400–0:37.600 = 31.200 s (1,872 frames).
+**Length:** 0:54.200 (54.200 s, 3252 frames at 60 fps), including the final title. **Unedited take:** 0:06.400–0:36.933 = 30.533 s (1,832 frames).
 
 ## Musical grid
 
@@ -16,21 +16,47 @@ All music is in 4/4. Bar notation is **section + bar.beat**, for example `A2.3` 
 | --- | --- | --- | --- | --- | --- |
 | A1–A4 | 0:00.000–0:06.400 | 150 BPM | 0.400 s / 24 frames | 1.600 s / 96 frames | Edited hook, kidnapping and selection |
 | A5–A11 | 0:06.400–0:17.600 | 150 BPM | 0.400 s / 24 frames | 1.600 s / 96 frames | Unedited take: Sector 1 traversal and robot |
-| B1–B15 | 0:17.600–0:37.600 | **180 BPM — switch at 0:17.600** | 0.333 s / 20 frames | 1.333 s / 80 frames | Unedited take: Duelist fight |
-| C1–C4 | 0:37.600–0:42.933 | 180 BPM | 0.333 s / 20 frames | 1.333 s / 80 frames | Edited montage |
-| D1–D8 | 0:42.933–0:53.600 | 180 BPM grid | 0.333 s / 20 frames | 1.333 s / 80 frames | Reunion, mask reveal and final title; the gentle music feels like half-time, 90 BPM |
+| B1–B15.3 | 0:17.600–0:36.933 | **180 BPM — switch at 0:17.600** | 0.333 s / 20 frames | 1.333 s / 80 frames | Unedited take: Duelist fight, ending just after the phase-1 deathblow |
+| B15.3 to B16.2 +16f, then C1–C4 | 0:36.933–0:43.533 | 180 BPM | 0.333 s / 20 frames | 1.333 s / 80 frames | Edited montage: transition until 0:38.200, then Phase 2 from C1.1 |
+| D1–D8 | 0:43.533–0:54.200 | 180 BPM grid | 0.333 s / 20 frames | 1.333 s / 80 frames | Reunion, mask reveal and final title; the gentle music feels like half-time, 90 BPM |
+
+Off-beat events are written as bar.beat plus 60 fps frames, for example `B10.4 + 8f`. The montage begins at B15.3 and continues the B grid until **0:38.200 (B16.2 +16f)**. There the phase transition ends and **C1.1** starts Phase 2 at its own bar 1. Because the deathblow was pressed between beats, C and D do not share the B grid's downbeats; tempo remains 180 BPM.
 
 The tempo changes once, at **0:17.600**, on a shared downbeat: the first beat of B1 replaces what would have been A12. Stop the remaining Sector 1 fade there and start the Duelist intro cleanly; do not slow or stretch either track between tempos.
+
+**Parry audio:** hook only to the player-side `ParryResolver` event `OnParryResolved`, playing the appropriate sound for Perfect or Normal. Bosses and enemies do not emit parry audio events.
 
 Levels and ducking follow the music direction: music is high-passed at 85 Hz; confirmed hits duck music by 3–4 dB, or 5–6 dB for heavy and boss hits. Misses do not duck. Hit sounds start at the beginning of hit-stop (40 ms light, 70 ms heavy, 100 ms parry).
 
 ## Sources
 
-- Files in set 1: `/workspace/jam-audio/sfx/2027-01-01/`. Files in set 2: `/workspace/jam-audio/sfx/2027-01-01-set2/`. Names below omit `.wav`; each name exists in only one of the two sets.
+- Files in set 1: `Assets/_Game/Audio/sfx/2027-01-01/`. Files in set 2: `Assets/_Game/Audio/sfx/2027-01-01-set2/`. Names below omit `.wav`; each name exists in only one of the two sets.
 - All listed SFX are original procedural placeholder sounds awaiting a listening pass.
 - **HIT** marks a combat impact. Other times are movement, UI or story sounds.
-- During the continuous take, times are **targets for live play**. Keep the recording's original video and audio together, including its in-game music changes. Do not add, replace or retime anything inside it. If a hit lands a little off the beat but the whole take works, keep the natural timing and, if needed, note the actual time in the edit log.
+- During the continuous take, times are **targets for live play**. Keep the recording's original video and audio together, including its in-game music changes. Do not add, replace or retime anything inside it. Kaede's parries follow the game's combat timing, so some fall between beats; each is marked with its nearest preceding beat and frame offset. Keep the natural timing.
 - In edited sections, trim each clip so its impact lands on the listed hit time.
+
+## Kaede posture and timing
+
+Source: corrected GDD v0.5 §4.6 (`docs/GDD.md`) and Boss #1 spec §4–§4.1 (`docs/design/boss1-duelist-spec.md`). Hit 3 of the blade combo is a delayed cut, with a 0.80 s startup in Phase 1 and 0.75 s in Phase 2. Kaede starts fresh at 0 posture and breaks at 100. All katana hits against Kaede before the deathblow have been removed from the unedited take. A clean light hit would add 8, 8 or 12 posture, a dash strike 10, and a heavy 30; any of these would change the count. Dodging or jumping over a red attack adds 0.
+
+**Hit-stop decision:** the spec's individual parry offsets and its 4.30 s and 3.90 s totals are gameplay time and exclude hit-stop, so recorded time adds 0.10 s after each earlier perfect parry. Boss #1 spec line 65 says: "60 gameplay frames = 1 s. All attack timings below are **game time**. Hitstop (light 0.04 s, heavy 0.07 s, perfect parry 0.10 s, normal parry 0.06 s) uses unscaled real time, excluding pause, and pauses gameplay time. Perfect and normal parry windows use scaled gameplay time." The trailer-timing paragraph in the Boss #1 spec (line 182), repeated in GDD v0.5 §4.6 (line 306), says: **"4 perfect parries, 4.30 s of gameplay time"** and **"Add 0.30 s real time for the three earlier perfect-parry hit-stops if none overlap."** The fourth parry's own hit-stop begins at the break and does not delay that break.
+
+GDD timing is in gameplay seconds. The cue sheet uses **recorded time**, adding each preceding perfect parry's 0.10 s hit-stop. The posture-break and deathblow hit-stops are 0.12 s; overlapping hit-stops use the longest one. Each of the first three perfect parries adds 0.10 s (6 frames). The 1.5 s stagger after parry 3 therefore ends 1.60 recorded seconds after that parry.
+
+| Action | Phase 1 gameplay time | Phase 1 trailer time and bar | Kaede posture | Phase 2 gameplay time | Phase 2 recorded time from first parry |
+| --- | --- | --- | --- | --- | --- |
+| Perfect parry 1, blade combo hit 1 | 0.00 s | 0:30.333 (B10.3 +4f) | 30 | 0.00 s | 0.00 s |
+| Perfect parry 2, blade combo hit 2 | 0.50 s | 0:30.933 (B11.1) | 60 | 0.45 s | 0.55 s |
+| Perfect parry 3, blade combo hit 3 (delayed cut) | 1.40 s | 0:31.933 (B11.4) | 90; 1.5 s stagger, no deathblow | 1.30 s | 1.50 s |
+| Perfect parry 4, first hit of next blade combo | **4.30 s** | **0:34.933 (B14.1)** | **100; posture break for 2.5 s** | **3.90 s** | **4.20 s** |
+| Press E; begin 0.12 s approach dash | — | 0:35.533 (B14.2 +16f) | Remains 100 | — | — |
+| Approach dash ends 1.0 m from Kaede | — | 0:35.653 (about B14.3 +3f) | Remains 100 | — | — |
+| Deathblow impact and music sting, 0.40 s after pressing E | — | 0:35.933 (B14.4) | `OnDeathblowImpact` removes segment 1 | — | — |
+| Both fighters unlock, 0.90 s animation + 0.12 s hit-stop | — | 0:36.553 (about B15.1 +17f) | Phase-transition animation begins | — | — |
+| Phase 2 and its music begin, 8/3 s after pressing E | — | **0:38.200 (C1.1)** | 0; fresh Phase 2 | — | — |
+
+The fourth parry follows the third after 1.5 s stagger + 0.80 s neutral + 0.60 s startup in Phase 1 (2.90 s), or 1.5 s + 0.50 s + 0.60 s in Phase 2 (2.60 s). Both gaps are below the 3.0 s delay before posture regeneration. On a fresh Phase 2, three perfect parries against the first thrusts give only 18 → 36 → 54 and a stagger; the thrust flurry needs six perfect parries to break posture.
 
 ## Timeline
 
@@ -42,50 +68,56 @@ Levels and ducking follow the music direction: music is high-passed at 85 Hz; co
 | 0:03.200–0:04.000 | A3.1 | The capture drone closes around Astra. | Drive through on full Sector 1 layers. | 0:03.200 (A3.1) — capture-drone clamp — **missing**, see gaps | **THEY TOOK HER.** |
 | 0:04.000–0:04.800 | A3.3 | The hero catches his katana and dashes off across Skybridge Causeway. | Distorted lead hits the first notes of the motif. | 0:04.000 (A3.3) — dash_01 | **THEY TOOK HER.** (held) |
 | 0:04.800–0:06.400 | A4.1 | Pairing Lounge: the circular display shows all eight adult women, with Astra highlighted and smiling in her portrait. | Bass and drums drop out. Base and the music box play the foreshadowing variant B–E–G–F♯–D♯. | 0:04.800 (A4.1) — ui_hover; 0:05.600 (A4.3) — ui_confirm | **CHOOSE ONE OF EIGHT.** |
-| 0:06.400–0:08.000 | A5.1 | **BEGIN CONTINUOUS TAKE — shot is one unbroken clip through the end of B15.** The hero is already running along Skybridge Causeway and dashes forward. | **Original captured game audio from here to 0:37.600.** 150 BPM, Sector 1 loop bar 1: Base plays the clean-guitar motif over G major. | 0:06.400 (A5.1) — dash_02; footsteps | — |
+| 0:06.400–0:08.000 | A5.1 | **BEGIN CONTINUOUS TAKE — shot is one unbroken clip through B15.3.** The hero is already running along Skybridge Causeway and dashes forward. | **Original captured game audio from here to 0:36.933.** 150 BPM, Sector 1 loop bar 1: Base plays the clean-guitar motif over G major. | 0:06.400 (A5.1) — dash_02; footsteps | — |
 | 0:08.000–0:09.600 | A6.1 | Jump across the first gap and air-dash to the next platform. | Sector 1 loop bar 2. Traversal stem enters on this downbeat. | 0:08.400 (A6.2) — dash_air_02; 0:09.200 (A6.4) — land_light_02 | — |
 | 0:09.600–0:11.200 | A7.1 | Jump and air-dash across the second gap. Optional substitute: a wall-run if that target feature is finished. | Sector 1 loop bar 3. Base + Traversal. | 0:10.000 (A7.2) — dash_air_01; 0:10.800 (A7.4) — land_light_01 | — |
 | 0:11.200–0:12.800 | A8.1 | Dash-strike the lead Striker of a normal three-Striker squad and chain the full light combo. | Sector 1 loop bar 4. Base + Traversal; combat stems are queued for the next bar. | **HIT 0:11.200 (A8.1)** — dash strike: robot_enemy_hit_01; **HIT 0:11.600 (A8.2)** — light 1: katana_hit_02; **HIT 0:12.000 (A8.3)** — light 2: katana_hit_03; **HIT 0:12.400 (A8.4)** — light 3: katana_hit_04 + robot_enemy_destroy_02 | — |
 | 0:12.800–0:14.400 | A9.1 | The Striker's parts fall; collect the scrap and move on. | Sector 1 loop bar 5. Combat rhythm + combat guitars enter; Base to 50%; Traversal at half level or less. | 0:13.200 (A9.2) — scrap_pickup_01 | — |
 | 0:14.400–0:16.000 | A10.1 | Dash past the two remaining Strikers toward the printer checkpoint. | Sector 1 loop bar 6. All four stems; combat remains active until the squad disengages. | 0:14.400 (A10.1) — dash_01 | — |
 | 0:16.000–0:17.600 | A11.1 | Run past the pre-boss printer checkpoint without opening it and cross the boss gate. | Sector 1 loop bar 7. Crossing the gate at about 0:16.800 fades Sector 1 out until the next downbeat. | 0:16.000 (A11.1) — dash_02; footsteps | — |
-| 0:17.600–0:18.933 | B1.1 | Inside the arena, still the same take. Kaede stands on foot and raises her curved blade. | **TEMPO SWITCH: 150 → 180 BPM at 0:17.600.** Duelist intro bar 1: held clean-guitar note. | Footsteps; boss intro begins in game. | — |
-| 0:18.933–0:20.267 | B2.1 | Kaede takes her stance. The hero locks on as control returns. | Duelist intro bar 2: full band plays the first three motif notes as unison chords, then a drum fill. | — | — |
-| 0:20.267–0:21.600 | B3.1 | Dash-strike toward Kaede. | Duelist phase 1, loop bar 1. Band + harmonized leads. | **HIT 0:20.600 (B3.2)** — katana_hit_04 | — |
-| 0:21.600–0:22.933 | B4.1 | Kaede raises her blade to the side with a white telegraph. The hero faces her. | Phase 1, loop bar 2. | — | — |
-| 0:22.933–0:24.267 | B5.1 | Kaede's three-hit blade combo. The hero perfect-parries the first two hits. | Phase 1, loop bar 3. | **HIT 0:22.933 (B5.1)** — parry_clang_01; **HIT 0:23.600 (B5.3)** — parry_clang_02 | — |
-| 0:24.267–0:25.600 | B6.1 | Perfect-parry the slower third hit. Kaede staggers after three consecutive perfect parries. | Phase 1, loop bar 4. | **HIT 0:24.267 (B6.1)** — parry_clang_04; **HIT 0:24.933 (B6.3)** — katana_hit_01 | — |
-| 0:25.600–0:26.933 | B7.1 | Continue attacking during and just after the stagger. | Phase 1, loop bar 5. | **HIT 0:25.600 (B7.1)** — katana_hit_02 | — |
-| 0:26.933–0:28.267 | B8.1 | Kaede drops into a low stance; her weapon tip glows red. | Phase 1, loop bar 6. | Red-telegraph cue: missing; the red glow itself carries the warning. | — |
-| 0:28.267–0:29.600 | B9.1 | Dodge sideways through the red-glow dash charge. | Phase 1, loop bar 7. | 0:28.933 (B9.3) — dash_02 | — |
-| 0:29.600–0:30.933 | B10.1 | Punish with a heavy Rising Cut. | Phase 1, loop bar 8. | **HIT 0:29.933 (B10.2)** — katana_hit_02 | — |
-| 0:30.933–0:32.267 | B11.1 | The hero lands a light hit and backs into a ready stance as Kaede raises her blade again (white telegraph). | Phase 1, loop bar 9. | **HIT 0:30.933 (B11.1)** — katana_hit_03 | — |
-| 0:32.267–0:33.600 | B12.1 | Two more perfect parries. The second fills Kaede's posture; the deathblow prompt appears. | Phase 1, loop bar 10. On the break: 0.5 s rising string-and-guitar sting; leads mute; band −4 dB. | **HIT 0:32.267 (B12.1)** — parry_clang_02; **HIT 0:32.933 (B12.3)** — parry_clang_03 + posture_break_01 | — |
-| 0:33.600–0:34.933 | B13.1 | Use E for the deathblow (0.9 s), with its main cut on this downbeat. It removes Kaede's first health segment. | **Deathblow at 0:33.600:** 0.9 s B–E guitar strike. Phase-transition music follows. | **HIT 0:33.600 (B13.1)** — deathblow_finisher_01 | — |
-| 0:34.933–0:36.267 | B14.1 | Kaede recoils and starts her phase 2 transition; her personal VFX intensify. | Phase-transition animation, timed to fit within 2 bars of the deathblow. | — | — |
-| 0:36.267–0:37.600 | B15.1 | Both fighters face each other as phase 2 begins. **END CONTINUOUS TAKE at 0:37.600** (31.200 s). | Duelist phase 2 begins at 0:36.267 (B15.1): double kick and tremolo picking. | — | — |
-| 0:37.600–0:38.933 | C1.1 | **Optional edited shot.** Sector 3, Crown Spire: the giant Conductor (Iris or Vela) throws her fist; the game enters slow motion at the end of the bar. | 180 BPM Duelist phase 2 continues in the trailer edit; muffle the music during the wind-up. | Giant-punch rumble — missing, see gaps. | — |
-| 0:38.933–0:40.267 | C2.1 | **Optional edited shot, continued.** Low side angle. The hero parries the giant punch, and the shockwave knocks her fist aside. | Music returns at full brightness on the parry. | **HIT 0:38.933 (C2.1)** — parry_clang_01 layered with land_heavy_02 | **FIGHT YOUR WAY DOWN.** |
-| 0:40.267–0:41.600 | C3.1 | 3D printer: the Twin Thrusters preview turns as the print completes. Record the full 2 s print separately and use its final 1.33 s. | Drop leads for this bar; keep band. | 0:40.267 (C3.1) — ui_confirm; printer whir — missing | **PRINT UPGRADES.** |
-| 0:41.600–0:42.933 | C4.1 | Final deathblow on Kaede's second health segment. She shuts down without gore. | Deathblow strike; metal stops for the last beat of the bar. | **HIT 0:41.600 (C4.1)** — deathblow_finisher_02 | — |
-| 0:42.933–0:44.267 | D1.1 | Cradle Chamber after the final boss. Astra is freed and runs to the hero. | Music-box motif B4–E5–G5–F♯5–E5, slowed, with soft pad. Still aligned to the 180 BPM grid (felt as 90 BPM). | Quiet ambience; no sub-bass. | — |
-| 0:44.267–0:46.933 | D2.1 | Astra reaches the hero and smiles gently. | Music box continues. | — | Astra (in-game subtitle): **"You came all the way down for me."** |
-| 0:46.933–0:48.267 | D4.1 | Close-up of Astra's gentle smile. | Music box ends on the sour D♯. All music stops for the last two beats of D4. | Near silence. | — |
-| 0:48.267–0:50.933 | D5.1 | **Mask reveal.** Lights turn red. Close-up as Astra's gentle smile changes to a calm, possessive one. Show only the mask reveal. | Distorted, detuned motif returns on the downbeat: doubled dissonant guitars and bit-crushed music box, E harmonic minor, 180 BPM. | **HIT 0:48.267 (D5.1)** — ceramic crack — missing; temporary option: posture_break_02 at low level | Optional short subtitle: **"The masquerade ends."** |
-| 0:50.933–0:53.600 | D7.1 | Same final image of Astra's possessive face; the title appears beside her. **End at 0:53.600.** | One final dissonant chord on D7.1, then one faint music-box D♯ on D8.1, then silence. | — | **[TITLE]** |
+| 0:17.600–0:18.933 | B1.1 | Inside the arena, still the same take. Kaede's **first-encounter intro** begins: 5.33 s (4 bars). She walks forward on foot. | **TEMPO SWITCH: 150 → 180 BPM at 0:17.600.** First-encounter Duelist intro bar 1: held clean-guitar note. | Footsteps; boss intro begins in game. | — |
+| 0:18.933–0:20.267 | B2.1 | Kaede's first-encounter intro continues; she approaches with her curved blade. | First-encounter Duelist intro bar 2: strings and drums build, with a short break just before the nameplate slam. | — | — |
+| 0:20.267–0:21.600 | B3.1 | **Nameplate slam at 0:20.267 (B3.1): Kaede — Sector 1** (placeholder name). This is the game's own intro nameplate; add no trailer card over the take. Kaede holds her curved blade upright in salute. | First-encounter Duelist intro bar 3: full-band unison chord and crash cymbal on the nameplate slam, then the first three motif notes. | — | — |
+| 0:21.600–0:22.933 | B4.1 | Kaede finishes her salute. During the last 0.4 s, from 0:22.533, the camera blends to the lock-on view. | First-encounter Duelist intro bar 4: full band continues and plays a drum fill into Phase 1. | — | — |
+| 0:22.933–0:24.267 | B5.1 | Control returns at **0:22.933 (B5.1)**, together with Phase 1 music. The hero backs up to 4–10 m from Kaede and locks on; her posture is 0. At 0:23.800 (B5.3 +12f), Kaede drops into a low stance; her weapon tip glows red for 0.8 s. | Duelist phase 1, loop bar 1. Band + harmonized leads. | 0:23.800 (B5.3 +12f) — red-telegraph alarm — missing; the red glow itself carries the warning. | — |
+| 0:24.267–0:25.600 | B6.1 | The red dash charge continues. At 0:24.600 (B6.2), the hero dodges sideways. Successful dodge: **Kaede posture 0 → 0**. Kaede recovers. | Phase 1, loop bar 2. | 0:24.600 (B6.2) — dash_02 | — |
+| 0:25.600–0:26.933 | B7.1 | The hero moves within 3.0 m while Kaede recovers. At 0:26.900 (B7.4 +18f), Kaede lowers her weapon; it glows red for 0.7 s as the low spinning sweep warning. | Phase 1, loop bar 3. | 0:26.900 (B7.4 +18f) — red-telegraph alarm — missing; the red glow itself carries the warning. | — |
+| 0:26.933–0:28.267 | B8.1 | At 0:27.600 (B8.3), the hero jumps over the low sweep and lands at about 0:28.267 (B9.1). Avoided attack: **Kaede posture remains 0**. | Phase 1, loop bar 4. | 0:27.600 (B8.3) — jump; no separate jump SFX | — |
+| 0:28.267–0:29.600 | B9.1 | The hero lands and faces Kaede within 3.5 m. No katana attack. | Phase 1, loop bar 5. | 0:28.267 (B9.1) — land_light_01 (approximate landing); 0:28.600 (B9.2) — dash_01 | — |
+| 0:29.600–0:30.933 | B10.1 | Kaede raises her blade to the side at 0:29.733 (B10.1 +8f), white telegraph. **Perfect parry 1** on blade combo hit 1: **posture 30**. | Phase 1, loop bar 6. | **HIT 0:30.333 (B10.3 +4f)** — parry_clang_01 — perfect parry 1, posture 30 | — |
+| 0:30.933–0:32.267 | B11.1 | **Perfect parry 2** on the reverse slash: **posture 60**. Kaede holds her blade cocked back for the delayed third cut. **Perfect parry 3** on that delayed cut: **posture 90**. The third parry causes a 1.5 s stagger, not a posture break. | Phase 1, loop bar 7. | **HIT 0:30.933 (B11.1)** — parry_clang_02 — perfect parry 2, posture 60; **HIT 0:31.933 (B11.4)** — parry_clang_04 — perfect parry 3, posture 90, stagger | — |
+| 0:32.267–0:33.600 | B12.1 | The hero stays within 2.2 m and waits through the stagger, which ends at 0:33.533 (B12.4 +16f). No attack. Posture remains 90. | Phase 1, loop bar 8. | — | — |
+| 0:33.600–0:34.933 | B13.1 | Kaede's 0.8 s neutral ends at 0:34.333 (B13.3 +4f); she raises her blade again with a white telegraph for the next blade combo. | Phase 1, loop bar 9. | — | — |
+| 0:34.933–0:36.267 | B14.1 | **Perfect parry 4** on the first hit of the second blade combo: **posture 90 → 100, posture break**. The deathblow prompt appears. The hero presses E at **0:35.533 (B14.2 +16f)**. The 0.12 s approach dash ends at 0:35.653 (about B14.3 +3f), 1.0 m from Kaede. On **`OnDeathblowImpact` at 0:35.933 (B14.4)**, the deathblow cuts through her armor and removes her first health segment. | Phase 1, loop bar 10. On the break: 0.5 s rising string-and-guitar sting; leads mute; band −4 dB. At 0:35.533, the two-bar transition begins; fade out any remaining leads over one beat and hold the reduced band. **Deathblow impact at 0:35.933 (`OnDeathblowImpact`):** 0.9 s B–E guitar strike, ending at 0:36.833. | **HIT 0:34.933 (B14.1)** — parry_clang_03 + posture_break_01 — perfect parry 4, posture break; **HIT 0:35.933 (B14.4)** — deathblow_finisher_01 — first deathblow | — |
+| 0:36.267–0:36.933 | B15.1 | The hero completes the deathblow and sheathes the katana at **0:36.553 (about B15.1 +17f)**, when both fighters unlock after 0.90 s of animation and 0.12 s hit-stop. The phase-transition animation then begins; cut away from it at the end of this take. **END CONTINUOUS TAKE at 0:36.933** (30.533 s). | The deathblow guitar strike ends at 0:36.833. Hold the reduced transition band; no Phase 2 music yet. | — | — |
+| 0:36.933–0:38.200 | B15.3 | **Optional edited shot.** Sector 3, Crown Spire: the giant Conductor (Iris or Vela) throws her fist; the game enters slow motion. | Edited montage continues the reduced transition band, muffled for the giant punch. Do not start Phase 2 before 0:38.200. | Giant-punch rumble — missing, see gaps. | — |
+| 0:38.200–0:40.867 | C1.1 | **Optional edited shot, continued.** Low side angle. The hero parries the giant punch. The giant Conductor takes 40 posture damage from this parry; the shockwave knocks her fist aside. | **Phase 2 music enters at 0:38.200 (C1.1), its bar 1**, exactly 8/3 s after the deathblow started. The game's phase transition ends here. Music returns at full brightness on the parry. | **HIT 0:38.200 (C1.1)** — parry_clang_01 layered with land_heavy_02 | **FIGHT YOUR WAY DOWN.** |
+| 0:40.867–0:42.200 | C3.1 | 3D printer: the Twin Thrusters preview turns as the print completes. Record the full 2 s print separately and use its final 1.33 s. | Phase 2, bar 3. Drop leads for this bar; keep band. | 0:40.867 (C3.1) — ui_confirm; printer whir — missing | **PRINT UPGRADES.** |
+| 0:42.200–0:43.533 | C4.1 | Final deathblow on Kaede's second health segment, captured after a valid Phase 2 posture break. The E press in the source clip is 0.40 s before this impact. On `OnDeathblowImpact`, the cut plays and she shuts down without gore. | Final deathblow B–E strike on `OnDeathblowImpact`; metal stops for the last beat of the bar. | **HIT 0:42.200 (C4.1)** — deathblow_finisher_02 | — |
+| 0:43.533–0:44.867 | D1.1 | Cradle Chamber after the final boss. Astra is freed and runs to the hero. | Music-box motif B4–E5–G5–F♯5–E5, slowed, with soft pad. Still aligned to the 180 BPM grid (felt as 90 BPM). | Quiet ambience; no sub-bass. | — |
+| 0:44.867–0:47.533 | D2.1 | Astra reaches the hero and smiles gently. | Music box continues. | — | Astra (in-game subtitle): **"You came all the way down for me."** |
+| 0:47.533–0:48.867 | D4.1 | Close-up of Astra's gentle smile. | Music box ends on the sour D♯. All music stops for the last two beats of D4. | Near silence. | — |
+| 0:48.867–0:51.533 | D5.1 | **Mask reveal.** Lights turn red. Close-up as Astra's gentle smile changes to a calm, possessive one. Show only the mask reveal. | Distorted, detuned motif returns on the downbeat: doubled dissonant guitars and bit-crushed music box, E harmonic minor, 180 BPM. | **HIT 0:48.867 (D5.1)** — ceramic crack — missing; temporary option: posture_break_02 at low level | Optional short subtitle: **"The masquerade ends."** |
+| 0:51.533–0:54.200 | D7.1 | Same final image of Astra's possessive face; the title appears beside her. **End at 0:54.200.** | One final dissonant chord on D7.1, then one faint music-box D♯ on D8.1, then silence. | — | **[TITLE]** |
 
 ## Sector 3 fallback cues
 
-If the Sector 3 giant punch is not ready, replace C1–C2 with Kaede's phase 2 on the same shared Duelist arena. Keep the same times, cards and music, but do not muffle the music as if it were the giant punch.
+If the Sector 3 giant punch is not ready, replace this slot with Kaede's Phase 2 on the same shared Duelist arena. This is an **edited montage**, not a continuous shot. The cut at 0:36.933 jumps ahead to a separate recording made after Kaede's transition and the 1.0 s Phase 2 armor have ended. Its slot is 3.933 s, shorter than the full 4.20 s recorded sequence, so it uses two excerpts from one complete Phase 2 recording that starts at fresh posture.
+
+In that source recording, Phase 2 parries occur at gameplay times **0.00, 0.45, 1.30 and 3.90 s**, and at recorded times **0.00, 0.55, 1.50 and 4.20 s** with hit-stop. Hit 3 is the delayed cut. Posture goes 30 → 60 → 90 → 100. The third parry causes only a 1.5 s stagger; after that stagger, 0.50 s neutral and 0.60 s startup, **parry 4 breaks her posture**.
+
+At **0:38.867 (C1.3)**, cut away from the first excerpt and jump forward in the same recording. Use a hard cut from a wide shot behind the hero to a distinctly closer, cropped view (about 1.5×) centered on the hero and Kaede, together with the **FIGHT YOUR WAY DOWN.** card. Source time 0.000–1.933 s plays first; then the edit omits 1.933–3.533 s (1.600 s of footage) and resumes at 3.533 s, ending at 5.533 s. The break occurs only on the visible **fourth perfect parry** at source time 4.200 s, **0:39.533 (C2.1)** in the trailer. In the shortened edit that break is 2.600 trailer seconds after the first parry because of the omitted footage. Do not speed up either excerpt. Keep both fighters and the fourth parry visible in the closer framing.
+
+The fallback shares the optional shot's outer boundaries but has its own internal cut. For the fallback, hold the same reduced transition band as the main montage from 0:36.933, but leave it unmuffled. Start Phase 2 music at **0:38.200 (C1.1)** and continue it across the internal cut.
 
 | Time | Bar | Fallback shot | SFX | Text |
 | --- | --- | --- | --- | --- |
-| 0:37.600–0:38.933 | C1.1 | Kaede, on foot in phase 2, uses the five-hit thrust flurry; the hero parries twice. | **HIT 0:37.933 (C1.2)** — parry_clang_01; **HIT 0:38.600 (C1.4)** — parry_clang_02 | — |
-| 0:38.933–0:40.267 | C2.1 | Perfect-parry the final thrust; Kaede staggers. | **HIT 0:38.933 (C2.1)** — parry_clang_04 | **FIGHT YOUR WAY DOWN.** |
+| 0:36.933–0:38.867 | B15.3 | **Wide shot behind the hero.** Kaede, on foot in Phase 2, starts a blade combo. The hero perfect-parries all three hits, waiting for the delayed third cut. The third parry only staggers her; posture goes 30 → 60 → 90. **No break here.** | **HIT 0:36.933 (B15.3)** — parry_clang_01 — posture 30; **HIT 0:37.483 (B15.4 +13f)** — parry_clang_02 — posture 60; **HIT 0:38.433 (C1.1 +14f)** — parry_clang_04 — posture 90, stagger | — |
+| 0:38.867–0:40.867 | C1.3 | **Visible hard cut to a close crop, later in the same Phase 2.** Kaede has recovered from the stagger and is finishing the white telegraph for her next blade combo. Her posture is still 90. **Perfect parry 4**, on the first hit of that new combo, **breaks her posture (90 → 100)** and shows the deathblow prompt. | **HIT 0:39.533 (C2.1)** — parry_clang_03 + posture_break_01 — **perfect parry 4**, posture 100, break | **FIGHT YOUR WAY DOWN.** |
 
 ## Missing sound effects
 
-Neither existing set contains a capture-drone clamp, a ceramic mask crack, red-telegraph or projectile sounds, printer whir, giant-punch rumble, or ambience. Use existing sounds sparingly or choose licensed CC0 clips from the sources already checked in `/workspace/jam-audio/plan/audio-cue-sheet.md` (Kenney, CC0 OpenGameArt packs, Freesound CC0). Optional wall-run substitute: `wall_run_loop.wav`. Rails are mainly a Sector 2 feature in the GDD pacing, and the basic route does not need them.
+Neither existing set contains a capture-drone clamp, a ceramic mask crack, red-telegraph or projectile sounds, printer whir, giant-punch rumble, or ambience. Use existing sounds sparingly or choose licensed CC0 clips from the sources already checked in `audio-cue-sheet.md` (Kenney, CC0 OpenGameArt packs, Freesound CC0). Optional wall-run substitute: `wall_run_loop.wav`. Rails are mainly a Sector 2 feature in the GDD pacing, and the basic route does not need them.
 
 ## Suno prompts — pending Peter's confirmation of the plan and commercial rights
 
@@ -93,15 +125,16 @@ Do not run any of these until Peter confirms both. No music or audio has been ge
 
 | Needed cue | Prompt |
 | --- | --- |
-| Sector 1 Base | `atmospheric synthwave, ambient electronic, warm analog pads, clean chorused electric guitar, soft arpeggiator, G major and E minor, 150 BPM, spacious, instrumental, no vocals` |
-| Sector 1 Traversal | `cyber synth rock, electronic drums, metallic hi-hats, bright arpeggiated synth, driving, energetic, E minor, 150 BPM, instrumental, no vocals` |
-| Sector 1 Combat rhythm | `melodic heavy metal, tight drums, punchy midrange electric bass, driving rhythm, E minor, 150 BPM, no sub bass, instrumental, no vocals` |
-| Sector 1 Combat guitars | `melodic heavy metal, double-tracked distorted electric guitars, palm-muted riffs, soaring lead guitar, E minor, 150 BPM, instrumental, no vocals` |
-| Duelist intro | `symphonic heavy metal intro, clean electric guitar, unison distorted guitar chords, orchestral strings, drum fill, tense, E minor, 180 BPM, instrumental, no vocals` |
-| Duelist phase 1 | `precision melodic heavy metal, neoclassical metal, tight galloping riffs, harmonized twin lead guitars, staccato strings, E minor, 180 BPM, instrumental, no vocals` |
-| Duelist phase 2 | `symphonic thrash metal, tremolo picking, double kick drums, fast violin ostinato, dissonant half-time breakdown, intense, E harmonic minor, 180 BPM, instrumental, no vocals` |
-| Posture-break and deathblow stings | `short cinematic metal sting, rising staccato strings, sharp distorted guitar chord, suspended tension, E minor, 180 BPM, instrumental, no vocals`; `very short heavy metal hit, choked distorted guitars, tight snare, punchy, E minor, 180 BPM, instrumental, no vocals` |
-| Sweet and foreshadowing music box | `gentle music box, solo celesta, quiet, delicate, slightly uneasy, intimate, slow, instrumental, no vocals` |
-| Mask-slip twist | `dissonant industrial heavy metal, detuned guitars, bitcrushed music box, eerie high strings, sudden impact, E harmonic minor, 180 BPM, instrumental, no vocals` |
+| Sector 1 Base — pending Peter's confirmation | `atmospheric synthwave, ambient electronic, warm analog pads, clean chorused electric guitar, soft arpeggiator, G major and E minor, 150 BPM, spacious, instrumental, no vocals` |
+| Sector 1 Traversal — pending Peter's confirmation | `cyber synth rock, electronic drums, metallic hi-hats, bright arpeggiated synth, driving, energetic, E minor, 150 BPM, instrumental, no vocals` |
+| Sector 1 Combat rhythm — pending Peter's confirmation | `melodic heavy metal, tight drums, punchy midrange electric bass, driving rhythm, E minor, 150 BPM, no sub bass, instrumental, no vocals` |
+| Sector 1 Combat guitars — pending Peter's confirmation | `melodic heavy metal, double-tracked distorted electric guitars, palm-muted riffs, soaring lead guitar, E minor, 150 BPM, instrumental, no vocals` |
+| Duelist first-encounter intro, 4 bars — pending Peter's confirmation | `epic symphonic heavy metal boss entrance, held clean guitar, rising strings and drums, explosive unison guitar chord at midpoint, powerful, ominous, E minor, 180 BPM, instrumental, no vocals` |
+| Duelist retry intro, 2 bars — pending Peter's confirmation | `symphonic heavy metal intro, clean electric guitar, unison distorted guitar chords, orchestral strings, drum fill, tense, E minor, 180 BPM, instrumental, no vocals` |
+| Duelist phase 1 — pending Peter's confirmation | `precision melodic heavy metal, neoclassical metal, tight galloping riffs, harmonized twin lead guitars, staccato strings, E minor, 180 BPM, instrumental, no vocals` |
+| Duelist phase 2 — pending Peter's confirmation | `symphonic thrash metal, tremolo picking, double kick drums, fast violin ostinato, dissonant half-time breakdown, intense, E harmonic minor, 180 BPM, instrumental, no vocals` |
+| Posture-break and deathblow stings — pending Peter's confirmation | `short cinematic metal sting, rising staccato strings, sharp distorted guitar chord, suspended tension, E minor, 180 BPM, instrumental, no vocals`; `very short heavy metal hit, choked distorted guitars, tight snare, punchy, E minor, 180 BPM, instrumental, no vocals` |
+| Sweet and foreshadowing music box — pending Peter's confirmation | `gentle music box, solo celesta, quiet, delicate, slightly uneasy, intimate, slow, instrumental, no vocals` |
+| Mask-slip twist — pending Peter's confirmation | `dissonant industrial heavy metal, detuned guitars, bitcrushed music box, eerie high strings, sudden impact, E harmonic minor, 180 BPM, instrumental, no vocals` |
 
 Where possible, derive several stems from one generated mix, as the music direction describes. Write the exact leitmotif B4–E5–G5–F♯5–E5 into the edit afterward.

@@ -1,6 +1,6 @@
-# Trailer shot plan — GDD v0.3
+# Trailer shot plan — GDD v0.5
 
-Written and revised Jan 1, 2027 (Eastern) for Unity URP. Source: `zurgace/aigamejamarpg`, branch `claude-mode`, `docs/GDD.md` v0.3. **GDD v0.3 wins every conflict** with earlier plans or notes. This replaces `/workspace/jam-audio/plan/trailer-shot-plan.md`.
+Written and revised Jan 1, 2027 (Eastern) for Unity URP. Source: GDD v0.5 on `zurgace/aigamejamarpg`, branch `claude-mode`, and the Boss #1 spec in `docs/design/boss1-duelist-spec.md`. **GDD v0.5 wins every conflict** with earlier plans or notes. This replaces `trailer-shot-plan.md`.
 
 - Exact timings, bars, music, sound effects and cards: `trailer-cue-sheet.md`
 - Development schedule: `build-requirements.md`
@@ -9,34 +9,34 @@ Written and revised Jan 1, 2027 (Eastern) for Unity URP. Source: `zurgace/aigame
 
 **Trailer rules:** verified Jan 1, 2027 against the official FAQ at [joinaigamejam.com](https://joinaigamejam.com/). The entire trailer, including titles and credits, must be **60 seconds or less** and include **at least 30 seconds of unedited gameplay** across one or more clips. Splitting is now allowed, but this plan keeps one continuous take.
 
-**Placeholder title and names:** Peter deferred the final game title and character names. **[TITLE]**, **Astra** (the rescued woman) and **Kaede** (the Sector 1 Duelist) are placeholders. The character artist may rename Astra and Kaede; other character names mentioned here are also working names from GDD v0.3.
+**Placeholder title and names:** Peter deferred the final game title and character names. **[TITLE]**, **Astra** (the rescued woman) and **Kaede** (the Sector 1 Duelist) are placeholders. The character artist may rename Astra and Kaede; other character names mentioned here are also working names from GDD v0.5.
 
 ## Overview
 
-Total length **0:53.600 (53.60 s)**, including the final title. Both public votes judge trailers only, so the first second already shows a parry, and the premise is clear before five seconds have passed.
+Total length **0:54.200 (54.200 s)**, including the final title. Both public votes judge trailers only, so the first second already shows a parry, and the premise is clear before five seconds have passed.
 
-**Featured cast:** Astra [placeholder] is the rescued woman; Kaede [placeholder] is the Sector 1 Duelist; Iris or Vela [placeholder] is the Sector 3 Conductor. This is a legal lineup under GDD v0.3 because Astra is not a Duelist. Astra's midnight blue contrasts with the later red lighting, and Kaede's white and indigo read clearly against the cyan city. Keep the same lineup in all connected story shots.
+**Featured cast:** Astra [placeholder] is the rescued woman; Kaede [placeholder] is the Sector 1 Duelist; Iris or Vela [placeholder] is the Sector 3 Conductor. This is a legal lineup under GDD v0.5 because Astra is not a Duelist. Astra's midnight blue contrasts with the later red lighting, and Kaede's white and indigo read clearly against the cyan city. Keep the same lineup in all connected story shots.
 
 | Time | Section | What the viewer sees | Music |
 | --- | --- | --- | --- |
 | 0:00.000–0:04.800 | Hook | Frame 1 is already mid-fight: Kaede's blade is descending. The hero perfect-parries at 0:00.400 with a burst of white-gold sparks. Cut to Astra smiling, the other women closing in, the capture drone taking her, and the hero catching his katana. Cards: **YOU CHOSE HER.** / **THEY TOOK HER.** | 150 BPM, full Sector 1 layers from frame 1 |
 | 0:04.800–0:06.400 | Selection | Selection screen with eight women and Astra highlighted, with a quiet sour music-box note. | 150 BPM |
-| 0:06.400–0:37.600 | **Unedited gameplay: one continuous clip, 31.2 s** | Sector 1 traversal → one robot → printer passed without stopping → boss gate → Kaede parries, red-charge dodge, posture break and first deathblow → start of phase 2. | 150 BPM, then **180 BPM at 0:17.600** |
-| 0:37.600–0:42.933 | Montage | Optional Sector 3 giant punch; printer upgrade; final deathblow. | 180 BPM |
-| 0:42.933–0:48.267 | Reunion | Astra runs to the hero: "You came all the way down for me." | Music box → silence |
-| 0:48.267–0:50.933 | Mask reveal | The lights turn red and Astra's mask slips. Show only this reveal, with no line or at most **"The masquerade ends."** Do not use the full GDD twist line. | Distorted motif |
-| 0:50.933–0:53.600 | Final title | Hold on Astra's possessive face as **[TITLE]** appears. No credits are included. | Final chord → music box → silence |
+| 0:06.400–0:36.933 | **Unedited gameplay: one continuous clip, 30.533 s** | Sector 1 traversal → one robot → printer passed without stopping → boss gate → Kaede's red dash charge and red sweep avoided → four perfect parries, with the posture break on the fourth → first deathblow. | 150 BPM, then **180 BPM at 0:17.600** |
+| 0:36.933–0:43.533 | Montage | Optional Sector 3 giant punch; printer upgrade; final deathblow. | 180 BPM: transition band until 0:38.200, then Phase 2 |
+| 0:43.533–0:48.867 | Reunion | Astra runs to the hero: "You came all the way down for me." | Music box → silence |
+| 0:48.867–0:51.533 | Mask reveal | The lights turn red and Astra's mask slips. Show only this reveal, with no line or at most **"The masquerade ends."** Do not use the full GDD twist line. | Distorted motif |
+| 0:51.533–0:54.200 | Final title | Hold on Astra's possessive face as **[TITLE]** appears. No credits are included. | Final chord → music box → silence |
 
 The hook uses only Sector 1 combat plus the intro scenes. If the kidnapping scene is late, make a rough cut from Sector 1 footage, but the final hook needs the real kidnapping shots because they establish the story.
 
-**Cuts from the 70.667 s version:** the montage lost 8 seconds (Gunner reflection, robot destruction, other Duelists, Heptarch Engine shots, and 1.333 s of the giant-punch sequence). The introduction lost 6.4 seconds (separate sweet scene, extra traversal and robot shots, and the early title card). The ending lost 2.667 seconds because the twist now uses only a short line. The 31.2-second unedited take is unchanged.
+**Trailer revisions:** the trailer was shortened from 70.667 s by removing montage shots, part of the introduction and part of the ending. For GDD v0.5, the unedited take keeps its original boundaries and shows the full first-encounter intro. The edited montage now starts Phase 2 at 0:38.200 and cuts on that section's downbeats; the trailer ends at 0:54.200.
 ## Unedited gameplay take
 
 Use the final stretch of the real Skybridge Causeway leading into the Sector 1 boss arena. These must be scenes a normal player passes through, connected without a loading screen. Start near the end because each full traversal lane lasts 2–3 minutes and the take can show only about 11 seconds of it.
 
 The route needs only MVP movement: run, jump, ground dash and one air dash. Wall-runs, double jumps and rails are target features. If a wall-run is already polished, it can replace the second jump in A7, but do not delay the capture for it.
 
-**Deathblow staging:** Sector 1 bosses have two health segments of 300 HP. The take starts the boss at full health and posture. The hero breaks her posture and performs the **first deathblow**, which removes segment 1 and triggers phase 2. The separate montage shows a **final deathblow** on her second segment. Peter approved this staging. This avoids changing the boss's health or posture before recording. No card should claim that the first deathblow killed her.
+**Deathblow staging:** Sector 1 bosses have two health segments of 300 HP. The take starts with Kaede at 300 HP and 0 posture. The hero makes no katana attacks against her before the deathblow. Four perfect parries against her blade combos take her posture through 30 → 60 → 90 → 100; the third causes a 1.5 s stagger and the fourth causes the posture break. The hero then performs the **first deathblow**, which removes segment 1 and triggers phase 2. The separate montage shows a **final deathblow** on her second segment. Peter approved this staging. This avoids changing the boss's health or posture before recording. No card should claim that the first deathblow killed her.
 
 If a full two-phase fight proves too hard to fit, still do not alter the boss's real stats for the trailer. A later separate recording can show the final deathblow.
 
@@ -46,20 +46,20 @@ If a full two-phase fight proves too hard to fit, still do not alter the boss's 
 2. **Hero.** Finished adult hero model and animations: run, dash, jump, air dash, light and heavy landing, light combo, heavy Rising Cut, dash strike, parry, dodge and deathblow. Normal movement tuning from `CombatTuning` and the movement settings: 8 m/s run, 5 m dash in 0.18 s, 0.45 s dash cooldown, one air dash refreshed on landing, coyote time and jump buffer.
 3. **Camera.** Third-person orbit camera 4.5 m behind the hero, with collision pull-in and the normal speed-based FOV change (70° → 78°). Lock-on must keep both fighters visible. No clipping through platforms, sudden spins or obstruction by the arena gate.
 4. **Robots.** One normal Sector 1 squad of three R-1 Strikers (40 HP, 40 posture). The first falls to dash strike + three light hits (12 + 10 + 10 + 14 = 46 damage). Scrap drops and can be collected. The other two must not block the path to the gate. Leaving them behind should not pause the game or close the route.
-5. **Boss transition.** The printer checkpoint is visible but the hero passes it. Crossing the gate starts Kaede's intro. The music direction calls for a 2-bar intro (2.67 s); the intro animation should end when phase 1 music begins so the player gets control immediately. Preload boss audio at the printer to avoid a hitch.
-6. **Duelist.** Kaede fully modeled on the shared adult rig, fighting on foot with her curved blade. Working moves: three-hit blade combo, red-glow dash charge, posture break, deathblow and phase transition. White telegraphs for parryable attacks and red for unparryable ones. Three consecutive perfect parries must stagger her for 1.5 s.
-7. **Combat feedback.** Perfect parry within 0.10 s, normal parry to 0.20 s, white-gold perfect-parry sparks, hit-stop, posture meter, deathblow prompt and the 0.9 s stylized deathblow. The boss phase transition must finish within two bars at 180 BPM (2.67 s).
-8. **Audio.** Integrate both existing SFX sets and all four Sector 1 stems (Base, Traversal, Combat rhythm, Combat guitars), plus Duelist intro, phases 1 and 2, and the posture and deathblow stings. Layer changes and the boss-gate transition must happen automatically in game. Ducking must work. For a rough cut before music is approved, record a silent-music or SFX-only test, but the final continuous take needs the final in-game audio.
+5. **Boss transition.** The printer checkpoint is visible but the hero passes it. Crossing the gate fades Sector 1 out; on the next downbeat, 0:17.600, the 180 BPM music and Kaede's **first-encounter intro** start together. Capture the first encounter, not a retry. The intro lasts 4 bars (5.33 s); the in-game nameplate slams in at **0:20.267 (B3.1)**, 2.67 s into the intro, with a matching music hit. Control returns and Phase 1 music starts at **0:22.933 (B5.1)**. The shorter 2-bar retry intro is not used in the trailer. Preload boss audio at the printer to avoid a hitch.
+6. **Duelist.** Kaede fully modeled on the shared adult rig, fighting on foot with her curved blade. Working moves: three-hit blade combo, red-glow dash charge, posture break, deathblow and phase transition. White telegraphs for parryable attacks and red for unparryable ones. Three consecutive perfect parries stagger her for 1.5 s and retain posture; four clean perfect parries against blade combos break a fresh Phase 1 or Phase 2 posture meter.
+7. **Combat feedback.** Perfect parry within 0.10 s, normal parry to 0.20 s, white-gold perfect-parry sparks, hit-stop, posture meter, deathblow prompt and the 0.9 s stylized deathblow. The approach dash takes 0.12 s and stops 1.0 m from Kaede. The cut and music sting fire together on `OnDeathblowImpact` at 0.40 s; both fighters remain locked until the 0.90 s animation ends. Phase 2 begins 2.67 s after the deathblow starts, at 0:38.200 in the trailer. The take ends before that, and the edited montage brings in Phase 2 music at 0:38.200.
+8. **Audio.** Integrate both existing SFX sets and all four Sector 1 stems (Base, Traversal, Combat rhythm, Combat guitars), plus Duelist intro, phases 1 and 2, and the posture and deathblow stings. Use the new 4-bar sting for the first encounter and the existing 2-bar sting for retries. Parry audio hooks only to the player-side `OnParryResolved` event. Layer changes and the boss-gate transition must happen automatically in game. Ducking must work. For a rough cut before music is approved, record a silent-music or SFX-only test, but the final continuous take needs the final in-game audio.
 9. **HUD.** Readable health, player and enemy posture, boss nameplate with two health segments, scrap count and deathblow prompt. Subtitles, if the boss intro shows one, must fit on screen.
 10. **Performance.** The same route should run at 60 fps on the Ryzen 7 2700X / RTX 2070 target at Low or Medium settings when not recording. Warm up shaders before the selected segment so there are no first-use hitches.
 
 ### Rules for preserving the take
 
-- Trim only the beginning and end of one recording. Keep at least 30 seconds; this edit uses 31.2 seconds.
+- Trim only the beginning and end of one recording. Keep at least 30 seconds; this edit uses 30.533 seconds.
 - Play at normal speed. No internal cuts, speed changes, zooms, freezes, reframing, added effects or color correction that hides a cut.
 - No text cards, titles, logos, credits or added overlays. Show the normal HUD. The only title appears at the end, after the unedited take.
 - Keep the captured game audio, including the in-game switch from Sector 1 to Duelist music.
-- Use debug setup **only before** the selected segment to force the lineup, reset the hero and start the music. During the segment, play manually with normal controls. No god mode, changed damage, skipped boss phases or forced boss states.
+- Use debug setup **only before** the selected segment to force the lineup, reset the hero and start the music. During the segment, play manually with normal controls. No god mode, changed damage, changed posture, skipped boss phases or forced boss states. A capture preset selected before recording may choose the order of Kaede's normal attacks, as GDD v0.5 allows for the fourth attack; every attack must keep its normal timing, telegraph and posture damage, and the player performs every response manually.
 - Keep the untouched source recording, build commit and in/out frame numbers as proof.
 
 ## Capture checklist
@@ -102,7 +102,7 @@ Use Unity Recorder (`com.unity.recorder`, installed through Package Manager) in 
 
 **Fallback capture:** OBS Studio can record a standalone build. On CachyOS, install OBS with `sudo pacman -S obs-studio`. Use 1920×1080 base and output resolution, 60 fps, game or window capture, and MKV recording with game audio only. This lets the player hear the game while performing. Do not capture microphone or desktop notifications.
 
-**Final export:** verify that the exported file, including the final title and any credits, is **60 seconds or less** (planned: 0:53.600) and contains at least 30 seconds of unedited gameplay. 1920×1080, 60 fps, H.264, about 20–30 Mbps, AAC stereo 48 kHz. Target about −14 LUFS integrated and true peak at or below −1 dBTP. Match the edited sections to the captured take's level.
+**Final export:** verify that the exported file, including the final title and any credits, is **60 seconds or less** (planned: 0:54.200) and contains at least 30 seconds of unedited gameplay. 1920×1080, 60 fps, H.264, about 20–30 Mbps, AAC stereo 48 kHz. Target about −14 LUFS integrated and true peak at or below −1 dBTP. Match the edited sections to the captured take's level.
 
 ## Practice route
 
@@ -119,27 +119,34 @@ Times below are **seconds from the start of the continuous take**; trailer time 
 | 6.8 | A9.2 | Collect scrap. | W |
 | 8.0 | A10.1 | Dash past the other Strikers. | W, Shift |
 | 9.6–10.8 | A11 | Run past the printer checkpoint. **Cross the boss gate between 10.0 and 10.8 s**, ideally 10.4 s. | W, Shift |
-| 11.2 | B1.1 | **Music switches to 180 BPM.** Kaede's 2-bar intro plays. | None |
-| 13.87 | B3.1 | Control returns; lock on. | Middle mouse |
-| 14.2 | B3.2 | Dash-strike Kaede. | Shift + Left mouse |
-| 15.2 | B4.1 | Face Kaede as she raises her blade. Stop attacking. | — |
-| 16.53, 17.2, 17.87 | B5.1, B5.3, B6.1 | Perfect-parry all three hits of her blade combo. The third causes a 1.5 s stagger. | Q × 3, one press per attack |
-| 18.53, 19.2 | B6.3, B7.1 | Two light attacks. | Left mouse |
-| 20.53 | B8.1 | Kaede resets her stance and prepares the red-glow dash charge; the red warning lasts 0.8 s before the charge. | — |
-| 22.53 | B9.3 | Dodge sideways. Do not parry the red attack. | A or D + Shift |
-| 23.53 | B10.2 | Heavy Rising Cut connects. Start the heavy attack about 0.35 s earlier. | Right mouse |
-| 24.53 | B11.1 | One light attack, then prepare for her next combo. | Left mouse |
-| 25.87, 26.53 | B12.1, B12.3 | Two perfect parries; the second breaks her posture. | Q × 2 |
-| 26.53–27.2 | B12.3–B13.1 | Move within 2.2 m and perform the deathblow, with the main cut at 27.2 s. The boss stays broken for only 2.5 s. | E |
-| 28.1–31.2 | B14–B15 | Hold position while she enters phase 2. Stop the selected segment at 31.2 s. | — |
+| 11.200 | B1.1 | **Music switches to 180 BPM.** Kaede's first-encounter intro plays for 4 bars (5.33 s). | None |
+| 13.867 | B3.1 | In-game nameplate slam at 0:20.267, with the intro music hit. | None |
+| 16.533 | B5.1 | Control returns and Phase 1 music starts at 0:22.933; lock on and stay 4–10 m from Kaede without attacking. | Middle mouse, WASD |
+| 17.400 | B5.3 +12f | Kaede shows the red dash-charge warning. | — |
+| 18.200 | B6.2 | Dodge sideways. Kaede's posture stays 0. | A or D + Shift |
+| 18.533–20.200 | B6.3–B7.4 | Move within 3.0 m while Kaede recovers. | WASD |
+| 20.500 | B7.4 +18f | Kaede shows the red low-sweep warning. | — |
+| 21.200 | B8.3 | Jump over the sweep. Kaede's posture stays 0. | Space |
+| 21.867 | B9.1 | Land and face Kaede within 3.5 m. Do not attack. | WASD |
+| 23.333 | B10.1 +8f | Kaede raises her blade, white telegraph. | — |
+| 23.933 | B10.3 +4f | Perfect parry 1 → posture 30. | Q |
+| 24.533 | B11.1 | Perfect parry 2 → posture 60. Wait for the delayed cut. | Q |
+| 25.533 | B11.4 | Perfect parry 3 on the delayed cut → posture 90; Kaede staggers for 1.5 s. | Q |
+| 25.533–28.533 | — | Stay within 2.2 m. Do not attack. The stagger ends at 27.133 (B12.4 +16f), including 0.10 s hit-stop. Kaede waits 0.8 s and starts the next blade combo at 27.933 (B13.3 +4f). | WASD if needed |
+| 28.533 | B14.1 | **Perfect parry 4 → posture 100, break.** | Q |
+| 29.133 | B14.2 +16f | Press Deathblow with a fresh press, within 2.2 m and within the 2.5 s break. | E |
+| 29.253 | about B14.3 +3f | The 0.12 s approach dash ends 1.0 m from Kaede. | None |
+| 29.533 | B14.4 | `OnDeathblowImpact` removes the first health segment and plays the deathblow sting. | None |
+| 30.153 | about B15.1 +17f | Deathblow animation ends after 0.90 s plus 0.12 s hit-stop; both fighters unlock. | None |
+| 30.533 | B15.3 | Stop the selected segment just after the deathblow animation ends. | None |
 
-The boss is controlled by normal AI, so her combo spacing may not match these beat positions exactly. Treat the timings as targets. The most important alignment points are the **start downbeat, the boss-gate music switch, and the end of the take**. In the edited sections, choose clips to place individual hits on beats.
+These are recorded-time targets. The corrected GDD v0.5 and Boss #1 spec give the four-parry sequence as 4.30 s of gameplay time in Phase 1: parries at 0.00, 0.50 and 1.40 s (hit 3 is a delayed cut), then a 1.5 s stagger, 0.80 s neutral and 0.60 s startup before the fourth parry. The spec's times exclude hit-stop: Boss #1 spec line 65 says hit-stop "uses unscaled real time, excluding pause, and pauses gameplay time," and line 182 says to add 0.30 s for the three earlier perfect parries. Recorded offsets are therefore 0.00, 0.60, 1.60 and **4.60 s**. Shoot for the first parry on its target; the following parries follow the game's own rhythm, so some fall between beats.
 
-**Measure posture first.** GDD v0.3 says a perfect parry gives the attacker 1.5× the attack's posture damage, but the Duelist table only lists posture damage dealt to the player. On the greybox, log how much posture each parry and attack adds to Kaede (maximum 100). If the listed actions do not break her posture before the deathblow, adjust the number of light attacks during practice or shift the route timings. Do not secretly reduce her values for filming. Avoid pressing Parry twice within 0.30 s, which shortens the next parry window.
+**Verify posture first.** GDD v0.5 §4.6 and Boss #1 spec §4.1 now define the values. On the greybox, log Kaede's posture and confirm 0 after both avoided red attacks, then 30, 60, 90 and a break at 100. Retake if any katana hit lands on Kaede before the deathblow, if a parry is only normal, or if the fourth attack is not another blade combo. Each light hit would add 8–12 posture, a dash strike 10 and a heavy 30. Avoid pressing Parry twice within 0.30 s, which shortens the next parry window.
 
 **Practice order**
 1. Run the traversal and gate crossing alone until three consecutive runs reach the gate in the target window.
-2. Practice the Duelist alone until three consecutive runs produce the first deathblow within about 20 seconds.
+2. Practice the Duelist alone until three consecutive runs produce four perfect parries and the first deathblow at the planned times, about 19.3 seconds after entering the arena.
 3. Join the two halves. If the gate crossing is early, run rather than dash on the last stretch; if late, add a dash.
 4. Do five full recorded rehearsals, then capture the final takes.
 
@@ -147,9 +154,11 @@ The boss is controlled by normal AI, so her combo spacing may not match these be
 
 ## Optional Sector 3 shot
 
-Use a 2.667-second edited shot at **0:37.600–0:40.267**: the giant Conductor throws her punch in the game's 0.20× slow motion, the hero parries, and the shockwave knocks her fist aside. Use the end of the 1.2 s wind-up and cut to the parry at 0:38.933. Decide by **Jan 18** whether this shot is available, because it is not required to make the trailer.
+Use a 3.933-second edited shot at **0:36.933–0:40.867**: the giant Conductor throws her punch in the game's 0.20× slow motion, the hero parries at **0:38.200 (C1.1)**, and the shockwave knocks her fist aside. Decide by **Jan 18** whether this shot is available, because it is not required to make the trailer. In both versions, hold the transition band until **0:38.200**, 2.67 s after the deathblow began at 0:35.533, then start Phase 2 music.
 
-**Fallback:** the same time shows Kaede on foot in phase 2, using the shared Sector 1 arena: parries against her thrust flurry and a stagger after the final perfect parry. Exact cues are in the cue sheet. No other timing changes.
+**Fallback:** the same 3.933-second slot is an **edited montage** that jumps ahead to two excerpts of a separate Phase 2 recording, made after the transition and Phase 2 armor ended. From **0:36.933–0:38.867 (B15.3–C1.3)**, a wide shot behind the hero shows the first blade combo: perfect parries at **0:36.933 (B15.3)**, **0:37.483 (B15.4 +13f)** and **0:38.433 (C1.1 +14f)**. Hit 3 is the delayed cut; parrying it causes only a 1.5 s stagger, and posture stops at 90.
+
+At **0:38.867 (C1.3)**, make a visible hard cut to a closer, cropped view (about 1.5×) and bring in **FIGHT YOUR WAY DOWN.** The cut skips 1.600 s of the source recording. Phase 2 music enters earlier, at **0:38.200 (C1.1)**, and stays unmuffled in this version. Kaede recovers and starts another blade combo; **perfect parry 4 breaks her posture at 0:39.533 (C2.1)**. The printer shot follows at **0:40.867 (C3.1)**. In the uncut Phase 2 source, the parries occur at 0.00, 0.45, 1.30 and 3.90 s of gameplay time, or 0.00, 0.55, 1.50 and 4.20 s with hit-stop. Exact cues are in the cue sheet.
 
 ## Public content
 

@@ -2100,3 +2100,14 @@ Prompt:
 >
 > Keep the exact same helmet shape, proportions, seams and trim across all four portraits. The helmet is one rigid piece. Each portrait is head and shoulders, cropped at the upper chest. No human facial features: no eyes, nose, mouth, skin or hair. Flat 2D cel-shaded anime illustration with clean dark linework and simple two-tone shading, like the third reference. Uniform plain light grey background #e1e5e8. Four equally sized portraits, well separated, with clear empty space above and beside them. Fully covered in opaque armor, livestream-safe. No text, labels, borders, icons, weapons or watermark.
 
+
+## Sector 2/3 colour-rule fixes v2 (2027-01-01)
+
+Scripted recolours of existing AI concept images. No new AI image generation was used for this revision. The source images were previously generated with the cloud image tool; see the Sectors 2–3 concepts and skybox set log above. Originals are unchanged.
+
+What changed:
+- Sector 3: `concept-art/world/2027-01-01/sector3/04_hazard_energy_rings_v2.jpg` shifts the red rings, connecting cables and glow to cyan. Source: `concept-art/world/2027-01-01/sector3/04_hazard_energy_rings.jpg`.
+- Sector 2: `concept-art/world/2027-01-01/sector2/03_boss_arena_brawler_v2.jpg` desaturates the orange arena boundary and its glow to pale steel grey. Source: `concept-art/world/2027-01-01/sector2/03_boss_arena_brawler.jpg`. Background furnaces were preserved.
+- Contact sheet: `concept-art/world/2027-01-01/contact_sheet_colour_fixes_v2.png`, made with Python/Pillow and DejaVu fonts. Labels are only on the contact sheet.
+
+Tools: Python, Pillow and NumPy. Both v2 images are 1280 × 720 JPEG. `concept-art/world/2027-01-01/MODELER_NOTES_sectors2-3_skyboxes.md` now points to the v2 images. No licensed third-party assets were added.

@@ -40,6 +40,7 @@ Date: 2027-01-01. Follows the format of `key-locations/MODELER_NOTES.md`. Paths 
 | Telegraph red / white | `#E0402F` / `#FFFFFF` | red: `palette_card_v2.png`; white: **(proposed)** |
 | Sector 3 midnight blue wall / floor | `#1B2A4A` / `#1C273A` | **(proposed)**, same as key-locations 01 |
 | Sector 2 charcoal / floor | `#30343B` / `#45403C` | `#30343B`: Spec §10; reuse and floor colour **(proposed)** |
+| Vela environment accent, blue-leaning indigo | `#2F55D4` | **(proposed)**. Applies only to Vela-specific environmental accents in Sector 3, such as the runtime tint of the CR8 Titan Core accent. GDD §6.1 still defines Vela as deep violet and lime; character files are unchanged |
 | Sector 2 muted furnace amber | `#D98A2B` | **(proposed)**, yellow-leaning amber |
 
 Use one shared URP toon material family and the existing trim sheet. Make sector variants by swapping a palette texture or material, not by duplicating meshes **(proposed)**.
@@ -93,7 +94,7 @@ The GDD does not define environmental hazards for either sector. Steam vents, mo
 
 ## Sector 3 — Crown Spire (MVP, first priority)
 
-References: `sector3/01_establishing_crown_spire.jpg`, `sector3/02_traversal_vertical_climb.jpg`, `sector3/03_boss_arena_titan_core.jpg`, `sector3/04_hazard_energy_rings.jpg`.
+References: `sector3/01_establishing_crown_spire.jpg`, `sector3/02_traversal_vertical_climb.jpg`, `sector3/03_boss_arena_titan_core.jpg`, `sector3/04_hazard_energy_rings_v2.jpg` (supersedes the original `04`; keep the original for history).
 
 GDD: a vertical climb, 2.5 min traversal, 3 squads including a Captain (GDD §9.2, §11). The MVP adds one extra squad built from existing Strikers and Gunners (§11). In the MVP, Sector 3 follows Sector 1 directly. GDD §6 describes the campaign as a descent, while this particular sector is a vertical climb; both can coexist if the climb is local to the spire.
 
@@ -137,7 +138,7 @@ Not needed: C5–C12 underground and traffic pieces, and C15 hover pod. Skip C22
 | CR5 | Energy-ring control console | 2 × 2 m footprint, 1 m tall | steel `#7C8086`, black hex; purple `#8E5BD8` when usable | Box collider. Optional interactable that disables one CR4 or opens an optional cache route | 500–1,000; 512² or shared trim |
 | CR6 | Titan arena floor | **48 m diameter** (radius 24 m), 0.5 m thick; concentric rings every 2 m | floor `#3A3E47` (same neutral floor as the final arena), faint gold and midnight-blue inlays | One flat collider, or several simple colliders. No pits, cover or hazards inside | 2,000–3,000 across segments; shared trim |
 | CR7 | Titan arena perimeter segment | 12 curved segments of 30°, each 4 m tall; some carry taller decorative spires 8 m tall | steel, midnight blue `#1B2A4A`, gold; dim cyan `#3CDFE7` boundary strip | 4 m perimeter collision, invisible collision continuing to 8 m. Decorative spires are outside the playable rim and have no camera collision | 500–1,200 per segment; shared trim |
-| CR8 | Titan Core housing and core | Housing 8 m wide × 4 m deep × 16 m tall; core 4 m wide × 8 m tall, floating 4 m above its base | steel and gold frame; core pale gold-white `#F3E6D8` with cyan `#3CDFE7` accents. Neutral enough for Astra, Iris or Vela | Placed behind the back rim, outside the playable circle. Housing has a simple box collider; core has none. Separate the core so it can dim and disappear when the boss absorbs it | under 6,000 total; shared trim |
+| CR8 | Titan Core housing and core | Housing 8 m wide × 4 m deep × 16 m tall; core 4 m wide × 8 m tall, floating 4 m above its base | steel and gold frame; core pale gold-white `#F3E6D8` with cyan `#3CDFE7` accents. Neutral enough for Astra, Iris or Vela; when Vela is assigned, use indigo `#2F55D4` for her accent **(proposed)** | Placed behind the back rim, outside the playable circle. Housing has a simple box collider; core has none. Separate the core so it can dim and disappear when the boss absorbs it | under 6,000 total; shared trim |
 | CR9 | Arena underside support | 16 × 16 m, tapering 12 m downward; repeat under the arena | midnight blue `#1B2A4A`, underside `#3A3532`, steel | No collision. Visible only from exterior camera shots and the final approach | 1,000–2,000; shared trim |
 | CR10 | Finish / exit arch | 6 × 6 m opening | C23 geometry with a different surround; cyan `#3CDFE7` when open | Place at the front or reuse the entry as the exit. Opens after defeat and leads to the post-boss printer | reuse C23; if new, under 1,500 |
 
@@ -162,11 +163,11 @@ The GDD gives the boss heights only: human scale in phase 1, **about 8 m in phas
 - No ceiling. Leave the sky above the arena open to at least 30 m for the 15 m boss and camera **(proposed)**.
 - Camera: normal orbit is 4.5 m behind the player (GDD §5). Add camera volumes that pull back to 6 m in phase 2 and 8 m in phase 3 and tilt upward **(proposed)**. Keep the low side angle of the giant-punch camera clear of the perimeter spires.
 - Lighting: bake an even, cool fill over the floor, with pale gold key light from above. Bake faint light from the Titan Core, but keep it subtle so it still looks acceptable after the core is absorbed. Let the boss and the punch camera use the arena's single realtime shadow-casting light, if enabled **(proposed)**.
-- Reuse one neutral core design and tint a small accent with the assigned girl's colour at runtime **(proposed)**. The core's appearance is still an open question for Elf (GDD §15).
+- Reuse one neutral core design and tint a small accent with the assigned girl's colour at runtime **(proposed)**. For Vela, use `#2F55D4` for this environmental accent. The core's appearance is still an open question for Elf (GDD §15).
 
 ### Energy rings (proposed)
 
-1. **Idle:** dark emitter. Allow a thin dark rim so the player can see where the hazard is.
+1. **Idle:** dark emitter with a dim cyan `#3CDFE7` ring, matching the cyan rings and connecting cables in `sector3/04_hazard_energy_rings_v2.jpg` **(proposed)**. Keep it dimmer than the red warning.
 2. **Warning, 1.2 s:** red `#E0402F` circular outline at radius 4 m on the floor, filling outward from the centre. Show triangular warning marks. The player cannot parry it; they must leave the circle.
 3. **Active, 0.8 s:** a red horizontal energy ring rises from floor level to 2 m inside the same radius, then disappears.
 4. **Safe, 2.0 s:** return to idle.
@@ -184,13 +185,13 @@ The GDD gives the boss heights only: human scale in phase 1, **about 8 m in phas
 - Collision: box colliders for decks and ramps; convex colliders for CR3. Wall-runs use pairs of B2 panels with the Spec §4.3 MVP fallback of intermediate platforms, because wall-running is Target tier (GDD §12). Build the MVP climb from jumps, air dashes and lifts.
 - Squad decks: 3 in the Target build, plus 1 in the MVP. Use B5 cover, C16 pads and C17 barriers. Put no energy rings on squad decks **(proposed)**.
 - Include a fall volume 8 m below each tier's lowest deck **(proposed)**, with excluded zones around the lifts.
-- Differences from art: `02` shows a narrow zigzag path drawn almost vertically up the spire; build walkable 4 m lanes, platforms and lifts instead. `03` has a very bright white floor with many decorative rings; darken it to `#3A3E47` so white parry flashes remain visible, and use faint rings every 2 m. Its tall perimeter spires stay outside the playable area. `04` shows continuously red rings and red connecting cables; make red appear only during the warning and active states, and remove the red cables or replace them with dark metal.
+- Differences from art: `02` shows a narrow zigzag path drawn almost vertically up the spire; build walkable 4 m lanes, platforms and lifts instead. `03` has a very bright white floor with many decorative rings; darken it to `#3A3E47` so white parry flashes remain visible, and use faint rings every 2 m. Its tall perimeter spires stay outside the playable area. **Resolved in the art (2027-01-01):** `sector3/04_hazard_energy_rings_v2.jpg` changes the continuously red rings, connecting cables and their glow to cyan. In game, use red only during the warning and active states.
 
 ---
 
 ## Sector 2 — Foundry Stacks (disabled in MVP; Target build)
 
-References: `sector2/01_establishing_foundry_stacks.jpg`, `sector2/02_traversal_grind_rails.jpg`, `sector2/03_boss_arena_brawler.jpg`, `sector2/04_evolved_tunnel_hop_steam_vents.jpg`.
+References: `sector2/01_establishing_foundry_stacks.jpg`, `sector2/02_traversal_grind_rails.jpg`, `sector2/03_boss_arena_brawler_v2.jpg` (supersedes the original `03`; keep the original for history), `sector2/04_evolved_tunnel_hop_steam_vents.jpg`.
 
 **Do not build Sector 2 for the MVP.** GDD §7.2 and §12 disable it there; the MVP goes from Sector 1 to Sector 3. Put any Sector 2 content under a separate scene or `Target_Only` group and exclude it from the MVP release **(proposed packaging)**.
 
@@ -227,7 +228,7 @@ FD2 can reuse CR4's hazard controller and VFX atlas **(proposed)**. Not needed: 
 | FD3 | Molten pit surface and rim | 4 × 8 m surface tile plus 4 m rim; surface **4 m below** the walkable floor, as with Spec §4.5 coolant | amber `#D98A2B` with darker crust `#3A3532`; rim black hex with a raised lip | No walkable collision on the molten surface. Trigger at the surface uses fall recovery. Rim is part of the deck | 50–100 per surface; 512² scrolling texture shared by all pits |
 | FD4 | Grind rail, descending | 8 m long, drops 2 m; rail top starts 1 m above the deck like B3 | charcoal, cyan `#62F9FA` rail strip | Spline or rail trigger. Use only on Target paths. End on a deck at least 4 × 8 m | 100–300; shared trim |
 | FD5 | Rail transfer landing | 8 × 8 m, 0.5 m thick | charcoal floor `#45403C`, cyan landing marks | Box collider; safe platform between rails | 200–500; shared trim |
-| FD6 | Brawler arena | **28 m diameter** (radius 14 m), flat floor, 0.5 m thick | floor neutral `#3A3E47`; perimeter charcoal with gold `#C9A45C` | One flat floor collider. 4 m perimeter collision | 1,500–3,000; shared trim |
+| FD6 | Brawler arena | **28 m diameter** (radius 14 m), flat floor, 0.5 m thick | floor neutral `#3A3E47`; perimeter charcoal with a pale steel boundary `#C8CBD0` | One flat floor collider. 4 m perimeter collision | 1,500–3,000; shared trim |
 | FD7 | Brawler arena furnace wall segment | 10 curved segments, 12 m tall | charcoal, black hex, gold; muted amber furnace interior | Segmented box or convex colliders behind the arena perimeter. No damage from background furnaces | 500–1,000 per segment; shared trim |
 
 ### Brawler arena (proposed size)
@@ -256,7 +257,7 @@ Neither the GDD nor the specs give a Sector 2 arena size. **Proposed: 28 m diame
 - Lighting: bake a warm key and neutral fill so charcoal floors remain readable. Bake a soft amber bounce from molten pits onto nearby undersides. Limit molten brightness near the floor edges so landing edges stay visible. No realtime lights for individual vents **(proposed)**.
 - Collision: same deck, pipe and perimeter conventions as Sector 1. Rails use triggers or rail splines; their visible supports do not need detailed collision. FD1 stacks outside the route need no detailed collision.
 - Particles: pool steam emitters; cap at 4 active gameplay vents in view and about 30 particles per vent **(proposed)**.
-- Differences from art: `04` shows orange fire-like plumes from the vents; make the vents emit grey-beige steam and add cyan landing edges. Its irregular slabs should become straight 4 m and 2 m modules. `03` has a glowing orange arena boundary that could be mistaken for a shockwave; change that boundary to a physical gold and charcoal curb. The art's bright orange floor seams should be toned down so they do not compete with telegraphs.
+- Differences from art: `04` shows orange fire-like plumes from the vents; make the vents emit grey-beige steam and add cyan landing edges. Its irregular slabs should become straight 4 m and 2 m modules. **Resolved in the art (2027-01-01):** in the original `03`, the glowing orange arena boundary could be mistaken for a shockwave; `sector2/03_boss_arena_brawler_v2.jpg` makes it pale steel grey. Model it as a physical pale steel and charcoal curb. The furnaces remain orange. A few small orange decorative floor seams remain outside the boundary and should still be toned down in the model.
 
 ---
 
@@ -345,6 +346,6 @@ Linear fog is recommended because its start and end are easy to control. Match t
 3. How does the player perform the final deathblow on the 15 m Titan? The arena assumes the boss lowers herself to the floor.
 4. Titan Core appearance is still open for Elf (GDD §15). CR8 is a neutral placeholder design.
 5. Confirm that environmental hazards are wanted at all, and set their damage and timings. Only the concept art introduces them.
-6. Vela's palette includes deep violet (GDD §6.1), which may be confused with interaction purple. Rhea's furnace orange and the foundry's amber should stay distinct from red telegraphs.
+6. **Resolved for the environment (2027-01-01):** Vela-specific environmental accents now use blue-leaning indigo `#2F55D4` **(proposed)**, 38° of hue from interaction purple `#8E5BD8`. GDD §6.1 still defines Vela as deep violet and lime and was not changed; the coordinator should pass the new hex to the character team if they want to match it. Rhea's furnace orange and the foundry's amber should stay distinct from red telegraphs.
 7. Confirm lift mechanics for Sector 3 and whether the MVP Crown Spire climb needs any extra time beyond the added MVP squad.
 8. GDD §6.2 calls the sector sequence a descent, while Sector 3 is a vertical climb. Confirm the intended connection from Sector 1 or Sector 2 into the base of the spire.

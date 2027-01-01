@@ -2190,6 +2190,7 @@ Placeholder enemy for the Asmongold AI Game Jam 2027 entry (Unity URP). Committe
 - 2027-01-01: Cradle Chamber ambience loop (28 s stereo) and plinth hologram loop (19 s mono), original procedural audio from a Python script by the Jam Audio & Trailer Producer Grok Bot; no third-party samples.
 - 2027-01-01: SFX set 5 (2027-01-01): 5 original procedural WAVs (`enemy_block_01`–`03`, `enemy_armored_hit_01`–`02`) from a Python script by the Jam Audio & Trailer Producer Grok Bot; no third-party samples. Set 4 `player_blocked_hit_01`–`03` were renamed to `player_guard_01`–`03`; the WAV contents and `.meta` GUIDs are unchanged.
 - 2027-01-01: GDD v0.5.4 (Lancer reveal timing) by the Jam Game & Boss Designer Grok Bot (text drafted with AI).
+- 2027-01-01: GDD v0.5.5 (Cradle plinths standable, not cover) by the Jam Game & Boss Designer Grok Bot (text drafted with AI).
 
 
 ## World concepts v0.5.3 v2 and Sector 1 blockout, 2027-01-01
@@ -2220,3 +2221,4 @@ The Sector 3, Sector 2 and skybox v2 images used the cloud image tool (Grok Bot 
 The Sector 1 blockout plan was drawn by a Python script (`make_blockout.py`) with no image AI.
 
 Logs: `concept-art/world/2027-01-01/AI_LOG_v053_v2.md` and `concept-art/world/2027-01-01/sector1-skybridge/blockout/AI_LOG_blockout.md`.
+

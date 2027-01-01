@@ -1,9 +1,13 @@
-# [TITLE] — Game Design Document v0.5.4 (revised draft)
+# [TITLE] — Game Design Document v0.5.5 (revised draft)
 
 > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
+
+## Changelog v0.5.5 (Jan 1, 2027)
+
+- **Cradle plinths are not cover:** §8.4 no longer calls them cover. They're standable 4 m octagons, 1 m tall, with collision at visible height, and engine missiles and sweeps still hit a player on or behind them.
 
 ## Changelog v0.5.4 (Jan 1, 2027)
 
@@ -826,7 +830,7 @@ General boss rules:
 |---|---|
 | Floor | Circular, **40 m diameter** (radius 20 m), flat. Walls rise at the rim. No pits or hazards |
 | Axis | Cradle at **0°** (back); entry at **180°** (front) |
-| Operator plinths | **5** plinths at a radius of **14 m** from center, evenly spaced **72°** apart: plinth 1 at **180°** (front, between the entry and center), then plinth 2 at **108°**, plinth 3 at **36°**, plinth 4 at **324°** and plinth 5 at **252°**. The 36° and 324° plinths flank the cradle. Each base is an octagon **4 m across and 1 m tall**, with solid collision, usable as cover from missiles. Above it is a non-colliding hologram cylinder **2 m in diameter and 2 m tall**, containing a life-size operator hologram |
+| Operator plinths | **5** plinths at a radius of **14 m** from center, evenly spaced **72°** apart: plinth 1 at **180°** (front, between the entry and center), then plinth 2 at **108°**, plinth 3 at **36°**, plinth 4 at **324°** and plinth 5 at **252°**. The 36° and 324° plinths flank the cradle. Each base is an octagon **4 m across and 1 m tall**, with solid collision. They're standable props, **not cover**: a 1 m base blocks no missiles or sweeps. Above it is a non-colliding hologram cylinder **2 m in diameter and 2 m tall**, containing a life-size operator hologram |
 | Operators | Fill plinths 1 → 5 in roster order from `RunLineup.operatorIds`. **Target build:** 4 operators light plinths 1–4; plinth 5 stays dark. **MVP:** all 5 are lit. These are the five operator marker positions in §7.4 |
 | Cradle | **8 m wide × 6 m deep** on a **1 m dais**, recessed into a back-wall alcove so its front face sits at the rim (**20 m** from center) and takes no floor space. Arch **10 m tall**. Stays closed during the fight and opens on the final deathblow |
 | Engine start | Docked in front of the cradle at a radius of **12 m** on the **0°** axis; steps to center when the fight starts |
@@ -847,7 +851,7 @@ Plinth centers (origin at arena center; +Z toward the cradle, +X to the right wh
 
 Other anchors: engine start (0, 12); cradle front face at Z = 20, recessed beyond it; doorway centered at (0, −20); vestibule from Z = −20 to −24. Clearances: rear plinth bases to the docked engine's ~8 m footprint ≈ 2.2 m; every plinth base to the rim wall ≥ 4 m; adjacent plinth centers are 16.5 m apart.
 
-**Plinth collision (v0.5.3):** the 1 m octagon base colliders match their visible height and are jumpable and standable with the 2.2 m jump, as intended cover and vantage points; the 2 m hologram cylinders remain non-colliding, and standing on a plinth gives no protection or advantage, because the engine's sweeps and missiles still hit a player there.
+**Plinth collision (v0.5.3):** the 1 m octagon base colliders match their visible height and are jumpable and standable with the 2.2 m jump, as intended footing and vantage points (**not cover**; v0.5.5); the 2 m hologram cylinders remain non-colliding, and standing on a plinth gives no protection or advantage, because the engine's sweeps and missiles still hit a player there.
 
 Top view (sketch, not to scale):
 

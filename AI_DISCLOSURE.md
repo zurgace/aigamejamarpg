@@ -3393,6 +3393,8 @@ Placeholder faceless protagonist for the Asmongold AI Game Jam 2027 entry (Unity
 
 - **v2 note:** v2 was generated procedurally on the shared Linux box only, from the v1 scripts. No generative 3D tools, no external assets, no work on Peter's PCs. The Unity drop-in keeps the existing `.meta` GUIDs and URP material remaps.
 
+- **Pad trim polish (2027-01-01):** An AI assistant (Grok Bot, Jam World & Level Artist) wrote the Blender script changes, verification and preview render for adding existing kit trim to the ramp pad and checkpoint pad. Blender 5.3.1 and Python 3 + Pillow ran on the agent Linux box only. No generative image or 3D tools and no external assets were used.
+
 # AI disclosure: Tripo paid-plan rights and Windows playtest pipeline (2027-01-01)
 
 - Tripo AI (paid plan) was used to generate the protagonist 3D model; under Tripo's terms, rights in paid content belong to the user.
@@ -3411,6 +3413,9 @@ Placeholder faceless protagonist for the Asmongold AI Game Jam 2027 entry (Unity
 - **External or licensed assets:** none.
 - **Prior assets reused:** none. Nothing from `zurgace/placeholder-mmo`. Sector 1 kit conventions were followed, but its geometry and textures were not copied.
 - **References consulted:** GDD v0.6.3, `docs/design/sector2-greybox-spec.md`, `docs/design/boss-sector2-iris.md`, Sector 1 kit README, and Sector 2 concept art for palette only.
+
+## Dash calculation fix (2027-01-01)
+- An AI assistant (Grok Bot, Jam World & Level Artist) corrected the numeric dash simulation in `source/gap_check.py`, `gap_check.json` and `NOTES.md` using Python 3 on the agent Linux box.
 
 # AI_DISCLOSURE entry — Hero props (Tripo), 2027-01-01
 

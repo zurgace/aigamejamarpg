@@ -428,9 +428,7 @@ def apply_v2_detail(bm, uv, name):
                 for hx in (-1.0, 0.0, 1.0):
                     hex_relief(bm, uv, hx, yy, 0.15 * yy - 0.50, r=0.38, depth=0.05)
     elif name == "s1_c4_ramp_pad_2x3":
-        if lod == 0:
-            for sgn in (-1, 1):
-                filigree_ribbon(bm, uv, *sorted((sgn * 0.80, sgn * 0.87)), -2.9, -0.1, -0.0, 0.0, band=3, axis='y')
+        pass  # trim added after chamfering by add_pad_polish()
     elif name == "s1_pocket_widen_4to12":
         if lod == 0:
             for hx, hy in ((-3.2, -4.0), (3.2, -4.0), (0.0, -4.0)):
@@ -494,7 +492,7 @@ def apply_v2_detail(bm, uv, name):
             for hx in (-1.0, 1.0):
                 hex_relief(bm, uv, hx, 0.6, -0.55, r=0.36, depth=0.05)
     elif name == "s1_c21_checkpoint_pad_2x2":
-        pass  # interactable: keep purple readable, no extra trim
+        pass  # trim added after chamfering by add_pad_polish(); keep purple readable
     elif name == "s1_k1_printer_room_14x16":
         if lod != 0:
             for sgn in (-1, 1):
@@ -562,6 +560,77 @@ def apply_v2_detail(bm, uv, name):
                 ya, ybb = sorted((fy * 1.15, fy * 1.17))
                 filigree_ribbon(bm, uv, -4.8, 4.8, ya, ybb, 7.35, 7.65, band=3, axis='x')
 
+# Polish pass for the two pieces that originally had no v2 trim.
+# These inlays are added after chamfering so the original geometry and bounds stay unchanged.
+def add_pad_polish(bm, uv, name):
+    lod = DETAIL["lod"]
+
+    def inlay(points, normal, band=None, axis='y', cell="steel_dk"):
+        vs = [bm.verts.new(p) for p in points]
+        f = bm.faces.new(vs)
+        f.material_index = 0
+        f.normal_update()
+        if f.normal.dot(Vector(normal)) < 0:
+            f.normal_flip()
+        f.normal_update()
+        if band is None:
+            map_faces_to_cell([f], uv, cell)
+        else:
+            map_filigree([f], uv, band, axis)
+        return f
+
+    up = (0, 0, 1)
+    if name == "s1_c4_ramp_pad_2x3":
+        def ramp_z(y, lift):
+            t = -y / 3.0
+            return (0.07 + 0.94 * t + lift) if lod == 0 else (0.06 + 0.94 * t + lift)
+
+        strips = ((0.58, 0.72),) if lod == 0 else ((0.79, 0.91),)
+        for sgn in (-1, 1):
+            xa, xb = sorted((sgn * strips[0][0], sgn * strips[0][1]))
+            ya, yb = -2.88, -0.12
+            inlay([(x, y, ramp_z(y, 0.012)) for x, y in
+                   ((xa, ya), (xb, ya), (xb, yb), (xa, yb))], up,
+                  band=0 if lod == 0 else 3, axis='y')
+        if lod == 0:
+            for yc in (-2.78, -0.24):
+                ya, yb = yc - 0.055, yc + 0.055
+                inlay([(x, y, ramp_z(y, 0.012)) for x, y in
+                       ((-0.54, ya), (0.54, ya), (0.54, yb), (-0.54, yb))], up,
+                      band=1, axis='x')
+        if lod == 0:
+            # Outer margins beside the cyan strips: dark cross-panel breaks.
+            for sgn in (-1, 1):
+                xa, xb = sorted((sgn * 0.945, sgn * 0.995))
+                for yc in (-2.4, -1.5, -0.6):
+                    ya, yb = yc - 0.30, yc + 0.30
+                    inlay([(x, y, 0.06 + 0.94 * (-y / 3.0) + 0.006) for x, y in
+                           ((xa, ya), (xb, ya), (xb, yb), (xa, yb))], up, cell="steel_dk")
+
+    elif name == "s1_c21_checkpoint_pad_2x2":
+        # Frame the existing purple ring without covering it.
+        inner, outer = 0.85, 0.98
+        inner_half = 0.74
+        for sgn in (-1, 1):
+            a, b = sorted((sgn * inner, sgn * outer))
+            inlay([(x, y, 0.068) for x, y in
+                   ((a, -inner_half), (b, -inner_half), (b, inner_half), (a, inner_half))],
+                  up, band=1 if lod == 0 else 3, axis='y')
+            inlay([(x, y, 0.068) for x, y in
+                   ((-inner_half, a), (inner_half, a), (inner_half, b), (-inner_half, b))],
+                  up, band=1 if lod == 0 else 3, axis='x')
+        if lod == 0:
+            # Fine gold lines between the outer purple ring and the central beacon.
+            for sgn in (-1, 1):
+                a, b = sorted((sgn * 0.50, sgn * 0.55))
+                inlay([(x, y, 0.103) for x, y in
+                       ((a, -0.44), (b, -0.44), (b, 0.44), (a, 0.44))],
+                      up, band=3, axis='y')
+                inlay([(x, y, 0.103) for x, y in
+                       ((-0.44, a), (0.44, a), (0.44, b), (-0.44, b))],
+                      up, band=3, axis='x')
+
+
 # ---------------- Asset Registration Helper ----------------
 ASSET_INFO = []
 
@@ -598,6 +667,9 @@ def make_asset(name, slot_xy, build_lod0, build_lod1=None, build_col=None,
                     segments=1, profile=0.5, affect='EDGES', clamp_overlap=True
                 )
                 bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+        if not is_col and name in ("s1_c4_ramp_pad_2x3", "s1_c21_checkpoint_pad_2x2"):
+            DETAIL["lod"] = 0 if obj_name.endswith("_LOD0") else 1
+            add_pad_polish(bm, uv, name)
         # Trick #14 & #8 (Darken the Corners / subtle grounding): bake subtle vertical/crevice AO into vertex Color
         if not is_col and not name.startswith("s1_bg_"):
             col_layer = bm.loops.layers.color.new("Color")

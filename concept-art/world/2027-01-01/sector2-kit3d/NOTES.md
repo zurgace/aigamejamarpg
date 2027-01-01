@@ -42,4 +42,4 @@ The spec has no kit piece-ID list. Names use the spec's element names (G1, G2, G
 10. **Steam.** Vent warning/active visuals and steam cards are runtime VFX. Backdrop smoke cards are placeholders.
 11. **Banners.** Per-girl accent material is a separate material slot on `s2_boss_banner_frame`; the accent colours per girl are not specified.
 12. **Target-only S3.** `s2_squad_deck_22x22` exists for Target. The Target extended breather uses the lane pieces.
-13. **Jump numbers.** `gap_check.json` also stores a 6000 Hz numeric dash case (11.98 / 15.36 m) that wrongly adds the dash duration to airtime. Use the analytic values, which match the spec: 10.54 m and 13.92 m.
+13. **Jump numbers.** Fixed the 6000 Hz numeric dash cases in `source/gap_check.py` and `gap_check.json`. The previous simulation wrongly added the dash duration to airtime (11.98 / 15.36 m). Vertical motion now continues during the horizontal dash, giving **10.54 m** for jump + air dash and **13.92 m** for jump + double jump + air dash. These agree with the analytic values that match the spec: **10.54 m** and **13.92 m**. The measured 12.00 m G1 gap and all verified gap results are unchanged.

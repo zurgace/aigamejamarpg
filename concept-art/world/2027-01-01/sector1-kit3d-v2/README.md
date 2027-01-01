@@ -10,7 +10,7 @@ Stylized cel-shaded anime modular environment kit for **Sector 1: Skybridge Caus
 - `source/make_textures.py` & `source/textures/` — 4 shared 1024×768 PBR atlas PNGs (`albedo`, `metallic`, `roughness`, `emission`; **~31 KB total**). v1 cells are unchanged in content and remapped: old top row → V 2/3–1, old bottom row → V 1/3–2/3. New bottom row (V 0–1/3) holds four tileable **gold filigree** trim bands: diamond chain, stepped meander, rivet/boss line, fine seam.
 - `fbx/` & `glb/` — 26 per-piece exports via the export script (Unity Y-up axes, unit scale, verified by clean Blender FBX re-import).
 - `manifest.json` — Export manifest with pivots, bounds, and part counts.
-- `tri_counts.csv` & `tri_counts.md` — Full triangle budget & FBX verification report (**26/26 PASS**, total LOD0: **12,584 tris**, v1 was 8,348; LOD1 **2,280**, v1 was 1,800). Deltas per piece are in `tri_counts.md`.
+- `tri_counts.csv` & `tri_counts.md` — Full triangle budget & FBX verification report (**26/26 PASS**, total LOD0: **12,620 tris**, v1 was 8,348; LOD1 **2,292**, v1 was 1,800). Deltas per piece are in `tri_counts.md`.
 - `previews/` — Headless Eevee renders with a toon ramp:
   - `01_kit_lineup_sheet_v2.png` — Labelled 26-piece lineup sheet.
   - `02_closeup_printer_hub_v1.png` / `_v2.png` — Printer hub close-up, before and after.
@@ -20,6 +20,7 @@ Stylized cel-shaded anime modular environment kit for **Sector 1: Skybridge Caus
   - `06_vignette_player_to_gate_v1.png` / `_v2.png` — Player-height view from the K2 corridor toward the boss gate.
   - `07_before_after_v1_vs_v2.png` — Scene-level before/after sheet.
   - `08_before_after_pieces_v1_vs_v2.png` — Piece-level before/after sheet (lanes, printer, gate, pillar, tower, fragments, ring).
+  - `09_pad_trim_before_after.png` — Ramp pad and checkpoint pad before and after the trim polish pass (Cycles).
   - Rendering: headless Eevee with a toon ramp (Shader to RGB → constant colour ramp), same cameras and lighting for v1 and v2. Toon shading and outlines are preview-only; the kit materials stay the PBR atlas. No inverted-hull outline was added, and fog is specified for Unity (below) but not rendered in these previews.
 - `REFERENCE_TRICKS.md` — Card-by-card mapping of the X realism thread referencing the coordinator reference mapping.
 - `CONFLICTS.md` — Part C conflicts check against GDD v0.6.0 and Jan 1 steering decisions.
@@ -37,7 +38,7 @@ Stylized cel-shaded anime modular environment kit for **Sector 1: Skybridge Caus
 | `s1_a4_lane_broken_end_4x8` | A4 | 4 × 8 × 0.5 | Top-centre (Y=0) | 528 | 120 | 12 | Fractured far-end gap launcher |
 | `s1_a5_lane_collapse_side_4x8` | A5 | 4 × 8 × 0.5 | Top-centre (Y=0) | 584 | 108 | 36 | Collapsed side-edge lane |
 | `s1_c3_ramp_gentle_4x8` | C3 | 4 × 8 (1.2 m drop, 8.53°) | High-end centre | 424 | 144 | 12 | Gentle ramp (5× = R1 40 m × −6 m) |
-| `s1_c4_ramp_pad_2x3` | C4 | 2 × 3 (1.0 m rise, 18.4°) | Low-end centre | 112 | 12 | 12 | Short step/pad ramp |
+| `s1_c4_ramp_pad_2x3` | C4 | 2 × 3 (1.0 m rise, 18.4°) | Low-end centre | 132 | 16 | 12 | Short step/pad ramp |
 | `s1_pocket_widen_4to12` | POCKET | 4→12 × 8 × 0.5 | Narrow entry centre | 172 | 48 | 12 | FF13 hallway-to-mob-pocket flare |
 | `s1_railing_4m` | RAIL | 0.24 × 4 × 1.0 | Base-centre | 224 | 60 | 12 | Standalone modular guard rail |
 | `s1_pillar_support_2x10` | PILLAR | 2 × 2 × 10 | Base-centre | 424 | 48 | 12 | Under-deck megastructure column |
@@ -49,7 +50,7 @@ Stylized cel-shaded anime modular environment kit for **Sector 1: Skybridge Caus
 | `s1_optional_ledge_4x4` | OPT1 | 4 × 4 × 0.8 | Top-centre (Y=0) | 332 | 60 | 12 | Sector 1 preview ledge (+5.0 m): double jump after boss slot 1, acrobatics after boss slot 2 |
 | `s1_k1_printer_room_14x16` | K1 | 14 × 16 interior (8 m tall) | Floor-centre | 1,220 | 156 | 120 | Calm pre-boss Printer Hub room |
 | `s1_c20_printer_4x4` | C20 | 4 × 4 × 6.0 | Base-centre | 1932 | 204 | 12 | Hero 3D Printer (cyan core, purple console) |
-| `s1_c21_checkpoint_pad_2x2` | C21 | 2 × 2 × 0.12 | Base-centre | 160 | 36 | 12 | Purple interactable checkpoint pad |
+| `s1_c21_checkpoint_pad_2x2` | C21 | 2 × 2 × 0.12 | Base-centre | 176 | 44 | 12 | Purple interactable checkpoint pad |
 | `s1_c24_k2_corridor_6x10` | C24 | 6 × 10 clear (6.5 m tall) | Floor-centre | 400 | 108 | 48 | K2 approach corridor into boss gate |
 | `s1_c23_boss_gate_6x6` | C23 | 10.4 × 2.5 × 8.75 (6×6 clear) | Floor-centre | 900 | 120 | 36 | Character-neutral Boss Gate (purple seal) |
 | `s1_bg_floating_fragments` | BG1 | ~125 × 44 × 77 | Cluster centre | 320 | 0 | 0 | Far skyline cards + fragments at 3 depth layers (no COL) |
@@ -76,6 +77,6 @@ Stylized cel-shaded anime modular environment kit for **Sector 1: Skybridge Caus
 - **Gold filigree:** trim-sheet bands from the new atlas row on lane edges, rail caps, pillar bands, gate and printer frames, plus thin bevelled inset strips where they read at gameplay distance.
 - **Silhouettes:** chamfers and flush panel insets on lanes, rails and pillars; hex heat-tile relief on undersides (dark steel so it reads against the underside); greeble plates on the printer and vents on the gate crown.
 - **Backdrop:** fuller skyline silhouette cards, floating fragments at 3 depth layers, launch tower with paired catcher arms, gantries and a tapered crown, orbital ring with inner rail and station nodes. All unlit silhouette colour, no collision.
-- **Unchanged from v1:** `s1_c4_ramp_pad_2x3` and `s1_c21_checkpoint_pad_2x2` (no detail added).
+- **Pad trim polish:** `s1_c4_ramp_pad_2x3` and `s1_c21_checkpoint_pad_2x2`, which had no detail in the initial v2 pass, now use the existing gold filigree bands and dark panel insets. Names, pivots, bounds and colliders are unchanged. The checkpoint keeps its purple interactable surfaces. FBX and GLB re-import checks passed for both pieces.
 - **Colour rules kept:** no red `#E0402F`; purple `#8E5BD8` only on the printer console, checkpoint pad and gate seal; cyan lanes; swappable girl-accent banner material.
 

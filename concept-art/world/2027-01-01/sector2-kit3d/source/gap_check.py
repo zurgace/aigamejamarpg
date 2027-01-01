@@ -41,18 +41,16 @@ def numeric(use_dj, use_dash, dt=1/6000):
         if use_dash and not dash_used and ((dj_done and vy <= 0) or (not use_dj and apex1)):
             dash_used = True; dash_left = 0.18; saved_vy = vy
         # integrate
+        # The extra dash distance is horizontal; vertical motion continues normally.
+        x += V * dt
         if dash_left > 0:
-            x += (V + DASH/0.18) * dt
+            x += (DASH/0.18) * min(dt, dash_left)
             dash_left -= dt
-            if dash_left <= 1e-12:
-                vy = saved_vy
+        y += vy * dt
+        if vy > 0:
+            vy -= g * dt
         else:
-            x += V * dt
-            y += vy * dt
-            if vy > 0:
-                vy -= g * dt
-            else:
-                vy -= G_DN * dt
+            vy -= G_DN * dt
         t += dt
         if y <= 0 and t > 0.05:
             return x, t

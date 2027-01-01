@@ -1574,7 +1574,7 @@
           "source": "s1_c21_checkpoint_pad_2x2_LOD0",
           "collision": null,
           "lod": 0,
-          "triangles": 160,
+          "triangles": 176,
           "bounds_blender": {
             "min": [
               -1.02,
@@ -1612,7 +1612,7 @@
           "source": "s1_c21_checkpoint_pad_2x2_LOD1",
           "collision": null,
           "lod": 1,
-          "triangles": 36,
+          "triangles": 44,
           "bounds_blender": {
             "min": [
               -1.0,
@@ -2209,7 +2209,7 @@
           "source": "s1_c4_ramp_pad_2x3_LOD0",
           "collision": null,
           "lod": 0,
-          "triangles": 112,
+          "triangles": 132,
           "bounds_blender": {
             "min": [
               -1.0,
@@ -2247,7 +2247,7 @@
           "source": "s1_c4_ramp_pad_2x3_LOD1",
           "collision": null,
           "lod": 1,
-          "triangles": 12,
+          "triangles": 16,
           "bounds_blender": {
             "min": [
               -1.0,

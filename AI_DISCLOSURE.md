@@ -916,3 +916,270 @@ Cover composition study for a landscape capsule. [hero sentence] He is shown fro
 
 ## Checks
 - Every image was viewed. The kept environment images have no people. The covers show only the hero. There are no vehicles, brands, logos, text or QR codes.
+
+# 2027-01-01: Placeholder character turnaround sheets
+
+Placeholder turnarounds for the hero, the glaive warrior, and the stand-in robot. Nothing was committed to GitHub. No files from zurgace/placeholder-mmo were used.
+
+## Tools
+
+- Grok Bot built-in image generation, GenerateImage. Used for all turnaround generation after the compute-rule change. This tool does not expose a seed. 16:9 outputs are 1280x720 JPEG; 3:4 outputs are 864x1152 JPEG.
+- FLUX 3 Klein, stable-diffusion.cpp sd-cli, commit bb5af6a (2026-12-15). One hero pass ran and finished. Settings: flux3-image-klein-Q8_0.gguf, Qwen3VL-4B-Instruct-Q8_0.gguf, flux2-vae.safetensors, reference edit, 16 steps, CFG 1, euler, 1664x1024, seed 5101. Started 08:21:26 ET, ended 08:24:21 ET, exit 0.
+- The queued local glaive pass (seed 5201) was cancelled before it started. No further local jobs were started.
+- Assembly on the box used Pillow only: crop, scale, masked paste, and canvas widening. Those steps are not generation passes.
+
+## Reference images
+
+- Hero: `concept-art/placeholders/2027-01-01/picks/hero_pick_seed1102.png`
+- Glaive warrior: `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png`
+- Stand-in robot: `concept-art/placeholders/2027-01-01/robot-standin/robot_pick_seed3101.png`
+
+## Passes
+
+A pass is one generation attempt, whether it produced a full sheet or a single view.
+
+| Character | Passes | Cap | Result |
+|---|---|---|---|
+| Hero | 6 (1 local Klein + 5 cloud) | 7 | One cloud pass unused. Final is a composite using cloud pass 5 side. |
+| Glaive warrior | 7 (cloud). Local pass cancelled before start, not counted. | 7 | Cap reached. Final is a composite using cloud pass 7 side. |
+| Stand-in robot | 7 (cloud) | 7 | Cap reached. Final is a composite using the cloud pass 7 three-quarter. |
+
+## Final sheets
+
+- `concept-art/placeholders/2027-01-01/turnarounds/hero_turnaround.png`: cloud pass 1, with the side view replaced by the cloud pass 5 side view, scaled and pasted so the side sword follows the diagonal sheath angle of the other views.
+- `concept-art/placeholders/2027-01-01/turnarounds/glaive_turnaround.png`: cloud pass 1, with the side view replaced by the cloud pass 7 side view (A-pose near arm, flat low boot). Back-view heel blocks were lowered with a Pillow column shift. The back view was shifted down 3 px and the three-quarter view up 5 px so the soles share one baseline.
+- `concept-art/placeholders/2027-01-01/turnarounds/robot_turnaround.png`: cloud pass 1, with the side view replaced by a head swap (rounded head from cloud pass 4 on the A-pose body from cloud pass 3) and the three-quarter view replaced by the right-hand figure from cloud pass 7, which is more turned than cloud pass 5. The canvas was widened so neighbouring views do not overlap.
+
+## What is still off
+
+- Hero: the side-view sword from cloud pass 5 is diagonal and close to the sheath angle in the front, back and three-quarter views. It is still a little less steeply diagonal than the back-view sheath. The side sole sits a few pixels above the front sole. One pass remains unused because the sword angle was close enough not to risk a worse redraw. Local Klein pass 1 was not used.
+- Glaive warrior: the side view is now in A-pose, with the near arm angled down and forward and no hanging far arm. The side boot is the flat low boot matching the front view. One glaive, no floating blades, empty hands. The back boots were lowered and are closer to flat, but still show small side tabs and a slightly blocky heel from behind. The three-quarter boots still have visible block heels and do not match the flat front boot. A Pillow heel fill was tried and rejected because it left a detached block. Soles are aligned to about y=678.
+- Robot: the side view still has the near arm reaching forward and down, which is not the requested A-pose profile. Cloud pass 6 hung the arm almost straight down, and cloud pass 7's left figure is not a true profile and has both arms mostly down, so neither replaced the side. Side fingers are separated but five are hard to count. The back soles already match the front soles (about y=661); the side soles sit about 8 px lower. The three-quarter view from pass 7 is more turned than the previous nearly frontal view, but it is still short of a clear 45-degree turn.
+
+## Cloud prompt files
+
+- prompts/hero_cloud_p1.txt, reference hero pick seed 1102, 16:9, output attempts/hero_cloud_pass1.jpg
+- prompts/hero_cloud_p2.txt, references hero pick seed 1102 and cloud pass 1, 16:9, output attempts/hero_cloud_pass2.jpg, rejected
+- prompts/hero_cloud_p3_side.txt, references hero pick seed 1102 and cloud pass 1, 3:4, output attempts/hero_cloud_pass3_side.jpg, used in the final hero sheet
+- prompts/glaive_cloud_p1.txt, reference glaive pick seed 2201, 16:9, output attempts/glaive_cloud_pass1.jpg, used as the final glaive sheet
+- prompts/robot_cloud_p1.txt, reference robot pick seed 3101, 16:9, output attempts/robot_cloud_pass1.jpg, base of the final robot sheet
+- prompts/robot_cloud_p2.txt, references robot pick seed 3101 and cloud pass 1, 16:9, output attempts/robot_cloud_pass2.jpg, rejected
+- prompts/robot_cloud_p3_side.txt, references robot pick seed 3101 and cloud pass 1, 3:4, output attempts/robot_cloud_pass3_side.jpg
+- prompts/robot_cloud_p4_side.txt, references robot pick seed 3101 and cloud pass 1, 3:4, output attempts/robot_cloud_pass4_side.jpg
+- prompts/robot_cloud_p5_threequarter.txt, references robot pick seed 3101, attempts/robot_side_headswap.png and attempts/robot_cloud_composite.png, 3:4, output attempts/robot_cloud_pass5_threequarter.jpg
+
+## Prompt text
+
+### prompts/glaive_cloud_p1.txt
+
+Character turnaround model sheet of the same adult woman shown in the reference image, drawn in the same clean cel-shaded anime style. One wide image with four full-body orthographic views side by side, evenly spaced, left to right: front view, left-facing side view in true profile, back view, three-quarter front view. Same A-pose in every view: standing upright, arms straight and angled about 35 degrees down from horizontal, away from the body, hands open and empty, feet shoulder-width apart. Same scale in all views; the top of the head, eyes, chin, waist, knees and soles of the feet line up at the same heights across all four views.
+She is a clearly adult woman in her late twenties with a clear hourglass figure, narrow waist and full hips, mature face, long black hair in a high ponytail with a small gold hair ornament and long strands framing her face.
+Outfit identical in every view: ornate futuristic armour inspired by ancient Chinese armour, deep crimson with gold trim; fitted crimson bodysuit with long sleeves fully covering torso, arms and legs; high crimson collar with gold lines; layered crimson shoulder armour plates with gold edges on both shoulders; fitted crimson breastplate and corset with gold scrollwork; gold ornamental belt plate at the waist; layered crimson plated skirt panels with gold trim over the hips at front and sides and a long crimson back panel with gold trim; crimson forearm guards with gold edges; tall crimson armoured boots with gold-trimmed knee guards and gold toe caps.
+Weapon: she carries exactly one glaive, a long pole with a curved silver blade, strapped diagonally across her back. Her hands are empty and hold nothing. There are no loose or floating blades anywhere in the image. In the back view the whole glaive is visible strapped diagonally across her back; in the side view the glaive is visible on her back; in the front view only the blade tip and shaft ends may peek past her silhouette.
+Clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, no gradients. Plain light grey background. No text, no labels, no extra objects.
+
+### prompts/glaive_framework_queued_not_run.txt
+
+Using the reference character, draw a character turnaround model sheet of this same adult woman on one wide image. Show four full-body orthographic views side by side, evenly spaced, from left to right: front view, left-facing side view in true profile, back view, and three-quarter front view. Every view has the same A-pose: standing upright, arms held straight and angled about 35 degrees down from horizontal, away from the body, hands open and empty, feet shoulder-width apart. All four views have the same scale, and the top of the head, the eyes, the chin, the waist, the knees and the soles of the feet line up at the same heights across all views.
+
+Keep her design exactly as in the reference. She is a clearly adult woman in her late twenties with a clear hourglass figure, a narrow waist and full hips, and a mature face. Her long black hair is tied in a high ponytail with a small gold hair ornament, with long strands framing her face.
+
+Outfit, the same in every view:
+- Ornate futuristic armour inspired by ancient Chinese armour, deep crimson with gold trim.
+- A fitted crimson bodysuit with long sleeves that fully covers her torso, arms and legs.
+- A high crimson collar with gold lines.
+- Layered crimson shoulder armour plates with gold edges on both shoulders.
+- A fitted crimson breastplate and corset section with gold scrollwork trim.
+- A gold ornamental belt plate at the waist.
+- Layered crimson plated skirt panels with gold trim hanging over the hips at the front and sides, and a long crimson back panel with gold trim.
+- Crimson forearm guards with gold edges on both forearms.
+- Tall crimson armoured boots with gold-trimmed knee guards and gold toe caps.
+
+Weapon: she carries exactly one glaive, a long pole with a curved silver blade, strapped diagonally across her back. Her hands are empty and hold nothing. Remove the two stray blades that float beside her in the reference, so there are no loose or floating weapons anywhere. In the front view the glaive blade and the end of the shaft may show past her shoulders and hips. In the back view the whole glaive is visible strapped diagonally across her back. In the side view the glaive is visible on her back.
+
+Clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, no gradients, no painterly texture. Plain light grey background. No text, no labels, no extra objects.
+
+### prompts/hero_cloud_p1.txt
+
+Character turnaround model sheet of the same adult man shown in the reference image, drawn in the same clean cel-shaded anime style. One wide image with four full-body orthographic views side by side, evenly spaced, left to right: front view, left-facing side view in true profile, back view, three-quarter front view. Same A-pose in every view: standing upright, arms straight and angled about 35 degrees down from horizontal, away from the body, hands open and empty, feet shoulder-width apart. Same scale in all views; the top of the head, eyes, chin, waist, knees and soles of the feet line up at the same heights across all four views.
+He is a clearly adult man in his late twenties, jacked V-shaped build with broad shoulders, wide chest and narrow waist, mature face with a firm jaw, short dark brown hair swept back.
+Outfit identical in every view: sleek dark charcoal sci-fi combat suit with a high stiff collar covering the neck; dark grey chest plate with a small amber vertical stripe near the collar and a darker abdominal plate below; dark grey shoulder armour plates on both shoulders; dark segmented forearm guards on both forearms with bare fingers; black utility belt with pouches on both hips; dark grey fitted trousers with a black strap around each thigh; dark knee guards on both knees; tall dark armoured boots with shin guards.
+One katana-style blade in a dark sheath strapped diagonally across his back, the wrapped hilt rising above his shoulder on the viewer's right in the front view; in the back view the sheath and hilt are fully visible across his back; in the side view the hilt shows behind his shoulder.
+Clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, no gradients. Plain light grey background. No text, no labels, no extra objects.
+
+### prompts/hero_cloud_p2.txt
+
+The first reference image is the approved front design of an adult man. The second reference image is a turnaround sheet of him with four views: front, left-facing side profile, back, three-quarter. Redraw that turnaround sheet, keeping the front, back and three-quarter views as they are, and fix the left-facing side profile view so it matches the others:
+- In the side profile view, his arm is held straight and angled about 35 degrees down from horizontal, away from the body, exactly like the A-pose in the front, back and three-quarter views, instead of hanging straight down.
+- In the side profile view, the sheathed katana-style blade on his back is diagonal, slanting from the hilt above his shoulder down toward his opposite hip, the same diagonal as in the back view, instead of vertical.
+- Keep the side view's head, outfit and heights the same as the other views.
+Four full-body views side by side, same scale, head top, eyes, chin, waist, knees and feet aligned across views. Same outfit: dark charcoal sci-fi combat suit, high collar, dark grey chest plate with small amber stripe, shoulder plates, segmented forearm guards, black utility belt with pouches, dark grey trousers with thigh straps, knee guards, tall armoured boots. Hands empty. Clearly adult man. Clean thin dark outlines, crisp two-tone cel shading, plain light grey background, no text, no labels.
+
+### prompts/hero_cloud_p3_side.txt
+
+Single full-body character view for a model sheet: the same adult man as in the reference images, seen from his left side in a true side profile, facing left. He stands in an A-pose: his arm is straight and angled about 35 degrees down from horizontal, held out in front of his body toward the left, away from the torso, hand open and empty. Do not let the arm hang straight down.
+He is a clearly adult man in his late twenties, athletic V-shaped build, mature face, short dark brown hair swept back. Outfit: dark charcoal sci-fi combat suit with a high stiff collar; dark grey chest plate; dark grey shoulder armour; dark segmented forearm guard with bare fingers; black utility belt with a pouch; dark grey trousers with a black thigh strap; dark knee guard; tall dark armoured boot with shin guard.
+One katana-style blade in a dark sheath carried on his back, diagonal: the wrapped hilt rises above and behind his shoulder, and the sheath slants down and back toward his hip. The sword is on his back, not in his hand.
+Clean thin dark outlines, crisp two-tone cel shading, plain light grey background, full body from head to feet, character centred, no text.
+
+### prompts/hero_framework_pass1.txt
+
+Using the reference character, draw a character turnaround model sheet of this same adult man on one wide image. Show four full-body orthographic views side by side, evenly spaced, from left to right: front view, left-facing side view in true profile, back view, and three-quarter front view. Every view has the same A-pose: standing upright, arms held straight and angled about 35 degrees down from horizontal, away from the body, hands open and empty, feet shoulder-width apart. All four views have the same scale, and the top of the head, the eyes, the chin, the waist, the knees and the soles of the feet line up at the same heights across all views.
+
+Keep his design exactly as in the reference. He is a clearly adult man in his late twenties with a jacked V-shaped build, broad shoulders, a wide chest and a narrow waist, and a mature face with a firm jaw. His short dark brown hair is swept back.
+
+Outfit, the same in every view:
+- A sleek dark charcoal sci-fi combat suit with a high stiff collar that covers the neck.
+- A dark grey chest plate with a small amber vertical stripe near the collar, and a darker abdominal plate below it.
+- Dark grey shoulder armour plates on both shoulders.
+- Dark segmented forearm guards on both forearms, with the fingers bare.
+- A black utility belt with pouches on both hips.
+- Dark grey fitted trousers with a black thigh strap around each thigh and panel lines on the thighs.
+- Dark knee guards on both knees.
+- Tall dark armoured boots with shin guards, reaching just below the knees.
+- One katana-style blade in a dark sheath strapped diagonally across his back, with the wrapped hilt rising above his shoulder on the viewer's right in the front view. In the back view the sheath and hilt are fully visible across his back. In the side view the hilt shows behind his shoulder.
+
+Clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, no gradients, no painterly texture. Plain light grey background. No text, no labels, no extra objects.
+
+### prompts/robot_cloud_p1.txt
+
+Character turnaround model sheet of the same humanoid robot shown in the reference image, drawn in the same clean cel-shaded anime style. One wide image with four full-body orthographic views side by side, evenly spaced, left to right: front view, left-facing side view in true profile, back view, three-quarter front view. Same A-pose in every view: standing upright, arms straight and angled about 35 degrees down from horizontal, away from the body, hands open and empty with fingers spread apart, feet shoulder-width apart. Same scale in all views; the top of the head, the visor, the chin, the waist, the knees and the soles of the feet line up at the same heights across all four views.
+A sleek minimalist humanoid robot with adult human proportions, about seven heads tall, neutral athletic build. Glossy white shell panels and matte black shell panels over dark grey mechanical joints. Smooth faceless rounded helmet head with swept side fins, black visor with a single soft glowing cyan horizontal line. White chest plate divided into a few simple sections, black shoulder caps, dark grey mechanical midsection and hips with a light grey hip plate. White arm and leg shells with dark grey elbow and knee joints. Articulated hands with five clearly separated fingers, each finger distinct, open and empty. Flat armoured feet. No weapons, no logos, no text, no symbols.
+Clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, no gradients. Plain light grey background. No text, no labels, no extra objects.
+
+### prompts/robot_cloud_p2.txt
+
+The first reference image is the approved front design of a humanoid robot. The second reference image is a turnaround sheet of it with four views: front, left-facing side profile, back, three-quarter. Redraw that turnaround sheet, keeping the front, back and three-quarter views as they are, and fix the left-facing side profile view:
+- In the side profile view the head is a smooth rounded helmet, the same rounded shape as in the other views, with the black visor and cyan line wrapping around the front of the face. It must not be pointed, beak-shaped or wedge-shaped.
+- In every view, each hand is an open robotic hand with five clearly separated fingers: four fingers and a thumb, with visible gaps between the fingers.
+Four full-body views side by side, same A-pose with arms angled about 35 degrees down from horizontal, same scale, head top, visor, chin, waist, knees and feet aligned across views. Glossy white shell panels, matte black panels, dark grey mechanical joints, no weapons, no logos, no text. Clean thin dark outlines, crisp two-tone cel shading, plain light grey background, no labels.
+
+### prompts/robot_cloud_p3_side.txt
+
+Single full-body character view for a model sheet: the same humanoid robot as in the reference images, seen from its left side in a true side profile, facing left. Standing in an A-pose, arm straight and angled about 35 degrees down from horizontal, away from the body, hand open.
+The head is a smooth rounded helmet seen from the side: a rounded dome at the back and top, and the front of the face is a gently curved black visor with a cyan line, rounded, not pointed, not beak-shaped, not wedge-shaped. Match the rounded head shape of the front view in the references.
+Body: glossy white shell panels, matte black panels, dark grey mechanical joints, white chest shell, dark grey midsection, white limbs with dark grey elbow and knee joints, flat armoured feet. The hand is open with separated fingers.
+Clean thin dark outlines, crisp two-tone cel shading, plain light grey background, full body from head to feet, character centred, no text, no logos.
+
+### prompts/robot_cloud_p4_side.txt
+
+Single full-body character view for a model sheet: the same humanoid robot as in the first reference image, seen from its left side in a true side profile, facing left. Standing in an A-pose, arm straight and angled about 35 degrees down from horizontal, away from the body, hand open with separated fingers.
+Head shape: copy the head from the first reference image exactly, turned to side view. It is a smooth, round, egg-shaped helmet, like a rounded ball, with a gently curved front. The black visor is a curved band across the front of the round head, with a cyan line. The back of the head is round. There is no point, no beak, no wedge, no crest and no fin sticking out at the back or front.
+Body: glossy white shell panels, matte black panels, dark grey mechanical joints, white chest shell, dark grey midsection, white limbs with dark grey elbow and knee joints, flat armoured feet.
+Clean thin dark outlines, crisp two-tone cel shading, plain light grey background, full body from head to feet, character centred, no text, no logos.
+
+### prompts/robot_cloud_p5_threequarter.txt
+
+Single full-body character view for a model sheet: the same humanoid robot as in the reference images, seen from the front at a three-quarter angle, turned slightly toward the viewer's left. Standing in an A-pose, arms straight and angled about 35 degrees down from horizontal, away from the body, hands open and empty.
+Head: a smooth round dome helmet, like a rounded ball, matching the rounded side-profile head in the second reference image. The black visor wraps the front of the round head with a thin cyan line. The back and top of the helmet are smoothly rounded. No pointed crest, no fin, no wedge and no beak at the back of the head.
+Hands: both hands clearly show five separated fingers each, four fingers and a thumb, with visible gaps between the fingers.
+Body: glossy white shell panels, matte black panels, dark grey mechanical joints, white chest shell, dark grey midsection, white limbs with dark grey elbow and knee joints, flat armoured feet.
+Clean thin dark outlines, crisp two-tone cel shading, plain light grey background, full body from head to feet, character centred, no text, no logos.
+
+## Continuation after the 8:29 AM ET review
+
+Cloud GenerateImage only. No local jobs.
+
+New cloud passes:
+- Glaive cloud passes 2, 3, 4, 5, 6 and 7. Pass 4 generated a side and a back together and counts as one pass. Pass 7 side is the side used in the final.
+- Hero cloud passes 4 and 5, both side views. Pass 5 side is used in the final. Pass count is 6 of 7.
+- Robot cloud pass 6 (side) and cloud pass 7 (side and three-quarter together, one pass). Pass 7 three-quarter is used. Pass count is 7 of 7.
+
+Pillow edits after those passes are not counted as passes.
+
+### New prompt files
+
+- prompts/glaive_cloud_p2_side.txt, output attempts/glaive_cloud_pass2_side.jpg
+- prompts/glaive_cloud_p3_side.txt, output attempts/glaive_cloud_pass3_side.jpg
+- prompts/glaive_cloud_p4_side_back.txt, output attempts/glaive_cloud_pass4_side_back.jpg
+- prompts/glaive_cloud_p5_side.txt, output attempts/glaive_cloud_pass5_side.jpg
+- prompts/glaive_cloud_p6_side.txt, output attempts/glaive_cloud_pass6_side.jpg
+- prompts/glaive_cloud_p7_side.txt, output attempts/glaive_cloud_pass7_side.jpg, used in `concept-art/placeholders/2027-01-01/turnarounds/glaive_turnaround.png`
+- prompts/hero_cloud_p4_side.txt, output attempts/hero_cloud_pass4_side.jpg
+- prompts/hero_cloud_p5_side.txt, output attempts/hero_cloud_pass5_side.jpg, used in `concept-art/placeholders/2027-01-01/turnarounds/hero_turnaround.png`
+- prompts/robot_cloud_p6_side.txt, output attempts/robot_cloud_pass6_side.jpg
+- prompts/robot_cloud_p7_side_tq.txt, output attempts/robot_cloud_pass7_side_tq.jpg, three-quarter used in `concept-art/placeholders/2027-01-01/turnarounds/robot_turnaround.png`
+
+References stayed the picked fronts listed above, plus earlier sheet crops used as edit references where a prompt says so.
+
+### prompts/glaive_cloud_p2_side.txt
+
+Single full-body character view for a model sheet: the same adult woman as in the reference images, seen from her left side in a true side profile, facing left. She stands in an A-pose: the near arm is straight and angled down and away from the body, about 40 degrees down from horizontal, held out in front of her toward the left, clearly separated from her torso and hip, hand open and empty. Her arm must not hang straight down.
+She is a clearly adult woman in her late twenties with an hourglass figure, mature face, long black hair in a high ponytail with a small gold hair ornament.
+Outfit: ornate futuristic armour inspired by ancient Chinese armour, deep crimson with gold trim; fitted crimson long-sleeved bodysuit; high crimson collar; layered crimson shoulder plates with gold edges; crimson breastplate and corset with gold trim; gold belt plate; layered crimson plated skirt panels with gold trim over the hips and a long crimson back panel; crimson forearm guards with gold edges.
+Boots: tall crimson armoured boots with gold-trimmed knee guards, matching the front view in the second reference image: a flat sole and a low, almost flat heel, not a high heel or block heel.
+Weapon: exactly one glaive, a long pole with a curved silver blade, strapped diagonally across her back, visible behind her. No loose or floating blades. Hands empty.
+Clean thin dark outlines, crisp two-tone cel shading, plain light grey background, full body from head to feet, character centred, no text.
+
+### prompts/glaive_cloud_p3_side.txt
+
+Single full-body character view for a model sheet: the same adult woman as in the first reference image, seen from her left side in a true side profile, facing left.
+A-pose: both arms are in the A-pose. The near arm is straight and angled down and forward, about 40 degrees down from horizontal, held out in front of her toward the left, separated from the torso, hand open and empty. The far arm is in the same A-pose, angled down and forward at the same angle, so in profile it is mostly hidden behind the near arm and the body. Neither arm hangs straight down beside the hip.
+She is a clearly adult woman in her late twenties, hourglass figure, mature face, long black hair in a high ponytail with a small gold hair ornament.
+Outfit: deep crimson futuristic armour with gold trim, fitted crimson long-sleeved bodysuit, high crimson collar, layered crimson shoulder plates with gold edges, crimson breastplate with gold trim, gold belt plate, layered crimson plated skirt panels with gold trim, long crimson back panel, crimson forearm guards.
+Boots: copy the boots from the front view of the second reference image. They are flat ankle-to-knee boots with a flat sole sitting level on the ground and only a very low, thin heel, almost no heel. Draw the boot in side profile with that same flat sole and low heel. Do not draw a block heel or a high heel.
+Weapon: exactly one glaive strapped diagonally across her back, visible behind her. No floating blades. Hands empty.
+Clean thin dark outlines, crisp two-tone cel shading, plain light grey background, full body from head to feet, character centred, no text.
+
+### prompts/glaive_cloud_p4_side_back.txt
+
+Two full-body views of the same adult woman as in the reference images, side by side on one wide image, same scale, soles on the same baseline, plain light grey background.
+Left figure: true left side profile, facing left. A-pose in profile: the near arm is straight and angled down and forward, about 40 degrees down from horizontal, held out in front of her body toward the left, with a clear gap between the arm and her torso, hand open and empty. The other arm is in the same A-pose and is hidden behind the near arm and the body, so only one arm is visible. No arm hangs straight down beside the hip, and no arm sticks out backward.
+Right figure: back view, seen from directly behind, A-pose, both arms straight and angled about 35 degrees down from horizontal, away from the body, hands empty. Exactly one glaive strapped diagonally across her back.
+Both figures: clearly adult woman, hourglass figure, long black high ponytail with gold ornament, deep crimson futuristic armour with gold trim, layered crimson shoulder plates, crimson skirt panels with gold trim, crimson forearm guards.
+Boots on both figures: the same boot as the front-view boot crop in the third reference image. Tall crimson boots with gold trim and a gold chevron near the ankle. The sole is flat and level on the ground from toe to heel. The heel is very low and flat, the same height as the sole, with no raised block heel and no high heel. In the back view the heel is flat and low, not a raised heel block.
+Clean thin dark outlines, crisp two-tone cel shading, no text, no labels.
+
+### prompts/glaive_cloud_p5_side.txt
+
+Edit the first reference image, which is a left-facing side profile of an adult woman in crimson and gold armour.
+Keep the same character, the same left profile, the same near arm, the same single glaive on her back, the same outfit, the same proportions and the same plain light grey background.
+Change only these two things:
+1. Remove the far arm that hangs straight down beside her hip and thigh. That hanging arm and its hand must disappear completely, replaced by the skirt, thigh and grey background that belong there. Only the near arm stays visible. The near arm stays in the A-pose, straight, angled down and forward about 35 to 45 degrees down from horizontal, held out in front of her body, hand open and empty.
+2. Replace both boots with the flat low boot from the second reference image, shown from the side. The boot is tall crimson with gold trim and a gold chevron. The sole is flat and level from the toe all the way to the back of the heel. There is no raised block heel and no high heel: the back of the sole sits at the same height as the front of the sole, like a flat shoe.
+Full body from head to toe, one figure only, clean cel shading, no text.
+
+### prompts/glaive_cloud_p6_side.txt
+
+Same adult woman, same left-facing side profile, same crimson and gold armour, same single glaive strapped on her back, same plain light grey background as the first reference image.
+She is in an A-pose. Her near arm reaches forward and down in front of her torso, angled about 40 degrees below horizontal, hand open and empty. This near arm is already correct in the reference; keep it.
+There must be exactly one arm and exactly one hand in the picture. Do not draw the other arm. Do not draw a second hand resting on the skirt or thigh. The area over the skirt at her hip and thigh is only the patterned crimson skirt, with no hand and no forearm on it.
+Boots: flat ankle boots with a level sole and almost no heel, matching the second reference. The sole under the heel is the same height as the sole under the toe. No block heel.
+Full body, head to toe, one character, clean cel shading, no text.
+
+### prompts/glaive_cloud_p7_side.txt
+
+The first reference is a left-facing side profile of an adult woman in crimson and gold armour. Keep her exactly: same face, ponytail, one glaive on her back, same near arm in A-pose angled down and forward, empty hand, same flat low boots with a level sole and almost no heel, same plain light grey background.
+She has only one visible arm. Do not add a second arm or a second hand.
+The skirt over her hip and thigh was patched and looks duplicated and messy. Redraw that hip skirt so it is one clean skirt panel matching the original skirt design in the second reference: layered crimson plates with gold trim, continuous and natural, with no extra arm, no hand, and no duplicated panel seam.
+Full body, one figure, clean cel shading, no text.
+
+### prompts/hero_cloud_p4_side.txt
+
+Single full-body character view for a model sheet: the same adult man as in the reference images, seen from his left side in a true side profile, facing left. He stands in an A-pose: the near arm is straight and angled about 35 degrees down from horizontal, held out in front of his body toward the left, away from the torso, hand open and empty.
+He is a clearly adult man in his late twenties, athletic V-shaped build, mature face, short dark brown hair swept back. Outfit: dark charcoal sci-fi combat suit with a high stiff collar; dark grey chest plate with a small amber stripe; dark grey shoulder armour; dark segmented forearm guard with bare fingers; black utility belt with pouches; dark grey trousers with a black thigh strap; dark knee guard; tall dark armoured boot with shin guard.
+Sword: one katana-style blade in a dark sheath strapped on his back. The sheath lies at a strong diagonal, the same angle as in the back view of the second reference image: the wrapped hilt is high behind his shoulder and the sheath slants down and backward at about 30 degrees from vertical, so the lower end of the sheath sticks out behind his hip and thigh. It is not upright or vertical.
+Clean thin dark outlines, crisp two-tone cel shading, plain light grey background, full body from head to feet, character centred, no text.
+
+### prompts/hero_cloud_p5_side.txt
+
+Single full-body character view for a model sheet: the same adult man as in the reference images, seen from his left side in a true side profile, facing left. A-pose: the near arm is straight and angled about 35 degrees down from horizontal, held out in front of his body toward the left, hand open and empty.
+Clearly adult man, late twenties, athletic build, short dark brown hair swept back. Dark charcoal sci-fi combat suit, high stiff collar, dark grey chest plate, shoulder armour, segmented forearm guard, black utility belt with pouches, dark grey trousers with thigh strap, knee guard, tall dark armoured boot.
+Sword angle: match the diagonal of the sheathed sword in the back view of the second reference image. On his back, the dark sheath is strongly slanted, about 35 degrees away from vertical. The wrapped hilt rises high behind and above his shoulder, and the sheath runs diagonally down and backward, crossing behind his back, with the lower tip of the sheath sticking out well behind his buttocks and upper thigh. The sheath is clearly tilted, not upright.
+Clean thin dark outlines, crisp two-tone cel shading, plain light grey background, full body from head to feet, character centred, no text.
+
+### prompts/robot_cloud_p6_side.txt
+
+Single full-body character view for a model sheet: the same humanoid robot as in the reference images, seen from its left side in a true side profile, facing left.
+Pose: A-pose in profile. The near arm hangs down beside the body and is angled only slightly outward and forward, about 35 degrees down from horizontal, so the hand ends a little in front of the thigh, near the hip-to-thigh area, not reaching forward. The arm is mostly downward, relaxed, matching the arm angle of the front view in the second reference image. Do not stretch the arm straight out in front.
+Hand: the open hand clearly shows five separated fingers, four fingers and a thumb, with visible gaps between them.
+Head: smooth round egg-shaped helmet, rounded back, black visor with a cyan line, no point or crest.
+Body: glossy white shell panels, matte black panels, dark grey mechanical joints, white chest shell, dark grey midsection, white limbs with dark grey elbow and knee joints, flat armoured feet.
+Clean thin dark outlines, crisp two-tone cel shading, plain light grey background, full body from head to feet, character centred, no text, no logos.
+
+### prompts/robot_cloud_p7_side_tq.txt
+
+Two full-body views of the same humanoid robot as in the reference images, side by side on one image, same scale, feet on the same baseline, plain light grey background.
+Left figure: true left side profile, facing left. A-pose seen from the side: the near arm is angled down and outward, about 40 degrees down from horizontal, held away from the torso so there is a visible gap between the arm and the body, hand ending around the upper thigh and in front of it. The arm is not hanging straight down and is not reaching straight forward. The open hand shows five clearly separated fingers, four fingers and a thumb, with gaps between them. Head is a smooth round helmet with a black visor and cyan line, rounded back, no crest.
+Right figure: three-quarter view turned about 45 degrees toward the viewer's left, a true three-quarter turn. One shoulder is closer and larger, the other shoulder is partly turned away, the chest is seen at an angle, and the head is turned 45 degrees so the visor is seen at an angle, not straight on. A-pose, arms angled about 35 degrees down from horizontal, away from the body. Both hands show five clearly separated fingers.
+Design: glossy white shell panels, matte black panels, dark grey mechanical joints, white chest shell, dark grey midsection, white limbs, flat armoured feet. Clean thin dark outlines, crisp two-tone cel shading, no text, no logos.

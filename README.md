@@ -23,6 +23,7 @@ The Unity project lives at the repository root. Open it with **Unity 6000.7.1f1*
 
 - [`concept-art/placeholders/2027-01-01/`](concept-art/placeholders/2027-01-01/) — placeholder style tests from 2027-01-01. Elf owns the final boss designs.
 - [`concept-art/placeholders/2027-01-01/robot-girls/`](concept-art/placeholders/2027-01-01/robot-girls/) — robot-girl placeholders (final designs by Elf).
+- [`concept-art/placeholders/2027-01-01/turnarounds/`](concept-art/placeholders/2027-01-01/turnarounds/) — placeholder hero, glaive and robot turnaround sheets.
 - [`concept-art/world/2027-01-01/`](concept-art/world/2027-01-01/) — placeholder world concepts.
 - [`concept-art/world/2027-01-01/sector1-skybridge/`](concept-art/world/2027-01-01/sector1-skybridge/) — Sector 1 modular kit concepts.
 - [`concept-art/world/2027-01-01/sector2/`](concept-art/world/2027-01-01/sector2/) — Sector 2 (Foundry Stacks) environment concepts.

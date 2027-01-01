@@ -128,7 +128,11 @@ A tap on Parry keeps the parry window open for its full duration. Guard starts o
 - A capsule test dummy
 - Camera, directional light, and a global URP volume
 
-`GreyboxArenaBootstrap` rebuilds any missing greybox piece at Play start and wires the tuning assets. On Play it also spawns **Lian**, the Sector 1 Duelist, as a capsule at `(0, 0.9, 6)` if she is not already in the scene. The scene file is still the source of truth for the greybox layout.
+`GreyboxArenaBootstrap` rebuilds any missing greybox piece at Play start and wires the tuning assets. On Play it also spawns **Lian**, the Sector 1 Duelist, as a capsule at `(0, 0.9, 6)` if she is not already in the scene. Lian loads `Assets/_Game/Resources/Boss/DuelistArchetype.asset`, `Sector1.asset` and `Lian.asset`, and falls back to `DuelistContentFactory` only if those assets are missing.
+
+The same bootstrap places three Sector 1 squad triggers on the greybox floor: S1 at x -12, S2 at x 0, and S3 at x 12, each toward -Z. Walk into a trigger to start that squad. Capsules stand in for R-1 Striker, R-2 Lancer and R-3 Gunner. Hitboxes, parry windows and squad attacks advance on a fixed 60 Hz combat clock.
+
+Runtime WAV files live in `Assets/_Game/Audio/`. Generator scripts and READMEs stay in the root `audio/` archive.
 
 ## Quality targets
 
@@ -155,7 +159,10 @@ Working as prototype code, pending the first Editor Play Mode check:
 - White vs red telegraphs on the dummy and on Lian
 - Player and dummy posture, player stagger, dummy break
 - Deathblow prompt; dummy and boss shutdown only by deathblow
-- Boss #1 Duelist prototype: shared moveset ScriptableObjects, Lian's palette and banter overrides, 2×300 HP segments, phase 2 only after a deathblow, posture matrix values, 3-perfect-parry stagger, forced break at 0 HP
+- Boss #1 Duelist prototype: authored `DuelistArchetype`, `Sector1` and `Lian` assets, Lian's palette and banter overrides, 2×300 HP segments, phase 2 only after a deathblow, posture matrix values, 3-perfect-parry stagger, forced break at 0 HP
+- Sector 1 squad prototype: S1 parry lesson, S2 red-attack lesson with a Gunner, S3 mixed test with a cloaking Lancer
+- Fixed 60 Hz combat clock for player, dummy, boss and squad hit timing
+- GDD v0.5 timing: deathblow impact at 0.40 s, lock until 0.90 s, approach dash 0.12 s to 1.0 m, player `ParryResolver`, Boss #1 intro 5.33 s / retry 2.67 s, phase transition ending 2.67 s after a non-final deathblow starts
 - Proposed Duelist AI weights, ranges, and cooldowns from the Boss #1 spec
 - Keyboard/mouse and gamepad bindings through the Input System
 - ScriptableObject tuning
@@ -168,18 +175,18 @@ Stubbed or not built yet:
 - Lock-on camera framing beyond a yaw snap
 - Hitstop, hit VFX, authored animation, audio
 - Duelist intro/deathblow Timelines, rewards, printer, story, save data, Kaede/Mireille presentation swap
-- Squad AI
+- Full Sector 1 greybox coordinates, NavMesh, barriers, scrap persistence and off-screen attack indicators
 - uGUI/TMP HUD (the prototype HUD is IMGUI)
 - Rebinding UI
 - Windows build and performance pass
-- Play Mode verification of the QA fixes and the Duelist fight
+- Play Mode verification of the QA fixes, the Duelist fight, squad waves and imported audio
 
 ## Compile check used here
 
 ```text
 Unity 6000.7.1f1 Roslyn
 references: editor UnityEngine modules + Input System 6.7.0 + Cinemachine 6.7.0
-result: Assets/_Game/Scripts compiled with no errors after the QA fixes and again after the Duelist prototype
+result: Assets/_Game/Scripts compiled with no errors after the squad prototype and the GDD v0.5 timing pass
 ```
 
 That check does not replace opening the project in the Editor.

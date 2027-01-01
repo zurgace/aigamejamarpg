@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23df042833a251c7cf64b49e84b824f7, type: 3}
+  m_Name: Lian
+  m_EditorClassIdentifier: 
+  id: G1
+  order: 1
+  displayName: Lian
+  style: 0
+  palettePrimary: {r: 0.72, g: 0.12, b: 0.16, a: 1}
+  paletteAccent: {r: 0.72, g: 0.52, b: 0.22, a: 1}
+  bossIntro: You came all this way for {chosen}. Show me your discipline.
+  phaseChange: Keep your guard up. I won't ask twice.
+  defeat: Go on. But ask her how she knew you'd win.
+  overridesGameplayTimings: 0

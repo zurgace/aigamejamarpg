@@ -94,31 +94,4 @@ namespace Game.Data
         public float lowHpThreshold = 0.30f;
         public bool aiWeightsAreProposed = true;
     }
-
-    [CreateAssetMenu(menuName = "Game/Sector Data", fileName = "Sector1")]
-    public class SectorData : ScriptableObject
-    {
-        public string id = "sector1";
-        public FightingStyle style = FightingStyle.Duelist;
-        public int healthSegments = 2;
-        public float hpPerSegment = 300f;
-        public float[] posturePerPhase = { 100f, 100f };
-        public int scrap = 80;
-        public string blueprint = "TwinThrusters";
-    }
-
-    [CreateAssetMenu(menuName = "Game/Girl Data", fileName = "Lian")]
-    public class GirlData : ScriptableObject
-    {
-        public string id = "G1";
-        public int order = 1;
-        public string displayName = "Lian";
-        public FightingStyle style = FightingStyle.Duelist;
-        public Color palettePrimary = new Color(0.72f, 0.12f, 0.16f);
-        public Color paletteAccent = new Color(0.72f, 0.52f, 0.22f);
-        public string bossIntro = "You came all this way for {chosen}. Show me your discipline.";
-        public string phaseChange = "Keep your guard up. I won't ask twice.";
-        public string defeat = "Go on. But ask her how she knew you'd win.";
-        public bool overridesGameplayTimings = false;
-    }
 }

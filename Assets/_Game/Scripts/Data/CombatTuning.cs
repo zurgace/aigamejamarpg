@@ -63,6 +63,10 @@ namespace Game.Data
         [Header("Deathblow")]
         public float deathblowRange = 2.2f;
         public float deathblowDuration = 0.9f;
+        public float deathblowImpactTime = 0.40f;
+        public float deathblowApproachTime = 0.12f;
+        public float deathblowStandDistance = 1.0f;
+        public float hitstopDeathblow = 0.12f;
 
         [Header("Dummy enemy")]
         public float dummyMaxHp = 40f;

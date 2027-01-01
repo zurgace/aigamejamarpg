@@ -122,7 +122,7 @@ namespace Game.Bosses
                 minPhase = 1,
                 hits = new[]
                 {
-                    RedHit("sweep", 42, 12, 45, 18f, 25f, BossHitShape.Circle, 4.0f, 4.0f, 0f, 0.6f)
+                    RedHit("sweep", 48, 12, 45, 18f, 25f, BossHitShape.Circle, 4.0f, 4.0f, 0f, 0.6f)
                 }
             };
         }

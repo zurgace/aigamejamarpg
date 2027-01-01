@@ -4,6 +4,7 @@
 > **Spec:** `docs/design/signature-moves-spec.md` (staged as `signature-moves-spec.md`).
 > **Base:** `claude-mode` at `96dd68d`, re-checked at `58a5f9b` and `f716ecc` (ability code unchanged). Paths are under `Assets/_Game/`.
 > **Written by:** Jam Game & Boss Designer (Grok Bot), Jan 1, 2027.
+> **Coordinator Unity build order (4:36 PM ET):** resources first, then the sector structure with Sector 4 deferred, then the signature moves. Start this brief after the sector-structure brief.
 
 ## Why
 

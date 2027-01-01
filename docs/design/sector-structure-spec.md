@@ -1,6 +1,7 @@
 # Sector structure spec: hallway → rest → hallway → jump quest → printer + boss
 
-> **Status:** the structure is **DECIDED by Peter, Jan 1, 2027, 4:19 PM ET**: every sector runs **hallway map → rest checkpoint → hallway map → jump-quest map → printer + boss**, "rinse and repeat, with liberties on size of hallway maps and jump quest maps". Robots fight only in the hallways. Every size, placement, minute and the Sector 2 wall-run resolution are **PROPOSED** for Peter's review.
+> **Status:** the structure is **DECIDED by Peter, Jan 1, 2027, 4:19 PM ET**: every sector runs **hallway map → rest checkpoint → hallway map → jump-quest map → printer + boss**, "rinse and repeat, with liberties on size of hallway maps and jump quest maps". Robots fight only in the hallways. Every size, placement and minute is **PROPOSED** for Peter's review.
+> **Coordinator calls, 4:36 PM ET, each DECIDED (coordinator), open to change if Peter objects:** (1) S2 gets a temporary wall-run and wall-jump trial inside the S2 jump-quest map only, never saved, from a salvaged gear shard picked up at the quest entrance that burns out at the exit; (2) the final approach is hallway → rest → Cradle; (3) S1's skybridge moves after the city; (4) keep the current lengths.
 > **Written by:** Jam Game & Boss Designer (Grok Bot), Jan 1, 2027, America/New_York.
 > **Checked against:** `(local)` v0.7.1, the Sector 1–3 greybox and encounter specs, `sector4-miyako-stretch-spec.md`, `sector4-handoff.md`, `home-base-spec.md`, `robot-arsenal-spec.md`, `camera-spec.md`, `fifteen-minute-check.md`, `player-controller-tuning.md`, and `zurgace/aigamejamarpg` `claude-mode` at **`58a5f9b`** (read-only export; Unity not run). World's kits: `handoff/s1-kit3d-v2`, `handoff/s2-kit3d`, `handoff/world-s3-crown-spire`, `handoff/world-s4-lantern-ward`.
 > **Companion:** [resources-spec.md](resources-spec.md) (rest replenishment, stamina in jump quests). Briefs: [unity-brief-sector-structure.md](unity-brief-sector-structure.md), [world-brief-sector-structure.md](world-brief-sector-structure.md).
@@ -19,7 +20,7 @@
 
 - **XP/scrap unchanged:** **1,129** when Miyako is fought, **842** when she is picked. No squad is added, removed or recomposed; squads only move between decks.
 - **Run estimates (§7):** MVP **37.6 / 60.7** min skilled / first-timer with Miyako fought, **31.3 / 51.0** with Miyako picked. Target **37.7 / 60.8** and **31.4 / 51.0**.
-- **S2 wall run (§3):** recommend a **trial** of wall run and wall jump that works only inside the S2 jump quest. **Flag for Peter**, because it is a temporary exception to "wall run unlocks at slot 2".
+- **S2 wall run (§3):** a **trial** of wall run and wall jump that works only inside the S2 jump quest, from a salvaged gear shard (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM). It is a temporary exception to "wall run unlocks at slot 2".
 
 ## 1. Rules of the new structure
 
@@ -27,7 +28,7 @@
 2. **Robots only in hallways (DECIDED).** Jump quests, rest rooms, printer rooms and the post-boss routes have no robots. Squad decks that today sit inside a traversal section move into a hallway; the deck they leave becomes open passage.
 3. **Required moves in a jump quest** must be guaranteed for every pick and every boss swap at that point (§2). Signature abilities may only open optional shortcuts or caches.
 4. **Rest checkpoint (DECIDED, 4:19 and 4:24 PM):** a safe room with no enemies. It sets the route checkpoint, **replenishes mana, stamina and health** to full (and resets posture to 0, PROPOSED), and has the **same instant base link** as the post-boss printers, with the one-button return to the rest room. Details in [resources-spec.md](resources-spec.md) §4.
-5. **Printers** keep their role. Pre-boss printers still do not link to the base; post-boss printers and the final-approach printer still do. Every printer also refills mana, stamina and health (PROPOSED, resources spec §4).
+5. **Printers** keep their role. Pre-boss printers still do not link to the base; post-boss printers and the final-approach printer still do. Every printer also refills HP, mana and stamina (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM; resources spec §4).
 6. **Checkpoints:** sector start, rest checkpoint, jump-quest start, pre-boss printer, boss gate. Boss retries still start at the boss-gate checkpoint (CP2 / S4-CP2 / FINAL_GATE). Jump-quest falls return to the last safe platform or the jump-quest start checkpoint, as today.
 7. **Jump quests are not combat spaces.** The camera uses exploration/parkour framing there ([camera-spec.md](camera-spec.md) §1.1).
 
@@ -44,26 +45,26 @@ Traversal unlocks come only from boss slots (GDD §5.1): **slot 1 → double jum
 
 Level-ups are sequential and do not change this table. Optional caches may use any unlocked move, or a signature ability if the cache is truly optional and visible as optional.
 
-## 3. Sector 2 wall-run problem and recommendation (flag for Peter)
+## 3. Sector 2 wall-run problem and decision
 
 **Problem:** the S2 jump quest comes **before** the S2 boss, and wall run, wall jump, cliff dive and self-catch unlock only at the slot 2 boss (GDD §5.1 table, "Locked until boss slot 2"). Peter asked for an S2 wall-run quest. A required wall run there would block every player.
 
 | Option | What it does | Pros | Cons |
 |---|---|---|---|
 | **A. Double jump required, wall-run routes optional** | The S2 jump quest requires double jump; wall-run lanes are built but unreachable until after slot 2 | No rule change | The wall-run lanes are dead on the first visit, because the player never returns to S2. It is not really a wall-run quest |
-| **B. Trial in the S2 jump quest (recommended)** | A trial pylon at the jump-quest entrance lets the hero wall-run and wall-jump **only inside the S2 jump-quest map**. The trial ends at the exit gate before the pre-boss printer. Cliff dive is not included | Delivers Peter's S2 wall-run quest; teaches wall run before the boss; the permanent unlock still comes from slot 2, so S3 and later gating is unchanged | A temporary power that is taken away can confuse; needs clear UI text |
+| **B. Trial in the S2 jump quest (DECIDED)** | A salvaged gear shard at the jump-quest entrance lets the hero wall-run and wall-jump **only inside the S2 jump-quest map**. The trial ends at the exit gate before the pre-boss printer. Cliff dive is not included | Delivers Peter's S2 wall-run quest; teaches wall run before the boss; the permanent unlock still comes from slot 2, so S3 and later gating is unchanged | A temporary power that is taken away can confuse; needs clear UI text |
 | **C. Move the wall-run quest to S3** | S2 jump quest requires double jump; S3 spiral keeps its wall-run gate | No rule change | Ignores Peter's S2 request; S3 already has a wall-run gate |
 
-**Recommendation: B.** Rules for the trial (PROPOSED):
+**Decision: B** (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM). Rules for the trial (PROPOSED details):
 - **Scope:** `WallRunTrial` is true only while the hero is inside the S2 jump-quest volume. Wall run and wall jump work as in GDD §5.1 (8.5 m/s, up to 1.6 s, wall jump 2.2 m / 6 m/s away). Cliff dive and self-catch stay locked.
-- **Start:** walking through the trial pylon at the entrance. Prompt: **"Trial rig: wall-run and wall-jump in this course only."**
-- **End:** crossing the exit gate into the pre-boss printer room clears the trial. Falling out of the course and respawning inside keeps it. Death and Retry inside the course restore it on respawn at the jump-quest checkpoint.
+- **Start (diegetic reason: DECIDED (coordinator), open to change if Peter objects):** the hero picks up a **salvaged gear shard** at the jump-quest entrance with the astral left hand; it seats into his rig and lets him wall-run and wall-jump. Prompt: **"Salvaged gear shard: wall run and wall jump until the exit."**
+- **End:** at the exit gate before the pre-boss printer room, the shard **burns out** in a small shower of sparks and the trial clears. Falling out of the course and respawning inside keeps it. Death and Retry inside the course restore it on respawn at the jump-quest checkpoint.
 - **Save:** the trial is never saved as an unlock. `AcrobaticsUnlocked` is unchanged and still set only at the slot 2 gear-tear. Quit/continue inside the course re-grants the trial on load.
 - **Boss reward:** the slot 2 gear-tear still presents wall run, wall jump, cliff dive and self-catch as the permanent acrobatics pack. Line (PROPOSED): **"Acrobatics rig: yours to keep. Wall run, wall jump, cliff dive, self-catch."**
 - **Post-boss exit:** S2's G2 wall-run/wall-jump and G3 cliff-dive teaching route stays, now as practice with the permanent pack and the first cliff dive.
 - **Stamina:** the trial uses the same stamina costs as the permanent moves (resources spec §3).
 
-If Peter prefers no temporary powers, fall back to **A**, and the S2 jump quest becomes a double-jump course built from G1 plus new double-jump gaps.
+Fallback **A** (double jump only) is kept only in case Peter objects to the trial.
 
 ## 4. Per-sector layouts (PROPOSED)
 
@@ -71,7 +72,7 @@ Coordinates are local to each sector and reuse the existing specs' origins. "Mov
 
 ### 4.1 Sector 1 — Skybridge Causeway
 
-Current order (`sector1-greybox-spec.md` §3): skybridge and gaps Z 0–304 → city and squads Z 304–498 → drop and tunnels Z 498–622 → printer Z 622–648. The new order moves the skybridge gaps after the city.
+Current order (`sector1-greybox-spec.md` §3): skybridge and gaps Z 0–304 → city and squads Z 304–498 → drop and tunnels Z 498–622 → printer Z 622–648. The new order moves the skybridge gaps after the city (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM).
 
 | Step | Content | Approx. length | Squads | Checkpoints |
 |---|---|---:|---|---|
@@ -96,7 +97,7 @@ Current route (`sector2-greybox-spec.md` §2, MVP Z): entry → S2-S1 → G1 dou
 | Hallway A | Arrival deck, entry lane, **S2-S1** deck, breather | ~60 m | **S2-S1** | S2_CP0 |
 | Rest | **S2-RC** rest room, 12 × 12 m (new) | 12 m | — | **S2-RC** |
 | Hallway B | **S2-S2** deck (+ **S2-S3** in Target), breather | ~50 / ~80 m | **S2-S2** (+ S2-S3 Target) | — |
-| Jump quest | Trial pylon → **G1** 12 m double-jump gap (moved here) → **new W1**: 18 m gap, one marked wall, one wall run → landing pad → **new W2**: 20 m gap, wall run → wall jump → wall run (reuse the G2 layout) → exit gate that ends the trial. Optional **O1** cache moves beside G1 | ~90 m | none | **S2-JQ** at the trial pylon; S2_G1 before G1 |
+| Jump quest | Salvaged gear shard → **G1** 12 m double-jump gap (moved here) → **new W1**: 18 m gap, one marked wall, one wall run → landing pad → **new W2**: 20 m gap, wall run → wall jump → wall run (reuse the G2 layout) → exit gate where the shard burns out. Optional **O1** cache moves beside G1 | ~90 m | none | **S2-JQ** at the gear shard; S2_G1 before G1 |
 | Printer + boss | Pre-boss K1 (`sector2_preboss`, linked because it follows the slot 1 boss), K2, Foundry arena | as today | — | S2_CP1, S2_CP2 |
 | After boss | Post-boss K1, G2, G3, exit to Sector 3 | as today | — | S2_CP3, S2_A1, S2_A2, S2_CP4 |
 
@@ -138,7 +139,7 @@ Current route (`sector4-miyako-stretch-spec.md` §3.2): arrival → S4-S1 → S4
 
 ### 4.5 Final approach
 
-Decision (PROPOSED): **hallway → rest → Cradle**. No jump quest, because the approach is short and the Heptarch is the finale.
+Decision (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM): **hallway → rest → Cradle**. No jump quest, because the approach is short and the Heptarch is the finale.
 
 | Step | Content | Squads | Checkpoints |
 |---|---|---|---|
@@ -221,14 +222,17 @@ Calculation check, MVP fought skilled: 35.7 + 0.75 + 0.40 + 0.50 + 0.10 + 0.10 =
 | Kit | Reused | Moved | Cut | New |
 |---|---|---|---|---|
 | S1 `s1-kit3d-v2` | lanes, city pieces, tunnels, K1/K2, boss gate | skybridge beats 1–4 and tunnels after the city | nothing required | rest room, arrival deck, lift or ramp joins |
-| S2 `s2-kit3d` | corridor, squad decks, G1, G2 walls and dividers, arena, exit | G1 into the jump quest | nothing | rest room, W1 wall-run gap, trial pylon |
+| S2 `s2-kit3d` | corridor, squad decks, G1, G2 walls and dividers, arena, exit | G1 into the jump quest | nothing | rest room, W1 wall-run gap, salvaged gear shard pickup, exit gate with burn-out |
 | S3 `world-s3-crown-spire` | spiral, gates S3-A/B/C, rings, tip, arena | squad decks off the spiral into new halls | nothing | two halls, rest room |
 | S4 `world-s4-lantern-ward` | corridor, squad decks, S4-G1, arena, drop shaft | S4-G1 into the jump quest | nothing | rest room, Lantern Span walls, dive |
 | Rest room | checkpoint pad `*_c21_checkpoint_pad_2x2`, K1 room as a size reference | — | — | one rest-room piece per sector style, or a reused K1 room with the printer removed |
 
 ## 9. Open questions for Peter
 
-1. **S2 wall run:** approve the trial (option B), or use fallback A (double jump only)?
-2. **Final approach:** OK with hallway → rest → Cradle, with the existing final-approach printer acting as the rest stop?
-3. **S1 order:** OK to move the skybridge gaps after the city, so the jump quest comes fourth?
-4. **First-timer length:** OK if first-timer runs with Miyako fought sit at about 60–61 min, or should the new jump quests be shorter?
+Closed by the coordinator at 4:36 PM, each **DECIDED (coordinator), open to change if Peter objects**:
+- S2 wall run: the trial (option B), with the salvaged gear shard (§3).
+- Final approach: hallway → rest → Cradle (§4.5).
+- S1 order: the skybridge gaps move after the city (§4.1).
+- Lengths: keep the current lengths (§7).
+
+No sector-structure questions remain open here.

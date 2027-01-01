@@ -1,7 +1,9 @@
 # World brief: sector structure layouts
 
 > **For:** World artist. All pieces are placeholders; Elf owns final art.
-> **Design:** [sector-structure-spec.md](sector-structure-spec.md), GDD v0.7.2. Structure **DECIDED (Peter, 4:19 PM)**; layouts **PROPOSED**.
+> **Design:** [sector-structure-spec.md](sector-structure-spec.md), GDD v0.7.3. Structure **DECIDED (Peter, 4:19 PM)**; layouts **PROPOSED**.
+> **Coordinator calls, 4:36 PM, each DECIDED (coordinator), open to change if Peter objects:** S2 trial from a salvaged gear shard at the jump-quest entrance that burns out at the exit; final approach hallway → rest → Cradle; S1 skybridge after the city; keep the current lengths.
+> **Coordinator Unity build order (4:36 PM):** resources first, then the sector structure with Sector 4 deferred, then the signature moves. Build the Sector 4 pieces of this brief last.
 > **Kits referenced:** `handoff/s1-kit3d-v2`, `handoff/s2-kit3d`, `handoff/world-s3-crown-spire/concept-art/world/2027-01-01/sector3-kit3d`, `handoff/world-s4-lantern-ward/concept-art/world/2027-01-01/sector4-kit3d`, Synthwave retrofits `handoff/world-synthwave-s1`, `-s2`, `-s3`, `-shared`.
 > **Style:** Synthwave. Keep red `#E0402F` out of the environment, purple `#8E5BD8` for interactables and checkpoints, no magenta on floors.
 
@@ -13,7 +15,7 @@
 
 ## 2. Sector 1 — Skybridge Causeway
 
-New order: arrival → city hallway A → rest → hallway B → skybridge jump quest → tunnels → printer + boss.
+New order: arrival → city hallway A → rest → hallway B → skybridge jump quest → tunnels → printer + boss (skybridge after the city: **DECIDED (coordinator), open to change if Peter objects**, 4:36 PM).
 
 | Item | Action | Pieces |
 |---|---|---|
@@ -35,15 +37,15 @@ New order: arrival → city hallway A → rest → hallway B → skybridge jump 
 | S2-RC rest room | **New** | §1 |
 | S2-S2 deck (+ S2-S3 Target) | **Move** to hallway B | `s2_squad_deck_20x20`, `s2_squad_deck_22x22` |
 | G1 double-jump gap | **Move** into the jump quest | `s2_g1_takeoff_4x12`, `s2_g1_landing_4x8` |
-| Trial pylon | **New** small pylon at the jump-quest entrance | placeholder |
+| Salvaged gear shard | **New** small pickup on a low plinth at the jump-quest entrance; glow in a non-telegraph colour (not white, red, chartreuse or magenta) | placeholder |
 | W1: 18 m gap, one marked wall | **New** | wall from `s2_g2_wall_left_12x10` extended, or `s2_arena_wall_panel_8x6` |
 | W2: 20 m wall run → wall jump → wall run | **Reuse** G2 layout | `s2_g2_wall_left_12x10`, `s2_g2_wall_right_14x10`, `s2_g2_divider_2m`, `s2_g2_landing_6x8` |
-| Trial exit gate | **New** gate frame before pre-boss K1 | `s2_tunnel_arch_12x4` as placeholder |
+| Trial exit gate | **New** gate frame before pre-boss K1, with a small burn-out spark socket where the shard fails | `s2_tunnel_arch_12x4` as placeholder |
 | Printers, arena, post-boss route G2/G3, exit | **Keep** | `s2_k1_printer_room_14x16`, `s2_c24_k2_corridor_6x10`, arena pieces, `s2_g3_dive_edge_6x2`, `s2_g3_hard_floor_6x8`, `s2_exit_portal_frame_4x4` |
 | Wall-run preview P1/P2 | **Keep** as scenery (optional) | `s2_preview_ledge_4x4` |
 | O1 cache | **Move** beside G1 | `s2_cache_platform_4x4` |
 
-If Peter picks fallback A, replace W1/W2 with double-jump gaps and leave wall-run lanes as previews.
+Fallback A (W1/W2 replaced by double-jump gaps, wall-run lanes as previews) applies only if Peter objects to the trial.
 
 ## 4. Sector 3 — Crown Spire
 
@@ -75,7 +77,7 @@ World decides whether the new halls circle the Crown Anchor or run out and back.
 ## 6. Final approach
 
 - Existing approach with FINAL_S1 and FINAL_S2 stays the hallway.
-- The final-approach printer room becomes the rest stop: add a rest pad beside the printer. No new jump quest.
+- Final approach: hallway → rest → Cradle (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM). The final-approach printer room becomes the rest stop: add a rest pad beside the printer. No new jump quest.
 
 ## 7. Landing pads
 

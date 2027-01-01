@@ -9,6 +9,7 @@
 
 - **Stolen signature moves (Peter approved building them as real moves, 4:25 PM ET):** added [signature-moves-spec.md](signature-moves-spec.md) and [unity-brief-signature-moves.md](unity-brief-signature-moves.md). §10.2 now lists the per-move mana costs (Command Sweep 25, Wheelstep Rhythm 25, Pocket Astrolabe 25, Foldstep Draw 25, Second Step 25, Foundry Piston 35, Catchline Draw 15, Field Prism 35, Lantern Exchange 35; PROPOSED), the build status at `f716ecc`, and the slot fill order. §4.4.1 points to the assigned costs. §10.2 now records that Sector 3 granting is fixed.
 - **Unity integration (§13.1):** row 11 adds the signature-move routing fix. The current status adds two OPEN rows: five signature abilities fall through to the quick draw (`Player/KatanaCombatController.cs:544`) and all signatures fire from V / D-pad Right; Field Prism is an instant burst. The Miyako reward row now says the Lantern Exchange heal cap resets only on death retry.
+- **Coordinator calls, 4:36 PM ET, each DECIDED (coordinator), open to change if Peter objects:** (1) S2 gets a temporary wall-run and wall-jump trial inside the S2 jump-quest map only, never saved, from a salvaged gear shard picked up at the quest entrance that burns out at the exit (§5.1); (2) the final approach is hallway → rest → Cradle; (3) S1's skybridge moves after the city; (4) keep the current lengths (§11); (5) the ground dodge stays free (§4.9); (6) Reversed Tide's cooldown drops to **2.0 s**, so mana is the main gate, and the level-7 cooldown reduction is removed, with a replacement grant PROPOSED (§4.4.1, §10.5); (7) printers refill HP too, along with mana and stamina, which makes printer tier perks P1 and P3 redundant; replacement perks are PROPOSED in [home-base-spec.md](home-base-spec.md) §4.2, with costs unchanged (§10.6). The coordinator's Unity build order is resources first, then the sector structure with Sector 4 deferred, then the signature moves (§13.1).
 - AI tools: **Grok Bot**.
 
 ## Changelog v0.7.2 (Jan 1, 2027)
@@ -501,7 +502,7 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 Mana replaces Focus as the resource for special moves. Full spec: [resources-spec.md](resources-spec.md) §1.
 
 - **Max mana:** **100** at level 1, **+5 per level**, **145** at level 10.
-- **Costs:** Reversed Tide **15**, keeping its **4.0 s** cooldown (**3.0 s** from level 7). Signature moves use bands: **light 15**, **medium 25**, **heavy 35**; per-move costs live in [signature-moves-spec.md](signature-moves-spec.md) §4: Command Sweep 25, Wheelstep Rhythm 25, Pocket Astrolabe 25, Foldstep Draw 25, Second Step 25, Foundry Piston 35, Catchline Draw 15, Field Prism 35, Lantern Exchange 35 (PROPOSED). Level-up moves cost no mana.
+- **Costs:** Reversed Tide **15**, with a **2.0 s** cooldown at every level (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM; was 4.0 s, 3.0 s from level 7). Mana is the main gate. The level-7 reduction is removed; proposed replacement: a Reversed Tide that hits at least one enemy refunds **5 mana** (PROPOSED). Signature moves use bands: **light 15**, **medium 25**, **heavy 35**; per-move costs live in [signature-moves-spec.md](signature-moves-spec.md) §4: Command Sweep 25, Wheelstep Rhythm 25, Pocket Astrolabe 25, Foldstep Draw 25, Second Step 25, Foundry Piston 35, Catchline Draw 15, Field Prism 35, Lantern Exchange 35 (PROPOSED). Level-up moves cost no mana.
 - **Gains:** **+6** per perfect parry, **+15** per deathblow. Full at rest checkpoints, printers, respawn and Retry.
 - Not enough mana: the move does not start and no cooldown starts.
 - Focus stays in saves for compatibility but is hidden and not spent.
@@ -671,9 +672,9 @@ Status below refers to **Unity commit 4f55c04**. New or changed values are **PRO
 
 - **Light string:** existing 0.20 s input buffer; the next light starts 0.05 s into recovery. Light range 2.2 m, heavy range 2.5 m. Forward steps stop at walls, ledges and 1.0 m before an enemy. The light and heavy timings and damage match `CombatTuning.cs`; add the fixed forward steps to `KatanaCombatController.cs`.
 - **Heavy:** one hit, fired on press with no charge at levels 1–3. It breaks Bulwark frontal shields. A second heavy hit is not needed for this build. From level 4, Heavy fires on release: **Anvil Rise** after holding 0.60 s, otherwise the normal heavy (§3, §10.5). Holding never auto-repeats.
-- **Quick draw — Reversed Tide:** on the ground, one press sheathes the katana (0.20 s), returns it in one fast horizontal cut across a **3.0 m long, 1.5 m wide** area in front of the hero, and recovers. The 20 damage and 22 posture apply once to each enemy in that area, up to 3. **Cooldown 4.0 s from the press.** No Focus cost and no charge. The hero gets **no i-frames**. A Bulwark's frontal shield **blocks** it. Ordinary enemies do not parry it; **Mireille's existing counter stance still counters it**, as it counters other attacks. It does not show a white or red enemy telegraph. An incoming hit during startup interrupts it; the cooldown still runs. Starts only from idle, running or attack recovery. Stop at walls and ledges.
+- **Quick draw — Reversed Tide:** on the ground, one press sheathes the katana (0.20 s), returns it in one fast horizontal cut across a **3.0 m long, 1.5 m wide** area in front of the hero, and recovers. The 20 damage and 22 posture apply once to each enemy in that area, up to 3. **Cooldown 2.0 s from the press** (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM; was 4.0 s), plus **15 mana** (§4.4.1). No Focus cost and no charge. The hero gets **no i-frames**. A Bulwark's frontal shield **blocks** it. Ordinary enemies do not parry it; **Mireille's existing counter stance still counters it**, as it counters other attacks. It does not show a white or red enemy telegraph. An incoming hit during startup interrupts it; the cooldown still runs. Starts only from idle, running or attack recovery. Stop at walls and ledges.
 - **Dodge dash:** keep 5.0 m, 0.18 s, and the **0.45 s cooldown measured from dash start**, shared by ground and air. Change only the i-frames to **0.00–0.20 s (PROPOSED)**. Previously, and in Unity at 4f55c04, they were **0.05–0.22 s**: 0.17 s total, including **0.04 s after** movement ended. The new window starts immediately, lasts 0.20 s and ends 0.02 s after movement ends. It avoids red and white attacks. Cancelling the dash or hitting a wall does not extend it. The **0.12 s deathblow approach dash** is part of the existing invulnerable deathblow (§4.3); it does not use or reset the dodge cooldown.
-- **Difference from Kaede's Foldstep Draw:** Reversed Tide is a forward draw-cut with no teleport, a fixed 1.5 m step, 3.0 m hit area and 4.0 s cooldown. Foldstep Draw **blinks up to 5 m behind a targeted enemy**, then makes a stronger cut for 28 damage / 30 posture on a 7.0 s cooldown. Kaede's blink gets behind Bulwark shields and targets up to 5 m away.
+- **Difference from Kaede's Foldstep Draw:** Reversed Tide is a forward draw-cut with no teleport, a fixed 1.5 m step, 3.0 m hit area and 2.0 s cooldown (v0.7.3). Foldstep Draw **blinks up to 5 m behind a targeted enemy**, then makes a stronger cut for 28 damage / 30 posture on a 7.0 s cooldown. Kaede's blink gets behind Bulwark shields and targets up to 5 m away.
 - **Dodge and Kaede:** the dodge moves in a straight line, stops at enemies and walls, and deals no damage. It does not reposition behind a target. Kaede's ability remains useful for closing distance and reaching an enemy's back. Neither the dodge nor the starter quick draw is a traversal teleport.
 - **Input check:** starter inputs do not use **F / RT, R / LT or C / D-pad Down**, which are the stolen-ability slots. V and D-pad Right are unused by the gameplay bindings at 4f55c04.
 
@@ -770,7 +771,7 @@ Full spec: [resources-spec.md](resources-spec.md) §2–3.
 | Single jump, ground dodge, ledge grab, rails, lifts | **0** |
 | Regeneration | Grounded, after **0.25 s**, **50 per second**; none in the air or on a wall |
 
-- **Dodge:** the ground dodge stays **free**, because it answers red attacks and already has i-frames and a 0.45 s cooldown. Only the air dash, the parkour use of the same button, costs stamina.
+- **Dodge:** the ground dodge stays **free** (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM), because it answers red attacks and already has i-frames and a 0.45 s cooldown. Only the air dash, the parkour use of the same button, costs stamina.
 - **Soft-lock guard:** jump-quest starts, landing pads (after 0.25 s standing), fall recovery and respawn refill stamina to full; a move required by the current gap is never refused for low stamina. Each required chain between pads costs at most **60**.
 - **HUD (PROPOSED):** mana bar **#4F7CFF** and stamina bar **#FF9F1C**, labelled, under posture in the top-left panel.
 
@@ -818,7 +819,7 @@ Traversal powers come only from boss steals and are **permanently available in p
 | **Wall jump** | Whoever fills **slot 2** | `OnAbilityAcquired(WallJump, girlId, 2)` | Jump during a wall run: **2.2 m** high, **6 m/s** away from the wall. Without along-wall input, launch angle is **62.6° above horizontal**. With along-wall input, also **8.0 m/s** tangent. Up to 3 wall runs per airtime |
 | **Cliff dive and self-catch** | Whoever fills **slot 2** | `OnAbilityAcquired(CliffDiveSelfCatch, girlId, 2)` | **PROPOSED:** dive from an edge when solid ground is at least **6 m** below. Walking off a marked dive cliff starts the dive after coyote time; elsewhere, press **Left Ctrl / L3** while airborne. After a **0.10 s** tuck, descend at **10 m/s** and move forward at up to **4 m/s**. Press **Jump** from **0.10 s after the dive starts until 0.2 m above the ground** to self-catch |
 
-- **Sector 2 jump-quest trial (v0.7.2, PROPOSED, flagged for Peter):** the S2 jump quest comes before the slot 2 boss, so wall run is not yet unlocked. Recommended: a trial pylon at the jump-quest entrance allows wall run and wall jump **only inside the S2 jump-quest map**. The trial ends at the exit gate before the pre-boss printer, never grants cliff dive, and is never saved as an unlock. The permanent acrobatics pack still comes from slot 2. Fallback: the S2 jump quest requires double jump only.
+- **Sector 2 jump-quest trial** (DECIDED (coordinator), open to change if Peter objects, 4:36 PM): the S2 jump quest comes before the slot 2 boss, so wall run is not yet unlocked. The hero picks up a **salvaged gear shard** at the jump-quest entrance, which allows wall run and wall jump **only inside the S2 jump-quest map**; the shard burns out at the exit. The trial ends at the exit gate before the pre-boss printer, never grants cliff dive, and is never saved as an unlock. The permanent acrobatics pack still comes from slot 2. Fallback: the S2 jump quest requires double jump only.
 - **Double-jump flavours:** Lian's command-seal step, Kaede's quick turning step, or Mireille's ballet-like second leap. Same physics for all three. Slot 1 also fires `OnAbilityAcquired` for her signature ability.
 - **Flags:** `DoubleJumpUnlocked` and `AcrobaticsUnlocked` default to false. Set them only at the 1.30 s acquisition point in §2.2, once. The acrobatics flag covers wall run, wall jump, cliff dive and self-catch.
 - **Coyote time and buffer:** keep **0.12 s** coyote time and **0.12 s** jump buffer. A press during coyote time after walking off a normal ledge is the ground jump. After that, a fresh press uses double jump if unlocked. Before double jump unlocks, an early air press is buffered only if landing occurs within 0.12 s.
@@ -1907,7 +1908,7 @@ Levels **1–10**. Each level above 1 adds **+10 max HP** and **+5 max posture**
 | 4 | 210 | **Anvil Rise (charged heavy):** Heavy changes to firing on release; hold Right mouse / Y for **0.60 s**, then release for 35 damage / 40 posture. A release under 0.15 s, or any release before 0.60 s, gives the normal heavy, 25 / 30 |
 | 5 | 290 | **Crosswind Pair and Drop Anchor:** existing two aerial lights and aerial plunge. Requires `DoubleJumpUnlocked` as well |
 | 6 | 440 | **Backcurrent (parry → riposte):** after a perfect parry, press Light within **0.60 s** for one 0.08 s startup counter, 18 damage / 22 posture. Parry and guard windows themselves stay unchanged |
-| 7 | 550 | **Quick-draw upgrade I:** Reversed Tide cooldown **3.0 s** |
+| 7 | 550 | **Quick-draw upgrade I:** level-7 cooldown reduction removed (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM). PROPOSED replacement: a Reversed Tide that hits at least one enemy refunds **5 mana** |
 | 8 | 720 | **Quick-draw upgrade II:** Reversed Tide **28 damage / 30 posture**, still no teleport |
 | 9 | 780 | **+10% basic katana damage**, beyond the HP and posture increase |
 | 10 | 840 | **+10% basic katana posture damage** |
@@ -2001,7 +2002,8 @@ Full spec: [home-base-spec.md](home-base-spec.md). Structure **decided by Peter,
 
 - **Wallet (decided):** every XP reward, including squad-clear bonuses, caches and boss rewards (80 / 100 / 120 / 120), adds the same amount to the wallet. The wallet ends at **1,129** on the main route and **842** when Miyako is picked, without optional caches. Spending never lowers XP.
 - **Tier costs (DECIDED (coordinator), open to change if Peter objects):** printer 100 / 160 / 310; resin caster 90 / 150 / 330; all six 1,140. A player who skips optional caches can buy 5 of 6 tiers (83%) on either route, but not all six.
-- **Printer tiers (DECIDED (coordinator), open to change if Peter objects):** P1 field repair, 15 HP once per printer visit; P2 one bonus free refinement charge; P3 full HP and posture once per printer visit.
+- **Printers refill HP, mana and stamina** on opening the UI (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM).
+- **Printer tiers (DECIDED (coordinator), open to change if Peter objects):** P2 one bonus free refinement charge. P1 (15 HP per visit) and P3 (full HP and posture per visit) are redundant now that every printer refills HP. **PROPOSED replacements:** P1 **Mana cell**, +10 max mana; P3 **Posture service**, posture reset to 0 per printer visit and +5% posture damage from stolen signature moves. Costs stay 100 / 160 / 310 ([home-base-spec.md](home-base-spec.md) §4.2).
 - **Resin caster (DECIDED (coordinator), open to change if Peter objects):** a separate machine, a bench used only in the base, that pours tinted resin coats onto the hero's katana fittings. C1 Grid Cyan, +5% posture damage on basic katana attacks; C2 Sunset Amber, +10 max posture; C3 Deep Chrome, +5% posture damage from parries. No tier changes parry windows or telegraph timing. **No refunds** on printer or caster tier purchases (**DECIDED (coordinator), open to change if Peter objects**).
 - **Travel (decided):** instant link from every post-boss printer to the base and one-button return. The final-approach printer also links (**DECIDED (coordinator), open to change if Peter objects**). PROPOSED: 0.35 s fades, route checkpoint unchanged, Retry unchanged.
 - **Growth (decided):** one expansion and one gear trophy per defeated girl. PROPOSED: four slot modules (E1 gallery, E2 caster bay, E3 portrait lounge, E4 lantern annex), per-girl trophy plinths, Synthwave style with no magenta except the chosen girl's portrait ring. States: only the starting K1 room at first, then 1–4 expansions; the Miyako-picked route ends at 3.
@@ -2229,6 +2231,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 
 ### 13.2 Sector structure and resources (v0.7.2, PROPOSED build notes)
 
+- **Coordinator Unity build order (4:36 PM):** resources first ([unity-brief-resources.md](unity-brief-resources.md)), then the sector structure with Sector 4 deferred ([unity-brief-sector-structure.md](unity-brief-sector-structure.md)), then the signature moves ([unity-brief-signature-moves.md](unity-brief-signature-moves.md)).
 - **Sector structure:** [unity-brief-sector-structure.md](unity-brief-sector-structure.md). Order: rest checkpoint prefab → Sector 2 with the wall-run trial → Sector 1 → Sector 3 → final-approach rest → Sector 4 (stretch) → checkpoint/Retry/save pass. About **5.9 person-days**. World layout list: [world-brief-sector-structure.md](world-brief-sector-structure.md).
 - **Resources:** [unity-brief-resources.md](unity-brief-resources.md). Order: stamina bar + soft-lock guard → mana bar + Reversed Tide cost → signature move mana costs → gains and refills → level growth, save and HUD polish. About **2.4 person-days**. New Player/PlayerResources.cs.
 - **HUD:** mana bar **#4F7CFF** and stamina bar **#FF9F1C** under posture in the top-left panel, with labels and icons, on a dark panel.
@@ -2436,14 +2439,18 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 
 ### For Peter (REX MODE)
 
-**v0.7.2 open questions:**
-1. Sector 2 wall run: approve the jump-quest **trial** (recommended), or use the fallback where the S2 jump quest requires double jump only?
-2. Final approach as hallway → rest → Cradle, with the existing final-approach printer as the rest stop?
-3. Sector 1: OK to move the skybridge gaps after the city so the jump quest comes fourth?
-4. First-timer runs with Miyako fought reach about 60–61 min, at the top of our 45–60 target. OK, or shorten the new jump quests?
-5. Ground dodge free (recommended)?
-6. Reversed Tide: keep the 4 s cooldown along with the 15 mana cost (recommended)?
-7. Printers refill mana and stamina; should they also refill HP?
+**v0.7.2 open questions — closed by the coordinator at 4:36 PM, each DECIDED (coordinator), open to change if Peter objects:**
+1. Sector 2 wall run: the jump-quest trial, from a salvaged gear shard (§5.1).
+2. Final approach: hallway → rest → Cradle, with the existing final-approach printer as the rest stop.
+3. Sector 1: the skybridge gaps move after the city.
+4. Lengths: keep the current lengths.
+5. Ground dodge stays free.
+6. Reversed Tide: cooldown 2.0 s, mana 15; level-7 reduction removed.
+7. Printers refill HP too, along with mana and stamina.
+
+**v0.7.3 open questions (PROPOSED items for Peter):**
+1. Level 7 replacement: a Reversed Tide hit refunds 5 mana (§10.5)?
+2. Printer tier replacement perks: P1 +10 max mana, P3 posture reset and +5% signature posture damage (§10.6)?
 
 0. **v0.5.8 open decisions:** fixed vs random boss assignment: **closed, fixed slots with replacement (v0.6.1)**; the full personality mapping; whether Miyako (G9) is added, and whether she is selectable: **closed, added and pickable (Peter, 1:37 PM ET, v0.6.9)** (§6.5); Boss #1 tempo: closed in v0.5.9 (Sector 1 stays at 180 BPM). Music production ownership is still open between Peter and Elf.
 1. **Boss count:** **closed (v0.6.2):** 3 sector bosses + final in both MVP and Target, with a shortened Sector 2 in MVP.
@@ -2471,6 +2478,7 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 | Tool | What it produced | Date |
 |---|---|---|
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.1 first draft, based on the repo, Peter's pre-kickoff team plan and pre-kickoff planning notes | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.7.3: stolen signature moves, and the coordinator calls of 4:36 PM (S2 gear-shard trial, final approach, S1 skybridge order, lengths, free dodge, Reversed Tide 2.0 s, printer HP refill and replacement tier perks) | Jan 1, 2027 (America/New_York) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.7.2: sector structure (hallway → rest → hallway → jump quest → printer + boss), rest checkpoints, mana and stamina | Jan 1, 2027 (America/New_York) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.2 revision: Unity URP implementation, modular boss structure drawing bosses from the seven unpicked girls, and deathblow-only boss kills | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.3 revision: seeded random boss selection, seed display and debug override, data-driven final-boss banter and portraits, and updated QA plan | Jan 1, 2027 (America/Detroit) |

@@ -3,14 +3,14 @@
 > **Status:** PROPOSED tuning for review by REX MODE (Peter) and the coordinator. The build itself is **DECIDED by Peter, 4:25 PM ET, Jan 1, 2027**: "yes" to building the stolen signature moves as real moves.
 > **Written by:** Jam Game & Boss Designer (Grok Bot), Jan 1, 2027, about 4:30 PM ET.
 > **Code checked:** `claude-mode` at **`96dd68d`** (Jan 1, 4:25 PM ET) and re-checked at **`58a5f9b`** (4:28 PM ET) and **`f716ecc`** (4:33 PM ET); the ability routing, grants and input bindings are identical in all three, read from read-only exports. Paths below are under `Assets/_Game/Scripts/` unless noted.
-> **Docs checked:** `/workspace/jam-design/` GDD v0.7.2 (§3, §4.4, §4.7, §4.8, §6.4, §8, §10.2, §13.1), all nine boss specs, `animation-clip-list.md`, `levelup-unlocks-lv3-6.md`, `player-controller-tuning.md`, `camera-spec.md`, `robot-arsenal-spec.md`, `home-base-spec.md`.
+> **Docs checked:** `(local)` GDD v0.7.2 (§3, §4.4, §4.7, §4.8, §6.4, §8, §10.2, §13.1), all nine boss specs, `animation-clip-list.md`, `levelup-unlocks-lv3-6.md`, `player-controller-tuning.md`, `camera-spec.md`, `robot-arsenal-spec.md`, `home-base-spec.md`.
 > **Companions:** `unity-brief-signature-moves.md` (build order) and `signature-moves-patches.md` (record of the patches applied to GDD.md v0.7.3 and resources-spec.md).
 > Original designs only. Nothing is reused from `zurgace/placeholder-mmo`.
 
 ## 0. Summary
 
 - **QA's finding is confirmed.** `Player/KatanaCombatController.cs:521-545` (`TryStartSignature`) routes only `FoundryPiston` (:524), `PocketAstrolabe` (:529), `FieldPrism` (:534) and `LanternExchange` (:539) to their own code. `FoldstepDraw`, `SecondStep`, `CommandSweep`, `CatchlineDraw` and `WheelstepRhythm` fall through to `TryStartQuickDraw()` at **:544**.
-- **What the fall-through does:** those five abilities play the starter **Reversed Tide** quick draw. The only difference is that the quick draw's damage and posture are multiplied by the ability's refinement level (`FallbackSignatureScale`, :1229-1244, added in `96dd68d`). So Command Sweep, for example, is a 20 / 22 forward cut (24 / 26.4 at level 2, 28 / 30.8 at level 3) with Reversed Tide's 4 s cooldown (3 s from level 7), not a 150° sweep.
+- **What the fall-through does:** those five abilities play the starter **Reversed Tide** quick draw. The only difference is that the quick draw's damage and posture are multiplied by the ability's refinement level (`FallbackSignatureScale`, :1229-1244, added in `96dd68d`). So Command Sweep, for example, is a 20 / 22 forward cut (24 / 26.4 at level 2, 28 / 30.8 at level 3) with Reversed Tide's cooldown (4 s in code; 2.0 s at every level after the coordinator's 4:36 PM call), not a 150° sweep.
 - **Abilities share the quick-draw button.** Every signature is started from the quick-draw input, **V / D-pad Right** (`Input/GameInputReader.cs:148`; buffer 0.20 s at `KatanaCombatController.cs:138-139`). The ability slots **F / RT, R / LT and C / D-pad Down** (GDD §3, §10.2) are **not bound** in `GameInputReader.cs`. Pressing V with a signature equipped never plays Reversed Tide.
 - **Sector 3 granting is fixed in code.** `Flow/GearTearSequence.cs:148-153` grants and announces `FieldPrism` (G7) or `PocketAstrolabe`. GDD §10.2 still describes the old `4774a77` state; GDD §13.1 already marks it FIXED (`b5ecd6c`).
 - **Names match the GDD.** The code IDs are `CommandSweep`, `FoldstepDraw`, `SecondStep`, `WheelstepRhythm`, `FoundryPiston`, `CatchlineDraw`, `PocketAstrolabe`, `FieldPrism` and `LanternExchange`. "Field Prism" (Vela) and "Pocket Astrolabe" (Astra) are spelled as in GDD §8 and §10.2.
@@ -213,7 +213,7 @@ Frames are at 60 fps (the combat clock steps at 1/60 s, `Combat/CombatClock.cs:1
 
 ## 4. Mana costs
 
-Read from `/workspace/jam-design/resources-spec.md` (written 4:33 PM ET). That spec sets mana at **100** at level 1, +5 per level, up to **145** at level 10, and defines three signature cost bands: **light 15**, **medium 25**, **heavy 35** (resources-spec §1.2). It leaves the per-move band assignment to this spec.
+Read from `(local)` (written 4:33 PM ET). That spec sets mana at **100** at level 1, +5 per level, up to **145** at level 10, and defines three signature cost bands: **light 15**, **medium 25**, **heavy 35** (resources-spec §1.2). It leaves the per-move band assignment to this spec.
 
 | Move | Band | Mana cost | Why |
 |---|---|---:|---|
@@ -238,7 +238,7 @@ Uses from a full level-1 bar (100): 4 medium, 2 heavy plus 1 medium, or 6 light.
 
 **Differences and notes against resources-spec:**
 1. **No numeric disagreement.** Every cost above is one of its three band values.
-2. **Reversed Tide costs 15 mana** in resources-spec §1.2, on top of its cooldown. This spec does not change that, but it matters here: once signatures move to F / R / C, V becomes Reversed Tide again, so players will use both. resources-spec's open question 2 asks Peter whether to keep the cooldown with the cost.
+2. **Reversed Tide costs 15 mana** in resources-spec §1.2, on top of its cooldown. This spec does not change that, but it matters here: once signatures move to F / R / C, V becomes Reversed Tide again, so players will use both. The coordinator decided at 4:36 PM (DECIDED (coordinator), open to change if Peter objects) that Reversed Tide's cooldown drops to 2.0 s, so mana is the main gate, and removed the level-7 reduction.
 3. resources-spec says the per-move costs "live in signature-moves-spec.md". This table is now also in resources-spec §1.2, and in GDD §4.4.1 and §10.2, so they stay in sync.
 
 ## 5. Refine levels (printer)

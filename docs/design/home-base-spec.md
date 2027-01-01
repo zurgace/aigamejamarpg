@@ -16,7 +16,7 @@
 | Each defeated girl adds one base expansion and a trophy of her stolen gear (gear only, no girl present) | **DECIDED** (Peter, 3:55 PM) |
 | The 3D printer and the resin caster each get 3–4 visual tiers, tied to scrap upgrades | **DECIDED** (Peter, 3:55 PM) |
 | The new tiers cost wallet scrap. This supersedes the 11:37 AM "printer doesn't charge" rule **for the new tiers only**; existing free refinements stay free | **DECIDED** change, flagged in §1.1 |
-| Tier costs: printer 100 / 160 / 310, caster 90 / 150 / 330; perks P1–P3 and C1–C3 as in §4 | **DECIDED (coordinator), open to change if Peter objects** |
+| Tier costs: printer 100 / 160 / 310, caster 90 / 150 / 330; perks P1–P3 and C1–C3 as in §4 | **DECIDED (coordinator), open to change if Peter objects**. **Update 4:36 PM:** printers now refill HP too (**DECIDED (coordinator), open to change if Peter objects**), so P1 and P3 HP perks are redundant; replacement perks are PROPOSED in §4.2, costs unchanged |
 | The final-approach printer also links to the base | **DECIDED (coordinator), open to change if Peter objects** |
 | The resin caster works only in the base | **DECIDED (coordinator), open to change if Peter objects** |
 | No refunds on tier purchases | **DECIDED (coordinator), open to change if Peter objects** |
@@ -252,11 +252,13 @@ The **resin caster** is a bench-sized machine beside the printer. It melts spare
 | Tier | Cost | Visual (placeholder, for World and Elf) | Benefit |
 |---|---:|---|---|
 | 0 Base | — | Plain grey 4 × 4 × 6 m printer with a cyan glow strip (today's `PrinterStation.BuildVisual`, `Flow/PrinterStation.cs:68-84`) | Free refinements and ability switching, as today |
-| P1 | 100 | Adds a chrome frame and a second cyan light ring; small scrap hopper on the side | **Field repair:** each printer visit restores **15 HP**, once per visit |
+| P1 | 100 | Adds a chrome frame and a second cyan light ring; small scrap hopper on the side | ~~Field repair: 15 HP per visit~~ (redundant: every printer now refills HP, **DECIDED (coordinator), open to change if Peter objects**, 4:36 PM). **PROPOSED replacement — Mana cell:** **+10 max mana** |
 | P2 | 160 | Adds twin filament arms and a glass front panel; hopper fills with visible scrap | **Bonus refinement:** **+1 free refinement charge**, once per run |
-| P3 | 310 | Adds a chrome crown gantry, lit cyan conduits and a slow-turning top ring | **Full service:** each printer visit restores HP and posture to full, once per visit |
+| P3 | 310 | Adds a chrome crown gantry, lit cyan conduits and a slow-turning top ring | ~~Full service: full HP and posture per visit~~ (HP part redundant, 4:36 PM). **PROPOSED replacement — Posture service:** each printer visit resets **posture to 0**, and **+5% posture damage** from stolen signature moves |
 
-"Printer visit" means opening any printer UI, in the base or on the route. The heal is applied when the UI opens and never during combat.
+"Printer visit" means opening any printer UI, in the base or on the route. Since the 4:36 PM coordinator call (**DECIDED (coordinator), open to change if Peter objects**), every printer visit refills HP, mana and stamina to full, with no tier needed (resources-spec.md §4).
+
+**Replacement perks (PROPOSED, for Peter):** P1 Mana cell gives +10 max mana, which is about half of one medium signature move. P3 Posture service resets posture at printers, which rest stops already do, and adds +5% posture damage to signature moves only, so basic katana and parry posture stay unchanged. Neither changes parry windows, telegraph timing or dodge i-frames. Costs stay **100 / 160 / 310**.
 
 ### 4.3 Resin caster tiers (costs and benefits: DECIDED (coordinator), open to change if Peter objects; visuals: placeholder)
 
@@ -273,7 +275,7 @@ The caster is used only in the base (**DECIDED (coordinator), open to change if 
 
 - No tier changes the parry windows (perfect 0.10 s, normal 0.20 s), the telegraph minimums (white ≥ 0.33 s, red ≥ 0.80 s), dodge i-frames or enemy behaviour. The coordinator's example of a longer parry window is **not** used, because it would make parries easier.
 - Posture bonuses are small and multiply with level 10's +10% posture. Bosses still die only to a deathblow.
-- Heals happen only at printers, out of combat, once per visit.
+- HP refills at every printer visit, out of combat (4:36 PM). The proposed replacement perks add no healing.
 - Caster finishes colour the katana fittings only. They must not glow white or red, so they can't be read as telegraphs. Chrome highlights must not read as a white parry flash.
 - The giant-punch spectacle parry is unchanged.
 
@@ -406,6 +408,8 @@ The previous six questions were closed by the coordinator. Each answer is **DECI
 6. **Closed:** no extra picked-Miyako squads are un-held; the estimated skilled run is 30.133 min (§5.2).
 
 No home-base questions for Peter remain open here. Scope cuts and the remaining layout and UI details are still proposals.
+
+**New in v0.7.3 (PROPOSED, for Peter):** printers now refill HP too (DECIDED (coordinator), open to change if Peter objects, 4:36 PM), so P1 and P3 are redundant. Are the replacement perks OK: P1 Mana cell, +10 max mana; P3 Posture service, posture reset to 0 per printer visit and +5% posture damage from stolen signature moves? Costs stay 100 / 160 / 310 (§4.2).
 
 ## AI tools used
 

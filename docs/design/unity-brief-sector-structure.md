@@ -3,7 +3,9 @@
 > **For:** Unity agent. Follow `docs/branch-guideline.md`. Do not commit from this brief's author; the coordinator commits.
 > **Code reference:** `zurgace/aigamejamarpg` `claude-mode` at **`58a5f9b`** (read-only). Paths are relative to `Assets/_Game/Scripts/` unless they start with `Assets/` or `docs/`.
 > **Design:** [sector-structure-spec.md](sector-structure-spec.md), [resources-spec.md](resources-spec.md), GDD v0.7.2.
-> **Status:** structure **DECIDED (Peter, 4:19 PM)**; layout sizes, the S2 trial and minutes **PROPOSED**. Build with greybox placeholders until World delivers kit pieces.
+> **Status:** structure **DECIDED (Peter, 4:19 PM)**; layout sizes and minutes **PROPOSED**. Build with greybox placeholders until World delivers kit pieces.
+> **Coordinator calls, 4:36 PM, each DECIDED (coordinator), open to change if Peter objects:** S2 wall-run trial inside the S2 jump-quest map only, never saved, from a salvaged gear shard at the entrance that burns out at the exit; final approach hallway → rest → Cradle; S1 skybridge after the city; keep the current lengths.
+> **Coordinator Unity build order (4:36 PM):** resources first, then the sector structure with Sector 4 deferred, then the signature moves. This brief is second, and its step 6 (Sector 4) is deferred.
 > **Depends on:** home-base step 1 link and return (`Flow/HomeBaseTravel.cs`), and the stamina bar with its soft-lock guard from [unity-brief-resources.md](unity-brief-resources.md) step 1 before jump quests are tuned.
 
 ## Build order (cheapest playable slice first)
@@ -51,16 +53,17 @@ A K1 printer room with the printer hidden and a rest pad added.
 - `Flow/RunState.cs` — `AcrobaticsUnlocked`.
 
 ### Build
-- Order: hallway A (entry, S2-S1) → **S2-RC** → hallway B (S2-S2, Target S2-S3) → jump quest (trial pylon, G1, W1, W2) → pre-boss K1 → boss. Keep the post-boss route.
+- Order: hallway A (entry, S2-S1) → **S2-RC** → hallway B (S2-S2, Target S2-S3) → jump quest (salvaged gear shard, G1, W1, W2) → pre-boss K1 → boss. Keep the post-boss route.
 - Keep squad IDs `S2_S1`, `S2_S2`, `S2_S3`.
 - **Trial:** `WallRunTrial` true only inside the jump-quest volume. Allow wall run and wall jump when `AcrobaticsUnlocked || WallRunTrial`. Cliff dive still needs `AcrobaticsUnlocked`. Clear the trial at the exit gate before the pre-boss printer. Never save it as an unlock; re-grant on load if the saved checkpoint is inside the course.
-- Prompt at the pylon: "Trial rig: wall-run and wall-jump in this course only."
-- If Peter chooses fallback A, build the course with double-jump gaps only and leave the wall-run lanes as unreachable previews.
+- Pickup: the salvaged gear shard at the entrance, taken with the astral left hand. Prompt: "Salvaged gear shard: wall run and wall jump until the exit." At the exit gate the shard burns out (small spark burst) and the trial clears.
+- Fallback A (double-jump gaps only, wall-run lanes as unreachable previews) applies only if Peter objects to the trial.
 
 ### Acceptance tests
 - [ ] Before slot 2, wall run works inside the S2 jump quest and nowhere else in Sector 2.
 - [ ] Cliff dive does not work in the S2 jump quest.
 - [ ] After the exit gate, wall run is off until the slot 2 gear-tear.
+- [ ] The shard is picked up at the entrance and visibly burns out at the exit; nothing about the trial is saved.
 - [ ] Death inside the course respawns at S2-JQ with the trial on.
 - [ ] G1 still fails without double jump.
 - [ ] XP after Sector 2 is unchanged (345 before boss, 445 after, main path).

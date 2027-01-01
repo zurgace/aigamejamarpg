@@ -32,6 +32,8 @@ namespace Game.Flow
         void Awake()
         {
             RunState.Ensure();
+            if (screen == FlowScreen.Title)
+                Game.Greybox.Sector2FoundryBootstrap.DebugForceNoa = false;
             PauseMenu.Ensure();
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;

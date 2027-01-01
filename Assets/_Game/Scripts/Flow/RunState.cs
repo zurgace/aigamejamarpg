@@ -160,6 +160,7 @@ namespace Game.Flow
             _sceneCheckpoints.Clear();
             _sceneCheckpointIds.Clear();
             SetCheckpoint("CP0", GameFlow.Sector1Scene, new Vector3(0f, 0.9f, 2f));
+            Game.Greybox.Sector2FoundryBootstrap.DebugForceNoa = false;
             FlowEvents.RaiseGirlSelected(chosen.id);
         }
 
@@ -193,6 +194,7 @@ namespace Game.Flow
             _sceneCheckpoints.Clear();
             _sceneCheckpointIds.Clear();
             SetCheckpoint("CP0", GameFlow.Sector1Scene, new Vector3(0f, 0.9f, 2f));
+            Game.Greybox.Sector2FoundryBootstrap.DebugForceNoa = false;
         }
 
         public bool TrySpend(int cost)

@@ -12,8 +12,7 @@ Create `Assets/_Game/Audio/Mixers/GameAudio.mixer`.
 Master                         user master volume
 ├── Music                      user music volume; Lowpass for pause and slow-mo; Highpass for combat
 │   ├── Music_Sector           duck gain; Sector stems: Base, Traversal, Combat rhythm, Combat guitars
-│   ├── Music_Boss             duck gain; boss stems: leads and band for each phase
-│   └── Music_Stings           posture-break, deathblow, victory, defeat and music-box stings
+│   └── Music_Boss             duck gain; boss stems: leads and band for each phase
 ├── Ambience                   user ambience volume
 │   └── Ambience_Bed           duck gain; sector, printer and boss pre-fight loops
 ├── SFX                        user SFX volume
@@ -27,7 +26,8 @@ Master                         user master volume
 │   │   ├── SFX_Enemy_Robot
 │   │   └── SFX_Enemy_Boss
 │   ├── SFX_Telegraph          white/red attack warnings; never ducked
-│   └── SFX_World              scrap pickups, printer, environment one-shots
+│   ├── SFX_World              scrap pickups, printer, environment one-shots
+│   └── Stingers               phase-transition, deathblow sting and nameplate slam; follows the SFX slider, not Music
 ├── UI                         user UI volume; never ducked
 └── Comms                      reserved for comms or loudspeaker cues
 ~~~
@@ -238,8 +238,8 @@ Volume is the AudioSource volume multiplier on top of the file's baked level. Pi
 | `Assets/_Game/Audio/sfx/2027-01-01-set3/glaive_swing_03.wav` | `OnEnemyAttackActive` (first active frame), Boss #1 or another Duelist boss using the glaive moveset; select the swing by `attackId`. Stop or cut if the attack is interrupted by a break; quicker follow-up hits | `SFX/SFX_Enemy/SFX_Enemy_Boss` | `glaive_swing` (01-03) | Pitch 0.95-1.05; vol 0.85-1.00 | Partial 3D, 0.6 |
 | `Assets/_Game/Audio/sfx/2027-01-01-set3/boss_stagger_01.wav` | `OnBossStaggered` (3 perfect parries in a row, 1.5 s stagger) | `SFX/SFX_Enemy/SFX_Enemy_Boss` | Fixed | Pitch 0.98-1.02; vol 1.00 | Partial 3D, 0.5 |
 | `Assets/_Game/Audio/sfx/2027-01-01-set3/deathblow_prompt_01.wav` | `OnBossBroken` (normal or forced), when the deathblow prompt appears. Play about 0.15-0.25 s after `posture_break` so they do not mask each other (assumption) | `SFX/SFX_Combat/SFX_Finisher` | Fixed | Pitch 1.00; vol 1.00 | 2D, 0 |
-| `Assets/_Game/Audio/sfx/2027-01-01-set3/phase_transition_stinger_01.wav` | `OnDeathblowStarted` for a non-final deathblow (segment 1). The 2.667 s file spans the deathblow and the phase transition (2.67 s, 2 bars at 180 BPM, from the deathblow start) and ends when Phase 2 starts. Do not play it on the final deathblow **(assumption: start point)** | `Music/Music_Stings` | Fixed | Pitch 1.00; vol 1.00 | 2D, 0 |
-| `Assets/_Game/Audio/sfx/2027-01-01-set3/nameplate_slam_01.wav` | `OnBossNameplate`, first intro at 2.67 s (downbeat of bar 3). On retry the nameplate shows at the start of the 2.67 s retry intro (proposed), so play it on `OnBossIntroStarted` with `isRetry = true` **(assumption)** | `SFX/SFX_World` | Fixed | Pitch 1.00; vol 1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/phase_transition_stinger_01.wav` | `OnDeathblowStarted` for a non-final deathblow (segment 1). The 2.667 s file spans the deathblow and the phase transition (2.67 s, 2 bars at 180 BPM, from the deathblow start) and ends when Phase 2 starts. Do not play it on the final deathblow **(assumption: start point)** | `SFX/Stingers` | Fixed | Pitch 1.00; vol 1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/nameplate_slam_01.wav` | `OnBossNameplate`, first intro at 2.67 s (downbeat of bar 3). On retry the nameplate shows at the start of the 2.67 s retry intro (proposed), so play it on `OnBossIntroStarted` with `isRetry = true` **(assumption)** | `SFX/Stingers` | Fixed | Pitch 1.00; vol 1.00 | 2D, 0 |
 | `Assets/_Game/Audio/sfx/2027-01-01-set3/boss_shutdown_01.wav` | `OnBossShutdown`, start of the 2.5 s defeat Timeline. Replaces the temporary `robot_enemy_destroy` reuse | `SFX/SFX_Enemy/SFX_Enemy_Boss` | Fixed | Pitch 1.00; vol 1.00 | Partial 3D, 0.5 |
 | `Assets/_Game/Audio/sfx/2027-01-01-set3/perfect_parry_01.wav` | Player-side `OnParryResolved` with `result = Perfect`. Replaces the temporary use of `parry_clang_02`/`04` | `SFX/SFX_Combat/SFX_Parry` | `perfect_parry` (01-04) | Pitch 1.00-1.03; vol 0.97-1.00 | Partial 3D, 0.3 |
 | `Assets/_Game/Audio/sfx/2027-01-01-set3/perfect_parry_02.wav` | Player-side `OnParryResolved` with `result = Perfect`. Replaces the temporary use of `parry_clang_02`/`04` | `SFX/SFX_Combat/SFX_Parry` | `perfect_parry` (01-04) | Pitch 1.00-1.03; vol 0.97-1.00 | Partial 3D, 0.3 |

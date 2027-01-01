@@ -141,18 +141,21 @@ namespace Game.Greybox
         void PlaceApproachSquads(Transform player)
         {
             var run = RunState.Ensure();
-            PlaceSquad("FINAL_S1", player, new Vector3(0f, 1f, -66f), SquadTrigger.BuildFinalMvpS1("FINAL_S1", new Vector3(0f, 0f, -64f)), run.SquadCleared("FINAL_S1"), 10);
-            PlaceSquad("FINAL_S2", player, new Vector3(0f, 1f, -46f), SquadTrigger.BuildFinalMvpS2("FINAL_S2", new Vector3(0f, 0f, -44f)), run.SquadCleared("FINAL_S2"), 15);
+            PlaceSquad("FINAL_S1", player, new Vector3(0f, 4f, -66f), SquadTrigger.BuildFinalMvpS1("FINAL_S1", new Vector3(0f, 0f, -64f)), run.SquadCleared("FINAL_S1"), 2, 16f, -72f, -56f);
+            PlaceSquad("FINAL_S2", player, new Vector3(0f, 4f, -46f), SquadTrigger.BuildFinalMvpS2("FINAL_S2", new Vector3(0f, 0f, -44f)), run.SquadCleared("FINAL_S2"), 7, 16f, -52f, -36f);
         }
 
-        static void PlaceSquad(string id, Transform player, Vector3 trigger, SquadWave[] waves, bool cleared, int bonus)
+        static void PlaceSquad(string id, Transform player, Vector3 trigger, SquadWave[] waves, bool cleared, int bonus, float width, float entryZ, float exitZ)
         {
             if (cleared)
                 return;
             var go = new GameObject("SquadTrigger_" + id);
             var squad = go.AddComponent<SquadTrigger>();
-            squad.Configure(id, 1, player, trigger, new Vector3(14f, 4f, 2f), waves);
+            squad.Configure(id, 1, player, trigger, new Vector3(width, 12f, 3f), waves);
             squad.ClearBonusXp = bonus;
+            var entry = GreyboxPlay.Box(id + "_EntryBarrier", new Vector3(0f, 4f, entryZ), new Vector3(width, 8f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
+            var exit = GreyboxPlay.Box(id + "_ExitBarrier", new Vector3(0f, 4f, exitZ), new Vector3(width, 8f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
+            squad.SetBarriers(entry, exit);
         }
 
         static void PlaceCheckpoint(string id, Vector3 trigger, Vector3 respawn)

@@ -16,6 +16,7 @@ namespace Game.Audio
         public AudioClip deathblowFinal;
         public AudioClip bossShutdown;
         public AudioClip phaseTransitionStinger;
+        public AudioClip nameplateSlam;
         public AudioClip[] telegraphWhite;
         public AudioClip telegraphWhiteLong;
         public AudioClip[] telegraphRed;

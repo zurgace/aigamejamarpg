@@ -34,6 +34,7 @@ MonoBehaviour:
   deathblowFinal: {fileID: 8300000, guid: 357abc8afdc3bc4c0f21b77108fa0323, type: 3}
   bossShutdown: {fileID: 8300000, guid: 75ecaa6e3a4140d2a3c7bd4b4f033c3f, type: 3}
   phaseTransitionStinger: {fileID: 8300000, guid: d64ad48f87b44111babb3f9d14081442, type: 3}
+  nameplateSlam: {fileID: 8300000, guid: 8c84b7bcdafb4087842822ecc348eed3, type: 3}
   telegraphWhite:
   - {fileID: 8300000, guid: 0ffbdc51ef634fc2a46c6e0d73114508, type: 3}
   - {fileID: 8300000, guid: 565d6a8bd65d4efdb85bc460c6681b2b, type: 3}

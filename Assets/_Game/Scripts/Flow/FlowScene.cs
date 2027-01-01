@@ -230,7 +230,7 @@ namespace Game.Flow
         {
             var run = RunState.Ensure();
             GUI.Box(new Rect(40, 30, Screen.width - 80, Screen.height - 60), "Pick 1 of 8");
-            GUI.Label(new Rect(60, 60, Screen.width - 120, 24), "Choose the girl for this run. The other rivals are drawn from the seed.");
+            GUI.Label(new Rect(60, 60, Screen.width - 120, 24), "Choose the girl for this run. The three bosses follow the fixed slot order.");
 
             var girls = run.Girls();
             System.Array.Sort(girls, (a, b) => a.order.CompareTo(b.order));
@@ -278,16 +278,17 @@ namespace Game.Flow
         {
             var run = RunState.Ensure();
             string chosen = string.IsNullOrEmpty(run.ChosenName) ? "her" : run.ChosenName;
+            string sector1 = run.BossNameForSector("sector1");
+            string sector2 = run.BossNameForSector("sector2");
             string sector3 = run.BossNameForSector("sector3");
-            string pickNote = run.ChosenId == "G1"
-                ? "You picked Lian. The Sector 1 fight is still Lian, the only built Duelist.\n"
-                : "";
             string body =
                 "The other seven surround " + chosen + ".\n" +
-                pickNote +
-                "Sector 1 fight: Lian\n" +
-                "Sector 3: " + sector3 + "\n" +
-                KidnappingLine(run, "Lian") + "\n" +
+                "Sector 1 fight: " + sector1 + "\n" +
+                "Sector 2 fight: " + sector2 + "\n" +
+                "Sector 3 fight: " + sector3 + "\n" +
+                KidnappingLine(run, sector1) + "\n" +
+                KidnappingLine(run, sector2) + "\n" +
+                KidnappingLine(run, sector3) + "\n" +
                 Banter.Format("We'll take {chosen} down to the cradle. The rest of you, hold your sectors.") + "\n" +
                 "Run seed: " + (run.Lineup != null ? run.Lineup.seed : "");
             DrawCard("Kidnapping", body, "Continue", ContinueFromKidnapping);
@@ -309,12 +310,18 @@ namespace Game.Flow
             });
         }
 
-        static string KidnappingLine(RunState run, string sector1Name)
+        static string KidnappingLine(RunState run, string bossName)
         {
-            var girl = run.FindGirl("G1");
-            if (girl == null || string.IsNullOrEmpty(girl.kidnapping))
-                return sector1Name;
-            return "Lian: " + Banter.Format(girl.kidnapping);
+            var girls = run.Girls();
+            if (girls != null)
+            {
+                foreach (var girl in girls)
+                {
+                    if (girl != null && girl.displayName == bossName && !string.IsNullOrEmpty(girl.kidnapping))
+                        return girl.displayName + ": " + Banter.Format(girl.kidnapping);
+                }
+            }
+            return bossName;
         }
 
         string SectorBody(string place)

@@ -73,22 +73,22 @@ namespace Game.Greybox
 
         void TickKidnapping()
         {
-            // MVP kidnapping is 22 s: two bosses, then the drone exits through the floor hatch.
+            // Kidnapping shows all three saved bosses, then the drone exits through the floor hatch.
             if (_time < 3f)
             {
                 _line = "The other seven surround " + ChosenName() + ".";
                 Frame(new Vector3(-7.5f, 4f, -6.5f), new Vector3(0f, 1f, 0f), 36f);
             }
-            else if (_time < 11f)
+            else if (_time < 12f)
             {
-                int boss = _time < 7f ? 0 : 1;
+                int boss = _time < 6f ? 0 : _time < 9f ? 1 : 2;
                 StepBoss(boss);
                 _line = BossLine(boss);
                 Frame(new Vector3(-7.5f, 4f, -6.5f), new Vector3(0f, 1f, 0f), 36f);
             }
             else if (_time < 16f)
             {
-                float u = Mathf.InverseLerp(11f, 16f, _time);
+                float u = Mathf.InverseLerp(12f, 16f, _time);
                 if (_drone != null)
                     _drone.position = Vector3.Lerp(new Vector3(0f, 6f, 0f), new Vector3(0f, 1.1f, 0f), u);
                 if (_time < 12f)
@@ -155,7 +155,7 @@ namespace Game.Greybox
                 return;
             u = Mathf.Clamp01(u);
             float radius = Mathf.Lerp(2.25f, 3.6f, u);
-            for (int i = 0; i < run.Lineup.bossIds.Count && i < 2; i++)
+            for (int i = 0; i < run.Lineup.bossIds.Count && i < 3; i++)
             {
                 string id = run.Lineup.bossIds[i];
                 var girl = run.FindGirl(id);

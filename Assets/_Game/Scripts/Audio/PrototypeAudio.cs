@@ -4,6 +4,7 @@ using Game.Data;
 using Game.Enemies;
 using Game.Player;
 using UnityEngine;
+using UnityEngine.Audio;
 
 namespace Game.Audio
 {
@@ -52,6 +53,9 @@ namespace Game.Audio
         float _scrapUntil;
         float _playerHp = -1f;
         bool _gearTearSkipped;
+        AudioSource _stingerSource;
+        AudioMixerGroup _stingers;
+        bool _nameplateWasVisible;
 
         public static void Ensure()
         {
@@ -77,6 +81,16 @@ namespace Game.Audio
                 _katanaLayers[i] = CreateSource(false);
             for (int i = 0; i < _pool.Length; i++)
                 _pool[i] = CreateSource(false);
+            _stingerSource = CreateSource(false);
+            var mixer = Resources.Load<AudioMixer>("Audio/GameAudio");
+            if (mixer != null)
+            {
+                var groups = mixer.FindMatchingGroups("Stingers");
+                if (groups != null && groups.Length > 0)
+                    _stingers = groups[0];
+            }
+            if (_stingers != null)
+                _stingerSource.outputAudioMixerGroup = _stingers;
         }
 
         AudioSource CreateSource(bool loop)
@@ -192,6 +206,20 @@ namespace Game.Audio
             }
             if (_katanaCombo > 0 && Time.unscaledTime > _katanaComboUntil)
                 ResetKatanaCombo();
+
+            bool visible = false;
+            foreach (var behaviour in FindObjectsByType<MonoBehaviour>())
+            {
+                var boss = behaviour as Game.Combat.IBossHud;
+                if (boss != null && boss.NameplateVisible)
+                {
+                    visible = true;
+                    break;
+                }
+            }
+            if (visible && !_nameplateWasVisible)
+                PlayStinger(_bank != null ? _bank.nameplateSlam : null, 1f);
+            _nameplateWasVisible = visible;
         }
 
         void HandleParry(ContactResult result, GameObject attacker, GameObject defender, int attackId)
@@ -387,7 +415,7 @@ namespace Game.Audio
             if (isFinal && _bank.bossShutdown != null)
                 Play(_bank.bossShutdown, 1f, 1f);
             else
-                Play(isFinal ? _bank.deathblowFinal : _bank.deathblowStandard, 1f, 1f);
+                PlayStinger(isFinal ? _bank.deathblowFinal : _bank.deathblowStandard, 1f);
         }
 
         void HandleDeathblowStarted(IDeathblowTarget target)
@@ -395,7 +423,7 @@ namespace Game.Audio
             var boss = target as DuelistBossController;
             if (boss == null || boss.Segment >= 2 || _bank == null)
                 return;
-            Play(_bank.phaseTransitionStinger, 1f, 1f);
+            PlayStinger(_bank.phaseTransitionStinger, 1f);
         }
 
         void HandleRespawned()
@@ -484,7 +512,7 @@ namespace Game.Audio
 
         void HandleGauntletLanded(GameObject boss, bool forced)
         {
-            Play(_bank != null ? _bank.deathblowStandard : null, 1f, 0.7f);
+            PlayStinger(_bank != null ? _bank.deathblowStandard : null, 0.7f);
         }
 
         void HandleRingWarning(string ringId)
@@ -718,6 +746,15 @@ namespace Game.Audio
         static bool HasClips(AudioClip[] clips)
         {
             return clips != null && clips.Length > 0 && clips[0] != null;
+        }
+
+        void PlayStinger(AudioClip clip, float volume)
+        {
+            if (clip == null || _stingerSource == null)
+                return;
+            _stingerSource.pitch = 1f;
+            _stingerSource.volume = volume;
+            _stingerSource.PlayOneShot(clip, volume);
         }
 
         void Play(AudioClip clip, float pitch, float volume)

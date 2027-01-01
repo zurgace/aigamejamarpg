@@ -48,6 +48,16 @@ namespace Game.Greybox
             player.SetFallRespawnY(FallPlane(checkpointId));
         }
 
+        void OnGUI()
+        {
+            var run = RunState.Instance;
+            var player = FindAnyObjectByType<ThirdPersonPlayerController>();
+            if (run == null || player == null || player.transform.position.y > -4f)
+                return;
+            string chosen = string.IsNullOrEmpty(run.ChosenName) ? "Her" : run.ChosenName;
+            GUI.Label(new Rect(Screen.width * 0.5f - 280f, 84f, 560f, 28f), chosen + ": \"Don't talk to them too much.\"");
+        }
+
         // Kill plane sits 6-8 m below the lowest walkable floor before the next checkpoint.
         // Start to C1: lowest floor Y -16, plane -24.
         // C1 to C2: T2_DashLand and S2_Deck at Y -30, C2 at Y -32, plane -38.
@@ -141,9 +151,9 @@ namespace Game.Greybox
         void PlaceSquads(Transform player)
         {
             var run = RunState.Ensure();
-            PlaceSquad("S3_S1", 1, player, new Vector3(-23.33f, -13f, 5.61f), new Vector3(18f, 4f, 2f), SquadTrigger.BuildS3MvpS1("S3_S1", new Vector3(-23.33f, -14f, 5.61f)), run.SquadCleared("S3_S1"), -23.33f, -14f, 5.61f, 18f, 171.5f, 11);
-            PlaceSquad("S3_S2", 2, player, new Vector3(17.61f, -29f, 16.3f), new Vector3(20f, 4f, 2f), SquadTrigger.BuildS3MvpS2("S3_S2", new Vector3(17.61f, -30f, 16.3f)), run.SquadCleared("S3_S2"), 17.61f, -30f, 16.3f, 20f, 292.6f, 10);
-            PlaceSquad("S3_S3", 2, player, new Vector3(3.78f, -45f, -23.7f), new Vector3(22f, 4f, 2f), SquadTrigger.BuildS3MvpS3("S3_S3", new Vector3(3.78f, -46f, -23.7f)), run.SquadCleared("S3_S3"), 3.78f, -46f, -23.7f, 22f, 53.6f, 11);
+            PlaceSquad("S3_S1", 1, player, new Vector3(-23.33f, -13f, 5.61f), new Vector3(18f, 4f, 2f), SquadTrigger.BuildS3MvpS1("S3_S1", new Vector3(-23.33f, -14f, 5.61f)), run.SquadCleared("S3_S1"), -23.33f, -14f, 5.61f, 18f, 171.5f, 3);
+            PlaceSquad("S3_S2", 2, player, new Vector3(17.61f, -29f, 16.3f), new Vector3(20f, 4f, 2f), SquadTrigger.BuildS3MvpS2("S3_S2", new Vector3(17.61f, -30f, 16.3f)), run.SquadCleared("S3_S2"), 17.61f, -30f, 16.3f, 20f, 292.6f, 2);
+            PlaceSquad("S3_S3", 2, player, new Vector3(3.78f, -45f, -23.7f), new Vector3(22f, 4f, 2f), SquadTrigger.BuildS3MvpS3("S3_S3", new Vector3(3.78f, -46f, -23.7f)), run.SquadCleared("S3_S3"), 3.78f, -46f, -23.7f, 22f, 53.6f, 3);
         }
 
         static void PlaceSquad(string id, int fight, Transform player, Vector3 trigger, Vector3 size, SquadWave[] waves, bool cleared, float x, float y, float z, float width, float heading, int bonus)

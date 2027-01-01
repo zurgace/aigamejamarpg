@@ -97,6 +97,8 @@ namespace Game.Greybox
             Pad("S3_Pad_R", 6f, 494f, -9f, 4f, 4f);
 
             Checkpoint("CP0", new Vector3(0f, 0.9f, 2f), new Vector3(0f, 1f, 2f));
+            Checkpoint("CP_S1_PRE", new Vector3(0f, -9.1f, 340f), new Vector3(0f, -9f, 342f));
+            Checkpoint("CP_S1_POST", new Vector3(0f, -9.1f, 510f), new Vector3(0f, -9f, 512f));
             Checkpoint("CP1", new Vector3(0f, -25.1f, 626f), new Vector3(0f, -25f, 624f));
             RecolorRoom();
             Game.Flow.PrinterStation.Create("sector1_k1", new Vector3(-4f, -26f, 630f), new Vector3(-1f, -25.1f, 630f), 1);
@@ -114,16 +116,17 @@ namespace Game.Greybox
             var run = RunState.Ensure();
             PlaceSquad("S1", 1, player, new Vector3(0f, -9f, 352f), new Vector3(18f, 4f, 2f), SquadTrigger.BuildS1(new Vector3(0f, -10f, 350f)), run.SquadCleared("S1"), 18f, 350f, 368f, -10f);
             PlaceSquad("S2", 2, player, new Vector3(0f, -9f, 430f), new Vector3(20f, 4f, 2f), SquadTrigger.BuildS2(new Vector3(0f, -10f, 428f)), run.SquadCleared("S2"), 20f, 428f, 448f, -10f);
-            PlaceSquad("S3", 3, player, new Vector3(0f, -9f, 478f), new Vector3(22f, 4f, 2f), SquadTrigger.BuildS3(new Vector3(0f, -10f, 476f)), run.SquadCleared("S3"), 22f, 476f, 498f, -10f);
+            PlaceSquad("S3", 3, player, new Vector3(0f, -9f, 478f), new Vector3(22f, 4f, 2f), SquadTrigger.BuildS3(new Vector3(0f, -10f, 476f)), run.SquadCleared("S3"), 22f, 476f, 498f, -10f, 2);
         }
 
-        static void PlaceSquad(string id, int fight, Transform player, Vector3 trigger, Vector3 size, SquadWave[] waves, bool cleared, float width, float entryZ, float exitZ, float floorY)
+        static void PlaceSquad(string id, int fight, Transform player, Vector3 trigger, Vector3 size, SquadWave[] waves, bool cleared, float width, float entryZ, float exitZ, float floorY, int bonus = 10)
         {
             if (cleared)
                 return;
             var go = new GameObject("SquadTrigger_" + id);
             var squad = go.AddComponent<SquadTrigger>();
             squad.Configure(id, fight, player, trigger, size, waves);
+            squad.ClearBonusXp = bonus;
             var entry = GreyboxPlay.Box(id + "_EntryBarrier", new Vector3(0f, floorY + 2f, entryZ), new Vector3(width, 4f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
             var exit = GreyboxPlay.Box(id + "_ExitBarrier", new Vector3(0f, floorY + 2f, exitZ), new Vector3(width, 4f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
             squad.SetBarriers(entry, exit);

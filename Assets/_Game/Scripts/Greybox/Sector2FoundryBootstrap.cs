@@ -79,6 +79,11 @@ namespace Game.Greybox
                 hint = "Jump to self-catch.";
             if (hint != null)
                 GUI.Label(new Rect(Screen.width * 0.5f - 260f, 48f, 520f, 28f), hint);
+            if (run != null && z > 8f && z < 28f)
+            {
+                string chosen = string.IsNullOrEmpty(run.ChosenName) ? "Her" : run.ChosenName;
+                GUI.Label(new Rect(Screen.width * 0.5f - 280f, 84f, 560f, 28f), chosen + ": \"I'm keeping track of how long you've been gone.\"");
+            }
             if (_kitMissing)
                 GUI.Label(new Rect(16f, Screen.height - 28f, 520f, 22f), "Sector 2 kit prefabs need an Editor reimport.");
         }
@@ -281,18 +286,21 @@ namespace Game.Greybox
         void PlaceSquads(Transform player)
         {
             var run = RunState.Ensure();
-            PlaceSquad("S2_S1", player, new Vector3(0f, 1f, 18f), SquadTrigger.BuildS2MvpS1("S2_S1", new Vector3(0f, 0f, 25f)), run.SquadCleared("S2_S1"), 15, 18f);
-            PlaceSquad("S2_S2", player, new Vector3(0f, 1f, 68f), SquadTrigger.BuildS2MvpS2("S2_S2", new Vector3(0f, 0f, 76f)), run.SquadCleared("S2_S2"), 16, 20f);
+            PlaceSquad("S2_S1", player, new Vector3(0f, 4f, 18f), SquadTrigger.BuildS2MvpS1("S2_S1", new Vector3(0f, 0f, 25f)), run.SquadCleared("S2_S1"), 7, 18f, 16f, 34f);
+            PlaceSquad("S2_S2", player, new Vector3(0f, 4f, 68f), SquadTrigger.BuildS2MvpS2("S2_S2", new Vector3(0f, 0f, 76f)), run.SquadCleared("S2_S2"), 8, 20f, 66f, 86f);
         }
 
-        static void PlaceSquad(string id, Transform player, Vector3 trigger, SquadWave[] waves, bool cleared, int bonus, float width)
+        static void PlaceSquad(string id, Transform player, Vector3 trigger, SquadWave[] waves, bool cleared, int bonus, float width, float entryZ, float exitZ)
         {
             if (cleared)
                 return;
             var go = new GameObject("SquadTrigger_" + id);
             var squad = go.AddComponent<SquadTrigger>();
-            squad.Configure(id, 1, player, trigger, new Vector3(width, 4f, 2f), waves);
+            squad.Configure(id, 1, player, trigger, new Vector3(width, 12f, 3f), waves);
             squad.ClearBonusXp = bonus;
+            var entry = GreyboxPlay.Box(id + "_EntryBarrier", new Vector3(0f, 4f, entryZ), new Vector3(width, 8f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
+            var exit = GreyboxPlay.Box(id + "_ExitBarrier", new Vector3(0f, 4f, exitZ), new Vector3(width, 8f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
+            squad.SetBarriers(entry, exit);
         }
 
         void SpawnBoss(Transform player)

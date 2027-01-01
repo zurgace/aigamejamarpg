@@ -64,3 +64,35 @@ These are kit decisions where the spec leaves details open, in addition to value
 
 ## Previews
 All 15 preview images are readable. Previews 02–06 were rendered within the full spiral, and other tiers partly obscure some of those checks; 06b shows S3-C from above as a straight reconstruction. Use `gap_check.json` for the numeric values.
+
+
+## Telegraph-safe material pass (2027-01-01, PROPOSED palette adjustment)
+
+White #FFFFFF and red #E0402F are reserved for gameplay telegraphs. This pass supersedes the earlier pale-steel and bright-cyan atlas colours. All hex values below are sRGB.
+
+- **Audit:** albedo contained pale steel up to #D6DAE0, and the default banner material was #DDDFE3 with gold emission. Cyan albedo and emission reached #62F9FA, rendered with the shared atlas emission strength of 2.4. The three Blender materials also had a default viewport colour of #E7E7E7.
+- **Red:** none found in the albedo or emission textures, either before or after this pass. The only warm albedo colours are the existing gold trim.
+- **Vertex colours:** all 98 render meshes use the greyscale `Color` attribute as an ambient-occlusion multiplier, ranging from #AFAFAF to #FFFFFF in sRGB. White means unoccluded; it is not a surface colour, and the current materials do not connect this attribute to the shader. These values were left unchanged. Colliders have no vertex colours.
+
+| Element | Before | After |
+|---|---|---|
+| Main atlas panels (cell 0,0) | pale steel #B0B5BC | matte ivory #9E9A90 |
+| Panel seams | #7C8086 | #706C64 |
+| Panel rivets | #C8CBD0 | #A8A49A |
+| Panel edge highlight | #D6DAE0 | #ACA89E |
+| Cyan route albedo, outer / centre | #3CDFE7 / #62F9FA | #2E9FAA / #35909C |
+| Cyan route emission, outer / centre | #3CDFE7 / #62F9FA | #0C4C54 / #105860 |
+| Banner default `M_S3_GirlAccent_Swappable` | #DDDFE3 | matte jade #4B7A69 |
+| Banner emission | #E6D1A2 at strength 0.4 | #000000 at strength 0 |
+
+The ivory panels and default banner are non-metallic, have roughness 0.88 and no emission, matching the Sector 4 limits. Ivory atlas pixels are at or below RGB (172, 168, 158). Blender viewport colours now show ivory #9E9A90 for the atlas, jade #4B7A69 for the banner and green #35A853 for the bypass; the bypass shader colour itself is unchanged.
+
+The dark steel, hex floor panels and midnight-blue surfaces retain their albedo colours, but their reflections previously produced bright white patches under the preview lighting. They now use roughness 0.88. Metallic values changed from 180/255 to 24/255 for dark steel, from 90/255 to 0 for hex panels, and from 120/255 to 24/255 for midnight-blue surfaces.
+
+Gold trim, lift blue #2878D0 and purple #8E5BD8 are unchanged to retain the Crown Spire identity. Purple remains only on `s3_checkpoint_pad_2x2`, `s3_printer_4x4` and `s3_c23_boss_gate_6x6`. The shared atlas emission strength remains 2.4 so those retained signals keep their existing glow; the cyan emission texture itself was reduced. Runtime swaps of the banner material should also use dark or saturated colours and avoid white and red.
+
+Geometry, object and material names, UVs, material assignments, triangle counts and vertex colours are unchanged.
+
+**Re-export completed:** all 50 FBX and 50 GLB files were re-exported from the updated Blender source with the kit export pipeline. The FBX round-trip check passed 50/50. Names, pivots, bounds and triangle counts are unchanged: 13,568 LOD0, 5,124 LOD1 and 1,350 collider triangles. All 50 FBX and all 50 GLB files were checked for the updated atlas, and both formats of `s3_boss_banner_frame` contain the matte jade #4B7A69 banner with no emission. The restaged FBX files replace the previous versions. Unity materials that were created separately should still bind the updated external atlas and repack metallic/smoothness if needed.
+
+Comparisons: `previews/15_material_before_after_01_squad_deck.png`, `previews/15_material_before_after_02_boss_approach.png` and `previews/15_material_before_after_03_arena.png`. Each includes white and red test telegraphs that exist only in the preview. The script is `source/render_material_comparison_s3.py`. Earlier previews 01–14 still show the previous materials. Not imported or play-tested in Unity.

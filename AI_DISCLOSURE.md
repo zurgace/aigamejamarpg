@@ -3629,6 +3629,11 @@ Committed placeholder files: concept-art/placeholders/2027-01-01/turnarounds/miy
 - **References consulted:** `docs/design/sector3-greybox-spec.md` (claude-mode commit `132d539bc1f83eedb5a12a66ced1a05a4191097e`, blob `d8654467ff5fba5204bc868e732ed19a124c6bbc`), `docs/GDD.md` v0.6.5, `docs/design/boss-sector3-astra.md`, the earlier Sector 3 blockout and Sector 3 concept art for context.
 - **Committed:** `76a0ba9` imported the kit FBX, atlas and docs. `acb34ec` wired the kit into Sector 3.
 
+## Telegraph-safe material pass (2027-01-01)
+- An AI assistant (Grok Bot, Jam World & Level Artist) wrote the Blender scripts and Python texture changes for this material pass, including the comparison-render script `source/render_material_comparison_s3.py`, and updated the documentation.
+- Blender 5.3.1 (headless) updated the packed textures and materials and rendered the comparison images; Python 3 and Pillow generated the procedural textures and composed the comparisons. All work ran on the agent Linux box.
+- Visual reference: the Sector 4 kit's procedural palette. No external or licensed assets, image models, Tripo or Meshy were used for this pass.
+
 # AI disclosure entry: Lian outfit and plug-suit placeholder pair (2027-01-01)
 
 Placeholder 3D pair for Lian (Sector 1 Boss #1). Elf (TheNoseKnows) owns the final boss art, so these models are placeholders. Committed in `f3568bc`, with material remaps in `9f1641c`. Elf owns the final art.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the 1024x512 4x2 PBR atlas for the Sector 3 Crown Spire modular kit.
 Same cell layout as the Sector 1 kit atlas, recoloured to the Crown Spire palette (spec section 12):
-pale steel, steel shadow, black hex panels, midnight-blue printer walls, gold filigree,
+matte ivory, steel shadow, black hex panels, midnight-blue printer walls, gold filigree,
 cyan routes, purple interactables, lift blue #2878D0. No red anywhere.
 Run: python3 make_textures_s3.py
 """
@@ -42,8 +42,8 @@ def rivets(box, step, col):
         for rx in range(step // 2, CW, step):
             da.ellipse((x0 + rx - 3, y0 + ry - 3, x0 + rx + 3, y0 + ry + 3), fill=col)
 
-# (0,0) charcoal metal, lit  #3A3E47 floor / #30343B walls family
-b = cell(0, 0); brushed(b, (176, 181, 188), 170, 90); seams(b, 64, (124, 128, 134)); rivets(b, 64, (200, 203, 208))
+# (0,0) matte ivory #9E9A90; maximum channel 172, roughness 224/255 (0.88), no emission
+b = cell(0, 0); brushed(b, (158, 154, 144), 0, 224, amp=3); seams(b, 64, (112, 108, 100)); rivets(b, 64, (168, 164, 154))
 # (1,0) charcoal shadow #23262C
 b = cell(1, 0); brushed(b, (110, 114, 120), 180, 110, 4); seams(b, 64, (70, 73, 78))
 # (2,0) black hex heat panels #232429
@@ -68,10 +68,10 @@ for bb in (12, 32, 224, 244):
 for gx in range(16, 256, 32):
     pts = [(x0 + gx, y0 + 64), (x0 + gx + 12, y0 + 128), (x0 + gx, y0 + 192), (x0 + gx - 12, y0 + 128)]
     da.polygon(pts, fill=(224, 192, 122), outline=(145, 112, 52)); dr.polygon(pts, fill=48, outline=95)
-# (1,1) cyan emissive lane #3CDFE7 / #62F9FA
+# (1,1) cyan route lane #2E9FAA / #35909C with reduced emission
 b = cell(1, 1); x0, y0, x1, y1 = b
-da.rectangle(b, fill=(60, 223, 231)); dm.rectangle(b, fill=0); dr.rectangle(b, fill=50); de.rectangle(b, fill=(60, 223, 231))
-da.rectangle((x0, y0 + 72, x1, y0 + 184), fill=(98, 249, 250)); de.rectangle((x0, y0 + 72, x1, y0 + 184), fill=(98, 249, 250))
+da.rectangle(b, fill=(46, 159, 170)); dm.rectangle(b, fill=0); dr.rectangle(b, fill=50); de.rectangle(b, fill=(12, 76, 84))
+da.rectangle((x0, y0 + 72, x1, y0 + 184), fill=(53, 144, 156)); de.rectangle((x0, y0 + 72, x1, y0 + 184), fill=(16, 88, 96))
 # (2,1) purple interactable #8E5BD8 (checkpoint pad, printer console, boss gate seal only)
 b = cell(2, 1); x0, y0, x1, y1 = b
 da.rectangle(b, fill=(142, 91, 216)); dm.rectangle(b, fill=0); dr.rectangle(b, fill=55); de.rectangle(b, fill=(142, 91, 216))
@@ -85,12 +85,19 @@ for sx in range(0, 256, 32):
     da.line((x0 + sx, y0, x0 + sx, y1), fill=(70, 146, 226), width=2)
 
 # Painted neutral edge highlights (Trick #20) on the steel cells, crack seams (Trick #17) on hex
-da.rectangle([3, 3, 252, 252], outline=(214, 218, 224), width=3)
+da.rectangle([3, 3, 252, 252], outline=(172, 168, 158), width=3)
 da.rectangle([259, 3, 508, 252], outline=(150, 154, 160), width=3)
 da.line([(532, 42), (576, 86), (602, 74), (648, 128)], fill=(18, 20, 26), width=2)
 da.line([(690, 165), (722, 198), (748, 190)], fill=(18, 20, 26), width=2)
 # keep hex bleed off neighbours
 da.line((511, 0, 511, 255), fill=(110, 114, 120), width=2)
+
+# Dark steel, hex floor panels and midnight-blue surfaces: suppress glossy white reflections.
+# Preserve their albedo colours; gold trim keeps its metallic finish.
+for col, met in ((1, 24), (2, 0), (3, 24)):
+    box = (col * CW, 0, (col + 1) * CW, 256)
+    metallic.paste(met, box)
+    roughness.paste(224, box)
 
 for name, img in (("albedo", albedo), ("metallic", metallic), ("roughness", roughness), ("emission", emission)):
     img.save(OUT / f"s3_kit_atlas_{name}.png", optimize=True)

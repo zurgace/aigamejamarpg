@@ -8,7 +8,7 @@ LOD0 / LOD1 / _COL per piece, UV2 lightmap UVs, vertex-colour AO.
 Blender (x, y, z) -> Unity (x, z, -y): Blender -Y = Unity +Z (forward), Blender +Z = Unity +Y (up).
 Pieces whose pivot is an entry edge extend along Blender -Y (Unity +Z).
 Layout authority: docs/design/sector3-greybox-spec.md on claude-mode at 132d539 (blob d8654467), with boss-sector3-astra.md and GDD v0.6.5.
-Atlas cells: steel (pale), steel_dk, hex, under = midnight blue #1B2A4A, gold, cyan, purple, lift = lift blue #2878D0.
+Atlas cells: steel (matte ivory), steel_dk, hex, under = midnight blue #1B2A4A, gold, cyan, purple, lift = lift blue #2878D0.
 Bypass green #35A853 uses a second flat material slot (M_S3_BypassGreen).
 """
 import math, json
@@ -68,15 +68,17 @@ except Exception:
     pass
 mat_smoke.blend_method = "BLEND" if hasattr(mat_smoke, "blend_method") else None
 
-# Swappable per-girl accent: neutral default (pale steel + faint gold). Runtime swaps colour per girl.
+# Swappable per-girl accent: matte jade #4B7A69 default. Runtime swaps colour per girl.
 mat_swap = bpy.data.materials.new("M_S3_GirlAccent_Swappable")
 mat_swap.use_nodes = True
 bsdf_s = next(n for n in mat_swap.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-bsdf_s.inputs["Base Color"].default_value = (0.72, 0.74, 0.77, 1.0)
-bsdf_s.inputs["Metallic"].default_value = 0.25
-bsdf_s.inputs["Roughness"].default_value = 0.45
-bsdf_s.inputs["Emission Color"].default_value = (0.79, 0.64, 0.36, 1.0)
-bsdf_s.inputs["Emission Strength"].default_value = 0.4
+bsdf_s.inputs["Base Color"].default_value = (0.07036, 0.194618, 0.141263, 1.0)
+bsdf_s.inputs["Metallic"].default_value = 0.0
+bsdf_s.inputs["Roughness"].default_value = 0.88
+bsdf_s.inputs["Emission Color"].default_value = (0.0, 0.0, 0.0, 1.0)
+bsdf_s.inputs["Emission Strength"].default_value = 0.0
+mat_swap.diffuse_color = (0.07036, 0.194618, 0.141263, 1.0)
+mat.diffuse_color = (0.341914, 0.323143, 0.278894, 1.0)
 
 # World: Sector 3 skybox v2 feel (deep midnight above, pale cool haze below)
 world = bpy.data.worlds.new("W_Sector3_CrownSpire")
@@ -101,6 +103,7 @@ mat_green.use_nodes = True
 _bg = next(n for n in mat_green.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
 _bg.inputs["Base Color"].default_value = (0.045, 0.39, 0.088, 1.0)
 _bg.inputs["Roughness"].default_value = 0.5
+mat_green.diffuse_color = (0.035601, 0.391572, 0.0865, 1.0)
 
 CELLS = {
     "steel": (0, 1), "steel_dk": (1, 1), "hex": (2, 1), "under": (3, 1),

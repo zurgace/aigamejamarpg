@@ -64,3 +64,5 @@ In File Explorer, paste that path into the address bar and press Enter.
 6. Did you get stuck, fall through the floor, or see a frozen menu? Where?
 7. If you had time, did you reach the ending? Roughly how long did it take, and how many times did you die?
 8. Your PC graphics card, how smooth it felt, any crash (attach Player.log), and the 3 most confusing moments.
+
+After playing, please fill in the feedback form: [playtest-feedback-form.md](playtest-feedback-form.md)

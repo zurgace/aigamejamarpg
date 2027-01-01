@@ -1,9 +1,18 @@
-# [TITLE] — Game Design Document v0.5.5 (revised draft)
+# [TITLE] — Game Design Document v0.5.6 (revised draft)
 
 > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
+
+## Changelog v0.5.6 (Jan 1, 2027)
+
+- **New boss fight specs:** `docs/design/boss-sector2-rhea.md` (Sector 2 Brawler, Rhea primary, Noa reuse) and `docs/design/boss-sector3-astra.md` (Sector 3 Conductor and Titan module, Astra primary, Iris and Vela reuse). Both follow the Boss #1 spec's structure, and their new values are marked proposed.
+- **Per-boss music timing (proposed):** Sector 2 at 160 BPM (bar 1.5 s): first intro 4 bars (6 s), retry 2 bars (3 s), deathblow plus transition 2 bars (3 s). Sector 3 at 150 BPM (bar 1.6 s): first intro 4 bars (6.4 s), retry 2 bars (3.2 s), each growth transition **4 bars (6.4 s)** from the deathblow start. The longer transition gives the scale change time and overrides the Boss #1 default for this boss only. Audio hasn't set either tempo yet.
+- **Brawler lock-on:** `lockOnReleaseDistance` is 30 m, so lock-on never drops inside the 28 m arena (§8).
+- **Giant stomp (proposed):** a red Phase 2–3 Titan move, added in the Astra spec. It's listed here so §8.3 and the spec agree.
+- **Telegraph colours:** both new specs cite the existing scheme (white `#FFFFFF` parryable, red `#E0402F` unparryable; §8, §9.1). Only their per-attack assignments are new.
+- **Open decision, fixed vs random bosses (Peter and Elf):** on the Jan 1 call Peter floated assigning the girls to fixed roles. §7.2's seeded random draw stays in force until he and Elf decide. The Rhea and Astra specs are written as fixed sector bosses, and each has a section on what changes if fixed assignment is adopted.
 
 ## Changelog v0.5.5 (Jan 1, 2027)
 
@@ -37,7 +46,7 @@
 ## Changelog v0.5 (Jan 1, 2027)
 
 - **1. Deathblow timing:** the cut, segment removal, hit-stop, camera shake and audio sting now fire from `OnDeathblowImpact` at 0.40 s; both fighters remain locked until the 0.90 s animation ends (§4.1, §4.3, §4.5).
-- **2. Approach dash:** the player's deathblow approach dash is 0.12 s, owned by `player-controller-tuning.md` (§4.3).
+- **2. Approach dash:** the player's deathblow approach dash is 0.12 s, owned by `docs/design/player-controller-tuning.md` (§4.3).
 - **3. Parry event authority:** the player-side `ParryResolver` and its single `OnParryResolved` event are the only source for contact results, audio and VFX (§4.2, §13).
 - **4. Music sync:** Boss #1 intro and phase transition are aligned to 180 BPM music: first intro 5.33 s (4 bars), retry intro 2.67 s (2 bars), and deathblow plus phase transition 2.67 s (2 bars, trimmed from 2.9 s) (§8, §8.1).
 - **5. Sector 1 enemies:** added the art-name mapping, the Striker's delayed white cut and red low sweep, and the second S3 Lancer's cloaking from the encounters spec (§9).
@@ -196,7 +205,7 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 - If segments remain: play a short phase transition (§8.1), reset posture to 0, fill the next segment's HP, and give the boss 1.0 s of armor after the transition.
 - If it was the **final segment**: the boss shuts down. **No boss, including the final boss, can die any other way.** Direct damage, reflected projectiles, Focus moves, hazards and falls only reduce HP and never kill a boss.
 - During a forced break, summoned adds stop attacking until the deathblow resolves. On the final deathblow they shut down too.
-- **Prompt and range:** normal deathblows require the player to be within 2.2 m (in Titan Phases 2–3, measured to the gauntlet core; §8.3). For a forced break, pressing Deathblow within 6.0 m dashes the hero to the boss in **0.12 s**, reading `deathblowApproachTime` from [`player-controller-tuning.md`](design/player-controller-tuning.md) §7.4, which owns player movement values; beyond that, an on-screen marker points to her. Only a fresh Deathblow press triggers it.
+- **Prompt and range:** normal deathblows require the player to be within 2.2 m (in Titan Phases 2–3, measured to the gauntlet core; §8.3). For a forced break, pressing Deathblow within 6.0 m dashes the hero to the boss in **0.12 s**, reading `deathblowApproachTime` from [`docs/design/player-controller-tuning.md`](design/player-controller-tuning.md) §7.4, which owns player movement values; beyond that, an on-screen marker points to her. Only a fresh Deathblow press triggers it.
 - Every deathblow is stylized: a flash, a cut through armor or a core lock, sparks and a shutdown. No gore.
 
 **Robots:** squad robots can be shut down either by HP reaching 0 or by a deathblow while broken. The deathblow-only rule applies to bosses only.
@@ -249,14 +258,14 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 | `forced_deathblow_range` | 6.0 m (hero dashes to boss) |
 | `deathblow_duration` | 0.9 s |
 | `deathblow_impact_time` | 0.40 s (frame 24), via `OnDeathblowImpact` |
-| `deathblowApproachTime` | 0.12 s, within the 0.90 s deathblow; owned by `player-controller-tuning.md` |
+| `deathblowApproachTime` | 0.12 s, within the 0.90 s deathblow; owned by `docs/design/player-controller-tuning.md` |
 | `boss_intro_first` | Boss #1: 5.33 s (4 bars, exactly 16/3 s); nameplate at 2.67 s |
 | `boss_intro_retry` | Boss #1: 2.67 s (2 bars, exactly 8/3 s); skippable after 0.5 s |
 | `boss_deathblow_and_phase_transition` | Boss #1: 2.67 s total (2 bars, exactly 8/3 s) from the start of a non-final deathblow to the next phase |
 | `spectacle_success_posture` | 40 |
 | `spectacle_fail_damage` | 35 |
 | `spectacle_assist_window` | 0.90 s (real time), after 2 consecutive misses |
-| `lockOnReleaseDistance` | Per boss in `SectorData`: default **25 m**; Sector 3 Titan **52 m** in all phases; Heptarch Engine **44 m**. Release only beyond this distance (§5) |
+| `lockOnReleaseDistance` | Per boss in `SectorData`: default **25 m**; Sector 2 Brawler **30 m**; Sector 3 Titan **52 m** in all phases; Heptarch Engine **44 m**. Release only beyond this distance (§5) |
 | `titanCameraDistance` | Sector 3 lock-on camera: P1 default 5.0 m; P2 **6 m**; P3 **8 m** **(proposed)** |
 | `titanCameraTargetHeight` | Sector 3 boss framing point above her feet: P1 default human target; P2 **5 m**; P3 **10 m** (upper body) **(proposed)** |
 | `titanCameraAimHeight` | Sector 3 camera aim height above the player's floor: P1 default; P2 **3 m**; P3 **4.5 m** **(proposed)** |
@@ -481,6 +490,8 @@ Build **three fighting-style archetypes** and **eight distinct character present
 
 ### 7.2 Selection rule: random each run, seeded
 
+> **Open decision (v0.5.6):** Peter is considering fixed boss assignments instead of this random draw. This rule stands until Peter and Elf decide. See §12 of `docs/design/boss-sector3-astra.md` and §1.2 of `docs/design/boss-sector2-rhea.md` for what would change.
+
 Roll the whole lineup **once per run**, when the player confirms the chosen girl, before the kidnapping starts. Every new run rolls again, including "play again" after the ending.
 
 1. Generate a **32-bit seed** for the run (or use a debug seed). Create a dedicated random generator from that seed, separate from the random numbers used by combat and VFX.
@@ -701,7 +712,7 @@ General boss rules:
 | Boss arena | Diameter | `lockOnReleaseDistance` | Environmental hazards (§8.6) |
 |---|---|---|---|
 | Sector 1 — Duelist | 24 m | 25 m | None specified |
-| Sector 2 — Brawler | **28 m** (radius 14 m) | 25 m | Steam vents, Phase 2 only |
+| Sector 2 — Brawler | **28 m** (radius 14 m) | **30 m** | Steam vents, Phase 2 only |
 | Sector 3 — Titan | **48 m** (radius 24 m) | **52 m** | None in any phase |
 | Final — Heptarch Engine | 40 m (radius 20 m) | **44 m** | None |
 

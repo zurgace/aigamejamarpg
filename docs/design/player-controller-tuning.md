@@ -1,6 +1,6 @@
 # Player controller tuning targets — Unity URP
 
-> **Source of truth:** [GDD.md](../GDD.md) v0.5. Values marked **GDD** are reused exactly. Every value or behavior marked **proposed** is an addition for this spec. **Derived** values are calculated from those rules. Frames are conversions at 60 FPS (1 frame = 16.667 ms); store seconds and do not round stored values. Times are scaled gameplay time unless marked **real time**. Base character unless a row says otherwise.
+> **Source of truth:** [docs/GDD.md](../GDD.md) v0.5. Values marked **GDD** are reused exactly. Every value or behavior marked **proposed** is an addition for this spec. **Derived** values are calculated from those rules. Frames are conversions at 60 FPS (1 frame = 16.667 ms); store seconds and do not round stored values. Times are scaled gameplay time unless marked **real time**. Base character unless a row says otherwise.
 
 ## 1. Ground movement
 
@@ -302,7 +302,7 @@ The GDD lists 0.10 s hitstop for parry without distinguishing normal parry in th
 | Dash offset | Camera pulls back **+0.5 m** and FOV increases to **82°**, over 0.05 s; return over 0.20 s after dash | proposed |
 | Wall-run offset | Roll camera **4°** away from the wall; shift **0.35 m** away from the wall; FOV **78°**. Blend in 0.15 s, out 0.20 s | proposed |
 | Rail offset | FOV **80°**; pull back +0.3 m | proposed |
-| Giant / Titan framing | Pull back to 7 m and raise pivot by 2 m to keep boss telegraphs visible | proposed |
+| Giant / Titan framing | Superseded: use the GDD's per-phase Titan camera settings (`titanCameraDistance`, etc.; Phase 3 pulls back to 8 m and targets the upper body) | GDD v0.5.3+ |
 | Perfect parry kick | Camera impulse 0.10 m; spectacle parry impulse 0.25 m; both 0.15 s real time | proposed |
 | Accessibility | Camera shake and roll sliders 0–100%; reduce motion disables roll | proposed |
 

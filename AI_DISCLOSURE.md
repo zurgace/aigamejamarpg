@@ -264,6 +264,8 @@ No images for this work were generated with the local stable-diffusion.cpp setup
 | `docs/GDD.md` | Grok Bot (Jam Game & Boss Designer) | GDD v0.3 revision: seeded random boss selection, seed display and debug override, data-driven final-boss banter and portraits, and updated QA plan | Jan 1, 2027 (America/Detroit) | [xAI Terms of Service](https://x.ai/legal/terms-of-service). Commercial use needs check. |
 | `docs/overview.md` | Grok Bot (Jam Game & Boss Designer and the coordinator) | Game overview for the current design (GDD v0.3). The file's own note says "Written with Grok Bot, Jan 1, 2027." | Jan 1, 2027 | [xAI Terms of Service](https://x.ai/legal/terms-of-service). Commercial use needs check. |
 
+The two boss specs `docs/design/boss-sector2-rhea.md` and `docs/design/boss-sector3-astra.md`, and GDD v0.5.6, were written with Grok Bot (the Jam Designer bot) on 2027-01-01.
+
 # Coding and writing agents
 
 These tools were used on the repository. Add a dated row whenever one of them next touches the repo.
@@ -2337,3 +2339,4 @@ Correction: in the back view of the reference sheet her hair is wrongly drawn as
 Pose: neutral A-pose from behind, standing upright, both arms straight and angled about 35 degrees down from horizontal, out and away from the body, hands open and empty.
 Keep the rest of her design exactly as the reference back view: clearly adult woman, elegant hourglass figure; sleek midnight-blue long coat with gold piping and gold star-chart lines on the back, long coat skirt with a centre split at the hem and gold trim; midnight-blue leggings; gold-trimmed midnight-blue forearm bracers; midnight-blue knee-high heeled boots with gold trim and one slim heel each, same boots as the reference. Exactly one floating astrolabe disc, a flat circular gold-and-midnight-blue astronomical instrument with a star motif, hovering upright beside her shoulder on the viewer's right. 
 Clean thin dark outlines, crisp two-tone cel shading, no gradients. No text, no labels, no extra objects. Fully clothed, livestream-safe.
+

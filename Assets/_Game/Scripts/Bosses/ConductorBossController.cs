@@ -180,12 +180,31 @@ namespace Game.Bosses
 
         public void RetryEncounter()
         {
+            var run = Game.Flow.RunState.Instance;
+            if (run != null && run.ConductorDefeated)
+            {
+                RestoreDefeat();
+                return;
+            }
             _introSeen = true;
             RestoreTime();
             SetPlayerLock(false);
             ResetEncounter();
             transform.position = new Vector3(0f, 1f, 0f);
             transform.localScale = Vector3.one;
+        }
+
+        public void RestoreDefeat()
+        {
+            RestoreTime();
+            SetPlayerLock(false);
+            ClearShots();
+            SetTitanVisible(false);
+            transform.localScale = Vector3.one;
+            _hp = 0f;
+            _state = State.Shutdown;
+            LastDeathblowWasFinal = true;
+            CurrentTelegraph = TelegraphKind.None;
         }
 
         public void ResetEncounter()
@@ -283,6 +302,7 @@ namespace Game.Bosses
                 {
                     transform.localScale = Vector3.one;
                     _state = State.Shutdown;
+                    Game.Flow.RunState.Instance?.MarkConductorDefeated();
                     ClearShots();
                     SetTitanVisible(false);
                     SetPlayerLock(false);

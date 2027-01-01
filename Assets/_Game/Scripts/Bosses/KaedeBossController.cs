@@ -62,8 +62,22 @@ namespace Game.Bosses
 
         public void RetryEncounter()
         {
+            var run = Game.Flow.RunState.Instance;
+            if (run != null && run.Sector1BossDefeated)
+            {
+                RestoreDefeat();
+                return;
+            }
             transform.position = new Vector3(0f, 0.9f, 0f);
             ResetEncounter();
+        }
+
+        public void RestoreDefeat()
+        {
+            _hp = 0f;
+            _state = State.Shutdown;
+            LastDeathblowWasFinal = true;
+            CurrentTelegraph = TelegraphKind.None;
         }
 
         void ResetEncounter()
@@ -293,6 +307,7 @@ namespace Game.Bosses
             if (_pendingShutdown)
             {
                 _state = State.Shutdown;
+                Game.Flow.RunState.Instance?.MarkSector1BossDefeated();
                 return;
             }
             if (_pendingTransition)

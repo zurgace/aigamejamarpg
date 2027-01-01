@@ -60,6 +60,9 @@ namespace Game.Flow
         public bool Sector1Blueprint { get; private set; }
         public bool Sector4Enabled { get; private set; }
         public bool MiyakoDefeated { get; private set; }
+        public bool ConductorDefeated { get; private set; }
+        public bool Sector1BossDefeated { get; private set; }
+        public bool Sector2BossDefeated { get; private set; }
         public int RefinementCharges { get; private set; }
         public string PendingUpgradeId { get; private set; }
         readonly System.Collections.Generic.HashSet<string> _creditedSlots = new System.Collections.Generic.HashSet<string>();
@@ -176,6 +179,9 @@ namespace Game.Flow
             TwinThrusters = 0;
             Sector1Blueprint = true;
             MiyakoDefeated = false;
+            ConductorDefeated = false;
+            Sector1BossDefeated = false;
+            Sector2BossDefeated = false;
             RefinementCharges = 0;
             _refinementBosses.Clear();
             HairIndex = HairPalette.Load();
@@ -214,6 +220,9 @@ namespace Game.Flow
             Sector1Blueprint = false;
             Sector4Enabled = false;
             MiyakoDefeated = false;
+            ConductorDefeated = false;
+            Sector1BossDefeated = false;
+            Sector2BossDefeated = false;
             RefinementCharges = 0;
             _refinementBosses.Clear();
             PendingUpgradeId = null;
@@ -625,6 +634,21 @@ namespace Game.Flow
         public void MarkMiyakoDefeated()
         {
             MiyakoDefeated = true;
+        }
+
+        public void MarkConductorDefeated()
+        {
+            ConductorDefeated = true;
+        }
+
+        public void MarkSector1BossDefeated()
+        {
+            Sector1BossDefeated = true;
+        }
+
+        public void MarkSector2BossDefeated()
+        {
+            Sector2BossDefeated = true;
         }
 
         public void MarkGearTearSeen(string bossId)

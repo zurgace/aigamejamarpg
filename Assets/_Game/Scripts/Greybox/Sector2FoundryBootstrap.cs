@@ -330,7 +330,7 @@ namespace Game.Greybox
         void SpawnBoss(Transform player)
         {
             var run = RunState.Ensure();
-            if (run.AcrobaticsUnlocked)
+            if (run.AcrobaticsUnlocked && !run.Sector2BossDefeated)
                 return;
             var girl = ResolveGirl(run);
             if (DebugForceNoa && run.ChosenId != "G4")
@@ -364,12 +364,16 @@ namespace Game.Greybox
             {
                 var rhea = boss.AddComponent<RheaBossController>();
                 rhea.Configure(rheaKit, sector, girl, player, new Vector3(0f, 0f, 148f));
+                if (run.Sector2BossDefeated)
+                    rhea.RestoreDefeat();
                 return;
             }
             var controller = boss.AddComponent<IrisBossController>();
             controller.Configure(sector, girl, player, new Vector3(0f, 0f, 148f));
             if (girl == null || girl.id == "G6")
                 IrisVisual.TryAttach(boss);
+            if (run.Sector2BossDefeated)
+                controller.RestoreDefeat();
         }
 
         public static bool UseRheaController = true;

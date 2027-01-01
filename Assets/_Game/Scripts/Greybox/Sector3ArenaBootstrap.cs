@@ -31,8 +31,9 @@ namespace Game.Greybox
                 spawn = run.ReturnPosition;
             var player = GreyboxPlay.EnsurePlayer(spawn);
             player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(-8f);
-            if (!run.SectorDefeated("sector3"))
-                EnsureConductor(player.transform, cr8.transform);
+            EnsureConductor(player.transform, cr8.transform);
+            if (run.ConductorDefeated || run.SectorDefeated("sector3"))
+                FindAnyObjectByType<ConductorBossController>()?.RestoreDefeat();
             GreyboxPlay.EnsureHud(player);
             GreyboxPlay.EnsureCamera(player);
             if (FindAnyObjectByType<Game.Player.TitanCameraFraming>() == null)
@@ -121,6 +122,34 @@ namespace Game.Greybox
             WalkDeck("S3_ExitBridgeDeck", new Vector3(32f, -0.25f, 0f), new Vector3(16f, 0.5f, 4f));
             // Printer sits beside the bridge; give it its own solid pad tied back to the deck.
             WalkDeck("S3_PostBossPrinterPad", new Vector3(32f, -0.25f, 3f), new Vector3(6f, 0.5f, 6f));
+            OpenPrinterRail();
+        }
+
+        static void OpenPrinterRail()
+        {
+            // North rail sits on world +Z after the yaw-90 placement. Leave a gap
+            // beside the printer pad so the player can walk on without jumping.
+            foreach (var filter in FindObjectsByType<MeshFilter>())
+            {
+                if (filter == null || filter.name.IndexOf("s3_exit_bridge_4x8", System.StringComparison.Ordinal) < 0)
+                    continue;
+                if (filter.name.IndexOf("COL", System.StringComparison.OrdinalIgnoreCase) < 0)
+                    continue;
+                var meshCollider = filter.GetComponent<MeshCollider>();
+                if (meshCollider != null)
+                    meshCollider.enabled = false;
+            }
+            RailBox("S3_ExitRail_South", new Vector3(32f, 0.5f, -1.875f), new Vector3(16f, 1f, 0.25f));
+            RailBox("S3_ExitRail_NorthWest", new Vector3(26.5f, 0.5f, 1.875f), new Vector3(5f, 1f, 0.25f));
+            RailBox("S3_ExitRail_NorthEast", new Vector3(37.5f, 0.5f, 1.875f), new Vector3(5f, 1f, 0.25f));
+        }
+
+        static void RailBox(string name, Vector3 center, Vector3 size)
+        {
+            var rail = GreyboxPlay.Box(name, center, size, Color.black);
+            var renderer = rail.GetComponent<Renderer>();
+            if (renderer != null)
+                renderer.enabled = false;
         }
 
         static void WalkDeck(string name, Vector3 center, Vector3 size)

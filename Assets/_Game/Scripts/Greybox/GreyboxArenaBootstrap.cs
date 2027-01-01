@@ -285,6 +285,8 @@ namespace Game.Greybox
                     ApplyMaterial(boss, dummyMaterial);
                 var kaedeController = boss.AddComponent<Game.Bosses.KaedeBossController>();
                 kaedeController.Configure(kaede, player);
+                if (run != null && run.Sector1BossDefeated)
+                    kaedeController.RestoreDefeat();
                 if (boss.GetComponent<Renderer>() != null && kaede != null)
                     boss.GetComponent<Renderer>().material.color = kaede.palettePrimary;
                 return;
@@ -304,6 +306,8 @@ namespace Game.Greybox
                 boss.GetComponent<Renderer>());
             if (girl == null || girl.id == "G1")
                 Game.Bosses.LianVisual.TryAttach(boss);
+            if (run != null && run.Sector1BossDefeated)
+                controller.RestoreDefeat();
         }
 
         static string ResolveSlot1(Game.Flow.RunState run)

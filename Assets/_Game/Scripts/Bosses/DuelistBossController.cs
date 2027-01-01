@@ -380,6 +380,7 @@ namespace Game.Bosses
             if (_pendingShutdown)
             {
                 _state = BossState.Shutdown;
+                Game.Flow.RunState.Instance?.MarkSector1BossDefeated();
                 SetTint(new Color(0.12f, 0.12f, 0.13f));
                 SetPlayerIntroLock(false);
                 RaisePosture();
@@ -401,12 +402,27 @@ namespace Game.Bosses
 
         public void RetryEncounter()
         {
+            var run = Game.Flow.RunState.Instance;
+            if (run != null && run.Sector1BossDefeated)
+            {
+                RestoreDefeat();
+                return;
+            }
             _introSeen = true;
             SetPlayerIntroLock(false);
             if (_playerVitals != null)
                 _playerVitals.SetInvulnerable(PlayerVitals.InvulnerabilitySource.PhaseTransition, false);
             ResetEncounter();
             transform.position = new Vector3(0f, 0.9f, 0f);
+        }
+
+        public void RestoreDefeat()
+        {
+            SetPlayerIntroLock(false);
+            _hp = 0f;
+            _state = BossState.Shutdown;
+            LastDeathblowWasFinal = true;
+            CurrentTelegraph = TelegraphKind.None;
         }
 
         public void ResetEncounter()

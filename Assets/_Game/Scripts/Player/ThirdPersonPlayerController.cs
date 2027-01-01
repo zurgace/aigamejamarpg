@@ -623,18 +623,39 @@ namespace Game.Player
             string scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
             if (run != null && run.InRun && scene == Game.Flow.GameFlow.BossScene)
             {
-                FindAnyObjectByType<Game.Bosses.DuelistBossController>()?.RetryEncounter();
-                FindAnyObjectByType<Game.Bosses.KaedeBossController>()?.RetryEncounter();
+                var duelist = FindAnyObjectByType<Game.Bosses.DuelistBossController>();
+                var kaede = FindAnyObjectByType<Game.Bosses.KaedeBossController>();
+                if (run.Sector1BossDefeated)
+                {
+                    duelist?.RestoreDefeat();
+                    kaede?.RestoreDefeat();
+                }
+                else
+                {
+                    duelist?.RetryEncounter();
+                    kaede?.RetryEncounter();
+                }
                 return;
             }
             if (run != null && run.InRun && scene == Game.Flow.GameFlow.Sector2Scene)
             {
-                Game.Combat.Sector2BossLookup.Find()?.RetryEncounter();
+                var sector2 = Game.Combat.Sector2BossLookup.Find();
+                if (run.Sector2BossDefeated)
+                {
+                    FindAnyObjectByType<Game.Bosses.IrisBossController>()?.RestoreDefeat();
+                    FindAnyObjectByType<Game.Bosses.RheaBossController>()?.RestoreDefeat();
+                }
+                else
+                    sector2?.RetryEncounter();
                 return;
             }
             if (run != null && run.InRun && scene == Game.Flow.GameFlow.Sector3ArenaScene)
             {
-                FindAnyObjectByType<Game.Bosses.ConductorBossController>()?.RetryEncounter();
+                var conductor = FindAnyObjectByType<Game.Bosses.ConductorBossController>();
+                if (run.ConductorDefeated)
+                    conductor?.RestoreDefeat();
+                else
+                    conductor?.RetryEncounter();
                 return;
             }
             if (run != null && run.InRun && scene == Game.Flow.GameFlow.Sector4Scene)
@@ -654,7 +675,11 @@ namespace Game.Player
 
             var boss = FindAnyObjectByType<Game.Bosses.DuelistBossController>();
             boss?.RetryEncounter();
-            FindAnyObjectByType<Game.Bosses.ConductorBossController>()?.RetryEncounter();
+            var retryConductor = FindAnyObjectByType<Game.Bosses.ConductorBossController>();
+            if (run != null && run.ConductorDefeated)
+                retryConductor?.RestoreDefeat();
+            else
+                retryConductor?.RetryEncounter();
         }
 
         void TickRespawnIFrames(float dt)

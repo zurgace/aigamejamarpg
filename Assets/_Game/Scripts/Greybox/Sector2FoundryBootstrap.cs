@@ -183,7 +183,9 @@ namespace Game.Greybox
         void BuildJumpQuest()
         {
             JumpQuestStart.Place("S2-JQ", new Vector3(0f, 1f, 96f), true);
-            GreyboxPlay.Box("S2_TrialPylon", new Vector3(3f, 1.5f, 96f), new Vector3(1f, 3f, 1f), new Color(0.95f, 0.79f, 0.30f));
+            var shard = GreyboxPlay.Box("S2_GearShard", new Vector3(0f, 1f, 96f), Vector3.one, new Color(0.95f, 0.79f, 0.30f));
+            shard.GetComponent<Collider>().isTrigger = true;
+            shard.AddComponent<GearShardPickup>();
             Place("s2_g1_takeoff_4x12", new Vector3(0f, 0f, 108f));
             Place("s2_g1_landing_4x8", new Vector3(0f, 0f, 130f));
             RequiredTraversal.Place("S2_Required_G1", new Vector3(0f, 1f, 120f), new Vector3(6f, 4f, 12f), "double_jump");

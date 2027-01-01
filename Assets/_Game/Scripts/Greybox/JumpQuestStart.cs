@@ -17,8 +17,6 @@ namespace Game.Greybox
                 return;
             resources.RefillStamina();
             PlayerResources.InJumpQuest = true;
-            if (grantWallRunTrial)
-                PlayerResources.WallRunTrial = true;
         }
 
         public static void Place(string name, Vector3 center, bool trial)

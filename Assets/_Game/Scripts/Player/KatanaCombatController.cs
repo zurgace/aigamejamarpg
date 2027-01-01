@@ -767,8 +767,7 @@ namespace Game.Player
             if (resources != null && !resources.TrySpendMana(tuning.reversedTideCost))
                 return;
             _quickDrawBuffer = 0f;
-            var run = Game.Flow.RunState.Instance;
-            _quickDrawCooldown = run != null && run.Level >= 7 ? tuning.reversedTideCooldownLevel7 : tuning.reversedTideCooldown;
+            _quickDrawCooldown = 2f;
             _quickDrawPhase = 1;
             _quickDrawTimer = 0f;
             _quickDrawHit = false;
@@ -808,6 +807,8 @@ namespace Game.Player
                 if (count >= 3)
                     break;
             }
+            if (count > 0)
+                GetComponent<Game.Player.PlayerResources>()?.RefundMana(5f);
         }
 
         void TickAttack(float dt)
@@ -1245,19 +1246,7 @@ namespace Game.Player
 
         static float FallbackSignatureScale(Game.Flow.RunState run)
         {
-            if (run == null || string.IsNullOrEmpty(run.SignatureAbility))
-                return 1f;
-            switch (run.SignatureAbility)
-            {
-                case "FoldstepDraw":
-                case "SecondStep":
-                case "CommandSweep":
-                case "CatchlineDraw":
-                case "WheelstepRhythm":
-                    return run.AbilityMultiplier(run.SignatureAbility);
-                default:
-                    return 1f;
-            }
+            return 1f;
         }
 
         bool SpendSignatureMana(string abilityId)
@@ -1283,7 +1272,10 @@ namespace Game.Player
             var run = Game.Flow.RunState.Instance;
             if (run == null)
                 return 1f;
-            return run.AbilityMultiplier(run.SignatureAbility);
+            float scale = run.AbilityMultiplier(run.SignatureAbility);
+            if (run.PrinterTier >= 3)
+                scale *= 1.05f;
+            return scale;
         }
 
         public void ResetForRetry()

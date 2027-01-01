@@ -14,6 +14,11 @@ namespace Game.Greybox
                 return;
             PlayerResources.WallRunTrial = false;
             PlayerResources.InJumpQuest = false;
+            var spark = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            spark.name = "S2_ShardBurnout";
+            spark.transform.position = transform.position + Vector3.up;
+            spark.transform.localScale = Vector3.one * 0.4f;
+            Destroy(spark, 0.4f);
         }
 
         void OnGUI()
@@ -22,7 +27,7 @@ namespace Game.Greybox
             if (player == null || !PlayerResources.WallRunTrial)
                 return;
             if (player.transform.position.z > 92f && player.transform.position.z < 104f)
-                GUI.Label(new Rect(Screen.width * 0.5f - 220f, Screen.height * 0.7f, 440f, 28f), "Trial rig: wall-run and wall-jump in this course only.");
+                GUI.Label(new Rect(Screen.width * 0.5f - 240f, Screen.height * 0.7f, 480f, 28f), "Salvaged gear shard: wall run and wall jump until the exit.");
         }
     }
 }

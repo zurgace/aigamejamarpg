@@ -199,6 +199,9 @@ namespace Game.Flow
             if (vitals != null)
                 vitals.Heal(vitals.MaxHp);
             opener?.GetComponent<Game.Player.PlayerResources>()?.RefillAll();
+            var runNow = RunState.Instance;
+            if (vitals != null && runNow != null && runNow.PrinterTier >= 3)
+                vitals.ResetPosture();
             _selected = 0;
             _denyMessage = null;
             FlowEvents.RaisePrinterOpened(printerId);

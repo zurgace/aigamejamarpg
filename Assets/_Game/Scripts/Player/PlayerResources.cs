@@ -22,7 +22,17 @@ namespace Game.Player
 
         public float Mana => _mana;
         public float Stamina => _stamina;
-        public float MaxMana => Tuning().MaxMana(Level());
+        public float MaxMana
+        {
+            get
+            {
+                float max = Tuning().MaxMana(Level());
+                var run = RunState.Instance;
+                if (run != null && run.PrinterTier >= 1)
+                    max += 10f;
+                return max;
+            }
+        }
         public float MaxStamina => Tuning().staminaMax;
         public bool ManaFlashing => _manaFlash > 0f;
         public ResourceTuning Tuning()

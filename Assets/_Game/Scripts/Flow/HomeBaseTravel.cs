@@ -238,7 +238,10 @@ namespace Game.Flow
             if (vitals != null && run.HasReturnAnchor)
                 vitals.RestoreTravelState(run.ReturnHp, run.ReturnPosture, run.ReturnFocus, run.ReturnCurse);
             if (_goingHome)
+            {
+                vitals?.Heal(vitals.MaxHp);
                 motor.GetComponent<PlayerResources>()?.RefillAll();
+            }
             combat?.RestoreCooldowns(run.ReturnQuickDrawCooldown, run.ReturnPistonCooldown, run.ReturnLanternCooldown);
             var rig = FindAnyObjectByType<ThirdPersonCameraRig>();
             rig?.ResetForRetry();

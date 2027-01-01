@@ -160,11 +160,18 @@ namespace Game.Player
                 _curseLeft = 0f;
         }
 
-        public void Heal(float amount)
+        public float Heal(float amount)
         {
             if (!IsAlive || amount <= 0f)
-                return;
+                return 0f;
+            float before = _hp;
             _hp = Mathf.Min(MaxHp, _hp + amount);
+            return _hp - before;
+        }
+
+        public void ResetPosture()
+        {
+            _posture = 0f;
         }
 
         public void ApplyCurseDamage(float damage)

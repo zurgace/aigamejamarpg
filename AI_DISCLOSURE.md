@@ -2784,7 +2784,7 @@ Keep everything else exactly as the first reference: clearly adult woman in her 
 
 ## Added 2027-01-01: SFX set 9 for Iris
 
-18 original procedural sounds in Assets/_Game/Audio/2027-01-01-set9/: Iris's boomerang ring throws, flight whir loop, return flutter, catches, ring trap arm and trigger, thruster dive and landing, wall kick, Cobalt Cartwheel swings and hits, and knockdown. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 9 README; no music was made.
+18 original procedural sounds in Assets/_Game/Audio/sfx/2027-01-01-set9/: Iris's boomerang ring throws, flight whir loop, return flutter, catches, ring trap arm and trigger, thruster dive and landing, wall kick, Cobalt Cartwheel swings and hits, and knockdown. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 9 README; no music was made.
 
 | Tool | Version / model | What it produced | Date | License / terms link |
 | --- | --- | --- | --- | --- |
@@ -2797,7 +2797,7 @@ Keep everything else exactly as the first reference: clearly adult woman in her 
 
 ## Added 2027-01-01: SFX set 10 for hero traversal
 
-7 original procedural sounds in Assets/_Game/Audio/2027-01-01-set10/: wall-run step one-shots, the cliff-dive whoosh, self-catch and the self-catch landing. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 10 README; no music was made.
+7 original procedural sounds in Assets/_Game/Audio/sfx/2027-01-01-set10/: wall-run step one-shots, the cliff-dive whoosh, self-catch and the self-catch landing. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 10 README; no music was made.
 
 | Tool | Version / model | What it produced | Date | License / terms link |
 | --- | --- | --- | --- | --- |
@@ -2810,7 +2810,7 @@ Keep everything else exactly as the first reference: clearly adult woman in her 
 
 ## Added 2027-01-01: SFX set 11 for Kaede
 
-8 original procedural sounds in Assets/_Game/Audio/2027-01-01-set11/: Kaede's quick draws, sheath clicks, rear double click, teleport departure and arrival, and delayed area slash. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 11 README; no music was made.
+8 original procedural sounds in Assets/_Game/Audio/sfx/2027-01-01-set11/: Kaede's quick draws, sheath clicks, rear double click, teleport departure and arrival, and delayed area slash. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 11 README; no music was made.
 
 | Tool | Version / model | What it produced | Date | License / terms link |
 | --- | --- | --- | --- | --- |
@@ -2823,7 +2823,7 @@ Keep everything else exactly as the first reference: clearly adult woman in her 
 
 ## Added 2027-01-01: SFX set 12 for Vela
 
-6 original procedural sounds in Assets/_Game/Audio/2027-01-01-set12/: Vela's turret deploy and fire, gadget beeps, and gravity-well hum loop. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 12 README; no music was made.
+6 original procedural sounds in Assets/_Game/Audio/sfx/2027-01-01-set12/: Vela's turret deploy and fire, gadget beeps, and gravity-well hum loop. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 12 README; no music was made.
 
 | Tool | Version / model | What it produced | Date | License / terms link |
 | --- | --- | --- | --- | --- |
@@ -2836,7 +2836,7 @@ Keep everything else exactly as the first reference: clearly adult woman in her 
 
 ## Added 2027-01-01: SFX set 13 for layered katana hits, telegraphs, gear-tear and scrap intake
 
-54 original procedural sounds in Assets/_Game/Audio/2027-01-01-set13/: 7 katana hit layers, 6 pre-varied full katana hits, 19 white telegraphs, 12 red telegraphs, and 10 gear-tear, refit, scrap-intake and printer-intake sounds. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. No music was made.
+54 original procedural sounds in Assets/_Game/Audio/sfx/2027-01-01-set13/: 7 katana hit layers, 6 pre-varied full katana hits, 19 white telegraphs, 12 red telegraphs, and 10 gear-tear, refit, scrap-intake and printer-intake sounds. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. No music was made.
 
 | Tool | Version / model | What it produced | Date | License / terms link |
 | --- | --- | --- | --- | --- |
@@ -2849,7 +2849,7 @@ Keep everything else exactly as the first reference: clearly adult woman in her 
 
 ## Added 2027-01-01: SFX set 14 for Vela extras
 
-6 original procedural sounds in Assets/_Game/Audio/2027-01-01-set14/: Vela's prism chime, misfire sputter, wrench clank, gravity slam and drone buzz loop. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 14 README; no music was made. Source specs: claude-mode commit 9674c12.
+6 original procedural sounds in Assets/_Game/Audio/sfx/2027-01-01-set14/: Vela's prism chime, misfire sputter, wrench clank, gravity slam and drone buzz loop. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 14 README; no music was made. Source specs: claude-mode commit 9674c12.
 
 | Tool | Version / model | What it produced | Date | License / terms link |
 | --- | --- | --- | --- | --- |
@@ -2862,7 +2862,7 @@ Keep everything else exactly as the first reference: clearly adult woman in her 
 
 ## Added 2027-01-01: SFX set 15 for Mireille
 
-7 original procedural sounds in Assets/_Game/Audio/2027-01-01-set15/: Mireille's rapier thrusts, pirouette cuts, leaping lunge and separate echo layers. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 15 README; no music was made. Source specs: claude-mode commit 9674c12.
+7 original procedural sounds in Assets/_Game/Audio/sfx/2027-01-01-set15/: Mireille's rapier thrusts, pirouette cuts, leaping lunge and separate echo layers. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 15 README; no music was made. Source specs: claude-mode commit 9674c12.
 
 | Tool | Version / model | What it produced | Date | License / terms link |
 | --- | --- | --- | --- | --- |
@@ -2875,7 +2875,7 @@ Keep everything else exactly as the first reference: clearly adult woman in her 
 
 ## Added 2027-01-01: SFX set 16 for Noa
 
-8 original procedural sounds in Assets/_Game/Audio/2027-01-01-set16/: Noa's revolver shots, reload, bullet ricochet, lasso throw and lasso pull. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 16 README; no music was made. Source specs: claude-mode commit 9674c12.
+8 original procedural sounds in Assets/_Game/Audio/sfx/2027-01-01-set16/: Noa's revolver shots, reload, bullet ricochet, lasso throw and lasso pull. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 16 README; no music was made. Source specs: claude-mode commit 9674c12.
 
 | Tool | Version / model | What it produced | Date | License / terms link |
 | --- | --- | --- | --- | --- |
@@ -3448,7 +3448,7 @@ Unity paths: `Assets/_Game/Environment/HeroProps/` and `concept-art/world/2027-0
 
 ## Added 2027-01-01: SFX set 17 for Mireille and Noa extras
 
-11 original procedural sounds in Assets/_Game/Audio/2027-01-01-set17/: Mireille shoe taps, en garde chime, riposte ring, echo shatter and volley release, and Noa fan-the-hammer burst, pistol whips, returned-shot hit and lasso retract. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 17 README; no music was made. Source specs: boss-slot1-mireille.md and boss-slot2-noa.md and docs/GDD.md at claude-mode commit 94900597. The same pass put the spec audio ID noa_bullet_deflect in the set 16 ricochet rows of unity-audio-integration.md.
+11 original procedural sounds in Assets/_Game/Audio/sfx/2027-01-01-set17/: Mireille shoe taps, en garde chime, riposte ring, echo shatter and volley release, and Noa fan-the-hammer burst, pistol whips, returned-shot hit and lasso retract. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 17 README; no music was made. Source specs: boss-slot1-mireille.md and boss-slot2-noa.md and docs/GDD.md at claude-mode commit 94900597. The same pass put the spec audio ID noa_bullet_deflect in the set 16 ricochet rows of unity-audio-integration.md.
 
 | Tool | Version / model | What it produced | Date | License / terms link |
 | --- | --- | --- | --- | --- |
@@ -3461,7 +3461,7 @@ Unity paths: `Assets/_Game/Environment/HeroProps/` and `concept-art/world/2027-0
 
 ## Added 2027-01-01: SFX set 18 for Rhea gaps
 
-8 original procedural sounds in Assets/_Game/Audio/2027-01-01-set18/: Rhea super armor on, piston extend, retract and strain, jazzy hit accents, and phase core vent v2 with loose swung accents, which supersedes set 8 sfx_boss_brawler_phase_core_vent_01. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 18 README; no music was made. Source specs: boss-sector2-rhea.md and docs/GDD.md at claude-mode commit 94900597. The same pass put the spec audio ID noa_bullet_deflect in the set 16 ricochet rows of unity-audio-integration.md.
+8 original procedural sounds in Assets/_Game/Audio/sfx/2027-01-01-set18/: Rhea super armor on, piston extend, retract and strain, jazzy hit accents, and phase core vent v2 with loose swung accents, which supersedes set 8 sfx_boss_brawler_phase_core_vent_01. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 18 README; no music was made. Source specs: boss-sector2-rhea.md and docs/GDD.md at claude-mode commit 94900597. The same pass put the spec audio ID noa_bullet_deflect in the set 16 ricochet rows of unity-audio-integration.md.
 
 | Tool | Version / model | What it produced | Date | License / terms link |
 | --- | --- | --- | --- | --- |
@@ -3474,7 +3474,7 @@ Unity paths: `Assets/_Game/Environment/HeroProps/` and `concept-art/world/2027-0
 
 ## Added 2027-01-01: SFX set 19 for Astra astrolabe disc
 
-4 original procedural sounds in Assets/_Game/Audio/2027-01-01-set19/: Astra astrolabe disc hum loop, orbital whir loop, intro spin and defeat settle. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 19 README; no music was made. Source specs: boss-sector3-astra.md and docs/GDD.md at claude-mode commit 94900597. The same pass put the spec audio ID noa_bullet_deflect in the set 16 ricochet rows of unity-audio-integration.md.
+4 original procedural sounds in Assets/_Game/Audio/sfx/2027-01-01-set19/: Astra astrolabe disc hum loop, orbital whir loop, intro spin and defeat settle. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 19 README; no music was made. Source specs: boss-sector3-astra.md and docs/GDD.md at claude-mode commit 94900597. The same pass put the spec audio ID noa_bullet_deflect in the set 16 ricochet rows of unity-audio-integration.md.
 
 | Tool | Version / model | What it produced | Date | License / terms link |
 | --- | --- | --- | --- | --- |

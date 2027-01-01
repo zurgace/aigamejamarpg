@@ -8,8 +8,9 @@ namespace Game.Bosses
     /// <summary>
     /// Slot 1 Kaede. White quick draws, a red 3.5 m circle, and Phase 2 rear teleports up to 6 m.
     /// </summary>
-    public class KaedeBossController : MonoBehaviour, ICombatTarget, IDeathblowTarget
+    public class KaedeBossController : MonoBehaviour, ICombatTarget, IDeathblowTarget, IBossHud
     {
+        public string NameplateSuffix => "Sector 1";
         public Transform Transform => transform;
         public GirlData Girl => _girl;
         public bool IsAlive => _state != State.Shutdown;

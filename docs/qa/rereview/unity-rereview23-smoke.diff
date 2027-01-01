@@ -1,0 +1,20 @@
+--- /tmp/smoke-before-rr23.md	2027-01-01 13:18:42.862915139 -0500
++++ docs/qa/smoke-test-first-open.md	2027-01-01 13:18:49.646873497 -0500
+@@ -553,3 +553,17 @@
+ - [ ] In Sector 1, the printer core replaces the cyan column of the K1 printer, and the gate seal is on the boss gate. Walk the route past both. The printer core is solid but beside the lane. The gate seal does not block the gate.
+ - [ ] In Sector 2, the printer core is on both printers, the gate seal is on the boss gate, and the crucible gantry and stack chunk are off the lane to the right. None of them blocks G1, G2, the Iris arena, or the exit.
+ - [ ] The Console shows no missing script or missing mesh for the hero props.
++
++
++## Re-review 23 checks (ff1656e), Jan 1, 2027
++
++Standing check, do this first: for every boss the lineup can reach, break the boss and confirm the deathblow prompt appears and the deathblow finishes the segment. Cover Lian or Mireille, Kaede if Lian was picked, Iris or the Rhea/Noa stand-in, Astra or Vela, and Heptarch. At ff1656e, Iris and Kaede are expected to fail this check (KatanaCombatController.cs:520-542). Also parry a white attack from Iris and from Kaede and confirm their posture rises.
++
++1. Sector 2: break Iris (or Rhea/Noa). If no DEATHBLOW prompt appears, stop and log a soft-lock.
++2. Sector 1, Lian pick: break Kaede. If no DEATHBLOW prompt appears, stop and log a soft-lock.
++3. HUD: confirm Iris and Kaede show HP, posture, and the white/red label. At ff1656e they do not (CombatHud.cs:64-130).
++4. G2: wall-jump, then air dash toward the opposite wall, twice. The landing is 7.5 m wide. Do not expect a no-dash crossing.
++5. Final approach: walk from the spawn at Z -76 through the two squads and the vestibule. Confirm the player can pass Z -20 into the chamber. At ff1656e, CradleWall_12 is invisible but still solid.
++6. If the chamber is entered, confirm the seal door closes, Heptarch starts, and after the final deathblow the ending beat leads to the Ending card, credits, and Back to title.
++7. Audio: listen for Iris, Kaede, katana layers, telegraphs, and intake. Note missing or silent clips.
++8. Do not include docs/playtest/playtest-feedback-form.md in the jam ZIP.

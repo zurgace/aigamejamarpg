@@ -99,16 +99,21 @@ namespace Game.Greybox
             return new Vector3(0f, 0.9f, -76f);
         }
 
-        void ShowWalls()
+        public static void ShowWalls()
         {
             for (int i = 0; i < 24; i++)
             {
                 var wall = GameObject.Find("CradleWall_" + i);
                 if (wall == null)
                     continue;
+                if (i == 12)
+                {
+                    wall.SetActive(false);
+                    continue;
+                }
                 var renderer = wall.GetComponent<Renderer>();
                 if (renderer != null)
-                    renderer.enabled = i != 12;
+                    renderer.enabled = true;
             }
         }
 

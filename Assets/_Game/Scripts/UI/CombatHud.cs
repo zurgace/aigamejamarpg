@@ -75,62 +75,15 @@ namespace Game.UI
                     GUI.Label(new Rect(Screen.width * 0.5f - 120, 80, 240, 28), "RED  —  DODGE / JUMP");
             }
 
-            var boss = FindAnyObjectByType<Game.Bosses.DuelistBossController>();
-            if (boss != null && boss.IsAlive)
+            foreach (var behaviour in FindObjectsByType<MonoBehaviour>())
             {
-                float x = Screen.width - 296;
-                GUI.Box(new Rect(x, 116, 280, 118), $"{boss.DisplayName}  P{boss.Phase}  seg {boss.Segment}");
-                DrawBar(x + 12, 144, 256, 16, boss.Hp / Mathf.Max(1f, boss.MaxHp), new Color(0.75f, 0.2f, 0.22f), $"HP {boss.Hp:0}/{boss.MaxHp:0}");
-                DrawBar(x + 12, 168, 256, 16, boss.Posture / Mathf.Max(1f, boss.MaxPosture), new Color(0.85f, 0.7f, 0.2f), $"Posture {boss.Posture:0}/{boss.MaxPosture:0}");
-                GUI.Label(new Rect(x + 12, 190, 256, 20), $"Perfect streak {boss.PerfectParryCount}/3");
-                if (!string.IsNullOrEmpty(boss.LastBanter))
-                    GUI.Label(new Rect(x + 12, 208, 256, 20), Game.Flow.Banter.Format(boss.LastBanter));
-                if (boss.NameplateVisible)
-                    GUI.Label(new Rect(Screen.width * 0.5f - 160, 48, 320, 28), $"{boss.DisplayName} — Sector 1");
-                if (boss.CurrentTelegraph == TelegraphKind.WhiteParryable)
-                    GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "WHITE  —  PARRY");
-                else if (boss.CurrentTelegraph == TelegraphKind.RedUnparryable)
-                    GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "RED  —  DODGE / JUMP");
-            }
-
-            var conductor = FindAnyObjectByType<Game.Bosses.ConductorBossController>();
-            if (conductor != null && conductor.IsAlive)
-            {
-                float x = Screen.width - 296;
-                GUI.Box(new Rect(x, 116, 280, 118), $"{conductor.DisplayName}  P{conductor.Phase}  seg {conductor.Segment}");
-                DrawBar(x + 12, 144, 256, 16, conductor.Hp / Mathf.Max(1f, conductor.MaxHp), new Color(0.75f, 0.2f, 0.22f), $"HP {conductor.Hp:0}/{conductor.MaxHp:0}");
-                DrawBar(x + 12, 168, 256, 16, conductor.Posture / Mathf.Max(1f, conductor.MaxPosture), new Color(0.85f, 0.7f, 0.2f), $"Posture {conductor.Posture:0}/{conductor.MaxPosture:0}");
-                GUI.Label(new Rect(x + 12, 190, 256, 20), $"Perfect streak {conductor.PerfectParryCount}/3");
-                if (!string.IsNullOrEmpty(conductor.LastBanter))
-                    GUI.Label(new Rect(x + 12, 208, 256, 20), Game.Flow.Banter.Format(conductor.LastBanter));
-                if (conductor.NameplateVisible)
-                    GUI.Label(new Rect(Screen.width * 0.5f - 160, 48, 320, 28), $"{conductor.DisplayName} — Sector 3");
-                if (conductor.SpectacleActive)
-                    GUI.Label(new Rect(Screen.width * 0.5f - 160, 140, 320, 36), "PARRY  —  GIANT PUNCH");
-                else if (conductor.CurrentTelegraph == TelegraphKind.WhiteParryable)
-                    GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "WHITE  —  PARRY");
-                else if (conductor.CurrentTelegraph == TelegraphKind.RedUnparryable)
-                    GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "RED  —  DODGE / JUMP");
-            }
-
-            var heptarch = FindAnyObjectByType<Game.Bosses.HeptarchBossController>();
-            if (heptarch != null && heptarch.IsAlive)
-            {
-                float x = Screen.width - 296;
-                GUI.Box(new Rect(x, 116, 280, 118), $"{heptarch.DisplayName}  P{heptarch.Phase}  seg {heptarch.Segment}");
-                DrawBar(x + 12, 144, 256, 16, heptarch.Hp / Mathf.Max(1f, heptarch.MaxHp), new Color(0.75f, 0.2f, 0.22f), $"HP {heptarch.Hp:0}/{heptarch.MaxHp:0}");
-                DrawBar(x + 12, 168, 256, 16, heptarch.Posture / Mathf.Max(1f, heptarch.MaxPosture), new Color(0.85f, 0.7f, 0.2f), $"Posture {heptarch.Posture:0}/{heptarch.MaxPosture:0}");
-                GUI.Label(new Rect(x + 12, 190, 256, 20), $"Perfect streak {heptarch.PerfectParryCount}/3");
-                if (!string.IsNullOrEmpty(heptarch.LastBanter))
-                    GUI.Label(new Rect(x + 12, 208, 256, 20), Game.Flow.Banter.Format(heptarch.LastBanter));
-                if (heptarch.NameplateVisible)
-                    GUI.Label(new Rect(Screen.width * 0.5f - 160, 48, 320, 28), "Heptarch Engine");
-                if (heptarch.SpectacleActive)
-                    GUI.Label(new Rect(Screen.width * 0.5f - 160, 140, 320, 36), "PARRY  —  OVERDRIVE PUNCH");
-                else if (heptarch.CurrentTelegraph == TelegraphKind.WhiteParryable)
-                    GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "WHITE  —  PARRY");
-                else if (heptarch.CurrentTelegraph == TelegraphKind.RedUnparryable)
-                    GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "RED  —  DODGE / JUMP");
+                if (behaviour == null || !behaviour.isActiveAndEnabled)
+                    continue;
+                var boss = behaviour as IBossHud;
+                if (boss == null || !boss.IsAlive)
+                    continue;
+                DrawBoss(boss);
+                break;
             }
 
             var squads = FindObjectsByType<SquadTrigger>();
@@ -145,6 +98,32 @@ namespace Game.UI
 
             GUI.Label(new Rect(16, Screen.height - 72, 720, 56),
                 "WASD move  Mouse/RS look  Space jump  Shift dash  Ctrl sprint\nLMB light  RMB heavy  Q/LB parry  E/RB deathblow  MMB/R3 lock-on");
+        }
+
+        static void DrawBoss(IBossHud boss)
+        {
+            float x = Screen.width - 296;
+            GUI.Box(new Rect(x, 116, 280, 118), $"{boss.DisplayName}  P{boss.Phase}  seg {boss.Segment}");
+            DrawBar(x + 12, 144, 256, 16, boss.Hp / Mathf.Max(1f, boss.MaxHp), new Color(0.75f, 0.2f, 0.22f), $"HP {boss.Hp:0}/{boss.MaxHp:0}");
+            DrawBar(x + 12, 168, 256, 16, boss.Posture / Mathf.Max(1f, boss.MaxPosture), new Color(0.85f, 0.7f, 0.2f), $"Posture {boss.Posture:0}/{boss.MaxPosture:0}");
+            GUI.Label(new Rect(x + 12, 190, 256, 20), $"Perfect streak {boss.PerfectParryCount}/3");
+            if (!string.IsNullOrEmpty(boss.LastBanter))
+                GUI.Label(new Rect(x + 12, 208, 256, 20), Game.Flow.Banter.Format(boss.LastBanter));
+            if (boss.NameplateVisible)
+            {
+                string plate = string.IsNullOrEmpty(boss.NameplateSuffix) || boss.NameplateSuffix == boss.DisplayName
+                    ? boss.NameplateSuffix
+                    : boss.DisplayName + " — " + boss.NameplateSuffix;
+                if (boss.NameplateSuffix == "Heptarch Engine")
+                    plate = boss.NameplateSuffix;
+                GUI.Label(new Rect(Screen.width * 0.5f - 160, 48, 320, 28), plate);
+            }
+            if (boss.SpectacleActive && !string.IsNullOrEmpty(boss.SpectaclePrompt))
+                GUI.Label(new Rect(Screen.width * 0.5f - 160, 140, 320, 36), boss.SpectaclePrompt);
+            else if (boss.CurrentTelegraph == TelegraphKind.WhiteParryable)
+                GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "WHITE  —  PARRY");
+            else if (boss.CurrentTelegraph == TelegraphKind.RedUnparryable)
+                GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "RED  —  DODGE / JUMP");
         }
 
         static void DrawBar(float x, float y, float w, float h, float fill, Color color, string label)

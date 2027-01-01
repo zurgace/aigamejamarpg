@@ -9,8 +9,9 @@ namespace Game.Bosses
     /// Sector 2 Iris. Rhea and Noa reuse this slot fight until their own kits land.
     /// Missing authored clips are listed by the Sector 2 bootstrap report.
     /// </summary>
-    public class IrisBossController : MonoBehaviour, ICombatTarget, IDeathblowTarget, ISector2Boss
+    public class IrisBossController : MonoBehaviour, ICombatTarget, IDeathblowTarget, ISector2Boss, IBossHud
     {
+        public string NameplateSuffix => "Sector 2";
         public Transform Transform => transform;
         public GirlData Girl => _girl;
         public bool IsAlive => _state != State.Shutdown;

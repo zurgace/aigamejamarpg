@@ -8,8 +8,9 @@ namespace Game.Bosses
     /// <summary>
     /// Sector 2 Rhea. Interim kit: Piston jab into hook, and Grab and toss.
     /// </summary>
-    public class RheaBossController : MonoBehaviour, ICombatTarget, IDeathblowTarget, ISector2Boss
+    public class RheaBossController : MonoBehaviour, ICombatTarget, IDeathblowTarget, ISector2Boss, IBossHud
     {
+        public string NameplateSuffix => "Sector 2";
         public Transform Transform => transform;
         public GirlData Girl => _girl;
         public bool IsAlive => _state != State.Shutdown;

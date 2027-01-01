@@ -1,0 +1,120 @@
+--- /tmp/review-before-rr23.md	2027-01-01 13:18:42.858915164 -0500
++++ unity-skeleton-review.md	2027-01-01 13:18:55.874835298 -0500
+@@ -1411,3 +1411,117 @@
+ ### Recommendation
+ 
+ Move off `51aaf25` to `9490059`. In the recorded run, cross G2 by air-dashing toward the opposite wall after each wall jump. Log it if holding the stick reattaches and the dash is not used.
++
++
++### Correction to Re-review 22 (added Jan 1, 2027, 1:18 PM ET)
++
++The Re-review 22 verdict above is withdrawn. **9490059 is NOT READY** for the recorded run and **NOT READY** for the friend build. KatanaCombatController.UpdateDeathblowPrompt() (Player/KatanaCombatController.cs:515-545) scans only TestDummyEnemy, DuelistBossController, ConductorBossController, HeptarchBossController and SquadRobot. IrisBossController and KaedeBossController implement IDeathblowTarget and CanReceiveDeathblow, but they are never considered, so they can be broken and never deathblown. Sector 2 uses IrisBossController for Iris, Rhea and Noa, so no lineup can pass Sector 2. A Lian pick also meets Kaede in Sector 1. This was missed in Re-review 22. The Re-review 22 text is kept above unchanged.
++
++## Re-review 23 (9490059..ff1656e), Jan 1, 2027 1:18 PM ET, static only
++
++Fetched origin/claude-mode. The tip is ff1656eacc75d10165c62bb9ff35a018be480371. Nothing is past it.
++
++Commits after 9490059:
++- 5904576 Import audio sets 9-12 and wire Iris, Kaede and traversal hooks
++- d5d180c S2 and S3 MVP squads, Lian's red sweep raised to 48 frames
++- bd3ecef Import audio set 13 and wire katana layers, telegraphs and intake
++- 5cd2927 Import audio sets 14-16
++- d39cdf2 Fix the G2 wall jump reattach and widen the landing
++- 154d610 Fix Heptarch holograms and blade parries, and add the final approach
++- ff1656e Remove the QA sim bytecode cache
++
++Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs. docs/team-plan.md was not edited.
++
++**Verdict: NOT READY** for the recorded run at ff1656e, and **NOT READY** for the friend build at ff1656e. Do not move the recorded run to ff1656e. Two independent soft-locks stop a full run: Iris and Kaede cannot be deathblown, and the Cradle Chamber entrance is blocked by a ring-wall collider whose renderer is hidden. 9490059 is also NOT READY for the deathblow gap. Iris has been the Sector 2 boss since 45da707, and Kaede arrived in eb4072c, so 51aaf25 is not a safe full-run base either if Sector 2 is in that build. The deathblow fix has to land before any recorded full run.
++
++### Standing check (first in every future review)
++
++Every boss the lineup can reach must be able to receive a deathblow, and parries and posture must route to it. At ff1656e this check fails for IrisBossController (Iris, and the Rhea and Noa stand-ins) and for KaedeBossController.
++
++### Boss defeat paths
++
++Lineup chains from BossSlotResolver: Sector 1 is the first of Lian (G1), Kaede (G5), Mireille (G8) who was not picked. Sector 2 is the first of Iris (G6), Rhea (G2), Noa (G4). Sector 3 is the first of Astra (G3), Vela (G7). The saved lineup overrides the fallback when present.
++
++| Boss | Controller | Damage and posture from hits | Parry routes posture | Break | Deathblow prompt | Defeated and next scene |
++| --- | --- | --- | --- | --- | --- | --- |
++| Lian, Mireille | DuelistBossController | yes | yes, subscribes to ParryResolver.OnParryResolved | yes | yes, scanned at :526 | Sector1Flow sees the duelist die and starts the gear-tear |
++| Kaede (Lian pick) | KaedeBossController | yes, KaedeBossController.cs:219-229 | no. NotifyParried exists (:239) but the controller never subscribes | yes, by hits or HP 0 | no, not in the scan at :520-542 | Sector1Flow.cs:29 watches Kaede, but she never dies |
++| Iris, Rhea, Noa | IrisBossController | yes, IrisBossController.cs:392-402 | no. NotifyParried exists (:407) but the controller never subscribes | yes, by hits or HP 0 | no | Sector2Flow.cs:24 watches Iris, but she never dies |
++| Astra, Vela | ConductorBossController | yes | yes, subscribes | yes | yes, scanned at :531 | Sector3Flow.cs:27 starts the gear-tear, then the Cradle Chamber |
++| Heptarch | HeptarchBossController | yes | yes, now subscribes (:149-163); blade parries add 27 / 18 posture (:558-565) | yes | yes, scanned at :536 | EndingBeat waits for EndingReady |
++
++Execution after a prompt is generic: OnDeathblowImpact calls CurrentDeathblowTarget.ReceiveDeathblow (KatanaCombatController.cs:636). Iris and Kaede both implement ReceiveDeathblow. The failure is the prompt scan, plus the missing parry subscription.
++
++Other per-type lists:
++- Lock-on, ThirdPersonCameraRig.cs:182 and :226: includes Kaede and Iris.
++- Retry, ThirdPersonPlayerController.cs:558 and :563: includes both.
++- Death screen, DeathScreen.cs:75 and :81: includes both.
++- Audio, PrototypeAudio.cs: uses Iris and Kaede events and components.
++- HUD boss bar, CombatHud.cs:64-130: draws TestDummy, Duelist, Conductor and Heptarch only. Iris and Kaede have no HP or posture bar and no white/red telegraph label. Major, not a soft-lock by itself.
++- Hit routing uses GetComponentInParent<ICombatTarget> (KatanaCombatController.cs:470), so hits reach them.
++
++### Soft-lock risks
++
++1. **Iris and Kaede cannot be deathblown.** KatanaCombatController.cs:520-542. Every lineup meets an IrisBossController in Sector 2. A Lian pick also meets Kaede in Sector 1. Hits can break them, but the deathblow prompt never appears, so the segment never advances and the gear-tear never starts. Blocks the recorded run and the friend build.
++2. **Parries do not add posture to Iris or Kaede.** Neither controller subscribes to ParryResolver.OnParryResolved. Duelist, Conductor, Heptarch, squad robots and the dummy do. Breaks are still possible from hit posture, so this is a major fairness and pacing bug, and it belongs in the same fix.
++3. **The final approach cannot enter the Cradle Chamber.** CradleChamberBootstrap.ShowWalls() (:101-111) hides the renderer of CradleWall_12 only. RingWalls (GreyboxPlay.cs:129-140) builds each segment as a cube, so the collider stays. Segment 12 is at angle pi, position (0, 4, -20), size 6.6 x 8 x 0.4, which fills the entrance between the vestibule and the chamber. The vestibule floor ends at Z -20 and the seal check needs Z >= -18.5 (:84-89). Jump height is 2.2 m and the wall is 8 m, so the player cannot jump over it. BeginFight() never runs, the Heptarch stays held (FightHeld starts true, HeptarchBossController.cs:41), and the ending cannot start. Retry respawns at FINAL_GATE (0, 0.9, -22), still outside the wall. This is independent of the deathblow bug.
++
++Final approach otherwise: spawn is (0, 0.9, -76). The approach floor covers Z -80 to -24, and the vestibule covers Z -24 to -20. No jump or wall-run is required. Checkpoints FINAL_APPROACH, FINAL_FA1, FINAL_FA2 and FINAL_GATE have ranks 0-3 (RunState.cs:245-248). Squads FINAL_S1 and FINAL_S2 do not gate a door. Fall respawn Y is -8. The sealing door starts inactive and opens again on Respawned. Holograms are decorative cylinders with colliders disabled (:190-192); a plinth with no girl is skipped. They are not a combat phase and cannot stall a count. Blade-parry posture is added only for move blades, and armor lasts 1 s after a transition or a recovered break, so Heptarch does not become permanently unbreakable. Ending: EndingBeat loads Ending at 18 s, and FlowScene.DrawEnding shows credits and Back to title. That flow is intact, but it is unreachable while the entrance is blocked.
++
++Squads: wave 2 starts on first death or on wave clear (SquadDirector.cs:123-135). Clear requires every slot killed (:200-215). Squads are not required to open gates. Spawn offsets are a few meters from the deck origins, inside the decks. No squad soft-lock found.
++
++Lian's sweep: startup 48 frames = 0.80 s at 60 fps, active 12 frames = 0.20 s (DuelistArchetype.asset). Dodge i-frames are 0.00-0.20 s. The telegraph is long enough to react, and a dodge started at the active window covers the 0.20 s active time. Fair.
++
++### G2 fix (d39cdf2)
++
++The sim now applies the 0.25 s same-wall reattach block (ThirdPersonPlayerController.cs:405, :477) and the 7.5 m landing. The kit collision mesh s2_g2_landing_6x8_COL is X -3..3, and the code scales X by 7.5/6, so the landing is X -3.75..3.75. The margin helper previously measured to X -3; it now measures to X -3.75.
++
++- Intended, air dash after each wall jump: crossed at (-2.54, 0.90, 214.41). Margin to the left edge **1.21 m** (16% of 7.5 m). Margin to the far edge 1.59 m. This matches the claimed 1.21 m.
++- Later second jump at Z 207.2: crossed, 1.32 m to the left edge, 0.63 m before the far edge.
++- Across first-jump Z 191.5-194.0 and second-jump Z 204.0-207.5, every dash run crossed. Smallest left-edge margin 1.07 m. Smallest far-edge margin 0.37 m, at second jump Z 207.5.
++- No dash, holding forward: **still fails**. The first wall jump leaves the left wall, but 0.25 s later the player reattaches to that same left wall at (-0.78, 2.28, 194.51) and never reaches the right wall. The cooldown only delays the reattach. The new hint, "Wall jump, then dash to the far wall.", matches the required input.
++
++S3 is unchanged in outcome: riding the left wall to its end still lands on R2_Deck with a 1.07 m edge margin. A wall jump after 0.30 s now lands with a 2.42 m edge margin, because the cooldown stops the immediate reattach.
++
++Results: docs/qa/sim/results-rereview23.txt.
++
++### Audio
++
++114 WAV files in sets 9-16, all Git LFS pointers, all present on disk after the LFS checkout. No missing .meta, no duplicate GUIDs. All 197 GUIDs referenced by AudioClipBank.asset resolve to WAV metas.
++
++Import: every new clip uses loadType 0 (Decompress On Load) and preloadAudioData 1. 68 use Vorbis (compressionFormat 1) and 46 use PCM (compressionFormat 0). The PCM clips are short SFX; vela_drone_buzz_loop.wav is 144 KB. No music track is in these sets. Decompress On Load is acceptable for short SFX. Minor: prefer Vorbis for vela_drone_buzz_loop.
++
++Playback guards null clips and null sources (PrototypeAudio.cs:723-725, :792-794).
++
++Disclosure: AI_DISCLOSURE.md has sections for sets 9 through 16, each naming Grok Bot as the tool that wrote the procedural synthesis scripts, plus Python, NumPy, SciPy, soundfile and FFmpeg. Each says no real or synthesized voices. Minor: the paths say Assets/_Game/Audio/2027-01-01-set9/ while the files are under Assets/_Game/Audio/sfx/.
++
++### Feedback form
++
++docs/playtest/playtest-feedback-form.md is a Markdown questionnaire for friends outside the jam. It says to send it privately to friends outside the jam. It is not a URL or a QR code, and it is not referenced by the trailer, cover or description. docs/playtest/HOW-TO-PLAY-WINDOWS.md:68 links to it.
++
++FAQ, quoted exactly:
++- "Do not solicit downloads or playtesting from jam members."
++- "Keep covers, thumbnails, footage, descriptions and end cards free of QR codes, download links, offsite directions and playtest requests."
++- "Do not ask jam members to playtest."
++
++The form itself is friend-only and does not solicit jam members. It is a repo document, not part of the player build, unless docs/ is copied into the ZIP. Leave docs/ out of the jam ZIP, including this form and the how-to-play file. Whether a feedback form shipped only to friends, outside the jam page, is allowed is not stated beyond the quotes above. [UNCONFIRMED, ask #submission-support] only if someone wants it inside the uploaded ZIP or on the itch page. Do not put it on the itch page, trailer, cover or description.
++
++### Other checks
++
++No new C# files. No missing metas. Compile risk is low on static review; Unity was not run. Audio source growth for sets 9-16 is 8,698,296 bytes of WAV before import compression, far under the 512 MiB ZIP limit.
++
++### Run estimate
++
++Re-review 22 kept about 25.5 min skilled and about 41.5 min first clear. The final approach adds about 56 m of corridor and two squads. Add about 1.5 min skilled and about 3 min first clear. Squad composition changes in S2 and S3 are similar counts, about +0.5 min skilled and +1 min first clear. Holograms add no fight time. New estimate, if the soft-locks are fixed: **about 27.5 min skilled and about 45.5 min first clear**, untimed. At ff1656e a full run cannot finish, so this is not a measured time.
++
++### Recommendation
++
++Do not move to ff1656e. Fix the deathblow scan with a generic IDeathblowTarget scan, subscribe Iris and Kaede to parry results, draw their HUD bars, and disable the collider of CradleWall_12, not only its renderer. Then re-review.
++
++### Later commits, noted after the review
++
++After this review, origin/claude-mode moved past ff1656e:
++- 1f6d8de (1:18 PM ET) Scan every deathblow target so Iris and Kaede can be finished. It changes the deathblow scan to FindObjectsByType<MonoBehaviour> and adds parry subscriptions on Iris and Kaede. Not reviewed here.
++- 1eaa523 (1:18 PM ET) Import audio sets 17-19 and point Rhea's phase vent at the new clip. Not reviewed here.
++
++The verdict above is for ff1656e. CradleChamberBootstrap.cs is unchanged between ff1656e and 1eaa523, so the CradleWall_12 collider block is still present at 1eaa523 unless a later commit changes it.

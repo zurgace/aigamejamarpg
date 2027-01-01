@@ -9,8 +9,9 @@ namespace Game.Bosses
     /// Greybox Sector 1 Duelist. Shared moveset comes from BossArchetypeData.
     /// GirlData may change palette and banter only.
     /// </summary>
-    public class DuelistBossController : MonoBehaviour, ICombatTarget, IDeathblowTarget
+    public class DuelistBossController : MonoBehaviour, ICombatTarget, IDeathblowTarget, IBossHud
     {
+        public string NameplateSuffix => "Sector 1";
         [SerializeField] BossArchetypeData archetype;
         [SerializeField] SectorData sector;
         [SerializeField] GirlData girl;

@@ -25,3 +25,7 @@ Editor Play Mode from Title.unity on CachyOS. Headings refer to docs/qa/smoke-te
 20. **Windows workflow and installer:** These checks are for the friend build, not the recorded Editor run. Do not put the installer in the jam itch.io ZIP.
 
 21. **Hero props:** Check the printer cores, gate seals, crucible gantry, and stack chunk as listed in the smoke test. They should not block the route.
+
+
+22. **Re-review 23, ff1656e is NOT READY.** Before a recorded full run, break each reachable boss and confirm the deathblow prompt appears and works. Iris and Kaede fail this at ff1656e. Also confirm the Cradle Chamber entrance is passable; CradleWall_12 is hidden but its collider still blocks it.
+23. **G2:** wall-jump, then dash to the far wall, twice. A no-dash crossing still fails.

@@ -10,8 +10,10 @@ namespace Game.Bosses
     /// Greybox Sector 3 Conductor with the shared Titan growth module.
     /// Moveset comes from BossArchetypeData. GirlData changes presentation only.
     /// </summary>
-    public class ConductorBossController : MonoBehaviour, ICombatTarget, IDeathblowTarget
+    public class ConductorBossController : MonoBehaviour, ICombatTarget, IDeathblowTarget, IBossHud
     {
+        public string SpectaclePrompt => "PARRY  —  GIANT PUNCH";
+        public string NameplateSuffix => "Sector 3";
         [SerializeField] BossArchetypeData archetype;
         [SerializeField] SectorData sector;
         [SerializeField] GirlData girl;

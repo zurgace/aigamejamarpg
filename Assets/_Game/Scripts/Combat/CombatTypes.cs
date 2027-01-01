@@ -42,6 +42,28 @@ namespace Game.Combat
         void NotifyParried(ParryResult result, GameObject defender);
     }
 
+    /// <summary>
+    /// Boss status the combat HUD can draw. Optional members default so a new boss only needs the bars.
+    /// </summary>
+    public interface IBossHud
+    {
+        bool IsAlive { get; }
+        string DisplayName { get; }
+        int Phase { get; }
+        int Segment { get; }
+        float Hp { get; }
+        float MaxHp { get; }
+        float Posture { get; }
+        float MaxPosture { get; }
+        TelegraphKind CurrentTelegraph { get; }
+        int PerfectParryCount => 0;
+        string LastBanter => "";
+        bool NameplateVisible => false;
+        bool SpectacleActive => false;
+        string SpectaclePrompt => "";
+        string NameplateSuffix => "";
+    }
+
     public interface IDeathblowTarget
     {
         bool CanReceiveDeathblow { get; }

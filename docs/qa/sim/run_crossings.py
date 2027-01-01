@@ -92,9 +92,10 @@ def run_s3(jump=True, wall_jump_after=None, verbose=False):
 
 def margin_g2(sim):
     x, y, z = sim.p
-    # landing x -3.75..3.75, z 208..216
+    # landing x -3..3, z 208..216
     return {
         "x_to_left_edge": x - (-3.75),
+        "x_to_right_edge": 3.75 - x,
         "z_past_near_edge": z - 208.0,
         "z_before_far_edge": 216.0 - z,
     }

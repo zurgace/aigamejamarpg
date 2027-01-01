@@ -9,8 +9,10 @@ namespace Game.Bosses
     /// MVP Heptarch Engine. Twin blades, laser sweep, charge, and the Phase 3
     /// core overdrive punch. Operators are holograms only.
     /// </summary>
-    public class HeptarchBossController : MonoBehaviour, ICombatTarget, IDeathblowTarget
+    public class HeptarchBossController : MonoBehaviour, ICombatTarget, IDeathblowTarget, IBossHud
     {
+        public string SpectaclePrompt => "PARRY  —  OVERDRIVE PUNCH";
+        public string NameplateSuffix => "Heptarch Engine";
         [SerializeField] SectorData sector;
         [SerializeField] Transform player;
 

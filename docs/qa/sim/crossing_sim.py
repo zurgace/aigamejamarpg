@@ -90,6 +90,8 @@ class Sim:
         self.dash_cd = 0.0
         self.dashing = False
         self.dash_t = 0.0
+        self.reattach_t = 0.0
+        self.reattach_block = None
         self.dash_dir = (0.0, 0.0)
         self.pre_dash_vy = 0.0
         self.pre_dash_planar = 0.0
@@ -98,8 +100,6 @@ class Sim:
         self.wall_n = (0.0, 0.0)
         self.wall_dir = (0.0, 0.0)
         self.wall_name = None
-        self.reattach_block = None
-        self.reattach_t = 0.0
         self.facing = (0.0, 1.0)
         self.cut = False
         self.dead = False
@@ -228,9 +228,9 @@ class Sim:
             self.wall = False
         else:
             self.coyote -= dt
+            if self.reattach_t > 0:
+                self.reattach_t -= dt
         self.dash_cd -= dt
-        if self.reattach_t > 0:
-            self.reattach_t -= dt
 
         wish = inp.get("move")
         if self.dashing:
@@ -308,7 +308,9 @@ class Sim:
         # wall run start
         if (not self.grounded) and wish is not None and self.acrobatics:
             hit = self.find_wall()
-            if hit is not None and not (self.reattach_t > 0 and hit[2] == self.reattach_block):
+            if hit is not None and self.reattach_t > 0 and hit[2] == self.reattach_block:
+                hit = None
+            if hit is not None:
                 self.wall = True
                 self.wall_t = 0.0
                 self.wall_n = hit[1]
@@ -344,9 +346,9 @@ class Sim:
         self.v[0] = nx * WJ_AWAY + tx * WR_SPEED
         self.v[2] = nz * WJ_AWAY + tz * WR_SPEED
         self.v[1] = JUMP_V
-        self.cut = False
         self.reattach_block = self.wall_name
         self.reattach_t = 0.25
+        self.cut = False
         self.wall = False
         self.events.append((round(self.t, 3), "wall jump", self.wall_name, self.pos(),
                             "v=(%.2f, %.2f, %.2f)" % tuple(self.v)))

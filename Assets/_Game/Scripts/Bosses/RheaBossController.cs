@@ -248,6 +248,8 @@ namespace Game.Bosses
                 return;
             if (_lastWasRed && IsRed(move) && HasWhite(dist))
                 return;
+            if (Game.Greybox.FoundryVent.AnyWarning && IsRed(move))
+                return;
             options.Add(move);
             weights.Add(weight);
         }
@@ -445,11 +447,28 @@ namespace Game.Bosses
             });
         }
 
+        bool NearPlatform(Vector3 point)
+        {
+            Vector3[] platforms =
+            {
+                _arenaCenter + new Vector3(9.01f, 0f, 6.31f),
+                _arenaCenter + new Vector3(-9.01f, 0f, -6.31f)
+            };
+            foreach (var platform in platforms)
+            {
+                Vector3 delta = Flat(point) - Flat(platform);
+                if (delta.magnitude < 2.6f)
+                    return true;
+            }
+            return false;
+        }
+
         void TickRam()
         {
             Vector3 next = transform.position + _ramDir * 24f * Time.deltaTime;
             Vector3 flat = Flat(next - _arenaCenter);
-            if (flat.magnitude < 13.4f)
+            bool blocked = flat.magnitude >= 13.4f || NearPlatform(next);
+            if (!blocked)
                 transform.position = next;
             if (!_slamHit)
             {

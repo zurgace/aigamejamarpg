@@ -196,6 +196,18 @@ namespace Game.Greybox
             Place("s2_ramp_platform_2x4", new Vector3(-9.01f, 0f, centerZ - 6.31f - 3f));
             Place("s2_fd2_vent_socket_4x4", new Vector3(10f, 0f, centerZ));
             Place("s2_fd2_vent_socket_4x4", new Vector3(-10f, 0f, centerZ));
+            SpawnVent(new Vector3(10f, 0.05f, centerZ));
+            SpawnVent(new Vector3(-10f, 0.05f, centerZ));
+        }
+
+        static void SpawnVent(Vector3 position)
+        {
+            var vent = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            vent.name = "FoundryVent";
+            vent.transform.position = position;
+            vent.transform.localScale = new Vector3(4f, 0.05f, 4f);
+            Object.Destroy(vent.GetComponent<Collider>());
+            vent.AddComponent<FoundryVent>();
         }
 
         void Lanes(float z0, float z1)

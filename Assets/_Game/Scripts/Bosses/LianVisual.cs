@@ -21,6 +21,8 @@ namespace Game.Bosses
             instance.name = "Lian_Outfit";
             instance.transform.localPosition = new Vector3(0f, -0.9f, 0f);
             instance.transform.localRotation = Quaternion.identity;
+            if (instance.GetComponent<Game.Characters.CorrectiveShapeDriver>() == null)
+                instance.AddComponent<Game.Characters.CorrectiveShapeDriver>();
             AttachGlaive(instance.transform);
             var renderer = boss.GetComponent<Renderer>();
             if (renderer != null)

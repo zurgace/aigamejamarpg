@@ -4461,3 +4461,7 @@ Previews in `(local)`:
 ## Tools NOT Used
 - Dream Loop (code), Material Maker, Blenderwright, Blender Agent Skills, PartCrafter, Image 2 Sculpt, and Blender Cinematic Loops were **not** used.
 
+
+## AI disclosure — Lian and Iris deformation-zone retopo
+
+Jan 1, 2027 (America/New_York): retopologized deforming zones of the existing Lian and Iris meshes, transferred the original UVs and weights, kept the Iris plug-suit calf stitch, and added six corrective shape keys. Textures stay the original embedded 2048 maps. Built in Blender 4.3.2 on the cloud box. No new AI generation service was used. Credits used: 0. The rejected polish-pass texture reassignment was not used.

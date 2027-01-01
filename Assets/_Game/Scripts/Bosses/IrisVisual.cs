@@ -48,6 +48,8 @@ namespace Game.Bosses
             instance.name = "Iris_Outfit";
             instance.transform.localPosition = new Vector3(0f, -0.9f, 0f);
             instance.transform.localRotation = Quaternion.identity;
+            if (instance.GetComponent<Game.Characters.CorrectiveShapeDriver>() == null)
+                instance.AddComponent<Game.Characters.CorrectiveShapeDriver>();
             _left = Find(instance.transform, "Boomerang_L");
             _right = Find(instance.transform, "Boomerang_R");
             _leftHand = Find(instance.transform, "Left_Hand") ?? Find(instance.transform, "LeftHand");

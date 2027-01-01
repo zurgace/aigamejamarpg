@@ -10,6 +10,7 @@ Project files for the AI game jam ARPG.
 - [`docs/GDD.md`](docs/GDD.md) — game design doc v0.3.
 - [`docs/unity-setup.md`](docs/unity-setup.md) — Unity 6.7 LTS project setup, controls, and what still needs the editor.
 - [QA checklists](docs/qa/) — first-open smoke test, Windows build, and jam compliance.
+- [`docs/trailer/`](docs/trailer/) — trailer plan (53.6 s, within the jam's 60-second cap).
 
 ## Unity project
 

@@ -2069,3 +2069,92 @@ Roslyn C# 9 build against NuGet UnityEngine.Modules 2021.3.33 with the existing 
 - The increase from Re-review 28 (1,929 files, 353.34 MiB) to `6a6057d` happened between `34c4984` and `607e8f9`; `607e8f9..6a6057d` added or removed no asset files. The two animation commits add 40 files.
 - **0 missing metas, 0 orphan metas, 0 duplicate GUIDs, 0 asmdefs.**
 - Run estimate unchanged and still untimed: Miyako picked ~28 min skilled / ~46.5 min first clear; Miyako not picked ~35 min skilled / ~58.5 min first clear. Skipping squads would shorten these.
+
+## Re-review 30 (dfe121b..3374d76), Jan 1, 2027, 2:37 PM ET, static only
+
+**Range:** `dfe121b..3374d76`, one commit, `3374d76c72c2900a77bcd9540a46fff655ac26c3`, committed Jan 1, 2027 at 2:32 PM ET. A fetch confirmed it is still the tip of `origin/claude-mode`. It changes two scripts, `AI_DISCLOSURE.md` and copies of the Re-review 29 docs. Line numbers are for `3374d76`; script paths are relative to `Assets/_Game/Scripts/` unless stated. Unity was not run.
+
+**Verdict: NOT READY** for moving Peter from `45006d2` to `3374d76`. Stay on `45006d2` for the recorded run and the friend build. All of the previously reported jumps are fixed, the Sector 3 fall-plane soft-lock is gone, every boss passes, and the code compiles including the tests. One narrower way to skip the required Sector 4 squads remains at the outer corners of the new barriers.
+
+### 1. Standing boss check — PASS
+
+`Player/KatanaCombatController.cs:976` uses the generic `CombatRegistry.DeathblowTargets`, as do the combat checks at `572` and `664`. Every reachable boss registers with `CombatRegistry` and subscribes to `ParryResolver.OnParryResolved`, unregisters on disable, and accepts a deathblow when broken and alive (with the exposed-core conditions for Conductor and Heptarch).
+
+| Boss | Controller | Registration and parry subscription | Deathblow available / received |
+|---|---|---|---|
+| Lian, Mireille (Sector 1) | DuelistBossController | 116-117 | 30, 355 |
+| Kaede (Sector 1) | KaedeBossController | 86-87 | 19, 280 |
+| Iris, Noa in debug (Sector 2) | IrisBossController | 122-123 | 20, 495 |
+| Rhea (Sector 2) | RheaBossController | 128-129 | 19, 571 |
+| Astra, Vela (Sector 3) | ConductorBossController | 124-125 | 29, 1122 |
+| Miyako (Sector 4) | MiyakoBossController | 133-134 | 19, 553 |
+| Heptarch | HeptarchBossController | 171-172 | 24, 737 |
+
+Nothing in `Bosses/`, `Player/`, `Combat/`, `Enemies/` or `Flow/` changed in this range. With the Sector 3 fall planes restored, both routes through Sector 3 are traversable again.
+
+**UseModel — PASS.** `Bosses/IrisVisual.cs:11`, `Bosses/MiyakoVisual.cs:11` and `Bosses/LianVisual.cs:11` declare static `UseModel` flags defaulting to false. Nothing assigns true.
+
+### 2. Remaining blocker
+
+**Sector 4 squads S4_S1, S4_S2 and S4_S3 can still be skipped around the outer ends of the exit barriers.** `Greybox/Sector4LanternWardBootstrap.cs:113-115` makes `S4_LockSpan` exactly as wide as the deck: 20 m or 22 m. The sides of these decks have only 1 m curbs. The player can jump outward past the side of the deck, cross the exit plane beyond the end of the barrier, then turn inward and dash to the 4 m exit lane.
+
+- S4_S1: from the side curb at local x = 9.88, feet = 1, 1 m before the exit at z = 40, the simulated player crosses x = 10.8, beyond the barrier end at x = 10. After 1.50 s it lands on the exit lane at x = 0.49, z = 45.81. Another valid path starts on the deck floor itself, at 1.5 m before the exit.
+- S4_S2 and S4_S3: a similar path from the side curb crosses at x = 11.85, beyond the barrier end at x = 11, and lands at x = 0.29 on the exit lane after 1.64 s.
+- The follow-up search found 15 escapes on S4_S1 and 3 each on S4_S2 and S4_S3 from starting positions that do not overlap the barrier. The first S4_S1 example in the main results started inside the barrier and was discarded; the paths above do not depend on it.
+- This is a deliberate, risky maneuver over open space. It does not block normal progression, and a player following the lane will not do it by accident. It remains a blocker under the same rule used in Re-review 29: no required squad may be skipped. Neither checkpoints nor the boss gate check squad clears. If Peter accepts this as an unlikely stunt, there is no other blocking issue.
+
+**Fix:** add 6 m side walls along the Sector 4 squad decks, as in Sector 3, or extend the exit spans well beyond both deck edges. Parent any temporary walls to the exit barrier so they open on clearing and Retry. Keep access to the optional cache `s4_cache_o1` at (13, −47, 46), after S4_S1. In the same follow-up search, extending each exit span by 12 m on both sides reduced these escapes to zero on all three decks. That candidate was tested only in the simulation.
+
+### 3. Re-review 29 blockers
+
+1. **Fall planes — PASS.** `Greybox/Sector3ApproachBootstrap.cs:97-109`, applied at start and every frame (`:66`, `:81`). The check compares the player's center, 0.9 m above the feet, with the plane (`Player/ThirdPersonPlayerController.cs:170-171`).
+
+| Sector 3 checkpoint | Fall plane | Lowest route floor before the next checkpoint |
+|---|---|---|
+| S3_Start / default | −28 | −16 |
+| C1 | −38 | −32 (C2 deck); S3_S2 and route 160 are −30 |
+| C2 | −54 | −48 (C3); S3_S3 is −46 |
+| C3, S3_CP1, S3_GATE | −60 | −48 |
+
+   Other sectors are unchanged. Sector 1 uses the player's z position: −16 before z 304, −18 before z 498 (floor −10), and −30 afterward (lowest floor −26) (`Greybox/Sector1SkybridgeBootstrap.cs:169-176`). Sector 2 also uses z: floors at 0 and −8, with fall planes at −6, −20 and −16 (`Greybox/Sector2FoundryBootstrap.cs:51-57`). Sector 4 is −62, below its −48 and −50 decks. The remaining scenes use −6 or −8 above floors near 0. No checkpoint's fall plane sits above its route.
+
+2. **Sector 3 barriers and triggers — fixed for the tested paths.** Side seals (`Greybox/Sector3ApproachBootstrap.cs:296`) and entry and exit barriers (`:316-318`) span the full deck width, from the floor to 6 m. The trigger is now rotated to the deck heading (`:312`). The robot squad director is parented to that trigger (`Enemies/SquadTrigger.cs:131-133`), but robots spawn at their world positions (`Enemies/SquadDirector.cs:177`), so their spawn locations do not change.
+   - Trigger coverage: S3_S1 at 171.5°, 18 m: 70/70 ground lines; S3_S2 at 292.6°, 20 m: 78/78; S3_S3 at 53.6°, 22 m: 86/86.
+   - From the 1 m combat pad, a double jump reaches 4.76 m. From the 2 m barricades it reaches 5.80 m, still below 6 m. The dash is horizontal. On each of the three decks there were no bypasses from the floor (0/128), the pad (0/128), the barricades toward the exit (0/128) or over the side (0/96), or around the exit corners (0/192 and a further 0/216). A dash into a closed exit stopped in front of it.
+   - The 6 m side seals do not intersect the sampled entry, deck or exit walking paths, the recorded 4 m and 8 m gap approaches, or any of the four S3-C wall-run trajectories. The closest wall-run sample was 9.99 m from a side seal.
+
+3. **Sector 4 straight and curb routes — fixed; Retry — PASS.** All six locks get a 20 m or 22 m wide, 6 m tall `S4_LockSpan` solid box, parented with `SetParent(barrier.transform, true)`, which preserves its world position, rotation and scale (`Greybox/Sector4LanternWardBootstrap.cs:109-120`). Disabling only the renderer leaves the collider active.
+   - The Re-review 29 jump over the curb beside the gate, and other attempts across the deck ends, no longer work: 0/192 on each of S4_S1, S4_S2 and S4_S3. The remaining escape is the outer-corner path in section 2.
+   - **Clearing:** `Enemies/SquadTrigger.cs:95-106` deactivates both parent barriers, and their child spans go with them.
+   - **After a clear:** death Retry (`Player/ThirdPersonPlayerController.cs:596-600`) and fall Retry (`:586-588`) call `ResetIfUncleared()`, which returns without changing cleared squads (`Enemies/SquadTrigger.cs:36-39`). Pause → Restart Checkpoint reloads the scene (`Flow/PauseMenu.cs:236-243`). `BuildRoute()` recreates the barriers and spans before `PlaceSquads()` (`Greybox/Sector4LanternWardBootstrap.cs:30-42`), and cleared squads deactivate both parent barriers (`:325-334`).
+   - **Mid-fight:** death or fall Retry destroys the squad and resets it, opening the entry and closing the exit (`Enemies/SquadTrigger.cs:40-54`). Restart Checkpoint rebuilds an uncleared squad in the same state (`:80-83`).
+
+### 4. Non-blocking notes
+
+- The S3 triggers still span only −1 m to +3 m, so a double jump at its apex can pass over them. An S4 player can also jump from the incoming lane's 1 m curb over the S4 entry trigger (12/288 trials per deck). In both cases the exit remains closed, so these jumps do not by themselves skip the squad. Raising the triggers would still make the fights start more reliably.
+- The optional S3-D side dive (`Greybox/Sector3ApproachBootstrap.cs:218-230`) is beside S3_S3 at lateral 15 m. The permanent right side seal still stands between the deck and that side platform. This already existed with the 4 m seal and does not affect the main route. If that side route is meant to be reachable, open the seal after the squad is cleared.
+- The new S4 spans are invisible (`Greybox/Sector4LanternWardBootstrap.cs:116-118`), so the player gets no visual indication of the barrier beyond the central gate.
+- The margin above the highest S3 obstacle is only 0.2 m: 5.80 m from a barricade against 6 m. Raising the barriers to 8 m would leave more room for collision tolerances.
+
+### 5. Crown Spire simulation — PASS
+
+`docs/qa/sim/run_s3_crown_spire_rr30.py`; results in `docs/qa/sim/results-rereview30.txt`, with follow-up checks from `docs/qa/sim/rr30_followup.py` appended. Every intended crossing matches Re-review 29: 4 m single jumps, 8 m double jumps, the 12 m S3-B double jump plus dash, all four 22 m S3-C wall-run cases, and the S4 8 m gap. The S3-B double jump without a dash still fails, as intended. All three lifts remain continuous.
+
+### 6. Disclosure and committed documentation — PASS
+
+- `AI_DISCLOSURE.md:3791` adds "P0 hero animation batch 2 (2027-01-01)" for `hero_mantle`, `hero_strafe_l`, `hero_strafe_r` and `hero_respawn` from `cc34398`. It marks them as placeholders and records Blender 4.3.2, the source clips and frames, Ajian Motion MIT (Copyright (c) 2026 Ajian Motion contributors), Quaternius Universal Animation Library CC0 1.0, and zero Tripo and Meshy credits. This resolves the missing disclosure entry from Re-review 29.
+- The same commit contains `docs/qa/unity-skeleton-review.md`, `docs/qa/smoke-test-first-open.md`, `docs/qa/first-recorded-run-steps.md`, `docs/qa/sim/run_s3_crown_spire_rr29.py` and `docs/qa/sim/results-rereview29.txt`. The smoke test, steps and both sim files match the local Re-review 29 copies exactly. The review differs from that local copy only by two paths rewritten to the repository locations.
+
+### 7. Compile and Editor tests — PASS; NUnit issue is in the external harness
+
+- The project has no `.asmdef` or `.asmref`, so there is no faulty test assembly definition. `Assets/_Game/Editor/Tests/CradleEntranceTests.cs` and `DeathblowPromptTests.cs` are in an `Editor` folder and compile into the predefined `Assembly-CSharp-Editor`, which is excluded from player builds.
+- `Packages/manifest.json:40` requests `com.unity.test-framework` 1.9.0. `Packages/packages-lock.json:158-162` locks 1.9.0 and its dependency on `com.unity.ext.nunit`; `:36` resolves `com.unity.ext.nunit` 2.1.1. Packages did not change in this range.
+- As recorded in Re-review 25, Unity's predefined Editor assembly automatically references the precompiled NUnit plugin. An external C# build has to add that reference itself, which explains why the coordinator's harness excluded the tests. Their harness logs were not provided, so this cannot be confirmed from their actual error.
+- Unity's current manual documents a dedicated test assembly as the supported setup. Adding an Editor-only test `.asmdef` that references NUnit, Unity Test Runner and the game assembly would make this explicit, but the game would then also need an assembly definition. This is optional.
+- My Roslyn C# 9 build against NuGet UnityEngine.Modules 2021.3.33 with NUnit 3.14.0 and the existing shims: unmodified runtime and Editor builds report only the same old-API mismatches as Re-review 29 (20 and 21: `FindObjectsByType` and `EditorApplication.isPlaying`). No NUnit error occurred. The compatibility copies of both runtime and Editor build with **0 errors and 0 warnings**. The compiled Editor assembly contains both test classes. The tests themselves were not executed, and Unity Editor was not run. Logs: `docs/qa/rr30-compile/`.
+
+### 8. Asset integrity — PASS
+
+This range adds or changes no files under `Assets/`. The full audit of `3374d76` matches `dfe121b`: **2,031 files, 421.52 MiB**, including .meta files and actual LFS content. **703** LFS-attributed assets, all valid. **0 missing metas, 0 orphan metas, 0 duplicate GUIDs, 0 invalid GUIDs.** The five new or updated QA documents are outside `Assets/` and do not need Unity .meta files. The run-time estimate is unchanged and still needs a timed recording.
+
+Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs.

@@ -1,5 +1,7 @@
 # Unity URP first-open smoke test
 
+> **QA Re-review 30 (`3374d76`), Jan 1, 2027:** NOT READY — stay on **`45006d2`**. The Sector 3 fall planes, Sector 3 squad barriers and triggers are fixed, and the previous Sector 4 curb jump is blocked. Sector 4 squads can still be skipped by double jumping and dashing around the outer ends of their exit barriers.
+
 > **QA Re-review 29 (`dfe121b`), Jan 1, 2027:** NOT READY — stay on **`45006d2`**. The Re-review 28 fixes work, but Sector 3's fall planes respawn the player on the main route after C1 and C2, and all six Sector 3 and Sector 4 squads can be skipped.
 
 > **QA Re-review 28 (`34c4984`):** NOT READY — stay on **`45006d2`** for the recorded run and friend build. All 15 changed `.cs` files compile with 0 errors and all 4 Re-review 27 blockers are fixed, but `34c4984` introduces 3 new blockers: S3 `SquadSeal` 4-sided invisible walls (`Sector3ApproachBootstrap.cs:290-298`), S4 cleared squad lock barriers staying solid on Retry (`Sector4LanternWardBootstrap.cs:303-315`), and S3 lift `period` teleport (`Sector3ApproachBootstrap.cs:378-396`).
@@ -622,3 +624,10 @@ Standing check, do this first: for every boss the lineup can reach, break the bo
 5. Clear one squad in each of Sector 3 and Sector 4, then die and retry before the next checkpoint; repeat with Pause → Restart Checkpoint. The cleared squad must stay cleared and both barriers open. Die during another squad fight and confirm the squad resets with the entrance open and exit closed.
 6. Sector 4 lanterns: confirm the cleanse lanterns are dim at the start, glow when the player is cursed, and that the lantern posts dim as Miyako progresses.
 7. Run Tools > P0 Import Check. It should list all 10 new clips from batches 2 and 3 (`hero_mantle`, `hero_respawn`, `hero_strafe_l/r`, and the six combat clips). Their `clipAnimations` are currently empty, so the check is expected to ask for P0 Apply Import Settings. Run Apply only if asked. Do not wire the combat clips until the protagonist rig has `Katana_Hand` and `Katana_Hip`.
+
+## Re-review 30 checks (3374d76, NOT READY — verify after fix), Jan 1, 2027
+
+1. On the first Editor open, confirm the Console has no errors. In Window > General > Test Runner, run EditMode tests and confirm CradleEntranceTests and DeathblowPromptTests appear and run.
+2. Sector 3: repeat the descent through C1 and C2. At each of S3_S1, S3_S2 and S3_S3, check that walking across either side of the deck starts the squad. Try the 1 m combat pad and 2 m barricades against the 6 m barriers. Walk through each deck after clearing it and complete the S3-C wall run.
+3. For each of S4_S1, S4_S2 and S4_S3, confirm S4_LockSpan covers the full deck. Try jumping over the curb beside the gate, and try jumping outward off either side corner near the exit, then double jumping and dashing back to the exit lane. The last maneuver succeeds in the 3374d76 simulation.
+4. After clearing each Sector 4 squad, confirm the parent barrier and its S4_LockSpan child both disable. Before the next checkpoint, die and Retry, then use Pause → Restart Checkpoint; the cleared exit must stay open. Start another squad and die, and separately fall, mid-fight; Retry must reset that squad with the entry open and the exit closed. Repeat with Restart Checkpoint during a fight.

@@ -1,0 +1,138 @@
+Single jump apex: 2.20 m | Double jump apex (at peak): 3.80 m
+
+PASS | T1/T2 4m (-2m drop) intended (single jump)                 | land z= 6.48 (margin +2.48m, feet_at_edge=+3.82m)
+PASS | T1/T2 4m (-2m drop) sloppy (early 1.0m, full jump)         | land z= 5.52 (margin +1.52m, feet_at_edge=+2.81m)
+PASS | T1/T2 8m (-2m drop) intended (DJ, no dash)                 | land z= 9.68 (margin +1.68m, feet_at_edge=+3.75m)
+PASS | T1/T2 8m (-2m drop) sloppy (early 0.8m, single+dash)       | land z=10.84 (margin +2.84m, feet_at_edge=+4.03m)
+PASS | S3-B 12m (0m drop) intended (edge + peak DJ + peak dash)   | land z=14.08 (margin +2.08m, feet_at_edge=+3.23m)
+PASS | S3-B 12m (0m drop) coyote (+0.5m) + peak DJ + peak dash    | land z=14.58 (margin +2.58m, feet_at_edge=+3.56m)
+PASS | S3-B 12m (0m drop) sloppy (early 0.5m + late DJ + dash)    | land z=14.04 (margin +2.04m, feet_at_edge=+3.14m)
+FAIL | S3-B 12m (0m drop) DJ only (no dash, coyote +0.5m)         | feet_at_edge=-8.30m, final z=13.05
+PASS | S4 C1 8m (-2m drop) intended (DJ, no dash)                 | land z= 9.68 (margin +1.68m, feet_at_edge=+3.75m)
+PASS | S4 C1 8m (-2m drop) sloppy (early 0.8m, single+dash)       | land z=10.84 (margin +2.84m, feet_at_edge=+4.03m)
+
+PASS | S3-C 22m intended (L->R dash + wall-jump to pad) | pos=(+0.00,-3.10,+29.91) z_m=+7.91m x_m=+2.00m
+PASS | S3-C 22m sloppy (no dashes, wall-jump + DJ)    | pos=(+0.61,-3.10,+25.28) z_m=+3.28m x_m=+1.39m
+PASS | S3-C 22m early jump off L (along=6.5)          | pos=(-0.00,-3.10,+35.01) z_m=+13.01m x_m=+2.00m
+PASS | S3-C 22m late jump off L (along=10.2)          | pos=(-0.00,-3.10,+35.56) z_m=+13.56m x_m=+2.00m
+S3 squad barrier bypass search (closed 6 m exit)
+NO BYPASS | S3_S1 from floor at exit: 0/128 trials
+NO BYPASS | S3_S1 from 1 m combat pad: 0/128 trials
+NO BYPASS | S3_S1 from 2 m barricade over side: 0/96 trials
+NO BYPASS | S3_S2 from floor at exit: 0/128 trials
+NO BYPASS | S3_S2 from 1 m combat pad: 0/128 trials
+NO BYPASS | S3_S2 from 2 m barricade over side: 0/96 trials
+NO BYPASS | S3_S3 from floor at exit: 0/128 trials
+NO BYPASS | S3_S3 from 1 m combat pad: 0/128 trials
+NO BYPASS | S3_S3 from 2 m barricade over side: 0/96 trials
+
+S4 squad barrier bypass search
+NO BYPASS | S4_S1 around exit barrier: 0/192 trials
+BYPASS | S4_S1 avoid entry trigger from incoming curb: 12/288 trials escaped | start=(1.88, 1, -2) target=(6, 8) delay=0.00 dash=peak steer=target -> deck (6.00,0.90,8.48) after 1.35s, max feet=4.76, triggered=False
+NO BYPASS | S4_S2 around exit barrier: 0/192 trials
+BYPASS | S4_S2 avoid entry trigger from incoming curb: 12/288 trials escaped | start=(1.88, 1, -2) target=(6, 8) delay=0.00 dash=peak steer=target -> deck (6.00,0.90,8.48) after 1.35s, max feet=4.76, triggered=False
+NO BYPASS | S4_S3 around exit barrier: 0/192 trials
+BYPASS | S4_S3 avoid entry trigger from incoming curb: 12/288 trials escaped | start=(1.88, 1, -2) target=(6, 8) delay=0.00 dash=peak steer=target -> deck (6.00,0.90,8.48) after 1.35s, max feet=4.76, triggered=False
+
+Dash into closed S3 exit
+dash result: z=17.45, exit near face z=17.80, dead=False
+
+Lift continuity
+Transfer: period=10.0s range=0.00..12.00m max 60Hz step=0.100m end-of-cycle=0.000000
+L2: period=7.0s range=0.00..8.00m max 60Hz step=0.100m end-of-cycle=0.000000
+L3: period=7.0s range=0.00..8.00m max 60Hz step=0.100m end-of-cycle=0.000000
+
+Re-review 30 additional checks
+PASS | fall plane S3_Start: -28.0; lowest floor -16.0; player center -15.1; clearance 12.9 m
+PASS | fall plane C1: -38.0; lowest floor -32.0; player center -31.1; clearance 6.9 m
+PASS | fall plane C2: -54.0; lowest floor -48.0; player center -47.1; clearance 6.9 m
+PASS | fall plane C3: -60.0; lowest floor -48.0; player center -47.1; clearance 12.9 m
+PASS | fall plane S3_CP1: -60.0; lowest floor -48.0; player center -47.1; clearance 12.9 m
+PASS | fall plane S3_GATE: -60.0; lowest floor -48.0; player center -47.1; clearance 12.9 m
+
+Rotated S3 trigger coverage
+PASS | S3_S1: 70/70 ground lines across the deck hit trigger; at double-jump apex 70/70 lines avoid it (exit remains closed)
+PASS | S3_S2: 78/78 ground lines across the deck hit trigger; at double-jump apex 78/78 lines avoid it (exit remains closed)
+PASS | S3_S3: 86/86 ground lines across the deck hit trigger; at double-jump apex 86/86 lines avoid it (exit remains closed)
+
+Side-seal interference with intended S3 paths
+PASS | S3_S1: entry, deck and exit walking samples intersecting side seals: 0
+PASS | S3_S2: entry, deck and exit walking samples intersecting side seals: 0
+PASS | S3_S3: entry, deck and exit walking samples intersecting side seals: 0
+PASS | 4 m gap toward route 46: side-seal hits=0, minimum 3D separation=11.48 m (deck route 68)
+PASS | 4 m gap toward route 46: side-seal hits=0, minimum 3D separation=11.98 m (deck route 68)
+PASS | 8 m gap toward route 62: side-seal hits=0, minimum 3D separation=7.73 m (deck route 68)
+PASS | 8 m gap toward route 160: side-seal hits=0, minimum 3D separation=8.38 m (deck route 166)
+PASS | 8 m gap toward route 62: side-seal hits=0, minimum 3D separation=7.46 m (deck route 68)
+PASS | 8 m gap toward route 160: side-seal hits=0, minimum 3D separation=8.34 m (deck route 166)
+PASS | S3-C wall-run {'dash1': True, 'dash2': False, 'dj': True, 'jump_along1': 8.5, 'jump_along2': 19.5}: side-seal hits=0, minimum 3D separation=10.50 m (deck route 264)
+PASS | S3-C wall-run {'dash1': False, 'dash2': False, 'dj': True, 'jump_along1': 9.0, 'jump_along2': 20.0, 'sloppy': True}: side-seal hits=0, minimum 3D separation=10.92 m (deck route 264)
+PASS | S3-C wall-run {'dash1': True, 'dash2': True, 'dj': True, 'jump_along1': 6.5, 'jump_along2': 19.5}: side-seal hits=0, minimum 3D separation=9.99 m (deck route 264)
+PASS | S3-C wall-run {'dash1': True, 'dash2': True, 'dj': True, 'jump_along1': 10.2, 'jump_along2': 20.5}: side-seal hits=0, minimum 3D separation=9.99 m (deck route 264)
+
+Additional edge and raised-platform bypass attempts
+NO BYPASS | S3_S1 from 2 m barricade toward exit: 0/128 trials
+NO BYPASS | S3_S1 around exit corners: 0/192 trials
+NO BYPASS | S3_S2 from 2 m barricade toward exit: 0/128 trials
+NO BYPASS | S3_S2 around exit corners: 0/192 trials
+NO BYPASS | S3_S3 from 2 m barricade toward exit: 0/128 trials
+NO BYPASS | S3_S3 around exit corners: 0/192 trials
+BYPASS | S4_S1 from 1 m curbs and deck edges: 9/512 trials escaped | start=(9.88, 1, 19.88) target=(11.5, 22) delay=0.15 dash=peak steer=nearest -> exit_lane (0.46,0.90,25.81) after 1.50s, max feet=4.76, triggered=False
+NO BYPASS | S4_S2 from 1 m curbs and deck edges: 0/512 trials
+NO BYPASS | S4_S3 from 1 m curbs and deck edges: 0/512 trials
+
+Re-review 30 follow-up: Sector 4 outer-corner escapes
+S4_S1: 15 escapes from starts outside the exit barrier; 6 additional results started overlapping it
+  start=(x,feet,z) (9.5, 0, 18.5), aim=(11.5, 22), delay=0, dash=peak, crossing center=[(10.37, 3.88, 20.01)], landing center=(2.35, 0.9, 24.81)
+S4_S2: 3 escapes from starts outside the exit barrier; 0 additional results started overlapping it
+  start=(x,feet,z) (10.88, 1, 20), aim=(12.5, 24), delay=0.3, dash=peak, crossing center=[(11.78, 2.3, 22.0)], landing center=(0.29, 0.9, 27.87)
+S4_S3: 3 escapes from starts outside the exit barrier; 0 additional results started overlapping it
+  start=(x,feet,z) (10.88, 1, 20), aim=(12.5, 24), delay=0.3, dash=peak, crossing center=[(11.78, 2.3, 22.0)], landing center=(0.29, 0.9, 27.87)
+
+Representative trajectories
+== 20 landing exit_lane (0.49, 0.90, 25.81) grounded True
+0.00 x=9.88 feet=1.00 z=19.00
+0.10 x=10.10 feet=1.00 z=19.23
+0.20 x=10.45 feet=1.58 z=19.84
+0.30 x=10.80 feet=2.41 z=20.56
+0.40 x=11.09 feet=2.94 z=21.22
+0.50 x=11.03 feet=3.17 z=21.58
+0.60 x=10.57 feet=3.79 z=21.87
+0.70 x=9.83 feet=4.41 z=22.16
+0.80 x=9.08 feet=4.72 z=22.45
+0.90 x=7.49 feet=4.75 z=23.07
+1.00 x=4.91 feet=4.75 z=24.08
+1.10 x=3.47 feet=4.67 z=24.64
+1.20 x=2.73 feet=4.17 z=24.94
+1.30 x=1.98 feet=3.22 z=25.23
+1.40 x=1.24 feet=1.82 z=25.52
+1.50 x=0.49 feet=0.00 z=25.81
+== 22 landing exit_lane (0.29, 0.90, 27.87) grounded True
+0.00 x=10.88 feet=1.00 z=20.00
+0.10 x=11.08 feet=1.00 z=20.23
+0.20 x=11.36 feet=1.00 z=20.84
+0.30 x=11.63 feet=0.83 z=21.60
+0.40 x=11.85 feet=1.82 z=22.29
+0.50 x=11.71 feet=2.50 z=22.68
+0.60 x=11.18 feet=2.88 z=23.01
+0.70 x=10.45 feet=3.16 z=23.34
+0.80 x=9.71 feet=3.92 z=23.66
+0.90 x=8.98 feet=4.38 z=23.99
+1.00 x=8.25 feet=4.54 z=24.32
+1.10 x=5.79 feet=4.54 z=25.41
+1.20 x=3.48 feet=4.54 z=26.45
+1.30 x=2.75 feet=4.26 z=26.77
+1.40 x=2.02 feet=3.54 z=27.10
+1.50 x=1.29 feet=2.36 z=27.42
+1.60 x=0.56 feet=0.74 z=27.75
+1.64 x=0.29 feet=0.00 z=27.87
+
+Additional Sector 3 corner attempts
+S3_S1 outer corners: 0/216 []
+S3_S2 outer corners: 0/216 []
+S3_S3 outer corners: 0/216 []
+
+Candidate fix: extend each Sector 4 exit span 12 m beyond both deck edges
+S4_S1: 0 escapes from valid starts
+S4_S2: 0 escapes from valid starts
+S4_S3: 0 escapes from valid starts

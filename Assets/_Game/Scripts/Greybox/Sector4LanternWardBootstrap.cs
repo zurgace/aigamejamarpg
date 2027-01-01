@@ -59,6 +59,7 @@ namespace Game.Greybox
             Place("s4_squad_deck_s1", new Vector3(0f, -48f, 20f), 0f);
             PlaceLock(0, 20f, -48f);
             PlaceLock(1, 40f, -48f);
+            PlaceSquadSideWalls("S4_S1", 20f, 40f, 20f, -48f, 1);
             Place("s4_lane_4x12", new Vector3(0f, -48f, 40f), 0f);
             Place("s4_gap_takeoff_4x4", new Vector3(0f, -48f, 48f), 0f);
             Place("s4_gap_landing_4x8", new Vector3(0f, -50f, 60f), 0f);
@@ -66,10 +67,12 @@ namespace Game.Greybox
             Place("s4_squad_deck_s2_s3", new Vector3(0f, -50f, 68f), 0f);
             PlaceLock(2, 68f, -50f);
             PlaceLock(3, 90f, -50f);
+            PlaceSquadSideWalls("S4_S2", 68f, 90f, 22f, -50f, 3);
             Place("s4_lane_4x12", new Vector3(0f, -50f, 90f), 0f);
             Place("s4_squad_deck_s2_s3", new Vector3(0f, -50f, 102f), 0f);
             PlaceLock(4, 102f, -50f);
             PlaceLock(5, 124f, -50f);
+            PlaceSquadSideWalls("S4_S3", 102f, 124f, 22f, -50f, 5);
             Place("s4_lane_4x12", new Vector3(0f, -50f, 124f), 0f);
             Place("s4_printer_k1", new Vector3(0f, -50f, 136f), 0f);
             Place("s4_vestibule_k2", new Vector3(0f, -50f, 152f), 0f);
@@ -117,6 +120,23 @@ namespace Game.Greybox
             if (renderer != null)
                 renderer.enabled = false;
             _lockBarriers[index] = barrier;
+        }
+
+        void PlaceSquadSideWalls(string id, float entryZ, float exitZ, float width, float floorY, int exitLock)
+        {
+            float length = exitZ - entryZ + 0.8f;
+            float z = (entryZ + exitZ) * 0.5f;
+            float half = width * 0.5f + 0.2f;
+            var parent = FindLock(exitLock);
+            for (int side = -1; side <= 1; side += 2)
+            {
+                var wall = GreyboxPlay.Box(id + "_SideWall", new Vector3(side * half, floorY + 3f, z), new Vector3(0.4f, 6f, length), new Color(0.28f, 0.34f, 0.32f));
+                if (parent != null)
+                    wall.transform.SetParent(parent.transform, true);
+                var renderer = wall.GetComponent<Renderer>();
+                if (renderer != null)
+                    renderer.enabled = false;
+            }
         }
 
         GameObject Place(string piece, Vector3 position, float yaw)

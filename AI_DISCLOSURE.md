@@ -2780,3 +2780,141 @@ Keep everything else exactly as the first reference: clearly adult woman in her 
 
 The plan was drawn by a Python script (`make_sector3_blockout.py`) with no AI imagery, written with Grok Bot (Jam World & Level Artist). See `concept-art/world/2027-01-01/sector3/blockout/AI_LOG_sector3_blockout.md`.
 
+## G9 and Mireille placeholder turnarounds (2027-01-01)
+
+Cloud generation only, with Grok Bot's GenerateImage tool. No local Anima or Klein run, and nothing from zurgace/placeholder-mmo. Nothing was committed to GitHub. Previously accepted sheets were left unchanged.
+
+G9 is the optional unnamed ninth boss. A user-supplied motif reference was not passed to the generator. The motifs were described in text only: a soft pink short capelet with gold trim and a gold brooch, a cream bow at the collar, a white dress with pink pleated underlayers and small cross embroidery, a cream beret with a pink ribbon, white knee boots with gold bands, and very long straight black hair with blunt bangs and blue eyes. The figure built around those motifs is a clearly grown woman in her mid-twenties, with adult height and proportions, long legs, a mature adult face, the same hourglass heroine style as the other bosses, a longer tailored midi dress, fitted light armor accents, and heeled boots. Her proportions were not copied from the user-supplied reference.
+
+Mireille (G8, court fencer) follows the GDD: a charming court fencer with a teasing streak, a long slender court blade, plum and rose, wavy hair, and a tailored armored jacket. Personality: tsundere.
+
+The only image reference for the first pass of each character was the existing style sheet glaive_turnaround.png, used for drawing style, sheet layout and adult proportions.
+
+### Passes
+
+A pass is one GenerateImage call for that character. Cap 7 each.
+
+| Character | Passes used | Cap | Final |
+|---|---|---|---|
+| G9 (optional ninth boss, unnamed) | 3 of 7 | 7 | Pass 3, all four views, aligned to the shared baseline |
+| Mireille (G8, court fencer) | 3 of 7 | 7 | Pass 3, all four views, aligned to the shared baseline |
+
+### G9
+
+- User-supplied motif reference: described in text only. Not passed to GenerateImage.
+- Pass 1, full sheet, attempts/g9_pass1.jpg. Motifs present, adult proportions, midi skirt, mature face. Side-view arm hung straight down, and the expression was a small closed smile rather than smug, sulky or eye-rolling. Not used as the final.
+- Pass 2, full-sheet edit, attempts/g9_pass2.jpg. Side-view arm corrected to A-pose, angled forward and down. Expression became a sulky half-lidded pout, but the eyes read sleepy. Not used as the final.
+- Pass 3, expression edit of pass 2, attempts/g9_pass3.jpg. Eyes open, glancing upward in an eye-roll, with a smug pout. Side-view A-pose kept. Adult proportions kept. Used for all four views.
+- Assembly: attempts/g9_composite.png, copied to final/g9_turnaround.png. Pillow separated the four figures as connected components, because a straight vertical cut was not required here but the same method was used for both sheets. Each figure was scaled to height 644 and placed on sole baseline 676, canvas height 720, background [233, 233, 233]. Not a generation pass.
+- Adult read: the finished sheet reads unambiguously adult. Tall adult figure, long legs, hourglass, mature face with a defined jaw, tailored midi skirt to just below the knee, fitted armor accents and heeled boots. No pass that still read youthful was kept.
+
+### Mireille
+
+- Pass 1, full sheet, attempts/mireille_pass1.jpg. Adult, glamorous, plum tailored armored jacket, wavy hair, court blade at the hip, high collar, hourglass. Side-view arm hung straight down. Face was pleasant or neutral, not tsundere. Rose accents were subtle. Not used as the final.
+- Pass 2, full-sheet edit, attempts/mireille_pass2.jpg. Side-view arm corrected to A-pose, angled forward. Front face still a mild closed smile. Not used as the final.
+- Pass 3, expression edit of pass 2, attempts/mireille_pass3.jpg. Proud pout and flustered blush on the front and three-quarter faces. Side-view A-pose kept. Used for all four views.
+- Assembly: attempts/mireille_composite.png, copied to final/mireille_turnaround.png. The front-view hand and the side-view hand overlap in x, so the figures were separated by connected components rather than a vertical crop. Same baseline method as G9. Not a generation pass.
+
+### Final sheets
+
+- final/g9_turnaround.png (1329x720)
+- final/mireille_turnaround.png (1414x720)
+
+### Leftover issues
+
+- G9's eyes are large in the stylized anime way shared with the other boss sheets, but the face, jaw, height, leg length and midi dress read as an adult woman, not a child.
+- G9's side-view face is a profile pout. The eye-roll reads most clearly on the front and three-quarter views.
+- Mireille's rose is mostly rose-gold trim and rose-brown wavy hair. The outfit is deep plum overall, so the rose accent is present but not a strong second colour.
+- Mireille's side-view arm is angled forward and slightly down, closer to horizontal than the requested 35 degrees below horizontal. It does not hang straight down, and there is clear background between the arm and the body.
+- Mireille's side-view face is a profile pout with a light blush. The flustered-haughty read is clearest on the front and three-quarter views.
+
+## Prompts for G9 and Mireille
+
+### G9 pass 1, full sheet (16:9; style reference: glaive_turnaround.png only; user motif images not attached)
+
+Character turnaround model sheet of one original adult woman, drawn in the same clean flat cel-shaded anime style as the style reference. The style reference is only for the drawing style, the sheet layout and adult body proportions. Do not copy her outfit, hair, weapon or colours. One wide image with four full-body orthographic views side by side, evenly spaced with clear gaps, left to right: 1) front view facing the viewer, 2) left-facing side view in true profile, 3) back view, 4) three-quarter front view turned about 45 degrees. Same neutral A-pose in every view: standing upright, BOTH arms straight and angled about 35 degrees down from horizontal, out and away from the body, elbows straight, hands open and empty, feet apart. In the side view, both arms overlap in the same A-pose, angled forward and down, out and away from the hip, so the hand is held out in front of the thigh with clear background between the arm and the body; neither arm hangs straight down beside the body. All four figures are the same height, standing on one shared sole baseline. Orthographic, no perspective, no floor shadow.
+
+She is an optional ninth boss, an unnamed combat boss. She is a clearly grown woman in her mid-twenties: adult height, adult proportions, long legs, a tall adult figure with a small head relative to her body, about seven and a half heads tall. Mature adult face with defined cheekbones, a longer adult jaw, narrower almond-shaped adult eyes, and a confident adult expression. No childlike face, no big round baby eyes, no chubby cheeks, no petite child proportions, no short child legs.
+
+Same hourglass heroine style as the other bosses: narrower shoulders, a clear hourglass with a slim cinched waist, wider hips, fuller thighs, long legs, moderate chest. Attractive through silhouette, not through skin. Glamorous knockout-attractive adult woman.
+
+Personality must read in her face: highly disagreeable and annoying. A pretty mature adult face with a smug, sulky, eye-rolling expression: one eyebrow raised, eyes glancing aside as if rolling her eyes, a small smug pout or a dismissive smirk, unimpressed and haughty. Not cute, not sweet, not innocent.
+
+Hair: very long straight jet-black hair falling past the hips to about the knees, with blunt straight bangs across the forehead, and blue eyes. In the back view the hair is the same very long straight length down her back.
+
+Outfit identical in every view, fully covered, adult combat-boss tailoring:
+- a cream beret with a pink ribbon,
+- a soft pink short capelet over the shoulders with gold trim and a gold brooch,
+- a cream bow at the collar,
+- a high closed collar that covers the chest completely,
+- a white tailored dress with a fitted bodice and a longer knee-length or midi skirt that falls to just below the knee, with pink pleated underlayers visible only as a narrow band at the hem, and small cross embroidery. The skirt is tailored and modest in length, not short, not a mini skirt, with no frills that emphasize shortness,
+- fitted light armor accents: slim gold-trimmed pale armor plates on the shoulders under the capelet, a fitted armored waist cincher, and slim armored guards on the forearms,
+- white knee boots with gold bands and a modest heel, so she reads as a combat boss.
+
+Palette: soft pink, cream, white, gold, jet-black hair. No weapon in her hands.
+
+Clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, no gradients, no painterly texture. Plain light grey background. No text, no labels, no logos. Fully clothed, opaque fabric, high closed coverage, no cleavage, no sheer fabric, nothing explicit. Livestream-safe. Original design, not a lookalike of any existing character.
+
+### G9 pass 2, full-sheet edit of pass 1 (reference: g9_pass1.jpg)
+
+Edit the reference turnaround sheet. Keep the same four views, the same layout, the same adult body, the same outfit, hair, beret, capelet, colours and style. Do not make her younger.
+
+She must stay a clearly grown woman in her mid-twenties: adult height, long legs, mature adult face with defined cheekbones and narrower almond adult eyes. No childlike face, no big round baby eyes.
+
+Change only these things:
+1) Expression, on the front, side and three-quarter faces: highly disagreeable and annoying. A pretty mature adult face with a smug, sulky, eye-rolling look. One eyebrow raised, eyes glancing up and aside as if rolling her eyes, a small smug dismissive pout. Not a sweet smile, not cute, not innocent.
+2) Side view arm: the left-facing side view currently has the arm hanging straight down. Put both arms in the A-pose. In true side profile both arms overlap, so only ONE arm is visible: straight, angled forward and downward about 35 degrees below horizontal, open empty hand held out in front of the thigh, clear grey background between the arm and the body. No arm hangs straight down.
+3) Boots: keep the white knee boots with gold bands, and make the heel a clear modest block heel so she reads as a combat boss.
+
+Keep her fully covered, high closed collar, knee-length or midi tailored skirt. Plain light grey background. No text.
+
+### G9 pass 3, expression edit of pass 2 (reference: g9_pass2.jpg)
+
+Edit the reference turnaround sheet. Keep everything identical: four views, layout, adult body proportions, outfit, beret, capelet, long black hair, colours, side-view A-pose arm angled forward and down, and the style. Change ONLY the facial expression on the front view and the three-quarter view.
+
+She is a clearly grown woman in her mid-twenties with a mature adult face. Do not make her younger, do not enlarge her eyes, do not make her cute.
+
+New expression: highly disagreeable and annoying. Eyes OPEN, glancing upward and to the side in an obvious eye-roll, one eyebrow raised higher than the other, a smug sulky pout with the mouth slightly pursed and one corner turned down. Unimpressed, haughty, dismissive. Not sleepy, not eyes closed, not a gentle smile, not sweet.
+
+Fully covered. Plain light grey background. No text.
+
+### Mireille pass 1, full sheet (16:9; style reference: glaive_turnaround.png only)
+
+Character turnaround model sheet of one original adult woman, drawn in the same clean flat cel-shaded anime style as the style reference. The style reference is only for the drawing style, the sheet layout and adult body proportions. Do not copy her outfit, hair, weapon or colours. One wide image with four full-body orthographic views side by side, evenly spaced with clear gaps, left to right: 1) front view facing the viewer, 2) left-facing side view in true profile, 3) back view, 4) three-quarter front view turned about 45 degrees. Same neutral A-pose in every view: standing upright, BOTH arms straight and angled about 35 degrees down from horizontal, out and away from the body, elbows straight, hands open and empty, feet apart. In the side view, both arms overlap in the same A-pose, angled forward and down, out and away from the hip, so the hand is held out in front of the thigh with clear background between the arm and the body; neither arm hangs straight down beside the body. All four figures are the same height, standing on one shared sole baseline. Orthographic, no perspective, no floor shadow.
+
+She is Mireille, a charming court fencer and Duelist. A glamorous, knockout-attractive adult woman in her mid-twenties. Narrower shoulders, a clear hourglass with a slim cinched waist, wider hips, fuller thighs, long legs, moderate chest. Attractive through silhouette, not through skin. Mature adult face.
+
+Personality must read in her face: tsundere. A proud, slightly pouty, flustered-haughty face: chin slightly lifted, a small pout, brows a little drawn, a faint blush of flustered pride, looking as if she is pretending not to care. Charming but haughty. Not a big smile, not cold and blank.
+
+Hair: long wavy hair, rose-brown or warm plum-brown, falling past the shoulders to mid-back, elegant court styling. In the back view the hair is the same long wavy length.
+
+Outfit identical in every view, fully covered: a tailored armored court jacket in deep plum with rose accents and gold or pale trim, fitted through the waist, a high closed collar that covers the chest completely, long fitted sleeves, fitted armored panels at the shoulders and waist, a fitted plum skirt or fitted trousers that keep the hourglass silhouette, and heeled plum boots with rose trim. Elegant court fashion, not a school uniform, not a long coat that hides the waist.
+
+A long slender court blade in a slim scabbard hangs at her left hip, visible in every view, including the back. Both hands are empty and do not hold the blade.
+
+Palette: deep plum and soft rose. Distinct from crimson, indigo, sky blue and white.
+
+Clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, no gradients, no painterly texture. Saturated colours. Plain light grey background. No text, no labels, no logos. Fully clothed, opaque fabric, high closed coverage, no cleavage, no sheer fabric, nothing explicit. Livestream-safe. Original design, not a lookalike of any existing character.
+
+### Mireille pass 2, full-sheet edit of pass 1 (reference: mireille_pass1.jpg)
+
+Edit the reference turnaround sheet. Keep the same four views, the same layout, the same adult body, the same plum tailored armored jacket, wavy hair, court blade, colours and style.
+
+She is Mireille, a glamorous knockout-attractive adult woman in her mid-twenties, hourglass, fully covered, high closed collar.
+
+Change only these things:
+1) Expression, on the front, side and three-quarter faces: tsundere. A proud, slightly pouty, flustered-haughty face. Chin slightly lifted, a small pout, brows a little drawn, a faint flustered blush, as if pretending not to care. Not a pleasant smile, not blank.
+2) Side view arm: the left-facing side view currently has the arm hanging straight down. Put both arms in the A-pose. In true side profile both arms overlap, so only ONE arm is visible: straight, angled forward and downward about 35 degrees below horizontal, open empty hand held out in front of the thigh, clear grey background between the arm and the body. No arm hangs straight down.
+3) Make the rose accents a little clearer on the jacket trim, so the palette reads as plum and rose, while staying deep plum overall.
+
+The long slender court blade stays sheathed at her hip. Hands empty. Plain light grey background. No text.
+
+### Mireille pass 3, expression edit of pass 2 (reference: mireille_pass2.jpg)
+
+Edit the reference turnaround sheet. Keep everything identical: four views, layout, adult hourglass body, plum tailored armored jacket, long wavy hair, court blade at the hip, colours, and the side-view A-pose arm that is already angled forward and away from the body. Change ONLY the facial expression on the front view and the three-quarter view.
+
+She is Mireille, a glamorous adult woman in her mid-twenties. Personality: tsundere.
+
+New expression: proud, slightly pouty, flustered and haughty. Chin lifted, lips pushed into a clear small pout, brows slightly drawn together, a visible flustered pink blush across the cheeks, eyes looking aside as if pretending not to care. Not a smile. Not calm and pleasant. Not blank.
+
+Fully covered, high closed collar. Plain light grey background. No text.

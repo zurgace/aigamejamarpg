@@ -58,3 +58,6 @@ crashlytics-build.properties
 .DS_Store
 Thumbs.db
 [Dd]esktop.ini
+
+# Hero humanoid validation report
+/hero_humanoid_validation_report.txt

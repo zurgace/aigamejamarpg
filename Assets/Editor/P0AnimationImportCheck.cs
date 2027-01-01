@@ -32,8 +32,13 @@ public static class P0AnimationImportCheck
     const string HeroModel = "Assets/_Game/Characters/Protagonist/protagonist_rigged.fbx";
     const string ApplyReport = "p0_import_report.txt";
     const string CheckReport = "p0_import_check_report.txt";
-    static readonly HashSet<string> LoopClips = new HashSet<string> {
-        "hero_idle_combat", "hero_walk", "hero_run", "hero_fall", "hero_strafe_l", "hero_strafe_r" };
+    // Loop manifest. A clip loops only if its name is listed here; every other clip is one-shot.
+    // Names are matched case-insensitively, so the parkour clips (Hero_WallRun etc.) are covered.
+    // Parkour loops: Hero_WallRun and Hero_CliffDive_Loop. Hero_WallJump, Hero_CliffDive and
+    // Hero_SelfCatch are one-shot.
+    static readonly HashSet<string> LoopClips = new HashSet<string>(StringComparer.OrdinalIgnoreCase) {
+        "hero_idle_combat", "hero_walk", "hero_run", "hero_fall", "hero_strafe_l", "hero_strafe_r",
+        "Hero_WallRun", "Hero_CliffDive_Loop" };
 
     // Same sidecar schema and event mapping as ApplyAnimationEvents.cs:
     // AnimationEvent.time = event.normalizedTime, functionName and parameters copied as stored.
@@ -63,7 +68,9 @@ public static class P0AnimationImportCheck
     static bool IsHeroClip(string path)
     {
         string n = Path.GetFileNameWithoutExtension(path);
-        return path.EndsWith(".fbx", StringComparison.OrdinalIgnoreCase) && n.StartsWith("hero_", StringComparison.Ordinal);
+        // Case-insensitive so the capitalised parkour clips (Hero_WallRun, Hero_WallJump,
+        // Hero_CliffDive, Hero_CliffDive_Loop, Hero_SelfCatch) are included too.
+        return path.EndsWith(".fbx", StringComparison.OrdinalIgnoreCase) && n.StartsWith("hero_", StringComparison.OrdinalIgnoreCase);
     }
 
     [MenuItem("Tools/P0 Apply Import Settings")]
@@ -110,7 +117,7 @@ public static class P0AnimationImportCheck
         foreach (var guid in AssetDatabase.FindAssets("t:Model", new[] { ClipFolder }))
         {
             string path = AssetDatabase.GUIDToAssetPath(guid);
-            // Only hero_*.fbx: the parkour clips (Hero_WallRun etc.) share this folder and are left alone.
+            // hero_*.fbx and Hero_*.fbx (parkour clips), matched case-insensitively.
             if (IsHeroClip(path)) list.Add(path);
         }
         list.Sort(StringComparer.Ordinal);
@@ -148,7 +155,7 @@ public static class P0AnimationImportCheck
         if (!heroOk) failures++;
 
         var paths = ClipPaths(log);
-        if (paths.Count == 0) { log.AppendLine("FAIL no hero_*.fbx in " + ClipFolder); Write(ApplyReport, log); return false; }
+        if (paths.Count == 0) { log.AppendLine("FAIL no hero_*.fbx or Hero_*.fbx in " + ClipFolder); Write(ApplyReport, log); return false; }
 
         foreach (string path in paths)
         {
@@ -203,7 +210,7 @@ public static class P0AnimationImportCheck
         if (!heroOk) failures++;
 
         var paths = ClipPaths(log);
-        if (paths.Count == 0) { log.AppendLine("FAIL no hero_*.fbx in " + ClipFolder); Write(CheckReport, log); return false; }
+        if (paths.Count == 0) { log.AppendLine("FAIL no hero_*.fbx or Hero_*.fbx in " + ClipFolder); Write(CheckReport, log); return false; }
 
         foreach (string path in paths)
         {

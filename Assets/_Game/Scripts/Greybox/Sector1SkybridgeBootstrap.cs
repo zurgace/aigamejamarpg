@@ -58,15 +58,8 @@ namespace Game.Greybox
             Pad("S3_Pad_R", 6f, 236f, -9f, 4f, 4f);
             Ramp("D1", 240f, 252f, 8f, -10f, -24f);
             Deck("DropDeck", 252f, 258f, 8f, -24f);
-            var lift = StructureKit.Place("Assets/_Game/Environment/Sector1/Skybridge/Meshes/s1_tunnel_lift_24m.fbx", new Vector3(0f, -24f, 258f));
-            var liftMover = lift.AddComponent<MovingDeck>();
-            liftMover.axis = Vector3.up;
-            liftMover.shuttle = true;
-            liftMover.amplitude = 12f;
-            liftMover.hold = 2f;
-            liftMover.travel = 4f;
-            liftMover.period = (liftMover.hold + liftMover.travel) * 2f;
-            Deck("QuestArrival", 278f, 284f, 8f, 0f);
+            Ramp("LiftToQuest", 248f, 284f, 8f, -24f, 0f);
+            StructureKit.Place("Assets/_Game/Environment/Sector1/Skybridge/Meshes/s1_tunnel_lift_24m.fbx", new Vector3(6f, -24f, 258f), 0f, false);
 
             const float q = 284f;
             Deck("A1", q + 0f, q + 48f, 12f, 0f);

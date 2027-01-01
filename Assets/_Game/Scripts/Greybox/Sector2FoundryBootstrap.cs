@@ -195,10 +195,8 @@ namespace Game.Greybox
             RequiredTraversal.Place("S2_Required_G1", new Vector3(0f, 1f, 120f), new Vector3(6f, 4f, 12f), "double_jump");
             LandingPad.Place("S2_Land_G1", new Vector3(0f, 1f, 130f), new Vector3(6f, 3f, 6f));
             GreyboxPlay.Box("S2_W1_Deck", new Vector3(0f, -0.25f, 140f), new Vector3(6f, 0.5f, 8f), new Color(0.4f, 0.42f, 0.46f));
-            var w1 = StructureKit.Place("Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_w1_wall_14x10.fbx", new Vector3(-3.6f, 0f, 153f));
+            var w1 = StructureKit.Place("Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_w1_wall_14x10.fbx", new Vector3(-3.6f, 0f, 153f), 0f, true, true);
             w1.name = "S2_W1_Wall";
-            w1.layer = 8;
-            w1.tag = "WallRunnable";
             RequiredTraversal.Place("S2_Required_W1", new Vector3(0f, 1f, 153f), new Vector3(8f, 4f, 18f), "wall_run");
             LandingPad.Place("S2_Land_W1", new Vector3(0f, 1f, 166f), new Vector3(6f, 3f, 8f));
             StructureKit.Place("Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_w1_landing_deck_6x8.fbx", new Vector3(0f, 0f, 166f));
@@ -303,10 +301,7 @@ namespace Game.Greybox
                     go.GetComponent<Collider>().enabled = false;
             }
             if (wallRun)
-            {
-                go.layer = 8;
-                go.tag = "WallRunnable";
-            }
+                StructureKit.MarkWallRunnable(go);
             return go;
         }
 

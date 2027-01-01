@@ -285,7 +285,8 @@ namespace Game.Greybox
 
         void BuildHalls()
         {
-            GreyboxPlay.Box("S3_HallLink", new Vector3(20f, -0.25f, 0f), new Vector3(40f, 0.5f, 6f), new Color(0.35f, 0.38f, 0.42f));
+            GreyboxPlay.Box("S3_HallLink", new Vector3(20f, -0.25f, -8f), new Vector3(40f, 0.5f, 4f), new Color(0.35f, 0.38f, 0.42f));
+            GreyboxPlay.Box("S3_HallLinkTurn", new Vector3(40f, -0.25f, -4f), new Vector3(6f, 0.5f, 8f), new Color(0.35f, 0.38f, 0.42f));
             GreyboxPlay.Box("S3_HallA", new Vector3(40f, -0.25f, 40f), new Vector3(18f, 0.5f, 80f), new Color(0.35f, 0.38f, 0.42f));
             StructureKit.Place("Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_hall_widen_4to18.fbx", new Vector3(40f, 0f, 8f));
             StructureKit.Place("Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_hall_turn90_6x6.fbx", new Vector3(40f, 0f, 80f), 90f);
@@ -384,10 +385,7 @@ namespace Game.Greybox
                     go.GetComponent<Collider>().enabled = false;
             }
             if (wallRun)
-            {
-                go.layer = 8;
-                go.tag = "WallRunnable";
-            }
+                StructureKit.MarkWallRunnable(go);
             return go;
         }
 

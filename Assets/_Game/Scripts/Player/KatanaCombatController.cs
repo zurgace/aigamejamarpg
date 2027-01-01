@@ -598,7 +598,8 @@ namespace Game.Player
 
         void RefuseAbility()
         {
-            LastCombatEvent = "Ability refused";
+            if (LastCombatEvent != "No target")
+                LastCombatEvent = "Ability refused";
             PlayRefusalClick();
         }
 
@@ -896,13 +897,28 @@ namespace Game.Player
         void TryStartQuickDraw()
         {
             if (_quickDrawBuffer <= 0f || _quickDrawCooldown > 0f || _phase != AttackPhase.Idle)
+            {
+                if (_quickDrawBuffer > 0f)
+                {
+                    _quickDrawBuffer = 0f;
+                    PlayRefusalClick();
+                }
                 return;
+            }
             if (_motor != null && !_motor.IsGrounded)
+            {
+                _quickDrawBuffer = 0f;
+                PlayRefusalClick();
                 return;
+            }
             var resources = GetComponent<Game.Player.PlayerResources>();
             var tuning = resources != null ? resources.Tuning() : Game.Data.ResourceTuning.Load();
             if (resources != null && !resources.TrySpendMana(tuning.reversedTideCost))
+            {
+                _quickDrawBuffer = 0f;
+                PlayRefusalClick();
                 return;
+            }
             _quickDrawBuffer = 0f;
             _quickDrawCooldown = 2f;
             _quickDrawPhase = 1;
@@ -1529,6 +1545,9 @@ namespace Game.Player
             if (_performingDeathblow)
                 _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Deathblow, false);
             _performingDeathblow = false;
+            RefundInterruptedAbility();
+            _activeAbility = null;
+            _abilityGap = 0f;
         }
 
         float _sweepTimer;

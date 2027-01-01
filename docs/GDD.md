@@ -1,9 +1,15 @@
-# [TITLE] — Game Design Document v0.6.4 (revised draft)
+# [TITLE] — Game Design Document v0.6.5 (revised draft)
 
 > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
+
+## Changelog v0.6.5 (Jan 1, 2027)
+
+- **Parallel work refreshed:** updated `parallel-work-breakdown.md` for the finished hero, Lian's cleanup, committed Sector 1 and 2 environment kits, and playable Sector 2 with Iris and acrobatics at `45da707`. Moved M1 to **Jan 2** and M2 to **Jan 8**, and compressed the Designer queue (§12).
+- **Integration checklist:** added `integration-checklist.md` with end-to-end checks, substitute fallbacks, traversal gates and scrap-as-XP tests (§7.2, §13.1).
+- **Upcoming specs:** added placeholder links for `cinematic-spec.md`, `boss-slot1-kaede.md` and `boss-slot3-vela.md`, which are being written in parallel (§6.2, §8.1, §8.3).
 
 ## Changelog v0.6.4 (Jan 1, 2027)
 
@@ -726,6 +732,8 @@ Names are placeholders for Peter and Elf to replace. G5–G8 fill the remaining 
 
 ### 6.2 Beats
 
+**Cinematics:** [`cinematic-spec.md`](cinematic-spec.md) — being written in parallel; will cover the opening, kidnapping and ending.
+
 **Opening flow (v0.5.7):** Title → Pairing Lounge (pick 1 of 8) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway. The tutorial lane and home-base printer room are cheap greybox content that teach the core verbs and add real play time (§11.1). The World blockout labels the lounge lift "home base / tutorial" and does not fix the order between them, so this flow uses the tutorial first. Both new areas sit below the lounge and above Sector 1.
 
 **Naming:** **K1** remains the reusable **printer-room** ID from `sector1-greybox-spec.md` §4.7 and the World blockout. The tutorial lane is **T0**, so existing K1 references keep their meaning.
@@ -992,7 +1000,7 @@ Resolve the lineup **once per run**, when the player confirms the chosen girl. T
 
 **Arena consistency:** each girl fights in her assigned slot under Option B. If a slot is ever filled by a girl from another slot, load **her own assigned arena** at the end of that corridor (**PROPOSED**). For Option A, reuse the three arenas, with each girl in her assigned arena. The Foundry needs the acrobatic changes in §8.2.
 
-**Interim substitute fallback (v0.6.4, PROPOSED):** if a substitute is not ready when a new run starts, skip to the next ready unpicked girl in that slot. If none is ready, keep the assigned substitute and give her the slot's default moves as a placeholder kit. Preserve the slot's traversal reward and recalculate operators for the actual lineup. Save the result for retries and reloads. Full rules: [`parallel-work-breakdown.md`](parallel-work-breakdown.md) §c.
+**Interim substitute fallback (v0.6.4, PROPOSED):** if a substitute is not ready when a new run starts, skip to the next ready unpicked girl in that slot. If none is ready, keep the assigned substitute and give her the slot's default moves as a placeholder kit. Preserve the slot's traversal reward and recalculate operators for the actual lineup. Save the result for retries and reloads. Full rules: [`parallel-work-breakdown.md`](parallel-work-breakdown.md) §c; per-pick matrix: [`integration-checklist.md`](integration-checklist.md) §3. At `45da707`, Rhea and Noa reuse Iris's fight as a stub.
 
 **MVP:** uses Slots 1, 2 and 3, then the Heptarch Engine, with the same lineup as Target. Sector 2 is shortened; Iris, or Rhea if Iris is picked, grants the acrobatics pack (§11, §15).
 
@@ -1125,6 +1133,8 @@ General boss rules:
 
 ### 8.1 Sector 1 — Duelist (Skybridge Causeway)
 
+**Kaede substitute:** [`boss-slot1-kaede.md`](boss-slot1-kaede.md) — dedicated fight doc being written in parallel.
+
 - **Girls:** Lian (crescent glaive), Kaede (long curved blade), Mireille (long court blade).
 - **Fighting style:** disciplined melee duelist; fast multi-hit strings and dashes.
 - **Health:** 2 segments × 300 HP. **Posture:** 100.
@@ -1196,6 +1206,8 @@ General boss rules:
 **Gear drop (v0.6.1):** whoever fills slot 2 grants **wall run, wall jump, cliff dive and self-catch**. Iris also grants **Wheelstep Rhythm**; Rhea or Noa grant their own signature ability instead.
 
 ### 8.3 Sector 3 — Conductor + Titan growth (Crown Spire) — spectacle set-piece
+
+**Vela substitute:** [`boss-slot3-vela.md`](boss-slot3-vela.md) — dedicated fight doc being written in parallel.
 
 - **Girls (v0.6.1):** **Astra** (astrolabe disc, default), replaced by **Vela** (prism lantern) if Astra is picked.
 - **Arena:** **48 m** flat circular floor (radius 24 m), with no cover, pits or environmental hazards, used for all three phases at the tip of the inverted Crown Spire. A 15 m giant needs this space. Entry at 180°; the CR8 Titan Core housing stands behind the back rim at 0° **(proposed)**. Lock-on release is **52 m**.
@@ -1752,7 +1764,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 ---
 ## 12. Scope tiers
 
-**Production order (v0.6.4):** [`parallel-work-breakdown.md`](parallel-work-breakdown.md) builds a complete greybox run first, then fills in the default bosses, substitutes and art. Proposed milestones: **M1 Jan 5**, **M2 Jan 12**, **M3 Jan 17–20**, **M4 and content freeze Jan 24**.
+**Production order (v0.6.5):** [`parallel-work-breakdown.md`](parallel-work-breakdown.md) builds a complete greybox run first, then fills in the default bosses, substitutes and art. Proposed milestones: **M1 Jan 2**, **M2 Jan 8**, substitutes **Jan 11–15**, **M3 Jan 14–17**, **M4 and content freeze Jan 24**. Verify each integrated build with [`integration-checklist.md`](integration-checklist.md).
 
 ### MVP (must ship)
 - Unity URP project with hero controller: run, single jump, dash/dodge, coyote time, jump buffer, air dash. **Double jump unlocks after boss slot 1; the acrobatics pack (wall run, wall jump, cliff dive and self-catch) unlocks after boss slot 2** (§5.1).
@@ -1854,6 +1866,10 @@ This list is based on the `claude-mode` build as of Jan 1, 2027.
 | 25 | **Foundry arena and greybox assets** | Reuse Sector 1 greybox prefabs, Striker and Gunner prefabs, K1 printer prefab and `ambience_foundry_loop.wav`. Add Foundry corridor materials, four **8 × 6 m** wall panels, two **4 × 4 m**, **1 m** platforms with ramps, two steam vents, fall volumes and checkpoints CP0–CP4 plus traversal checkpoints. Bake NavMesh across arena platforms and ramps. Existing concept art is in `concept-art/world/2027-01-01/sector2/` |
 | 26 | **Remove old MVP routes and update intro** | Remove the MVP acrobatics bypass geometry or switching for Sector 3 S3-A and S3-C; both builds use the gated route. Disable the former extra MVP squads now that Sector 2 ships (**decided by Peter, Jan 1**). Use the same **26 s** kidnapping Timeline and **3 bosses + 4 operators** in both builds; light Heptarch plinths 1–4 and leave plinth 5 dark in both |
 | 27 | **Required MVP acrobatics grant and gates (v0.6.3)** | Enable the slot 2 acrobatics pack through the Sector 2 boss gear-tear in MVP and Target. Fire `OnAbilityAcquired` for `WallRun`, `WallJump` and `CliffDiveSelfCatch`, gate the Sector 2 exit and Sector 3 routes on them, and remove any MVP bypass. Files and acceptance checks are below |
+
+#### Current integration status — `45da707` (v0.6.5)
+
+Sector 2, Iris and the acrobatics grant are now playable, with QA pending. Run the full [`integration-checklist.md`](integration-checklist.md). Remaining items found in the code: `Sector2FoundryBootstrap.ResolveGirl()` spawns Noa when the player picks Rhea; it must use the saved lineup and spawn Iris. `Sector2.asset` stores 280 HP and still needs the Target value of 360 HP. Check the final-approach squads, because `Sector3Flow` loads the Cradle Chamber directly. The original requirements below remain the acceptance criteria.
 
 #### Iris and the acrobatics pack — Unity run #28 (v0.6.3)
 
@@ -1966,3 +1982,4 @@ Add these entries to `AI_DISCLOSURE.md` when the doc is committed.
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.2 revision: scrap as XP, MVP shortened Sector 2, corrected run-time framing, and the new Sector 2 greybox spec | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.3 revision: Iris boss spec, boss and main-cast schedule check, and Unity acrobatics grant and gating instructions based on a read-only check of commit 18f59f5 | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.4 revision: accepted MVP squad and health decisions, full-scope schedule update, and parallel work breakdown | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.6.5 revision: refreshed parallel work breakdown against commit 45da707, end-to-end integration checklist, and links to upcoming specs | Jan 1, 2027 (America/Detroit) |

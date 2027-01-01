@@ -3892,3 +3892,75 @@ All finals are 1280×720 PNG, 16:9, plain light grey background, no text labels.
 
 - prompts/: every prompt with its reference list, one file per pass.
 - attempts/: every generated pass (JPG) plus inspection crops and colour masks.
+
+# AI disclosure entry: Miyako Sector 4 placeholder 3D model (2027-01-01)
+
+Placeholder 3D model of Miyako, Sector 4 boss, for the Asmongold AI Game Jam 2027 entry (Unity 6000.7.1f1 URP). **Placeholder.** Elf (The Nose Knows) owns the final art. Not committed to the repo.
+
+Built from the covered-dress pick Peter chose ("Covered dress (original)"). Peter approved spending Tripo credits at 1:55 PM ET: "Yes, use Tripo" (image-to-3D, texture, rig).
+
+## Tools and date
+- Date: 2027-01-01 (America/Detroit, ET).
+- Tripo (cloud, via the Tripo MCP connector), on Peter's paid Tripo plan, so rights in the generated content belong to him:
+  - Image uploads: front reference, left crop, back crop, staff crop.
+  - tripo_multiview_to_model: HD v3.5-20261108, front + left + back, texture on, PBR on, texture quality standard, face_limit 20000. One generation.
+  - tripo_image_to_model: staff prop, textured, PBR, standard, face_limit 3000. One generation.
+  - tripo_rig_model: biped, spec unity, rig model v3.0-20260909. One rig.
+  - tripo_export_model: source GLBs, rigged GLB, rigged FBX (embedded textures, Blender preset).
+- Blender 4.3.2 and Python/Pillow on the agent box: view crops and staff cleanup from the turnaround, chartreuse recolour of the curse sigils, scaling to 1.70 m, splitting the lantern housing into its own object, FBX/GLB export, checks and preview renders.
+- No GenerateImage call. The staff reference was cropped from the turnaround.
+- No Meshy. Nothing ran on Peter's PCs. Nothing from zurgace/placeholder-mmo. Nothing committed or sent.
+
+## Source
+- Front 3D reference, staff omitted: miyako_s4_3dref.png (covered dress).
+- Turnaround for side, back and staff: miyako_s4_turnaround.png. Left and back crops cleaned locally; the staff overlapping the back-view arm was painted out. Staff crop: source/miyako_staff_ref.png.
+
+## Task ids
+- Body multiview: idempotency key jca20-miyako-mv-1, task 01a2d2a0-eb2e-73ea-90fe-de73623b830b, model 01a2d2a1-d0d9-71df-800e-4bce63a12d64
+- Staff image-to-model: idempotency key jca20-miyako-staff-1, task 01a2d2a0-fde9-751e-98f2-2ce538ea8bb3, model 01a2d2a1-9240-7b2d-9f03-a239ee0c491e
+- Rig: idempotency key jca20-miyako-rig-1, task 01a2d2a2-7d7e-7ee6-bcd1-1feb76504ce3, model 01a2d2a2-de5c-7b5f-8a4c-c62185324c00
+- Exports: body source GLB 01a2d2a2-13ac-7e0e-923c-a66708bf704d; staff source GLB 01a2d2a2-1990-78ee-b6ae-0a60cebc2da5; rigged GLB 01a2d2a3-90d7-7b2e-b5cc-5024e251e764; rigged FBX 01a2d2a3-b39b-7772-872f-1df83ff440d8
+
+## Credits
+- The Tripo connector reports no balance and no per-task credit cost, so exact credits used are unknown.
+- Published Tripo reference prices used on the earlier protagonist disclosure: HD Model H3.5 30 credits, rigging 20 credits per model. If those prices apply here: body HD multiview 30, staff image-to-model 30 if billed as an HD model (unverified), rig 20. That is about 80 credits, unverified. No smart low-poly or remesh was run, because both generations landed under budget. Exports and uploads are assumed not to be generation charges, also unverified.
+
+## Cleanup done locally (no credits)
+- Body glove curse sigils and the staff plaque curse sigil recoloured from violet to chartreuse #B6FF3B. Grey-blue wisps on the lantern were left as generated; they are not the sigil.
+- Body scaled to 1.70 m, feet at z = 0. Staff scaled to 1.70 m long, tip at z = 0.
+- Lantern housing separated in Blender into object miyako_staff_housing_detachable (separate loose shells, nothing cut), parented to miyako_staff. The jade plaque stays on the staff.
+- Rigged FBX had no helper Icosphere. Blender's glTF importer shows one on the GLB; the GLB file itself contains only the character mesh.
+
+## Output
+- miyako_model_placeholder: 19,802 triangles, 9,865 vertices (FBX). Height 1.70 m.
+- Rig: 67 bones, Unity humanoid names (Hips, Spine, Chest, UpperChest, Neck, Head, eyes, shoulders, arms, full fingers, legs, feet, toes). No animation clips. Not yet opened in Unity.
+- miyako_staff: 548 triangles. miyako_staff_housing_detachable: 2,314 triangles. Prop total 2,862 triangles.
+- Textures 2048x2048: base colour (chartreuse sigils), normal, ORM.
+
+
+## v2 update (2027-01-01, ET): staff cleanup and plug-suit placeholder
+
+All assets remain placeholders. Elf (The Nose Knows) owns the final art.
+
+### Staff cleanup — local only, no credits
+- Blender 4.3.2: replaced the section of shaft carrying the stray sliver with a clean ivory shaft between the existing collars. Welded split UV-seam vertices while preserving UVs, and capped the two openings where the lantern housing meets the staff.
+- Python/Pillow: recoloured the grey-blue lantern wisps to chartreuse #B6FF3B, and recoloured the remaining pale violet sigil on the back of the staff plaque to the same colour.
+- Added low-poly pink glowing crystal pieces on both sides of the lantern, joined into `miyako_staff_housing_detachable`.
+- Result: `miyako_staff` 478 triangles + `miyako_staff_housing_detachable` 2,366 triangles = 2,844 triangles. Both remain separate objects.
+
+### Plug-suit inputs — local only
+- Python/Pillow: front, left and back crops from `miyako_plugsuit.png`, squared to 1024×1024 and cleaned of background remnants. No image generation.
+
+### Plug-suit model — Tripo, Peter's paid plan
+Peter approved this at 3:34 PM ET on 2027-01-01.
+| Operation | Details | Credits reported by connector |
+|---|---|---|
+| Image uploads | 3 images: front, left, back | Not reported; upload tool states it does not charge credits |
+| tripo_multiview_to_model | HD v3.5-20261108, texture on, PBR on, standard 2K, face_limit 20000. Key `jca22-miyako-plugsuit-mv-1`. Task 01a2d2f9-35b8-7505-a9e6-73719d9fc348. Model 01a2d2fa-417d-73df-847d-ca027da4fae4 | Not reported |
+| tripo_rig_model | Biped, spec unity, v3.0-20260909. Key `jca22-miyako-plugsuit-rig-1`. Task 01a2d2fa-891d-7f05-a8e6-a162309e6ab4. Model 01a2d2fa-bded-7287-b1ec-eaadefc52033 | Not reported |
+| tripo_export_model | One FBX export with embedded textures, Blender preset. Key `jca22-miyako-plugsuit-rig-fbx-1`. Task 01a2d2fb-04a3-7dcd-900d-c9c1150e467c. Export 01a2d2fb-2c0b-71b9-97ed-59719a808077 | Not reported |
+
+- Published reference prices previously noted: HD Model H3.5 30 credits and rigging 20 credits, about 50 credits for the v2 generation and rig. This is an estimate, not a verified charge. No remesh or retexture operation was run.
+- Local Blender/Python: scaled to 1.70 m, feet at z = 0; welded seam vertices; warmed the ivory and strengthened the pink lines and gold emblem; recoloured the dark curse branches around the emblem to chartreuse #B6FF3B while keeping the halo gold and the central crystal pink; ensured an opaque material; exported FBX and GLB; rendered previews.
+- `miyako_plugsuit_placeholder`: 19,874 triangles, 67-bone Unity humanoid rig. Bone names and hierarchy exactly match the outfit rig. The plug suit keeps its own Tripo joint positions and weights. Not yet opened in Unity.
+- No GenerateImage or Meshy used for v2. Nothing ran on Peter's PCs. Nothing committed or sent.

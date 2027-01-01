@@ -366,6 +366,8 @@ namespace Game.Greybox
             }
             var controller = boss.AddComponent<IrisBossController>();
             controller.Configure(sector, girl, player, new Vector3(0f, 0f, 148f));
+            if (girl == null || girl.id == "G6")
+                IrisVisual.TryAttach(boss);
         }
 
         public static bool UseRheaController = true;

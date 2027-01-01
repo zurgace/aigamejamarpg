@@ -3673,3 +3673,58 @@ No new Tripo jobs were started while finishing this delivery.
   - **Grok Bot (AI assistant):** Authored the procedural Python scripts (`make_textures_s4.py`, `build_sector4_kit.py`, `verify_fbx_s4.py`, `gap_check_s4.py`, `render_previews_s4.py`, `annotate_previews_s4.py`) and documentation (`README.md`, `NOTES.md`, `tri_counts.md`, `s4_lighting_lantern_ward.json`).
 - **Generative image / 3D AI tools used:** **None.** All meshes were built procedurally in Blender 5.3.1 (`bmesh`) and all 512×512 atlas textures were drawn procedurally with Pillow (`PIL.ImageDraw`).
 - **Third-party / reused assets:** None. Nothing was reused from `zurgace/placeholder-mmo`. No real brands, logos, text, or real people appear in any asset.
+
+# AI disclosure entry: Iris outfit and plug-suit placeholder pair (2027-01-01)
+
+Placeholder 3D pair for Iris (Asmongold AI Game Jam 2027 entry, Unity 6000.7.1f1 URP). Elf (TheNoseKnows) owns final boss art, so these models are placeholders. Committed as a placeholder. Elf owns the final art.
+
+## Tools and date
+- Date: 2027-01-01 (America/Detroit, ET).
+- Tripo (cloud, via the Tripo MCP connector):
+  - `tripo_multiview_to_model`: HD `v3.5-20261108`, front + left + back views, texture on, PBR on, standard (2K) texture
+  - `tripo_smart_low_poly_model`: `P-v3.0-20260909`, triangles, `face_limit: 20000`, `do_bake: true`
+  - `tripo_rig_model`: `biped`, `spec: unity` (67-bone Unity-style humanoid skeleton)
+  - `tripo_retarget_model`: `preset:biped:standing_relax` (idle test)
+  - `tripo_export_model`: GLB, 2K textures
+- Blender 4.3.2 and Python/Pillow on the agent box: cropping turnaround sheets, separating `Boomerang_L` and `Boomerang_R` (hand-ready on `Left_Hand` / `Right_Hand`), aligning `Iris_PlugSuit` and transferring skin weights onto the shared rig, creating `Hair_Tint` slots (concept sky-blue hair baked in by default, plus extra neutral greyscale tint bases), cutting real circumferential joint edge loops with `bmesh.ops.bisect_plane`, scaling to 1.75 m, limiting skin weights to 4 influences per vertex, FBX/GLB export, and rendering previews.
+- `@gltf-transform/cli` (Node) to decode `EXT_meshopt_compression` from Tripo GLBs for Blender 4.3 import.
+- No Meshy generation. Nothing ran on Peter's PCs. Committed placeholder models and textures. Previews were not committed.
+
+## Sources
+- Repo `zurgace/aigamejamarpg`, branch `claude-mode`:
+  - `concept-art/placeholders/2027-01-01/turnarounds/iris/iris_outfit_v1.png` (active outfit concept, off-shoulder crop top + shorts + twin floating crescent boomerangs)
+  - `concept-art/placeholders/2027-01-01/plugsuits/iris_plugsuit.png` (full-coverage plug suit)
+  - `concept-art/placeholders/2027-01-01/turnarounds/iris_turnaround.png` (earlier tunic concept, kept in `source/` for reference)
+
+## Tripo jobs used
+All jobs ran on 2027-01-01 (9 jobs total, matching Lian's budget).
+
+| Stage | Task ID | Result / Export ID | Notes |
+|---|---|---|---|
+| multiview_to_model (outfit) | `01a2d2a1-384c-7cc6-8f4b-cd7da4965370` | model `01a2d2a2-26aa-721f-bdbb-92474366dde7` | HD v3.5-20261108, 2K PBR |
+| multiview_to_model (plug suit) | `01a2d2a1-40ad-777a-bbf0-d19f9ad4400a` | model `01a2d2a2-0f69-7425-9b90-0a64b1a29094` | HD v3.5-20261108, 2K PBR |
+| smart_low_poly_model (outfit) | `01a2d2a2-b6f4-7b67-b864-304cf41e5760` | model `01a2d2a3-35b2-7c51-affc-4e4584c941b9` | P-v3.0-20260909, 20k tris, bake |
+| smart_low_poly_model (plug suit) | `01a2d2a2-ba3d-7ef7-be6d-a8e23099ad67` | model `01a2d2a3-4856-7df4-b462-a0522222dde2` | P-v3.0-20260909, 20k tris, bake |
+| rig_model (outfit) | `01a2d2a3-bb4e-7402-93dc-bbed1dfe0a5a` | model `01a2d2a3-ea32-71eb-b813-78d5186cd29b` | biped, Unity 67-bone rig |
+| export_model (plug suit) | `01a2d2a3-bf0a-73d1-8e0b-5a60770a5a00` | export `01a2d2a3-d30d-79a5-af59-2720cda65036` | GLB 2K |
+| retarget_model (idle) | `01a2d2a4-3b26-7b6a-bbf8-6ce138351c25` | | `preset:biped:standing_relax` |
+| export_model (outfit rigged) | `01a2d2a4-3eee-73bc-b669-9d35e8fa60ca` | export `01a2d2a4-572c-77a7-b046-1762124d7b08` | GLB 2K |
+| export_model (outfit idle) | `01a2d2a4-75fd-78bf-862e-cab794d0be5f` | export `01a2d2a4-923d-76c1-8b64-41ad854cb523` | GLB 2K with idle clip |
+
+## Credits
+- The Tripo connector does not expose a live credit balance or per-task charge. Published Tripo Studio reference prices: HD model 30 (×2), smart low-poly 35 (×2), rigging 20 (×1); retarget/export not listed there.
+- Meshy was not used.
+
+## Blender work
+- Shared 67-bone Unity humanoid rig from the rigged outfit; `Iris_PlugSuit` aligned and weight-transferred (`DATA_TRANSFER`, 0 zero-weight vertices).
+- Twin crescent boomerangs separated into `Boomerang_L` (254 tris) and `Boomerang_R` (254 tris), delivered hand-ready positioned at `Left_Hand` / `Right_Hand` and weighted 100% to `Left_Hand` / `Right_Hand`. Concept stowed positions (floating behind shoulders) recorded in the delivery report.
+- Separate `Hair_Tint` material slot on both meshes with Iris's concept sky-blue hair colour baked in as the default base colour; extra neutral light greyscale tint bases saved in `final/textures/`.
+- Real circumferential edge loops cut around knees, elbows, and hips via `bmesh.ops.bisect_plane` (`Iris_Outfit`: 18,007 → 20,781 tris; `Iris_PlugSuit`: 18,868 → 22,299 tris).
+- Scaled to 1.75 m tall (feet at z = 0) and skin weights capped at 4 bone influences per vertex.
+
+## Output
+- `final/Iris_Outfit.fbx`, `final/Iris_Outfit.glb`
+- `final/Iris_PlugSuit.fbx`, `final/Iris_PlugSuit.glb`
+- `final/Iris_Both.fbx`, `final/Iris_Both.glb`
+- `final/Iris_Outfit_idle.fbx`, `final/Iris_Outfit_idle.glb`
+- `final/textures/`: 2048×2048 PBR maps + extra neutral hair tint bases

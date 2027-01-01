@@ -237,6 +237,7 @@ namespace Game.Bosses
                 CombatEvents.RaiseIrisStateChanged(gameObject, "TrapArm");
             _attackId = CombatEvents.NextAttackId();
             CombatEvents.RaiseEnemyAttackStarted(gameObject, _attackId, telegraph);
+            IrisVisual.SetHands(gameObject, move == Move.Boomerang || move == Move.Cartwheel);
         }
 
         void TickAttack()
@@ -275,6 +276,7 @@ namespace Game.Bosses
             CurrentTelegraph = TelegraphKind.None;
             _state = State.Recovery;
             _timer = 0f;
+            IrisVisual.SetHands(gameObject, false);
             if (_move == Move.Boomerang)
                 _boomerangCount += 1f;
         }
@@ -306,6 +308,7 @@ namespace Game.Bosses
                 _state = State.Recovery;
                 _timer = 0f;
                 _recovery = 1.20f;
+                IrisVisual.SetHands(gameObject, false);
             }
         }
 

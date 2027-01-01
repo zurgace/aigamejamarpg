@@ -462,3 +462,95 @@ An original feminine agile infiltrator android in matte black with gold trim, sl
 - **Other tools (not AI):** Unity 6000.7.1f1 editor files and the official 3D URP project template shipped with that editor; Unity package sources used only for a local compile check.
 - **Not used:** assets, scenes, shaders, or code from any other game.
 - **Verification:** the editor could not be licensed on the cloud machine, so Play Mode was not run. Scripts compiled against the Unity 6.7 reference assemblies.
+
+# AI_LOG — Sectors 2–3 concepts and skybox set (2027-01-01)
+
+Owner: Jam World & Level Artist. Date: 2027-01-01 (America/Detroit). Nothing committed to the repo.
+
+## Tool
+- Cloud image generation (GenerateImage), run from the box. Nothing was run on Peter's PCs.
+- The tool does not report its model name, seed, steps, CFG or sampler, so none are logged.
+- Output: 1280×720 JPEG, aspect ratio 16:9 for every image.
+- Style references on every call (art style only):
+  - concept-art/placeholders/2027-01-01/picks/hero_pick_seed1102.png
+  - concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png
+
+## Sources
+- docs/GDD.md and docs/overview.md on claude-mode, re-fetched on 2027-01-01. Both are unchanged since 69f3b9c (GDD v0.3); claude-mode HEAD was 6aa5896 at the last check.
+
+## Shared style suffix (appended to every prompt)
+"Stylized 3D anime game environment concept art, matching the rendering style of the reference character sheets: clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, flat colours, simple clean low-poly-friendly shapes, no painterly texture. Use the references for art style only; do not draw characters or people. Readable silhouettes, clear lanes, baked-lighting friendly. No text, no letters, no logos, no user interface."
+The hazard reroll and the skyboxes used a stronger version: "Absolutely no characters, no people, no human figures, no silhouettes of people, no statues of people."
+
+## Generated images
+
+| Raw file | Pick | Status |
+|---|---|---|
+| sector2/raw/s2_establishing_a.jpg | sector2/01_establishing_foundry_stacks.jpg | kept |
+| sector2/raw/s2_traversal_rails_a.jpg | sector2/02_traversal_grind_rails.jpg | kept |
+| sector2/raw/s2_boss_arena_a.jpg | sector2/03_boss_arena_brawler.jpg | kept |
+| sector2/raw/s2_tunnel_evolved_a.jpg | sector2/04_evolved_tunnel_hop_steam_vents.jpg | kept |
+| sector3/raw/s3_establishing_a.jpg | sector3/01_establishing_crown_spire.jpg | kept |
+| sector3/raw/s3_traversal_climb_a.jpg | sector3/02_traversal_vertical_climb.jpg | kept |
+| sector3/raw/s3_boss_arena_a.jpg | sector3/03_boss_arena_titan_core.jpg | kept |
+| sector3/raw/s3_hazard_a.jpg | — | REJECTED: human figures standing on the platforms |
+| sector3/raw/s3_hazard_b.jpg | sector3/04_hazard_energy_rings.jpg | kept (reroll, no figures) |
+| skyboxes/raw/sky_s1_a.jpg | skyboxes/skybox_sector1_skybridge.jpg | kept |
+| skyboxes/raw/sky_s2_a.jpg | skyboxes/skybox_sector2_foundry.jpg | kept |
+| skyboxes/raw/sky_s3_a.jpg | — | REJECTED: the spire came out as a small jewellery-style crown sitting on the clouds |
+| skyboxes/raw/sky_s3_b.jpg | skyboxes/skybox_sector3_crown_spire.jpg | kept (reroll, colossal tower) |
+
+## Prompts
+
+### s2_establishing_a
+Wide establishing shot of the Foundry Stacks, an industrial sector of a shattered future-tech megastructure. Towering broken factory stacks and smokestacks of dark charcoal riveted industrial plating rise from drifting foundry platforms, mixed with brushed stainless steel and matte black hexagonal heat-tile panels and ornate gold filigree seams. Furnace-orange molten glow pours from open furnace mouths and channels between the stacks, and white steam vents from pipes. Long grind rails and glowing cyan traversal lanes run between the floating foundry platforms. A hazy smoky sky, darker and warmer than rust red, with drifting broken fragments. Heavy, grimy, industrial silhouette language: thick stacks, pipes, gantries. + style suffix + "Any vehicles are original invented hovering pod capsules with rounded egg-shaped shells and a dark visor band, no wheels."
+
+### s2_traversal_rails_a
+Player's-eye view racing along grind rails through the Foundry Stacks of a shattered future-tech megastructure. A glowing cyan-striped grind rail runs from the foreground into the distance, leading to a second rail across a gap, between huge dark charcoal industrial stacks, pipes and gantries. Furnace-orange molten channels glow far below, steam vents puff from pipes along the route, and the rail path is clearly readable. Brushed stainless steel and black hexagonal heat-tile panels with gold filigree seams on the structures. Speed streaks, strong forward motion, smoky warm industrial haze. + style suffix
+
+### s2_boss_arena_a
+A boss arena in the Foundry Stacks of a shattered future-tech megastructure: a wide open circular fighting floor of dark charcoal riveted plating with brushed stainless steel inlays, surrounded by towering furnace stacks and heavy industrial gantries. Around the arena edge, furnace mouths glow furnace orange, and steam vents line the walls. A ring of glowing orange channels marks the arena boundary clearly, and the centre is open, flat and clearly lit for a heavy brawler duel. Ornate gold filigree seams and black hexagonal heat-tile panels on the surrounding structures. Wide shot from a slightly raised camera, empty arena, no characters. + style suffix
+
+### s2_tunnel_evolved_a
+A deeper, evolved underground tunnel-hop section beneath the Foundry Stacks of a shattered future-tech megastructure. A vast broken industrial tunnel of dark charcoal plating and pipes, with glowing rings of furnace-orange light along its length. The route hops across gaps between separated tunnel segments, broken platforms and large horizontal pipes suspended over a deep pit of glowing molten orange far below. Steam vents burst upward from pipes as hazards, each vent marked by a bright warning glow so it reads clearly. Stainless steel and black hexagonal heat tiles with gold filigree seams. The path ahead reads clearly as a sequence of platforms, pipes and gaps. Dim underground light lit by the orange rings and molten glow. + style suffix
+
+### s3_establishing_a
+Wide establishing shot of the Crown Spire, the highest sector of a shattered future-tech megastructure, at high altitude above the clouds. A colossal ornate spire shaped like a crown, built of white and brushed stainless steel with midnight-blue panels, matte black hexagonal heat-tile bands and ornate gold filigree, rises into a deep twilight sky with stars and a huge broken orbital ring. At the spire's crown, a glowing Titan Core radiates pale gold-white light. Vertical climbing routes, glowing cyan lanes and floating ring-shaped platforms spiral upward around the spire. Drifting broken fragments float in the high thin air. Elegant, towering, sacred-machine silhouette, dramatic and dangerous. + style suffix + the vehicle sentence above.
+
+### s3_traversal_climb_a
+Player's view of a vertical climb up the Crown Spire of a shattered future-tech megastructure, looking upward. A route of floating ring-shaped platforms, wall-run panels and glowing cyan lanes zigzags up the face of a colossal white and stainless steel spire with midnight-blue panels, black hexagonal heat-tile bands and ornate gold filigree. The climb leads toward the glowing crown at the top where a Titan Core shines pale gold. Far below, a sea of clouds and the broken lower sectors. Deep twilight sky with stars. The upward path is clearly readable as a chain of platforms. + style suffix
+
+### s3_boss_arena_a
+The Crown Spire boss arena at the top of a shattered future-tech megastructure: a vast wide circular open platform of white and brushed stainless steel with midnight-blue inlay rings and gold filigree, big enough for a giant boss. At the centre back stands the Titan Core, a tall glowing crystalline energy core in a gold and midnight-blue frame, radiating pale gold-white light. Tall crown-like spire points ring the arena edge, and a glowing cyan ring marks the arena boundary. Above, a deep twilight sky with stars and a broken orbital ring; far below, clouds. Open, clear floor space, empty arena, no characters. Wide shot from a slightly raised camera. + style suffix
+
+### s3_hazard_a (rejected)
+A signature hazard on the Crown Spire of a shattered future-tech megastructure: floating ring platforms along a climbing route, where sweeping energy beams and expanding red-glow energy rings pulse outward from floating ring emitters, clearly telegraphed as danger zones. Some platforms tilt or drift apart over a huge drop to the clouds below. The safe route is marked by glowing cyan strips. White and stainless steel structures with midnight-blue panels, black hexagonal heat-tile bands and ornate gold filigree. Deep twilight sky with stars. Clear readable telegraphs. + style suffix
+
+### s3_hazard_b (kept)
+A signature environmental hazard on the Crown Spire of a shattered future-tech megastructure, seen from the player's view with no figures present. A chain of empty floating ring-shaped platforms forms a climbing route above a sea of clouds. Floating ring emitters between the platforms fire sweeping energy beams, and glowing red energy rings expand outward across some platforms as clearly telegraphed danger zones. Some platforms tilt. The safe route is marked by glowing cyan strips on the platforms. White and stainless steel structures with midnight-blue panels, black hexagonal heat-tile bands and ornate gold filigree. Deep twilight sky with stars. + stronger no-people suffix
+
+### sky_s1_a
+Skybox and horizon panorama for Sector 1, the Skybridge Causeway, the lowest sector. A vast hazy rust-red dusty sky with a low pale sun near the horizon. A pale broken orbital ring arcs high across the sky. On the horizon, the dark silhouette of a shattered megastructure: broken floating buildings and towers, and a tall launch tower with two long horizontal mechanical catcher arms. Below, a flat dusty rust-red plain fading into haze. Calm but desolate, the start of a journey, low altitude. Wide panoramic horizon view, empty of characters, designed as a skybox backdrop with clear depth layers. + stronger no-people suffix
+
+### sky_s2_a
+Skybox and horizon panorama for Sector 2, the Foundry Stacks, the middle sector, higher up than the desert below. A smoky sky, rust red fading into dark charcoal-brown smoke at the top, with a dim orange glow on the horizon from furnaces. Rows of towering broken industrial smokestacks and foundry stacks rise from floating platforms, venting thick smoke columns, with furnace-orange molten light glowing at their bases. Below the platforms, far down through haze, the rust-red desert and the Sector 1 skybridge fragments. A broken orbital ring is visible through the smoke above. Heavier, darker, more threatening than the first sector, mid altitude. + panorama sentence + stronger no-people suffix
+
+### sky_s3_a (rejected)
+Skybox and horizon panorama for Sector 3, the Crown Spire, the highest and most dangerous sector, at extreme altitude. The sky shifts from deep twilight blue at the top, full of stars, down to a thin band of rust-red glow at the horizon. A colossal crown-shaped spire of white and stainless steel with midnight-blue panels and gold filigree rises in the centre, its Titan Core blazing pale gold-white at the top. A huge broken orbital ring, partly shattered, arcs dramatically across the sky close overhead, with debris falling from it. Far below, a sea of clouds, and beneath the clouds the faint smoke of foundry stacks and the rust-red world. Epic, dramatic, dangerous climax. + panorama sentence + stronger no-people suffix
+
+### sky_s3_b (kept)
+Skybox and horizon panorama for Sector 3, the Crown Spire, the highest and most dangerous sector, at extreme altitude above the clouds. A colossal skyscraper-sized tower, many kilometres tall, rises from below the clouds all the way up through the frame; its summit is ringed with tall sharp spire points like the points of a crown, and a blazing pale gold-white Titan Core shines at the very top. The tower is built of white and brushed stainless steel with midnight-blue panels, black hexagonal heat-tile bands and gold filigree, with floating ring platforms spiralling around it. The sky is deep twilight blue with stars at the top, fading to a thin rust-red band at the horizon. A huge broken orbital ring, partly shattered, arcs close overhead with debris falling from it. A sea of clouds fills the lower part, and through gaps in the clouds, far below, the faint smoke of foundry stacks and a rust-red world. Epic, dramatic, dangerous climax. Wide panoramic horizon view, clear depth layers. + stronger no-people suffix
+
+## Script-made images (no AI)
+- skyboxes/skybox_strip.png: the three skyboxes scaled to 640×360 and placed side by side, with a title, sector labels and altitude captions. Made with Python/Pillow and DejaVu fonts.
+- contact_sheet_sectors2-3_skyboxes.png: the eight picks in a 2×4 labelled grid, with the skybox strip pasted below. Made with Python/Pillow and DejaVu fonts.
+- No labels or overlays were drawn on the generated images themselves.
+
+## GDD basis and filled gaps
+- Sector 2, Foundry Stacks, Brawler (Rhea or Noa): from the GDD. Traversal "Foundry stacks, rails" gave the grind-rail beat. The boss uses a glowing core, steam and shockwaves, which gave the furnace mouths and steam around the arena. Rhea's charcoal and furnace-orange palette set the sector colours. The GDD names no environmental hazards, sky or altitude, so the steam vents over molten pits, the smoky sky and the mid altitude are my choices. The arena boundary is orange because it marks the arena edge, not an attack telegraph; the GDD keeps attack telegraphs white or red.
+- Sector 3, Crown Spire, Conductor plus Titan growth (Astra, Iris, Vela): from the GDD. Traversal "Crown Spire vertical climb" gave the climb beat. The Titan Core at the spire is in the establishing shot, the arena and the skybox. The arena is vast and open because the boss grows to ~8 m and ~15 m. Astra's midnight blue and gold set the sector colours. The GDD names no hazards, so the red energy rings and beams on the ring platforms are my choice; red follows the GDD's rule that red means danger. The high altitude above the clouds and the twilight sky are also my choices.
+- Tunnel hop: overview.md puts the underground tunnel hop in Sector 1 (beat 4, before the printer checkpoint and boss gate). Sector 2 therefore shows a deeper, evolved tunnel-hop variant (04).
+- Sector 2 is disabled in the MVP, which ships Sectors 1 and 3 only.
+
+## Checks
+- Every image was viewed. No people remain in any kept image, and there are no vehicles, brands, logos or text.

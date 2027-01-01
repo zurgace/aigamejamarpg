@@ -21,6 +21,9 @@ The Unity project lives at the repository root. Open it with **Unity 6000.7.1f1*
 - [`concept-art/placeholders/2027-01-01/robot-girls/`](concept-art/placeholders/2027-01-01/robot-girls/) — robot-girl placeholders (final designs by Elf).
 - [`concept-art/world/2027-01-01/`](concept-art/world/2027-01-01/) — placeholder world concepts.
 - [`concept-art/world/2027-01-01/sector1-skybridge/`](concept-art/world/2027-01-01/sector1-skybridge/) — Sector 1 modular kit concepts.
+- [`concept-art/world/2027-01-01/sector2/`](concept-art/world/2027-01-01/sector2/) — Sector 2 (Foundry Stacks) environment concepts.
+- [`concept-art/world/2027-01-01/sector3/`](concept-art/world/2027-01-01/sector3/) — Sector 3 (Crown Spire) environment concepts.
+- [`concept-art/world/2027-01-01/skyboxes/`](concept-art/world/2027-01-01/skyboxes/) — skybox set for Sectors 1–3.
 
 ## Animation mock-up
 

@@ -3445,3 +3445,42 @@ Negative prompt for all four: `red, text, letters, logo, brand, people, characte
 No image inputs were uploaded. The concept images (05_printer_hub.jpg, boss_gate_sector1_v2.jpg, Sector 2 v2 images) were used only as human/AI visual reference for the prompts and palette.
 
 Unity paths: `Assets/_Game/Environment/HeroProps/` and `concept-art/world/2027-01-01/hero-props/`.
+
+## Added 2027-01-01: SFX set 17 for Mireille and Noa extras
+
+11 original procedural sounds in Assets/_Game/Audio/2027-01-01-set17/: Mireille shoe taps, en garde chime, riposte ring, echo shatter and volley release, and Noa fan-the-hammer burst, pistol whips, returned-shot hit and lasso retract. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 17 README; no music was made. Source specs: boss-slot1-mireille.md and boss-slot2-noa.md and docs/GDD.md at claude-mode commit 94900597. The same pass put the spec audio ID noa_bullet_deflect in the set 16 ricochet rows of unity-audio-integration.md.
+
+| Tool | Version / model | What it produced | Date | License / terms link |
+| --- | --- | --- | --- | --- |
+| Grok Bot (AI) | Not shown | make_sfx_2027-01-01_set17.py, 11 procedural set 17 SFX, the set README, and unity-audio-integration.md mappings for sets 17-19 | 2027-01-01 (ET) | [Verify official terms before submission](https://x.ai/legal/terms-of-service) |
+| Python | 3.13.5 | Ran synthesis and verification scripts | 2027-01-01 (ET) | [PSF License](https://docs.python.org/3/license.html) |
+| NumPy | 2.6.0 | Procedural synthesis | 2027-01-01 (ET) | [BSD-3-Clause](https://numpy.org/doc/stable/license.html) |
+| SciPy | 1.18.1 | Procedural synthesis and verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
+| python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
+| FFmpeg / ffprobe | 7.1.6-0+deb13u1 | Verified formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |
+
+## Added 2027-01-01: SFX set 18 for Rhea gaps
+
+8 original procedural sounds in Assets/_Game/Audio/2027-01-01-set18/: Rhea super armor on, piston extend, retract and strain, jazzy hit accents, and phase core vent v2 with loose swung accents, which supersedes set 8 sfx_boss_brawler_phase_core_vent_01. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 18 README; no music was made. Source specs: boss-sector2-rhea.md and docs/GDD.md at claude-mode commit 94900597. The same pass put the spec audio ID noa_bullet_deflect in the set 16 ricochet rows of unity-audio-integration.md.
+
+| Tool | Version / model | What it produced | Date | License / terms link |
+| --- | --- | --- | --- | --- |
+| Grok Bot (AI) | Not shown | make_sfx_2027-01-01_set18.py, 8 procedural set 18 SFX, the set README, and unity-audio-integration.md mappings for sets 17-19 | 2027-01-01 (ET) | [Verify official terms before submission](https://x.ai/legal/terms-of-service) |
+| Python | 3.13.5 | Ran synthesis and verification scripts | 2027-01-01 (ET) | [PSF License](https://docs.python.org/3/license.html) |
+| NumPy | 2.6.0 | Procedural synthesis | 2027-01-01 (ET) | [BSD-3-Clause](https://numpy.org/doc/stable/license.html) |
+| SciPy | 1.18.1 | Procedural synthesis and verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
+| python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
+| FFmpeg / ffprobe | 7.1.6-0+deb13u1 | Verified formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |
+
+## Added 2027-01-01: SFX set 19 for Astra astrolabe disc
+
+4 original procedural sounds in Assets/_Game/Audio/2027-01-01-set19/: Astra astrolabe disc hum loop, orbital whir loop, intro spin and defeat settle. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Earlier SFX are reused as listed in the set 19 README; no music was made. Source specs: boss-sector3-astra.md and docs/GDD.md at claude-mode commit 94900597. The same pass put the spec audio ID noa_bullet_deflect in the set 16 ricochet rows of unity-audio-integration.md.
+
+| Tool | Version / model | What it produced | Date | License / terms link |
+| --- | --- | --- | --- | --- |
+| Grok Bot (AI) | Not shown | make_sfx_2027-01-01_set19.py, 4 procedural set 19 SFX, the set README, and unity-audio-integration.md mappings for sets 17-19 | 2027-01-01 (ET) | [Verify official terms before submission](https://x.ai/legal/terms-of-service) |
+| Python | 3.13.5 | Ran synthesis and verification scripts | 2027-01-01 (ET) | [PSF License](https://docs.python.org/3/license.html) |
+| NumPy | 2.6.0 | Procedural synthesis | 2027-01-01 (ET) | [BSD-3-Clause](https://numpy.org/doc/stable/license.html) |
+| SciPy | 1.18.1 | Procedural synthesis and verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
+| python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
+| FFmpeg / ffprobe | 7.1.6-0+deb13u1 | Verified formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |

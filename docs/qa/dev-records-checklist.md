@@ -101,7 +101,7 @@ For every generated image, 3D model, animation, or other generated asset:
 - [ ] For third-party audio, save the creator, source page, download date, license name and version, a saved copy or screenshot of the license, and any required attribution.
   - FAQ: "You need the rights to everything you include." FAQ: "Credit third-party assets and disclose substantial reuse of earlier code or assets."
 - [ ] For generated audio, save the same details listed for generated art.
-- [ ] For procedural or self-made audio, keep the source script or project file. The `audio/sfx/2027-01-01/` set of 20 procedural placeholder sounds is recorded in `AI_DISCLOSURE.md`; record any replacement when it happens.
+- [ ] For procedural or self-made audio, keep the source script or project file. The `Assets/_Game/Audio/sfx/2027-01-01/` set of 20 procedural placeholder sounds is recorded in `AI_DISCLOSURE.md`; record any replacement when it happens.
 - [ ] Mark placeholder audio that was removed, so the final record matches the submitted build.
 
 | Audio file | Source or creator | Date created or downloaded | License and saved copy | Used in game / trailer | In AI_DISCLOSURE.md |

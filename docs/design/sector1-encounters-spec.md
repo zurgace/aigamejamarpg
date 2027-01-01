@@ -340,7 +340,7 @@ HP 0 and posture break override every active state. Regular robots do not use th
 
 **Single contact authority:** a player-side `ParryResolver` decides the result of every parry, guard or hit contact between an enemy attack and the player, and fires a single `OnParryResolved(result: Perfect|Normal|Guard|Hit, attacker, defender, attackId)` event per contact. `attacker` is the boss or enemy (the shooter for a projectile), `defender` is the player, and `attackId` identifies the individual hit. The resolver first applies the player's damage, posture and Focus changes, then fires the event. Bosses and enemies listen to it and apply their own recoil and posture changes exactly once. Audio and VFX for these contacts hook only `OnParryResolved`; bosses and enemies do not fire their own parry audio event. A red attack that connects resolves as `Hit`. A dodge, jump or miss with no contact fires no contact event and plays no impact sound. The separate hits the player lands on enemies keep their own damage events, and deathblows use `OnDeathblowImpact`. This replaces the former `OnBossAttackResolved` and `OnEnemyHitResolved` events; the prototype's `PlayerVitals.AttackResolved` must be migrated to the resolver too.
 
-Subscribe and unsubscribe with the encounter lifetime. Emit each event once. Existing audio files are in `audio/sfx/2027-01-01-set2/`; telegraph, cloak and spawn sounds need new clips.
+Subscribe and unsubscribe with the encounter lifetime. Emit each event once. Existing audio files are in `Assets/_Game/Audio/sfx/2027-01-01-set2/`; telegraph, cloak and spawn sounds need new clips.
 
 ## 6. Playtest checklist
 

@@ -110,7 +110,7 @@ Metadata alone cannot prove that a video is uncut. Retain every original recordi
 | Voice / ambience | | | |
 | Audio added after capture, if any | | | |
 
-The existing `audio/sfx/2027-01-01/` set contains 20 procedural placeholder sounds and is recorded in `AI_DISCLOSURE.md`. Music: **[TODO: confirm final music and its source]**.
+The existing `Assets/_Game/Audio/sfx/2027-01-01/` set contains 20 procedural placeholder sounds and is recorded in `AI_DISCLOSURE.md`. Music: **[TODO: confirm final music and its source]**.
 
 ## UI and HUD
 

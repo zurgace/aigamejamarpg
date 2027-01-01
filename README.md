@@ -37,6 +37,11 @@ The Unity project lives at the repository root. Open it with **Unity 6000.7.1f1*
 - [`concept-art/world/2027-01-01/key-locations/MODELER_NOTES.md`](concept-art/world/2027-01-01/key-locations/MODELER_NOTES.md) — modeler notes for key locations 01, 03, and 04.
 - [`concept-art/world/2027-01-01/cover-study/`](concept-art/world/2027-01-01/cover-study/) — cover composition study: wide, capsule and vertical layouts, plus 630×500 itch crops and guides.
 
+## Audio
+
+- [`Assets/_Game/Audio/`](Assets/_Game/Audio/) — runtime SFX sets and ambience loops imported by Unity.
+- [`audio/`](audio/) — generator scripts and READMEs for those sets. The WAV files themselves were moved into `Assets/_Game/Audio/`.
+
 ## Animation mock-up
 
 - [`hero-animation-mockup/`](hero-animation-mockup/) — placeholder hero and mob robots with stand, jog, sprint, attack, hit and dodge clips, plus a browser viewer.

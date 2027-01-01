@@ -178,7 +178,6 @@ namespace Game.Flow
                 Acquire(!skipped);
             var run = RunState.Ensure();
             run.MarkGearTearSeen(_bossId);
-            run.ClearPendingGearTear();
             CombatEvents.RaiseBossGearTearEnded(_bossId, skipped);
             _blending = true;
             _blend = 0f;
@@ -203,6 +202,7 @@ namespace Game.Flow
             RestoreCamera();
             SetBeatInvulnerable(false);
             LockPlayer(false);
+            RunState.Ensure().ClearPendingGearTear();
             if (!string.IsNullOrEmpty(_nextScene))
                 GameFlow.Load(_nextScene);
         }

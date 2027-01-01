@@ -31,6 +31,28 @@ namespace Game.Flow
             if (alive)
                 _sawBoss = true;
 
+            if (!_started && run.Sector1BossDefeated)
+            {
+                _started = true;
+                string bossId = boss != null && boss.Girl != null ? boss.Girl.id : kaede != null && kaede.Girl != null ? kaede.Girl.id : "G1";
+                if (run.GearStripped(bossId))
+                {
+                    GameFlow.Load(GameFlow.Sector2Scene);
+                    return;
+                }
+                var girl = kaede != null ? kaede.Girl : boss != null ? boss.Girl : null;
+                Transform body = kaede != null ? kaede.transform : boss != null ? boss.transform : null;
+                GearTearSequence.Ensure().Begin(
+                    "sector1",
+                    girl != null ? girl.id : "G1",
+                    girl,
+                    body,
+                    80,
+                    "sector1_boss",
+                    GameFlow.Sector2Scene);
+                return;
+            }
+
             if (_sawBoss && !alive && !_started)
             {
                 _started = true;

@@ -92,6 +92,8 @@ namespace Game.Bosses
             CurrentTelegraph = TelegraphKind.None;
             LastDeathblowWasFinal = false;
             _deathblowApplied = false;
+            _pendingShutdown = false;
+            _pendingTransition = false;
             ClearCues();
         }
 

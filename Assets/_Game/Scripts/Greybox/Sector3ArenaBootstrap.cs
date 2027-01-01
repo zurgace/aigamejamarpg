@@ -142,6 +142,49 @@ namespace Game.Greybox
             RailBox("S3_ExitRail_South", new Vector3(32f, 0.5f, -1.875f), new Vector3(16f, 1f, 0.25f));
             RailBox("S3_ExitRail_NorthWest", new Vector3(26.5f, 0.5f, 1.875f), new Vector3(5f, 1f, 0.25f));
             RailBox("S3_ExitRail_NorthEast", new Vector3(37.5f, 0.5f, 1.875f), new Vector3(5f, 1f, 0.25f));
+            CutVisibleNorthRail();
+            // Pad is x 29..35, z 0..6. Leave the bridge side open and rail the outer edges.
+            VisibleRail("S3_PadRail_West", new Vector3(29f, 0.5f, 4f), new Vector3(0.12f, 1f, 4f));
+            VisibleRail("S3_PadRail_East", new Vector3(35f, 0.5f, 4f), new Vector3(0.12f, 1f, 4f));
+            VisibleRail("S3_PadRail_North", new Vector3(32f, 0.5f, 6f), new Vector3(6f, 1f, 0.12f));
+        }
+
+        static void CutVisibleNorthRail()
+        {
+            foreach (var filter in FindObjectsByType<MeshFilter>())
+            {
+                if (filter == null || filter.sharedMesh == null)
+                    continue;
+                if (filter.name.IndexOf("s3_exit_bridge_4x8", System.StringComparison.Ordinal) < 0)
+                    continue;
+                if (filter.name.IndexOf("LOD", System.StringComparison.OrdinalIgnoreCase) < 0)
+                    continue;
+                Mesh mesh = filter.mesh;
+                Vector3[] vertices = mesh.vertices;
+                int[] triangles = mesh.triangles;
+                var kept = new System.Collections.Generic.List<int>(triangles.Length);
+                for (int i = 0; i < triangles.Length; i += 3)
+                {
+                    Vector3 a = filter.transform.TransformPoint(vertices[triangles[i]]);
+                    Vector3 b = filter.transform.TransformPoint(vertices[triangles[i + 1]]);
+                    Vector3 c = filter.transform.TransformPoint(vertices[triangles[i + 2]]);
+                    Vector3 center = (a + b + c) / 3f;
+                    bool northRail = center.z > 1.2f && center.y > 0.05f;
+                    bool besidePad = center.x >= 29f && center.x <= 35f;
+                    if (northRail && besidePad)
+                        continue;
+                    kept.Add(triangles[i]);
+                    kept.Add(triangles[i + 1]);
+                    kept.Add(triangles[i + 2]);
+                }
+                mesh.triangles = kept.ToArray();
+                filter.mesh = mesh;
+            }
+        }
+
+        static void VisibleRail(string name, Vector3 center, Vector3 size)
+        {
+            GreyboxPlay.Box(name, center, size, new Color(0.18f, 0.22f, 0.28f));
         }
 
         static void RailBox(string name, Vector3 center, Vector3 size)

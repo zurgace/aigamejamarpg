@@ -212,3 +212,17 @@ No images were generated on the Framework for this work. A Character Artist turn
 
 - Modular kit sheet: not generated (brief update prioritised 3-5 strong picks; the three required shots plus boss arena and hub make five).
 - Nothing was committed to the repository.
+
+## Added 2027-01-01: combat and movement placeholder SFX set
+
+20 original procedural sounds in `audio/sfx/2027-01-01/`: four variations each of katana hit, parry clang, katana whiff, running footstep and sprint whoosh. No third-party samples, recordings or voices were used.
+
+| Tool | Version / model | What it produced | Date | License / terms link |
+| --- | --- | --- | --- | --- |
+| Grok Bot (AI) | Not shown | `make_sfx_2027-01-01.py`, the 20 placeholder SFX and README.md in `audio/sfx/2027-01-01/` | 2027-01-01 (ET) | [Verify official terms before submission](https://x.ai/legal/terms-of-service) |
+| Python | 3.13.5 | Ran synthesis and verification scripts | 2027-01-01 (ET) | [PSF License](https://docs.python.org/3/license.html) |
+| NumPy | 2.6.0 | Procedural synthesis | 2027-01-01 (ET) | [BSD-3-Clause](https://numpy.org/doc/stable/license.html) |
+| SciPy | 1.18.1 | Filtering, STFT synthesis and spectral verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
+| python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit mono WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
+| FFmpeg / ffprobe | 7.1.6 | Verified file formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |
+| Matplotlib | 3.11.2 | Waveform plot used only for checking; not in the game | 2027-01-01 (ET) | [PSF-based](https://matplotlib.org/stable/project/license.html) |

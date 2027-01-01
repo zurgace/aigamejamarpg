@@ -1,0 +1,184 @@
+{
+  "movement": {
+    "run_m_s": 8.0,
+    "jump_height_m": 2.2,
+    "apex_s": 0.38,
+    "g_down": 45.0,
+    "double_jump_extra_m": 1.6,
+    "double_jump_apex_s": 0.324,
+    "air_dash_m": 5.0,
+    "wall_run_m_s": 8.5,
+    "wall_run_max_s": 1.6,
+    "wall_run_max_m": 13.6,
+    "wall_jump_away_m_s": 6.0,
+    "wall_jump_height_m": 2.2,
+    "cliff_dive_down_m_s": 10.0,
+    "cliff_dive_forward_m_s": 4.0
+  },
+  "level_reference_reaches_dy0": {
+    "single_jump": 5.542,
+    "jump_air_dash": 10.542,
+    "jump_double_jump": 8.92,
+    "jump_double_jump_air_dash": 13.92
+  },
+  "gaps": [
+    {
+      "name": "Tier 1 downward jump, route 42-46",
+      "distance_m": 4.0,
+      "landing_dy_m": -2.0,
+      "required_moves": "single_jump",
+      "reach_m": {
+        "single_jump": 6.496,
+        "jump_air_dash": 11.496,
+        "jump_double_jump": 9.694,
+        "jump_double_jump_air_dash": 14.694
+      },
+      "reach_with_required_m": 6.496,
+      "margin_m": 2.496,
+      "pass": true,
+      "note": "spec 2: plain jump reach 6.50 m"
+    },
+    {
+      "name": "Tier 1 downward jump, route 54-62",
+      "distance_m": 8.0,
+      "landing_dy_m": -2.0,
+      "required_moves": "jump_air_dash",
+      "reach_m": {
+        "single_jump": 6.496,
+        "jump_air_dash": 11.496,
+        "jump_double_jump": 9.694,
+        "jump_double_jump_air_dash": 14.694
+      },
+      "reach_with_required_m": 11.496,
+      "margin_m": 3.496,
+      "pass": true,
+      "note": "spec 2: jump + air dash reach 11.50 m"
+    },
+    {
+      "name": "Tier 2 downward jump, route 140-144",
+      "distance_m": 4.0,
+      "landing_dy_m": -2.0,
+      "required_moves": "single_jump",
+      "reach_m": {
+        "single_jump": 6.496,
+        "jump_air_dash": 11.496,
+        "jump_double_jump": 9.694,
+        "jump_double_jump_air_dash": 14.694
+      },
+      "reach_with_required_m": 6.496,
+      "margin_m": 2.496,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "Tier 2 downward jump, route 152-160",
+      "distance_m": 8.0,
+      "landing_dy_m": -2.0,
+      "required_moves": "jump_air_dash",
+      "reach_m": {
+        "single_jump": 6.496,
+        "jump_air_dash": 11.496,
+        "jump_double_jump": 9.694,
+        "jump_double_jump_air_dash": 14.694
+      },
+      "reach_with_required_m": 11.496,
+      "margin_m": 3.496,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "S3-B double-jump gap, route 116-128",
+      "distance_m": 12.0,
+      "landing_dy_m": 0.0,
+      "required_moves": "jump_double_jump_air_dash",
+      "reach_m": {
+        "single_jump": 5.542,
+        "jump_air_dash": 10.542,
+        "jump_double_jump": 8.92,
+        "jump_double_jump_air_dash": 13.92
+      },
+      "reach_with_required_m": 13.92,
+      "margin_m": 1.92,
+      "pass": true,
+      "note": "must fail without double jump",
+      "fails_without_double_jump": true,
+      "fails_without_air_dash": true
+    }
+  ],
+  "s3c_wall_run_gate": {
+    "name": "S3-C wall-run / wall-jump gate, route 238-260",
+    "gap_m": 22.0,
+    "landing_dy_m": -4.0,
+    "jump_reach_m": {
+      "single_jump": 7.239,
+      "jump_air_dash": 12.239,
+      "jump_double_jump": 10.342,
+      "jump_double_jump_air_dash": 15.342
+    },
+    "spec_dj_dash_reach_m": 15.34,
+    "wall_run_max_m": 13.6,
+    "left_wall_route": [
+      239,
+      249
+    ],
+    "left_wall_length_m": 10.0,
+    "right_wall_route": [
+      245,
+      260
+    ],
+    "right_wall_length_m": 15.0,
+    "divider_route": 249,
+    "wall_separation_m": 4.0,
+    "jump_only_shortfall_m": 6.658,
+    "cannot_cross_by_jumping": true,
+    "left_wall_run_needed_m": 10,
+    "left_wall_run_time_s": 1.176,
+    "left_wall_within_limit": true,
+    "wall_jump_time_to_right_wall_s": 0.667,
+    "wall_jump_height_change_at_right_wall_m": 0.351,
+    "wall_jump_forward_with_input_m": 5.333,
+    "right_wall_contact_route_estimate": 254.33,
+    "right_wall_run_needed_m": 5.67,
+    "right_wall_run_time_s": 0.667,
+    "right_wall_within_limit": true,
+    "right_wall_run_needed_without_input_m": 11.0,
+    "right_wall_without_input_within_limit": true,
+    "pass": true
+  },
+  "s3f_optional_wall_run": {
+    "name": "S3-F optional wall-run cache, 16 m level gap off C3",
+    "gap_m": 16.0,
+    "wall_run_max_m": 13.6,
+    "shortfall_single_wall_run_m": 2.4,
+    "jump_double_jump_air_dash_m": 13.92,
+    "note": "One wall run covers 13.6 m, 2.4 m short of 16 m. Crossing needs a wall jump onward (along-wall input keeps 8 m/s tangent) or a second wall run after re-contact. Spec 16 says the gap requires wall run and asks for return wall segments, but gives no wall lengths. PROPOSED: wall runs the full 16 m plus return segments.",
+    "crossable_with_wall_run_plus_wall_jump": true
+  },
+  "cliff_dives": [
+    {
+      "name": "S3-A cliff dive, route 6-14, Y 0 to -8",
+      "drop_m": 8.0,
+      "hard_floor_length_m": 8.0,
+      "hard_floor_width_m": 6.0,
+      "dive_time_to_floor_s": 0.9,
+      "max_forward_travel_before_floor_m": 3.2,
+      "floor_covers_forward_travel": true,
+      "min_marked_cliff_height_m": 8.0,
+      "meets_min_height": true,
+      "self_catch_forward_m": 3.0
+    },
+    {
+      "name": "S3-D optional dive, Y -38 to -46 onto 4 x 4 m cache platform",
+      "drop_m": 8.0,
+      "hard_floor_length_m": 4.0,
+      "hard_floor_width_m": 4.0,
+      "dive_time_to_floor_s": 0.9,
+      "max_forward_travel_before_floor_m": 3.2,
+      "floor_covers_forward_travel": true,
+      "min_marked_cliff_height_m": 8.0,
+      "meets_min_height": true,
+      "self_catch_forward_m": 3.0,
+      "note": "Landing platform is 4 x 4 m; max forward travel 3.2 m fits, but the target is smaller than S3-A. Optional."
+    }
+  ]
+}

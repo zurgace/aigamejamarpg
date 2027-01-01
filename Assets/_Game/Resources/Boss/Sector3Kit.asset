@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d2a9c4e1b8f4073a5c0e7d1b9f24681, type: 3}
+  m_Name: Sector3Kit
+  m_EditorClassIdentifier: 
+  pieces:
+  - {fileID: 100100000, guid: 2f3a000ca4134269bf0bf63c4a8cab05, type: 3}
+  - {fileID: 100100000, guid: 7b31e9de40384a97964a2b9a36936202, type: 3}
+  - {fileID: 100100000, guid: c2c6f2066b1c45aaa7bad35838a8262a, type: 3}
+  - {fileID: 100100000, guid: b63c0483d6da4a419c78fb58a4df0291, type: 3}
+  - {fileID: 100100000, guid: 28f5f11e40d5498b947c25c9c5f6a884, type: 3}
+  - {fileID: 100100000, guid: a7ee3dde52a6465e9bfc3b989cd6e381, type: 3}
+  - {fileID: 100100000, guid: 55b6e7682b2347959204d0eff5d7f712, type: 3}
+  - {fileID: 100100000, guid: 2c2be987c350458fab0d08beb96963f5, type: 3}
+  - {fileID: 100100000, guid: e8e501719efc4f44a88f08649ce5e44b, type: 3}
+  - {fileID: 100100000, guid: f940777717f14e2499e865ed3e15d125, type: 3}
+  - {fileID: 100100000, guid: f7419486b76f4b8f9ec784e0824b9834, type: 3}
+  - {fileID: 100100000, guid: 17acc6139318458fafddc697328e2116, type: 3}
+  - {fileID: 100100000, guid: 26d9e148436e49369a7ed6bddb5e3989, type: 3}
+  - {fileID: 100100000, guid: 74f1c4287a3e481880135c7c9459501a, type: 3}
+  - {fileID: 100100000, guid: 4fb75f7fb4d84f16a5891852e0cc1f00, type: 3}
+  - {fileID: 100100000, guid: ec7d1210af64499ab1e5b7c7668a2cd7, type: 3}
+  - {fileID: 100100000, guid: 385690c4f01c4fa68191088e36d33c84, type: 3}
+  - {fileID: 100100000, guid: 90820351598e404cb89f777969d46c1c, type: 3}
+  - {fileID: 100100000, guid: 2a795a93d0c1422d8f8cff1641c09938, type: 3}
+  - {fileID: 100100000, guid: 5836bded649f483f80900ad380322219, type: 3}
+  - {fileID: 100100000, guid: 8e78c4299a9b43bf87b9823495359c4b, type: 3}
+  - {fileID: 100100000, guid: 4c1921aea82f4afb96887e38bc9f3bea, type: 3}
+  - {fileID: 100100000, guid: a88db8daeb524610af52c3071e481daf, type: 3}
+  - {fileID: 100100000, guid: 5ab624e667fa42eb87bb72f1b597ea25, type: 3}
+  - {fileID: 100100000, guid: 94d9f35fa3384a9e953d943a83ac87a4, type: 3}
+  - {fileID: 100100000, guid: 0cf2ebd78b9b4e09ac82e009ac63c877, type: 3}
+  - {fileID: 100100000, guid: 4ad949d4691941d79df0a42709603e6f, type: 3}
+  - {fileID: 100100000, guid: 0974c49def414082a792ec27121533f5, type: 3}
+  - {fileID: 100100000, guid: cdf94c106f3740b18c6e2785a3e57452, type: 3}
+  - {fileID: 100100000, guid: 2ce9608cadef498a95b566500d013ddf, type: 3}
+  - {fileID: 100100000, guid: 21c098435e4f4ab7994b2a59c26e9535, type: 3}
+  - {fileID: 100100000, guid: 7ce9d87411a84b63a2a47d677632e6c8, type: 3}
+  - {fileID: 100100000, guid: 38004593a9f94fa596a77f99f2e834d6, type: 3}
+  - {fileID: 100100000, guid: 48aab9a5cc324ef3a304a56c707f34ac, type: 3}
+  - {fileID: 100100000, guid: 8b4d14e829c04e14ab0d2aa2b2a1709b, type: 3}
+  - {fileID: 100100000, guid: 00c14ffabc454c1087736ac63f74276f, type: 3}
+  - {fileID: 100100000, guid: 6533333c59a54307b83b9ba440eb2a22, type: 3}
+  - {fileID: 100100000, guid: e6b1b33943154e12a318366a94c35ca3, type: 3}
+  - {fileID: 100100000, guid: 897d90ce5ad54e7babd5e526ac5e6154, type: 3}
+  - {fileID: 100100000, guid: 05e86d833c5d42eeb643387b8b6b9ecb, type: 3}
+  - {fileID: 100100000, guid: cf9b18edaa3c4f7a8472db95b266b02b, type: 3}
+  - {fileID: 100100000, guid: bbc4c72ea5384566962b35ac0f7cdd02, type: 3}
+  - {fileID: 100100000, guid: 27e3099c764943b485c9c813191d9856, type: 3}
+  - {fileID: 100100000, guid: f5ef2942194148f1bdef93f95094a173, type: 3}
+  - {fileID: 100100000, guid: 382fa075a5d949d0a6bbeecfe43ae886, type: 3}
+  - {fileID: 100100000, guid: 477de7b676104f25b885c2b10f761da2, type: 3}
+  - {fileID: 100100000, guid: 544c3d45b2f645abb02a6e4fe8fdc613, type: 3}
+  - {fileID: 100100000, guid: b5360cdf10cb4b35a57f3fb9a72c8c64, type: 3}
+  - {fileID: 100100000, guid: bc9b97cad96d4f099410c0455ca5f47e, type: 3}
+  - {fileID: 100100000, guid: 38dd995c17c74d48874ca93b9cf68d68, type: 3}

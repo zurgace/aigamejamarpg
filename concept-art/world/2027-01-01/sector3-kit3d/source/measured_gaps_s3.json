@@ -1,0 +1,121 @@
+[
+ {
+  "name": "S3-A cliff dive: takeoff end (route 6) to hard-floor start",
+  "takeoff_piece": "s3_s3a_dive_takeoff_4x6",
+  "landing_piece": "s3_s3a_hard_floor_6x8",
+  "takeoff_edge": [
+   22.56,
+   0.16,
+   7.24
+  ],
+  "landing_edge": [
+   22.61,
+   -7.99,
+   7.26
+  ],
+  "horizontal_m": 0.05,
+  "dy_m": -8.15
+ },
+ {
+  "name": "Tier 1 downward jump route 42-46",
+  "takeoff_piece": "s3_ramp_descend_4x8",
+  "landing_piece": "s3_jump_landing_4x8",
+  "takeoff_edge": [
+   -5.88,
+   -9.98,
+   23.27
+  ],
+  "landing_edge": [
+   -9.64,
+   -11.84,
+   21.92
+  ],
+  "horizontal_m": 3.99,
+  "dy_m": -1.86
+ },
+ {
+  "name": "Tier 1 downward jump route 54-62",
+  "takeoff_piece": "s3_jump_landing_4x8",
+  "landing_piece": "s3_jump_landing_4x6",
+  "takeoff_edge": [
+   -16.31,
+   -11.84,
+   17.53
+  ],
+  "landing_edge": [
+   -21.16,
+   -13.84,
+   11.2
+  ],
+  "horizontal_m": 7.98,
+  "dy_m": -2.0
+ },
+ {
+  "name": "S3-B double-jump gap route 116-128",
+  "takeoff_piece": "s3_s3b_takeoff_4x6",
+  "landing_piece": "s3_s3b_landing_4x4",
+  "takeoff_edge": [
+   5.13,
+   -23.97,
+   -23.45
+  ],
+  "landing_edge": [
+   15.32,
+   -23.84,
+   -17.07
+  ],
+  "horizontal_m": 12.02,
+  "dy_m": 0.13
+ },
+ {
+  "name": "Tier 2 downward jump route 140-144",
+  "takeoff_piece": "s3_ramp_descend_4x8",
+  "landing_piece": "s3_jump_landing_4x8",
+  "takeoff_edge": [
+   22.62,
+   -25.98,
+   -8.01
+  ],
+  "landing_edge": [
+   23.59,
+   -27.84,
+   -4.14
+  ],
+  "horizontal_m": 3.99,
+  "dy_m": -1.86
+ },
+ {
+  "name": "Tier 2 downward jump route 152-160",
+  "takeoff_piece": "s3_jump_landing_4x8",
+  "landing_piece": "s3_jump_landing_4x6",
+  "takeoff_edge": [
+   23.64,
+   -27.84,
+   3.85
+  ],
+  "landing_edge": [
+   21.07,
+   -29.84,
+   11.4
+  ],
+  "horizontal_m": 7.98,
+  "dy_m": -2.0
+ },
+ {
+  "name": "S3-C wall-run gate route 238-260",
+  "takeoff_piece": "s3_s3c_takeoff_ramp_4x8",
+  "landing_piece": "s3_s3c_landing_4x4",
+  "takeoff_edge": [
+   -19.22,
+   -41.98,
+   -14.36
+  ],
+  "landing_edge": [
+   -0.21,
+   -45.84,
+   -23.78
+  ],
+  "horizontal_m": 21.22,
+  "dy_m": -3.86
+ }
+]

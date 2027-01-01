@@ -1,0 +1,498 @@
+[
+ {
+  "name": "s3_anchor_gate_6x6",
+  "parts": {
+   "s3_anchor_gate_6x6_LOD0": 192,
+   "s3_anchor_gate_6x6_LOD1": 60,
+   "s3_anchor_gate_6x6_COL": 36
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_arena_floor_half_48m",
+  "parts": {
+   "s3_arena_floor_half_48m_LOD0": 530,
+   "s3_arena_floor_half_48m_LOD1": 144,
+   "s3_arena_floor_half_48m_COL": 100
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_b5_barricade_4x2",
+  "parts": {
+   "s3_b5_barricade_4x2_LOD0": 140,
+   "s3_b5_barricade_4x2_LOD1": 48,
+   "s3_b5_barricade_4x2_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_bg_support_fins",
+  "parts": {
+   "s3_bg_support_fins_LOD0": 72
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_bg_underside_slab",
+  "parts": {
+   "s3_bg_underside_slab_LOD0": 106
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_boss_banner_frame",
+  "parts": {
+   "s3_boss_banner_frame_LOD0": 152,
+   "s3_boss_banner_frame_LOD1": 60,
+   "s3_boss_banner_frame_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_bypass_wedge_4x3",
+  "parts": {
+   "s3_bypass_wedge_4x3_LOD0": 94,
+   "s3_bypass_wedge_4x3_LOD1": 46,
+   "s3_bypass_wedge_4x3_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_c23_boss_gate_6x6",
+  "parts": {
+   "s3_c23_boss_gate_6x6_LOD0": 396,
+   "s3_c23_boss_gate_6x6_LOD1": 96,
+   "s3_c23_boss_gate_6x6_COL": 36
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_cache_platform_4x4",
+  "parts": {
+   "s3_cache_platform_4x4_LOD0": 146,
+   "s3_cache_platform_4x4_LOD1": 58,
+   "s3_cache_platform_4x4_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_checkpoint_pad_2x2",
+  "parts": {
+   "s3_checkpoint_pad_2x2_LOD0": 112,
+   "s3_checkpoint_pad_2x2_LOD1": 36,
+   "s3_checkpoint_pad_2x2_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_combat_pad_6x4x1",
+  "parts": {
+   "s3_combat_pad_6x4x1_LOD0": 94,
+   "s3_combat_pad_6x4x1_LOD1": 34,
+   "s3_combat_pad_6x4x1_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_connector_4x12",
+  "parts": {
+   "s3_connector_4x12_LOD0": 374,
+   "s3_connector_4x12_LOD1": 154,
+   "s3_connector_4x12_COL": 36
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_cr10_exit_arch_6x6",
+  "parts": {
+   "s3_cr10_exit_arch_6x6_LOD0": 180,
+   "s3_cr10_exit_arch_6x6_LOD1": 60,
+   "s3_cr10_exit_arch_6x6_COL": 36
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_cr1_spire_segment_t1",
+  "parts": {
+   "s3_cr1_spire_segment_t1_LOD0": 246,
+   "s3_cr1_spire_segment_t1_LOD1": 84,
+   "s3_cr1_spire_segment_t1_COL": 44
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_cr1_spire_segment_t2",
+  "parts": {
+   "s3_cr1_spire_segment_t2_LOD0": 246,
+   "s3_cr1_spire_segment_t2_LOD1": 84,
+   "s3_cr1_spire_segment_t2_COL": 44
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_cr1_spire_segment_t3",
+  "parts": {
+   "s3_cr1_spire_segment_t3_LOD0": 238,
+   "s3_cr1_spire_segment_t3_LOD1": 84,
+   "s3_cr1_spire_segment_t3_COL": 44
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_cr2_lift_4x4",
+  "parts": {
+   "s3_cr2_lift_4x4_LOD0": 158,
+   "s3_cr2_lift_4x4_LOD1": 58,
+   "s3_cr2_lift_4x4_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_cr7_perimeter_30deg",
+  "parts": {
+   "s3_cr7_perimeter_30deg_LOD0": 166,
+   "s3_cr7_perimeter_30deg_LOD1": 40,
+   "s3_cr7_perimeter_30deg_COL": 28
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_cr8_titan_core_housing",
+  "parts": {
+   "s3_cr8_titan_core_housing_LOD0": 224,
+   "s3_cr8_titan_core_housing_LOD1": 56,
+   "s3_cr8_titan_core_housing_COL": 24
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_crown_anchor_deck_12x12",
+  "parts": {
+   "s3_crown_anchor_deck_12x12_LOD0": 494,
+   "s3_crown_anchor_deck_12x12_LOD1": 178,
+   "s3_crown_anchor_deck_12x12_COL": 36
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_drop_shaft_8x8",
+  "parts": {
+   "s3_drop_shaft_8x8_LOD0": 514,
+   "s3_drop_shaft_8x8_LOD1": 184,
+   "s3_drop_shaft_8x8_COL": 48
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_exit_bridge_4x8",
+  "parts": {
+   "s3_exit_bridge_4x8_LOD0": 350,
+   "s3_exit_bridge_4x8_LOD1": 154,
+   "s3_exit_bridge_4x8_COL": 36
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_jump_landing_4x6",
+  "parts": {
+   "s3_jump_landing_4x6_LOD0": 362,
+   "s3_jump_landing_4x6_LOD1": 166,
+   "s3_jump_landing_4x6_COL": 36
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_jump_landing_4x8",
+  "parts": {
+   "s3_jump_landing_4x8_LOD0": 362,
+   "s3_jump_landing_4x8_LOD1": 166,
+   "s3_jump_landing_4x8_COL": 36
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_jump_takeoff_4x8",
+  "parts": {
+   "s3_jump_takeoff_4x8_LOD0": 344,
+   "s3_jump_takeoff_4x8_LOD1": 166,
+   "s3_jump_takeoff_4x8_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_k1_printer_room_14x16",
+  "parts": {
+   "s3_k1_printer_room_14x16_LOD0": 558,
+   "s3_k1_printer_room_14x16_LOD1": 156,
+   "s3_k1_printer_room_14x16_COL": 118
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_k2_corridor_6x10",
+  "parts": {
+   "s3_k2_corridor_6x10_LOD0": 314,
+   "s3_k2_corridor_6x10_LOD1": 84,
+   "s3_k2_corridor_6x10_COL": 48
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_lane_4x16",
+  "parts": {
+   "s3_lane_4x16_LOD0": 398,
+   "s3_lane_4x16_LOD1": 154,
+   "s3_lane_4x16_COL": 36
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_lane_4x4",
+  "parts": {
+   "s3_lane_4x4_LOD0": 326,
+   "s3_lane_4x4_LOD1": 154,
+   "s3_lane_4x4_COL": 36
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_lane_4x6",
+  "parts": {
+   "s3_lane_4x6_LOD0": 350,
+   "s3_lane_4x6_LOD1": 154,
+   "s3_lane_4x6_COL": 36
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_lane_4x8",
+  "parts": {
+   "s3_lane_4x8_LOD0": 350,
+   "s3_lane_4x8_LOD1": 154,
+   "s3_lane_4x8_COL": 36
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_printer_4x4",
+  "parts": {
+   "s3_printer_4x4_LOD0": 420,
+   "s3_printer_4x4_LOD1": 192,
+   "s3_printer_4x4_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_ramp_descend_4x8",
+  "parts": {
+   "s3_ramp_descend_4x8_LOD0": 260,
+   "s3_ramp_descend_4x8_LOD1": 108,
+   "s3_ramp_descend_4x8_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_ring_bypass_4x12",
+  "parts": {
+   "s3_ring_bypass_4x12_LOD0": 350,
+   "s3_ring_bypass_4x12_LOD1": 154,
+   "s3_ring_bypass_4x12_COL": 36
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_ring_deck_12x12",
+  "parts": {
+   "s3_ring_deck_12x12_LOD0": 418,
+   "s3_ring_deck_12x12_LOD1": 178,
+   "s3_ring_deck_12x12_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_s3a_dive_takeoff_4x6",
+  "parts": {
+   "s3_s3a_dive_takeoff_4x6_LOD0": 378,
+   "s3_s3a_dive_takeoff_4x6_LOD1": 166,
+   "s3_s3a_dive_takeoff_4x6_COL": 36
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_s3a_hard_floor_6x8",
+  "parts": {
+   "s3_s3a_hard_floor_6x8_LOD0": 170,
+   "s3_s3a_hard_floor_6x8_LOD1": 58,
+   "s3_s3a_hard_floor_6x8_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_s3b_landing_4x4",
+  "parts": {
+   "s3_s3b_landing_4x4_LOD0": 338,
+   "s3_s3b_landing_4x4_LOD1": 166,
+   "s3_s3b_landing_4x4_COL": 36
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_s3b_takeoff_4x6",
+  "parts": {
+   "s3_s3b_takeoff_4x6_LOD0": 174,
+   "s3_s3b_takeoff_4x6_LOD1": 70,
+   "s3_s3b_takeoff_4x6_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_s3c_divider_left_2m",
+  "parts": {
+   "s3_s3c_divider_left_2m_LOD0": 104,
+   "s3_s3c_divider_left_2m_LOD1": 36,
+   "s3_s3c_divider_left_2m_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_s3c_landing_4x4",
+  "parts": {
+   "s3_s3c_landing_4x4_LOD0": 338,
+   "s3_s3c_landing_4x4_LOD1": 166,
+   "s3_s3c_landing_4x4_COL": 36
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_s3c_takeoff_ramp_4x8",
+  "parts": {
+   "s3_s3c_takeoff_ramp_4x8_LOD0": 272,
+   "s3_s3c_takeoff_ramp_4x8_LOD1": 120,
+   "s3_s3c_takeoff_ramp_4x8_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_s3c_wall_left_10m",
+  "parts": {
+   "s3_s3c_wall_left_10m_LOD0": 188,
+   "s3_s3c_wall_left_10m_LOD1": 72,
+   "s3_s3c_wall_left_10m_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_s3c_wall_right_15m",
+  "parts": {
+   "s3_s3c_wall_right_15m_LOD0": 200,
+   "s3_s3c_wall_right_15m_LOD1": 72,
+   "s3_s3c_wall_right_15m_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_s3d_dive_platform_4x4",
+  "parts": {
+   "s3_s3d_dive_platform_4x4_LOD0": 102,
+   "s3_s3d_dive_platform_4x4_LOD1": 46,
+   "s3_s3d_dive_platform_4x4_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_s3f_wall_16m",
+  "parts": {
+   "s3_s3f_wall_16m_LOD0": 200,
+   "s3_s3f_wall_16m_LOD1": 72,
+   "s3_s3f_wall_16m_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_squad_deck_18x18",
+  "parts": {
+   "s3_squad_deck_18x18_LOD0": 266,
+   "s3_squad_deck_18x18_LOD1": 82,
+   "s3_squad_deck_18x18_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_squad_deck_20x20",
+  "parts": {
+   "s3_squad_deck_20x20_LOD0": 278,
+   "s3_squad_deck_20x20_LOD1": 82,
+   "s3_squad_deck_20x20_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_squad_deck_22x22",
+  "parts": {
+   "s3_squad_deck_22x22_LOD0": 290,
+   "s3_squad_deck_22x22_LOD1": 82,
+   "s3_squad_deck_22x22_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ },
+ {
+  "name": "s3_transfer_lift_6x6",
+  "parts": {
+   "s3_transfer_lift_6x6_LOD0": 234,
+   "s3_transfer_lift_6x6_LOD1": 130,
+   "s3_transfer_lift_6x6_COL": 12
+  },
+  "issues": [],
+  "pass": true
+ }
+]

@@ -33,7 +33,7 @@ Every gap is straight and 4 m wide, with at least 6 m of flat deck before and af
 | Item | World blockout (PROPOSED) | Decision |
 |---|---|---|
 | Origin and datum | Spire axis at Crown Anchor floor | **Adopted** |
-| Transfer lift | 12 m drop, Y = +12 → 0; 6 × 6 m platform; 12 × 12 m anchor deck; 4 × 12 m connector | **Adopted.** Not part of the 48 m descent |
+| Transfer lift | 12 m drop, Y = +12 → 0; 6 × 6 m platform; 12 × 12 m anchor deck; **two 4 × 12 m connectors (24 m total)** | **Adopted.** Not part of the 48 m descent. Connector corrected Jan 1 2027 (World NOTES: route 0 is 24 m from the axis) |
 | Route centreline | Joints on a 24 m radius circle | **Adopted** |
 | Central spire radius | 9 → 7 → 5 m | **Adopted** (tier 1 → tier 3). Decorative; the inner lane edge stays about 22 m from the axis |
 | Route lengths | 100 m per tier; 300 m descent; 134 m tip; 434 m total | **Adopted** |
@@ -59,7 +59,7 @@ Every gap is straight and 4 m wide, with at least 6 m of flat deck before and af
 |---|---|---|---|
 | Transfer lift | 6 × 6 platform | +12 → 0 | **12 m** drop (**PROPOSED**, adopted). Arrives from the previous sector's post-boss printer (Sector 2 Foundry in both MVP and Target, after its acrobatics exit route). Speed **4 m/s (PROPOSED)**, so 3.0 s |
 | Crown Anchor deck | 12 × 12 | 0 | Exit through the **6 × 6 m** gate (GDD §6.2) |
-| Connector | 4 × 12 | 0 | From the spire axis out to route 0 |
+| Connectors | 2 × (4 × 12), 24 m total | 0 | From the spire axis out to route 0, which is **24 m** from the axis. Connector A runs axis → 12 m (overlapping the deck's 6 m half-width); the **6 × 6 m anchor gate** stands at the A/B joint, 12 m from the axis; connector B runs 12 → 24 m and meets route 0 flush. **Decided Jan 1 2027** (was one 12 m connector, which fell 12 m short). Rejected alternative: one 18 m connector from the deck edge (non-standard piece) |
 | CP0 | — | 0 | Sector-start checkpoint at the start of the spiral, route 0 + 2 m (**PROPOSED**) |
 
 ### 4.2 Spiral tiers

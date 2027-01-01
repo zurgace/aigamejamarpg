@@ -42,6 +42,7 @@ namespace Game.Bosses
         public int BladeHit => _bladeHit;
         public bool CoreExposed => _coreExposed;
         public bool EndingReady { get; private set; }
+        public bool FinalDeathblowStarted { get; private set; }
         public bool FightHeld { get; private set; } = true;
 
         enum State { Intro, Idle, Attack, Recovery, Stagger, Broken, ForcedBroken, Deathblow, Transition, Shutdown, Ending }
@@ -78,6 +79,10 @@ namespace Game.Bosses
         Transform _core;
         Material _material;
         PlayerVitals _playerVitals;
+        readonly System.Random _rng = new System.Random();
+        float _farTimer;
+        float _punchCooldown;
+        float _abilityHpThisSegment;
 
         public void Configure(SectorData sectorData, Transform playerTransform)
         {
@@ -140,6 +145,10 @@ namespace Game.Bosses
             _coreExposed = false;
             LastDeathblowWasFinal = false;
             EndingReady = false;
+            FinalDeathblowStarted = false;
+            _abilityHpThisSegment = 0f;
+            _farTimer = 0f;
+            _punchCooldown = 0f;
             CurrentTelegraph = TelegraphKind.None;
             NameplateVisible = _introSeen;
             LastBanter = _introSeen ? "" : OperatorLine(0, "All seven of us built this. Let's see you break it.");
@@ -219,6 +228,9 @@ namespace Game.Bosses
                 return;
             }
 
+            if (_state == State.Deathblow)
+                _transitionElapsed += dt;
+
             if (_state == State.Transition)
             {
                 SetPlayerLock(true);
@@ -243,6 +255,8 @@ namespace Game.Bosses
         {
             if (_armorTimer > 0f)
                 _armorTimer -= dt;
+            if (_punchCooldown > 0f)
+                _punchCooldown -= dt;
             if (!IsAlive || _state == State.Intro || _state == State.Transition || _state == State.Deathblow || _state == State.Shutdown || _state == State.Ending)
                 return;
 
@@ -261,6 +275,10 @@ namespace Game.Bosses
 
             Regen(dt);
             FacePlayer(dt);
+            if (Distance() > 18f)
+                _farTimer += dt;
+            else
+                _farTimer = 0f;
             if (_state == State.Idle)
             {
                 _idleTimer -= dt;
@@ -275,11 +293,42 @@ namespace Game.Bosses
         string PickMove()
         {
             float dist = Distance();
-            if (_phase >= 3 && dist > 16f)
-                return "punch";
-            if (_phase >= 2 && dist > 9f)
+            if (_farTimer >= 3f && dist > 18f)
+            {
+                _farTimer = 0f;
+                if (_phase >= 3 && _punchCooldown <= 0f)
+                    return "punch";
+                if (_phase >= 2)
+                    return "charge";
+            }
+            if (dist > 9f && dist <= 16f)
+                WalkTowardPlayer();
+            int blades = _phase == 1 ? 60 : _phase == 2 ? 40 : 30;
+            int laser = _phase == 1 ? 40 : _phase == 2 ? 25 : 20;
+            int charge = _phase >= 2 ? 20 : 0;
+            int punch = _phase >= 3 && _punchCooldown <= 0f ? 20 : 0;
+            int total = blades + laser + charge + punch;
+            int roll = _rng.Next(total);
+            if (roll < blades)
+                return "blades";
+            if (roll < blades + laser)
+                return "laser";
+            if (roll < blades + laser + charge)
                 return "charge";
-            return (_phase + Time.frameCount) % 2 == 0 ? "blades" : "laser";
+            return "punch";
+        }
+
+        void WalkTowardPlayer()
+        {
+            if (player == null)
+                return;
+            Vector3 goal = player.position;
+            goal.y = 6f;
+            Vector3 next = Vector3.MoveTowards(transform.position, goal, 4f * CombatClock.StepSeconds);
+            Vector3 flat = new Vector3(next.x, 0f, next.z);
+            if (flat.magnitude > 16f)
+                flat = flat.normalized * 16f;
+            transform.position = new Vector3(flat.x, 6f, flat.z);
         }
 
         void StartMove(string id)
@@ -296,7 +345,10 @@ namespace Game.Bosses
             SetTint(white ? Color.white : new Color(0.878f, 0.251f, 0.184f));
             CombatEvents.RaiseEnemyAttackStarted(gameObject, _attackId, CurrentTelegraph);
             if (id == "punch")
+            {
+                _punchCooldown = 12f;
                 CombatEvents.RaiseGiantPunchWindupStarted(gameObject, _attackId);
+            }
             if (id == "laser" && player != null)
                 _laserAngle = Mathf.Atan2(player.position.x - transform.position.x, player.position.z - transform.position.z) * Mathf.Rad2Deg - 60f;
             if (id == "charge" && player != null)
@@ -351,6 +403,8 @@ namespace Game.Bosses
                 Vector3 flat = new Vector3(next.x, 0f, next.z);
                 if (flat.magnitude < 16f)
                     transform.position = new Vector3(next.x, 6f, next.z);
+                else
+                    WalkTowardPlayer();
                 TryChargeHit();
                 if (_stateTimer >= startup + 22f / 24f)
                     BeginRecovery(1.1f);
@@ -473,7 +527,9 @@ namespace Game.Bosses
                 _spectacleResolved = true;
                 _spectacleMisses++;
                 _perfectCount = 0;
-                HitPlayer(35f, 50f, TelegraphKind.RedUnparryable);
+                if (_playerVitals == null && player != null)
+                    _playerVitals = player.GetComponent<PlayerVitals>();
+                _playerVitals?.ReceiveSpectacleMiss(35f, 50f);
                 EndSpectacle();
             }
         }
@@ -531,7 +587,10 @@ namespace Game.Bosses
             if (flat.sqrMagnitude < 0.01f)
                 flat = Vector3.back;
             Vector3 land = transform.position + flat.normalized * Mathf.Min(6f, Mathf.Max(2.5f, flat.magnitude - 1.5f));
-            land.y = 1.5f;
+            Vector3 landFlat = new Vector3(land.x, 0f, land.z);
+            if (landFlat.magnitude > 18f)
+                landFlat = landFlat.normalized * 18f;
+            land = new Vector3(landFlat.x, 1.5f, landFlat.z);
             _core.position = land;
             _core.localScale = Vector3.one * 0.8f;
         }
@@ -554,9 +613,19 @@ namespace Game.Bosses
         {
             if (!IsAlive || IsInvulnerable || _state == State.ForcedBroken)
                 return;
-            _hp = Mathf.Max(0f, _hp - attack.Damage);
+            float damage = attack.Damage;
+            float posture = attack.PostureDamage;
+            if (attack.StolenAbility)
+            {
+                damage *= 0.60f;
+                posture *= 0.50f;
+                float room = Mathf.Max(0f, 90f - _abilityHpThisSegment);
+                damage = Mathf.Min(damage, room);
+                _abilityHpThisSegment += damage;
+            }
+            _hp = Mathf.Max(0f, _hp - damage);
             if (_state != State.Broken && _armorTimer <= 0f)
-                AddPosture(attack.PostureDamage);
+                AddPosture(posture);
             if (_hp <= 0f)
             {
                 SpectacleActive = false;
@@ -584,6 +653,9 @@ namespace Game.Bosses
                 return;
             _state = State.Deathblow;
             _deathblowApplied = false;
+            _transitionElapsed = 0f;
+            if (_segment >= 3)
+                FinalDeathblowStarted = true;
             CurrentTelegraph = TelegraphKind.None;
             SpectacleActive = false;
             RestoreTime();
@@ -620,7 +692,7 @@ namespace Game.Bosses
                 _posture = 0f;
                 _perfectCount = 0;
                 _state = State.Transition;
-                _transitionElapsed = 0f;
+                _abilityHpThisSegment = 0f;
                 LastBanter = _phase == 2
                     ? OperatorLine(1, "She's watching, you know.")
                     : OperatorLine(2, "All seven of us built this. Let's see you break it.");

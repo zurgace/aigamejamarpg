@@ -556,7 +556,8 @@ namespace Game.Player
                     Telegraph = TelegraphKind.None,
                     HitPoint = hit.point,
                     HitDirection = transform.forward,
-                    AttackId = CombatEvents.NextAttackId()
+                    AttackId = CombatEvents.NextAttackId(),
+                    StolenAbility = true
                 });
                 struck++;
                 if (struck >= 3)
@@ -598,7 +599,8 @@ namespace Game.Player
                     Telegraph = TelegraphKind.None,
                     HitPoint = nearest.Transform.position,
                     HitDirection = (nearest.Transform.position - transform.position).normalized,
-                    AttackId = CombatEvents.NextAttackId()
+                    AttackId = CombatEvents.NextAttackId(),
+                    StolenAbility = true
                 });
             }
         }
@@ -622,7 +624,8 @@ namespace Game.Player
                     PostureDamage = 40f,
                     Telegraph = TelegraphKind.RedUnparryable,
                     HitPoint = hit.ClosestPoint(center),
-                    HitDirection = transform.forward
+                    HitDirection = transform.forward,
+                    StolenAbility = true
                 });
                 Game.Combat.GameFeel.Impact(hit.ClosestPoint(center), true);
             }
@@ -903,7 +906,7 @@ namespace Game.Player
                 return;
             Transform anchor = target.DeathblowAnchor != null ? target.DeathblowAnchor : target.Transform;
             Vector3 delta = transform.position - anchor.position;
-            if (target is Game.Bosses.ConductorBossController)
+            if (target is Game.Bosses.ConductorBossController || target is Game.Bosses.HeptarchBossController)
                 delta.y = 0f;
             float dist = delta.magnitude;
             if (dist <= range && dist < best)

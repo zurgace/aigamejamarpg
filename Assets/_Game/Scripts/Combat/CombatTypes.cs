@@ -28,6 +28,7 @@ namespace Game.Combat
         public Vector3 HitPoint;
         public Vector3 HitDirection;
         public int AttackId;
+        public bool StolenAbility;
         public bool CanBeParried => Telegraph != TelegraphKind.RedUnparryable;
     }
 

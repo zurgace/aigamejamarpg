@@ -20,7 +20,7 @@ namespace Game.Flow
             var boss = FindAnyObjectByType<HeptarchBossController>();
             if (_time < 0f)
             {
-                if (boss != null && boss.EndingReady)
+                if (boss != null && boss.FinalDeathblowStarted)
                     Begin();
                 return;
             }

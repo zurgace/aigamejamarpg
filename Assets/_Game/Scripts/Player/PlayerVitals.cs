@@ -132,6 +132,14 @@ namespace Game.Player
             Focus = Mathf.Clamp(Focus + amount, 0f, 100f);
         }
 
+        public void ReceiveSpectacleMiss(float damage, float posture)
+        {
+            if (!IsAlive)
+                return;
+            _hp = Mathf.Max(0f, _hp - damage);
+            AddPosture(posture);
+        }
+
         public void ReceiveAttack(in AttackInfo attack)
         {
             // A dodge, i-frame or miss is not a contact, so it fires no OnParryResolved.

@@ -23,7 +23,7 @@ Mark optional or unimplemented optional features **N/A** and write down why. **T
   - Team choice: Windows x86_64 only.
 - [ ] File > Build Settings (Unity 6: File > Build Profiles > Scene List) includes every scene needed from the start of the game to the ending. The first enabled scene is the intended start scene. No test-only scenes are required to play.
 - [ ] The player settings show the correct product name and company name.
-- [ ] The shipping build is a non-development build: **Development Build**, **Autoconnect Profiler**, **Script Debugging**, and **Wait For Managed Debugger** are off.
+- [ ] The shipping build is a non-development build: **Development Build**, **Autoconnect Profiler**, **Script Debugging**, and **Wait For Managed Debugger** are off. The friend workflow `.github/workflows/build-windows.yml` does not pass `-development`, and it fails if `boot.config` contains `player-connection-debug=1` or `player-connection-mode=Listen`. A development player would also ship the F7 Noa spawn and the debug pause items.
 - [ ] Produce the development build, if one is needed for profiling, from the same commit in a separate output folder, and label it so it cannot be uploaded by mistake.
 - [ ] The build finishes with zero errors. Record any warnings about missing assets or shaders, and review them.
 

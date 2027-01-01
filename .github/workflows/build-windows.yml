@@ -71,6 +71,9 @@ jobs:
           containerRegistryImageVersion: "4"
           buildName: AI Game Jam ARPG
           buildsPath: build
+          # Friend build stays a release player. Do not pass -development,
+          # or DEVELOPMENT_BUILD will ship the F7 Noa spawn and debug pause items.
+          customParameters: ""
 
       - name: Confirm player files
         run: |
@@ -89,6 +92,12 @@ jobs:
             exit 1
           fi
           find "$BUILD_DIR" -type d \( -name '*_BurstDebugInformation_DoNotShip' -o -name '*_BackUpThisFolder_ButDontShipItWithYourGame' \) -prune -exec rm -rf {} +
+          BOOT="$BUILD_DIR/${GAME_PRODUCT_NAME}_Data/boot.config"
+          if [ -f "$BOOT" ] && grep -Eq 'player-connection-debug=1|player-connection-mode=Listen' "$BOOT"; then
+            echo "Friend build is a Development player. Rebuild without -development."
+            cat "$BOOT"
+            exit 1
+          fi
           ls -la "$BUILD_DIR"
 
       - name: Upload Windows build

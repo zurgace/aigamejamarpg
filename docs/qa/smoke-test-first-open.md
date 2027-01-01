@@ -1,10 +1,10 @@
 # Unity URP first-open smoke test
 
-> Draft for Peter, written on CachyOS/Arch in mind. Started from `docs/qa/smoke-test-first-open.md` on `claude-mode` at tip `9165aaf4bfeda15541075376b08b2111be776548` (Jan 1, 2027, 8:53 AM EST). That branch copy still describes commit `1a23b88` and the bugs fixed in `929206d`. This draft is not committed.
+> Draft for Peter on CachyOS (Arch Linux). Started from the committed `docs/qa/smoke-test-first-open.md` on `claude-mode` at `d5aee08`, which followed `9165aaf`. Updated to match the game at `d5aee08`. This draft is not committed.
 
 - Tester:
 - Test date (actual):
-- Branch and commit: `claude-mode` @ `9165aaf` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
+- Branch and commit: `claude-mode` @ `d5aee08` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
 - Unity version: **6000.7.1f1** (Unity 6.7 LTS, changeset `d6f3d73be958`), from `ProjectSettings/ProjectVersion.txt`
 - Machine: CachyOS (Arch Linux). No Windows PC is confirmed for this test.
 - Result / bugs:
@@ -61,7 +61,7 @@ chmod +x UnityHub-x86_64.AppImage
 
 ## Clone and check LFS
 
-- [ ] Clone or pull `claude-mode`, then run `git lfs pull`. Confirm no working-tree file still starts with `version https://git-lfs.github.com/spec/v1`. `ProjectSettings/NavMeshAreas.asset` is stored in LFS. The Boss #1 prototype added scripts only, no new binaries under `Assets/`.
+- [ ] Clone or pull `claude-mode`, then run `git lfs pull`. Confirm no working-tree file still starts with `version https://git-lfs.github.com/spec/v1`. `ProjectSettings/NavMeshAreas.asset` is stored in LFS. The audio files under `Assets/_Game/Audio/` are also stored in LFS. If a downloaded file is only a tiny text pointer, the LFS download did not complete.
 - [ ] In Unity Hub, use **Add** (or **Add project from disk**) and select the repository root. Do not create a nested Unity project.
 - [ ] Read `ProjectSettings/ProjectVersion.txt`. `m_EditorVersion` is `6000.7.1f1`.
 
@@ -69,7 +69,7 @@ chmod +x UnityHub-x86_64.AppImage
 
 - [ ] `m_EditorVersion` is `6000.7.1f1`, and Help > About Unity shows the same version. Unity does not offer to upgrade the project. After opening and closing, `ProjectVersion.txt` is unchanged.
 - [ ] The checkout follows `docs/unity-setup.md` without undocumented manual steps. Note any step that differs. That setup doc still says only "Windows Build Support" and does not say Mono, and it does not mention Arch.
-- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file has a corresponding asset. At `9165aaf` the static check found no missing or duplicate `.meta` files.
+- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file has a corresponding asset. At `d5aee08` the static check found no missing or duplicate `.meta` files.
 - [ ] `.gitignore` covers `Library/`, `Temp/`, `Logs/`, and `UserSettings/` at the repository root. `git check-ignore -v Library Temp Logs UserSettings` confirms they are ignored.
 - [ ] `git ls-files` lists no tracked files inside `Library/`, `Temp/`, `Logs/`, or `UserSettings/`.
 - [ ] After the first import, `git status` shows no unexplained changes. `Packages/packages-lock.json` now lists `com.unity.splines` 2.9.2, plus `com.unity.mathematics` 1.4.0 and `com.unity.settings-manager` 2.1.2. Cinemachine 6.7.0's lock entry depends on splines 2.9.2. If the lock file still changes, record the package and version Unity added or changed. Do not commit that change during this read-only check; just record it.
@@ -110,29 +110,35 @@ This smoke test is an editor check. If you also make a Windows player from this 
 ## Scene setup
 
 - [ ] File > Build Profiles, Scene List: `Assets/_Game/Scenes/Greybox_Arena.unity` is included and enabled, and it is the only scene.
-- [ ] Open `Assets/_Game/Scenes/Greybox_Arena.unity`. The Hierarchy contains Main Camera, Directional Light, Global Volume, ArenaFloor, WallRunWall, Platform_A, Platform_B, Platform_C, Player, TestDummy, CameraRig, CombatHud, and GreyboxArenaBootstrap.
-- [ ] Lian is **not** saved in the scene. `GreyboxArenaBootstrap` creates `Lian_Duelist` when Play starts, at about `(0, 0.9, 6)`. The test dummy is already in the scene at about `(0, 1, 2)`, between the player spawn `(0, 0.9, -4)` and Lian.
+- [ ] Open `Assets/_Game/Scenes/Greybox_Arena.unity`. **Hierarchy** is the list of objects in the scene. It contains Main Camera, Directional Light, Global Volume, ArenaFloor, WallRunWall, Platform_A, Platform_B, Platform_C, Player, TestDummy, CameraRig, CombatHud, and GreyboxArenaBootstrap.
+- [ ] Before Play, **WallRunWall**, **Platform_A**, **Platform_B**, **Platform_C**, and **TestDummy** are disabled. Their names are greyed out in the Hierarchy. To check, select one and look at the **Inspector** (the panel showing the selected object's settings): the checkbox to the left of its name, at the top, is unticked.
+- [ ] Select **Player**. Its Transform Position in the Inspector is X 0, Y 0.9, Z −6.
+- [ ] Lian, the new circular floor, and the perimeter walls are **not** saved in the scene. **GreyboxArenaBootstrap** creates them when Play starts and disables the old **ArenaFloor**. At `d5aee08`, this scene does not spawn the Sector 1 squads. From `70378c0` onward, Play Mode also creates three squad pads south of the boss platform, around Z −32.
 
 ## Missing scripts and materials
 
 - [ ] No GameObject shows "The referenced script on this Behaviour is missing!" or "Missing Prefab".
 - [ ] Player has CharacterController, GameInputReader, PlayerVitals, ThirdPersonPlayerController, and KatanaCombatController. Tuning references are assigned: MovementTuning on the player controller, CombatTuning on vitals, combat, and the dummy.
 - [ ] `Assets/_Game/Prefabs/` has no prefabs yet, only `.gitkeep`. Boss #1 is spawned in code, not from a prefab.
+- [ ] `Assets/_Game/Resources/Boss/` contains `DuelistArchetype.asset`, `Lian.asset`, and `Sector1.asset`. None shows a missing script.
 - [ ] Greybox materials use Universal Render Pipeline/Lit. No object is magenta.
 
-## Play mode: arena, movement, and camera
+## Play mode: 24 m arena, movement, and camera
 
-- [ ] Press Play. The arena appears, the player is on the floor, and there is no duplicate player or camera. The bootstrap should not spawn a second copy of objects that are already in the scene. It should spawn one `Lian_Duelist`.
-- [ ] Leave the player idle for 10 seconds. The player stays on the floor.
+Do the boss test first, with the default disabled objects. Enable the test objects only for the optional section further down.
+
+- [ ] Press the **Play** button at the top of Unity, then click inside the **Game** view so the game receives keyboard and mouse input. The first intro lasts 5.33 s. Lian, shown as one **Lian_Duelist** capsule, starts at `(0, 0.9, 2)`, 8 m in front of the player. There is no duplicate player or camera.
+- [ ] In the Hierarchy, **ArenaFloor** is now disabled and a new **BossPlatform** is enabled. BossPlatform is a circular cylinder centered at `(0, −0.5, 0)`, with scale `(24, 0.5, 24)`: 24 m across, 1 m thick, top surface at Y 0. There are 16 objects named **BossArenaWall_N** and **BossArenaWall_1** through **BossArenaWall_15**. Each is 4 m tall (Y 0 to 4), has a Box Collider, and its Mesh Renderer is unchecked, so it is invisible.
+- [ ] **Stop here if this check fails.** The player should stand on the visible flat floor, at Y about 0.9. Select **Player** and read Transform Position. Known risk found by reading the code, not yet tested in Unity: BossPlatform keeps the Capsule Collider that Unity attaches to a cylinder. Scaled to 24 m, that collider is roughly a sphere 24 m across, and the player starts inside it. If the player drops, gets pushed upward, sticks, or cannot walk across the floor, record it and stop Play Mode. The fix belongs in the bootstrap: replace that collider with a Mesh Collider using the cylinder mesh. Disabling objects in the scene will not fix it.
+- [ ] Leave the player idle briefly. The player stays on the floor. For a longer idle check without combat, disable **Lian_Duelist** during Play Mode, then restart Play Mode afterward to restore her.
+- [ ] Walk from near the center toward several points on the edge. The player stays on the visible surface without climbing or sinking.
 - [ ] Move with **WASD**. Diagonal movement is not faster than straight movement. Releasing the keys stops horizontal movement.
 - [ ] **Space** jumps. Releasing Space early shortens the jump. **Left Shift** dashes. **Left Ctrl** sprints.
-- [ ] Jump toward **WallRunWall** on the +X side and check whether a wall-run starts. Also jump near a platform, the dummy, or Lian and note whether wall-run starts on a surface that is not the wall. The wall is layer 8, tag `WallRunnable`. Wall-run detection uses layer mask bit 256 (layer 8) and accepts tags `WallRunnable` or `WallRun`.
-- [ ] Walk into the wall and platforms. The player is blocked and does not pass through.
-- [ ] Fall below Y -20. The player returns to the spawn position. Record whether HP drops by 10%. If that fall would kill the player, record whether HP is restored.
-- [ ] The camera follows the player. **Mouse** or the right stick orbits. The cursor locks and hides. There is no camera collision, so note clipping through walls or the floor.
-- [ ] **Middle mouse** or **R3** toggles lock-on. Record whether it locks the dummy or Lian. Lock-on considers both and picks the closer living target.
-- [ ] Exit Play Mode and enter it again. The arena starts from the same state.
-- [ ] The Console shows no errors during Play Mode, including on exit.
+- [ ] Walk, sprint, dash, and jump toward the edge in several directions, including between two wall segments. The player cannot leave the 24 m platform and does not fall off. Jumping into the perimeter does not start a wall-run.
+- [ ] With the default setup, **WallRunWall** is disabled. Do not mark the default wall-run test as a failure because no wall-run occurs. Check that wall-running does **not** start beside Lian or the invisible walls. Use the optional test-object section to test an actual wall-run.
+- [ ] A normal fall off the arena should be impossible while the perimeter walls are active. To test falling, pause Play Mode with the **Pause** button, select **Player**, set its Transform Position Y to −21 while keeping X 0 and Z 0, and unpause. The player should return to `(0, 0.9, −6)` and lose 10% of maximum HP if the fall does not kill them. If the fall kills them, the full death-and-retry flow below should run.
+- [ ] The camera follows the player. **Mouse** or the right stick orbits. The cursor locks and hides. There is no camera collision. Stand at the edge and turn the camera outward: it is expected to pass through the invisible wall. Record any clipping through the floor.
+- [ ] **Middle mouse** or **R3** toggles lock-on to Lian. Do this near the center and near the edge. Lock-on should remain on Lian. At the default setup, TestDummy cannot be targeted.
 
 ## Input System
 
@@ -155,49 +161,89 @@ This smoke test is an editor check. If you also make a Windows player from this 
 | Deathblow | E | RB / R1 |
 | Lock-on | Middle mouse | R3 |
 
-## Combat and parry prototype
-
-Values from `Assets/_Game/Settings/CombatTuning.asset`:
-
-- Parry input: **Q**, mouse back button, or **LB / L1**
-- Perfect parry: 0 to 0.10 s after the press
-- Normal parry: after 0.10 s, through 0.20 s
-- Guard: hold Parry after 0.20 s
-- Parry arc: 140° in front of the player
-- Spam: another press within 0.30 s shrinks the window by 30%, down to 0.08 s. The full window returns after 0.60 s without a press
-- Dummy telegraph: 0.55 s, then a 0.12 s active swing. Swings alternate white (parryable) and red (unparryable). The dummy waits 2.4 s between swings
-- Deathblow: **E** or **RB**, range 2.2 m, duration 0.90 s, after posture breaks. The dummy stays broken for 3.0 s. A forced break on Lian can be deathblown from up to 6.0 m
-
-Expected feedback is text on the IMGUI HUD (`LastCombatEvent`: "Perfect parry", "Parry", "Guard", "Hit", "Hit by red attack") and tints: white or red during a telegraph, yellow when broken. There is no hit-stop, animation, or sound yet.
-
-- [ ] Stand within about 2.3 m of the dummy and do not parry. A white swing deals 12 HP and posture damage. Confirm the hit connects.
-- [ ] Press Parry just before a white swing lands, within 0.10 s. The HUD shows "Perfect parry". The dummy recoils and gains posture.
-- [ ] Press Parry so the hit lands between 0.10 s and 0.20 s after the press. The HUD shows "Parry".
-- [ ] Hold Parry past 0.20 s, then let a white swing land. The HUD shows "Guard".
-- [ ] Tap and release Parry, then let a white swing land later but still within 0.20 s of the press. The window should stay open after the release. Record whether the HUD shows a parry or a hit.
-- [ ] Let a red swing land while parrying or guarding. It should still hit.
-- [ ] Press Parry during light-attack startup and keep holding it. The attack should keep playing. The parry should start after the attack reaches recovery or idle. Record whether the attack freezes.
-- [ ] Dash, and let a hit land between 0.18 s and 0.22 s after the dash starts. That hit should be dodged. Record the result.
-- [ ] Break the dummy's posture, then press Deathblow while the prompt is visible. The dummy should shut down. Record whether the player can be hit during the 0.90 s deathblow.
-- [ ] Reduce the dummy to 0 HP with attacks before a deathblow. The dummy should stay alive in a break, not shut down. Only a deathblow should finish it.
-- [ ] Let the player reach 0 HP. Record whether anything respawns the player. At 0 HP the player currently cannot act, and only a fall below Y -20 respawns.
-
 ## Boss #1, Lian
 
-Lian uses the shared Duelist moveset. She is a capsule spawned on Play.
+Parry timing, from `Assets/_Game/Settings/CombatTuning.asset`: perfect parry is 0 to 0.10 s after pressing **Q** (or the mouse back button, or LB / L1); normal parry is after 0.10 s through 0.20 s; holding longer guards. The parry covers 140° in front of the player. Pressing again within 0.30 s shrinks the window by 30%, down to 0.08 s. The full window returns after 0.60 s without a press.
 
-- [ ] After Play starts, `Lian_Duelist` appears. The HUD on the right shows her name, phase, segment, HP, posture, and perfect-parry streak.
-- [ ] She waits about 1 second, then fights. The spec's first intro is 5.33 s. Record the actual intro length.
+The HUD is the information drawn over the game view. It shows results such as "Perfect parry", "Parry", "Guard", "Hit", and "Hit by red attack". Lian turns white for a parryable attack and red for an unparryable one, and yellow or orange when broken. A red attack cannot be parried or guarded.
+
+Restart Play Mode to begin this section from a fresh first encounter. Keep TestDummy disabled.
+
+- [ ] First intro: Lian waits about **5.33 s**. Her nameplate, "Lian — Sector 1", appears at about 2.67 s. Try attacking her during the intro; she should take no damage.
 - [ ] Phase 1 attacks: white Blade combo, red Dash charge, red Low spinning sweep. Phase 2 also has white Thrust flurry and red Leaping overhead cut. Record which attacks you see in each phase.
-- [ ] White attacks can be parried. Red attacks should hit through a parry or guard.
-- [ ] Jump over the low sweep. Record whether a jump avoids it.
-- [ ] Try to jump or dodge the dash charge. The spec says a player whose feet are above 1.0 m clears the charge. Record whether a small hop avoids it.
-- [ ] Three perfect parries in a row should stagger her for 1.5 s. A normal parry, guard, or hit should reset that count.
-- [ ] Fill her posture to 100 while HP is above 0. She should break for 2.5 s, and the deathblow prompt should appear within 2.2 m.
-- [ ] Reduce her HP to 0 without a deathblow. She should enter a forced break and stay there. She should not change phase and should not shut down.
-- [ ] Deathblow segment 1. She should refill to 300 HP and enter Phase 2. Deathblow segment 2. She should shut down. Record whether the segment is removed at the end of the 0.90 s, rather than at 0.40 s.
-- [ ] During the 0.90 s deathblow, record whether the player can be hit.
-- [ ] Note that the dummy is still in the arena and can attack, take lock-on, and take hits meant for Lian.
+- [ ] Stand in front of a white swing and do not parry. Confirm the hit connects and reduces HP.
+- [ ] Press Parry just before a white swing lands, within 0.10 s. The HUD shows "Perfect parry".
+- [ ] Press Parry so the hit lands between 0.10 s and 0.20 s after the press. The HUD shows "Parry".
+- [ ] Hold Parry past 0.20 s, then let a white swing land. The HUD shows "Guard".
+- [ ] Tap and quickly release Parry before a white swing lands, with the hit still within 0.20 s of the press. The HUD should show a parry.
+- [ ] Let a red swing land while parrying or guarding. It should still hit.
+- [ ] Start a light attack, then press and hold Parry immediately. The attack should keep playing, and the parry should start afterward. Record whether the attack freezes.
+- [ ] Dash through an attack so it lands between 0.05 s and 0.22 s after the dash starts. The hit should be avoided, including near the end of that interval.
+- [ ] Repeat several short taps of light attack, Parry, and Deathblow. Each tap should register, including when the game runs above 60 FPS. Known risk: combat advances on a fixed 60 Hz clock, and a press on a rendered frame that runs no combat step may be discarded.
+- [ ] Jump over the low spinning sweep. Record whether a full jump avoids it.
+
+### Dash-charge checks
+
+To encourage a dash charge, stand about 4 to 10 m away from Lian. The charge is red and lasts 0.8 s before she moves. There is no floor marker for the lane in this prototype.
+
+- [ ] **Small hop:** when the charge starts, release **Space** immediately so your feet rise only a little, well below 1.0 m, and stay in the lane. The charge should still hit you.
+- [ ] **Full jump:** before the charge becomes active, jump and hold **Space**. If your feet are at or above 1.0 m when the charge reaches you, you should take no damage.
+- [ ] **Sidestep:** move sideways out of the lane by more than 0.9 m from its center line (the lane is 1.8 m wide). You should take no damage. Record what happens if you stand just inside the lane.
+- [ ] **Timing of contact:** stand about 8 to 10 m away and stay grounded in the lane. Note whether HP drops when Lian reaches you or immediately when her charge starts, before she reaches you. Known risk: the current code checks up to 10 m ahead of Lian on the first active step.
+- [ ] Record whether Lian stops at the invisible walls or passes through them during a charge. Close to the edge she can charge farther than the platform extends, because her movement sets her position directly.
+
+### Parries, deathblows, and phase transition
+
+- [ ] Three perfect parries in a row should stagger Lian for 1.5 s. A normal parry, guard, or hit should reset that count.
+- [ ] Fill her posture to 100 while HP is above 0. She should break for 2.5 s, and the HUD should show "DEATHBLOW  [E / RB]" within 2.2 m. If you wait too long, she recovers and her posture returns to 0.
+- [ ] On another attempt, reduce her HP to 0 with normal attacks. She should enter a forced break (orange) and stay there. She should not change phase and should not shut down.
+- [ ] Press **E** or **RB** for the deathblow. The HUD should show "Deathblow impact" at about 0.40 s, with a brief hit-stop (the game freezes for a moment) and camera shake. The deathblow lasts 0.90 s, and the player should not take damage during it.
+- [ ] After the first deathblow, the transition starts immediately when the 0.90 s deathblow ends. Lian refills to 300 HP, and Phase 2 starts 2.67 s after that deathblow began. The player should remain invulnerable through the transition. Lian has no attacks during the transition, so the default scene gives her no way to hit you then. For an incoming hit, use the additional check below.
+- [ ] Phase 2 then starts. Her posture is 0, the perfect-parry streak is 0, and for the first 1.0 s attacks can still reduce her HP but do not add posture.
+- [ ] Break her second segment and deathblow again. Lian shuts down and turns dark. The HUD boss panel disappears.
+- [ ] **Transition invulnerability with an incoming hit:** restart Play Mode and enable **TestDummy** during Play Mode, as described in the optional test-object section. Set its Transform Position to `(-1.5, 1, 0)`. Bring Lian to 0 HP to force a break; the dummy is still attacking, so this may take more than one attempt. Wait until the dummy starts a white or red telegraph, then start the deathblow on Lian. If the dummy's swing lands during the following transition while you are within its 2.3 m range, your HP should not drop. Record whether you managed to line up such a hit; if not, mark the check as not tested. Check afterward that a normal hit in Phase 2 does reduce HP.
+
+## Death and retry
+
+Restart Play Mode for a fresh attempt, with all five test objects disabled.
+
+- [ ] During Phase 1, parry or hit Lian a few times so she gains posture or loses some HP, then lock on to her with **Middle mouse**.
+- [ ] Let Lian hit you without parrying until your HP reaches 0. There is no death menu. The player should automatically respawn at the checkpoint `(0, 0.9, −6)`.
+- [ ] The player returns with full HP, 0 posture, and 0 Focus. Lian returns to `(0, 0.9, 2)`. Her HUD shows Phase 1, segment 1, 300/300 HP, 0 posture, and perfect streak 0/3. No old attack telegraph remains.
+- [ ] **Retry intro, without skipping:** do not press any key. The intro lasts about **2.67 s**, and the nameplate appears immediately. After retrying, press an attack key only after 2.67 s if you want to time the full intro.
+- [ ] After the retry intro, let a normal attack hit you. The player should take damage, which shows that respawn and intro invulnerability ended.
+- [ ] Check lock-on after respawn and record whether the camera is still locked on Lian. The arena spec says retry resets the camera; the current respawn code does not clear lock-on.
+- [ ] Kill-and-retry again during a boss telegraph or active attack. The old attack should be cancelled, and the respawned player should not be hit by it.
+- [ ] Advance Lian to Phase 2 with a deathblow, then die again. Lian should return to Phase 1, segment 1, at full HP.
+- [ ] Retry once more and press a keyboard key shortly after 0.5 s into the retry intro. The intro should end early. A key pressed during the first 0.5 s should not skip it.
+- [ ] After a retry, start a light attack and press Parry once, then make a single parry after waiting at least 0.60 s. No old buffered attack or parry should fire by itself.
+- [ ] Exit Play Mode and enter it again. The arena starts from the same default state, with the 5.33 s first intro.
+- [ ] The Console shows no errors during Play Mode, including on exit.
+
+## Optional: re-enable test objects for movement and dummy tests
+
+The default scene is a boss-only test. The repository does not describe a separate movement-test mode, but the original test objects remain in the scene, disabled. Enable them manually **during Play Mode**. Enabling **TestDummy** before pressing Play does not work: GreyboxArenaBootstrap disables it whenever Play starts. The wall and platforms enabled before Play would stay enabled, but changing them outside Play Mode risks saving a change to the scene.
+
+How to toggle an object:
+
+1. Press **Play**.
+2. Click the **Pause** button if you want to stop the game while changing objects. Click the **Scene** tab or click outside the Game view if you need to use the mouse cursor.
+3. In the Hierarchy, select the GameObject.
+4. In the Inspector, at the very top, tick the checkbox immediately to the left of the GameObject's name to enable it. Untick it to disable it.
+5. Unpause and click the Game view.
+
+- [ ] For a wall-run test, enable **WallRunWall**. It is on the +X side, at `(8, 3, 0)`, on layer 8 with tag `WallRunnable`. Optionally untick **Lian_Duelist**'s top checkbox in the same Play session so she does not interfere. Run toward +X, jump beside the wall, and move roughly parallel to it while holding a movement key. The HUD should show "Wall-run". Press **Space** during the wall-run to wall-jump.
+- [ ] For a platform test, enable **Platform_A**, **Platform_B**, and **Platform_C**. Walk into them and confirm they block the player.
+  - **Platform_A** is at `(−6, 1.25, 6)`.
+  - **Platform_B** is at `(−6, 2.75, 11)`. Its center is outside the 12 m radius of the new arena, so it may sit behind or across the invisible perimeter. Record what you see.
+  - **Platform_C** is at `(0, 1.5, −8)`, just behind the player checkpoint.
+- [ ] Jump beside a platform, Lian, or one of the invisible walls. No wall-run should start.
+- [ ] For dummy combat tests, disable **WallRunWall** and the platforms, and disable **Lian_Duelist**. Enable **TestDummy**. The dummy is at `(0, 1, 2)`, the same horizontal position where Lian starts, so the two overlap if both are enabled. After enabling it, move the dummy in Play Mode if needed by editing its Transform Position.
+- [ ] Press middle mouse. Lock-on should target the enabled dummy. Disable **TestDummy** again, release any existing lock-on, and press middle mouse: it should not select the disabled dummy. Re-enable **TestDummy** to continue.
+- [ ] Stand within about 2.3 m of the dummy. The dummy telegraphs for 0.55 s, then swings for 0.12 s. Swings alternate white (parryable) and red (unparryable), with 2.4 s between swings. A white swing deals 12 HP and posture damage.
+- [ ] Break the dummy's posture, then press Deathblow while the prompt is visible. The dummy should shut down.
+- [ ] Stop and restart Play Mode to restore the default setup. If you want another dummy test, enable **TestDummy** again. Reduce the dummy to 0 HP with normal attacks before a deathblow. It should break and stay alive until a deathblow.
+- [ ] When finished, press **Play** to stop. Play Mode changes are discarded automatically. If you accidentally changed any of these objects outside Play Mode, restore **TestDummy**, **WallRunWall**, **Platform_A**, **Platform_B**, and **Platform_C** to disabled, and do not save the scene.
 
 ## If the editor misbehaves on CachyOS
 

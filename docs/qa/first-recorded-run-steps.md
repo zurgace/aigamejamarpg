@@ -69,3 +69,8 @@ Editor Play Mode from Title.unity on CachyOS. Headings refer to docs/qa/smoke-te
 ## Re-review 32 recorded-run note
 
 Do not use 686cd99 or claude-mode f3eea4b for the recorded run. After Sector 3, the next scene loads only at x >= 36, past the arena floor edge at x = 24.
+
+
+## Re-review 33 recorded-run note
+
+Main ab4bf66 and claude-mode 3e4b81c are READY on static review (Jan 1, 2027). After the Sector 3 gear-tear, walk the exit bridges past x 36 and confirm the route into Sector 4, and the route to the finale when Miyako is picked. Time a full picked-Miyako run. The static estimate is not proof of 30 minutes.

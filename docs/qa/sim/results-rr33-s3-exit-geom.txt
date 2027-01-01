@@ -1,0 +1,16 @@
+Sector 3 exit geometry, main ab4bf66
+Bridge COL Blender bounds: x -2..2 (width), y -8..0 (span), z -0.5..0 deck, rails to z 1.
+FBX UpAxis Y, FrontAxis Z. Comment in Sector3ArenaBootstrap: span runs along Unity +Z; yaw 90 turns it onto +X.
+Placements: (24,0,0) yaw 90 and (32,0,0) yaw 90, so spans x 24..32 and 32..40.
+Invisible deck S3_ExitBridgeDeck center (32,-0.25,0) size (16,0.5,4): x 24..40, y -0.5..0, z -2..2, top y 0.
+Printer pad center (32,-0.25,3) size (6,0.5,6): x 29..35, y -0.5..0, z 0..6, top y 0.
+Arena floor half COL reaches x 24, top y 0. Seam at x 24 is flush.
+Rails: outer +/-2, inner +/-1.75, height 1.0 m, full span. Step offset 0.35 cannot climb a 1.0 m rail.
+Walkable width between rail inner faces: 3.5 m. Character radius 0.35.
+Printer mesh/station box at (32,0,4), footprint 4x4: x 30..34, z 2..6. Does not overlap the bridge center lane z -1.4..1.4.
+Standing spot (32,0.9,2) is on the north rail / printer south face. Interaction radius 2 m, horizontal only.
+From the bridge centerline at (32,0,0), distance to standing spot is 2.0 m, so the printer is interactable without crossing the rail.
+North rail blocks walking onto the pad; a jump (apex 2.20 m) clears the 1.0 m rail onto the pad.
+South rail outer face is z -2, matching the deck edge.
+Fall plane y -8 is below deck bottom y -0.5.
+Trigger: x >= 36, and only when the boss is not alive and the gear-tear is not playing.

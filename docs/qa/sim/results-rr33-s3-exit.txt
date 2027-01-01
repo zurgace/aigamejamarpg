@@ -1,0 +1,8 @@
+Sector 3 arena exit traversal, ab4bf66
+deck x 24..40 z -2..2 top 0; printer pad x 29..35 z 0..6 top 0; trigger x>=36; fall y<-8
+REACH | walk east on centerline pos=(36.02,0.90,0.00) max_x=36.02 min_y=0.90 dead=False grounded=True
+REACH | walk east, jump near edge pos=(36.02,0.90,0.00) max_x=36.02 min_y=0.90 dead=False grounded=True
+REACH | walk east offset z=1.4 pos=(36.02,0.90,1.40) max_x=36.02 min_y=0.90 dead=False grounded=True
+REACH | walk east offset z=-1.4 pos=(36.02,0.90,-1.40) max_x=36.02 min_y=0.90 dead=False grounded=True
+printer approach pos=(32.83,0.90,1.65) horizontal_to_standing_spot=0.90 radius=2.00 dead=False grounded=True
+walk off south side from deck center: pos=(32.00,-8.07,-7.38) dead=True

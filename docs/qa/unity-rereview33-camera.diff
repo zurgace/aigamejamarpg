@@ -1,0 +1,1067 @@
+diff --git a/Assets/_Game/Resources/CameraRigSettings.asset b/Assets/_Game/Resources/CameraRigSettings.asset
+new file mode 100644
+index 0000000..512b703
+--- /dev/null
++++ b/Assets/_Game/Resources/CameraRigSettings.asset
+@@ -0,0 +1,78 @@
++%YAML 1.1
++%TAG !u! tag:unity3d.com,2011:
++--- !u!114 &11400000
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 0}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: a1c4e8b2097d4f6a8b3c5d7e9f102938, type: 3}
++  m_Name: CameraRigSettings
++  m_EditorClassIdentifier: 
++  legacyDistance: 4.5
++  legacyPivotHeight: 1.4
++  legacyPitch: 12
++  legacyMinPitch: -25
++  legacyMaxPitch: 55
++  legacyShoulder: {x: 0.4, y: 0.2, z: 0}
++  legacyVerticalArm: 0.4
++  legacyDamping: {x: 0.1, y: 0.15, z: 0.2}
++  legacyFov: 60
++  distance: 3.3
++  pivotHeight: 1.35
++  fov: 60
++  shoulder: 0.45
++  pitch: 8
++  verticalArm: 0.2
++  minPitch: -15
++  maxPitch: 55
++  dampLateral: 0.08
++  dampForward: 0.12
++  dampVertical: 0.18
++  snapDistance: 6
++  idleDelay: 3
++  idleDistance: 2.8
++  idlePivotHeight: 1.3
++  idleFov: 55
++  idleShoulder: 0.5
++  idleBlendIn: 1.5
++  idleBlendOut: 0.3
++  idleSpeed: 0.2
++  sprintDistance: 4.1
++  sprintPivotHeight: 1.4
++  sprintFov: 67
++  sprintShoulder: 0.4
++  sprintSpeed: 8.5
++  sprintBlendIn: 0.4
++  sprintBlendOut: 0.5
++  wallRunDistance: 4
++  wallRunFov: 68
++  wallRunShoulder: 0.6
++  wallJumpDistance: 4.3
++  wallJumpFov: 70
++  doubleJumpDistance: 3.9
++  doubleJumpFov: 65
++  diveDistance: 5
++  divePivotHeight: 1.2
++  diveFov: 72
++  diveShoulder: 0.25
++  divePitch: 25
++  dashDistanceAdd: 0.4
++  dashFovAdd: 4
++  dashFovMax: 74
++  corridorDelay: 1.5
++  corridorRamp: 0.75
++  corridorYawCap: 30
++  corridorDeadzone: 5
++  corridorPitchRate: 10
++  corridorMinSpeed: 2
++  lookMouseDeadzone: 0.01
++  lookStickDeadzone: 0.15
++  collisionRadius: 0.25
++  collisionSkin: 0.1
++  collisionReturnDelay: 0.1
++  collisionReturnTime: 0.35
++  minDistance: 1
+diff --git a/Assets/_Game/Resources/CameraRigSettings.asset.meta b/Assets/_Game/Resources/CameraRigSettings.asset.meta
+new file mode 100644
+index 0000000..69e2c30
+--- /dev/null
++++ b/Assets/_Game/Resources/CameraRigSettings.asset.meta
+@@ -0,0 +1,8 @@
++fileFormatVersion: 2
++guid: b2d5f9c3108e4a7b9c4d6e8f0a213049
++NativeFormatImporter:
++  externalObjects: {}
++  mainObjectFileID: 11400000
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Scripts/Bosses/IrisBossController.cs b/Assets/_Game/Scripts/Bosses/IrisBossController.cs
+index ac44a7a..b850d92 100644
+--- a/Assets/_Game/Scripts/Bosses/IrisBossController.cs
++++ b/Assets/_Game/Scripts/Bosses/IrisBossController.cs
+@@ -164,7 +164,7 @@ void Update()
+             switch (_state)
+             {
+                 case State.Intro:
+-                    if (_timer >= 2.67f)
++                    if (_timer >= 6f)
+                         EnterIdle();
+                     break;
+                 case State.Idle:
+diff --git a/Assets/_Game/Scripts/Data/CameraRigSettings.cs b/Assets/_Game/Scripts/Data/CameraRigSettings.cs
+new file mode 100644
+index 0000000..ca2b7dd
+--- /dev/null
++++ b/Assets/_Game/Scripts/Data/CameraRigSettings.cs
+@@ -0,0 +1,97 @@
++using UnityEngine;
++
++namespace Game.Data
++{
++    /// <summary>
++    /// Exploration camera values. Defaults match the proposed camera spec.
++    /// </summary>
++    [CreateAssetMenu(menuName = "Game/Camera Rig Settings", fileName = "CameraRigSettings")]
++    public class CameraRigSettings : ScriptableObject
++    {
++        [Header("Legacy fallback")]
++        public float legacyDistance = 4.5f;
++        public float legacyPivotHeight = 1.4f;
++        public float legacyPitch = 12f;
++        public float legacyMinPitch = -25f;
++        public float legacyMaxPitch = 55f;
++        public Vector3 legacyShoulder = new Vector3(0.4f, 0.2f, 0f);
++        public float legacyVerticalArm = 0.4f;
++        public Vector3 legacyDamping = new Vector3(0.1f, 0.15f, 0.2f);
++        public float legacyFov = 60f;
++
++        [Header("Exploration base")]
++        public float distance = 3.3f;
++        public float pivotHeight = 1.35f;
++        public float fov = 60f;
++        public float shoulder = 0.45f;
++        public float pitch = 8f;
++        public float verticalArm = 0.2f;
++        public float minPitch = -15f;
++        public float maxPitch = 55f;
++
++        [Header("Damping")]
++        public float dampLateral = 0.08f;
++        public float dampForward = 0.12f;
++        public float dampVertical = 0.18f;
++        public float snapDistance = 6f;
++
++        [Header("Idle")]
++        public float idleDelay = 3f;
++        public float idleDistance = 2.8f;
++        public float idlePivotHeight = 1.3f;
++        public float idleFov = 55f;
++        public float idleShoulder = 0.5f;
++        public float idleBlendIn = 1.5f;
++        public float idleBlendOut = 0.3f;
++        public float idleSpeed = 0.2f;
++
++        [Header("Sprint")]
++        public float sprintDistance = 4.1f;
++        public float sprintPivotHeight = 1.4f;
++        public float sprintFov = 67f;
++        public float sprintShoulder = 0.4f;
++        public float sprintSpeed = 8.5f;
++        public float sprintBlendIn = 0.4f;
++        public float sprintBlendOut = 0.5f;
++
++        [Header("Parkour")]
++        public float wallRunDistance = 4f;
++        public float wallRunFov = 68f;
++        public float wallRunShoulder = 0.6f;
++        public float wallJumpDistance = 4.3f;
++        public float wallJumpFov = 70f;
++        public float doubleJumpDistance = 3.9f;
++        public float doubleJumpFov = 65f;
++        public float diveDistance = 5f;
++        public float divePivotHeight = 1.2f;
++        public float diveFov = 72f;
++        public float diveShoulder = 0.25f;
++        public float divePitch = 25f;
++        public float dashDistanceAdd = 0.4f;
++        public float dashFovAdd = 4f;
++        public float dashFovMax = 74f;
++
++        [Header("Corridor")]
++        public float corridorDelay = 1.5f;
++        public float corridorRamp = 0.75f;
++        public float corridorYawCap = 30f;
++        public float corridorDeadzone = 5f;
++        public float corridorPitchRate = 10f;
++        public float corridorMinSpeed = 2f;
++        public float lookMouseDeadzone = 0.01f;
++        public float lookStickDeadzone = 0.15f;
++
++        [Header("Collision")]
++        public float collisionRadius = 0.25f;
++        public float collisionSkin = 0.1f;
++        public float collisionReturnDelay = 0.1f;
++        public float collisionReturnTime = 0.35f;
++        public float minDistance = 1f;
++
++        public static CameraRigSettings Load()
++        {
++            var loaded = Resources.Load<CameraRigSettings>("CameraRigSettings");
++            return loaded != null ? loaded : CreateInstance<CameraRigSettings>();
++        }
++    }
++}
+diff --git a/Assets/_Game/Scripts/Data/CameraRigSettings.cs.meta b/Assets/_Game/Scripts/Data/CameraRigSettings.cs.meta
+new file mode 100644
+index 0000000..59a95aa
+--- /dev/null
++++ b/Assets/_Game/Scripts/Data/CameraRigSettings.cs.meta
+@@ -0,0 +1,11 @@
++fileFormatVersion: 2
++guid: a1c4e8b2097d4f6a8b3c5d7e9f102938
++MonoImporter:
++  externalObjects: {}
++  serializedVersion: 2
++  defaultReferences: []
++  executionOrder: 0
++  icon: {instanceID: 0}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Scripts/Flow/PauseMenu.cs b/Assets/_Game/Scripts/Flow/PauseMenu.cs
+index d4d6a2b..122be95 100644
+--- a/Assets/_Game/Scripts/Flow/PauseMenu.cs
++++ b/Assets/_Game/Scripts/Flow/PauseMenu.cs
+@@ -139,11 +139,13 @@ void OnGUI()
+             DrawPauseButton(x, y + 178f, 3, "Quit game");
+             DrawPauseButton(x, y + 218f, 4, "Settings");
+             DrawPauseButton(x, y + 258f, 5, Game.Combat.GameFeel.ShakeEnabled ? "Shake: On" : "Shake: Off");
++            DrawPauseButton(x, y + 298f, 6, Game.Player.ThirdPersonCameraRig.LegacyCamera ? "Camera: Legacy" : "Camera: New");
++            DrawPauseButton(x, y + 338f, 7, Game.Player.ThirdPersonCameraRig.CorridorAutoCamera ? "Corridor camera: On" : "Corridor camera: Off");
+ #if UNITY_EDITOR || DEVELOPMENT_BUILD
+-            DrawPauseButton(x, y + 298f, 6, "Spawn Noa (debug)");
+-            DrawPauseButton(x, y + 338f, 7, CaptureSettings.HideEndingSubtitles ? "Hide ending subtitles: On" : "Hide ending subtitles: Off");
++            DrawPauseButton(x, y + 378f, 8, "Spawn Noa (debug)");
++            DrawPauseButton(x, y + 418f, 9, CaptureSettings.HideEndingSubtitles ? "Hide ending subtitles: On" : "Hide ending subtitles: Off");
+ #else
+-            DrawPauseButton(x, y + 298f, 6, CaptureSettings.HideEndingSubtitles ? "Hide ending subtitles: On" : "Hide ending subtitles: Off");
++            DrawPauseButton(x, y + 378f, 8, CaptureSettings.HideEndingSubtitles ? "Hide ending subtitles: On" : "Hide ending subtitles: Off");
+ #endif
+         }
+ 
+@@ -152,9 +154,9 @@ static int PauseButtonCount
+             get
+             {
+ #if UNITY_EDITOR || DEVELOPMENT_BUILD
+-                return 8;
++                return 10;
+ #else
+-                return 7;
++                return 9;
+ #endif
+             }
+         }
+@@ -184,8 +186,14 @@ void Activate(int index)
+                 case 5:
+                     Game.Combat.GameFeel.ShakeEnabled = !Game.Combat.GameFeel.ShakeEnabled;
+                     break;
+-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                 case 6:
++                    Game.Player.ThirdPersonCameraRig.LegacyCamera = !Game.Player.ThirdPersonCameraRig.LegacyCamera;
++                    break;
++                case 7:
++                    Game.Player.ThirdPersonCameraRig.CorridorAutoCamera = !Game.Player.ThirdPersonCameraRig.CorridorAutoCamera;
++                    break;
++#if UNITY_EDITOR || DEVELOPMENT_BUILD
++                case 8:
+                     var run = RunState.Instance;
+                     if (run != null && run.ChosenId != "G4")
+                     {
+@@ -194,11 +202,11 @@ void Activate(int index)
+                         GameFlow.Load(GameFlow.Sector2Scene);
+                     }
+                     break;
+-                case 7:
++                case 9:
+                     CaptureSettings.ToggleEndingSubtitles();
+                     break;
+ #else
+-                case 6:
++                case 8:
+                     CaptureSettings.ToggleEndingSubtitles();
+                     break;
+ #endif
+diff --git a/Assets/_Game/Scripts/Player/CameraCorridor.cs b/Assets/_Game/Scripts/Player/CameraCorridor.cs
+new file mode 100644
+index 0000000..3c3499b
+--- /dev/null
++++ b/Assets/_Game/Scripts/Player/CameraCorridor.cs
+@@ -0,0 +1,73 @@
++using System.Collections.Generic;
++using UnityEngine;
++
++namespace Game.Player
++{
++    /// <summary>
++    /// Marks a straight corridor so the exploration camera can auto-frame along it.
++    /// </summary>
++    public class CameraCorridor : MonoBehaviour
++    {
++        public Vector3 direction = Vector3.forward;
++
++        static readonly List<CameraCorridor> Active = new List<CameraCorridor>();
++
++        void OnEnable()
++        {
++            if (!Active.Contains(this))
++                Active.Add(this);
++        }
++
++        void OnDisable()
++        {
++            Active.Remove(this);
++        }
++
++        public bool Contains(Vector3 world)
++        {
++            var box = GetComponent<BoxCollider>();
++            if (box == null)
++                return false;
++            Vector3 local = transform.InverseTransformPoint(world) - box.center;
++            Vector3 half = box.size * 0.5f;
++            return Mathf.Abs(local.x) <= half.x && Mathf.Abs(local.y) <= half.y && Mathf.Abs(local.z) <= half.z;
++        }
++
++        public static bool TryDirection(Vector3 world, out Vector3 dir)
++        {
++            dir = Vector3.forward;
++            for (int i = 0; i < Active.Count; i++)
++            {
++                var corridor = Active[i];
++                if (corridor == null || !corridor.Contains(world))
++                    continue;
++                dir = corridor.direction.sqrMagnitude > 0.01f ? corridor.direction.normalized : Vector3.forward;
++                return true;
++            }
++            return false;
++        }
++
++        public static void Place(string name, Vector3 center, Vector3 size, Vector3 direction)
++        {
++            if (GameObject.Find(name) != null)
++                return;
++            var go = new GameObject(name);
++            go.transform.position = center;
++            var box = go.AddComponent<BoxCollider>();
++            box.isTrigger = true;
++            box.size = size;
++            var corridor = go.AddComponent<CameraCorridor>();
++            corridor.direction = direction;
++        }
++
++        public static void EnsureForScene(string sceneName)
++        {
++            if (sceneName == "Sector1_Skybridge")
++                Place("CameraCorridor_S1", new Vector3(0f, -8f, 324f), new Vector3(20f, 40f, 680f), Vector3.forward);
++            else if (sceneName == "Sector2_Foundry")
++                Place("CameraCorridor_S2", new Vector3(0f, -2f, 115f), new Vector3(16f, 24f, 250f), Vector3.forward);
++            else if (sceneName == "Sector4_LanternWard")
++                Place("CameraCorridor_S4", new Vector3(0f, -48f, 90f), new Vector3(16f, 24f, 200f), Vector3.forward);
++        }
++    }
++}
+diff --git a/Assets/_Game/Scripts/Player/CameraCorridor.cs.meta b/Assets/_Game/Scripts/Player/CameraCorridor.cs.meta
+new file mode 100644
+index 0000000..95bf285
+--- /dev/null
++++ b/Assets/_Game/Scripts/Player/CameraCorridor.cs.meta
+@@ -0,0 +1,11 @@
++fileFormatVersion: 2
++guid: c3e6a0d4219f4b8c0d5e7f9a1b324150
++MonoImporter:
++  externalObjects: {}
++  serializedVersion: 2
++  defaultReferences: []
++  executionOrder: 0
++  icon: {instanceID: 0}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Scripts/Player/ThirdPersonCameraRig.cs b/Assets/_Game/Scripts/Player/ThirdPersonCameraRig.cs
+index 95d30f7..028e7a6 100644
+--- a/Assets/_Game/Scripts/Player/ThirdPersonCameraRig.cs
++++ b/Assets/_Game/Scripts/Player/ThirdPersonCameraRig.cs
+@@ -1,7 +1,9 @@
++using Game.Data;
+ using Game.Input;
+ using Unity.Cinemachine;
+ using UnityEngine;
+ using UnityEngine.InputSystem;
++using UnityEngine.SceneManagement;
+ 
+ namespace Game.Player
+ {
+@@ -21,25 +23,69 @@ public class ThirdPersonCameraRig : MonoBehaviour
+         [SerializeField] float lockOnRange = 25f;
+ 
+         public Transform Pivot => _pivot;
+-        public bool LockOnActive => _lockTarget != null;
++        public bool LockOnActive => _lockAim != null;
++
++        public static bool LegacyCamera
++        {
++            get => PlayerPrefs.GetInt("settings.cameraLegacy", 0) == 1;
++            set
++            {
++                PlayerPrefs.SetInt("settings.cameraLegacy", value ? 1 : 0);
++                PlayerPrefs.Save();
++            }
++        }
++
++        public static bool CorridorAutoCamera
++        {
++            get => PlayerPrefs.GetInt("settings.cameraCorridor", 1) == 1;
++            set
++            {
++                PlayerPrefs.SetInt("settings.cameraCorridor", value ? 1 : 0);
++                PlayerPrefs.Save();
++            }
++        }
+ 
+         Transform _pivot;
+         CinemachineCamera _cmCamera;
++        CinemachineThirdPersonFollow _follow;
++        CameraRigSettings _settings;
++        ThirdPersonPlayerController _motor;
+         float _yaw;
+         float _pitch = 12f;
+-        Transform _lockTarget;
++        Transform _lockAim;
++        Transform _lockRoot;
+         float _shakeTime;
+         float _shakeAmplitude;
++        Vector3 _dampPos;
++        Vector3 _dampVel;
++        bool _dampReady;
++        float _stillTime;
++        float _idleBlend;
++        float _frameDistance = 3.3f;
++        float _frameFov = 60f;
++        float _frameShoulder = 0.45f;
++        float _framePivot = 1.35f;
++        float _collisionDistance = 3.3f;
++        float _clearTimer;
++        float _lookIdle;
++        float _corridorRamp;
++        float _wallJumpHold;
++        float _doubleJumpHold;
++        bool _diving;
+ 
+         public void ResetForRetry()
+         {
+-            _lockTarget = null;
++            _lockAim = null;
++            _lockRoot = null;
+             _shakeTime = 0f;
++            _dampReady = false;
++            _stillTime = 0f;
++            _idleBlend = 0f;
+             if (followTarget != null && _pivot != null)
+             {
+                 _yaw = followTarget.eulerAngles.y;
+-                _pitch = 12f;
+-                _pivot.position = followTarget.position + Vector3.up * 1.4f;
++                _pitch = LegacyCamera ? 12f : Settings().pitch;
++                _pivot.position = followTarget.position + Vector3.up * PivotHeight();
+                 _pivot.rotation = Quaternion.Euler(_pitch, _yaw, 0f);
+             }
+         }
+@@ -58,19 +104,34 @@ public void Configure(Transform target, GameInputReader reader)
+         {
+             followTarget = target;
+             input = reader;
++            _motor = target != null ? target.GetComponent<ThirdPersonPlayerController>() : null;
+             if (_pivot != null && followTarget != null)
+-                _pivot.position = followTarget.position + Vector3.up * 1.4f;
++                _pivot.position = followTarget.position + Vector3.up * PivotHeight();
++        }
++
++        CameraRigSettings Settings()
++        {
++            if (_settings == null)
++                _settings = CameraRigSettings.Load();
++            return _settings;
++        }
++
++        float PivotHeight()
++        {
++            return LegacyCamera ? Settings().legacyPivotHeight : Settings().pivotHeight;
+         }
+ 
+         void Awake()
+         {
++            _settings = CameraRigSettings.Load();
+             if (followTarget == null)
+                 followTarget = transform;
+ 
+             var pivotGo = new GameObject("CameraPivot");
+             _pivot = pivotGo.transform;
+-            _pivot.position = followTarget.position + Vector3.up * 1.4f;
++            _pivot.position = followTarget.position + Vector3.up * PivotHeight();
+             _yaw = followTarget.eulerAngles.y;
++            _pitch = LegacyCamera ? _settings.legacyPitch : _settings.pitch;
+ 
+             Camera cam = Camera.main;
+             if (cam == null)
+@@ -88,41 +149,107 @@ void Awake()
+             _cmCamera = vcamGo.AddComponent<CinemachineCamera>();
+             _cmCamera.Follow = _pivot;
+             _cmCamera.LookAt = _pivot;
+-            var thirdPerson = vcamGo.AddComponent<CinemachineThirdPersonFollow>();
+-            thirdPerson.CameraDistance = distance;
+-            thirdPerson.ShoulderOffset = new Vector3(0.4f, 0.2f, 0f);
+-            thirdPerson.VerticalArmLength = 0.4f;
+-            thirdPerson.CameraSide = 1f;
+-            thirdPerson.Damping = new Vector3(0.1f, 0.15f, 0.2f);
++            _follow = vcamGo.AddComponent<CinemachineThirdPersonFollow>();
++            ApplyLegacyOrBase();
++            CameraCorridor.EnsureForScene(SceneManager.GetActiveScene().name);
++
++            Game.Combat.CombatEvents.OnCliffDiveStarted += HandleDiveStarted;
++            Game.Combat.CombatEvents.OnSelfCatchLanded += HandleDiveEnded;
+ 
+             Cursor.lockState = CursorLockMode.Locked;
+             Cursor.visible = false;
+         }
+ 
++        void OnDestroy()
++        {
++            Game.Combat.CombatEvents.OnCliffDiveStarted -= HandleDiveStarted;
++            Game.Combat.CombatEvents.OnSelfCatchLanded -= HandleDiveEnded;
++        }
++
++        void HandleDiveStarted()
++        {
++            _diving = true;
++        }
++
++        void HandleDiveEnded()
++        {
++            _diving = false;
++        }
++
++        void ApplyLegacyOrBase()
++        {
++            var s = Settings();
++            if (_follow == null)
++                return;
++            if (LegacyCamera)
++            {
++                _follow.CameraDistance = s.legacyDistance;
++                _follow.ShoulderOffset = s.legacyShoulder;
++                _follow.VerticalArmLength = s.legacyVerticalArm;
++                _follow.Damping = s.legacyDamping;
++                if (_cmCamera != null)
++                    _cmCamera.Lens.FieldOfView = s.legacyFov;
++            }
++            else
++            {
++                _follow.CameraDistance = s.distance;
++                _follow.ShoulderOffset = new Vector3(s.shoulder, 0f, 0f);
++                _follow.VerticalArmLength = s.verticalArm;
++                _follow.CameraSide = 1f;
++                _follow.Damping = Vector3.zero;
++                if (_cmCamera != null)
++                    _cmCamera.Lens.FieldOfView = s.fov;
++            }
++        }
++
+         void LateUpdate()
+         {
+             if (followTarget == null || _pivot == null)
+                 return;
++            if (_motor == null)
++                _motor = followTarget.GetComponent<ThirdPersonPlayerController>();
+ 
+             if (input != null && input.LockOnPressed)
+                 ToggleLockOn();
+ 
++            var s = Settings();
++            bool legacy = LegacyCamera;
+             Vector2 look = input != null ? input.Look : Vector2.zero;
+-            bool mouseLook = Mouse.current != null && Mouse.current.delta.ReadValue().sqrMagnitude > 0.01f;
++            bool mouseLook = Mouse.current != null && Mouse.current.delta.ReadValue().sqrMagnitude > s.lookMouseDeadzone * s.lookMouseDeadzone;
++            float lookMag = look.sqrMagnitude;
++            bool lookInput = mouseLook || lookMag > s.lookStickDeadzone * s.lookStickDeadzone;
+             float scale = mouseLook ? mouseSensitivity : gamepadSensitivity * Time.deltaTime;
+             _yaw += look.x * scale;
+             _pitch -= look.y * scale;
+-            _pitch = Mathf.Clamp(_pitch, minPitch, maxPitch);
++            float pitchMin = legacy ? s.legacyMinPitch : s.minPitch;
++            float pitchMax = legacy ? s.legacyMaxPitch : s.maxPitch;
++            _pitch = Mathf.Clamp(_pitch, pitchMin, pitchMax);
+ 
+-            if (_lockTarget != null)
++            if (lookInput)
+             {
+-                Vector3 toTarget = _lockTarget.position - followTarget.position;
++                _lookIdle = 0f;
++                _corridorRamp = 0f;
++            }
++            else
++                _lookIdle += Time.deltaTime;
++
++            if (_lockAim != null)
++            {
++                Transform root = _lockRoot != null ? _lockRoot : _lockAim;
++                Vector3 toTarget = _lockAim.position - followTarget.position;
+                 toTarget.y = 0f;
+                 if (toTarget.sqrMagnitude > 0.01f)
+                     _yaw = Quaternion.LookRotation(toTarget).eulerAngles.y;
+-                if (toTarget.magnitude > CurrentLockOnReleaseDistance())
+-                    _lockTarget = null;
++                Vector3 flat = root.position - followTarget.position;
++                flat.y = 0f;
++                if (flat.magnitude > CurrentLockOnReleaseDistance())
++                {
++                    _lockAim = null;
++                    _lockRoot = null;
++                }
+             }
++            else if (!legacy)
++                TickCorridor(s);
+ 
+             Vector3 shake = Vector3.zero;
+             if (_shakeTime > 0f)
+@@ -131,24 +258,237 @@ void LateUpdate()
+                 shake = Random.insideUnitSphere * _shakeAmplitude;
+             }
+ 
+-            _pivot.position = followTarget.position + Vector3.up * 1.4f + shake;
++            if (legacy)
++            {
++                ApplyLegacyOrBase();
++                _pivot.position = followTarget.position + Vector3.up * s.legacyPivotHeight + shake;
++                _pivot.rotation = Quaternion.Euler(_pitch, _yaw, 0f);
++                return;
++            }
++
++            TickFraming(s);
++            Vector3 desired = followTarget.position + Vector3.up * _framePivot;
++            if (!_dampReady || (desired - _dampPos).sqrMagnitude > s.snapDistance * s.snapDistance)
++            {
++                _dampPos = desired;
++                _dampVel = Vector3.zero;
++                _dampReady = true;
++            }
++            else
++            {
++                Quaternion basis = Quaternion.Euler(0f, _yaw, 0f);
++                Vector3 local = Quaternion.Inverse(basis) * (_dampPos - desired);
++                Vector3 localVel = Quaternion.Inverse(basis) * _dampVel;
++                local.x = Mathf.SmoothDamp(local.x, 0f, ref localVel.x, s.dampLateral);
++                local.y = Mathf.SmoothDamp(local.y, 0f, ref localVel.y, s.dampVertical);
++                local.z = Mathf.SmoothDamp(local.z, 0f, ref localVel.z, s.dampForward);
++                _dampPos = desired + basis * local;
++                _dampVel = basis * localVel;
++            }
++
++            _pivot.position = _dampPos + shake;
+             _pivot.rotation = Quaternion.Euler(_pitch, _yaw, 0f);
++            ApplyCollision(s);
++            if (_follow != null)
++            {
++                _follow.CameraDistance = _collisionDistance;
++                _follow.ShoulderOffset = new Vector3(_frameShoulder, 0f, 0f);
++                _follow.VerticalArmLength = s.verticalArm;
++                _follow.Damping = Vector3.zero;
++                _follow.CameraSide = 1f;
++            }
++            if (_cmCamera != null)
++                _cmCamera.Lens.FieldOfView = _frameFov;
++        }
++
++        void TickFraming(CameraRigSettings s)
++        {
++            float dt = Time.deltaTime;
++            if (_wallJumpHold > 0f)
++                _wallJumpHold -= dt;
++            if (_doubleJumpHold > 0f)
++                _doubleJumpHold -= dt;
++            if (_motor != null && _motor.IsGrounded)
++            {
++                _wallJumpHold = 0f;
++                _doubleJumpHold = 0f;
++            }
++
++            float speed = _motor != null ? _motor.PlanarVelocity.magnitude : 0f;
++            bool still = _motor != null && _motor.IsGrounded && speed < s.idleSpeed && _lockAim == null && !_diving;
++            if (still)
++                _stillTime += dt;
++            else
++                _stillTime = 0f;
++
++            float targetIdle = _stillTime >= s.idleDelay ? 1f : 0f;
++            float idleRate = targetIdle > _idleBlend ? dt / Mathf.Max(0.01f, s.idleBlendIn) : dt / Mathf.Max(0.01f, s.idleBlendOut);
++            _idleBlend = Mathf.MoveTowards(_idleBlend, targetIdle, idleRate);
++
++            float dist = s.distance;
++            float fov = s.fov;
++            float shoulder = s.shoulder;
++            float pivot = s.pivotHeight;
++            float blend = 0.35f;
++
++            if (_diving || (_motor != null && _motor.InDropShaft))
++            {
++                dist = s.diveDistance;
++                fov = s.diveFov;
++                shoulder = s.diveShoulder;
++                pivot = s.divePivotHeight;
++                _pitch = Mathf.MoveTowards(_pitch, s.divePitch, 40f * dt);
++                blend = 0.35f;
++            }
++            else if (_motor != null && _motor.IsWallRunning)
++            {
++                dist = s.wallRunDistance;
++                fov = s.wallRunFov;
++                shoulder = s.wallRunShoulder;
++                pivot = 1.4f;
++                blend = 0.15f;
++            }
++            else if (_wallJumpHold > 0f)
++            {
++                dist = s.wallJumpDistance;
++                fov = s.wallJumpFov;
++                pivot = 1.45f;
++                blend = 0.15f;
++            }
++            else if (_doubleJumpHold > 0f || (_motor != null && !_motor.IsGrounded && !_motor.IsDashing && speed < s.sprintSpeed))
++            {
++                if (_doubleJumpHold > 0f)
++                {
++                    dist = s.doubleJumpDistance;
++                    fov = s.doubleJumpFov;
++                    pivot = 1.4f;
++                    blend = 0.12f;
++                }
++            }
++
++            if (_motor != null && _motor.IsSprinting && speed > s.sprintSpeed && _motor.IsGrounded)
++            {
++                dist = Mathf.Max(dist, s.sprintDistance);
++                fov = Mathf.Max(fov, s.sprintFov);
++                shoulder = s.sprintShoulder;
++                pivot = s.sprintPivotHeight;
++                blend = s.sprintBlendIn;
++            }
++
++            if (_motor != null && _motor.IsDashing)
++            {
++                dist += s.dashDistanceAdd;
++                fov = Mathf.Min(s.dashFovMax, fov + s.dashFovAdd);
++            }
++
++            dist = Mathf.Lerp(dist, s.idleDistance, _idleBlend);
++            fov = Mathf.Lerp(fov, s.idleFov, _idleBlend);
++            shoulder = Mathf.Lerp(shoulder, s.idleShoulder, _idleBlend);
++            pivot = Mathf.Lerp(pivot, s.idlePivotHeight, _idleBlend);
++
++            float step = dt / Mathf.Max(0.01f, blend);
++            _frameDistance = Mathf.Lerp(_frameDistance, dist, Mathf.Clamp01(step * 4f));
++            _frameFov = Mathf.Lerp(_frameFov, fov, Mathf.Clamp01(step * 4f));
++            _frameShoulder = Mathf.Lerp(_frameShoulder, shoulder, Mathf.Clamp01(step * 4f));
++            _framePivot = Mathf.Lerp(_framePivot, pivot, Mathf.Clamp01(step * 4f));
++            _collisionDistance = Mathf.Min(_collisionDistance, _frameDistance);
++            if (_collisionDistance < 0.2f)
++                _collisionDistance = _frameDistance;
++        }
++
++        void TickCorridor(CameraRigSettings s)
++        {
++            if (!CorridorAutoCamera || _motor == null || _lockAim != null || _diving)
++                return;
++            if (_lookIdle < s.corridorDelay)
++                return;
++            Vector3 planar = _motor.PlanarVelocity;
++            if (planar.magnitude < s.corridorMinSpeed)
++                return;
++            if (!CameraCorridor.TryDirection(followTarget.position, out Vector3 corridor))
++                return;
++            Vector3 move = planar.normalized;
++            if (Vector3.Dot(move, corridor) < 0f)
++                corridor = -corridor;
++            Vector3 camForward = Quaternion.Euler(0f, _yaw, 0f) * Vector3.forward;
++            if (Vector3.Angle(move, camForward) > 110f)
++                return;
++
++            _corridorRamp = Mathf.MoveTowards(_corridorRamp, 1f, Time.deltaTime / Mathf.Max(0.01f, s.corridorRamp));
++            float wantYaw = Quaternion.LookRotation(corridor).eulerAngles.y;
++            float delta = Mathf.DeltaAngle(_yaw, wantYaw);
++            if (Mathf.Abs(delta) >= s.corridorDeadzone)
++            {
++                float close = Mathf.Abs(delta) * (1f - Mathf.Pow(0.8f, Time.deltaTime / 0.2f));
++                float step = Mathf.Min(close, s.corridorYawCap * Time.deltaTime) * _corridorRamp;
++                _yaw += Mathf.Sign(delta) * Mathf.Min(Mathf.Abs(delta), step);
++            }
++            if (Mathf.Abs(_pitch - s.pitch) > 15f)
++                _pitch = Mathf.MoveTowards(_pitch, s.pitch, s.corridorPitchRate * Time.deltaTime);
++        }
++
++        void ApplyCollision(CameraRigSettings s)
++        {
++            Vector3 origin = _pivot.position;
++            Quaternion rot = _pivot.rotation;
++            Vector3 shoulder = rot * new Vector3(_frameShoulder, s.verticalArm, 0f);
++            Vector3 camPos = origin + shoulder + rot * new Vector3(0f, 0f, -_frameDistance);
++            Vector3 toCam = camPos - origin;
++            float dist = toCam.magnitude;
++            float allowed = _frameDistance;
++            if (dist > 0.01f && Physics.SphereCast(origin, s.collisionRadius, toCam / dist, out RaycastHit hit, dist, ~0, QueryTriggerInteraction.Ignore))
++            {
++                if (!IgnoreCollision(hit.transform))
++                {
++                    float pulled = Mathf.Max(s.minDistance * 0.5f, hit.distance - s.collisionSkin);
++                    allowed = Mathf.Min(allowed, pulled);
++                }
++            }
++
++            if (allowed < _collisionDistance - 0.001f)
++            {
++                _collisionDistance = allowed;
++                _clearTimer = 0f;
++            }
++            else
++            {
++                _clearTimer += Time.deltaTime;
++                if (_clearTimer >= s.collisionReturnDelay)
++                    _collisionDistance = Mathf.MoveTowards(_collisionDistance, _frameDistance, (_frameDistance / Mathf.Max(0.01f, s.collisionReturnTime)) * Time.deltaTime);
++            }
++        }
++
++        bool IgnoreCollision(Transform hit)
++        {
++            if (hit == null)
++                return true;
++            if (followTarget != null && (hit == followTarget || hit.IsChildOf(followTarget)))
++                return true;
++            if (hit.GetComponentInParent<Game.Enemies.SquadRobot>() != null)
++                return true;
++            if (hit.GetComponentInParent<Game.Combat.ICombatTarget>() != null)
++                return true;
++            return false;
+         }
+ 
+         float CurrentLockOnReleaseDistance()
+         {
+-            if (_lockTarget != null)
++            Transform root = _lockRoot != null ? _lockRoot : _lockAim;
++            if (root != null)
+             {
+-                var boss = _lockTarget.GetComponent<Game.Bosses.DuelistBossController>();
++                var boss = root.GetComponent<Game.Bosses.DuelistBossController>();
+                 if (boss != null)
+                     return boss.LockOnReleaseDistance;
+-                var conductor = _lockTarget.GetComponent<Game.Bosses.ConductorBossController>();
++                var conductor = root.GetComponent<Game.Bosses.ConductorBossController>();
+                 if (conductor != null)
+                     return conductor.LockOnReleaseDistance;
+-                var heptarch = _lockTarget.GetComponent<Game.Bosses.HeptarchBossController>();
++                var heptarch = root.GetComponent<Game.Bosses.HeptarchBossController>();
+                 if (heptarch != null)
+                     return heptarch.LockOnReleaseDistance;
+-                var sector2 = _lockTarget.GetComponent<Game.Combat.ISector2Boss>();
++                var miyako = root.GetComponent<Game.Bosses.MiyakoBossController>();
++                if (miyako != null)
++                    return miyako.LockOnReleaseDistance;
++                var sector2 = root.GetComponent<Game.Combat.ISector2Boss>();
+                 if (sector2 != null)
+                     return sector2.LockOnReleaseDistance;
+             }
+@@ -157,9 +497,10 @@ float CurrentLockOnReleaseDistance()
+ 
+         void ToggleLockOn()
+         {
+-            if (_lockTarget != null)
++            if (_lockAim != null)
+             {
+-                _lockTarget = null;
++                _lockAim = null;
++                _lockRoot = null;
+                 return;
+             }
+ 
+@@ -170,80 +511,73 @@ void ToggleLockOn()
+             var engine = FindAnyObjectByType<Game.Bosses.HeptarchBossController>();
+             if (engine != null && engine.IsAlive)
+                 best = engine.LockOnReleaseDistance;
+-            Transform chosen = null;
++            var miyakoBoss = FindAnyObjectByType<Game.Bosses.MiyakoBossController>();
++            if (miyakoBoss != null && miyakoBoss.IsAlive)
++                best = Mathf.Max(best, miyakoBoss.LockOnReleaseDistance);
++            Transform chosenAim = null;
++            Transform chosenRoot = null;
+             foreach (var dummy in FindObjectsByType<Game.Enemies.TestDummyEnemy>())
+             {
+                 if (dummy == null || !dummy.isActiveAndEnabled || !dummy.IsAlive)
+                     continue;
+-                float dist = Vector3.Distance(followTarget.position, dummy.transform.position);
+-                if (dist < best)
+-                {
+-                    best = dist;
+-                    chosen = dummy.transform;
+-                }
++                Consider(dummy.transform, dummy.transform, followTarget, ref best, ref chosenAim, ref chosenRoot);
+             }
+             foreach (var kaede in FindObjectsByType<Game.Bosses.KaedeBossController>())
+             {
+                 if (kaede == null || !kaede.IsAlive)
+                     continue;
+-                float dist = Vector3.Distance(followTarget.position, kaede.transform.position);
+-                if (dist < best)
+-                {
+-                    best = dist;
+-                    chosen = kaede.transform;
+-                }
++                Consider(kaede.transform, kaede.transform, followTarget, ref best, ref chosenAim, ref chosenRoot);
+             }
+             foreach (var boss in FindObjectsByType<Game.Bosses.DuelistBossController>())
+             {
+                 if (boss == null || !boss.IsAlive)
+                     continue;
+-                float dist = Vector3.Distance(followTarget.position, boss.transform.position);
+-                if (dist < best)
+-                {
+-                    best = dist;
+-                    chosen = boss.transform;
+-                }
++                Consider(boss.transform, boss.transform, followTarget, ref best, ref chosenAim, ref chosenRoot);
+             }
+             foreach (var robot in FindObjectsByType<Game.Enemies.SquadRobot>())
+             {
+                 if (robot == null || !robot.isActiveAndEnabled || !robot.IsAlive)
+                     continue;
+-                float dist = Vector3.Distance(followTarget.position, robot.transform.position);
+-                if (dist < best)
+-                {
+-                    best = dist;
+-                    chosen = robot.transform;
+-                }
++                Consider(robot.transform, robot.transform, followTarget, ref best, ref chosenAim, ref chosenRoot);
+             }
+             foreach (var heptarch in FindObjectsByType<Game.Bosses.HeptarchBossController>())
+             {
+                 if (heptarch == null || !heptarch.IsAlive)
+                     continue;
+-                float dist = Vector3.Distance(followTarget.position, heptarch.transform.position);
+-                if (dist < best)
+-                {
+-                    best = dist;
+-                    chosen = heptarch.transform;
+-                }
++                Consider(heptarch.transform, heptarch.transform, followTarget, ref best, ref chosenAim, ref chosenRoot);
++            }
++            foreach (var miyako in FindObjectsByType<Game.Bosses.MiyakoBossController>())
++            {
++                if (miyako == null || !miyako.IsAlive)
++                    continue;
++                Consider(miyako.transform, miyako.transform, followTarget, ref best, ref chosenAim, ref chosenRoot);
+             }
+             var sector2Bosses = Game.Combat.CombatRegistry.Sector2Bosses;
+             for (int i = 0; i < sector2Bosses.Count; i++)
+-                ConsiderSector2(sector2Bosses[i], followTarget, ref best, ref chosen);
++                ConsiderSector2(sector2Bosses[i], followTarget, ref best, ref chosenAim, ref chosenRoot);
+             foreach (var conductor in FindObjectsByType<Game.Bosses.ConductorBossController>())
+             {
+                 if (conductor == null || !conductor.IsAlive)
+                     continue;
+-                float dist = Vector3.Distance(followTarget.position, conductor.transform.position);
+-                if (dist < best)
+-                {
+-                    best = dist;
+-                    chosen = conductor.transform;
+-                }
++                Consider(conductor.transform, conductor.transform, followTarget, ref best, ref chosenAim, ref chosenRoot);
+             }
+-            _lockTarget = chosen;
++            _lockAim = chosenAim;
++            _lockRoot = chosenRoot;
++        }
++
++        static void Consider(Transform root, Transform aim, Transform followTarget, ref float best, ref Transform chosenAim, ref Transform chosenRoot)
++        {
++            if (root == null || followTarget == null)
++                return;
++            float dist = Vector3.Distance(followTarget.position, root.position);
++            if (dist >= best)
++                return;
++            best = dist;
++            chosenRoot = root;
++            chosenAim = aim != null ? aim : root;
+         }
+ 
+-        static void ConsiderSector2(Game.Combat.ISector2Boss boss, Transform followTarget, ref float best, ref Transform chosen)
++        static void ConsiderSector2(Game.Combat.ISector2Boss boss, Transform followTarget, ref float best, ref Transform chosenAim, ref Transform chosenRoot)
+         {
+             if (boss == null || !boss.IsAlive || followTarget == null)
+                 return;
+@@ -251,8 +585,19 @@ static void ConsiderSector2(Game.Combat.ISector2Boss boss, Transform followTarge
+             if (dist >= best)
+                 return;
+             best = dist;
++            chosenRoot = boss.Transform;
+             var torso = boss.Transform.Find("Torso");
+-            chosen = torso != null ? torso : boss.Transform;
++            chosenAim = torso != null ? torso : boss.Transform;
++        }
++
++        public void NotifyWallJump()
++        {
++            _wallJumpHold = 0.45f;
++        }
++
++        public void NotifyDoubleJump()
++        {
++            _doubleJumpHold = 0.6f;
+         }
+     }
+ }
+diff --git a/Assets/_Game/Scripts/Player/ThirdPersonPlayerController.cs b/Assets/_Game/Scripts/Player/ThirdPersonPlayerController.cs
+index 2a48cbb..3bc9eaa 100644
+--- a/Assets/_Game/Scripts/Player/ThirdPersonPlayerController.cs
++++ b/Assets/_Game/Scripts/Player/ThirdPersonPlayerController.cs
+@@ -15,6 +15,8 @@ public class ThirdPersonPlayerController : MonoBehaviour
+         public bool IsGrounded { get; private set; }
+         public bool IsDashing { get; private set; }
+         public bool IsWallRunning { get; private set; }
++        public bool IsSprinting { get; private set; }
++        public bool IsDiving => _diving;
+         public bool AirAttackHover { get; set; }
+         public bool Plunging { get; private set; }
+         float _plungeHover;
+@@ -205,7 +207,8 @@ void ApplyMove(float dt)
+         {
+             Vector2 stick = _input.Move;
+             Vector3 wish = CameraRelative(stick);
+-            float targetSpeed = (_input.SprintHeld && stick.sqrMagnitude > 0.01f) ? tuning.sprintSpeed : tuning.runSpeed;
++            IsSprinting = _input.SprintHeld && stick.sqrMagnitude > 0.01f;
++            float targetSpeed = IsSprinting ? tuning.sprintSpeed : tuning.runSpeed;
+             Vector3 target = wish * targetSpeed;
+             Vector3 planar = new Vector3(_velocity.x, 0f, _velocity.z);
+             float rate = target.sqrMagnitude > planar.sqrMagnitude ? tuning.acceleration : tuning.deceleration;
+@@ -321,6 +324,7 @@ void TryStartJump()
+             {
+                 _velocity.y = tuning.doubleJumpLaunch > 0f ? tuning.doubleJumpLaunch : 9.875f;
+                 _doubleJumpUsed = true;
++                FindAnyObjectByType<ThirdPersonCameraRig>()?.NotifyDoubleJump();
+                 _jumpBufferTimer = 0f;
+                 _jumpCutApplied = false;
+             }
+@@ -529,6 +533,7 @@ void WallJump()
+             _wallReattachBlock = _wallCollider;
+             _wallReattachTimer = 0.25f;
+             EndWallRun();
++            FindAnyObjectByType<ThirdPersonCameraRig>()?.NotifyWallJump();
+         }
+ 
+         void EndWallRun()

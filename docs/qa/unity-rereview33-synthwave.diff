@@ -1,0 +1,1344 @@
+diff --git a/AI_DISCLOSURE.md b/AI_DISCLOSURE.md
+index 28e8dfc..84212c9 100644
+--- a/AI_DISCLOSURE.md
++++ b/AI_DISCLOSURE.md
+@@ -4051,3 +4051,17 @@ Revision 2027-01-01: removed robot_plasma_reflect_01 (all default plasma reflect
+ | SciPy | 1.18.1 | Procedural synthesis and verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
+ | python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
+ | FFmpeg / ffprobe | 7.1.6-0+deb13u1 | Verified formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |
++
++## AI_DISCLOSURE Entry — Shared Synthwave Skybox & Floor Grid (2027-01-01)
++
++- **Assets**: `T_Synthwave_Skybox_1024.png`, `T_Synthwave_Skybox_512.png`, `T_Synthwave_Grid_Cyan_Albedo.png`, `T_Synthwave_Grid_Cyan_Emission.png`, `T_Synthwave_Grid_Cyan_CombatDim_Emission.png`, `T_Synthwave_Grid_Cyan_Decal_Alpha.png`, `T_Synthwave_Grid_CombatMask.png`.
++- **Tools used**: Procedural Python/Pillow texture generation script (`make_shared_assets.py`) written with an AI assistant (Grok Bot).
++- **Generative image / 3D models used**: None. All skybox gradients, retro sun, mountain silhouettes, and floor grid maps are 100% procedurally generated in code.
++- **License / ownership**: Original procedural assets created for Asmongold AI Game Jam 2027 (no third-party or `placeholder-mmo` assets reused).
++
++## AI_DISCLOSURE Entry — Sector 1 Skybridge Synthwave Retrofit (2027-01-01)
++
++- **Assets**: Recoloured `s1_kit_atlas_{albedo,emission,metallic,metallic_smoothness,roughness}.png`, updated `M_S1_KitAtlas.mat`, `s1_lighting_synthwave.json`, and before/after previews.
++- **Tools used**: Python/Pillow procedural atlas script (`make_sector_atlases.py`) and Blender 5.3.1 headless Cycles preview script (`render_s1_previews.py`) written with an AI assistant (Grok Bot).
++- **Generative image / 3D models used**: None.
++- **License / ownership**: Original procedural retrofit of Sector 1 Skybridge v2 kit for Asmongold AI Game Jam 2027.
+diff --git a/Assets/_Game/Environment/Sector1/Skybridge/M_S1_KitAtlas.mat b/Assets/_Game/Environment/Sector1/Skybridge/M_S1_KitAtlas.mat
+index 0036829..d5769eb 100644
+--- a/Assets/_Game/Environment/Sector1/Skybridge/M_S1_KitAtlas.mat
++++ b/Assets/_Game/Environment/Sector1/Skybridge/M_S1_KitAtlas.mat
+@@ -57,7 +57,7 @@ Material:
+     m_Colors:
+     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+     - _Color: {r: 1, g: 1, b: 1, a: 1}
+-    - _EmissionColor: {r: 1.8, g: 1.8, b: 1.8, a: 1}
++    - _EmissionColor: {r: 1.2, g: 1.2, b: 1.2, a: 1}
+     - _SpecColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
+   m_BuildTextureStacks: []
+   m_AllowLocking: 1
+diff --git a/Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_albedo.png b/Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_albedo.png
+index b112e8b..396e969 100644
+--- a/Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_albedo.png
++++ b/Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_albedo.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:3f3d968ab0ec0f70eda59a0753404306bf0f1b67c334fba87f881e060eb72267
+-size 19674
++oid sha256:33aea57638339516c75aa9bf119dc24b916fac73627e58bd3070addfbcf53be6
++size 15167
+diff --git a/Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_emission.png b/Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_emission.png
+index 7762686..918c648 100644
+--- a/Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_emission.png
++++ b/Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_emission.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:18d9ffdd094435a329dd7f46d68caab49aacd919a7d58f228bdd7a837cf07747
+-size 3131
++oid sha256:92eb2d2cd0b2491edc622fed5fb6d6c4561530867d6e9669261ce9280aa21d48
++size 4587
+diff --git a/Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_metallic.png b/Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_metallic.png
+index 6390251..5574e58 100644
+--- a/Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_metallic.png
++++ b/Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_metallic.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:e62663b198ffc6b4e31eea54a74635029e1558e7fd9ae6cc13d55143da22b833
+-size 2423
++oid sha256:f89c5693aa942450139a9c55a4acc33c260cf57c6aa35419f8829cb49eef0e8d
++size 1865
+diff --git a/Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_metallic_smoothness.png b/Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_metallic_smoothness.png
+index d19729b..75f31e0 100644
+--- a/Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_metallic_smoothness.png
++++ b/Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_metallic_smoothness.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:f6bd25db6a1596fbee1a1f93c446cbdd0120b07bd73f52600ad266a52bfc48e5
+-size 10252
++oid sha256:20b4e6031c7ab33f5c9e38d3bc76ec0d83ca5139c0838433998b4b330db4df6a
++size 7258
+diff --git a/Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_roughness.png b/Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_roughness.png
+index b0c75c3..43d644e 100644
+--- a/Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_roughness.png
++++ b/Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_roughness.png
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:1b7ac24a96847af51a85005d42cea56b63140d2cb1367456ce7d12bdf008725c
+-size 6032
++oid sha256:e6db7a885e69c66c0cfb0d03997cb8a734f24ce00c53e659fe5fc7292e202462
++size 3729
+diff --git a/Assets/_Game/Environment/Shared.meta b/Assets/_Game/Environment/Shared.meta
+new file mode 100644
+index 0000000..25352b1
+--- /dev/null
++++ b/Assets/_Game/Environment/Shared.meta
+@@ -0,0 +1,8 @@
++fileFormatVersion: 2
++guid: a8801d01ee5540d3a714537f90f75f7f
++folderAsset: yes
++DefaultImporter:
++  externalObjects: {}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Environment/Shared/Synthwave.meta b/Assets/_Game/Environment/Shared/Synthwave.meta
+new file mode 100644
+index 0000000..ffbaff2
+--- /dev/null
++++ b/Assets/_Game/Environment/Shared/Synthwave.meta
+@@ -0,0 +1,8 @@
++fileFormatVersion: 2
++guid: e126f4582f6346448911e63e913e51f6
++folderAsset: yes
++DefaultImporter:
++  externalObjects: {}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Environment/Shared/Synthwave/SHARED_SETUP_NOTES.md b/Assets/_Game/Environment/Shared/Synthwave/SHARED_SETUP_NOTES.md
+new file mode 100644
+index 0000000..ac59200
+--- /dev/null
++++ b/Assets/_Game/Environment/Shared/Synthwave/SHARED_SETUP_NOTES.md
+@@ -0,0 +1,34 @@
++# Unity URP 6000.7.1f1 Setup Notes — Shared Synthwave Skybox & Floor Grid
++
++No `.meta` files are hand-authored here; let Unity generate GUIDs on import, then wire the slots below.
++
++## 1. Panoramic Sunset Skybox
++1. Import `T_Synthwave_Skybox_1024.png` (High/Medium) and `T_Synthwave_Skybox_512.png` (Low).
++   - Texture Shape: **2D**, sRGB: **ON**, Wrap Mode: **Repeat (U) / Clamp (V)**, Compression: **Normal Quality** (High/Med) / **Low Quality** (512).
++   - On Low quality tier (or via QualitySettings texture mip limit / material swap), use `T_Synthwave_Skybox_512.png`.
++2. Create Material `M_Synthwave_Skybox.mat` using built-in shader **`Skybox/Panoramic`**:
++   - `Spherical (HDR)` slot: assign `T_Synthwave_Skybox_1024.png`
++   - `Mapping`: **Latitude Longitude Layout (Cylindrical)**
++   - `Image Type`: **360 Degrees**
++   - `Exposure`: `1.0` (keep <= 1.05 so sky never blooms into telegraph red)
++   - `Rotation`: rotate per-sector so the retro sun sits behind the forward sightline (+Z in S1 hallway, behind boss backdrop in S2/S3 arenas).
++3. Assign `M_Synthwave_Skybox` in **Window → Rendering → Lighting → Environment → Skybox Material**.
++
++## 2. Shader-Graph-Free Floor Grid (URP Lit + Unlit Overlay Fallback)
++Choose either option — both require **zero Shader Graph** and hit 60 FPS on RTX 2070 Low/Medium:
++
++### Option A (Cheapest — Plain URP Lit Material Swap on Traversal vs Combat Floors)
++1. **Traversal lanes** (`M_Synthwave_FloorGrid_Lit`): Shader `Universal Render Pipeline/Lit`, Surface Opaque:
++   - `Base Map`: `T_Synthwave_Grid_Cyan_Albedo.png` (Tiling `0.5, 0.5` per 1m UV or `1, 1` per 2m tile)
++   - `Emission`: ON, `Emission Map`: `T_Synthwave_Grid_Cyan_Emission.png`, HDR Color `(1.15, 1.15, 1.15)`
++   - `Smoothness`: `0.18` (matte floor prevents glossy reflections from washing out telegraphs)
++2. **Combat arenas & squad pockets** (`M_Synthwave_FloorGrid_CombatDim`): Duplicate above, swap `Emission Map` to `T_Synthwave_Grid_Cyan_CombatDim_Emission.png` with HDR Color `(0.85, 0.85, 0.85)`.
++
++### Option B (Zero Mesh Re-UV — URP Decal Projector or Unlit Transparent Overlay)
++1. **URP Decal Projector**: Material using `Shader Graphs/Decal` or built-in `Universal Render Pipeline/Decal`, Base Map = `T_Synthwave_Grid_Cyan_Decal_Alpha.png`. Set Opacity = `0.75` on traversal hallways, `0.25` over combat arenas and squad pockets.
++2. **Plain Unlit Overlay Quad** (if URP Decal Renderer Feature is disabled on Low): Material `Universal Render Pipeline/Unlit`, Surface **Transparent**, Base Map = `T_Synthwave_Grid_Cyan_Decal_Alpha.png`, Base Color alpha `0.65` (traversal) / `0.25` (combat). Place `0.008 m` above floor; keep telegraph decals at `0.02 m` (render queue `3000+`) so telegraphs always render strictly above the grid.
++3. Optional radial attenuation: multiply grid opacity by `T_Synthwave_Grid_CombatMask.png` (0.25 center → 1.0 rim) over circular arenas (S2 28 m, S3 48 m).
++
++## 3. Low-Quality Fallback (Bloom OFF)
++- Disable URP Volume **Bloom** on the Low quality profile.
++- Because `T_Synthwave_Grid_Cyan_Albedo.png` has bright cyan `#22D6EC` lines baked into albedo against `#0F1426` navy, and all kit emission strips use high-contrast cyan albedo, the Synthwave look stays crisp and readable at 0 bloom cost.
+diff --git a/Assets/_Game/Environment/Shared/Synthwave/SHARED_SETUP_NOTES.md.meta b/Assets/_Game/Environment/Shared/Synthwave/SHARED_SETUP_NOTES.md.meta
+new file mode 100644
+index 0000000..9b4479c
+--- /dev/null
++++ b/Assets/_Game/Environment/Shared/Synthwave/SHARED_SETUP_NOTES.md.meta
+@@ -0,0 +1,7 @@
++fileFormatVersion: 2
++guid: 69d9e5db0f5a41d6b4714af4e2384866
++TextScriptImporter:
++  externalObjects: {}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Environment/Shared/Synthwave/Textures.meta b/Assets/_Game/Environment/Shared/Synthwave/Textures.meta
+new file mode 100644
+index 0000000..a6effce
+--- /dev/null
++++ b/Assets/_Game/Environment/Shared/Synthwave/Textures.meta
+@@ -0,0 +1,8 @@
++fileFormatVersion: 2
++guid: 04af08c5f7af4709abef4c0ac760b6a6
++folderAsset: yes
++DefaultImporter:
++  externalObjects: {}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_CombatMask.png b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_CombatMask.png
+new file mode 100644
+index 0000000..8af3587
+--- /dev/null
++++ b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_CombatMask.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:24b7e0f2135e69d70c1ec1d5842100b17c37ad56d1e724b5f9820d798de32fca
++size 18062
+diff --git a/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_CombatMask.png.meta b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_CombatMask.png.meta
+new file mode 100644
+index 0000000..c87b524
+--- /dev/null
++++ b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_CombatMask.png.meta
+@@ -0,0 +1,99 @@
++fileFormatVersion: 2
++guid: f6465adb95fa463db4ba16f717f5c9d1
++TextureImporter:
++  internalIDToNameTable: []
++  externalObjects: {}
++  serializedVersion: 13
++  mipmaps:
++    mipMapMode: 0
++    enableMipMap: 1
++    sRGBTexture: 1
++    linearTexture: 0
++    fadeOut: 0
++    borderMipMap: 0
++    mipMapsPreserveCoverage: 0
++    alphaTestReferenceValue: 0.5
++    mipMapFadeDistanceStart: 1
++    mipMapFadeDistanceEnd: 3
++  bumpmap:
++    convertToNormalMap: 0
++    externalNormalMap: 0
++    heightScale: 0.25
++    normalMapFilter: 0
++    flipGreenChannel: 0
++  isReadable: 0
++  streamingMipmaps: 0
++  streamingMipmapsPriority: 0
++  vTOnly: 0
++  ignoreMipmapLimit: 0
++  grayScaleToAlpha: 0
++  generateCubemap: 6
++  cubemapConvolution: 0
++  seamlessCubemap: 0
++  textureFormat: 1
++  maxTextureSize: 2048
++  textureSettings:
++    serializedVersion: 2
++    filterMode: 1
++    aniso: 1
++    mipBias: 0
++    wrapU: 0
++    wrapV: 0
++    wrapW: 0
++  nPOTScale: 1
++  lightmap: 0
++  compressionQuality: 50
++  spriteMode: 0
++  spriteExtrude: 1
++  spriteMeshType: 1
++  alignment: 0
++  spritePivot: {x: 0.5, y: 0.5}
++  spritePixelsToUnits: 100
++  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
++  spriteGenerateFallbackPhysicsShape: 1
++  alphaUsage: 1
++  alphaIsTransparency: 1
++  spriteTessellationDetail: -1
++  textureType: 0
++  textureShape: 1
++  singleChannelComponent: 0
++  flipbookRows: 1
++  flipbookColumns: 1
++  maxTextureSizeSet: 0
++  compressionQualitySet: 0
++  textureFormatSet: 0
++  ignorePngGamma: 0
++  applyGammaDecoding: 0
++  swizzle: 50462976
++  cookieLightType: 0
++  platformSettings:
++  - serializedVersion: 3
++    buildTarget: DefaultTexturePlatform
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 1
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  spriteSheet:
++    serializedVersion: 2
++    sprites: []
++    outline: []
++    physicsShape: []
++    bones: []
++    spriteID: 
++    internalID: 0
++    vertices: []
++    indices: 
++    edges: []
++    weights: []
++  spritePackingTag: 
++  pSDRemoveMatte: 0
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Albedo.png b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Albedo.png
+new file mode 100644
+index 0000000..992ba7e
+--- /dev/null
++++ b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Albedo.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:76bb0887cadd25c5991ac84a576c41b6fe272b710d82576670128b931cafcf73
++size 2492
+diff --git a/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Albedo.png.meta b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Albedo.png.meta
+new file mode 100644
+index 0000000..69d356f
+--- /dev/null
++++ b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Albedo.png.meta
+@@ -0,0 +1,99 @@
++fileFormatVersion: 2
++guid: cc496bb098d145bfaaf50c14905e6034
++TextureImporter:
++  internalIDToNameTable: []
++  externalObjects: {}
++  serializedVersion: 13
++  mipmaps:
++    mipMapMode: 0
++    enableMipMap: 1
++    sRGBTexture: 1
++    linearTexture: 0
++    fadeOut: 0
++    borderMipMap: 0
++    mipMapsPreserveCoverage: 0
++    alphaTestReferenceValue: 0.5
++    mipMapFadeDistanceStart: 1
++    mipMapFadeDistanceEnd: 3
++  bumpmap:
++    convertToNormalMap: 0
++    externalNormalMap: 0
++    heightScale: 0.25
++    normalMapFilter: 0
++    flipGreenChannel: 0
++  isReadable: 0
++  streamingMipmaps: 0
++  streamingMipmapsPriority: 0
++  vTOnly: 0
++  ignoreMipmapLimit: 0
++  grayScaleToAlpha: 0
++  generateCubemap: 6
++  cubemapConvolution: 0
++  seamlessCubemap: 0
++  textureFormat: 1
++  maxTextureSize: 2048
++  textureSettings:
++    serializedVersion: 2
++    filterMode: 1
++    aniso: 1
++    mipBias: 0
++    wrapU: 0
++    wrapV: 0
++    wrapW: 0
++  nPOTScale: 1
++  lightmap: 0
++  compressionQuality: 50
++  spriteMode: 0
++  spriteExtrude: 1
++  spriteMeshType: 1
++  alignment: 0
++  spritePivot: {x: 0.5, y: 0.5}
++  spritePixelsToUnits: 100
++  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
++  spriteGenerateFallbackPhysicsShape: 1
++  alphaUsage: 0
++  alphaIsTransparency: 0
++  spriteTessellationDetail: -1
++  textureType: 0
++  textureShape: 1
++  singleChannelComponent: 0
++  flipbookRows: 1
++  flipbookColumns: 1
++  maxTextureSizeSet: 0
++  compressionQualitySet: 0
++  textureFormatSet: 0
++  ignorePngGamma: 0
++  applyGammaDecoding: 0
++  swizzle: 50462976
++  cookieLightType: 0
++  platformSettings:
++  - serializedVersion: 3
++    buildTarget: DefaultTexturePlatform
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 1
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  spriteSheet:
++    serializedVersion: 2
++    sprites: []
++    outline: []
++    physicsShape: []
++    bones: []
++    spriteID: 
++    internalID: 0
++    vertices: []
++    indices: 
++    edges: []
++    weights: []
++  spritePackingTag: 
++  pSDRemoveMatte: 0
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_CombatDim_Emission.png b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_CombatDim_Emission.png
+new file mode 100644
+index 0000000..bcb4edf
+--- /dev/null
++++ b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_CombatDim_Emission.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:da7dcf504710554e5dbcb69c704800e9ffcbf0c6225581b6c3ee6d835336652c
++size 1655
+diff --git a/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_CombatDim_Emission.png.meta b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_CombatDim_Emission.png.meta
+new file mode 100644
+index 0000000..8cad7b2
+--- /dev/null
++++ b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_CombatDim_Emission.png.meta
+@@ -0,0 +1,99 @@
++fileFormatVersion: 2
++guid: da49cdeef8fe4929bfeaa1cf0af9d2da
++TextureImporter:
++  internalIDToNameTable: []
++  externalObjects: {}
++  serializedVersion: 13
++  mipmaps:
++    mipMapMode: 0
++    enableMipMap: 1
++    sRGBTexture: 1
++    linearTexture: 0
++    fadeOut: 0
++    borderMipMap: 0
++    mipMapsPreserveCoverage: 0
++    alphaTestReferenceValue: 0.5
++    mipMapFadeDistanceStart: 1
++    mipMapFadeDistanceEnd: 3
++  bumpmap:
++    convertToNormalMap: 0
++    externalNormalMap: 0
++    heightScale: 0.25
++    normalMapFilter: 0
++    flipGreenChannel: 0
++  isReadable: 0
++  streamingMipmaps: 0
++  streamingMipmapsPriority: 0
++  vTOnly: 0
++  ignoreMipmapLimit: 0
++  grayScaleToAlpha: 0
++  generateCubemap: 6
++  cubemapConvolution: 0
++  seamlessCubemap: 0
++  textureFormat: 1
++  maxTextureSize: 2048
++  textureSettings:
++    serializedVersion: 2
++    filterMode: 1
++    aniso: 1
++    mipBias: 0
++    wrapU: 0
++    wrapV: 0
++    wrapW: 0
++  nPOTScale: 1
++  lightmap: 0
++  compressionQuality: 50
++  spriteMode: 0
++  spriteExtrude: 1
++  spriteMeshType: 1
++  alignment: 0
++  spritePivot: {x: 0.5, y: 0.5}
++  spritePixelsToUnits: 100
++  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
++  spriteGenerateFallbackPhysicsShape: 1
++  alphaUsage: 0
++  alphaIsTransparency: 0
++  spriteTessellationDetail: -1
++  textureType: 0
++  textureShape: 1
++  singleChannelComponent: 0
++  flipbookRows: 1
++  flipbookColumns: 1
++  maxTextureSizeSet: 0
++  compressionQualitySet: 0
++  textureFormatSet: 0
++  ignorePngGamma: 0
++  applyGammaDecoding: 0
++  swizzle: 50462976
++  cookieLightType: 0
++  platformSettings:
++  - serializedVersion: 3
++    buildTarget: DefaultTexturePlatform
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 1
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  spriteSheet:
++    serializedVersion: 2
++    sprites: []
++    outline: []
++    physicsShape: []
++    bones: []
++    spriteID: 
++    internalID: 0
++    vertices: []
++    indices: 
++    edges: []
++    weights: []
++  spritePackingTag: 
++  pSDRemoveMatte: 0
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Decal_Alpha.png b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Decal_Alpha.png
+new file mode 100644
+index 0000000..183041a
+--- /dev/null
++++ b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Decal_Alpha.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:1a6b2d30d36bb36f7d9a4ca148e404d8428ad2047ab7feae35cb6ad79647d76f
++size 2063
+diff --git a/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Decal_Alpha.png.meta b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Decal_Alpha.png.meta
+new file mode 100644
+index 0000000..da4bb2f
+--- /dev/null
++++ b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Decal_Alpha.png.meta
+@@ -0,0 +1,99 @@
++fileFormatVersion: 2
++guid: f228d66a993440dbb882954cab84566a
++TextureImporter:
++  internalIDToNameTable: []
++  externalObjects: {}
++  serializedVersion: 13
++  mipmaps:
++    mipMapMode: 0
++    enableMipMap: 1
++    sRGBTexture: 1
++    linearTexture: 0
++    fadeOut: 0
++    borderMipMap: 0
++    mipMapsPreserveCoverage: 0
++    alphaTestReferenceValue: 0.5
++    mipMapFadeDistanceStart: 1
++    mipMapFadeDistanceEnd: 3
++  bumpmap:
++    convertToNormalMap: 0
++    externalNormalMap: 0
++    heightScale: 0.25
++    normalMapFilter: 0
++    flipGreenChannel: 0
++  isReadable: 0
++  streamingMipmaps: 0
++  streamingMipmapsPriority: 0
++  vTOnly: 0
++  ignoreMipmapLimit: 0
++  grayScaleToAlpha: 0
++  generateCubemap: 6
++  cubemapConvolution: 0
++  seamlessCubemap: 0
++  textureFormat: 1
++  maxTextureSize: 2048
++  textureSettings:
++    serializedVersion: 2
++    filterMode: 1
++    aniso: 1
++    mipBias: 0
++    wrapU: 0
++    wrapV: 0
++    wrapW: 0
++  nPOTScale: 1
++  lightmap: 0
++  compressionQuality: 50
++  spriteMode: 0
++  spriteExtrude: 1
++  spriteMeshType: 1
++  alignment: 0
++  spritePivot: {x: 0.5, y: 0.5}
++  spritePixelsToUnits: 100
++  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
++  spriteGenerateFallbackPhysicsShape: 1
++  alphaUsage: 1
++  alphaIsTransparency: 1
++  spriteTessellationDetail: -1
++  textureType: 0
++  textureShape: 1
++  singleChannelComponent: 0
++  flipbookRows: 1
++  flipbookColumns: 1
++  maxTextureSizeSet: 0
++  compressionQualitySet: 0
++  textureFormatSet: 0
++  ignorePngGamma: 0
++  applyGammaDecoding: 0
++  swizzle: 50462976
++  cookieLightType: 0
++  platformSettings:
++  - serializedVersion: 3
++    buildTarget: DefaultTexturePlatform
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 1
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  spriteSheet:
++    serializedVersion: 2
++    sprites: []
++    outline: []
++    physicsShape: []
++    bones: []
++    spriteID: 
++    internalID: 0
++    vertices: []
++    indices: 
++    edges: []
++    weights: []
++  spritePackingTag: 
++  pSDRemoveMatte: 0
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Emission.png b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Emission.png
+new file mode 100644
+index 0000000..f3f13f1
+--- /dev/null
++++ b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Emission.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:96bb5d57fdd5689282216963bae35084e6ee99afbf351e0d1617a76b1ccf819a
++size 1655
+diff --git a/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Emission.png.meta b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Emission.png.meta
+new file mode 100644
+index 0000000..d224566
+--- /dev/null
++++ b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Emission.png.meta
+@@ -0,0 +1,99 @@
++fileFormatVersion: 2
++guid: bee13e42b3134cd39373e00c1f2a9284
++TextureImporter:
++  internalIDToNameTable: []
++  externalObjects: {}
++  serializedVersion: 13
++  mipmaps:
++    mipMapMode: 0
++    enableMipMap: 1
++    sRGBTexture: 1
++    linearTexture: 0
++    fadeOut: 0
++    borderMipMap: 0
++    mipMapsPreserveCoverage: 0
++    alphaTestReferenceValue: 0.5
++    mipMapFadeDistanceStart: 1
++    mipMapFadeDistanceEnd: 3
++  bumpmap:
++    convertToNormalMap: 0
++    externalNormalMap: 0
++    heightScale: 0.25
++    normalMapFilter: 0
++    flipGreenChannel: 0
++  isReadable: 0
++  streamingMipmaps: 0
++  streamingMipmapsPriority: 0
++  vTOnly: 0
++  ignoreMipmapLimit: 0
++  grayScaleToAlpha: 0
++  generateCubemap: 6
++  cubemapConvolution: 0
++  seamlessCubemap: 0
++  textureFormat: 1
++  maxTextureSize: 2048
++  textureSettings:
++    serializedVersion: 2
++    filterMode: 1
++    aniso: 1
++    mipBias: 0
++    wrapU: 0
++    wrapV: 0
++    wrapW: 0
++  nPOTScale: 1
++  lightmap: 0
++  compressionQuality: 50
++  spriteMode: 0
++  spriteExtrude: 1
++  spriteMeshType: 1
++  alignment: 0
++  spritePivot: {x: 0.5, y: 0.5}
++  spritePixelsToUnits: 100
++  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
++  spriteGenerateFallbackPhysicsShape: 1
++  alphaUsage: 0
++  alphaIsTransparency: 0
++  spriteTessellationDetail: -1
++  textureType: 0
++  textureShape: 1
++  singleChannelComponent: 0
++  flipbookRows: 1
++  flipbookColumns: 1
++  maxTextureSizeSet: 0
++  compressionQualitySet: 0
++  textureFormatSet: 0
++  ignorePngGamma: 0
++  applyGammaDecoding: 0
++  swizzle: 50462976
++  cookieLightType: 0
++  platformSettings:
++  - serializedVersion: 3
++    buildTarget: DefaultTexturePlatform
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 1
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  spriteSheet:
++    serializedVersion: 2
++    sprites: []
++    outline: []
++    physicsShape: []
++    bones: []
++    spriteID: 
++    internalID: 0
++    vertices: []
++    indices: 
++    edges: []
++    weights: []
++  spritePackingTag: 
++  pSDRemoveMatte: 0
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Skybox_1024.png b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Skybox_1024.png
+new file mode 100644
+index 0000000..9102b78
+--- /dev/null
++++ b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Skybox_1024.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:5de96cee9d66c02809d2a217defac4b633a6cc18a8e69d89a5202e1ba6afd8e4
++size 54903
+diff --git a/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Skybox_1024.png.meta b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Skybox_1024.png.meta
+new file mode 100644
+index 0000000..c2a64ec
+--- /dev/null
++++ b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Skybox_1024.png.meta
+@@ -0,0 +1,99 @@
++fileFormatVersion: 2
++guid: 1833cb5aad154c3eae6a8f4eb0cf0fe8
++TextureImporter:
++  internalIDToNameTable: []
++  externalObjects: {}
++  serializedVersion: 13
++  mipmaps:
++    mipMapMode: 0
++    enableMipMap: 1
++    sRGBTexture: 1
++    linearTexture: 0
++    fadeOut: 0
++    borderMipMap: 0
++    mipMapsPreserveCoverage: 0
++    alphaTestReferenceValue: 0.5
++    mipMapFadeDistanceStart: 1
++    mipMapFadeDistanceEnd: 3
++  bumpmap:
++    convertToNormalMap: 0
++    externalNormalMap: 0
++    heightScale: 0.25
++    normalMapFilter: 0
++    flipGreenChannel: 0
++  isReadable: 0
++  streamingMipmaps: 0
++  streamingMipmapsPriority: 0
++  vTOnly: 0
++  ignoreMipmapLimit: 0
++  grayScaleToAlpha: 0
++  generateCubemap: 6
++  cubemapConvolution: 0
++  seamlessCubemap: 0
++  textureFormat: 1
++  maxTextureSize: 2048
++  textureSettings:
++    serializedVersion: 2
++    filterMode: 1
++    aniso: 1
++    mipBias: 0
++    wrapU: 0
++    wrapV: 1
++    wrapW: 0
++  nPOTScale: 1
++  lightmap: 0
++  compressionQuality: 50
++  spriteMode: 0
++  spriteExtrude: 1
++  spriteMeshType: 1
++  alignment: 0
++  spritePivot: {x: 0.5, y: 0.5}
++  spritePixelsToUnits: 100
++  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
++  spriteGenerateFallbackPhysicsShape: 1
++  alphaUsage: 0
++  alphaIsTransparency: 0
++  spriteTessellationDetail: -1
++  textureType: 0
++  textureShape: 1
++  singleChannelComponent: 0
++  flipbookRows: 1
++  flipbookColumns: 1
++  maxTextureSizeSet: 0
++  compressionQualitySet: 0
++  textureFormatSet: 0
++  ignorePngGamma: 0
++  applyGammaDecoding: 0
++  swizzle: 50462976
++  cookieLightType: 0
++  platformSettings:
++  - serializedVersion: 3
++    buildTarget: DefaultTexturePlatform
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 1
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  spriteSheet:
++    serializedVersion: 2
++    sprites: []
++    outline: []
++    physicsShape: []
++    bones: []
++    spriteID: 
++    internalID: 0
++    vertices: []
++    indices: 
++    edges: []
++    weights: []
++  spritePackingTag: 
++  pSDRemoveMatte: 0
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Skybox_512.png b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Skybox_512.png
+new file mode 100644
+index 0000000..8329a25
+--- /dev/null
++++ b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Skybox_512.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:6e5749bf12fef1762a7c384e81f80aa5099f2a5ade7a83a9f760ce84f4871241
++size 54939
+diff --git a/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Skybox_512.png.meta b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Skybox_512.png.meta
+new file mode 100644
+index 0000000..1bed9da
+--- /dev/null
++++ b/Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Skybox_512.png.meta
+@@ -0,0 +1,99 @@
++fileFormatVersion: 2
++guid: 452b3a6aaf164a7dbbcf27ef219b5562
++TextureImporter:
++  internalIDToNameTable: []
++  externalObjects: {}
++  serializedVersion: 13
++  mipmaps:
++    mipMapMode: 0
++    enableMipMap: 1
++    sRGBTexture: 1
++    linearTexture: 0
++    fadeOut: 0
++    borderMipMap: 0
++    mipMapsPreserveCoverage: 0
++    alphaTestReferenceValue: 0.5
++    mipMapFadeDistanceStart: 1
++    mipMapFadeDistanceEnd: 3
++  bumpmap:
++    convertToNormalMap: 0
++    externalNormalMap: 0
++    heightScale: 0.25
++    normalMapFilter: 0
++    flipGreenChannel: 0
++  isReadable: 0
++  streamingMipmaps: 0
++  streamingMipmapsPriority: 0
++  vTOnly: 0
++  ignoreMipmapLimit: 0
++  grayScaleToAlpha: 0
++  generateCubemap: 6
++  cubemapConvolution: 0
++  seamlessCubemap: 0
++  textureFormat: 1
++  maxTextureSize: 2048
++  textureSettings:
++    serializedVersion: 2
++    filterMode: 1
++    aniso: 1
++    mipBias: 0
++    wrapU: 0
++    wrapV: 1
++    wrapW: 0
++  nPOTScale: 1
++  lightmap: 0
++  compressionQuality: 0
++  spriteMode: 0
++  spriteExtrude: 1
++  spriteMeshType: 1
++  alignment: 0
++  spritePivot: {x: 0.5, y: 0.5}
++  spritePixelsToUnits: 100
++  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
++  spriteGenerateFallbackPhysicsShape: 1
++  alphaUsage: 0
++  alphaIsTransparency: 0
++  spriteTessellationDetail: -1
++  textureType: 0
++  textureShape: 1
++  singleChannelComponent: 0
++  flipbookRows: 1
++  flipbookColumns: 1
++  maxTextureSizeSet: 0
++  compressionQualitySet: 0
++  textureFormatSet: 0
++  ignorePngGamma: 0
++  applyGammaDecoding: 0
++  swizzle: 50462976
++  cookieLightType: 0
++  platformSettings:
++  - serializedVersion: 3
++    buildTarget: DefaultTexturePlatform
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 1
++    compressionQuality: 0
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  spriteSheet:
++    serializedVersion: 2
++    sprites: []
++    outline: []
++    physicsShape: []
++    bones: []
++    spriteID: 
++    internalID: 0
++    vertices: []
++    indices: 
++    edges: []
++    weights: []
++  spritePackingTag: 
++  pSDRemoveMatte: 0
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s1/AI_DISCLOSURE_entry.md b/concept-art/world/2027-01-01/synthwave-retrofit/s1/AI_DISCLOSURE_entry.md
+new file mode 100644
+index 0000000..1689860
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s1/AI_DISCLOSURE_entry.md
+@@ -0,0 +1,6 @@
++## AI_DISCLOSURE Entry — Sector 1 Skybridge Synthwave Retrofit (2027-01-01)
++
++- **Assets**: Recoloured `s1_kit_atlas_{albedo,emission,metallic,metallic_smoothness,roughness}.png`, updated `M_S1_KitAtlas.mat`, `s1_lighting_synthwave.json`, and before/after previews.
++- **Tools used**: Python/Pillow procedural atlas script (`make_sector_atlases.py`) and Blender 5.3.1 headless Cycles preview script (`render_s1_previews.py`) written with an AI assistant (Grok Bot).
++- **Generative image / 3D models used**: None.
++- **License / ownership**: Original procedural retrofit of Sector 1 Skybridge v2 kit for Asmongold AI Game Jam 2027.
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s1/README.md b/concept-art/world/2027-01-01/synthwave-retrofit/s1/README.md
+new file mode 100644
+index 0000000..2bafef4
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s1/README.md
+@@ -0,0 +1,45 @@
++# Sector 1 Skybridge — Synthwave Retrofit (2027-01-01)
++
++Drop-in Synthwave texture & material retrofit for Sector 1 Skybridge v2.
++**Zero FBX re-exports needed**: mesh names, UVs, pivots, tri counts, and all Unity GUIDs are preserved identically.
++
++## Files Overwriting Existing Repo Paths (GUID-Preserving)
++
++| Staged file | Overwrites repo path | Change |
++|---|---|---|
++| `Assets/_Game/Environment/Sector1/Skybridge/M_S1_KitAtlas.mat` | Same | Same GUIDs; `_EmissionColor` tuned `1.8 → 1.2` for controlled low bloom & crisp Low fallback. |
++| `Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_albedo.png` | Same | Recoloured 1024×768 4×3 atlas to Synthwave dark indigo-chrome + electric cyan + locked `#8E5BD8`. |
++| `Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_emission.png` | Same | Cyan strip emission + modest wall-trim magenta + locked `#8E5BD8` interactables. Zero floor emission. |
++| `Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_metallic.png` | Same | Matte combat floors, chrome-gold trim metallic preserved. |
++| `Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_metallic_smoothness.png` | Same | Unity URP packed RGBA (R=Metallic, A=Smoothness). |
++| `Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_roughness.png` | Same | High roughness on combat hex floors to prevent glare. |
++
++## Palette Before → After (Hex)
++
++| Atlas Cell | Before (Future-Tech v2) | After (Synthwave) | Floor / Wall Rule |
++|---|---|---|---|
++| `(0,0)` Steel Lit | `#C8CBD0` | `#2C3454` | Dark indigo-chrome; zero magenta |
++| `(1,0)` Steel Shadow | `#7C8086` | `#1A1E34` | Deep shadow indigo; zero magenta |
++| `(2,0)` Hex Floor | `#232429` | `#101426` / `#161C32` (cyan seam `#18526C`) | Combat floor; matte, zero magenta |
++| `(3,0)` Underside | `#3A3532` | `#1A162A` | Undersides only |
++| `(0,1)` Gold Trim | `#C9A45C` | `#D09E48` + modest `#B8328E` hairline | Walls/trims only (off combat floors) |
++| `(1,1)` Cyan Strip | `#3CDFE7` / `#62F9FA` | `#14A8C4` / `#2AE8F8` | High albedo contrast for bloom-OFF |
++| `(2,1)` Interactable | `#8E5BD8` | `#8E5BD8` (**UNCHANGED**) | Locked to CP pad, printer, gate seal |
++| `(3,1)` Backdrop | `#5A332A` | `#1A1336` + `#8C2D78` rim + cyan slits | Distant skyline silhouettes only |
++| Row 2 Filigree Bands | Gold on grey | Gold `#D6A44E` + cyan `#20C6DC` + modest `#B8328E` on dark `#181A30` | Wall/cornice trims only |
++
++## Telegraph Readability Verification (White `#FFFFFF` + Red `#E0402F`)
++
++| View | Floor Median | White vs Floor WCAG | Red vs Floor WCAG | Red vs Floor ΔE | Floor Magenta % |
++|---|---|---|---|---|---|
++| Pocket BEFORE | `#484A52` | 8.70 | 2.08 | 80.5 | 0.01% |
++| **Pocket AFTER (High/Med Bloom)** | `#140F1A` | **18.72** | **5.47** | **96.7** | **0.13%** |
++| **Pocket AFTER (Low Bloom OFF)** | `#130E19` | **18.73** | **4.48** | **89.5** | **0.13%** |
++| Boss Gate BEFORE | `#64617B` | 5.88 | 1.40 | 80.6 | — (gate seal in ROI) |
++| **Boss Gate AFTER** | `#1F1B32` | **16.52** | **4.95** | **96.4** | — (gate seal in ROI) |
++
++## Previews & Lighting Preset
++- `concept-art/world/2027-01-01/synthwave-retrofit/s1/previews/01_s1_pocket_before_after.png`
++- `concept-art/world/2027-01-01/synthwave-retrofit/s1/previews/02_s1_gate_before_after.png`
++- `concept-art/world/2027-01-01/synthwave-retrofit/s1/previews/03_s1_low_nobloom_fallback.png`
++- `concept-art/world/2027-01-01/synthwave-retrofit/s1/s1_lighting_synthwave.json`
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s1/previews/01_s1_pocket_before_after.png b/concept-art/world/2027-01-01/synthwave-retrofit/s1/previews/01_s1_pocket_before_after.png
+new file mode 100644
+index 0000000..69573bd
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s1/previews/01_s1_pocket_before_after.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:d408f9081ad6602e2d002bdc7819471839439cf8c1b8affb7854cb9f834df32e
++size 973716
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s1/previews/02_s1_gate_before_after.png b/concept-art/world/2027-01-01/synthwave-retrofit/s1/previews/02_s1_gate_before_after.png
+new file mode 100644
+index 0000000..3dcbca5
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s1/previews/02_s1_gate_before_after.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:e98f3d0ab016ddc7b2b55558927099c4b237ba13e4641123401c27864062c8a1
++size 1011153
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s1/previews/03_s1_low_nobloom_fallback.png b/concept-art/world/2027-01-01/synthwave-retrofit/s1/previews/03_s1_low_nobloom_fallback.png
+new file mode 100644
+index 0000000..8a75a7d
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s1/previews/03_s1_low_nobloom_fallback.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:99743798a29dfddb247dfc0e008208b7506da373fda51560ebe7e3386ff431ac
++size 607940
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s1/s1_contrast_metrics.json b/concept-art/world/2027-01-01/synthwave-retrofit/s1/s1_contrast_metrics.json
+new file mode 100644
+index 0000000..86b7048
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s1/s1_contrast_metrics.json
+@@ -0,0 +1,122 @@
++{
++  "v1_pocket_before": {
++    "floor_median_rgb": [
++      72,
++      74,
++      82
++    ],
++    "floor_median_hex": "#484A52",
++    "red_mean_rgb": [
++      223.6,
++      64.6,
++      47.8
++    ],
++    "white_mean_rgb": [
++      253.4,
++      253.1,
++      253.1
++    ],
++    "red_px_count": 10106,
++    "white_px_count": 6088,
++    "white_vs_floor_wcag": 8.7,
++    "red_vs_floor_wcag": 2.08,
++    "red_vs_floor_delta_e": 80.5,
++    "floor_magenta_pct": 0.01
++  },
++  "v1_pocket_after": {
++    "floor_median_rgb": [
++      20,
++      15,
++      26
++    ],
++    "floor_median_hex": "#140F1A",
++    "red_mean_rgb": [
++      249.1,
++      74.4,
++      57.9
++    ],
++    "white_mean_rgb": [
++      254.6,
++      253.9,
++      254.0
++    ],
++    "red_px_count": 10082,
++    "white_px_count": 6209,
++    "white_vs_floor_wcag": 18.72,
++    "red_vs_floor_wcag": 5.47,
++    "red_vs_floor_delta_e": 96.7,
++    "floor_magenta_pct": 0.127
++  },
++  "v1_pocket_after_low_nobloom": {
++    "floor_median_rgb": [
++      19,
++      14,
++      25
++    ],
++    "floor_median_hex": "#130E19",
++    "red_mean_rgb": [
++      223.6,
++      64.6,
++      47.7
++    ],
++    "white_mean_rgb": [
++      253.6,
++      253.1,
++      253.1
++    ],
++    "red_px_count": 10103,
++    "white_px_count": 6031,
++    "white_vs_floor_wcag": 18.73,
++    "red_vs_floor_wcag": 4.48,
++    "red_vs_floor_delta_e": 89.5,
++    "floor_magenta_pct": 0.127
++  },
++  "v2_gate_before": {
++    "floor_median_rgb": [
++      100,
++      97,
++      123
++    ],
++    "floor_median_hex": "#64617B",
++    "red_mean_rgb": [
++      223.8,
++      64.8,
++      48.0
++    ],
++    "white_mean_rgb": [
++      254.4,
++      254.1,
++      250.5
++    ],
++    "red_px_count": 8196,
++    "white_px_count": 11982,
++    "white_vs_floor_wcag": 5.88,
++    "red_vs_floor_wcag": 1.4,
++    "red_vs_floor_delta_e": 80.6,
++    "floor_magenta_pct": 14.428
++  },
++  "v2_gate_after": {
++    "floor_median_rgb": [
++      31,
++      27,
++      50
++    ],
++    "floor_median_hex": "#1F1B32",
++    "red_mean_rgb": [
++      251.9,
++      76.4,
++      60.4
++    ],
++    "white_mean_rgb": [
++      254.7,
++      253.8,
++      253.9
++    ],
++    "red_px_count": 8116,
++    "white_px_count": 4699,
++    "white_vs_floor_wcag": 16.52,
++    "red_vs_floor_wcag": 4.95,
++    "red_vs_floor_delta_e": 96.4,
++    "floor_magenta_pct": 11.989
++  }
++}
+\ No newline at end of file
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/s1/s1_lighting_synthwave.json b/concept-art/world/2027-01-01/synthwave-retrofit/s1/s1_lighting_synthwave.json
+new file mode 100644
+index 0000000..1aeeefd
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/s1/s1_lighting_synthwave.json
+@@ -0,0 +1,75 @@
++{
++  "sector": "Sector 1 — Skybridge (Synthwave Retrofit)",
++  "pipeline": "Unity URP 6000.7.1f1 — Baked Lighting (60 FPS Low/Medium on RTX 2070)",
++  "skybox_material": "Assets/_Game/Environment/Shared/Synthwave/M_Synthwave_Skybox.mat",
++  "skybox_rotation_deg": 0,
++  "palette_rules": {
++    "forbidden_light_colours": [
++      "pure white #FFFFFF (white telegraph)",
++      "telegraph red #E0402F (red telegraph)",
++      "purple #8E5BD8 (interactables only)"
++    ],
++    "base_mood": "Cool deep-indigo ambient over dark navy combat decks; low magenta/amber rim strictly off floors; cyan-dominant floor grid dimmed 70% inside squad pockets."
++  },
++  "directional_key": {
++    "mode": "Baked",
++    "color_hex": "#9E8EF2",
++    "intensity": 1.25,
++    "rotation_euler_deg": [
++      28,
++      -155,
++      0
++    ],
++    "shadow_strength": 0.68,
++    "note": "Cool indigo-violet key light keeps combat floors dark while rim-catching upper bevels."
++  },
++  "sunset_rim_accent": {
++    "mode": "Baked (optional low-angle rim)",
++    "color_hex": "#D68A52",
++    "intensity": 0.45,
++    "rotation_euler_deg": [
++      12,
++      180,
++      0
++    ],
++    "note": "Shallow 12-deg horizon rim from behind the sunset; grazes vertical walls/towers without flooding horizontal floors."
++  },
++  "ambient_environment": {
++    "mode": "Trilight",
++    "sky_color_hex": "#2B1B4E",
++    "equator_color_hex": "#3A225C",
++    "ground_color_hex": "#0D1022",
++    "intensity_multiplier": 0.85
++  },
++  "fog": {
++    "enabled": true,
++    "mode": "Linear",
++    "color_hex": "#1B1438",
++    "start_m": 55,
++    "end_m": 210
++  },
++  "post_processing_bloom": {
++    "high": {
++      "enabled": true,
++      "threshold": 1.05,
++      "intensity": 0.28,
++      "scatter": 0.55
++    },
++    "medium": {
++      "enabled": true,
++      "threshold": 1.08,
++      "intensity": 0.18,
++      "scatter": 0.5
++    },
++    "low": {
++      "enabled": false,
++      "threshold": 1,
++      "intensity": 0,
++      "note": "Bloom OFF fallback: cyan albedo strips + dark indigo floor retain >18:1 white and >4.4:1 red telegraph contrast."
++    }
++  },
++  "floor_grid_wiring": {
++    "traversal_lanes": "M_Synthwave_FloorGrid_Lit or Decal Opacity 0.70",
++    "squad_pockets_and_combat": "M_Synthwave_FloorGrid_CombatDim or Decal Opacity 0.25-0.30"
++  }
++}
+\ No newline at end of file
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/shared/AI_DISCLOSURE_entry.md b/concept-art/world/2027-01-01/synthwave-retrofit/shared/AI_DISCLOSURE_entry.md
+new file mode 100644
+index 0000000..10d7928
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/shared/AI_DISCLOSURE_entry.md
+@@ -0,0 +1,6 @@
++## AI_DISCLOSURE Entry — Shared Synthwave Skybox & Floor Grid (2027-01-01)
++
++- **Assets**: `T_Synthwave_Skybox_1024.png`, `T_Synthwave_Skybox_512.png`, `T_Synthwave_Grid_Cyan_Albedo.png`, `T_Synthwave_Grid_Cyan_Emission.png`, `T_Synthwave_Grid_Cyan_CombatDim_Emission.png`, `T_Synthwave_Grid_Cyan_Decal_Alpha.png`, `T_Synthwave_Grid_CombatMask.png`.
++- **Tools used**: Procedural Python/Pillow texture generation script (`make_shared_assets.py`) written with an AI assistant (Grok Bot).
++- **Generative image / 3D models used**: None. All skybox gradients, retro sun, mountain silhouettes, and floor grid maps are 100% procedurally generated in code.
++- **License / ownership**: Original procedural assets created for Asmongold AI Game Jam 2027 (no third-party or `placeholder-mmo` assets reused).
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/shared/README.md b/concept-art/world/2027-01-01/synthwave-retrofit/shared/README.md
+new file mode 100644
+index 0000000..cdbff44
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/shared/README.md
+@@ -0,0 +1,25 @@
++# Shared Synthwave Assets — Skybox & Cyan Floor Grid (2027-01-01)
++
++Shared retro-80s Synthwave environment assets for Sectors 1, 2, and 3 (S4 Lantern Ward is owned by Elf and out of scope).
++Zero new meshes added (0 extra triangles, 0 new mesh GUIDs).
++
++## Repo-relative paths to commit
++
++| Staged file | Repo target path | Notes |
++|---|---|---|
++| `Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Skybox_1024.png` | Same | 2048×1024 panoramic skybox (High/Medium). Dark indigo zenith → magenta-plum → warm amber horizon, banded retro sun, distant mountains & cyan horizon grid. |
++| `Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Skybox_512.png` | Same | 1024×512 panoramic skybox (Low quality). Readable banded sun and horizon at 512px. |
++| `Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Albedo.png` | Same | 512×512 tileable cyan-dominant floor grid on dark navy-indigo `#0F1426`. Zero magenta. |
++| `Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Emission.png` | Same | 512×512 cyan grid emission for traversal lanes (non-combat). |
++| `Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_CombatDim_Emission.png` | Same | 512×512 combat-dimmed emission (30% intensity) for boss arenas, squad pockets, and telegraph zones. |
++| `Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Decal_Alpha.png` | Same | 512×512 transparent RGBA cyan grid overlay for URP Decal Projector or plain Unlit Transparent quad. |
++| `Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_CombatMask.png` | Same | 512×512 radial combat dim mask (0.25 center → 1.0 perimeter) for arena shader/decal attenuation. |
++| `Assets/_Game/Environment/Shared/Synthwave/SHARED_SETUP_NOTES.md` | Same | Unity URP 6000.7.1f1 setup guide (skybox, shader-graph-free floor grid, Low bloom-OFF fallback). |
++| `concept-art/world/2027-01-01/synthwave-retrofit/shared/previews/shared_skybox_and_grid_sheet.png` | Same | Visual contact sheet of 1024/512 skyboxes and all 5 grid textures. |
++| `concept-art/world/2027-01-01/synthwave-retrofit/shared/AI_DISCLOSURE_entry.md` | Append to `AI_DISCLOSURE.md` | Disclosure entry. |
++
++## Colour & Readability Rules Enforced
++- **Cyan-dominant floor grid**: `#22D6EC` major / `#125C76` minor lines on `#0F1426` dark navy-indigo. **Zero magenta on combat floors.**
++- **Sunset on skybox only**: warm amber-orange `#EC9844` / `#F6D460` stays strictly in the skybox behind the play space; never projected onto combat floors.
++- **Telegraph colour lock**: no pure white `#FFFFFF` and no telegraph red `#E0402F` anywhere in the skybox or grid textures. Purple `#8E5BD8` is unused here (reserved for interactables).
++- **Low-quality bloom-OFF fallback**: grid lines have high albedo contrast (`#22D6EC` on `#0F1426`) and crisp 3px cores so they read cleanly with Post-Processing Bloom completely disabled.
+diff --git a/concept-art/world/2027-01-01/synthwave-retrofit/shared/previews/shared_skybox_and_grid_sheet.png b/concept-art/world/2027-01-01/synthwave-retrofit/shared/previews/shared_skybox_and_grid_sheet.png
+new file mode 100644
+index 0000000..ac1b2c7
+--- /dev/null
++++ b/concept-art/world/2027-01-01/synthwave-retrofit/shared/previews/shared_skybox_and_grid_sheet.png
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:b9333f777ac1d98d98899e9f665ae1098bb3b7915135fd304884166bf1ff7bea
++size 79942
+diff --git a/docs/design/SYNTHWAVE_UNITY_TODO.md b/docs/design/SYNTHWAVE_UNITY_TODO.md
+new file mode 100644
+index 0000000..429a06f
+--- /dev/null
++++ b/docs/design/SYNTHWAVE_UNITY_TODO.md
+@@ -0,0 +1,7 @@
++# Unity TODO: Synthwave skybox and floor grid
++
++The shared Synthwave textures are imported under `Assets/_Game/Environment/Shared/Synthwave/`. Sector 1's scene does not reference these texture names yet.
++
++Unity TODO:
++- Create `M_Synthwave_Skybox` from `T_Synthwave_Skybox_1024.png` and assign it in Lighting, as described in `Assets/_Game/Environment/Shared/Synthwave/SHARED_SETUP_NOTES.md`.
++- Apply the floor grid materials or decals from that same note. Do not cover white or red telegraphs.

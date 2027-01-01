@@ -2337,3 +2337,77 @@ Not live: `LianVisual.UseModel` and `IrisVisual.UseModel` default false and are 
 Editor check still needed if the models are enabled: avatar import, exposed path, and whether a mask later keeps the salute curves. `sim/results-rr32-glaive.txt`.
 
 Asset audit `686cd99..f3eea4b`: `sim/results-rr32-assets-claude-head.txt`, failures 0.
+
+## Re-review 33
+
+*Jan 1, 2027, 4:17 PM EST. Static review only. Unity was not run. Nothing was committed or pushed, and nothing was run on Peter's PCs.*
+
+Fetched the remotes. origin/main is ab4bf66. The requested claude-mode tip is 3e4b81c. After the fetch, origin/claude-mode had moved on to 795187d (5e8f530 GDD and docs, then 795187d Sector 2 and Sector 3 Synthwave atlas retrofits). Those two later commits are outside the requested 3e4b81c review and were not given a verdict.
+
+### Standing checks
+
+1. Bosses. Conductor, Duelist, Heptarch, Iris, Kaede, Miyako and Rhea still register, subscribe to parry, and gate CanReceiveDeathblow on broken and alive. sim/results-rr33-boss-main.txt.
+2. Spawn height. 81 squad slots, 0 failures, on both main ab4bf66 and claude-mode 3e4b81c. sim/results-spawn-height-rr33-main.txt, sim/results-spawn-height-rr33-claude.txt.
+
+### Part A — main ab4bf66 (686cd99..ab4bf66): READY
+
+Only Assets/_Game/Scripts/Greybox/Sector3ArenaBootstrap.cs changed, +21 lines. Asset audit failures 0, duplicate GUIDs 0. Compatibility runtime and Editor compiles: 0 errors.
+
+Exit geometry, world space:
+
+- Two s3_exit_bridge_4x8 pieces at (24,0,0) and (32,0,0), yaw 90. The collision mesh span is 8 m from the entry pivot along Unity +Z, and yaw 90 turns that onto +X, so the spans are x 24..32 and x 32..40.
+- Invisible S3_ExitBridgeDeck, center (32,-0.25,0), size (16,0.5,4): x 24..40, top y 0, z -2..2.
+- Printer pad center (32,-0.25,3), size (6,0.5,6): x 29..35, top y 0, z 0..6.
+- Arena floor collision reaches x 24, top y 0. The seam at x 24 and the seam at x 32 are flush. No vertical step, so step offset 0.35 is not needed. No horizontal gap.
+- Rails are in the bridge collision mesh: outer +/-2, inner +/-1.75, height 1.0 m, full span. Walkable width between the inner faces is 3.5 m. Step offset 0.35 cannot climb a 1.0 m rail. The south rail outer face is z -2, the deck edge.
+- Printer station box at (32,0,4), footprint 4x4, occupies x 30..34, z 2..6. It does not block the bridge lane.
+- Standing spot (32,0.9,2). Interaction is horizontal distance <= 2 m (PrinterStation.cs:96). From the bridge centerline at x 32 the distance is 2.0 m, so the printer is interactable from the bridge. The north rail stops a walk onto the pad; a jump clears the 1.0 m rail.
+- Fall respawn is y -8 (Sector3ArenaBootstrap.cs:31), below the deck bottom y -0.5.
+- Exit trigger player.x >= 36 returns early while the boss is alive or the gear-tear is playing (Sector3ArenaBootstrap.cs:48-55).
+
+Walking and jumping sim, rerun of the rr32 exit check: walk east on the centerline and at z +/-1.4 reaches x 36.02 grounded at y 0.90. Jump near the old edge also reaches x 36.02 grounded. Printer approach ends at (32.83, 0.90, 1.65), 0.90 m from the standing spot. The side-fall case in that sim omitted the rail colliders, so it is not a fall through a missing floor. sim/results-rr33-s3-exit.txt, sim/results-rr33-s3-exit-geom.txt.
+
+Routes: if Sector 4 is enabled, Sector4Route.AfterSector3 loads Sector 4; otherwise it loads the finale. Picking Miyako (G9) sets Sector4Enabled false (RunState.cs:137), so that route goes from the Sector 3 exit to the finale. Sector 4 opens its exit only after Miyako is dead and her gear-tear has been seen, then the shaft bottom loads the finale. The new deck continues to x 40, past the trigger.
+
+Retry and Restart Checkpoint after the gear-tear: a fall that leaves the player alive returns to the arena spawn and does not reset the Conductor. Death Retry calls ConductorBossController.RetryEncounter (ThirdPersonPlayerController.cs:623), which restores the boss to full HP and phase 1 (ConductorBossController.cs:181-195). Restart Checkpoint reloads the arena scene (PauseMenu.cs:236-242), and the Conductor spawns alive again. Neither is a softlock: the player can defeat the boss again and cross the bridge. It is a refight, not a preserved post-boss state.
+
+Verdict: main ab4bf66 is READY on static review for the friend-alpha candidate. A played check of the bridge, the printer prompt, and both exits is still needed.
+
+### Part B — claude-mode 3e4b81c: READY
+
+- Merge 1c709b4 brings in ab4bf66. Sector3ArenaBootstrap.cs is identical to main. No conflict markers.
+- 2a9292a adds docs/design/camera-spec.md only.
+- 41b24e1 exploration camera and lock-on:
+  - Collision: Physics.SphereCast from the pivot toward the desired camera, radius 0.25, mask ~0, triggers ignored (ThirdPersonCameraRig.cs:439). Ignored hits: the player, squad robots, and ICombatTarget (:461-470). Pull-in is immediate; ease-out waits 0.1 s and returns over 0.35 s (:448-457). Legacy returns before ApplyCollision (:259-265), so the legacy rig still has no wall pull-in.
+  - The spec asks for a second cast along the shoulder offset. The implemented cast follows the combined pivot-to-camera vector, which includes the shoulder. One cast, not two.
+  - If the closest hit is an ignored enemy, a wall behind that enemy is not seen on that frame. Not treated as a blocker.
+  - Lock-on candidates include Duelist, Kaede, Iris and Rhea through the Sector 2 registry, Conductor, Miyako, and Heptarch. Miyako is included (:549-554).
+  - Release distance is measured from the boss root (:239-247). Sector values: Lian 25, Sector 2 30, Conductor 52, Miyako 40, Heptarch 44. Iris and Rhea return 30.
+  - Iris intro ends at 6 s (IrisBossController.cs:167).
+  - Legacy toggle is the pause Settings button Camera: Legacy / Camera: New (PauseMenu.cs:142, :190). It writes PlayerPrefs settings.cameraLegacy. Corridor toggle is beside it.
+  - Per-frame allocations: FindObjectsByType runs when lock-on is pressed, not every frame. Shoulder offset assignments are structs.
+  - Parry readability: the new base distance is 3.3 m versus legacy 4.5 m, and collision can pull closer. The spec requires white and red telegraphs to stay visible. This cannot be confirmed without play. Not a static blocker.
+- 98399e4 salute mask: GlaiveSaluteMask lists .../Right_Hand/Glaive_Salute. Both girl_shared_intro_salute.fbx.meta and lian_intro_salute.fbx.meta use maskType 1 and that mask GUID d4f7b1e5320a4c9d1e6f8a0b2c435261, and each clip transformMask lists the same Glaive_Salute path. Both FBXs contain Glaive_Salute. Humanoid import (animationType 3). The models are still not live unless the visual model flag is enabled.
+- 3e4b81c Synthwave: the five overwritten S1 atlas .meta files are unchanged, so GUIDs are kept. Material still references albedo 369b3bb4, emission 00690082, and metallic-smoothness f9fc7b29. Emission color 1.8 to 1.2. S1 atlases stay 1024x768. LFS sizes before to after: albedo 19674 to 15167, emission 3131 to 4587, metallic 2423 to 1865, metallic-smoothness 10252 to 7258, roughness 6032 to 3729. Net -8906 bytes. Shared textures total 135769 bytes. New textures: default type, sRGB, compression 1, max 2048. T_Synthwave_Skybox_1024.png is 2048x1024 and T_Synthwave_Skybox_512.png is 1024x512. Disclosure entries are dated 2027-01-01 and say procedural, no generative image models. The skybox TODO says the scene does not reference these textures yet, and no material or scene references T_Synthwave or M_Synthwave, so the TODO does not leave a missing reference.
+
+Compatibility runtime and Editor compiles for claude-mode 3e4b81c: 0 errors. Asset audit failures 0.
+
+Verdict: claude-mode 3e4b81c is READY on static review. Later tip 795187d is not included.
+
+### Part C — picked-Miyako run time
+
+Static estimate only. sim/rr33_timing.py, sim/results-rr33-timing.txt.
+
+Assumptions: run 8.0 m/s, sprint 10.5 m/s; skilled average 7.2 m/s, first-clear average 4.8 m/s. Travel about 1456 m. Squad HP 2030 including the tutorial Striker. MVP boss HP 3200: Lian 600, Iris 560, Astra 960, Heptarch 1080. Scripted intros and transitions from the boss timers, gear-tears 2.5 s each, opening 27 s, ending and credits 30 s. Home-base visits use the designer's +1.5 min skilled / +2.6 min first-timer, including the final-approach visit. Death allowance: 20 s skilled, eight retries of 28 s on a first clear.
+
+| Estimate | Skilled | First clear |
+|---|---:|---:|
+| Continuous DPS lower bound, with home visits | 15.08 min | 27.69 min |
+| Uptime-adjusted, with home visits | 24.08 min | 55.92 min |
+| Designer, with final-approach visit | 30.13 min | 48.9 min |
+
+Uptime-adjusted means damage is not continuous: skilled robot uptime 0.70 and boss uptime 0.32; first-clear robot 0.45 and boss 0.22. Those fractions are assumptions, not measurements.
+
+The uptime-adjusted skilled estimate is 6.05 min under the designer's 30.13 min. The continuous-DPS figure is a lower bound, not a prediction. The uptime-adjusted first clear is 7.02 min over the designer's 48.9 min.
+
+A real timed playthrough by Peter is still needed as proof. This static estimate is not that proof.

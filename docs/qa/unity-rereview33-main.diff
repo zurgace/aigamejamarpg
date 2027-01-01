@@ -1,0 +1,39 @@
+diff --git a/Assets/_Game/Scripts/Greybox/Sector3ArenaBootstrap.cs b/Assets/_Game/Scripts/Greybox/Sector3ArenaBootstrap.cs
+index 002f959..f65a0a2 100644
+--- a/Assets/_Game/Scripts/Greybox/Sector3ArenaBootstrap.cs
++++ b/Assets/_Game/Scripts/Greybox/Sector3ArenaBootstrap.cs
+@@ -69,6 +69,7 @@ void BuildArenaKit()
+             PlaceArena(kit, "s3_cr8_titan_core_housing", new Vector3(0f, 0f, 24f), 0f);
+             PlaceArena(kit, "s3_c23_boss_gate_6x6", new Vector3(0f, 0f, -24f), 180f);
+             PlaceArena(kit, "s3_cr10_exit_arch_6x6", new Vector3(24f, 0f, 0f), 90f);
++            PlaceExitBridge(kit);
+             PlaceArena(kit, "s3_printer_4x4", new Vector3(32f, 0f, 4f), 90f);
+             PrinterStation.Create("sector3_postboss", new Vector3(32f, 0f, 4f), new Vector3(32f, 0.9f, 2f), 3);
+             SealOpening(180f);
+@@ -107,6 +108,26 @@ static void SealOpening(float door)
+             }
+         }
+ 
++        void PlaceExitBridge(Sector3KitCatalog kit)
++        {
++            // Bridge pivot is the entry centre and the 8 m span runs along Unity +Z.
++            // Yaw 90 turns that span onto +X, from the arena rim at x 24.
++            PlaceArena(kit, "s3_exit_bridge_4x8", new Vector3(24f, 0f, 0f), 90f);
++            PlaceArena(kit, "s3_exit_bridge_4x8", new Vector3(32f, 0f, 0f), 90f);
++            // Solid deck from the floor edge past the x 36 exit trigger, same height as the arena.
++            WalkDeck("S3_ExitBridgeDeck", new Vector3(32f, -0.25f, 0f), new Vector3(16f, 0.5f, 4f));
++            // Printer sits beside the bridge; give it its own solid pad tied back to the deck.
++            WalkDeck("S3_PostBossPrinterPad", new Vector3(32f, -0.25f, 3f), new Vector3(6f, 0.5f, 6f));
++        }
++
++        static void WalkDeck(string name, Vector3 center, Vector3 size)
++        {
++            var deck = GreyboxPlay.Box(name, center, size, new Color(0.35f, 0.38f, 0.42f));
++            var renderer = deck.GetComponent<Renderer>();
++            if (renderer != null)
++                renderer.enabled = false;
++        }
++
+         static void PlaceArena(Sector3KitCatalog kit, string piece, Vector3 position, float yaw)
+         {
+             GameObject prefab = kit != null ? kit.Find(piece) : null;

@@ -1,0 +1,155 @@
+diff --git a/Assets/_Game/Characters/Girls/Shared/Animations/GlaiveSaluteMask.mask b/Assets/_Game/Characters/Girls/Shared/Animations/GlaiveSaluteMask.mask
+new file mode 100644
+index 0000000..cbd8b0a
+--- /dev/null
++++ b/Assets/_Game/Characters/Girls/Shared/Animations/GlaiveSaluteMask.mask
+@@ -0,0 +1,33 @@
++%YAML 1.1
++%TAG !u! tag:unity3d.com,2011:
++--- !u!319 &31900000
++AvatarMask:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_Name: GlaiveSaluteMask
++  m_Mask: 0100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
++  m_Elements:
++  - m_Path: 
++    m_Weight: 1
++  - m_Path: Armature
++    m_Weight: 1
++  - m_Path: Armature/Hips
++    m_Weight: 1
++  - m_Path: Armature/Hips/Spine
++    m_Weight: 1
++  - m_Path: Armature/Hips/Spine/Chest
++    m_Weight: 1
++  - m_Path: Armature/Hips/Spine/Chest/UpperChest
++    m_Weight: 1
++  - m_Path: Armature/Hips/Spine/Chest/UpperChest/Right_Shoulder
++    m_Weight: 1
++  - m_Path: Armature/Hips/Spine/Chest/UpperChest/Right_Shoulder/Right_UpperArm
++    m_Weight: 1
++  - m_Path: Armature/Hips/Spine/Chest/UpperChest/Right_Shoulder/Right_UpperArm/Right_LowerArm
++    m_Weight: 1
++  - m_Path: Armature/Hips/Spine/Chest/UpperChest/Right_Shoulder/Right_UpperArm/Right_LowerArm/Right_Hand
++    m_Weight: 1
++  - m_Path: Armature/Hips/Spine/Chest/UpperChest/Right_Shoulder/Right_UpperArm/Right_LowerArm/Right_Hand/Glaive_Salute
++    m_Weight: 1
+diff --git a/Assets/_Game/Characters/Girls/Shared/Animations/GlaiveSaluteMask.mask.meta b/Assets/_Game/Characters/Girls/Shared/Animations/GlaiveSaluteMask.mask.meta
+new file mode 100644
+index 0000000..1b17387
+--- /dev/null
++++ b/Assets/_Game/Characters/Girls/Shared/Animations/GlaiveSaluteMask.mask.meta
+@@ -0,0 +1,8 @@
++fileFormatVersion: 2
++guid: d4f7b1e5320a4c9d1e6f8a0b2c435261
++NativeFormatImporter:
++  externalObjects: {}
++  mainObjectFileID: 31900000
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_intro_salute.fbx.meta b/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_intro_salute.fbx.meta
+index 264c85d..3592a55 100644
+--- a/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_intro_salute.fbx.meta
++++ b/Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_intro_salute.fbx.meta
+@@ -23,7 +23,37 @@ ModelImporter:
+     animationWrapMode: 0
+     extraExposedTransformPaths: []
+     extraUserProperties: []
+-    clipAnimations: []
++    clipAnimations:
++    - serializedVersion: 16
++      name: girl_shared_intro_salute
++      takeName: Scene
++      firstFrame: 1
++      lastFrame: 81
++      wrapMode: 0
++      orientationOffsetY: 0
++      level: 0
++      cycleOffset: 0
++      loop: 0
++      hasAdditiveReferencePose: 0
++      loopTime: 0
++      loopBlend: 0
++      loopBlendOrientation: 0
++      loopBlendPositionY: 0
++      loopBlendPositionXZ: 0
++      keepOriginalOrientation: 0
++      keepOriginalPositionY: 1
++      keepOriginalPositionXZ: 0
++      heightFromFeet: 0
++      mirror: 0
++      bodyMask: 0100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
++      curves: []
++      events: []
++      transformMask:
++      - path: Armature/Hips/Spine/Chest/UpperChest/Right_Shoulder/Right_UpperArm/Right_LowerArm/Right_Hand/Glaive_Salute
++        weight: 1
++      maskType: 1
++      maskSource: {fileID: 31900000, guid: d4f7b1e5320a4c9d1e6f8a0b2c435261, type: 2}
++      additiveReferencePoseFrame: 0
+     isReadable: 0
+   meshes:
+     globalScale: 1
+diff --git a/Assets/_Game/Characters/Lian/Animations/lian_intro_salute.fbx.meta b/Assets/_Game/Characters/Lian/Animations/lian_intro_salute.fbx.meta
+index b921fb1..e36dd02 100644
+--- a/Assets/_Game/Characters/Lian/Animations/lian_intro_salute.fbx.meta
++++ b/Assets/_Game/Characters/Lian/Animations/lian_intro_salute.fbx.meta
+@@ -23,7 +23,37 @@ ModelImporter:
+     animationWrapMode: 0
+     extraExposedTransformPaths: []
+     extraUserProperties: []
+-    clipAnimations: []
++    clipAnimations:
++    - serializedVersion: 16
++      name: lian_intro_salute
++      takeName: Scene
++      firstFrame: 1
++      lastFrame: 81
++      wrapMode: 0
++      orientationOffsetY: 0
++      level: 0
++      cycleOffset: 0
++      loop: 0
++      hasAdditiveReferencePose: 0
++      loopTime: 0
++      loopBlend: 0
++      loopBlendOrientation: 0
++      loopBlendPositionY: 0
++      loopBlendPositionXZ: 0
++      keepOriginalOrientation: 0
++      keepOriginalPositionY: 1
++      keepOriginalPositionXZ: 0
++      heightFromFeet: 0
++      mirror: 0
++      bodyMask: 0100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
++      curves: []
++      events: []
++      transformMask:
++      - path: Armature/Hips/Spine/Chest/UpperChest/Right_Shoulder/Right_UpperArm/Right_LowerArm/Right_Hand/Glaive_Salute
++        weight: 1
++      maskType: 1
++      maskSource: {fileID: 31900000, guid: d4f7b1e5320a4c9d1e6f8a0b2c435261, type: 2}
++      additiveReferencePoseFrame: 0
+     isReadable: 0
+   meshes:
+     globalScale: 1
+diff --git a/docs/animation/GLAIVE_SALUTE_UNITY_TODO.md b/docs/animation/GLAIVE_SALUTE_UNITY_TODO.md
+index 3565378..956a51a 100644
+--- a/docs/animation/GLAIVE_SALUTE_UNITY_TODO.md
++++ b/docs/animation/GLAIVE_SALUTE_UNITY_TODO.md
+@@ -1,9 +1,9 @@
+ # Unity TODO: Glaive_Salute attachment
+ 
+-The eight Lian and Iris model FBXs now include `Glaive_Salute` under `Right_Hand`. The model metas expose that path. The separate glaive prefab is still attached the old way.
++The eight Lian and Iris model FBXs include `Glaive_Salute` under `Right_Hand`. The model metas expose that path. Both salute clips now reference `GlaiveSaluteMask.mask`, which keeps the humanoid body and the `Glaive_Salute` transform enabled. The separate glaive prefab is still attached the old way.
+ 
+ Unity TODO:
+ - Move Lian's separate glaive prefab from `Right_Hand` to `Glaive_Salute`, keeping the existing local socket offset. At rest the weapon stays in the same place as the right-hand socket.
+ - Do not attach a glaive to Iris, and do not reparent her boomerangs to `Glaive_Salute`.
+-- `girl_shared_intro_salute` and `lian_intro_salute` currently have empty clip lists and no transform masks in their metas. After Unity creates those clip masks, enable the `Glaive_Salute` path so the salute weapon curves are kept.
++- After Unity reimports `girl_shared_intro_salute` and `lian_intro_salute`, confirm the clip mask still enables `Glaive_Salute` and the salute plants the glaive.
+ - After a salute, return `Glaive_Salute` to its identity local transform.

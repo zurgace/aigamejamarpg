@@ -1,0 +1,309 @@
+range ab4bf66..3e4b81c files 488
+changed non-meta Assets files 243
+BLOB OK Assets/Editor/P0AnimationImportCheck.cs 15206
+BLOB OK Assets/Editor/ValidateHeroHumanoid.cs 16208
+BLOB OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/README.md 22169
+BLOB OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/make_sfx_2027-01-01_arsenal.py 31954
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_hover_loop.wav 144044
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_loop_01.wav 144044
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_return_01.wav 79244
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_chakram_throw_01.wav 60524
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_clash_01.wav 46124
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_idle_loop.wav 288044
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_on_01.wav 51884
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_01.wav 37484
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_02.wav 40364
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_03.wav 36044
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_eblade_swing_heavy_01.wav 51884
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_glyph_charge_01.wav 172844
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_glyph_erupt_01.wav 100844
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_orb_loop_01.wav 216044
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_orb_reflect_01.wav 63404
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_charge_01.wav 172844
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_fire_01.wav 86444
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_beam_lock_01.wav 23084
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_charge_01.wav 144044
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_01.wav 28844
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_02.wav 28844
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_fire_03.wav 30284
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_pistol_tell_01.wav 15884
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_reflect_hit_01.wav 43244
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_rifle_fire_01.wav 54764
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_plasma_sight_tick_01.wav 10124
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_armor_clang_01.wav 54764
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_grab_shove_01.wav 79244
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_grind_loop_01.wav 57644
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_idle_loop_01.wav 288044
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_lunge_01.wav 64844
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_rev_01.wav 144044
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_slam_01.wav 108044
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_saw_stall_01.wav 100844
+BLOB OK Assets/_Game/Audio/sfx/2027-01-01-set23/README.md 7877
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-set23/ambience_lantern_ward_loop.wav 3456044
+BLOB OK Assets/_Game/Audio/sfx/2027-01-01-set23/make_sfx_2027-01-01_set23.py 18400
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_curse_bolt_hit_01.wav 64844
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_curse_bolt_launch_01.wav 69164
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_curse_kill_01.wav 230444
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_curse_lethal_tick_01.wav 31724
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_curse_lethal_warning_01.wav 144044
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_curse_stack_01.wav 46124
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_curse_stack_02.wav 46124
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_curse_stack_03.wav 46124
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_curse_strip_01.wav 72044
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_heal_channel_loop.wav 288044
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_heal_complete_01.wav 158444
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_heal_interrupt_01.wav 72044
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_heal_sour_01.wav 136844
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_lantern_burst_01.wav 144044
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_staff_knock_01.wav 79244
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_staff_swing_01.wav 46124
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_staff_swing_02.wav 69164
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_staff_wave_01.wav 93644
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_ward_cleanse_01.wav 108044
+LFS OK Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_ward_lit_01.wav 93644
+BLOB OK Assets/_Game/Characters/Girls/Shared/Animations/GlaiveSaluteMask.mask 1157
+BLOB OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_break_enter.events.json 814
+LFS OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_break_enter.fbx 1524796
+BLOB OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_break_loop.events.json 792
+LFS OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_break_loop.fbx 1662492
+BLOB OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_break_recover.events.json 1034
+LFS OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_break_recover.fbx 1583548
+BLOB OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_deathblow_victim.events.json 1043
+LFS OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_deathblow_victim.fbx 1644140
+BLOB OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_deathblow_victim_final.events.json 1279
+LFS OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_deathblow_victim_final.fbx 1644140
+BLOB OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_defeat_kneel.events.json 808
+LFS OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_defeat_kneel.fbx 1662060
+BLOB OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_defeat_loop.events.json 793
+LFS OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_defeat_loop.fbx 1754588
+BLOB OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_hitreact_light.events.json 814
+LFS OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_hitreact_light.fbx 1522348
+BLOB OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_intro_salute.events.json 1771
+LFS OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_intro_salute.fbx 1872924
+BLOB OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_parry_recoil.events.json 1043
+LFS OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_parry_recoil.fbx 1561516
+BLOB OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_phase_transition.events.json 1296
+LFS OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_phase_transition.fbx 1741084
+LFS OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_run.fbx 1589164
+BLOB OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_stagger.events.json 1265
+LFS OK Assets/_Game/Characters/Girls/Shared/Animations/girl_shared_stagger.fbx 1707132
+LFS OK Assets/_Game/Characters/Iris/Models/Iris_Both.fbx 3645259
+LFS OK Assets/_Game/Characters/Iris/Models/Iris_Outfit.fbx 1866943
+LFS OK Assets/_Game/Characters/Iris/Models/Iris_Outfit_idle.fbx 2540690
+LFS OK Assets/_Game/Characters/Iris/Models/Iris_PlugSuit.fbx 2824895
+BLOB OK Assets/_Game/Characters/Lian/Animations/lian_charge_loop.events.json 1034
+LFS OK Assets/_Game/Characters/Lian/Animations/lian_charge_loop.fbx 1539308
+BLOB OK Assets/_Game/Characters/Lian/Animations/lian_charge_recover.events.json 1035
+LFS OK Assets/_Game/Characters/Lian/Animations/lian_charge_recover.fbx 1646412
+BLOB OK Assets/_Game/Characters/Lian/Animations/lian_charge_start.events.json 1268
+LFS OK Assets/_Game/Characters/Lian/Animations/lian_charge_start.fbx 1626828
+BLOB OK Assets/_Game/Characters/Lian/Animations/lian_glaive_combo_1.events.json 1753
+LFS OK Assets/_Game/Characters/Lian/Animations/lian_glaive_combo_1.fbx 1607852
+BLOB OK Assets/_Game/Characters/Lian/Animations/lian_glaive_combo_2.events.json 1747
+LFS OK Assets/_Game/Characters/Lian/Animations/lian_glaive_combo_2.fbx 1583372
+BLOB OK Assets/_Game/Characters/Lian/Animations/lian_glaive_combo_3.events.json 1805
+LFS OK Assets/_Game/Characters/Lian/Animations/lian_glaive_combo_3.fbx 1736284
+BLOB OK Assets/_Game/Characters/Lian/Animations/lian_glaive_low_sweep.events.json 1819
+LFS OK Assets/_Game/Characters/Lian/Animations/lian_glaive_low_sweep.fbx 1728780
+BLOB OK Assets/_Game/Characters/Lian/Animations/lian_intro_salute.events.json 1764
+LFS OK Assets/_Game/Characters/Lian/Animations/lian_intro_salute.fbx 1872748
+LFS OK Assets/_Game/Characters/Lian/Animations/lian_leap_air.fbx 1582860
+BLOB OK Assets/_Game/Characters/Lian/Animations/lian_leap_land.events.json 2035
+LFS OK Assets/_Game/Characters/Lian/Animations/lian_leap_land.fbx 1663708
+LFS OK Assets/_Game/Characters/Lian/Animations/lian_leap_rise.fbx 1560828
+BLOB OK Assets/_Game/Characters/Lian/Animations/lian_phase_flourish.events.json 1278
+LFS OK Assets/_Game/Characters/Lian/Animations/lian_phase_flourish.fbx 1741980
+BLOB OK Assets/_Game/Characters/Lian/Animations/lian_thrust_final.events.json 1796
+LFS OK Assets/_Game/Characters/Lian/Animations/lian_thrust_final.fbx 1752300
+BLOB OK Assets/_Game/Characters/Lian/Animations/lian_thrust_repeat.events.json 1496
+LFS OK Assets/_Game/Characters/Lian/Animations/lian_thrust_repeat.fbx 1561340
+BLOB OK Assets/_Game/Characters/Lian/Animations/lian_thrust_start.events.json 1750
+LFS OK Assets/_Game/Characters/Lian/Animations/lian_thrust_start.fbx 1607852
+LFS OK Assets/_Game/Characters/Lian/Models/Lian_Both.fbx 31707215
+LFS OK Assets/_Game/Characters/Lian/Models/Lian_Outfit.fbx 17528131
+LFS OK Assets/_Game/Characters/Lian/Models/Lian_Outfit_idle.fbx 18197430
+LFS OK Assets/_Game/Characters/Lian/Models/Lian_PlugSuit.fbx 25189971
+LFS OK Assets/_Game/Characters/Miyako/Models/Miyako_Plugsuit.fbx 5723724
+LFS OK Assets/_Game/Characters/Miyako/Models/Miyako_Staff.fbx 7995372
+LFS OK Assets/_Game/Characters/Miyako/Textures/miyako_plugsuit_basecolor.png 3537494
+LFS OK Assets/_Game/Characters/Miyako/Textures/miyako_plugsuit_metallic.png 790508
+LFS OK Assets/_Game/Characters/Miyako/Textures/miyako_plugsuit_normal.png 1954447
+LFS OK Assets/_Game/Characters/Miyako/Textures/miyako_plugsuit_roughness.png 935288
+LFS OK Assets/_Game/Characters/Miyako/Textures/miyako_staff_basecolor.png 4367448
+LFS OK Assets/_Game/Characters/Protagonist/Animations/Hero_CliffDive.fbx 1273708
+LFS OK Assets/_Game/Characters/Protagonist/Animations/Hero_SelfCatch.fbx 1377132
+LFS OK Assets/_Game/Characters/Protagonist/Animations/Hero_WallJump.fbx 1339196
+LFS OK Assets/_Game/Characters/Protagonist/Animations/Hero_WallRun.fbx 1314108
+LFS OK Assets/_Game/Characters/Protagonist/Animations/hero_dash_b.fbx 1244300
+LFS OK Assets/_Game/Characters/Protagonist/Animations/hero_dash_f.fbx 1244300
+LFS OK Assets/_Game/Characters/Protagonist/Animations/hero_dash_l.fbx 1244300
+LFS OK Assets/_Game/Characters/Protagonist/Animations/hero_dash_r.fbx 1244300
+BLOB OK Assets/_Game/Characters/Protagonist/Animations/hero_deathblow.events.json 2426
+LFS OK Assets/_Game/Characters/Protagonist/Animations/hero_deathblow.fbx 1529884
+LFS OK Assets/_Game/Characters/Protagonist/Animations/hero_fall.fbx 1377100
+BLOB OK Assets/_Game/Characters/Protagonist/Animations/hero_heavy_rising.events.json 1509
+LFS OK Assets/_Game/Characters/Protagonist/Animations/hero_heavy_rising.fbx 1529884
+LFS OK Assets/_Game/Characters/Protagonist/Animations/hero_idle_combat.fbx 1602892
+LFS OK Assets/_Game/Characters/Protagonist/Animations/hero_jump.fbx 1266332
+LFS OK Assets/_Game/Characters/Protagonist/Animations/hero_land.fbx 1229612
+BLOB OK Assets/_Game/Characters/Protagonist/Animations/hero_light_1.events.json 1490
+LFS OK Assets/_Game/Characters/Protagonist/Animations/hero_light_1.fbx 1442316
+BLOB OK Assets/_Game/Characters/Protagonist/Animations/hero_light_2.events.json 1281
+LFS OK Assets/_Game/Characters/Protagonist/Animations/hero_light_2.fbx 1434764
+BLOB OK Assets/_Game/Characters/Protagonist/Animations/hero_light_3.events.json 1267
+LFS OK Assets/_Game/Characters/Protagonist/Animations/hero_light_3.fbx 1458700
+BLOB OK Assets/_Game/Characters/Protagonist/Animations/hero_parry.events.json 1212
+LFS OK Assets/_Game/Characters/Protagonist/Animations/hero_parry.fbx 1396940
+BLOB OK Assets/_Game/Characters/Protagonist/Animations/hero_quickdraw.events.json 1968
+LFS OK Assets/_Game/Characters/Protagonist/Animations/hero_quickdraw.fbx 1478236
+LFS OK Assets/_Game/Characters/Protagonist/Animations/hero_run.fbx 1295708
+LFS OK Assets/_Game/Characters/Protagonist/Animations/hero_walk.fbx 1320188
+LFS OK Assets/_Game/Characters/Protagonist/protagonist_rigged_hairslot.fbx 1018780
+LFS OK Assets/_Game/Characters/Protagonist/protagonist_rigged_idle_hairslot.fbx 2597132
+BLOB OK Assets/_Game/Environment/Sector1/Skybridge/M_S1_KitAtlas.mat 1877
+LFS OK Assets/_Game/Environment/Sector1/Skybridge/Meshes/s1_c21_checkpoint_pad_2x2.fbx 67388
+LFS OK Assets/_Game/Environment/Sector1/Skybridge/Meshes/s1_c4_ramp_pad_2x3.fbx 65948
+LFS OK Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_albedo.png 15167
+LFS OK Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_emission.png 4587
+LFS OK Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_metallic.png 1865
+LFS OK Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_metallic_smoothness.png 7258
+LFS OK Assets/_Game/Environment/Sector1/Skybridge/Textures/s1_kit_atlas_roughness.png 3729
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_anchor_gate_6x6.fbx 55532
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_arena_floor_half_48m.fbx 65692
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_b5_barricade_4x2.fbx 53996
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_bg_support_fins.fbx 45740
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_bg_underside_slab.fbx 46076
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_boss_banner_frame.fbx 56124
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_bypass_wedge_4x3.fbx 53916
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_c23_boss_gate_6x6.fbx 62188
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_cache_platform_4x4.fbx 54572
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_checkpoint_pad_2x2.fbx 53260
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_combat_pad_6x4x1.fbx 52860
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_connector_4x12.fbx 62668
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_cr10_exit_arch_6x6.fbx 55308
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_cr1_spire_segment_t1.fbx 59484
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_cr1_spire_segment_t2.fbx 59500
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_cr1_spire_segment_t3.fbx 59148
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_cr2_lift_4x4.fbx 54796
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_cr7_perimeter_30deg.fbx 55660
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_cr8_titan_core_housing.fbx 57964
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_crown_anchor_deck_12x12.fbx 66652
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_drop_shaft_8x8.fbx 63180
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_exit_bridge_4x8.fbx 62220
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_jump_landing_4x6.fbx 63164
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_jump_landing_4x8.fbx 62892
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_jump_takeoff_4x8.fbx 62572
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_k1_printer_room_14x16.fbx 67804
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_k2_corridor_6x10.fbx 59660
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_lane_4x16.fbx 62636
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_lane_4x4.fbx 61500
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_lane_4x6.fbx 62252
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_lane_4x8.fbx 62028
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_printer_4x4.fbx 66588
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_ramp_descend_4x8.fbx 59484
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_ring_bypass_4x12.fbx 63324
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_ring_deck_12x12.fbx 64396
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3a_dive_takeoff_4x6.fbx 63820
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3a_hard_floor_6x8.fbx 55452
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3b_landing_4x4.fbx 62396
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3b_takeoff_4x6.fbx 55884
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3c_divider_left_2m.fbx 52892
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3c_landing_4x4.fbx 62396
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3c_takeoff_ramp_4x8.fbx 60156
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3c_wall_left_10m.fbx 56156
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3c_wall_right_15m.fbx 56412
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3d_dive_platform_4x4.fbx 53388
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_s3f_wall_16m.fbx 56268
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_squad_deck_18x18.fbx 58028
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_squad_deck_20x20.fbx 58348
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_squad_deck_22x22.fbx 58668
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_transfer_lift_6x6.fbx 57516
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_albedo.png 15113
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_emission.png 2158
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_metallic.png 1255
+LFS OK Assets/_Game/Environment/Sector3/CrownSpire/Textures/s3_kit_atlas_roughness.png 1495
+BLOB OK Assets/_Game/Environment/Shared/Synthwave/SHARED_SETUP_NOTES.md 3259
+LFS OK Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_CombatMask.png 18062
+LFS OK Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Albedo.png 2492
+LFS OK Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_CombatDim_Emission.png 1655
+LFS OK Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Decal_Alpha.png 2063
+LFS OK Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Grid_Cyan_Emission.png 1655
+LFS OK Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Skybox_1024.png 54903
+LFS OK Assets/_Game/Environment/Shared/Synthwave/Textures/T_Synthwave_Skybox_512.png 54939
+BLOB OK Assets/_Game/Resources/CameraRigSettings.asset 1735
+BLOB OK Assets/_Game/Scripts/Bosses/IrisBossController.cs 21861
+BLOB OK Assets/_Game/Scripts/Combat/KatanaVisibility.cs 3019
+BLOB OK Assets/_Game/Scripts/Data/CameraRigSettings.cs 3543
+BLOB OK Assets/_Game/Scripts/Enemies/EnemyContentFactory.cs 7931
+BLOB OK Assets/_Game/Scripts/Enemies/SquadDirector.cs 8834
+BLOB OK Assets/_Game/Scripts/Enemies/SquadRobot.cs 34543
+BLOB OK Assets/_Game/Scripts/Flow/PauseMenu.cs 9657
+BLOB OK Assets/_Game/Scripts/Player/CameraCorridor.cs 2614
+BLOB OK Assets/_Game/Scripts/Player/KatanaCombatController.cs 47531
+BLOB OK Assets/_Game/Scripts/Player/ProtagonistVisual.cs 2540
+BLOB OK Assets/_Game/Scripts/Player/ThirdPersonCameraRig.cs 24079
+BLOB OK Assets/_Game/Scripts/Player/ThirdPersonPlayerController.cs 22453
+meta files scanned 1211, duplicate guids 0
+ART OK concept-art/placeholders/2027-01-01/heptarch/heptarch_engine_placeholder_concept.jpg 416311 jpg
+ART OK concept-art/placeholders/2027-01-01/miyako/3d-v2/miyako_plugsuit_back.png 515810 png
+ART OK concept-art/placeholders/2027-01-01/miyako/3d-v2/miyako_plugsuit_front.png 525644 png
+ART OK concept-art/placeholders/2027-01-01/miyako/3d-v2/miyako_plugsuit_side.png 481938 png
+ART OK concept-art/placeholders/2027-01-01/miyako/3d-v2/miyako_staff_back.png 437743 png
+ART OK concept-art/placeholders/2027-01-01/miyako/3d-v2/miyako_staff_front.png 437532 png
+ART OK concept-art/placeholders/2027-01-01/miyako/3d-v2/miyako_staff_housing_detached.png 443743 png
+ART OK concept-art/placeholders/2027-01-01/miyako/3d-v2/miyako_staff_side.png 440032 png
+ART OK concept-art/placeholders/2027-01-01/robot-girls/arsenal/gunner_arsenal.png 751881 png
+ART OK concept-art/placeholders/2027-01-01/robot-girls/arsenal/lancer_arsenal.png 714487 png
+ART OK concept-art/placeholders/2027-01-01/robot-girls/arsenal/striker_arsenal.png 587642 png
+ART OK concept-art/world/2027-01-01/sector1-kit3d-v2/AI_DISCLOSURE_entry.md 2324 other
+ART OK concept-art/world/2027-01-01/sector1-kit3d-v2/README.md 11420 other
+ART OK concept-art/world/2027-01-01/sector1-kit3d-v2/manifest.json 65384 other
+ART OK concept-art/world/2027-01-01/sector1-kit3d-v2/previews/09_pad_trim_before_after.png 645336 png
+ART OK concept-art/world/2027-01-01/sector1-kit3d-v2/source/build_sector1_kit.py 74679 other
+ART OK concept-art/world/2027-01-01/sector1-kit3d-v2/source/sector1_skybridge_kit.blend 309271 other
+ART OK concept-art/world/2027-01-01/sector1-kit3d-v2/tri_counts.csv 2960 other
+ART OK concept-art/world/2027-01-01/sector1-kit3d-v2/tri_counts.md 2833 other
+ART OK concept-art/world/2027-01-01/sector2-kit3d/AI_DISCLOSURE_entry.md 1543 other
+ART OK concept-art/world/2027-01-01/sector2-kit3d/NOTES.md 5531 other
+ART OK concept-art/world/2027-01-01/sector2-kit3d/gap_check.json 646 other
+ART OK concept-art/world/2027-01-01/sector2-kit3d/source/gap_check.py 2865 other
+ART OK concept-art/world/2027-01-01/sector3-kit3d/AI_DISCLOSURE_entry.md 2154 other
+ART OK concept-art/world/2027-01-01/sector3-kit3d/NOTES.md 17126 other
+ART OK concept-art/world/2027-01-01/sector3-kit3d/previews/15_material_before_after_01_squad_deck.png 1020612 png
+ART OK concept-art/world/2027-01-01/sector3-kit3d/previews/15_material_before_after_02_boss_approach.png 1061843 png
+ART OK concept-art/world/2027-01-01/sector3-kit3d/previews/15_material_before_after_03_arena.png 1114800 png
+ART OK concept-art/world/2027-01-01/sector3-kit3d/source/build_sector3_kit.py 63233 other
+ART OK concept-art/world/2027-01-01/sector3-kit3d/source/make_textures_s3.py 5554 other
+ART OK concept-art/world/2027-01-01/sector3-kit3d/source/render_material_comparison_s3.py 5043 other
+ART OK concept-art/world/2027-01-01/sector3-kit3d/source/sector3_crown_spire_kit.blend 497246 other
+ART OK concept-art/world/2027-01-01/sector3-kit3d/source/textures/s3_kit_atlas_albedo.png 15113 png
+ART OK concept-art/world/2027-01-01/sector3-kit3d/source/textures/s3_kit_atlas_emission.png 2158 png
+ART OK concept-art/world/2027-01-01/sector3-kit3d/source/textures/s3_kit_atlas_metallic.png 1255 png
+ART OK concept-art/world/2027-01-01/sector3-kit3d/source/textures/s3_kit_atlas_roughness.png 1495 png
+ART OK concept-art/world/2027-01-01/style-directions/PICK.md 261 other
+ART OK concept-art/world/2027-01-01/style-directions/README.md 8920 other
+ART OK concept-art/world/2027-01-01/style-directions/comparison_grid_4x3.png 3341439 png
+ART OK concept-art/world/2027-01-01/style-directions/d1_futuretech_A_s1_hallway.png 882996 png
+ART OK concept-art/world/2027-01-01/style-directions/d1_futuretech_B_s2_foundry_arena.png 681185 png
+ART OK concept-art/world/2027-01-01/style-directions/d1_futuretech_C_cradle.png 858064 png
+ART OK concept-art/world/2027-01-01/style-directions/d2_cyberpunk_A_s1_hallway.png 1330898 png
+ART OK concept-art/world/2027-01-01/style-directions/d2_cyberpunk_B_s2_foundry_arena.png 1227711 png
+ART OK concept-art/world/2027-01-01/style-directions/d2_cyberpunk_C_cradle.png 1337232 png
+ART OK concept-art/world/2027-01-01/style-directions/d3_darkfuture_A_s1_hallway.png 977944 png
+ART OK concept-art/world/2027-01-01/style-directions/d3_darkfuture_B_s2_foundry_arena.png 1071438 png
+ART OK concept-art/world/2027-01-01/style-directions/d3_darkfuture_C_cradle.png 1230276 png
+ART OK concept-art/world/2027-01-01/style-directions/d4_synthwave_A_s1_hallway.png 1038543 png
+ART OK concept-art/world/2027-01-01/style-directions/d4_synthwave_B_s2_foundry_arena.png 790475 png
+ART OK concept-art/world/2027-01-01/style-directions/d4_synthwave_C_cradle.png 935240 png
+ART OK concept-art/world/2027-01-01/style-directions/readability_telegraph_crops.png 1486107 png
+ART OK concept-art/world/2027-01-01/synthwave-retrofit/s1/AI_DISCLOSURE_entry.md 630 other
+ART OK concept-art/world/2027-01-01/synthwave-retrofit/s1/README.md 3453 other
+ART OK concept-art/world/2027-01-01/synthwave-retrofit/s1/previews/01_s1_pocket_before_after.png 973716 png
+ART OK concept-art/world/2027-01-01/synthwave-retrofit/s1/previews/02_s1_gate_before_after.png 1011153 png
+ART OK concept-art/world/2027-01-01/synthwave-retrofit/s1/previews/03_s1_low_nobloom_fallback.png 607940 png
+ART OK concept-art/world/2027-01-01/synthwave-retrofit/s1/s1_contrast_metrics.json 2230 other
+ART OK concept-art/world/2027-01-01/synthwave-retrofit/s1/s1_lighting_synthwave.json 2255 other
+ART OK concept-art/world/2027-01-01/synthwave-retrofit/shared/AI_DISCLOSURE_entry.md 796 other
+ART OK concept-art/world/2027-01-01/synthwave-retrofit/shared/README.md 2941 other
+ART OK concept-art/world/2027-01-01/synthwave-retrofit/shared/previews/shared_skybox_and_grid_sheet.png 79942 png
+failures 0

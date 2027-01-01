@@ -650,3 +650,11 @@ Standing check, do this first: for every boss the lineup can reach, break the bo
 2. In Sector 4, confirm all 18 squad robots stand on the decks, not under them. Feet are about 0.8 m above the deck.
 3. Retry Miyako and confirm she is not floating. Dash through a ward lantern while cursed and confirm the 8 s cooldown.
 4. On claude-mode, from Sector 2 onward, watch a Gunner rifle beam: red sight, lock, and a sideways dash out of the lane. Sector 1 Gunners should still fire white shots.
+
+
+## Re-review 33 checks (ab4bf66 / 3e4b81c, READY), Jan 1, 2027
+
+1. After the Sector 3 boss gear-tear, walk east across the two exit bridges. Confirm the deck is continuous from x 24 past x 36, the rails keep the player on the bridge, and the next scene loads only after the boss is dead.
+2. Stand on the bridge near x 32 and use the post-boss printer. Confirm the printer does not block the lane to x 36.
+3. Fall off the bridge if possible and confirm the fall plane respawns the player. Then check Death Retry and Restart Checkpoint: both bring the Conductor back, and the exit can be crossed again after the refight.
+4. On claude-mode, open pause Settings and toggle Camera: Legacy. Restart and confirm the choice persists. Lock on to each boss, including Miyako, and walk into a wall to see the camera pull in and ease back out.

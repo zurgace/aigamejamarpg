@@ -291,3 +291,110 @@ Add a dated row for each later use of Grok Build, Cursor, Claude Code, or any ot
 | SciPy | 1.18.1 | Filtering, synthesis and verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
 | python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit mono WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
 | FFmpeg / ffprobe | 7.1.6 | Verified file formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |
+
+# AI log: Sector 1 Skybridge Causeway modular kit concept set, 2027-01-01
+
+For AI_DISCLOSURE.md. Asmongold AI Game Jam 2027 entry. Prompts were written fresh on 2027-01-01 and name no company, product, brand, vehicle model, franchise or real person.
+
+## Generation tool
+
+- **Cloud image tool**: the built-in GenerateImage tool (Grok Bot media generation). All images were generated in the cloud. Nothing was run on Peter's PCs.
+- Settings exposed by the tool: `aspect_ratio: "16:9"`, `reference_image_paths`, output filename. The tool does not expose or return the model name/version, seed, steps, CFG or sampler. Output: 1280x720 JPEG.
+- Style references: placeholder hero pick `concept-art/placeholders/2027-01-01/picks/hero_pick_seed1102.png` and placeholder glaive boss pick `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png` (style only). The two vehicle redraws also used the original pick image as the first reference.
+- Date: 2027-01-01, about 08:26-08:27 AM Eastern (07:26-07:27 AM Central).
+
+## Made by script, not AI (on the box, Python + Pillow)
+
+- `make_overlays.py`: adds the title bar and the piece-name / intended-dimension labels to both kit sheets (`concept-art/world/2027-01-01/sector1-skybridge/kit_sheet_A_lanes.png`, `concept-art/world/2027-01-01/sector1-skybridge/kit_sheet_B_structures_props.png`). No generated text is used.
+- `concept-art/world/2027-01-01/sector1-skybridge/palette_card.png`: all swatches, hex labels, group headings and notes are drawn by `make_overlays.py`. Swatch pixels were checked to equal the printed hex values. Only the small lighting mood thumbnail on the card is AI-generated.
+- `concept-art/world/2027-01-01/sector1-skybridge/contact_sheet.png`: labelled montage by script.
+
+## Design sources
+
+- `docs/GDD.md` and `docs/overview.md` on `claude-mode` (commit 69f3b9c): Sector 1 "Skybridge Causeway" beats are enter the causeway, leap across floating buildings and wall-run with an optional scrap detour, cross a city traffic lane and fight squads, drop into an underground tunnel and hop to the printer checkpoint before the boss gate, then fight the Sector 1 Duelist. Traversal uses dashes, air dashes, wall-runs and grind rails (rails marked with glowing strips).
+- No Sector 1 greybox spec exists on `claude-mode` (`docs/` holds only GDD.md, branch-guideline.md, overview.md and team-plan.md). The kit therefore uses a **2 m module / 4 m lane width** metric grid. The dimensions on the labels are intended sizes for the modeler, not from a spec.
+
+## Vehicle check (earlier world picks)
+
+- Pick 02 (`concept-art/world/2027-01-01/02_traversal_lane_pov.jpg`): the cars are white fastback sedans with black glass roofs and slim tail lights. They clearly read as a real production EV sedan design. Redrawn with original hovering pods as `concept-art/world/2027-01-01/02_traversal_lane_pov.jpg`.
+- Pick 01 (`concept-art/world/2027-01-01/01_establishing_wide.jpg`): the cars are tiny, but the nearest one is a white rounded sedan with a dark roof, the same generic shape. It does not clearly read as a specific model at that size, but it is not an original design either. Redrawn as well, as `concept-art/world/2027-01-01/01_establishing_wide.jpg`.
+- The committed pick files were not changed.
+
+## Images
+
+### concept-art/world/2027-01-01/sector1-skybridge/kit_sheet_A_lanes.png
+
+- PICK. Kit sheet A (generated raw/kit_a_v2.jpg, labels overlaid by script)
+- Tool: built-in cloud GenerateImage, aspect 16:9, 1280x720. Model, seed, steps and CFG are not exposed by the tool.
+- References: `concept-art/placeholders/2027-01-01/picks/hero_pick_seed1102.png`, `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png`
+- Date: 2027-01-01
+- Prompt:
+
+> A modular environment kit concept sheet for a game level, on a plain flat neutral light grey background. Six separate modular kit pieces, evenly spaced in two rows of three, each drawn from the same orthographic-like three-quarter elevated view, with clear gaps between pieces and nothing overlapping. Clean low-poly-friendly shapes with simple readable silhouettes. Top row: (1) a straight skybridge lane segment, a flat rectangular deck with low side rails; (2) a curved skybridge lane segment bending 90 degrees; (3) a jump ramp lane segment: the deck starts flat and rises steadily upward toward the far end, ending in a raised angled launch lip, like a ski jump, clearly higher at one end. Bottom row: (4) a broken-edge lane piece whose far end is snapped off into a jagged broken edge; (5) a broken-edge lane piece with a collapsed side and exposed underside; (6) a short straight lane segment with low side rails. All lane pieces are brushed stainless steel decks with a glowing cyan emissive strip down the centre, matte black hexagonal heat-tile borders, thin ornate gold trim lines along the edges, and grimy dark industrial plating on the undersides. Match the rendering style of the reference character sheets: stylized 3D anime game art, clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, flat colours, no painterly texture. Use the references for art style only; do not draw characters or people. Even neutral studio lighting, soft contact shadow under each piece. No text, no labels, no numbers, no logos, no vehicles.
+
+### concept-art/world/2027-01-01/sector1-skybridge/kit_sheet_B_structures_props.png
+
+- PICK. Kit sheet B (generated raw/kit_b.jpg, labels overlaid by script)
+- Tool: built-in cloud GenerateImage, aspect 16:9, 1280x720. Model, seed, steps and CFG are not exposed by the tool.
+- References: `concept-art/placeholders/2027-01-01/picks/hero_pick_seed1102.png`, `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png`
+- Date: 2027-01-01
+- Prompt:
+
+> A modular environment kit concept sheet for a game level, on a plain flat neutral light grey background. Show separate modular kit pieces, evenly spaced, each drawn from the same orthographic-like three-quarter elevated view, with clear gaps between pieces and nothing overlapping. Clean low-poly-friendly shapes with simple readable silhouettes. Pieces: (1) a floating building chunk: a broken wedge-shaped tower fragment of brushed stainless steel with matte black hexagonal heat-tile faces, gold filigree seams, a flat walkable rooftop, and a jagged rocky-industrial underside; (2) a tall vertical wall-run panel: a flat rectangular wall slab with a smooth stainless face, black hex tiles and a thin glowing cyan guide line along it; (3) a grind rail: a long thin steel rail on short posts with a glowing cyan strip along its top; (4) a low traffic barrier block, angular and faceted; (5) a taller barricade barrier with gold trim; (6) a cluster of debris props: broken steel plates, a chunk of black hexagonal tiles, a snapped gold-trimmed beam, and small rubble. Match the rendering style of the reference character sheets: stylized 3D anime game art, clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, flat colours, no painterly texture. Use the references for art style only; do not draw characters or people. Even neutral studio lighting, soft contact shadow under each piece. No text, no labels, no numbers, no logos, no vehicles.
+
+### concept-art/world/2027-01-01/sector1-skybridge/boss_gate_sector1.jpg
+
+- PICK. Sector 1 boss gate (raw/boss_gate.jpg)
+- Tool: built-in cloud GenerateImage, aspect 16:9, 1280x720. Model, seed, steps and CFG are not exposed by the tool.
+- References: `concept-art/placeholders/2027-01-01/picks/hero_pick_seed1102.png`, `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png`
+- Date: 2027-01-01
+- Prompt:
+
+> The Sector 1 boss gate of a shattered future-tech megastructure, seen from the player's approach on a glowing cyan skybridge lane. A monumental gate stands at the end of the lane: two tall angular pylons of brushed stainless steel with matte black hexagonal heat-tile panels and ornate gold-and-white filigree seams, joined by a heavy faceted arch. The gate doors are closed, dark industrial plating with a vertical seam, framed by a glowing crimson-red energy seal that reads as a locked boss entrance. In front of the gate, to one side, a small 3D-printer checkpoint alcove glows soft cyan. Behind the gate, a wide open circular arena is glimpsed, and a tall launch tower with two long horizontal mechanical catcher arms rises in the rust-red dusty sky, with floating broken building fragments drifting nearby. Strong readable silhouette, the gate centred and clearly the focal point, baked-lighting friendly simple shapes. Stylized 3D anime game environment concept art, matching the rendering style of the reference character sheets: clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, flat colours, no painterly texture. Use the references for art style only; do not draw characters or people. No text, no letters, no logos, no user interface, no vehicles.
+
+### concept-art/world/2027-01-01/sector1-skybridge/lighting_mood_thumbnail.jpg
+
+- Lighting mood thumbnail used on the palette card (raw/lighting_mood.jpg)
+- Tool: built-in cloud GenerateImage, aspect 16:9, 1280x720. Model, seed, steps and CFG are not exposed by the tool.
+- References: `concept-art/placeholders/2027-01-01/picks/hero_pick_seed1102.png`, `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png`
+- Date: 2027-01-01
+- Prompt:
+
+> A lighting mood study for a shattered future-tech skybridge level. A glowing cyan skybridge lane runs from the foreground toward a floating broken building chunk, with a grind rail beside it and a tall wall-run panel. Warm rust-red dusty sky with a low pale sun as the key light from the upper left, casting crisp warm-lit faces and cool shadowed faces on brushed stainless steel and matte black hexagonal heat tiles with gold trim. Cool dim fill light in the shadows, a pale rim light outlining the silhouettes against the sky, cyan emissive glow from the lane. Simple readable shapes, clear separation of light and shadow. Stylized 3D anime game environment concept art, matching the rendering style of the reference character sheets: clean thin dark outlines, crisp two-tone cel shading, flat colours, no painterly texture. Use the references for art style only; do not draw characters or people. No text, no labels, no logos, no vehicles.
+
+### concept-art/world/2027-01-01/01_establishing_wide.jpg
+
+- Vehicle-check redraw of pick 01 (raw/veh_01.jpg)
+- Tool: built-in cloud GenerateImage, aspect 16:9, 1280x720. Model, seed, steps and CFG are not exposed by the tool.
+- References: `concept-art/world/2027-01-01/01_establishing_wide.jpg`, `concept-art/placeholders/2027-01-01/picks/hero_pick_seed1102.png`, `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png`
+- Date: 2027-01-01
+- Prompt:
+
+> Redraw this scene. Keep the composition, camera, buildings, lanes, colours, lighting and art style of the first reference image exactly the same; only replace the vehicles. The self-driving vehicles are clearly original invented designs, not any real-world car: small hovering pod capsules, rounded egg-shaped shells with a single dark wraparound visor band and a glowing cyan ring underneath instead of wheels, plus a few asymmetric faceted wedge-shaped pods with flat angled panels. No wheels, no familiar sedan or coupe shapes. Keep it stylized 3D anime game art with clean thin dark outlines and crisp two-tone cel shading. No text, no logos.
+
+### concept-art/world/2027-01-01/02_traversal_lane_pov.jpg
+
+- Vehicle-check redraw of pick 02 (raw/veh_02.jpg)
+- Tool: built-in cloud GenerateImage, aspect 16:9, 1280x720. Model, seed, steps and CFG are not exposed by the tool.
+- References: `concept-art/world/2027-01-01/02_traversal_lane_pov.jpg`, `concept-art/placeholders/2027-01-01/picks/hero_pick_seed1102.png`, `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png`
+- Date: 2027-01-01
+- Prompt:
+
+> Redraw this scene. Keep the composition, camera, buildings, lanes, colours, lighting and art style of the first reference image exactly the same; only replace the vehicles. The self-driving vehicles are clearly original invented designs, not any real-world car: small hovering pod capsules, rounded egg-shaped shells with a single dark wraparound visor band and a glowing cyan ring underneath instead of wheels, plus a few asymmetric faceted wedge-shaped pods with flat angled panels. No wheels, no familiar sedan or coupe shapes. Keep it stylized 3D anime game art with clean thin dark outlines and crisp two-tone cel shading. No text, no logos.
+
+### raw/kit_a.jpg
+
+- DISCARDED first lane sheet: the ramp came out as a dip/valley, not a rising jump ramp
+- Tool: built-in cloud GenerateImage, aspect 16:9, 1280x720. Model, seed, steps and CFG are not exposed by the tool.
+- References: `concept-art/placeholders/2027-01-01/picks/hero_pick_seed1102.png`, `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png`
+- Date: 2027-01-01
+- Prompt:
+
+> A modular environment kit concept sheet for a game level, on a plain flat neutral light grey background. Show six separate modular kit pieces, evenly spaced in two rows of three, each drawn from the same orthographic-like three-quarter elevated view, with a small gap between pieces and nothing overlapping. Each piece is a clean low-poly-friendly shape with simple readable silhouette. Pieces: (1) a straight skybridge lane segment, a flat rectangular deck; (2) a curved skybridge lane segment bending 90 degrees; (3) a ramp lane segment rising to a jump lip; (4) a broken-edge lane piece whose far end is snapped off into a jagged broken edge; (5) another broken-edge lane piece with a collapsed side and exposed underside; (6) a short straight lane segment with low side rails. All lane pieces are brushed stainless steel decks with a glowing cyan emissive strip down the centre, matte black hexagonal heat-tile borders, thin ornate gold trim lines along the edges, and grimy dark industrial plating on the undersides. Match the rendering style of the reference character sheets: stylized 3D anime game art, clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, flat colours, no painterly texture. Use the references for art style only; do not draw characters or people. Even neutral studio lighting, soft contact shadow under each piece. No text, no labels, no numbers, no logos, no vehicles.
+
+## Notes
+
+- Nothing was committed to the repository.
+- `raw/` holds the unlabelled generated outputs, including the discarded first lane sheet.
+
+- 2027-01-01: Picks 01 and 02 were replaced with redrawn versions using original vehicle designs, made with the same cloud image tool.

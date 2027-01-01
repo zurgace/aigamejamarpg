@@ -14,6 +14,7 @@ Project files for the AI game jam ARPG.
 
 - [`concept-art/placeholders/2027-01-01/`](concept-art/placeholders/2027-01-01/) — placeholder style tests from 2027-01-01. Elf owns the final boss designs.
 - [`concept-art/world/2027-01-01/`](concept-art/world/2027-01-01/) — placeholder world concepts.
+- [`concept-art/world/2027-01-01/sector1-skybridge/`](concept-art/world/2027-01-01/sector1-skybridge/) — Sector 1 modular kit concepts.
 
 ## Animation mock-up
 

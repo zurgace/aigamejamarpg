@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using Game.Combat;
 using Game.Data;
 using Game.Player;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Game.Enemies
 {
@@ -43,6 +45,25 @@ namespace Game.Enemies
             }
         }
         public bool HoldsToken { get; private set; }
+        public bool CurrentMoveIsRed => _move != null && _move.red;
+        public bool HoldsRangedToken => HoldsToken && (CurrentMoveIsRanged || HasLiveShot());
+
+        bool CurrentMoveIsRanged
+        {
+            get
+            {
+                if (_move == null || _move.hits == null)
+                    return false;
+                if (_move.id == "rifle_beam")
+                    return true;
+                foreach (var hit in _move.hits)
+                {
+                    if (hit != null && hit.shape == EnemyHitShape.Projectile)
+                        return true;
+                }
+                return false;
+            }
+        }
         public bool IsCloaked => State == RobotState.Cloaked;
         public bool RevealCausedByHit { get; private set; }
         public int FightIndex { get; private set; } = 1;
@@ -84,6 +105,11 @@ namespace Game.Enemies
         bool _opened;
         EnemyMoveData _move;
         GunnerProjectile _liveShot;
+        readonly List<GunnerProjectile> _liveShots = new List<GunnerProjectile>();
+        LineRenderer _sight;
+        Vector3 _beamDirection;
+        bool _beamLocked;
+        bool _beamFired;
         Vector3 _lockedForward;
         float _floorY = 0.9f;
         Renderer _blade;
@@ -279,9 +305,10 @@ namespace Game.Enemies
 
         public void NotifyProjectileEnded(GunnerProjectile projectile)
         {
+            _liveShots.Remove(projectile);
             if (_liveShot == projectile)
                 _liveShot = null;
-            if (HoldsToken && State == RobotState.Recovery && _liveShot == null)
+            if (HoldsToken && State == RobotState.Recovery && !HasLiveShot())
                 ReleaseToken();
         }
 
@@ -301,7 +328,7 @@ namespace Game.Enemies
             float dist = HorizontalDistance();
             bool wantsAttack = dist <= Data.preferredMaxDistance + 0.4f && _cooldown <= 0;
             if (Data.kind == RobotKind.Gunner)
-                wantsAttack = dist >= 3f && dist <= 20f && _cooldown <= 0;
+                wantsAttack = dist >= 2f && dist <= (EnemyContentFactory.RifleEnabled() ? 24f : 20f) && _cooldown <= 0;
 
             if (CanCloakThisInstance && _cloakCooldown <= 0 && _visibleFrames > 180 && !HoldsToken && State != RobotState.Cloaked)
             {
@@ -309,9 +336,14 @@ namespace Game.Enemies
                 return;
             }
 
-            if (wantsAttack && _director != null && _director.TryAcquireToken(this))
+            var chosen = wantsAttack ? ChooseMove() : null;
+            if (chosen != null && _director != null && chosen.red && _director.RedAttackActive)
+                chosen = null;
+            if (chosen != null && _director != null && MoveIsRanged(chosen) && _director.RangedAttackActive)
+                chosen = null;
+            if (chosen != null && _director != null && _director.TryAcquireToken(this, MoveIsRanged(chosen), chosen.red))
             {
-                BeginMove(ChooseMove());
+                BeginMove(chosen);
                 return;
             }
 
@@ -340,7 +372,9 @@ namespace Game.Enemies
             if (State == RobotState.Telegraph)
             {
                 int lockFrames = _move.lockBeforeActiveFrames;
-                if (_frame > lockFrames)
+                if (_move != null && _move.id == "rifle_beam")
+                    TickBeamSight();
+                else if (_frame > lockFrames)
                     FacePlayer();
                 CurrentTelegraph = hit.parryable ? TelegraphKind.WhiteParryable : TelegraphKind.RedUnparryable;
                 SetTint(hit.parryable ? Color.white : RedTelegraph);
@@ -355,6 +389,8 @@ namespace Game.Enemies
                     _lockedForward = transform.forward;
                     if (hit.shape == EnemyHitShape.Projectile)
                         FireProjectile(hit);
+                    if (_move != null && _move.id == "rifle_beam")
+                        FireBeam(hit);
                 }
                 return;
             }
@@ -368,7 +404,9 @@ namespace Game.Enemies
                     HoldFloorHeight();
                 }
 
-                if (hit.shape != EnemyHitShape.Projectile)
+                if (_move != null && _move.id == "rifle_beam")
+                    TryBeamHit(hit);
+                else if (hit.shape != EnemyHitShape.Projectile)
                     TryHitPlayer(hit);
 
                 _frame--;
@@ -425,7 +463,8 @@ namespace Game.Enemies
             CurrentTelegraph = TelegraphKind.None;
             SetTint(_baseColor);
             SetBladeColor(StrikerBladeIdle);
-            if (_liveShot == null)
+            HideSight();
+            if (!HasLiveShot())
                 ReleaseToken();
             else
                 State = RobotState.Recovery;
@@ -471,8 +510,18 @@ namespace Game.Enemies
 
             if (Data.kind == RobotKind.Gunner && !_opened)
             {
+                var opener = EnemyContentFactory.RifleEnabled() ? FindMove("rifle_beam") : FindMove("aimed_shot");
+                if (opener != null && HorizontalDistance() >= opener.minRange && HorizontalDistance() <= opener.maxRange)
+                    return opener;
                 var shot = FindMove("aimed_shot");
                 if (shot != null)
+                    return shot;
+            }
+
+            if (Data.kind == RobotKind.Gunner && EnemyContentFactory.RifleEnabled() && _move == null && _lastAttackWasRed)
+            {
+                var shot = FindMove("aimed_shot");
+                if (shot != null && HorizontalDistance() >= shot.minRange && HorizontalDistance() <= shot.maxRange)
                     return shot;
             }
 
@@ -491,9 +540,14 @@ namespace Game.Enemies
                 {
                     if (move.enabledFromFight > FightIndex)
                         continue;
+                    float dist = HorizontalDistance();
+                    if (dist < move.minRange || dist > move.maxRange)
+                        continue;
                     if (move.red && _lastAttackWasRed)
                         continue;
                     if (_director != null && move.red && _director.RedAttackActive)
+                        continue;
+                    if (_director != null && MoveIsRanged(move) && _director.RangedAttackActive)
                         continue;
                     if (move.weight > bestWeight)
                     {
@@ -502,7 +556,31 @@ namespace Game.Enemies
                     }
                 }
             }
-            return best ?? Data.moves[0];
+            return best;
+        }
+
+        static bool MoveIsRanged(EnemyMoveData move)
+        {
+            if (move == null || move.hits == null)
+                return false;
+            if (move.id == "rifle_beam")
+                return true;
+            foreach (var hit in move.hits)
+            {
+                if (hit != null && hit.shape == EnemyHitShape.Projectile)
+                    return true;
+            }
+            return false;
+        }
+
+        bool HasLiveShot()
+        {
+            for (int i = _liveShots.Count - 1; i >= 0; i--)
+            {
+                if (_liveShots[i] == null || !_liveShots[i].IsAlive)
+                    _liveShots.RemoveAt(i);
+            }
+            return _liveShots.Count > 0;
         }
 
         EnemyMoveData FindMove(string id)
@@ -586,13 +664,17 @@ namespace Game.Enemies
             Vector3 dir = (_player.position + Vector3.up * 1.1f) - shot.transform.position;
             projectile.Launch(this, dir, hit.projectileSpeed, hit.projectileLifetime, hit.damage, hit.postureDamage);
             _liveShot = projectile;
+            _liveShots.Add(projectile);
             _director?.RegisterProjectile(projectile);
         }
 
         public void TickProjectile(float dt)
         {
-            if (_liveShot != null)
-                _liveShot.Tick(dt);
+            for (int i = _liveShots.Count - 1; i >= 0; i--)
+            {
+                if (_liveShots[i] != null)
+                    _liveShots[i].Tick(dt);
+            }
         }
 
         void MoveNeutral(float dist)
@@ -692,7 +774,8 @@ namespace Game.Enemies
         void EnterBreak()
         {
             ReleaseToken();
-            _liveShot?.Expire();
+            ExpireShots();
+            HideSight();
             _move = null;
             CurrentTelegraph = TelegraphKind.None;
             State = RobotState.Broken;
@@ -704,7 +787,8 @@ namespace Game.Enemies
         void Shutdown()
         {
             ReleaseToken();
-            _liveShot?.Expire();
+            ExpireShots();
+            HideSight();
             State = RobotState.Shutdown;
             CurrentTelegraph = TelegraphKind.None;
             SetColliders(false);
@@ -731,6 +815,125 @@ namespace Game.Enemies
         {
             foreach (var col in GetComponentsInChildren<Collider>())
                 col.enabled = enabled;
+        }
+
+        void TickBeamSight()
+        {
+            if (_player == null)
+                return;
+            EnsureSight();
+            int startup = CurrentHit() != null ? CurrentHit().startupFrames : 72;
+            int elapsed = startup - _frame;
+            Vector3 toPlayer = _player.position - transform.position;
+            toPlayer.y = 0f;
+            if (toPlayer.sqrMagnitude < 0.001f)
+                toPlayer = transform.forward;
+            if (elapsed < 42)
+            {
+                _beamLocked = false;
+                float sweep = Mathf.Sin(elapsed * 0.35f) * 10f;
+                _beamDirection = Quaternion.Euler(0f, sweep, 0f) * toPlayer.normalized;
+                FacePlayer();
+            }
+            else if (!_beamLocked)
+            {
+                _beamLocked = true;
+                _beamDirection = toPlayer.normalized;
+                transform.rotation = Quaternion.LookRotation(_beamDirection);
+            }
+
+            Vector3 origin = transform.position + Vector3.up * 1.2f;
+            Vector3 end = origin + _beamDirection * BeamLength(origin, _beamDirection);
+            _sight.enabled = true;
+            _sight.SetPosition(0, origin);
+            _sight.SetPosition(1, end);
+            _sight.startColor = RedTelegraph;
+            _sight.endColor = RedTelegraph;
+            _sight.startWidth = _beamLocked ? 0.12f : 0.04f;
+            _sight.endWidth = _sight.startWidth;
+        }
+
+        void FireBeam(EnemyHitData hit)
+        {
+            _beamFired = false;
+            if (!_beamLocked && _player != null)
+            {
+                Vector3 toPlayer = _player.position - transform.position;
+                toPlayer.y = 0f;
+                _beamDirection = toPlayer.sqrMagnitude > 0.001f ? toPlayer.normalized : transform.forward;
+                _beamLocked = true;
+            }
+            TryBeamHit(hit);
+        }
+
+        void TryBeamHit(EnemyHitData hit)
+        {
+            if (_beamFired || _player == null || hit == null)
+                return;
+            Vector3 origin = transform.position + Vector3.up * 1.2f;
+            Vector3 flat = _player.position - transform.position;
+            flat.y = 0f;
+            float along = Vector3.Dot(flat, _beamDirection);
+            if (along < 0f || along > 24f)
+                return;
+            Vector3 closest = _beamDirection * along;
+            Vector3 offset = flat - closest;
+            if (offset.magnitude > 0.6f)
+                return;
+            float length = BeamLength(origin, _beamDirection);
+            if (along > length + 0.05f)
+                return;
+            var vitals = _player.GetComponent<PlayerVitals>();
+            if (vitals == null)
+                return;
+            _beamFired = true;
+            vitals.ReceiveAttack(new AttackInfo
+            {
+                Attacker = gameObject,
+                Damage = hit.damage,
+                PostureDamage = hit.postureDamage,
+                Telegraph = TelegraphKind.RedUnparryable,
+                HitPoint = _player.position,
+                HitDirection = _beamDirection
+            });
+        }
+
+        float BeamLength(Vector3 origin, Vector3 direction)
+        {
+            if (Physics.Raycast(origin, direction, out RaycastHit hit, 24f, ~0, QueryTriggerInteraction.Ignore))
+            {
+                if (hit.collider.GetComponentInParent<PlayerVitals>() == null && hit.collider.GetComponentInParent<SquadRobot>() == null)
+                    return hit.distance;
+            }
+            return 24f;
+        }
+
+        void EnsureSight()
+        {
+            if (_sight != null)
+                return;
+            var go = new GameObject("RifleSight");
+            go.transform.SetParent(transform, false);
+            _sight = go.AddComponent<LineRenderer>();
+            _sight.positionCount = 2;
+            _sight.useWorldSpace = true;
+            _sight.material = new Material(Shader.Find("Sprites/Default"));
+            _sight.enabled = false;
+        }
+
+        void HideSight()
+        {
+            _beamLocked = false;
+            if (_sight != null)
+                _sight.enabled = false;
+        }
+
+        void ExpireShots()
+        {
+            for (int i = 0; i < _liveShots.Count; i++)
+                _liveShots[i]?.Expire();
+            _liveShots.Clear();
+            _liveShot = null;
         }
 
         void AttachBlade()

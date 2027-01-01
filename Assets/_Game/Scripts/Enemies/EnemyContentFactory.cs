@@ -21,6 +21,29 @@ namespace Game.Enemies
             return loaded != null ? loaded : Create(kind);
         }
 
+        public static bool RifleEnabled()
+        {
+            string scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            return scene == Game.Flow.GameFlow.Sector2Scene
+                || scene == Game.Flow.GameFlow.Sector3Scene
+                || scene == Game.Flow.GameFlow.Sector3ArenaScene
+                || scene == Game.Flow.GameFlow.Sector4Scene
+                || scene == Game.Flow.GameFlow.FinalScene;
+        }
+
+        public static EnemyData WithRifleBeam(EnemyData source)
+        {
+            if (source == null)
+                source = CreateGunner();
+            var data = Object.Instantiate(source);
+            var moves = new System.Collections.Generic.List<EnemyMoveData>(data.moves ?? new EnemyMoveData[0]);
+            moves.Add(Move("rifle_beam", "Charged beam", 4f, 24f, 0.8f, 300, 1, true,
+                Hit("rifle_beam", 72, 12, 60, false, 14f, 20f, EnemyHitShape.Line, 24f, 0f, 0f, 0f, 3f, 1.2f)));
+            data.moves = moves.ToArray();
+            data.moves[data.moves.Length - 1].lockBeforeActiveFrames = 30;
+            return data;
+        }
+
         public static EnemyData Create(RobotKind kind)
         {
             return kind switch

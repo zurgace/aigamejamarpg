@@ -21,13 +21,46 @@ namespace Game.Enemies
         {
             get
             {
-                foreach (var robot in _robots)
+                foreach (var director in FindObjectsByType<SquadDirector>())
                 {
-                    if (robot != null && robot.HoldsToken && robot.CurrentTelegraph == TelegraphKind.RedUnparryable)
+                    if (director != null && director.OwnsRedToken())
                         return true;
                 }
                 return false;
             }
+        }
+
+        public bool RangedAttackActive
+        {
+            get
+            {
+                foreach (var director in FindObjectsByType<SquadDirector>())
+                {
+                    if (director != null && director.OwnsRangedToken())
+                        return true;
+                }
+                return false;
+            }
+        }
+
+        bool OwnsRedToken()
+        {
+            foreach (var robot in _robots)
+            {
+                if (robot != null && robot.HoldsToken && robot.CurrentMoveIsRed)
+                    return true;
+            }
+            return false;
+        }
+
+        bool OwnsRangedToken()
+        {
+            foreach (var robot in _robots)
+            {
+                if (robot != null && robot.HoldsRangedToken)
+                    return true;
+            }
+            return false;
         }
 
         readonly List<SquadRobot> _robots = new List<SquadRobot>();
@@ -80,11 +113,15 @@ namespace Game.Enemies
             MaybeAdvanceWaves();
         }
 
-        public bool TryAcquireToken(SquadRobot robot)
+        public bool TryAcquireToken(SquadRobot robot, bool ranged, bool red)
         {
             if (robot == null || robot.HoldsToken || Cleared)
                 return false;
             if (_gapTimer > 0)
+                return false;
+            if (ranged && RangedAttackActive)
+                return false;
+            if (red && RedAttackActive)
                 return false;
 
             int held = 0;
@@ -170,6 +207,8 @@ namespace Game.Enemies
         void Spawn(SquadSlot slot)
         {
             var data = EnemyContentFactory.LoadOrCreate(slot.kind);
+            if (slot.kind == RobotKind.Gunner && EnemyContentFactory.RifleEnabled())
+                data = EnemyContentFactory.WithRifleBeam(data);
 
             // TODO: swap the R-2 Lancer capsule for the infiltrator prefab once the FBX import and Humanoid avatar are confirmed in the Editor. Keep the capsule collider.
             var capsule = GameObject.CreatePrimitive(PrimitiveType.Capsule);

@@ -86,6 +86,10 @@ namespace Game.Enemies
         GunnerProjectile _liveShot;
         Vector3 _lockedForward;
         float _floorY = 0.9f;
+        Renderer _blade;
+        Material _bladeMaterial;
+        static readonly Color RedTelegraph = new Color(0.878f, 0.251f, 0.184f);
+        static readonly Color StrikerBladeIdle = new Color(0.122f, 0.780f, 0.604f);
 
         public event System.Action<GameObject, GameObject, int> OnEnemyParried;
 
@@ -130,6 +134,8 @@ namespace Game.Enemies
             _hp = data.maxHp;
             _posture = 0f;
             _floorY = transform.position.y;
+            if (data != null && data.kind == RobotKind.Striker)
+                AttachBlade();
             State = RobotState.Spawning;
             _frame = 48;
             SetColliders(false);
@@ -262,6 +268,7 @@ namespace Game.Enemies
                 _frame = 24;
                 CurrentTelegraph = TelegraphKind.None;
                 SetTint(_baseColor);
+                SetBladeColor(StrikerBladeIdle);
             }
         }
 
@@ -336,7 +343,8 @@ namespace Game.Enemies
                 if (_frame > lockFrames)
                     FacePlayer();
                 CurrentTelegraph = hit.parryable ? TelegraphKind.WhiteParryable : TelegraphKind.RedUnparryable;
-                SetTint(hit.parryable ? Color.white : Color.red);
+                SetTint(hit.parryable ? Color.white : RedTelegraph);
+                SetBladeColor(hit.parryable ? Color.white : RedTelegraph);
                 _frame--;
                 if (_frame <= 0)
                 {
@@ -378,6 +386,7 @@ namespace Game.Enemies
                         _frame = Mathf.Max(1, hit.recoveryFrames);
                         CurrentTelegraph = TelegraphKind.None;
                         SetTint(_baseColor);
+                        SetBladeColor(StrikerBladeIdle);
                     }
                 }
                 return;
@@ -402,6 +411,7 @@ namespace Game.Enemies
             State = RobotState.Telegraph;
             _frame = hit != null ? hit.startupFrames : 1;
             CurrentTelegraph = hit != null && hit.parryable ? TelegraphKind.WhiteParryable : TelegraphKind.RedUnparryable;
+            SetBladeColor(hit != null && hit.parryable ? Color.white : RedTelegraph);
             _attackId = CombatEvents.NextAttackId();
             CombatEvents.RaiseEnemyAttackStarted(gameObject, _attackId, CurrentTelegraph);
         }
@@ -414,6 +424,7 @@ namespace Game.Enemies
             _move = null;
             CurrentTelegraph = TelegraphKind.None;
             SetTint(_baseColor);
+            SetBladeColor(StrikerBladeIdle);
             if (_liveShot == null)
                 ReleaseToken();
             else
@@ -675,6 +686,7 @@ namespace Game.Enemies
             State = RobotState.Flinch;
             _frame = Data.flinchFrames;
             SetTint(_baseColor);
+            SetBladeColor(StrikerBladeIdle);
         }
 
         void EnterBreak()
@@ -686,6 +698,7 @@ namespace Game.Enemies
             State = RobotState.Broken;
             _brokenFrames = Mathf.RoundToInt(Data.brokenDuration * 60f);
             SetTint(new Color(1f, 0.85f, 0.2f));
+            SetBladeColor(StrikerBladeIdle);
         }
 
         void Shutdown()
@@ -696,6 +709,7 @@ namespace Game.Enemies
             CurrentTelegraph = TelegraphKind.None;
             SetColliders(false);
             SetTint(new Color(0.15f, 0.15f, 0.16f));
+            SetBladeColor(StrikerBladeIdle);
             _director?.NotifyShutdown(this);
         }
 
@@ -717,6 +731,37 @@ namespace Game.Enemies
         {
             foreach (var col in GetComponentsInChildren<Collider>())
                 col.enabled = enabled;
+        }
+
+        void AttachBlade()
+        {
+            var blade = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            blade.name = "ShardlineEdge";
+            blade.transform.SetParent(transform, false);
+            blade.transform.localPosition = new Vector3(0.45f, 0.15f, 0.55f);
+            blade.transform.localRotation = Quaternion.Euler(0f, 0f, 18f);
+            blade.transform.localScale = new Vector3(0.08f, 0.04f, 1.35f);
+            var collider = blade.GetComponent<Collider>();
+            if (collider != null)
+                collider.enabled = false;
+            _blade = blade.GetComponent<Renderer>();
+            _bladeMaterial = _blade.material;
+            SetBladeColor(StrikerBladeIdle);
+        }
+
+        void SetBladeColor(Color color)
+        {
+            if (_bladeMaterial == null)
+                return;
+            if (_bladeMaterial.HasProperty("_BaseColor"))
+                _bladeMaterial.SetColor("_BaseColor", color);
+            else
+                _bladeMaterial.color = color;
+            if (_bladeMaterial.HasProperty("_EmissionColor"))
+            {
+                _bladeMaterial.EnableKeyword("_EMISSION");
+                _bladeMaterial.SetColor("_EmissionColor", color * (color == StrikerBladeIdle ? 0.6f : 1.4f));
+            }
         }
 
         void SetTint(Color color)

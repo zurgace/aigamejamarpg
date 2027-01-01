@@ -1,0 +1,159 @@
+{
+  "fps": 60,
+  "feel": {
+    "blend_seconds": 0.12,
+    "hitstop_light_frames": 4,
+    "hitstop_heavy_frames": 7,
+    "counter_hitstop_frames": 12,
+    "counter_slowdown_frames": 16,
+    "counter_slowdown_scale": 0.5,
+    "near_miss_slowdown_frames": 12,
+    "near_miss_slowdown_scale": 0.5,
+    "victim_shake_metres": 0.035,
+    "knockback_light_metres": 0.35,
+    "knockback_heavy_metres": 0.95,
+    "camera_kick_metres": 0.05
+  },
+  "clips": {
+    "Stand": {
+      "frames": 180,
+      "loop": true
+    },
+    "Jog": {
+      "frames": 42,
+      "loop": true,
+      "speed": 3.8
+    },
+    "Sprint": {
+      "frames": 30,
+      "loop": true,
+      "speed": 8.0
+    },
+    "Attack_Light1": {
+      "frames": 66,
+      "loop": false,
+      "draw": 5,
+      "active": [
+        11,
+        14
+      ],
+      "contact": 12,
+      "cancel_from": 20,
+      "sheathe": 50
+    },
+    "Attack_Light1_Whiff": {
+      "frames": 84,
+      "loop": false,
+      "draw": 5,
+      "active": [
+        11,
+        14
+      ],
+      "contact": 12,
+      "cancel_from": 38,
+      "sheathe": 68
+    },
+    "Hit_Light": {
+      "frames": 26,
+      "loop": false,
+      "cancel_from": 18
+    },
+    "Hit_Heavy": {
+      "frames": 52,
+      "loop": false,
+      "cancel_from": 42
+    },
+    "Dodge": {
+      "frames": 26,
+      "loop": false,
+      "invulnerable": [
+        2,
+        13
+      ],
+      "cancel_from": 15,
+      "move": {
+        "frames": [
+          0,
+          12
+        ],
+        "left": 0.95,
+        "forward": 0.0
+      }
+    },
+    "Mob_Stand": {
+      "frames": 120,
+      "loop": true
+    },
+    "Mob_Attack": {
+      "frames": 64,
+      "loop": false,
+      "telegraph": [
+        0,
+        27
+      ],
+      "active": [
+        31,
+        34
+      ],
+      "contact": 32,
+      "cancel_from": 58,
+      "move": {
+        "frames": [
+          25,
+          32
+        ],
+        "left": 0.0,
+        "forward": 0.4
+      }
+    },
+    "Mob_Attack_Whiff": {
+      "frames": 90,
+      "loop": false,
+      "telegraph": [
+        0,
+        27
+      ],
+      "active": [
+        31,
+        34
+      ],
+      "contact": 32,
+      "cancel_from": 84,
+      "move": {
+        "frames": [
+          25,
+          32
+        ],
+        "left": 0.0,
+        "forward": 0.4
+      }
+    },
+    "Mob_Hit_Light": {
+      "frames": 26,
+      "loop": false,
+      "cancel_from": 20
+    },
+    "Mob_Hit_Heavy": {
+      "frames": 52,
+      "loop": false,
+      "cancel_from": 48
+    },
+    "Mob_Dodge": {
+      "frames": 30,
+      "loop": false,
+      "invulnerable": [
+        2,
+        13
+      ],
+      "cancel_from": 17,
+      "move": {
+        "frames": [
+          1,
+          13
+        ],
+        "left": 0.0,
+        "forward": -0.75
+      }
+    }
+  }
+}

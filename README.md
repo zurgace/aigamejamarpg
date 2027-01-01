@@ -10,3 +10,7 @@ Project files for the AI game jam ARPG.
 ## Concept art
 
 - [`concept-art/placeholders/2027-01-01/`](concept-art/placeholders/2027-01-01/) — placeholder style tests from 2027-01-01. Elf owns the final boss designs.
+
+## Animation mock-up
+
+- [`hero-animation-mockup/`](hero-animation-mockup/) — placeholder hero and mob robots with stand, jog, sprint, attack, hit and dodge clips, plus a browser viewer.

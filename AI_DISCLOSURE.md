@@ -65,3 +65,12 @@ Repo: `concept-art/placeholders/2027-01-01/`
 - The Klein shade pass changed very little. A difference image shows mostly edge shifts, and no clear new cel shadow bands were added.
 - Glaive seed 2201 has extra loose blades: one floats beside her head and one sits by her legs. Seeds 2203 and 2204 hold the glaive in hand, so their hands are not empty. Hero seeds 1101 and 1104 have the sheathed blade crossing the front of the body.
 - No costume drifted toward colonial dress. Every character reads as an adult. Nothing is explicit, and there are no school elements.
+
+# 2027-01-01: Hero animation mock-up
+
+**PLACEHOLDERS.** Two faceless robot stand-ins and 14 clips in `hero-animation-mockup/`, used to tune movement and hits before Elf's art arrives.
+
+- **AI tool:** Claude Opus 5.6, running as a Cursor cloud agent. It wrote the Python code that defines the meshes, skeleton and every pose, and the browser viewer.
+- **Other tools (not AI):** Blender 5.2.6 for building and export, three.js 0.170.0 (MIT) for the viewer.
+- **Not used:** image or 3D generators, motion capture, Mixamo, or assets, animations or code from any game.
+- **Reference:** written descriptions, public frame data and guides for Sekiro, Metal Gear Rising, Guilty Gear Strive, Tekken 7 and 8, Street Fighter 6 and Melee.

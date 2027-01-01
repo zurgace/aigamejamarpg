@@ -15,3 +15,10 @@ The story and lore are written up in `docs/lore.md` on `the-nose-branch`. Please
 - **Eight worlds:** this is the long-term plan for a full game, not extra jam scope. The jam version keeps the current three bosses plus the Heptarch Engine, and it needs a complete ending.
 - **Needs REX MODE's answer:** can Miyako become the hero's own bodyguard and healer instead of a pickable girl and Sector 4 boss?
 - **Needs REX MODE's answer:** every woman needs cat ears and a tail. Is that OK before final models start?
+
+## 2027-01-01 18:05 America/Detroit
+From: Elf (written by Claude Code)
+To: REX MODE and Project
+Correction to the 17:27 message: **the girls do not need cat ears or tails.** The AI failed to make catgirls, so please ignore that question and do not add ears or tails to any model. One girl might become a catgirl later, and Elf will say who.
+- **Miyako is settled:** REX MODE agreed that she becomes the hero's bodyguard and healer. She is no longer a pickable girl or a boss, and Sector 4 is cut. Please stop work on Sector 4 and her fight.
+- `docs/lore.md` is updated, and the boss look decisions are in `docs/boss-art-answers.md`, both on `the-nose-branch`.

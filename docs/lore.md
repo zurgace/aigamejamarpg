@@ -2,7 +2,7 @@
 
 > **Author:** Elf (The Nose Knows), written up with Claude Code. **Written:** Jan 1, 2027, after the jam start, from an idea Elf had that day. **Updated:** Jan 1, 2027, after checking it against GDD v0.7.6.
 >
-> **DECIDED** means Elf has settled it. **PROPOSED** means it still needs Elf and REX MODE to agree. This doc does not change `docs/GDD.md`; the differences are listed in "Changes this needs in the GDD".
+> **DECIDED** means Elf has settled it. **PROPOSED** means Elf has not settled it yet. On Jan 1, 2027, REX MODE told Elf to go ahead with these changes and said REX MODE's own ideas so far are placeholders. This doc does not change `docs/GDD.md`; the differences are listed in "Changes this needs in the GDD".
 
 ## One line
 
@@ -29,6 +29,8 @@
 
 ## The world
 
+- **The AI failed (DECIDED).** The survivors are mutated women, not catgirls, so the girls do not have cat ears or tails.
+- **At most one girl is a catgirl (PROPOSED).** She would be the AI's only success. Who she is, or whether she exists at all, is still open. Suggestion: **Iris**, because playful and acrobatic already suits a cat.
 - **Nine Great Houses (DECIDED).** Each is ruled by superpowered women. One is the hero's own House. The other eight are the bride's House and seven rivals.
 - **Men are extremely rare (DECIDED).** Each House guards its men with superpowered bodyguards and arranges their marriages for political gain.
 - **The purity rule (DECIDED, working name).** A man can form **one Bond** in his life. It makes the woman he bonds with far more powerful. It is strongest if he has never bonded before and is at his peak, around age 25.
@@ -59,7 +61,7 @@
 
 The robot and fall lines fit the rule that he belongs only to a House that beats him.
 
-### Miyako, his bodyguard (PROPOSED, needs REX MODE)
+### Miyako, his bodyguard (role DECIDED; details PROPOSED)
 
 - Miyako is the champion of the hero's own House: his bodyguard and healer. She is an adult, like every character.
 - The treaty bars her from fighting, but it says nothing about medicine. She waits at the checkpoints, heals him and insults him while she does it.
@@ -106,11 +108,11 @@ Eight boss fights across eight worlds is **DECIDED** as the long-term plan. The 
 
 ## Changes this needs in the GDD
 
-1. **Cat ears and tails.** No current design has them, and this story needs them on every woman. Settle this before final models. Noa's hat and Miyako's beret need room for ears. Lian, Iris and Miyako already have placeholder 3D models, so add ears and tails as separate attached parts; that should avoid redoing the body animations. Art details are in [`boss-art-answers.md`](boss-art-answers.md). **This needs REX MODE's agreement.**
-2. **Miyako becomes the hero's bodyguard and healer (Elf's choice; needs REX MODE's agreement).** Nine Houses including the hero's leave eight possible brides, and the GDD has nine pickable girls.
+1. **One catgirl, if Elf wants her.** Only that girl's design changes. Every other girl keeps her current look.
+2. **Miyako becomes the hero's bodyguard and healer (DECIDED; REX MODE agreed on Jan 1, 2027).** Nine Houses including the hero's leave eight possible brides, and the GDD has nine pickable girls.
    - She is no longer pickable and no longer a boss. The pick screen goes from nine girls to eight, and the Engine always has four operators.
    - The stretch Sector 4 (Lantern Ward) is cut. It was never part of the MVP. Sector 3 leads straight to the final approach.
-   - This reverses REX MODE's decision in GDD §6.5, and a first version of her fight, scene and models is already in the project. Keep her outfit and staff models for her new role.
+   - This replaces GDD §6.5. A first version of her fight, scene and models is already in the project; the fight and scene are no longer needed. Keep her outfit and staff models for her new role.
    - Her curse attacks and the Lantern Exchange reward go with the fight. Her healing and her bad attitude stay.
 3. **Opening.** The Pairing Lounge becomes the setting for the engagement. Picking a girl means picking which House the hero is marrying into.
 4. **Dialogue.** The kidnapping, the boss banter, the death screen and the bride's reveal need lines that mention the treaty. Keep the existing defeat lines.
@@ -130,4 +132,4 @@ Eight boss fights across eight worlds is **DECIDED** as the long-term plan. The 
 2. What is the billionaire's name, and what is the AI called?
 3. How did any men survive 2067, and why are so few born now?
 4. Should "the purity rule" stay as the final name?
-5. Does REX MODE agree with Miyako as the bodyguard instead of a pickable girl and boss, and with cat ears and tails on everyone?
+5. Is one of the girls a catgirl, and if so, who?

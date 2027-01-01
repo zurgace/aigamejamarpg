@@ -15,6 +15,7 @@ namespace Game.Enemies
         public bool Cleared { get; private set; }
         public bool Active { get; private set; }
         public string Hint { get; private set; }
+        public bool SuppressScrap { get; set; }
         public bool RedAttackActive
         {
             get
@@ -116,9 +117,10 @@ namespace Game.Enemies
             if (robot == null || _killedSlots.Contains(robot.SlotId))
                 return;
             _killedSlots.Add(robot.SlotId);
-            int scrap = robot.Data != null ? robot.Data.scrap : 0;
+            int scrap = SuppressScrap ? 0 : (robot.Data != null ? robot.Data.scrap : 0);
             ScrapAwarded += scrap;
-            Game.Flow.RunState.Ensure().CreditScrap(robot.SlotId, scrap);
+            if (scrap > 0)
+                Game.Flow.RunState.Ensure().CreditScrap(robot.SlotId, scrap);
             Hint = "Press Deathblow.";
         }
 

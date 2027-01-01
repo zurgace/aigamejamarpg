@@ -12,6 +12,12 @@ EditorBuildSettings:
     path: Assets/_Game/Scenes/Opening.unity
     guid: ff0d4410da37496592fe338f865ac1ba
   - enabled: 1
+    path: Assets/_Game/Scenes/Tutorial.unity
+    guid: 7c3265458f734faba7781274abcf6e5d
+  - enabled: 1
+    path: Assets/_Game/Scenes/HomeBase_Printer.unity
+    guid: ec3fda711d8243f5bf6ee53465ad3d74
+  - enabled: 1
     path: Assets/_Game/Scenes/Sector1_Skybridge.unity
     guid: e70601276d3046ab83e776f67fe2293f
   - enabled: 1

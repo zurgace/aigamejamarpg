@@ -48,6 +48,10 @@ namespace Game.Enemies
         public int FightIndex { get; private set; } = 1;
         public bool ForceRedOpener { get; set; }
         public bool CanCloakThisInstance { get; set; }
+        public string ForcedMoveId { get; set; }
+        public bool LessonInvulnerable { get; set; }
+        public bool SawParry { get; private set; }
+        public bool SawDodge { get; private set; }
 
         public Transform Transform => transform;
         public bool IsAlive => State != RobotState.Shutdown;
@@ -101,6 +105,7 @@ namespace Game.Enemies
                 return;
             if (result == ContactResult.Perfect || result == ContactResult.Normal)
             {
+                SawParry = true;
                 NotifyParried(result == ContactResult.Perfect ? ParryResult.Perfect : ParryResult.Normal, defender);
                 OnEnemyParried?.Invoke(attacker, defender, attackId);
             }
@@ -194,6 +199,8 @@ namespace Game.Enemies
         {
             if (!IsAlive || State == RobotState.Spawning)
                 return;
+            if (LessonInvulnerable)
+                return;
 
             if (State == RobotState.Cloaked || State == RobotState.Reveal)
                 RevealFromHit();
@@ -225,7 +232,7 @@ namespace Game.Enemies
 
         public void ApplyPostureDamage(float amount, GameObject source)
         {
-            if (!IsAlive || State == RobotState.Broken || amount <= 0f)
+            if (!IsAlive || State == RobotState.Broken || amount <= 0f || LessonInvulnerable)
                 return;
             _posture = Mathf.Min(MaxPosture, _posture + amount);
             _timeSincePosture = 0f;
@@ -428,6 +435,13 @@ namespace Game.Enemies
 
         EnemyMoveData ChooseMove()
         {
+            if (!string.IsNullOrEmpty(ForcedMoveId))
+            {
+                var forced = FindMove(ForcedMoveId);
+                if (forced != null)
+                    return forced;
+            }
+
             if (ForceRedOpener && !_opened)
             {
                 var red = FindMove(Data.kind == RobotKind.Lancer ? "lunging_stab" : "low_sweep");

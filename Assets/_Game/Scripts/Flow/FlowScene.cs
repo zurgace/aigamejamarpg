@@ -64,8 +64,6 @@ namespace Game.Flow
                 case FlowScreen.Opening:
                     if (_kidnapping)
                     {
-                        if (confirm)
-                            GameFlow.Load(GameFlow.Sector1Scene);
                     }
                     else
                     {
@@ -117,6 +115,7 @@ namespace Game.Flow
             _kidnapping = true;
             _focus = 0;
             _confirmLatch = true;
+            Game.Greybox.PairingLoungeBootstrap.Instance?.BeginAfterPick();
         }
 
         void OnGUI()
@@ -130,9 +129,7 @@ namespace Game.Flow
                     DrawTitle();
                     break;
                 case FlowScreen.Opening:
-                    if (_kidnapping)
-                        DrawKidnapping();
-                    else
+                    if (!_kidnapping)
                         DrawPick();
                     break;
                 case FlowScreen.Sector3:

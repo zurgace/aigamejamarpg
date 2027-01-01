@@ -7,6 +7,8 @@ namespace Game.Flow
     {
         public const string TitleScene = "Title";
         public const string OpeningScene = "Opening";
+        public const string TutorialScene = "Tutorial";
+        public const string HomeBaseScene = "HomeBase_Printer";
         public const string Sector1Scene = "Sector1_Skybridge";
         public const string BossScene = "Greybox_Arena";
         public const string Sector3Scene = "Sector3_Approach";

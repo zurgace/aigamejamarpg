@@ -185,6 +185,9 @@ namespace Game.Flow
                 case "S3_CP": return 0;
                 case "S3_GATE": return 1;
                 case "S3_ARENA": return 2;
+                case "T0": return 0;
+                case "T0_Combat": return 1;
+                case "K1": return 0;
                 default: return 0;
             }
         }

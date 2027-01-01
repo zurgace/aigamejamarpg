@@ -15,6 +15,9 @@ namespace Game.Flow
         public string printerId = "sector1_k1";
         public Transform standingSpot;
         public float interactionRadius = 2f;
+        public bool useFixedUiCamera;
+        public Vector3 uiCameraPosition;
+        public Vector3 uiCameraLookAt;
 
         static readonly string[] Ids = { "tempered_edge", "posture_breaker", "reinforced_plating", "twin_thrusters" };
         static readonly string[] Names = { "Tempered Edge", "Posture Breaker", "Reinforced Plating", "Twin Thrusters" };
@@ -280,9 +283,17 @@ namespace Game.Flow
                 _uiCamera = go.AddComponent<Camera>();
                 _uiCamera.fieldOfView = 55f;
             }
-            Vector3 origin = standingSpot != null ? standingSpot.position : transform.position;
-            _uiCamera.transform.position = origin + new Vector3(4f, 2f, 3f);
-            _uiCamera.transform.LookAt(origin + new Vector3(-1.2f, 1.4f, 0f));
+            if (useFixedUiCamera)
+            {
+                _uiCamera.transform.position = uiCameraPosition;
+                _uiCamera.transform.LookAt(uiCameraLookAt);
+            }
+            else
+            {
+                Vector3 origin = standingSpot != null ? standingSpot.position : transform.position;
+                _uiCamera.transform.position = origin + new Vector3(4f, 2f, 3f);
+                _uiCamera.transform.LookAt(origin + new Vector3(-1.2f, 1.4f, 0f));
+            }
             _uiCamera.enabled = true;
             if (_gameCamera != null)
                 _gameCamera.enabled = false;

@@ -57,6 +57,20 @@ namespace Game.Flow
                 return;
             }
 
+            if (name == GameFlow.TutorialScene)
+            {
+                if (FindAnyObjectByType<Game.Greybox.TutorialBootstrap>() == null)
+                    new GameObject("TutorialBootstrap").AddComponent<Game.Greybox.TutorialBootstrap>();
+                return;
+            }
+
+            if (name == GameFlow.HomeBaseScene)
+            {
+                if (FindAnyObjectByType<Game.Greybox.HomeBasePrinterBootstrap>() == null)
+                    new GameObject("HomeBasePrinterBootstrap").AddComponent<Game.Greybox.HomeBasePrinterBootstrap>();
+                return;
+            }
+
             if (name == GameFlow.Sector1Scene)
             {
                 if (FindAnyObjectByType<Game.Greybox.Sector1SkybridgeBootstrap>() == null)
@@ -96,6 +110,9 @@ namespace Game.Flow
                 existing = go.AddComponent<FlowScene>();
             }
             existing.screen = screen.Value;
+
+            if (screen == FlowScreen.Opening && FindAnyObjectByType<Game.Greybox.PairingLoungeBootstrap>() == null)
+                new GameObject("PairingLoungeBootstrap").AddComponent<Game.Greybox.PairingLoungeBootstrap>();
 
             if (Camera.main == null)
             {

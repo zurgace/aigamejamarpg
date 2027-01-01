@@ -1,0 +1,26 @@
+[
+  {
+    "name": "s1_arrival_deck_12x12",
+    "lod0_tris": 280,
+    "lod1_tris": 120,
+    "col_tris": 36
+  },
+  {
+    "name": "s1_tunnel_lift_24m",
+    "lod0_tris": 480,
+    "lod1_tris": 288,
+    "col_tris": 72
+  },
+  {
+    "name": "s1_landing_deck_stamina_6x8",
+    "lod0_tris": 128,
+    "lod1_tris": 96,
+    "col_tris": 12
+  },
+  {
+    "name": "s1_stepping_pad_4x4",
+    "lod0_tris": 104,
+    "lod1_tris": 72,
+    "col_tris": 12
+  }
+]

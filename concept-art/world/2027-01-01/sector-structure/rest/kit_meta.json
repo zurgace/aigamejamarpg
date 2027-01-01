@@ -1,0 +1,20 @@
+[
+  {
+    "name": "shared_rest_room_12x12",
+    "lod0_tris": 708,
+    "lod1_tris": 324,
+    "col_tris": 84
+  },
+  {
+    "name": "shared_rest_pad_2x2",
+    "lod0_tris": 116,
+    "lod1_tris": 84,
+    "col_tris": 12
+  },
+  {
+    "name": "shared_rest_baselink_console_2x2",
+    "lod0_tris": 236,
+    "lod1_tris": 108,
+    "col_tris": 12
+  }
+]

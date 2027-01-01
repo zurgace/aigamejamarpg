@@ -1,0 +1,26 @@
+[
+  {
+    "file": "s3_hall_turn90_6x6.fbx",
+    "ok": true,
+    "lod0_tris": 180,
+    "uv_layers": 2
+  },
+  {
+    "file": "s3_hall_widen_4to18.fbx",
+    "ok": true,
+    "lod0_tris": 60,
+    "uv_layers": 2
+  },
+  {
+    "file": "s3_jq_entry_arch_6x6.fbx",
+    "ok": true,
+    "lod0_tris": 204,
+    "uv_layers": 2
+  },
+  {
+    "file": "s3_landing_deck_stamina_6x8.fbx",
+    "ok": true,
+    "lod0_tris": 128,
+    "uv_layers": 2
+  }
+]

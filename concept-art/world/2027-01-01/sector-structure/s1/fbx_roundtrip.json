@@ -1,0 +1,26 @@
+[
+  {
+    "file": "s1_arrival_deck_12x12.fbx",
+    "ok": true,
+    "lod0_tris": 280,
+    "uv_layers": 2
+  },
+  {
+    "file": "s1_landing_deck_stamina_6x8.fbx",
+    "ok": true,
+    "lod0_tris": 128,
+    "uv_layers": 2
+  },
+  {
+    "file": "s1_stepping_pad_4x4.fbx",
+    "ok": true,
+    "lod0_tris": 104,
+    "uv_layers": 2
+  },
+  {
+    "file": "s1_tunnel_lift_24m.fbx",
+    "ok": true,
+    "lod0_tris": 480,
+    "uv_layers": 2
+  }
+]

@@ -1,0 +1,83 @@
+{
+  "sector": "Sector 2 — Foundry Stacks (~94 m Wall-Run Quest)",
+  "required_moves": [
+    "double_jump",
+    "wall_run_trial",
+    "wall_jump_trial"
+  ],
+  "forbidden_requirements": [
+    "cliff_dive"
+  ],
+  "constants_from_s2_corrected": {
+    "single_jump_m": 5.542,
+    "jump_air_dash_m": 10.542,
+    "jump_double_jump_m": 8.92,
+    "jump_double_jump_air_dash_m": 13.92,
+    "wall_run_speed_mps": 8.5,
+    "wall_run_max_duration_s": 1.6,
+    "wall_run_max_distance_m": 13.6,
+    "wall_jump_lateral_speed_mps": 6,
+    "wall_jump_height_m": 2.2
+  },
+  "course_length_m": 94,
+  "segments": [
+    {
+      "id": "Entry_Trial_Pylon",
+      "length_m": 8,
+      "piece": "s2_trial_pylon_2x4",
+      "note": "Grants WallRunTrial inside jump-quest volume only."
+    },
+    {
+      "id": "G1_Double_Jump_Gap",
+      "takeoff_m": 12,
+      "gap_m": 12,
+      "landing_m": 8,
+      "max_reach_with_dj_dash_m": 13.92,
+      "margin_m": 1.92,
+      "shortfall_without_double_jump_m": 1.458,
+      "pass": true
+    },
+    {
+      "id": "W1_Single_Wall_Run",
+      "gap_m": 18,
+      "wall_piece": "s2_w1_wall_14x10",
+      "wall_length_m": 14,
+      "entry_jump_m": 2.5,
+      "required_wall_run_m": 12,
+      "wall_run_margin_m": 1.6,
+      "exit_jump_m": 3.5,
+      "exit_jump_margin_single_m": 2.042,
+      "landing_piece": "s2_w1_landing_deck_6x8",
+      "landing_m": 8,
+      "pass": true
+    },
+    {
+      "id": "W2_Wall_Run_Jump_Chain",
+      "gap_m": 20,
+      "reuses_g2_layout": [
+        "s2_g2_wall_left_12x10",
+        "s2_g2_divider_2m",
+        "s2_g2_wall_right_14x10",
+        "s2_g2_landing_6x8"
+      ],
+      "entry_jump_m": 2,
+      "left_wall_run_m": 8.5,
+      "left_run_margin_m": 5.1,
+      "wall_jump_lateral_gap_m": 2,
+      "wall_jump_forward_carry_m": 2.5,
+      "right_wall_run_m": 8.5,
+      "right_run_margin_m": 5.1,
+      "exit_jump_m": 2,
+      "total_comfortable_span_m": 23.5,
+      "margin_m": 3.5,
+      "pass": true
+    },
+    {
+      "id": "Exit_Gate_Deck",
+      "length_m": 8,
+      "piece": "s2_trial_exit_gate_6x6",
+      "note": "Clears WallRunTrial before pre-boss K1."
+    }
+  ],
+  "all_pass": true
+}

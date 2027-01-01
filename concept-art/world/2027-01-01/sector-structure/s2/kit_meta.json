@@ -1,0 +1,26 @@
+[
+  {
+    "name": "s2_trial_pylon_2x4",
+    "lod0_tris": 172,
+    "lod1_tris": 108,
+    "col_tris": 12
+  },
+  {
+    "name": "s2_w1_wall_14x10",
+    "lod0_tris": 196,
+    "lod1_tris": 132,
+    "col_tris": 12
+  },
+  {
+    "name": "s2_w1_landing_deck_6x8",
+    "lod0_tris": 128,
+    "lod1_tris": 96,
+    "col_tris": 12
+  },
+  {
+    "name": "s2_trial_exit_gate_6x6",
+    "lod0_tris": 204,
+    "lod1_tris": 108,
+    "col_tris": 36
+  }
+]

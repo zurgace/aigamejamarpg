@@ -1,0 +1,26 @@
+[
+  {
+    "name": "s3_hall_turn90_6x6",
+    "lod0_tris": 180,
+    "lod1_tris": 84,
+    "col_tris": 36
+  },
+  {
+    "name": "s3_hall_widen_4to18",
+    "lod0_tris": 60,
+    "lod1_tris": 60,
+    "col_tris": 12
+  },
+  {
+    "name": "s3_landing_deck_stamina_6x8",
+    "lod0_tris": 128,
+    "lod1_tris": 96,
+    "col_tris": 12
+  },
+  {
+    "name": "s3_jq_entry_arch_6x6",
+    "lod0_tris": 204,
+    "lod1_tris": 108,
+    "col_tris": 36
+  }
+]

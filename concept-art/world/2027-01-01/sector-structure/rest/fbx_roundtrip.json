@@ -1,0 +1,35 @@
+[
+  {
+    "file": "shared_rest_baselink_console_2x2.fbx",
+    "ok": true,
+    "lod0_tris": 236,
+    "uv_layers": 2,
+    "objects": [
+      "shared_rest_baselink_console_2x2_COL",
+      "shared_rest_baselink_console_2x2_LOD0",
+      "shared_rest_baselink_console_2x2_LOD1"
+    ]
+  },
+  {
+    "file": "shared_rest_pad_2x2.fbx",
+    "ok": true,
+    "lod0_tris": 116,
+    "uv_layers": 2,
+    "objects": [
+      "shared_rest_pad_2x2_COL",
+      "shared_rest_pad_2x2_LOD0",
+      "shared_rest_pad_2x2_LOD1"
+    ]
+  },
+  {
+    "file": "shared_rest_room_12x12.fbx",
+    "ok": true,
+    "lod0_tris": 708,
+    "uv_layers": 2,
+    "objects": [
+      "shared_rest_room_12x12_COL",
+      "shared_rest_room_12x12_LOD0",
+      "shared_rest_room_12x12_LOD1"
+    ]
+  }
+]

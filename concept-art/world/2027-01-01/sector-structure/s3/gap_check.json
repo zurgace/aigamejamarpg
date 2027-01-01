@@ -1,0 +1,70 @@
+{
+  "sector": "Sector 3 — Crown Spire (Anchor Halls + 300 m Spiral Jump Quest)",
+  "required_moves": [
+    "double_jump",
+    "wall_run",
+    "wall_jump",
+    "cliff_dive"
+  ],
+  "constants_from_s2_corrected": {
+    "single_jump_m": 5.542,
+    "jump_air_dash_m": 10.542,
+    "jump_double_jump_m": 8.92,
+    "jump_double_jump_air_dash_m": 13.92,
+    "wall_run_max_distance_m": 13.6
+  },
+  "segments": [
+    {
+      "id": "Crown_Anchor_Hallway_A",
+      "approx_length_m": 80,
+      "y_level_m": 0,
+      "gaps_m": 0,
+      "squads": [
+        "S3-S1"
+      ],
+      "pass": true
+    },
+    {
+      "id": "S3_RC_Rest_Room",
+      "length_m": 12,
+      "y_level_m": 0,
+      "piece": "shared_rest_room_12x12",
+      "pass": true
+    },
+    {
+      "id": "Crown_Anchor_Hallway_B",
+      "approx_length_m": 90,
+      "y_level_m": 0,
+      "gaps_m": 0,
+      "squads": [
+        "S3-S2",
+        "S3-S3"
+      ],
+      "pass": true
+    },
+    {
+      "id": "Spiral_S3A_Cliff_Dive",
+      "type": "cliff_dive",
+      "drop_m": 8,
+      "pass": true
+    },
+    {
+      "id": "Spiral_S3B_Double_Jump",
+      "type": "double_jump_air_dash",
+      "gap_m": 12,
+      "max_reach_m": 13.92,
+      "margin_m": 1.92,
+      "pass": true
+    },
+    {
+      "id": "Spiral_S3C_Wall_Run_Gate",
+      "type": "wall_run_jump_chain",
+      "total_span_m": 22,
+      "left_wall_m": 10,
+      "right_wall_m": 15,
+      "max_single_run_m": 13.6,
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}

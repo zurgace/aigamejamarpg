@@ -4254,3 +4254,33 @@ Previews in (local)
 
 - Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: Game Design Document v0.7.5 and refreshed fodder roster, Unity brief, robot arsenal, resources, sector structure and home-base specs. Fodder robots R-1 through R-10 die at 0 HP. A deathblow on a broken robot is an optional bonus.
 - Grok Bot, Jan 1, 2027: Shared mechanical break-apart on squad-robot shutdown, optional deathblow hint, deathblow lock that pauses the 3.0 s break timer, and +15 deathblow mana only when the cut kills a broken robot.
+
+## Sector structure kit — rest, S1, S2, S3
+
+## AI_DISCLOSURE Entry — Shared Rest Checkpoint Module (2027-01-01)
+
+- **Assets**: `shared_rest_room_12x12`, `shared_rest_pad_2x2`, `shared_rest_baselink_console_2x2` (FBX + GLB) and `T_Shared_RestCheckpoint_*.png` 512×512 textures.
+- **Tools used**: Procedural Blender 5.3.1 Python build script (`build_rest_kit.py`), Pillow texture script (`make_rest_textures.py`), and `export_kit.py` written/run with an AI assistant (Grok Bot).
+- **Generative image / 3D models used**: None.
+- **License / ownership**: Original procedural placeholder kit pieces for Asmongold AI Game Jam 2027 (Elf owns final art).
+
+## AI_DISCLOSURE Entry — Sector 1 Skybridge Structure Additions (2027-01-01)
+
+- **Assets**: `s1_arrival_deck_12x12`, `s1_tunnel_lift_24m`, `s1_landing_deck_stamina_6x8`, `s1_stepping_pad_4x4` (FBX + GLB), `gap_check.json`, and previews.
+- **Tools used**: Procedural Blender 5.3.1 Python build script (`build_s1_structure.py`) and `export_kit.py` written/run with an AI assistant (Grok Bot).
+- **Generative image / 3D models used**: None.
+- **License / ownership**: Original procedural placeholder kit pieces for Asmongold AI Game Jam 2027 (Elf owns final art).
+
+## AI_DISCLOSURE Entry — Sector 2 Foundry Structure Additions (2027-01-01)
+
+- **Assets**: `s2_trial_pylon_2x4`, `s2_w1_wall_14x10`, `s2_w1_landing_deck_6x8`, `s2_trial_exit_gate_6x6` (FBX + GLB), `gap_check.json`, and previews.
+- **Tools used**: Procedural Blender 5.3.1 Python build script (`build_s2_structure.py`) and `export_kit.py` written/run with an AI assistant (Grok Bot).
+- **Generative image / 3D models used**: None.
+- **License / ownership**: Original procedural placeholder kit pieces for Asmongold AI Game Jam 2027 (Elf owns final art).
+
+## AI_DISCLOSURE Entry — Sector 3 Crown Spire Structure Additions (2027-01-01)
+
+- **Assets**: `s3_hall_turn90_6x6`, `s3_hall_widen_4to18`, `s3_landing_deck_stamina_6x8`, `s3_jq_entry_arch_6x6` (FBX + GLB), `gap_check.json`, and previews.
+- **Tools used**: Procedural Blender 5.3.1 Python build script (`build_s3_structure.py`) and `export_kit.py` written/run with an AI assistant (Grok Bot).
+- **Generative image / 3D models used**: None.
+- **License / ownership**: Original procedural placeholder kit pieces for Asmongold AI Game Jam 2027 (Elf owns final art).

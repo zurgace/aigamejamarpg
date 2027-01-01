@@ -1,0 +1,65 @@
+{
+  "sector": "Sector 1 — Skybridge Causeway (Jump-and-Dash Quest)",
+  "required_moves": [
+    "single_jump",
+    "air_dash"
+  ],
+  "forbidden_requirements": [
+    "double_jump",
+    "wall_run",
+    "cliff_dive"
+  ],
+  "constants_from_s2_corrected": {
+    "single_jump_m": 5.542,
+    "jump_air_dash_m": 10.542,
+    "jump_double_jump_m": 8.92,
+    "jump_double_jump_air_dash_m": 13.92
+  },
+  "segments": [
+    {
+      "id": "Tunnel_to_Skybridge_Lift",
+      "type": "vertical_lift",
+      "rise_m": 24,
+      "piece": "s1_tunnel_lift_24m",
+      "stamina_cost": 0,
+      "pass": true
+    },
+    {
+      "id": "G01_G02_Broken_Spans",
+      "type": "jump_air_dash",
+      "gap_m": 8,
+      "max_reach_m": 10.542,
+      "margin_m": 2.542,
+      "clears_without_double_jump": true,
+      "pass": true
+    },
+    {
+      "id": "G03_G08_Floating_Shuttles",
+      "type": "jump_air_dash",
+      "gap_m": 8.5,
+      "max_reach_m": 10.542,
+      "margin_m": 2.042,
+      "clears_without_double_jump": true,
+      "pass": true
+    },
+    {
+      "id": "G09_G11_Facade_Step",
+      "type": "single_jump_stepping",
+      "gap_m": 4.5,
+      "max_reach_m": 5.542,
+      "margin_m": 1.042,
+      "piece": "s1_stepping_pad_4x4",
+      "pass": true
+    },
+    {
+      "id": "G09_G11_Facade_Dash",
+      "type": "jump_air_dash",
+      "gap_m": 8,
+      "max_reach_m": 10.542,
+      "margin_m": 2.542,
+      "piece": "s1_landing_deck_stamina_6x8",
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}

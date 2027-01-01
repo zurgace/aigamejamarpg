@@ -33,6 +33,7 @@ namespace Game.Flow
         public bool RiposteUnlocked => InRun && Level >= 6;
         public static event System.Action<int> OnLevelUp;
         public bool Sector1Blueprint { get; private set; }
+        public bool Sector4Enabled { get; private set; }
         public int RefinementCharges { get; private set; }
         public string PendingUpgradeId { get; private set; }
         readonly System.Collections.Generic.HashSet<string> _creditedSlots = new System.Collections.Generic.HashSet<string>();
@@ -146,6 +147,7 @@ namespace Game.Flow
             ReinforcedPlating = 0;
             TwinThrusters = 0;
             Sector1Blueprint = true;
+            Sector4Enabled = false;
             RefinementCharges = 0;
             _refinementBosses.Clear();
             HairIndex = HairPalette.Load();
@@ -181,6 +183,7 @@ namespace Game.Flow
             ReinforcedPlating = 0;
             TwinThrusters = 0;
             Sector1Blueprint = false;
+            Sector4Enabled = false;
             RefinementCharges = 0;
             _refinementBosses.Clear();
             PendingUpgradeId = null;

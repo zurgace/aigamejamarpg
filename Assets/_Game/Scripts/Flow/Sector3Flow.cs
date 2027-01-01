@@ -39,7 +39,7 @@ namespace Game.Flow
                     boss != null ? boss.transform : null,
                     120,
                     "sector3_boss",
-                    GameFlow.FinalScene);
+                    Sector4Route.AfterSector3());
             }
         }
     }

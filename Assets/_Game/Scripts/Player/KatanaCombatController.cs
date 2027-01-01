@@ -950,7 +950,7 @@ namespace Game.Player
             }
             if (_plungeLanded && _phase == AttackPhase.Recovery)
             {
-                _phaseTimer += Time.deltaTime;
+                _phaseTimer += CombatClock.StepSeconds;
                 if (_phaseTimer >= 0.30f)
                     CancelAttack();
             }

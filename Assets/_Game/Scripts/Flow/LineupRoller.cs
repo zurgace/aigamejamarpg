@@ -59,7 +59,7 @@ namespace Game.Flow
             }
 
             result.operatorIds = girls
-                .Where(g => g.id != pickedId && !result.bossIds.Contains(g.id))
+                .Where(g => g.id != pickedId && g.id != "G9" && !result.bossIds.Contains(g.id))
                 .Select(g => g.id)
                 .ToList();
             OrderOperators(result);

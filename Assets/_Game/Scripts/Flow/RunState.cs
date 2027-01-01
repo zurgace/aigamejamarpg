@@ -113,7 +113,7 @@ namespace Game.Flow
                 {
                     foreach (var girl in _roster.girls)
                     {
-                        if (girl == null || girl.id == ChosenId || Lineup.bossIds.Contains(girl.id))
+                        if (girl == null || girl.id == ChosenId || girl.id == "G9" || Lineup.bossIds.Contains(girl.id))
                             continue;
                         Lineup.operatorIds.Add(girl.id);
                     }

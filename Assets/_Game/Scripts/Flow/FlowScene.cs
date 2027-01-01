@@ -231,7 +231,7 @@ namespace Game.Flow
         void DrawPick()
         {
             var run = RunState.Ensure();
-            GUI.Box(new Rect(40, 30, Screen.width - 80, Screen.height - 60), "Pick 1 of 8");
+            GUI.Box(new Rect(40, 30, Screen.width - 80, Screen.height - 60), "Pick 1 of 9");
             GUI.Label(new Rect(60, 60, Screen.width - 120, 24), "Choose the girl for this run. The three bosses follow the fixed slot order.");
 
             var girls = run.Girls();
@@ -243,7 +243,7 @@ namespace Game.Flow
                 var girl = girls[i];
                 if (girl == null)
                     continue;
-                var rect = new Rect(80, 100 + i * 42, 360, 36);
+                var rect = new Rect(80, 92 + i * 36, 360, 32);
                 if (rect.Contains(Event.current.mousePosition))
                     hovered = girl;
                 string label = girl.displayName + "  ·  " + girl.style;

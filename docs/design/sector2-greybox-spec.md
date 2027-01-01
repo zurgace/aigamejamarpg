@@ -1,5 +1,7 @@
 # Sector 2 Greybox Layout Spec — Foundry Stacks to the Crown Spire
 
+> **Extra MVP squads (decided by Peter, Jan 1, v0.6.4):** the former extra MVP squads in Sector 1, Sector 3 and the final approach are removed now that Sector 2 ships. This shortened Sector 2 still has two squads in MVP.
+
 *Unity URP · **GDD v0.6.2** is the source of truth. Shared conventions come from `sector1-greybox-spec.md` and `sector3-greybox-spec.md`. All layout values here are **PROPOSED**. All characters are clearly adult and the content is livestream-safe.*
 
 **Summary:** one straight Foundry corridor, **260 m** in Target and **230 m** in MVP, measured from entry to the Sector 3 portal and including the arena and post-boss teaching route. Both builds fight slot 2: **Iris → Rhea → Noa**. First-run estimates: **12 min Target**, **8.5 min MVP**.
@@ -159,7 +161,7 @@ Identical in both builds apart from the **−30 m** MVP offset. Let **d** = dist
 ## 8. Unity and validation
 
 - Scene: **`Assets/_Game/Scenes/Sector2_Foundry.unity`**, containing the corridor, arena and exit route. Add it to Build Settings between **Sector1_Skybridge** and **Sector3_Approach**.
-- Create **`Assets/_Game/Resources/Boss/Sector2.asset`** from the shared boss data format: **2 × 360 HP Target / 2 × 280 HP MVP (PROPOSED)**, posture **120**, **scrap = 100** XP/scrap, lock-on release **30 m**, arena diameter **28 m**. Use **Iris.asset** by default, with **Rhea.asset** or **Noa.asset** as substitutes.
+- Create **`Assets/_Game/Resources/Boss/Sector2.asset`** from the shared boss data format: **2 × 360 HP Target / 2 × 280 HP MVP** (**decided by Peter, Jan 1**), posture **120**, **scrap = 100** XP/scrap, lock-on release **30 m**, arena diameter **28 m**. Use **Iris.asset** by default, with **Rhea.asset** or **Noa.asset** as substitutes.
 - Reuse Sector 1 prefabs and greybox colours. Group geometry under **Route**, **TargetOnly**, **Encounters**, **Checkpoints**, **FallVolumes**, **BossGate_S2**, **BossArena_S2** and **PostBossRoute**. Enable wall-run surfaces in both builds; the player's **AcrobaticsUnlocked** flag controls access.
 
 - [ ] Cross G1 with double jump in both builds; confirm it fails without double jump and that a fall returns to CP-G1.

@@ -61,7 +61,7 @@ The acrobatics pack is **wall run, wall jump, cliff dive and mid-air self-catch*
 #### Iris — default Sector 2 fight, interim summary only (PROPOSED)
 
 - **Presentation:** adult airborne acrobat; sky blue and silver (**PROPOSED** sky blue `#6FB7E8`, silver `#C8CDD4`); twin hovering rings and back thruster fins. Gear label: **"Salvaged from Iris"**.
-- **Stats:** Sector 2 slot stats, **2 × 360 HP**, posture **120**, **100 XP/scrap**. **No Titan phase.** PROPOSED MVP health for every slot 2 boss: **2 × 280 HP**.
+- **Stats:** Sector 2 slot stats, **2 × 360 HP**, posture **120**, **100 XP/scrap**. **No Titan phase.** MVP health for every slot 2 boss: **2 × 280 HP** (**decided by Peter, Jan 1**); Target is **2 × 360 HP**.
 - **Phase 1:** white boomerang ring throws, both passes parryable; red thruster dive kick with a 3 m landing circle.
 - **Phase 2:** add the red ring trap (2.5 m radius, closes after 1.2 s) and a white capoeira-inspired spinning kick launched from a perimeter wall. Iris lands within melee reach after aerial attacks.
 - **Banter:** intro "{chosen} sends her love. Just kidding. I do!"; phase change "New trick! Watch closely."; defeat "Okay, okay! {chosen} said you'd be fun."
@@ -92,7 +92,7 @@ Noa (G4) can reuse this entire Brawler fight with cosmetic overrides only. She i
 | Stat | Value |
 |---|---|
 | Health segments | **2** |
-| HP per segment | **360** in Target (Phase 1 and Phase 2), nominal total 720. **PROPOSED MVP: 280**, nominal total 560; a deathblow removes whatever remains in the current segment |
+| HP per segment | **360** in Target (Phase 1 and Phase 2), nominal total 720. **MVP: 280 (decided by Peter, Jan 1)**, nominal total 560; a deathblow removes whatever remains in the current segment |
 | Posture max | **120** in both phases; fills toward a break |
 | Posture regen | **6/s**, starting after **3.0 s (180f)** without gaining posture |
 | Low-HP regen | **3/s** (×0.5) while current segment HP is **below 30%**, i.e. below 108 HP in Target or **84 HP in MVP**. At exactly that threshold, still 6/s |
@@ -454,7 +454,7 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
 ### 7.4 Player death and retry
 
 - Respawn at the **boss gate checkpoint**. Keep scrap.
-- Reset the boss completely: both segments **360 HP in Target / 280 HP in MVP (PROPOSED)**, posture 0, Phase 1, the same resolved slot 2 girl, no rewards. Both steam vents are disabled and dark. **Proposed:** clear all AI counters, cooldowns, held grabs, telegraphs and time effects. Restore her normal fight outfit and signature gear.
+- Reset the boss completely: both segments **360 HP in Target / 280 HP in MVP (decided by Peter, Jan 1)**, posture 0, Phase 1, the same resolved slot 2 girl, no rewards. Both steam vents are disabled and dark. **Proposed:** clear all AI counters, cooldowns, held grabs, telegraphs and time effects. Restore her normal fight outfit and signature gear.
 
 ## 8. Arena requirements (**proposed**)
 

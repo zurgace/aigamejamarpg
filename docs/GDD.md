@@ -1,9 +1,16 @@
-# [TITLE] — Game Design Document v0.6.3 (revised draft)
+# [TITLE] — Game Design Document v0.6.4 (revised draft)
 
 > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
+
+## Changelog v0.6.4 (Jan 1, 2027)
+
+- **MVP decisions (Peter, Jan 1):** accepted removal of the extra MVP squads now that Sector 2 ships, and slot 2 boss health of **2 × 280 HP in MVP / 2 × 360 HP in Target**. Updated the GDD and related specs and closed these items in §15.
+- **Schedule (Peter, Jan 1):** full scope, no cuts. Keep **21 person-days** and parallelize across bots and cloud agents. The previous 18-day cuts are now only an ordered late fallback (§7.3, `schedule-check.md`).
+- **Parallel work:** added `parallel-work-breakdown.md` with complete-run milestones, owner queues, substitute fallbacks and missing specs (§7.2, §12).
+- Reconciled against `claude-mode` at `f3ef876`: the committed v0.6.3 GDD and design specs matched the working copies.
 
 ## Changelog v0.6.3 (Jan 1, 2027)
 
@@ -985,6 +992,8 @@ Resolve the lineup **once per run**, when the player confirms the chosen girl. T
 
 **Arena consistency:** each girl fights in her assigned slot under Option B. If a slot is ever filled by a girl from another slot, load **her own assigned arena** at the end of that corridor (**PROPOSED**). For Option A, reuse the three arenas, with each girl in her assigned arena. The Foundry needs the acrobatic changes in §8.2.
 
+**Interim substitute fallback (v0.6.4, PROPOSED):** if a substitute is not ready when a new run starts, skip to the next ready unpicked girl in that slot. If none is ready, keep the assigned substitute and give her the slot's default moves as a placeholder kit. Preserve the slot's traversal reward and recalculate operators for the actual lineup. Save the result for retries and reloads. Full rules: [`parallel-work-breakdown.md`](parallel-work-breakdown.md) §c.
+
 **MVP:** uses Slots 1, 2 and 3, then the Heptarch Engine, with the same lineup as Target. Sector 2 is shortened; Iris, or Rhea if Iris is picked, grants the acrobatics pack (§11, §15).
 
 **Miyako:** she is **not** in this ordered list. She remains an optional ninth boss in optional stretch Sector 4. Whether she is added and whether she can be picked remain open (§6.5). The intro stays **pick 1 of 8** unless she becomes pickable. **PROPOSED** handling if those decisions go ahead:
@@ -1055,13 +1064,13 @@ Rough estimates in person-days, to be checked after the vertical slice. They cov
 | Shared Titan growth + slow-mo giant-punch sequence | 2 | 1.5 |
 | Banter, fixed lineup resolver, debug override, validation | 2 | 1.5 |
 | Shared final boss, including data-driven operator banter and portraits | 3.5 | 2.5 |
-| **Total** | **25 person-days** | **21 person-days (PROPOSED)** |
+| **Total** | **25 person-days** | **21 person-days — full scope, no cuts (Peter, Jan 1)** |
 
 These are the previous estimates; stolen abilities, level-ups and the acrobatics pack need an additional estimate. Final-boss portraits reuse the existing selection-screen portraits.
 
 Target asset count: **1 shared humanoid rig, 3 archetype Animator Controllers, 8 girl prefabs, 8 weapons, 1 giant-growth module, 1 final boss**. Iris reuses the Conductor controller as a base for her own clips. MVP builds 3 archetype controllers (Duelist, Brawler and Conductor); Iris uses her own clips on the Conductor base.
 
-**Schedule check (v0.6.3, PROPOSED):** see [`schedule-check.md`](schedule-check.md). It proposes saving 3 person-days, from 21 to **18**, by reusing Lian's rig and animations, simplifying the Rhea/Noa substitute fights, deferring Vela's turrets and using one portrait per girl in MVP. The submission deadline is **Jan 28, 2027, 11:59 PM Central** (**Jan 29, 12:59 AM ET**).
+**Schedule check: full scope, no cuts (Peter, Jan 1).** See [`schedule-check.md`](schedule-check.md). Keep all 21 person-days and parallelize across bots and cloud agents ([`parallel-work-breakdown.md`](parallel-work-breakdown.md)). It is acceptable if some work remains unfinished, as long as a complete run ships. The dropped 18-day plan survives only as a labelled list, **"Fallback if we fall short, in this order"**. The submission deadline is **Jan 28, 2027, 11:59 PM Central** (**Jan 29, 12:59 AM ET**).
 
 ### 7.4 Kidnapping, final fight and ending
 
@@ -1150,7 +1159,7 @@ General boss rules:
 - **Girls (v0.6.1):** **Iris** is the default Sector 2 boss. If Iris is picked, **Rhea** replaces her; **Noa** is the next reserve. Rhea keeps her hydraulic pile-driver gauntlets and Noa her twin revolvers (§7.2). Iris does not grow into a Titan.
 - **Iris fight (v0.6.3, PROPOSED):** full spec in [`boss-sector2-iris.md`](boss-sector2-iris.md). Phase 1: white boomerang rings, partly thrown from platform perches, the grounded Cobalt Cartwheel kick string, the red thruster dive kick and the white wall-kick rebound. Phase 2: add a second boomerang and the red ring trap. Parrying a ring sends it back to Iris. Every aerial move ends in a grounded recovery, and a posture break knocks her down. She is beatable with the grounded starter kit without the level 5 air attacks. **No Titan phase.** Use the Sector 2 health and posture below.
 - **Rhea and Noa fighting style:** original heavy powerhouse. Both strike with two heavy fist weapons; the glowing core, steam and shockwaves take the girl's color, while telegraphs stay white or red. Rhea remains the industrial forge-brawler. **Design guardrail:** no suits, political imagery or borrowed catchphrases; both girls are original women whose silhouettes are built around their fist weapons.
-- **Health:** 2 segments × 360 HP in Target; **PROPOSED MVP: 2 segments × 280 HP** (GDD §11). **Posture:** 120.
+- **Health:** 2 segments × 360 HP in Target; **MVP: 2 segments × 280 HP (decided by Peter, Jan 1)** (§11). **Posture:** 120.
 - **Teaches:** with Iris, parrying returning projectiles and dodging dive attacks; with Rhea or Noa, guarding against or dodging heavy hits and punishing long recoveries. Show wall-run markings in the arena before the player receives that power.
 
 **Rhea and Noa base moves** (Iris uses §6.4):
@@ -1414,7 +1423,7 @@ Refill drops: ~25% chance of HP refill (+30 HP) or Focus refill (+30) from any r
 | Sector 3 | 3 | 1× Bulwark + 2× Lancer; 1× Captain + 3× Striker; 2× Gunner + 1× Bulwark + 1× Striker (Drone replaces Striker if built). **MVP (v0.6.2, PROPOSED):** 3× Striker + 1× Gunner; 3× Striker + 3× Gunner; 4× Striker + 1× Gunner |
 | Final approach | 2 | Mixed elite squads, 5–6 robots |
 
-**v0.6.2 (PROPOSED):** remove the former extra MVP squads from Sector 1, Sector 3 and the final approach, which compensated for skipping Sector 2. MVP and Target now have the same squad counts except in Sector 2.
+**Decided by Peter, Jan 1 (v0.6.4):** remove the former extra MVP squads from Sector 1, Sector 3 and the final approach, which compensated for skipping Sector 2. MVP and Target now have the same squad counts except in Sector 2.
 
 Rules: at most 2 robots attack at once (attack tokens); others circle. Off-screen attacks get an audio cue + indicator.
 
@@ -1685,7 +1694,7 @@ Target range after playtest tuning: **48–56 min**. If early playtests run long
 | **Total** | **7 + 11.5 + 12 + 13 + 2.5 + 6 + 2.5** | **54.5** | **7 + 11.5 + 8.5 + 13 + 2.5 + 6 + 2.5** | **51** |
 | **QA current run estimate** | Not broken down by sector | **≈20.5 skilled / ≈33 first clear** | Not broken down by sector | **≈20.5 skilled / ≈33 first clear** |
 
-**MVP route (3 sector bosses + final):** **54.5 − 12 + 8.5 = 51 min**. The former extra MVP squads, added to compensate for skipping Sector 2, are removed (**PROPOSED**). For the 4.0 min MVP slot 2 fight, **PROPOSED** MVP health is **2 × 280 HP**, compared with Target **2 × 360 HP**; keep both phases, all moves and posture 120, and tune after playtesting.
+**MVP route (3 sector bosses + final):** **54.5 − 12 + 8.5 = 51 min**. The former extra MVP squads, added to compensate for skipping Sector 2, are removed now that Sector 2 ships (**decided by Peter, Jan 1**). For the 4.0 min MVP slot 2 fight, MVP health is **2 × 280 HP**, compared with Target **2 × 360 HP**, also **decided by Peter, Jan 1**; keep both phases, all moves and posture 120, and tune after playtesting.
 
 Compared with QA's current estimates, the MVP first-run plan is **51 − 33 = 18 min** longer, and Target is **54.5 − 33 = 21.5 min** longer. QA's skilled estimate of **20.5 min** is **9.5 min** below our 30-minute floor. Time full playtests of the expanded build before changing content.
 
@@ -1743,6 +1752,8 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 ---
 ## 12. Scope tiers
 
+**Production order (v0.6.4):** [`parallel-work-breakdown.md`](parallel-work-breakdown.md) builds a complete greybox run first, then fills in the default bosses, substitutes and art. Proposed milestones: **M1 Jan 5**, **M2 Jan 12**, **M3 Jan 17–20**, **M4 and content freeze Jan 24**.
+
 ### MVP (must ship)
 - Unity URP project with hero controller: run, single jump, dash/dodge, coyote time, jump buffer, air dash. **Double jump unlocks after boss slot 1; the acrobatics pack (wall run, wall jump, cliff dive and self-catch) unlocks after boss slot 2** (§5.1).
 - Starter moveset (§4.7): three-hit katana light combo, one heavy, Reversed Tide quick draw; existing parry (perfect/normal), guard, posture for player and enemies, posture break, and **deathblow-only boss kills** including the forced break at 0 HP.
@@ -1757,7 +1768,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 - **PROPOSED (v0.5.9):** faceless protagonist with the 6-swatch hair-colour picker, left-hip katana, astral left hand and basic constellation-thread scrap-intake VFX (§2.1).
 - **PROPOSED (v0.6.0):** one shared gear-tear sequence and stripped-state swap for the three MVP sector bosses, reused by every girl (§2.2, §2.3).
 - Shared reunion + mask-slip ending for all 8 girls, credits.
-- 30+ min playtime floor; estimated first run **51 min**. Estimated boss and main-cast build cost **21 person-days (PROPOSED)**, before additional estimates for traversal and abilities.
+- 30+ min playtime floor; estimated first run **51 min**. Estimated boss and main-cast build cost **21 person-days**, **full scope, no cuts (Peter, Jan 1)**, before additional estimates for traversal and abilities.
 
 ### Target (jam ship goal)
 - Everything in MVP, plus:
@@ -1838,10 +1849,10 @@ This list is based on the `claude-mode` build as of Jan 1, 2027.
 | 20 | **Death screen and instant retry** | Save a death snapshot containing boss ID, phase, remaining health of each segment and best attempt. Build the §4.8 death screen with Retry focused. Add one-button in-place reset to **CP2** for bosses and the last checkpoint otherwise; target **≤1.5 s**, maximum **2.0 s** to control. Skip seen intros |
 | 21 | **Traversal previews and synergies** | Place gold cache markers, Sector 1 preview ledges and walls, and the gated optional caches in §4.8. Add the optional synergies through existing attack and ability controllers. Add animated button feedback and camera look-ahead |
 | 22 | **Sector 2 scene and flow** | Create `Assets/_Game/Scenes/Sector2_Foundry.unity` from `sector2-greybox-spec.md`, with the corridor, arena and post-boss teaching route. Add it to Build Settings. Connect **Sector1_Skybridge → Sector2_Foundry → Sector3_Approach** in both MVP and Target; retire the direct Sector 1 → Sector 3 MVP path and `Sector3_Placeholder` from the full MVP flow. Save at Sector 1 post-boss K1 and activate Sector 2 CP0 on arrival. The early §4.7 Sector 1-only playtest can still end after Boss #1 |
-| 23 | **Sector 2 variants and data** | Create `Assets/_Game/Resources/Boss/Sector2.asset` and a Sector 2 `SectorData` entry: **2 segments**, **360 HP per segment Target / 280 MVP (PROPOSED)**, posture **120**, `scrap` **100** XP/scrap, `lockOnReleaseDistance = 30`, `arenaDiameter = 28`, slot reward `AcrobaticsPack`. If one asset is shared, add an MVP health override rather than overwriting Target health. MVP removes the **30 m** Target-only section and S3; store encounter compositions and clear bonuses in squad data |
+| 23 | **Sector 2 variants and data** | Create `Assets/_Game/Resources/Boss/Sector2.asset` and a Sector 2 `SectorData` entry: **2 segments**, **360 HP per segment Target / 280 MVP (**decided by Peter, Jan 1**)**, posture **120**, `scrap` **100** XP/scrap, `lockOnReleaseDistance = 30`, `arenaDiameter = 28`, slot reward `AcrobaticsPack`. If one asset is shared, add an MVP health override rather than overwriting Target health. MVP removes the **30 m** Target-only section and S3; store encounter compositions and clear bonuses in squad data |
 | 24 | **Sector 2 bosses and acrobatics** | Set `BossSlotResolver` active slots to **1, 2, 3** in both builds. Build Iris as the default Sector 2 boss from `Girls/Iris.asset`, Rhea as substitute from `Girls/Rhea.asset`, and Noa for Target or debug override. Create Iris's twin hovering rings and VFX, aerial and wall-launch clips, signature outer gear and gear-tear attachments, and hero Wall run, Wall jump, Cliff dive and self-catch clips. Enable acrobatics in MVP after the slot 2 steal |
 | 25 | **Foundry arena and greybox assets** | Reuse Sector 1 greybox prefabs, Striker and Gunner prefabs, K1 printer prefab and `ambience_foundry_loop.wav`. Add Foundry corridor materials, four **8 × 6 m** wall panels, two **4 × 4 m**, **1 m** platforms with ramps, two steam vents, fall volumes and checkpoints CP0–CP4 plus traversal checkpoints. Bake NavMesh across arena platforms and ramps. Existing concept art is in `concept-art/world/2027-01-01/sector2/` |
-| 26 | **Remove old MVP routes and update intro** | Remove the MVP acrobatics bypass geometry or switching for Sector 3 S3-A and S3-C; both builds use the gated route. Disable the former extra MVP squads. Use the same **26 s** kidnapping Timeline and **3 bosses + 4 operators** in both builds; light Heptarch plinths 1–4 and leave plinth 5 dark in both |
+| 26 | **Remove old MVP routes and update intro** | Remove the MVP acrobatics bypass geometry or switching for Sector 3 S3-A and S3-C; both builds use the gated route. Disable the former extra MVP squads now that Sector 2 ships (**decided by Peter, Jan 1**). Use the same **26 s** kidnapping Timeline and **3 bosses + 4 operators** in both builds; light Heptarch plinths 1–4 and leave plinth 5 dark in both |
 | 27 | **Required MVP acrobatics grant and gates (v0.6.3)** | Enable the slot 2 acrobatics pack through the Sector 2 boss gear-tear in MVP and Target. Fire `OnAbilityAcquired` for `WallRun`, `WallJump` and `CliffDiveSelfCatch`, gate the Sector 2 exit and Sector 3 routes on them, and remove any MVP bypass. Files and acceptance checks are below |
 
 #### Iris and the acrobatics pack — Unity run #28 (v0.6.3)
@@ -1909,7 +1920,7 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 | 15 | Existing falls into voids already respawn the hero; ordinary landings had no separate fall damage | Slot 2 adds cliff dive and self-catch | Add fall damage only to new marked hard-landing floors after slot 2. Keep earlier drops and scripted shafts safe |
 | 16 | Boss retries use the existing retry intro after returning to CP2 | Death screen and instant retry from `mapping.md` | Return control at CP2 within 1.5 s, maximum 2.0 s; automatically skip an already viewed retry intro when re-entering the arena |
 | 17 | Iris has only a fight summary in GDD §6.4 and §8.2 and a short subsection in `boss-sector2-rhea.md` §1.2 | Iris is now the default slot 2 boss in MVP | **Closed (v0.6.3):** written as [`boss-sector2-iris.md`](boss-sector2-iris.md), the default slot 2 spec. `boss-sector2-rhea.md` remains the **slot 2 substitute** spec for Rhea and Noa |
-| 18 | Earlier MVP scope excluded the second sector and was estimated at 18 person-days | MVP now needs Iris, Rhea, acrobatics and Sector 2 | **Open — awaiting decision (v0.6.3):** the current boss and main-cast estimate is **21 person-days (PROPOSED)**. [`schedule-check.md`](schedule-check.md) proposes cuts back to **18**. MVP slot 2 health remains **2 × 280 HP (PROPOSED)**, and removal of the extra MVP squads remains **PROPOSED** |
+| 18 | Earlier MVP scope excluded the second sector and was estimated at 18 person-days | MVP now needs Iris, Rhea, acrobatics and Sector 2 | **Closed — decided by Peter, Jan 1 (v0.6.4):** full scope, no cuts; keep **21 person-days** and parallelize across bots and cloud agents. MVP slot 2 health is **2 × 280 HP** (**2 × 360 HP** in Target). The extra MVP squads are removed now that Sector 2 ships |
 
 ### For Peter (REX MODE)
 
@@ -1954,3 +1965,4 @@ Add these entries to `AI_DISCLOSURE.md` when the doc is committed.
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.1 revision: starter moveset, fixed boss lineup, stolen abilities, level progression, traversal gating and game feel | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.2 revision: scrap as XP, MVP shortened Sector 2, corrected run-time framing, and the new Sector 2 greybox spec | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.3 revision: Iris boss spec, boss and main-cast schedule check, and Unity acrobatics grant and gating instructions based on a read-only check of commit 18f59f5 | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.6.4 revision: accepted MVP squad and health decisions, full-scope schedule update, and parallel work breakdown | Jan 1, 2027 (America/Detroit) |

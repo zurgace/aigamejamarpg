@@ -48,7 +48,7 @@ Every gap is straight and 4 m wide, with at least 6 m of flat deck before and af
 | Exit side | 90° (+X), CR10 6 × 6 m arch | **Adopted** |
 | Post-boss printer | K1 without K2 | **Adopted** |
 | Drop to the Bottom | Depth not defined | **Defined here: 32 m (PROPOSED)** (§9) |
-| S4 deck | Remove or bypass | **v0.6.2:** keep the deck in both builds as open passage; disable S4 enemies and barriers in both (**PROPOSED**), so the route geometry is identical |
+| S4 deck | Remove or bypass | **v0.6.2:** keep the deck in both builds as open passage; disable S4 enemies and barriers in both (**decided by Peter, Jan 1**), so the route geometry is identical |
 | Boss asset | Scrap 90, posture 100/100/100 at the time of the plan | **Corrected:** `Sector3.asset` on `claude-mode` now has **120 XP/scrap** and posture **100 / 140 / 160** |
 
 ## 4. Route layout
@@ -125,7 +125,7 @@ Route elements, adopted from World's table. Coordinates are rounded to 0.01 m.
 | Link | 422–426 | 4 × 4 | −48 | (71.81, −48, 77.00) | 90.0 |
 | Drop shaft | 426–434 | 8 × 8 | −48 | (75.81, −48, 77.00) | 90.0 |
 
-- **Both builds:** S4's enemies and barriers are disabled and its deck stays open passage (**PROPOSED**). The geometry does not change between builds.
+- **Both builds:** S4's enemies and barriers are disabled and its deck stays open passage (**decided by Peter, Jan 1**). The geometry does not change between builds.
 - K1 local coordinates (origin at the centre of the K1 entrance): CP1 trigger at local Z = 2, respawn (0, 0, 4), printer (−4, 0, 8) facing +X, **4 m** wide entry, **2 m** printer interaction radius around (−1, 0, 8), ceiling 8 m. Sector position = local + (23.81, −48, 27).
 - K1 has **no scrap cache**; only the home-base printer room has one (GDD §10.1).
 

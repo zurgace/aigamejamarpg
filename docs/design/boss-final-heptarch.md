@@ -1,5 +1,7 @@
 # Final Boss — Heptarch Engine Build Spec (Cradle Chamber)
 
+> **Final approach (decided by Peter, Jan 1, v0.6.4):** the former extra MVP squads are removed now that Sector 2 ships; the final approach has two squads in both builds (GDD §9.2).
+
 > **Updated for GDD v0.6.2 (Grok Bot, Jan 1, 2027):** scrap is XP, printer refinements are free, and both MVP and Target include Sector 2 and the acrobatics pack.
 
 > **Engine:** Unity URP. **Source:** GDD v0.5.7, especially §4, §6.2, §6.3, §7.2, §7.4, §8, §8.4, §9.1, §10.1, §11, §12, §13 and §14. If this spec and GDD v0.5.7 disagree, the GDD wins.

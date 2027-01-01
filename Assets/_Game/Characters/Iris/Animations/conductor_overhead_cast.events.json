@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "clip": "conductor_overhead_cast",
+  "fbx": "conductor_overhead_cast.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 97,
+  "duration": 3.2,
+  "events": [
+    {
+      "name": "telegraph",
+      "functionName": "telegraph",
+      "frame": 1,
+      "time": 0.0,
+      "normalizedTime": 0.0,
+      "stringParameter": "red",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "cast",
+      "functionName": "cast",
+      "frame": 37,
+      "time": 1.2,
+      "normalizedTime": 0.375,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "hit_end",
+      "functionName": "hit_end",
+      "frame": 40,
+      "time": 1.3,
+      "normalizedTime": 0.40625,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "recovered",
+      "functionName": "recovered",
+      "frame": 73,
+      "time": 2.4,
+      "normalizedTime": 0.75,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "metadata": {
+    "loop": false,
+    "source": "custom keyed on Iris Glaive_Salute Iris_Outfit.fbx (68 bones)",
+    "fps": 30
+  },
+  "loop": false
+}

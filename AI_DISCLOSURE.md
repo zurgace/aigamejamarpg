@@ -4284,3 +4284,11 @@ Previews in (local)
 - **Tools used**: Procedural Blender 5.3.1 Python build script (`build_s3_structure.py`) and `export_kit.py` written/run with an AI assistant (Grok Bot).
 - **Generative image / 3D models used**: None.
 - **License / ownership**: Original procedural placeholder kit pieces for Asmongold AI Game Jam 2027 (Elf owns final art).
+
+# AI disclosure — Iris animation batch 1
+
+- Date: Jan 1, 2027 (America/Detroit)
+- Tool: Blender 4.3.2 on the cloud box, custom key-pose and interpolation scripts.
+- Source rig: Iris Glaive_Salute Iris_Outfit.fbx.
+- No external motion capture or animation library.
+- Credits: no Tripo or Meshy credits used for these clips.

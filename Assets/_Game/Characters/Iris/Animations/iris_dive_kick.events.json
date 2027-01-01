@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "clip": "iris_dive_kick",
+  "fbx": "iris_dive_kick.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 76,
+  "duration": 2.5,
+  "events": [
+    {
+      "name": "telegraph",
+      "functionName": "telegraph",
+      "frame": 1,
+      "time": 0.0,
+      "normalizedTime": 0.0,
+      "stringParameter": "red",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "hit_start",
+      "functionName": "hit_start",
+      "frame": 31,
+      "time": 1.0,
+      "normalizedTime": 0.4,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "hit_end",
+      "functionName": "hit_end",
+      "frame": 37,
+      "time": 1.2,
+      "normalizedTime": 0.48,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "land",
+      "functionName": "land",
+      "frame": 37,
+      "time": 1.2,
+      "normalizedTime": 0.48,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "recovered",
+      "functionName": "recovered",
+      "frame": 76,
+      "time": 2.5,
+      "normalizedTime": 1.0,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "metadata": {
+    "loop": false,
+    "source": "custom keyed on Iris Glaive_Salute Iris_Outfit.fbx (68 bones)",
+    "fps": 30
+  },
+  "loop": false
+}

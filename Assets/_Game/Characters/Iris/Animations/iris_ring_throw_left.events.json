@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "clip": "iris_ring_throw_left",
+  "fbx": "iris_ring_throw_left.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 31,
+  "duration": 1.0,
+  "events": [
+    {
+      "name": "telegraph",
+      "functionName": "telegraph",
+      "frame": 1,
+      "time": 0.0,
+      "normalizedTime": 0.0,
+      "stringParameter": "white",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "direction_lock",
+      "functionName": "direction_lock",
+      "frame": 16,
+      "time": 0.5,
+      "normalizedTime": 0.5,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "ring_release",
+      "functionName": "ring_release",
+      "frame": 25,
+      "time": 0.8,
+      "normalizedTime": 0.8,
+      "stringParameter": "Left",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "metadata": {
+    "loop": false,
+    "source": "custom keyed on Iris Glaive_Salute Iris_Outfit.fbx (68 bones)",
+    "fps": 30
+  },
+  "loop": false
+}

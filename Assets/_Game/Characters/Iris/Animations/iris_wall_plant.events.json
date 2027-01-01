@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "clip": "iris_wall_plant",
+  "fbx": "iris_wall_plant.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 19,
+  "duration": 0.6,
+  "events": [
+    {
+      "name": "wall_contact",
+      "functionName": "wall_contact",
+      "frame": 10,
+      "time": 0.3,
+      "normalizedTime": 0.5,
+      "stringParameter": "Left",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "wall_launch",
+      "functionName": "wall_launch",
+      "frame": 19,
+      "time": 0.6,
+      "normalizedTime": 1.0,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "metadata": {
+    "loop": false,
+    "source": "custom keyed on Iris Glaive_Salute Iris_Outfit.fbx (68 bones)",
+    "fps": 30
+  },
+  "loop": false
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "clip": "iris_hover",
+  "fbx": "iris_hover.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 46,
+  "duration": 1.5,
+  "events": [
+    {
+      "name": "hover_apex",
+      "functionName": "hover_apex",
+      "frame": 16,
+      "time": 0.5,
+      "normalizedTime": 0.333333,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "metadata": {
+    "loop": true,
+    "source": "custom keyed on Iris Glaive_Salute Iris_Outfit.fbx (68 bones)",
+    "fps": 30
+  },
+  "loop": true
+}

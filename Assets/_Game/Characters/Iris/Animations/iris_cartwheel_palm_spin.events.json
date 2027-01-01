@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "clip": "iris_cartwheel_palm_spin",
+  "fbx": "iris_cartwheel_palm_spin.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 20,
+  "duration": 0.633333,
+  "events": [
+    {
+      "name": "telegraph",
+      "functionName": "telegraph",
+      "frame": 1,
+      "time": 0.0,
+      "normalizedTime": 0.0,
+      "stringParameter": "white",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "hit_start",
+      "functionName": "hit_start",
+      "frame": 16,
+      "time": 0.5,
+      "normalizedTime": 0.789474,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "hit_end",
+      "functionName": "hit_end",
+      "frame": 20,
+      "time": 0.633333,
+      "normalizedTime": 1.0,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "metadata": {
+    "loop": false,
+    "source": "custom keyed on Iris Glaive_Salute Iris_Outfit.fbx (68 bones)",
+    "fps": 30
+  },
+  "loop": false
+}

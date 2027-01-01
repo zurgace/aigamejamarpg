@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "clip": "iris_intro_ring_toss",
+  "fbx": "iris_intro_ring_toss.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 91,
+  "duration": 3.0,
+  "events": [
+    {
+      "name": "ring_release",
+      "functionName": "ring_release",
+      "frame": 25,
+      "time": 0.8,
+      "normalizedTime": 0.266667,
+      "stringParameter": "Right",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "ring_catch",
+      "functionName": "ring_catch",
+      "frame": 55,
+      "time": 1.8,
+      "normalizedTime": 0.6,
+      "stringParameter": "Right",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "metadata": {
+    "loop": false,
+    "source": "custom keyed on Iris Glaive_Salute Iris_Outfit.fbx (68 bones)",
+    "fps": 30
+  },
+  "loop": false
+}

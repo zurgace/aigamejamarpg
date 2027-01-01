@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "clip": "iris_cartwheel_rising_heel",
+  "fbx": "iris_cartwheel_rising_heel.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 61,
+  "duration": 2.0,
+  "events": [
+    {
+      "name": "telegraph",
+      "functionName": "telegraph",
+      "frame": 1,
+      "time": 0.0,
+      "normalizedTime": 0.0,
+      "stringParameter": "white",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "hit_start",
+      "functionName": "hit_start",
+      "frame": 22,
+      "time": 0.7,
+      "normalizedTime": 0.35,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "hit_end",
+      "functionName": "hit_end",
+      "frame": 25,
+      "time": 0.8,
+      "normalizedTime": 0.4,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "recovered",
+      "functionName": "recovered",
+      "frame": 61,
+      "time": 2.0,
+      "normalizedTime": 1.0,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "metadata": {
+    "loop": false,
+    "source": "custom keyed on Iris Glaive_Salute Iris_Outfit.fbx (68 bones)",
+    "fps": 30
+  },
+  "loop": false
+}

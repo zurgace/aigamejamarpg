@@ -79,6 +79,15 @@ namespace Game.Enemies
         public bool IsBroken => State == RobotState.Broken;
         public bool IsInvulnerable => State == RobotState.Spawning || State == RobotState.Shutdown;
         public bool CanReceiveDeathblow => State == RobotState.Broken;
+        public Transform DeathblowAnchor => _fodder != null && _fodder.DeathblowAnchor != null ? _fodder.DeathblowAnchor : transform;
+        public Transform LockAnchor => _fodder != null && _fodder.LockAnchor != null ? _fodder.LockAnchor : transform;
+        public Transform Player => _player;
+        public SquadDirector Director => _director;
+        public Vector3 LockedForward => _lockedForward;
+        public bool HasOpened => _opened;
+        public bool LastAttackWasRed => _lastAttackWasRed;
+        public bool IntroPending => _fodder != null && _fodder.IntroPending;
+        FodderBehaviour _fodder;
 
         public float Hp => _hp;
         public float Posture => _posture;
@@ -162,15 +171,40 @@ namespace Game.Enemies
             _floorY = transform.position.y;
             if (data != null && data.kind == RobotKind.Striker)
                 AttachBlade();
+            if (_fodder != null)
+                _floorY = _fodder.FloorY;
             State = RobotState.Spawning;
             _frame = 48;
             SetColliders(false);
+        }
+
+        public void BindFodder(FodderBehaviour fodder)
+        {
+            _fodder = fodder;
+            if (_fodder != null)
+                _floorY = _fodder.FloorY;
+        }
+
+        public void RegisterShot(GunnerProjectile projectile)
+        {
+            if (projectile == null)
+                return;
+            _liveShot = projectile;
+            _liveShots.Add(projectile);
+            _director?.RegisterProjectile(projectile);
+        }
+
+        public void AddRecoveryFrames(int frames)
+        {
+            if (State == RobotState.Recovery)
+                _frame += frames;
         }
 
         public void TickCombat()
         {
             if (Data == null || State == RobotState.Shutdown || State == RobotState.Dormant)
                 return;
+            _fodder?.Tick();
 
             if (_cooldown > 0) _cooldown--;
             if (_flinchImmune > 0) _flinchImmune--;
@@ -239,17 +273,21 @@ namespace Game.Enemies
             if (State == RobotState.Cloaked || State == RobotState.Reveal)
                 RevealFromHit();
 
-            _hp = Mathf.Max(0f, _hp - attack.Damage);
+            float damage = attack.Damage;
+            float posture = attack.PostureDamage;
+            _fodder?.FilterIncoming(ref damage, ref posture, attack);
+            _hp = Mathf.Max(0f, _hp - damage);
             if (_hp <= 0f)
             {
                 Shutdown();
                 return;
             }
+            float attackPosture = posture;
 
             if (State == RobotState.Broken)
                 return;
 
-            ApplyPostureDamage(attack.PostureDamage, attack.Attacker);
+            ApplyPostureDamage(attackPosture, attack.Attacker);
             TryFlinch();
         }
 
@@ -259,6 +297,9 @@ namespace Game.Enemies
                 return;
             if (State == RobotState.Cloaked || State == RobotState.Reveal)
                 RevealFromHit();
+            float posture = 0f;
+            var reflected = new AttackInfo { Attacker = gameObject, Damage = damage, PostureDamage = 0f, Category = AttackCategory.Reflected, HitPoint = transform.position };
+            _fodder?.FilterIncoming(ref damage, ref posture, reflected);
             _hp = Mathf.Max(0f, _hp - damage);
             if (_hp <= 0f)
                 Shutdown();
@@ -284,6 +325,7 @@ namespace Game.Enemies
 
             float posture = result == ParryResult.Perfect ? hit.postureDamage * 1.5f : hit.postureDamage;
             ApplyPostureDamage(posture, defender);
+            _fodder?.OnParried(result);
             if (State == RobotState.Broken)
                 return;
 
@@ -319,6 +361,23 @@ namespace Game.Enemies
             Shutdown();
         }
 
+        static bool FodderTravel(string moveId)
+        {
+            return moveId == "dog_pounce" || moveId == "dog_low_rush" || moveId == "bear_charge" || moveId == "knight_thrust";
+        }
+
+        static float FodderTravelDistance(string moveId)
+        {
+            return moveId switch
+            {
+                "dog_pounce" => 5f,
+                "dog_low_rush" => 6f,
+                "bear_charge" => 8f,
+                "knight_thrust" => 5.5f,
+                _ => 0f
+            };
+        }
+
         void TickNeutral()
         {
             if (_player == null)
@@ -326,6 +385,11 @@ namespace Game.Enemies
 
             FacePlayer();
             float dist = HorizontalDistance();
+            if (_fodder != null)
+            {
+                TickFodderNeutral(dist);
+                return;
+            }
             bool wantsAttack = dist <= Data.preferredMaxDistance + 0.4f && _cooldown <= 0;
             if (Data.kind == RobotKind.Gunner)
                 wantsAttack = dist >= 2f && dist <= (EnemyContentFactory.RifleEnabled() ? 24f : 20f) && _cooldown <= 0;
@@ -397,11 +461,18 @@ namespace Game.Enemies
 
             if (State == RobotState.Attack)
             {
-                if (hit.forwardStep > 0f || _move.id == "lunging_stab")
+                if (hit.forwardStep > 0f || _move.id == "lunging_stab" || FodderTravel(_move.id))
                 {
                     float step = _move.id == "lunging_stab" ? 6f / Mathf.Max(1, hit.activeFrames) : hit.forwardStep / Mathf.Max(1, hit.activeFrames);
-                    transform.position += _lockedForward * step;
-                    HoldFloorHeight();
+                    if (FodderTravel(_move.id))
+                        step = FodderTravelDistance(_move.id) / Mathf.Max(1, hit.activeFrames);
+                    if (_fodder != null)
+                        _fodder.SweepAttack(_lockedForward, step);
+                    else
+                    {
+                        transform.position += _lockedForward * step;
+                        HoldFloorHeight();
+                    }
                 }
 
                 if (_move != null && _move.id == "rifle_beam")
@@ -449,6 +520,7 @@ namespace Game.Enemies
             State = RobotState.Telegraph;
             _frame = hit != null ? hit.startupFrames : 1;
             CurrentTelegraph = hit != null && hit.parryable ? TelegraphKind.WhiteParryable : TelegraphKind.RedUnparryable;
+            _fodder?.OnTelegraph(hit);
             SetBladeColor(hit != null && hit.parryable ? Color.white : RedTelegraph);
             _attackId = CombatEvents.NextAttackId();
             CombatEvents.RaiseEnemyAttackStarted(gameObject, _attackId, CurrentTelegraph);
@@ -457,7 +529,8 @@ namespace Game.Enemies
         void FinishMove()
         {
             if (_move != null)
-                _cooldown = _move.cooldownFrames;
+                _cooldown = _fodder != null ? 30 : _move.cooldownFrames;
+            _fodder?.OnMoveFinished(_move != null ? _move.id : null);
             _lastAttackWasRed = _move != null && _move.red;
             _move = null;
             CurrentTelegraph = TelegraphKind.None;
@@ -483,6 +556,36 @@ namespace Game.Enemies
         public void MarkTokenHeld()
         {
             HoldsToken = true;
+        }
+
+        void TickFodderNeutral(float dist)
+        {
+            if (_fodder.Perched && Data.kind == RobotKind.Spider && _fodder.WantsDrop())
+            {
+                var drop = FindMove("spider_drop");
+                if (drop != null && _director != null && _director.TryAcquireToken(this, false, true))
+                {
+                    BeginMove(drop);
+                    return;
+                }
+            }
+
+            var chosen = _cooldown <= 0 ? _fodder.ChooseMove(dist) : null;
+            if (chosen != null && chosen.red && _director != null && _director.RedAttackActive)
+                chosen = null;
+            if (chosen != null && MoveIsRanged(chosen) && _director != null && _director.RangedAttackActive)
+                chosen = null;
+            if (chosen != null && _director != null && _director.TryAcquireToken(this, MoveIsRanged(chosen), chosen.red))
+            {
+                BeginMove(chosen);
+                return;
+            }
+
+            if (_fodder.Perched && Data.kind == RobotKind.Spider && chosen == null && _fodder.ChooseMove(dist) == null)
+                _fodder.StartHarmlessDescent();
+
+            State = RobotState.WaitingForToken;
+            _fodder.TickNeutral(dist);
         }
 
         EnemyMoveData ChooseMove()
@@ -612,7 +715,12 @@ namespace Game.Enemies
             flat.y = 0f;
             float dist = flat.magnitude;
 
-            if (hit.shape == EnemyHitShape.Circle)
+            if (_fodder != null)
+            {
+                if (!_fodder.TryHit(hit))
+                    return;
+            }
+            else if (hit.shape == EnemyHitShape.Circle)
             {
                 if (dist > hit.range)
                     return;
@@ -653,6 +761,11 @@ namespace Game.Enemies
         {
             if (_player == null)
                 return;
+            if (_fodder != null && Data != null && Data.kind == RobotKind.Spider)
+            {
+                _fodder.FireBolt(hit);
+                return;
+            }
             var shot = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             shot.name = "GunnerShot";
             shot.transform.position = transform.position + Vector3.up * 1.2f + transform.forward * 0.6f;
@@ -707,6 +820,8 @@ namespace Game.Enemies
 
         void HoldFloorHeight()
         {
+            if (_fodder != null && _fodder.Perched)
+                return;
             var p = transform.position;
             p.y = _floorY;
             transform.position = p;
@@ -756,6 +871,8 @@ namespace Game.Enemies
         {
             if (State == RobotState.Attack || State == RobotState.Broken || State == RobotState.Spawning || State == RobotState.Reveal)
                 return;
+            if (_fodder != null && _fodder.BlocksFlinch())
+                return;
             if (State == RobotState.Telegraph && CurrentHit() != null && _frame <= 12)
                 return;
             if (_flinchImmune > 0)
@@ -780,7 +897,9 @@ namespace Game.Enemies
             CurrentTelegraph = TelegraphKind.None;
             State = RobotState.Broken;
             _brokenFrames = Mathf.RoundToInt(Data.brokenDuration * 60f);
-            SetTint(new Color(1f, 0.85f, 0.2f));
+            _fodder?.OnBroken();
+            if (_fodder == null)
+                SetTint(new Color(1f, 0.85f, 0.2f));
             SetBladeColor(StrikerBladeIdle);
         }
 
@@ -792,7 +911,9 @@ namespace Game.Enemies
             State = RobotState.Shutdown;
             CurrentTelegraph = TelegraphKind.None;
             SetColliders(false);
-            SetTint(new Color(0.15f, 0.15f, 0.16f));
+            _fodder?.OnShutdown();
+            if (_fodder == null)
+                SetTint(new Color(0.15f, 0.15f, 0.16f));
             SetBladeColor(StrikerBladeIdle);
             _director?.NotifyShutdown(this);
         }
@@ -969,7 +1090,7 @@ namespace Game.Enemies
 
         void SetTint(Color color)
         {
-            if (_material == null)
+            if (_fodder != null || _material == null)
                 return;
             if (_material.HasProperty("_BaseColor"))
                 _material.SetColor("_BaseColor", color);

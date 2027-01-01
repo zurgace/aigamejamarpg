@@ -83,6 +83,7 @@ namespace Game.Enemies
             squadId = id;
             fightIndex = fight;
             _player = player;
+            FodderRoster.Apply(id, waves);
             _waves = waves;
             transform.position = center;
             var box = gameObject.GetComponent<BoxCollider>();
@@ -146,7 +147,7 @@ namespace Game.Enemies
             go.transform.SetParent(transform, false);
             _director = go.AddComponent<SquadDirector>();
             _director.Begin(squadId, fightIndex, _player, _waves);
-            _director.ClearBonusXp = ClearBonusXp;
+            _director.ClearBonusXp = FodderRoster.ClearBonus(squadId, ClearBonusXp);
         }
 
         public static SquadWave[] BuildS1(Vector3 origin)

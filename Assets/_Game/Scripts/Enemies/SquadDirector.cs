@@ -117,6 +117,8 @@ namespace Game.Enemies
         {
             if (robot == null || robot.HoldsToken || Cleared)
                 return false;
+            if (IntroductionHolding(robot))
+                return false;
             if (_gapTimer > 0)
                 return false;
             if (ranged && RangedAttackActive)
@@ -205,11 +207,45 @@ namespace Game.Enemies
             }
         }
 
+        public int LivingCount()
+        {
+            int count = 0;
+            foreach (var robot in _robots)
+            {
+                if (robot != null && robot.IsAlive)
+                    count++;
+            }
+            return count;
+        }
+
+        public bool IntroductionHolding(SquadRobot robot)
+        {
+            foreach (var other in _robots)
+            {
+                if (other != null && other.IsAlive && other.IntroPending && other != robot)
+                    return true;
+            }
+            return false;
+        }
+
         void Spawn(SquadSlot slot)
         {
-            var data = EnemyContentFactory.LoadOrCreate(slot.kind);
-            if (slot.kind == RobotKind.Gunner && EnemyContentFactory.RifleEnabled())
+            var kind = slot.kind;
+            var data = EnemyContentFactory.LoadOrCreate(kind);
+            if (data == null || (FodderContent.IsFodder(kind) && data.kind != kind))
+            {
+                Debug.LogError("Unknown enemy kind " + kind + " for slot " + slot.slotId + ". Restoring the original robot.");
+                kind = slot.originalRecorded ? slot.originalKind : RobotKind.Striker;
+                data = EnemyContentFactory.LoadOrCreate(kind);
+            }
+            if (kind == RobotKind.Gunner && EnemyContentFactory.RifleEnabled())
                 data = EnemyContentFactory.WithRifleBeam(data);
+
+            if (FodderContent.IsFodder(kind))
+            {
+                SpawnFodder(slot, kind, data);
+                return;
+            }
 
             // TODO: swap the R-2 Lancer capsule for the infiltrator prefab once the FBX import and Humanoid avatar are confirmed in the Editor. Keep the capsule collider.
             var capsule = GameObject.CreatePrimitive(PrimitiveType.Capsule);
@@ -221,6 +257,27 @@ namespace Game.Enemies
             robot.CanCloakThisInstance = slot.canCloak;
             robot.Configure(this, data, slot.slotId, _player, _fightIndex, capsule.GetComponent<Renderer>());
             _robots.Add(robot);
+        }
+
+        void SpawnFodder(SquadSlot slot, RobotKind kind, EnemyData data)
+        {
+            var root = new GameObject(slot.slotId);
+            float floorY = slot.worldPosition.y - 0.9f;
+            root.transform.position = new Vector3(slot.worldPosition.x, floorY, slot.worldPosition.z);
+            root.layer = 7;
+            var robot = root.AddComponent<SquadRobot>();
+            var fodder = root.AddComponent<FodderBehaviour>();
+            robot.ForceRedOpener = slot.forceRedOpener;
+            robot.Configure(this, data, slot.slotId, _player, _fightIndex, null);
+            fodder.Bind(robot, floorY);
+            robot.BindFodder(fodder);
+            _robots.Add(robot);
+            if (fodder.IntroPending)
+            {
+                string hint = FodderRoster.Hint(kind);
+                if (!string.IsNullOrEmpty(hint))
+                    Hint = hint;
+            }
         }
 
         bool WaveDown(int waveIndex)
@@ -273,6 +330,8 @@ namespace Game.Enemies
     {
         public string slotId;
         public RobotKind kind;
+        public RobotKind originalKind;
+        public bool originalRecorded;
         public Vector3 worldPosition;
         public bool forceRedOpener;
         public bool canCloak;

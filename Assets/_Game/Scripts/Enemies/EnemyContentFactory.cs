@@ -11,14 +11,26 @@ namespace Game.Enemies
     {
         public static EnemyData LoadOrCreate(RobotKind kind)
         {
+            if (kind != RobotKind.Striker && kind != RobotKind.Lancer && kind != RobotKind.Gunner && !FodderContent.IsFodder(kind))
+            {
+                Debug.LogError("Unknown enemy kind " + kind + ". No Striker fallback.");
+                return null;
+            }
+
             string path = kind switch
             {
                 RobotKind.Lancer => "Enemies/EnemyData_R2_Lancer",
                 RobotKind.Gunner => "Enemies/EnemyData_R3_Gunner",
+                RobotKind.Dog => "Enemies/EnemyData_R7_Dog",
+                RobotKind.Bear => "Enemies/EnemyData_R8_Bear",
+                RobotKind.Spider => "Enemies/EnemyData_R9_Spider",
+                RobotKind.Knight => "Enemies/EnemyData_R10_Knight",
                 _ => "Enemies/EnemyData_R1_Striker"
             };
             var loaded = Resources.Load<EnemyData>(path);
-            return loaded != null ? loaded : Create(kind);
+            if (loaded != null && loaded.kind == kind && loaded.moves != null && loaded.moves.Length > 0)
+                return loaded;
+            return Create(kind);
         }
 
         public static bool RifleEnabled()
@@ -50,7 +62,12 @@ namespace Game.Enemies
             {
                 RobotKind.Lancer => CreateLancer(),
                 RobotKind.Gunner => CreateGunner(),
-                _ => CreateStriker()
+                RobotKind.Dog => FodderContent.CreateDog(),
+                RobotKind.Bear => FodderContent.CreateBear(),
+                RobotKind.Spider => FodderContent.CreateSpider(),
+                RobotKind.Knight => FodderContent.CreateKnight(),
+                RobotKind.Striker => CreateStriker(),
+                _ => null
             };
         }
 

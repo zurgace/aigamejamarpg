@@ -813,7 +813,8 @@ namespace Game.Player
                     HitPoint = nearest.Transform.position,
                     HitDirection = (nearest.Transform.position - transform.position).normalized,
                     AttackId = CombatEvents.NextAttackId(),
-                    StolenAbility = true
+                    StolenAbility = true,
+                    Category = AttackCategory.Signature
                 });
             }
         }
@@ -838,7 +839,8 @@ namespace Game.Player
                     Telegraph = TelegraphKind.None,
                     HitPoint = hit.ClosestPoint(center),
                     HitDirection = transform.forward,
-                    StolenAbility = true
+                    StolenAbility = true,
+                    Category = AttackCategory.Signature
                 });
                 Game.Combat.GameFeel.Impact(hit.ClosestPoint(center), true);
             }
@@ -888,7 +890,8 @@ namespace Game.Player
                     PostureDamage = posture,
                     Telegraph = TelegraphKind.WhiteParryable,
                     HitPoint = hit.ClosestPoint(center),
-                    HitDirection = transform.forward
+                    HitDirection = transform.forward,
+                    Category = AttackCategory.ReversedTide
                 });
                 Game.Combat.GameFeel.Impact(hit.ClosestPoint(center), true);
                 count++;
@@ -1040,6 +1043,17 @@ namespace Game.Player
             }
         }
 
+        AttackCategory CurrentAttackCategory()
+        {
+            if (_move == HeroMove.Plunge)
+                return AttackCategory.Plunge;
+            if (_move == HeroMove.AirLight1 || _move == HeroMove.AirLight2)
+                return AttackCategory.AerialLight;
+            if (_currentIsHeavy)
+                return AttackCategory.Heavy;
+            return AttackCategory.Light;
+        }
+
         void TryHit(float damage, float posture, float range)
         {
             Vector3 origin = transform.position + Vector3.up * 1.0f + transform.forward * 0.4f;
@@ -1059,7 +1073,8 @@ namespace Game.Player
                     PostureDamage = posture,
                     Telegraph = TelegraphKind.WhiteParryable,
                     HitPoint = hit.ClosestPoint(origin),
-                    HitDirection = transform.forward
+                    HitDirection = transform.forward,
+                    Category = CurrentAttackCategory()
                 };
                 var boss = hit.GetComponentInParent<Game.Bosses.DuelistBossController>();
                 var conductor = hit.GetComponentInParent<Game.Bosses.ConductorBossController>();
@@ -1279,7 +1294,8 @@ namespace Game.Player
                     PostureDamage = ScaleLevel(25f, false),
                     Telegraph = TelegraphKind.RedUnparryable,
                     HitPoint = hit.ClosestPoint(transform.position),
-                    HitDirection = Vector3.down
+                    HitDirection = Vector3.down,
+                    Category = AttackCategory.Plunge
                 });
             }
         }
@@ -1631,7 +1647,8 @@ namespace Game.Player
                 Telegraph = TelegraphKind.None,
                 HitPoint = target.Transform.position,
                 HitDirection = transform.forward,
-                StolenAbility = true
+                StolenAbility = true,
+                Category = AttackCategory.Signature
             });
         }
 

@@ -545,7 +545,7 @@ namespace Game.Player
             {
                 if (robot == null || !robot.isActiveAndEnabled || !robot.IsAlive)
                     continue;
-                Consider(robot.transform, robot.transform, followTarget, ref best, ref chosenAim, ref chosenRoot);
+                Consider(robot.transform, robot.LockAnchor != null ? robot.LockAnchor : robot.transform, followTarget, ref best, ref chosenAim, ref chosenRoot);
             }
             foreach (var heptarch in FindObjectsByType<Game.Bosses.HeptarchBossController>())
             {

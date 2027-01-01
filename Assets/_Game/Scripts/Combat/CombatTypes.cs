@@ -20,6 +20,18 @@ namespace Game.Combat
         Dodged = 5
     }
 
+    public enum AttackCategory
+    {
+        Light = 0,
+        Heavy = 1,
+        Plunge = 2,
+        Signature = 3,
+        ReversedTide = 4,
+        Reflected = 5,
+        DashStrike = 6,
+        AerialLight = 7
+    }
+
     public struct AttackInfo
     {
         public GameObject Attacker;
@@ -30,6 +42,7 @@ namespace Game.Combat
         public Vector3 HitDirection;
         public int AttackId;
         public bool StolenAbility;
+        public AttackCategory Category;
         public bool CanBeParried => Telegraph != TelegraphKind.RedUnparryable;
     }
 

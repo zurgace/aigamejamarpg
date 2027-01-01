@@ -4245,3 +4245,7 @@ Previews in (local)
 ## Fodder roster docs v0.7.4
 
 - Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: Game Design Document v0.7.4, fodder robot roster spec, Unity implementation brief, and refreshed resources and home-base specs. Copied into `docs/GDD.md` and `docs/design/`. `fodder-roster-patches.md` was not copied. `robot-arsenal-spec.md` was already identical to the handoff copy and was left unchanged.
+
+## Fodder roster implementation
+
+- Grok Bot, Jan 1, 2027: Implemented R-7 Dog, R-8 Bear, R-9 Spider and R-10 Knight from the fodder roster brief, using the committed placeholder FBXs and procedural leans where clips are missing. Coordinator override: these fodder robots die at 0 HP; a deathblow remains available while posture-broken. Jump-quest Spider stays disabled.

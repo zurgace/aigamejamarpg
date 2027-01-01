@@ -6,7 +6,11 @@ namespace Game.Data
     {
         Striker = 0,
         Lancer = 1,
-        Gunner = 2
+        Gunner = 2,
+        Dog = 3,
+        Bear = 4,
+        Spider = 5,
+        Knight = 6
     }
 
     public enum EnemyHitShape

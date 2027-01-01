@@ -177,6 +177,7 @@ namespace Game.Flow
             ChosenId = chosen.id;
             ChosenName = chosen.displayName;
             InRun = true;
+            Game.Enemies.FodderRoster.ResetRun();
             Scrap = 0;
             Level = 1;
             Xp = 0;

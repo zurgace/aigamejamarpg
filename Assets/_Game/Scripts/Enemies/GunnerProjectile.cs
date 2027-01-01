@@ -13,17 +13,27 @@ namespace Game.Enemies
         float _posture;
         bool _reflected;
         bool _spent;
+        bool _keepVertical;
+        float _reflectDamage = -1f;
 
         public bool IsAlive => !_spent;
 
         public void Launch(SquadRobot owner, Vector3 direction, float speed, float lifetime, float damage, float posture)
+        {
+            Launch(owner, direction, speed, lifetime, damage, posture, false, -1f);
+        }
+
+        public void Launch(SquadRobot owner, Vector3 direction, float speed, float lifetime, float damage, float posture, bool keepVertical, float reflectDamage)
         {
             _owner = owner;
             _velocity = direction.normalized * speed;
             _life = lifetime;
             _damage = damage;
             _posture = posture;
-            transform.rotation = Quaternion.LookRotation(_velocity);
+            _keepVertical = keepVertical;
+            _reflectDamage = reflectDamage;
+            if (_velocity.sqrMagnitude > 0.0001f)
+                transform.rotation = Quaternion.LookRotation(_velocity);
         }
 
         public void Tick(float dt)
@@ -46,7 +56,7 @@ namespace Game.Enemies
                     var robot = hit.collider.GetComponentInParent<SquadRobot>();
                     if (robot != null && robot == _owner)
                     {
-                        robot.ReceiveReflectedShot(_damage * 2f);
+                        robot.ReceiveReflectedShot(_reflectDamage > 0f ? _reflectDamage : _damage * 2f);
                         Expire();
                         return;
                     }
@@ -83,8 +93,9 @@ namespace Game.Enemies
             if (result == "Perfect parry")
             {
                 _reflected = true;
-                Vector3 back = _owner != null ? (_owner.transform.position - transform.position) : -_velocity;
-                back.y = 0f;
+                Vector3 back = _owner != null ? (_owner.transform.position + Vector3.up * (_keepVertical ? 0.4f : 0f) - transform.position) : -_velocity;
+                if (!_keepVertical)
+                    back.y = 0f;
                 _velocity = back.normalized * 18f;
                 _life = 2f;
                 return;

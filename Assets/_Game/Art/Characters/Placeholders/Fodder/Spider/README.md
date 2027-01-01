@@ -10,4 +10,4 @@ The spider hierarchy needs cleanup: the octopod hierarchy and bone names are mix
 - GLB and preview renders: `concept-art/placeholders/2027-01-01/fodder-robots/3d/`
 - Turnaround: `concept-art/placeholders/2027-01-01/fodder-robots/spider_turnaround.png`
 
-Not wired into any scene.
+Wired into hallway squads as a placeholder visual. Missing clips use a procedural lean.

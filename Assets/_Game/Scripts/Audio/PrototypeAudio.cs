@@ -477,6 +477,10 @@ namespace Game.Audio
             {
                 Play(Next(_bank.gunnerShot, ref _shotIndex), 1f, 0.95f);
             }
+            else if (Game.Enemies.FodderContent.IsFodder(robot.Data.kind))
+            {
+                Play(Next(_bank.strikerSwing, ref _swingIndex), 1f, 0.9f);
+            }
         }
 
         void HandleDeathblowImpact(int segment, bool isFinal)
@@ -947,6 +951,8 @@ namespace Game.Audio
             string key = StableMoveKey(attacker);
             var gunner = attacker.GetComponent<SquadRobot>();
             if (result == ContactResult.Perfect && gunner != null && gunner.Data != null && gunner.Data.kind == RobotKind.Gunner)
+                return _bank.gunnerShotReflect;
+            if (result == ContactResult.Perfect && gunner != null && gunner.Data != null && gunner.Data.kind == RobotKind.Spider)
                 return _bank.gunnerShotReflect;
             var iris = attacker.GetComponent<IrisBossController>();
             if (iris != null && (result == ContactResult.Perfect || result == ContactResult.Normal) && (key == "I1a" || key == "I1b" || key == "I1c"))

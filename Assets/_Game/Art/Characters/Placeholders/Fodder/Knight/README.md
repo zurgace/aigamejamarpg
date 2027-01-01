@@ -10,4 +10,4 @@ The knight biped has 67 bones including fingers. The Humanoid mapping is clean e
 - GLB and preview renders: `concept-art/placeholders/2027-01-01/fodder-robots/3d/`
 - Turnaround: `concept-art/placeholders/2027-01-01/fodder-robots/knight_turnaround.png`
 
-Not wired into any scene.
+Wired into hallway squads as a placeholder visual. Missing clips use a procedural lean.

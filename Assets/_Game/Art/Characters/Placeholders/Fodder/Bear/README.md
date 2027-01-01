@@ -10,4 +10,4 @@ The bear hierarchy needs cleanup: Spine_0 is parented under a limb chain, and so
 - GLB and preview renders: `concept-art/placeholders/2027-01-01/fodder-robots/3d/`
 - Turnaround: `concept-art/placeholders/2027-01-01/fodder-robots/bear_turnaround.png`
 
-Not wired into any scene.
+Wired into hallway squads as a placeholder visual. Missing clips use a procedural lean.

@@ -16,8 +16,10 @@ namespace Game.Greybox
                 return;
             var run = RunState.Ensure();
             string scene = string.IsNullOrEmpty(sceneName) ? GameFlow.Sector1Scene : sceneName;
+            string previous = run.CheckpointId;
             run.SetCheckpoint(checkpointId, scene, respawn);
-            other.GetComponentInParent<ThirdPersonPlayerController>()?.SetCheckpoint(respawn);
+            if (run.CheckpointId == checkpointId || run.CheckpointId == previous)
+                other.GetComponentInParent<ThirdPersonPlayerController>()?.SetCheckpoint(run.CheckpointPosition);
         }
     }
 }

@@ -189,6 +189,7 @@ namespace Game.Flow
                 case "S3_CP1": return 4;
                 case "S3_GATE": return 5;
                 case "S3_ARENA": return 6;
+                case "FINAL_GATE": return 0;
                 case "T0": return 0;
                 case "T0_Combat": return 1;
                 case "K1": return 0;
@@ -209,6 +210,8 @@ namespace Game.Flow
             PendingUpgradeId = null;
         }
 
+        public bool HasCheckpoint(string scene) => _sceneCheckpoints.ContainsKey(scene);
+
         public void UseCheckpointForScene(string scene)
         {
             CheckpointScene = scene;
@@ -218,8 +221,20 @@ namespace Game.Flow
                 CheckpointPosition = new Vector3(0f, 0.9f, -6f);
             else if (scene == GameFlow.Sector1Scene)
                 CheckpointPosition = new Vector3(0f, 0.9f, 2f);
+            else if (scene == GameFlow.Sector3Scene)
+                CheckpointPosition = new Vector3(23.96f, 0.9f, 1.41f);
+            else if (scene == GameFlow.Sector3ArenaScene)
+                CheckpointPosition = new Vector3(0f, 0.9f, -18f);
+            else if (scene == GameFlow.FinalScene)
+                CheckpointPosition = new Vector3(0f, 0.9f, -17.5f);
+            else if (scene == GameFlow.TutorialScene)
+                CheckpointPosition = new Vector3(0f, 0.9f, 2f);
+            else if (scene == GameFlow.HomeBaseScene)
+                CheckpointPosition = new Vector3(0f, 0.9f, 4f);
             if (_sceneCheckpointIds.TryGetValue(scene, out var id))
                 CheckpointId = id;
+            else if (scene == GameFlow.Sector3Scene)
+                CheckpointId = "S3_Start";
         }
 
         public bool CreditScrap(string slotId, int amount)

@@ -9,7 +9,7 @@ namespace Game.Flow
     public class Sector3Flow : MonoBehaviour
     {
         bool _sawBoss;
-        float _advanceAt = -1f;
+        float _advanceLeft = -1f;
 
         void Update()
         {
@@ -21,13 +21,16 @@ namespace Game.Flow
             if (boss != null && boss.IsAlive)
                 _sawBoss = true;
 
-            if (_sawBoss && (boss == null || !boss.IsAlive) && _advanceAt < 0f)
+            if (_sawBoss && (boss == null || !boss.IsAlive) && _advanceLeft < 0f)
             {
                 run.CreditScrap("sector3_boss", 120);
-                _advanceAt = Time.unscaledTime + 2.5f;
+                _advanceLeft = 2.5f;
             }
 
-            if (_advanceAt > 0f && Time.unscaledTime >= _advanceAt)
+            if (_advanceLeft < 0f)
+                return;
+            _advanceLeft -= Time.unscaledDeltaTime;
+            if (_advanceLeft <= 0f)
                 GameFlow.Load(GameFlow.FinalScene);
         }
     }

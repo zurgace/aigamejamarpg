@@ -15,6 +15,8 @@ namespace Game.Greybox
         Transform _chosen;
         Transform _drone;
         Transform _hatch;
+        Transform _hatchLeafA;
+        Transform _hatchLeafB;
         Transform _katana;
         readonly Transform[] _rivals = new Transform[7];
         float _time;
@@ -36,6 +38,8 @@ namespace Game.Greybox
         void Update()
         {
             if (!_playing)
+                return;
+            if (PauseMenu.IsPaused)
                 return;
             if (SkipPressed())
             {
@@ -87,18 +91,28 @@ namespace Game.Greybox
                 float u = Mathf.InverseLerp(11f, 16f, _time);
                 if (_drone != null)
                     _drone.position = Vector3.Lerp(new Vector3(0f, 6f, 0f), new Vector3(0f, 1.1f, 0f), u);
+                if (_time < 12f)
+                    StepBossesBack(Mathf.InverseLerp(11f, 12f, _time));
+                else
+                    StepBossesBack(1f);
                 _line = "We'll take " + ChosenName() + " down to the cradle. The rest of you, hold your sectors.";
                 Frame(new Vector3(-7.5f, 4f, -6.5f), new Vector3(0f, 1f, 0f), 36f);
             }
             else if (_time < 19f)
             {
-                float u = Mathf.InverseLerp(16f, 19f, _time);
-                if (_hatch != null)
-                    _hatch.localScale = new Vector3(4f, 0.1f, 4f * (1f - u));
-                if (_drone != null)
-                    _drone.position = Vector3.Lerp(new Vector3(0f, 1.1f, 0f), new Vector3(0f, -4f, 0f), u);
-                if (_chosen != null)
-                    _chosen.position = Vector3.Lerp(new Vector3(0f, 0.9f, 0f), new Vector3(0f, -3.2f, 0f), u);
+                StepBossesBack(1f);
+                float open = Mathf.Clamp01((_time - 16f) / 0.6f);
+                SetHatch(open);
+                if (_time >= 16.6f)
+                {
+                    float u = Mathf.InverseLerp(16.6f, 18.4f, _time);
+                    if (_drone != null)
+                        _drone.position = Vector3.Lerp(new Vector3(0f, 1.1f, 0f), new Vector3(0f, -4f, 0f), u);
+                    if (_chosen != null)
+                        _chosen.position = Vector3.Lerp(new Vector3(0f, 0.9f, 0f), new Vector3(0f, -3.2f, 0f), u);
+                }
+                if (_time >= 18.4f)
+                    SetHatch(1f - Mathf.Clamp01((_time - 18.4f) / 0.6f));
                 _line = "The drone carries her down through the floor hatch.";
                 Frame(new Vector3(-7.5f, 4f, -6.5f), new Vector3(0f, 1f, 0f), 36f);
             }
@@ -118,7 +132,47 @@ namespace Game.Greybox
             _playing = false;
             var run = RunState.Ensure();
             run.SetCheckpoint("T0", GameFlow.TutorialScene, new Vector3(0f, 0.9f, 2f));
-            GameFlow.Load(GameFlow.TutorialScene);
+            var flow = FindAnyObjectByType<FlowScene>();
+            if (flow != null)
+                flow.ShowKidnappingCard();
+            else
+                GameFlow.Load(GameFlow.TutorialScene);
+        }
+
+        void SetHatch(float open)
+        {
+            open = Mathf.Clamp01(open);
+            if (_hatchLeafA != null)
+                _hatchLeafA.localPosition = new Vector3(0f, 0.05f, 1f + open * 2f);
+            if (_hatchLeafB != null)
+                _hatchLeafB.localPosition = new Vector3(0f, 0.05f, -1f - open * 2f);
+        }
+
+        void StepBossesBack(float u)
+        {
+            var run = RunState.Ensure();
+            if (run.Lineup == null)
+                return;
+            u = Mathf.Clamp01(u);
+            float radius = Mathf.Lerp(2.25f, 3.6f, u);
+            for (int i = 0; i < run.Lineup.bossIds.Count && i < 2; i++)
+            {
+                string id = run.Lineup.bossIds[i];
+                var girl = run.FindGirl(id);
+                string name = girl != null ? girl.displayName : id;
+                foreach (var rival in _rivals)
+                {
+                    if (rival == null || !rival.name.Contains(name))
+                        continue;
+                    Vector3 flat = rival.position;
+                    flat.y = 0f;
+                    if (flat.sqrMagnitude < 0.01f)
+                        continue;
+                    Vector3 dest = flat.normalized * radius;
+                    dest.y = 0.9f;
+                    rival.position = dest;
+                }
+            }
         }
 
         void BuildRoom()
@@ -137,7 +191,8 @@ namespace Game.Greybox
 
             var girls = RunState.Ensure().Girls();
             System.Array.Sort(girls, (a, b) => a.order.CompareTo(b.order));
-            for (int i = 0; i < 8; i++)
+            int portraitCount = girls != null ? Mathf.Min(8, girls.Length) : 0;
+            for (int i = 0; i < portraitCount; i++)
             {
                 float angle = i * 45f * Mathf.Deg2Rad;
                 Vector3 pos = new Vector3(Mathf.Sin(angle) * 5f, 1.2f, Mathf.Cos(angle) * 5f);
@@ -148,7 +203,12 @@ namespace Game.Greybox
             var rack = GreyboxPlay.Box("KatanaRack", new Vector3(11.875f, 1.5f, 0f), new Vector3(0.25f, 1.5f, 2f), new Color(0.55f, 0.45f, 0.28f));
             _katana = GreyboxPlay.Box("Katana", new Vector3(11.8f, 1.5f, 0f), new Vector3(0.08f, 0.08f, 1.1f), new Color(0.75f, 0.75f, 0.78f)).transform;
 
-            _hatch = GreyboxPlay.Box("FloorHatch", new Vector3(0f, 0.05f, 0f), new Vector3(4f, 0.1f, 4f), new Color(0.2f, 0.2f, 0.22f)).transform;
+            var hatchRoot = new GameObject("FloorHatch");
+            _hatch = hatchRoot.transform;
+            _hatchLeafA = GreyboxPlay.Box("HatchLeaf_A", new Vector3(0f, 0.05f, 1f), new Vector3(4f, 0.1f, 2f), new Color(0.14f, 0.14f, 0.16f)).transform;
+            _hatchLeafB = GreyboxPlay.Box("HatchLeaf_B", new Vector3(0f, 0.05f, -1f), new Vector3(4f, 0.1f, 2f), new Color(0.14f, 0.14f, 0.16f)).transform;
+            _hatchLeafA.SetParent(_hatch, true);
+            _hatchLeafB.SetParent(_hatch, true);
             _drone = GameObject.CreatePrimitive(PrimitiveType.Cylinder).transform;
             _drone.name = "CaptureDrone";
             _drone.position = new Vector3(0f, 6f, 0f);
@@ -242,7 +302,7 @@ namespace Game.Greybox
             if (keyboard != null && keyboard.anyKey.wasPressedThisFrame && !keyboard.escapeKey.wasPressedThisFrame)
                 return true;
             var pad = UnityEngine.InputSystem.Gamepad.current;
-            return pad != null && (pad.buttonSouth.wasPressedThisFrame || pad.startButton.wasPressedThisFrame);
+            return pad != null && pad.buttonSouth.wasPressedThisFrame;
         }
 
         static string ChosenName()

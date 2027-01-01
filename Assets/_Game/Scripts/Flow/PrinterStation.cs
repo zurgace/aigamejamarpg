@@ -38,6 +38,7 @@ namespace Game.Flow
         Camera _uiCamera;
         Camera _gameCamera;
         Transform _player;
+        bool _inRange;
 
         public static void ResetStatics()
         {
@@ -93,7 +94,8 @@ namespace Game.Flow
 
             bool inRange = _player != null && standingSpot != null &&
                 HorizontalDistance(_player.position, standingSpot.position) <= interactionRadius;
-            BlocksCombatInput = _open || inRange;
+            BlocksCombatInput = _open;
+            _inRange = inRange;
 
             if (PauseMenu.IsPaused)
                 return;
@@ -139,7 +141,7 @@ namespace Game.Flow
 
             if (!_open)
             {
-                if (BlocksCombatInput && !_open)
+                if (_inRange && !_open)
                     GUI.Label(new Rect(Screen.width * 0.5f - 140f, Screen.height * 0.78f, 280f, 24f), "E / RB  —  Printer");
                 return;
             }

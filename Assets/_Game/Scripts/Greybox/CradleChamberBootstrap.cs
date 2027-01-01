@@ -34,7 +34,7 @@ namespace Game.Greybox
             Vector3 spawn = new Vector3(0f, 0.9f, -17.5f);
             var run = RunState.Ensure();
             if (run.InRun)
-                run.SetCheckpoint("FINAL_GATE", GameFlow.FinalScene, new Vector3(0f, 0.9f, -22f));
+                run.SetCheckpoint("FINAL_GATE", GameFlow.FinalScene, new Vector3(0f, 0.9f, -17.5f));
             var player = GreyboxPlay.EnsurePlayer(spawn);
             player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(-8f);
             EnsureEngine(player.transform);

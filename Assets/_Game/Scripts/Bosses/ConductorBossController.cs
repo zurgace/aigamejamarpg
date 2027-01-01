@@ -157,6 +157,7 @@ namespace Game.Bosses
                 gauntlet.transform.localPosition = new Vector3(0.55f, 0.15f, 0.35f);
                 gauntlet.transform.localScale = new Vector3(0.4f, 0.3f, 0.65f);
                 gauntlet.GetComponent<Renderer>().material.color = new Color(0.55f, 0.58f, 0.62f);
+                gauntlet.AddComponent<Game.Combat.CombatHitRelay>().owner = this;
                 _gauntlet = gauntlet.transform;
 
                 var core = GameObject.CreatePrimitive(PrimitiveType.Sphere);
@@ -165,6 +166,7 @@ namespace Game.Bosses
                 core.transform.localPosition = new Vector3(0f, 0.55f, 0f);
                 core.transform.localScale = Vector3.one * 0.4f;
                 core.GetComponent<Renderer>().material.color = new Color(0.95f, 0.90f, 0.85f);
+                core.AddComponent<Game.Combat.CombatHitRelay>().owner = this;
                 _core = core.transform;
             }
 

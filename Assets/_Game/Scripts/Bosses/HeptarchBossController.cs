@@ -97,6 +97,7 @@ namespace Game.Bosses
                 core.transform.localPosition = new Vector3(0f, 0.15f, 0.45f);
                 core.transform.localScale = Vector3.one * 0.18f;
                 core.GetComponent<Renderer>().material.color = new Color(0.95f, 0.90f, 0.85f);
+                core.AddComponent<Game.Combat.CombatHitRelay>().owner = this;
                 _core = core.transform;
             }
         }

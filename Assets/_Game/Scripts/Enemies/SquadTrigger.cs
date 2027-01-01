@@ -20,6 +20,8 @@ namespace Game.Enemies
         bool _latched;
         float _delay;
         SquadWave[] _waves;
+        GameObject _entryBarrier;
+        GameObject _exitBarrier;
 
         public SquadDirector Director => _director;
         public bool Latched => _latched;
@@ -46,6 +48,8 @@ namespace Game.Enemies
             }
             _latched = false;
             _delay = spawnDelay;
+            SetBarrier(_entryBarrier, false);
+            SetBarrier(_exitBarrier, true);
             if (_player != null)
             {
                 var box = GetComponent<BoxCollider>();
@@ -53,6 +57,7 @@ namespace Game.Enemies
                 {
                     _latched = true;
                     _delay = spawnDelay;
+                    SetBarrier(_entryBarrier, true);
                 }
             }
         }
@@ -71,12 +76,32 @@ namespace Game.Enemies
             box.size = size;
         }
 
+        public void SetBarriers(GameObject entry, GameObject exit)
+        {
+            _entryBarrier = entry;
+            _exitBarrier = exit;
+            bool open = Game.Flow.RunState.Ensure().SquadCleared(squadId);
+            SetBarrier(_entryBarrier, !open && _latched);
+            SetBarrier(_exitBarrier, !open);
+        }
+
+        static void SetBarrier(GameObject barrier, bool closed)
+        {
+            if (barrier != null)
+                barrier.SetActive(closed);
+        }
+
         void Update()
         {
             if (_director != null)
             {
                 for (int i = 0; i < CombatClock.StepsThisFrame; i++)
                     _director.TickCombat();
+                if (_director.Cleared)
+                {
+                    SetBarrier(_entryBarrier, false);
+                    SetBarrier(_exitBarrier, false);
+                }
             }
 
             if (!_latched || _director != null)
@@ -95,6 +120,8 @@ namespace Game.Enemies
                 return;
             _latched = true;
             _delay = spawnDelay;
+            SetBarrier(_entryBarrier, true);
+            SetBarrier(_exitBarrier, true);
         }
 
         void StartSquad()
@@ -126,6 +153,56 @@ namespace Game.Enemies
                 Wave(WaveTrigger.OnWaveCleared, 2, 45,
                     Slot("S2_Striker_B", RobotKind.Striker, origin, 4f, 8f),
                     Slot("S2_Gunner_A", RobotKind.Gunner, origin, 0f, 16f, 1f))
+            };
+        }
+
+        public static SquadWave[] BuildS3MvpS3(string squadId, Vector3 origin)
+        {
+            return new[]
+            {
+                Wave(WaveTrigger.OnArenaTrigger, 2, 30,
+                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, -6f, 8f, 1.9f),
+                    Slot(squadId + "_Gunner_B", RobotKind.Gunner, origin, 6f, 8f, 1.9f)),
+                Wave(WaveTrigger.OnWaveCleared, 2, 30,
+                    Slot(squadId + "_Striker_A", RobotKind.Striker, origin, -3f, 4f),
+                    Slot(squadId + "_Striker_B", RobotKind.Striker, origin, 3f, 4f))
+            };
+        }
+
+        public static SquadWave[] BuildS3MvpS4(string squadId, Vector3 origin)
+        {
+            return new[]
+            {
+                Wave(WaveTrigger.OnArenaTrigger, 2, 30,
+                    Slot(squadId + "_Striker_A", RobotKind.Striker, origin, -4f, 6f),
+                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, 0f, 12f, 1.9f)),
+                Wave(WaveTrigger.OnWaveCleared, 2, 30,
+                    Slot(squadId + "_Striker_B", RobotKind.Striker, origin, 4f, 6f),
+                    Slot(squadId + "_Gunner_B", RobotKind.Gunner, origin, 4f, 12f, 1.9f))
+            };
+        }
+
+        public static SquadWave[] BuildS3MvpS1(string squadId, Vector3 origin)
+        {
+            return new[]
+            {
+                Wave(WaveTrigger.OnArenaTrigger, 1, 0, Slot(squadId + "_Striker_A", RobotKind.Striker, origin, 0f, 4f)),
+                Wave(WaveTrigger.OnWaveCleared, 1, 0,
+                    Slot(squadId + "_Striker_B", RobotKind.Striker, origin, -4f, 2f),
+                    Slot(squadId + "_Striker_C", RobotKind.Striker, origin, 4f, 2f))
+            };
+        }
+
+        public static SquadWave[] BuildS3MvpS2(string squadId, Vector3 origin)
+        {
+            var striker = Slot(squadId + "_Striker_A", RobotKind.Striker, origin, -4f, 4f);
+            striker.forceRedOpener = true;
+            return new[]
+            {
+                Wave(WaveTrigger.OnArenaTrigger, 1, 0, striker),
+                Wave(WaveTrigger.OnWaveCleared, 2, 45,
+                    Slot(squadId + "_Striker_B", RobotKind.Striker, origin, 4f, 4f),
+                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, 0f, 10f, 1.9f))
             };
         }
 

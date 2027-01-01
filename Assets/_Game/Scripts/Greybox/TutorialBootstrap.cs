@@ -79,11 +79,14 @@ namespace Game.Greybox
             }
 
             var motor = FindAnyObjectByType<ThirdPersonPlayerController>();
-            if (motor != null && motor.transform.position.z >= 78f)
+            bool lessonsDone = _parried && _dodged && (_striker == null || !_striker.IsAlive);
+            if (motor != null && motor.transform.position.z >= 78f && lessonsDone)
             {
                 RunState.Ensure().SetCheckpoint("K1", GameFlow.HomeBaseScene, new Vector3(0f, 0.9f, 4f));
                 GameFlow.Load(GameFlow.HomeBaseScene);
             }
+            else if (motor != null && motor.transform.position.z >= 78f)
+                _prompt = "Finish the white parry, red dodge, and training Striker.";
         }
 
         void OnGUI()

@@ -85,10 +85,25 @@ namespace Game.Greybox
             go.name = name;
             go.transform.position = position;
             go.transform.localScale = scale;
-            var renderer = go.GetComponent<Renderer>();
-            if (renderer != null)
-                renderer.material.color = color;
+            Tint(go, color);
             return go;
+        }
+
+        public static void Tint(GameObject go, Color color)
+        {
+            var renderer = go.GetComponent<Renderer>();
+            if (renderer == null)
+                return;
+            var source = GameAssets.Floor();
+            if (source != null)
+                renderer.sharedMaterial = source;
+            else
+            {
+                var shader = Shader.Find("Universal Render Pipeline/Lit");
+                if (shader != null)
+                    renderer.sharedMaterial = new Material(shader);
+            }
+            renderer.material.color = color;
         }
 
         public static GameObject CylinderFloor(string name, float diameter, Color color)
@@ -105,9 +120,7 @@ namespace Game.Greybox
                 meshCollider = platform.AddComponent<MeshCollider>();
             meshCollider.sharedMesh = platform.GetComponent<MeshFilter>().sharedMesh;
             meshCollider.convex = false;
-            var renderer = platform.GetComponent<Renderer>();
-            if (renderer != null)
-                renderer.material.color = color;
+            Tint(platform, color);
             return platform;
         }
 

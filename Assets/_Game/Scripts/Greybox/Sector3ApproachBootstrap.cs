@@ -19,15 +19,17 @@ namespace Game.Greybox
             GreyboxPlay.EnsureLight();
             BuildRoute();
             var run = RunState.Ensure();
-            Vector3 spawn = new Vector3(23.96f, 0.9f, 1.41f);
+            Vector3 start = new Vector3(23.96f, 0.9f, 1.41f);
+            Vector3 spawn = start;
             if (run.InRun)
             {
+                if (!run.HasCheckpoint(GameFlow.Sector3Scene))
+                    run.SetCheckpoint("S3_Start", GameFlow.Sector3Scene, start);
                 run.UseCheckpointForScene(GameFlow.Sector3Scene);
-                if (run.CheckpointScene == GameFlow.Sector3Scene)
-                    spawn = run.CheckpointPosition;
+                spawn = run.CheckpointPosition;
             }
             var player = GreyboxPlay.EnsurePlayer(spawn);
-            player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(-56f);
+            player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(FallPlane(spawn.y));
             PlaceSquads(player.transform);
             GreyboxPlay.EnsureHud(player);
             GreyboxPlay.EnsureCamera(player);
@@ -38,8 +40,20 @@ namespace Game.Greybox
         void Update()
         {
             var player = FindAnyObjectByType<ThirdPersonPlayerController>();
-            if (player != null)
-                player.SetFallRespawnY(player.transform.position.y - 12f);
+            if (player == null)
+                return;
+            var run = RunState.Instance;
+            float anchor = run != null && run.InRun ? run.CheckpointPosition.y : player.transform.position.y;
+            player.SetFallRespawnY(FallPlane(anchor));
+        }
+
+        static float FallPlane(float y)
+        {
+            if (y > -16f)
+                return -28f;
+            if (y > -32f)
+                return -44f;
+            return -60f;
         }
 
         void BuildRoute()
@@ -49,6 +63,9 @@ namespace Game.Greybox
             Color squad = new Color(0.49f, 0.50f, 0.53f);
             Color printer = new Color(0.11f, 0.16f, 0.29f);
 
+            TransferLift();
+            Deck("CrownAnchor", 0f, 0f, 0f, 12f, 12f, 0f, lane);
+            Deck("AnchorConnector", 12f, 0f, 0f, 4f, 12f, 90f, lane);
             Deck("T1_Start", 23.96f, 0f, 1.41f, 4f, 8f, 347f, lane);
             Lift("L1", 22.16f, 0f, 9.21f, -8f);
             Deck("T1_Land", 20.33f, -8f, 12.76f, 4f, 6f, 320.7f, lane);
@@ -104,19 +121,27 @@ namespace Game.Greybox
         void PlaceSquads(Transform player)
         {
             var run = RunState.Ensure();
-            PlaceSquad("S3_S1", 1, player, new Vector3(-23.33f, -13f, 5.61f), SquadTrigger.BuildS1(new Vector3(-23.33f, -14f, 5.61f)), run.SquadCleared("S3_S1"));
-            PlaceSquad("S3_S2", 2, player, new Vector3(17.61f, -29f, 16.3f), SquadTrigger.BuildS2(new Vector3(17.61f, -30f, 16.3f)), run.SquadCleared("S3_S2"));
-            PlaceSquad("S3_S3", 2, player, new Vector3(3.78f, -45f, -23.7f), SquadTrigger.BuildS2(new Vector3(3.78f, -46f, -23.7f)), run.SquadCleared("S3_S3"));
-            PlaceSquad("S3_S4", 2, player, new Vector3(23.81f, -47f, 3f), SquadTrigger.BuildS2(new Vector3(23.81f, -48f, 3f)), run.SquadCleared("S3_S4"));
+            PlaceSquad("S3_S1", 1, player, new Vector3(-23.33f, -13f, 5.61f), new Vector3(18f, 4f, 2f), SquadTrigger.BuildS3MvpS1("S3_S1", new Vector3(-23.33f, -14f, 5.61f)), run.SquadCleared("S3_S1"), -23.33f, -14f, 5.61f, 18f, 171.5f);
+            PlaceSquad("S3_S2", 2, player, new Vector3(17.61f, -29f, 16.3f), new Vector3(20f, 4f, 2f), SquadTrigger.BuildS3MvpS2("S3_S2", new Vector3(17.61f, -30f, 16.3f)), run.SquadCleared("S3_S2"), 17.61f, -30f, 16.3f, 20f, 292.6f);
+            PlaceSquad("S3_S3", 2, player, new Vector3(3.78f, -45f, -23.7f), new Vector3(22f, 4f, 2f), SquadTrigger.BuildS3MvpS3("S3_S3", new Vector3(3.78f, -46f, -23.7f)), run.SquadCleared("S3_S3"), 3.78f, -46f, -23.7f, 22f, 53.6f);
+            PlaceSquad("S3_S4", 2, player, new Vector3(23.81f, -47f, 3f), new Vector3(20f, 4f, 2f), SquadTrigger.BuildS3MvpS4("S3_S4", new Vector3(23.81f, -48f, 3f)), run.SquadCleared("S3_S4"), 23.81f, -48f, 3f, 20f, 0f);
         }
 
-        static void PlaceSquad(string id, int fight, Transform player, Vector3 trigger, SquadWave[] waves, bool cleared)
+        static void PlaceSquad(string id, int fight, Transform player, Vector3 trigger, Vector3 size, SquadWave[] waves, bool cleared, float x, float y, float z, float width, float heading)
         {
             if (cleared)
                 return;
             var go = new GameObject("SquadTrigger_" + id);
             var squad = go.AddComponent<SquadTrigger>();
-            squad.Configure(id, fight, player, trigger, new Vector3(16f, 4f, 2f), waves);
+            squad.Configure(id, fight, player, trigger, size, waves);
+            Quaternion rot = Quaternion.Euler(0f, heading, 0f);
+            Vector3 forward = rot * Vector3.forward;
+            float half = width * 0.5f;
+            var entry = GreyboxPlay.Box(id + "_EntryBarrier", new Vector3(x, y + 2f, z) - forward * half, new Vector3(width, 4f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
+            var exit = GreyboxPlay.Box(id + "_ExitBarrier", new Vector3(x, y + 2f, z) + forward * half, new Vector3(width, 4f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
+            entry.transform.rotation = rot;
+            exit.transform.rotation = rot;
+            squad.SetBarriers(entry, exit);
         }
 
         static void Deck(string name, float x, float y, float z, float width, float length, float heading, Color color)
@@ -136,13 +161,24 @@ namespace Game.Greybox
         {
             var go = GreyboxPlay.Box(name, new Vector3(x, y - 0.25f, z), new Vector3(4f, 0.5f, 4f), new Color(0.16f, 0.47f, 0.82f));
             var mover = go.AddComponent<MovingDeck>();
-            mover.axis = Vector3.up;
+            mover.axis = Vector3.down;
             mover.amplitude = Mathf.Abs(bottomY - y) * 0.5f;
-            mover.period = 4f;
+            mover.period = 7f;
             mover.shuttle = true;
             mover.hold = 1.5f;
             mover.travel = 2f;
-            go.transform.position = new Vector3(x, (y + bottomY) * 0.5f - 0.25f, z);
+        }
+
+        static void TransferLift()
+        {
+            var go = GreyboxPlay.Box("TransferLift", new Vector3(0f, 11.75f, -6f), new Vector3(6f, 0.5f, 6f), new Color(0.16f, 0.47f, 0.82f));
+            var mover = go.AddComponent<MovingDeck>();
+            mover.axis = Vector3.down;
+            mover.amplitude = 6f;
+            mover.period = 12f;
+            mover.shuttle = true;
+            mover.hold = 2f;
+            mover.travel = 3f;
         }
 
         static void Checkpoint(string id, Vector3 respawn, Vector3 trigger)

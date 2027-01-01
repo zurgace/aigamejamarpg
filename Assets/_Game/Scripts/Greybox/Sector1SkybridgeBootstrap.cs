@@ -107,18 +107,21 @@ namespace Game.Greybox
         void PlaceSquads(Transform player)
         {
             var run = RunState.Ensure();
-            PlaceSquad("S1", 1, player, new Vector3(0f, -9f, 352f), new Vector3(18f, 4f, 2f), SquadTrigger.BuildS1(new Vector3(0f, -10f, 350f)), run.SquadCleared("S1"));
-            PlaceSquad("S2", 2, player, new Vector3(0f, -9f, 430f), new Vector3(20f, 4f, 2f), SquadTrigger.BuildS2(new Vector3(0f, -10f, 428f)), run.SquadCleared("S2"));
-            PlaceSquad("S3", 3, player, new Vector3(0f, -9f, 478f), new Vector3(22f, 4f, 2f), SquadTrigger.BuildS3(new Vector3(0f, -10f, 476f)), run.SquadCleared("S3"));
+            PlaceSquad("S1", 1, player, new Vector3(0f, -9f, 352f), new Vector3(18f, 4f, 2f), SquadTrigger.BuildS1(new Vector3(0f, -10f, 350f)), run.SquadCleared("S1"), 18f, 350f, 368f, -10f);
+            PlaceSquad("S2", 2, player, new Vector3(0f, -9f, 430f), new Vector3(20f, 4f, 2f), SquadTrigger.BuildS2(new Vector3(0f, -10f, 428f)), run.SquadCleared("S2"), 20f, 428f, 448f, -10f);
+            PlaceSquad("S3", 3, player, new Vector3(0f, -9f, 478f), new Vector3(22f, 4f, 2f), SquadTrigger.BuildS3(new Vector3(0f, -10f, 476f)), run.SquadCleared("S3"), 22f, 476f, 498f, -10f);
         }
 
-        static void PlaceSquad(string id, int fight, Transform player, Vector3 trigger, Vector3 size, SquadWave[] waves, bool cleared)
+        static void PlaceSquad(string id, int fight, Transform player, Vector3 trigger, Vector3 size, SquadWave[] waves, bool cleared, float width, float entryZ, float exitZ, float floorY)
         {
             if (cleared)
                 return;
             var go = new GameObject("SquadTrigger_" + id);
             var squad = go.AddComponent<SquadTrigger>();
             squad.Configure(id, fight, player, trigger, size, waves);
+            var entry = GreyboxPlay.Box(id + "_EntryBarrier", new Vector3(0f, floorY + 2f, entryZ), new Vector3(width, 4f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
+            var exit = GreyboxPlay.Box(id + "_ExitBarrier", new Vector3(0f, floorY + 2f, exitZ), new Vector3(width, 4f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
+            squad.SetBarriers(entry, exit);
         }
 
         GameObject EnsurePlayer()

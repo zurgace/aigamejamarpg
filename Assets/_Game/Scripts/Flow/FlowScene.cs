@@ -22,6 +22,7 @@ namespace Game.Flow
         GirlData _hover;
         GirlData _picked;
         bool _kidnapping;
+        bool _kidnappingCard;
         string _lastHoverId;
         int _focus;
         bool _confirmLatch;
@@ -62,7 +63,13 @@ namespace Game.Flow
                     }
                     break;
                 case FlowScreen.Opening:
-                    if (_kidnapping)
+                    if (_kidnappingCard)
+                    {
+                        _focus = MenuNav.Move(_focus, 1);
+                        if (confirm)
+                            ContinueFromKidnapping();
+                    }
+                    else if (_kidnapping)
                     {
                     }
                     else
@@ -107,6 +114,21 @@ namespace Game.Flow
             }
         }
 
+        public void ShowKidnappingCard()
+        {
+            _kidnapping = true;
+            _kidnappingCard = true;
+            _focus = 0;
+            _confirmLatch = true;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+
+        void ContinueFromKidnapping()
+        {
+            GameFlow.Load(GameFlow.TutorialScene);
+        }
+
         void ConfirmPick()
         {
             if (_picked == null || _kidnapping)
@@ -129,7 +151,9 @@ namespace Game.Flow
                     DrawTitle();
                     break;
                 case FlowScreen.Opening:
-                    if (!_kidnapping)
+                    if (_kidnappingCard)
+                        DrawKidnapping();
+                    else if (!_kidnapping)
                         DrawPick();
                     break;
                 case FlowScreen.Sector3:
@@ -227,7 +251,7 @@ namespace Game.Flow
                 KidnappingLine(run, "Lian") + "\n" +
                 Banter.Format("We'll take {chosen} down to the cradle. The rest of you, hold your sectors.") + "\n" +
                 "Run seed: " + (run.Lineup != null ? run.Lineup.seed : "");
-            DrawCard("Kidnapping", body, "Continue", () => GameFlow.Load(GameFlow.Sector1Scene));
+            DrawCard("Kidnapping", body, "Continue", ContinueFromKidnapping);
         }
 
         void DrawEnding()

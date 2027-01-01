@@ -1,10 +1,10 @@
 # Unity URP first-open smoke test
 
-> For Peter on CachyOS (Arch Linux). Matches the game at `f9bb889` or later.
+> For Peter on CachyOS (Arch Linux). Local corrected copy matching the game at `85ec5d6` or later. This copy is not committed.
 
 - Tester:
 - Test date (actual):
-- Branch and commit: `claude-mode` @ `f9bb889` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
+- Branch and commit: `claude-mode` @ `85ec5d6` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
 - Unity version: **6000.7.1f1** (Unity 6.7 LTS, changeset `d6f3d73be958`), from `ProjectSettings/ProjectVersion.txt`
 - Machine: CachyOS (Arch Linux). No Windows PC is confirmed for this test.
 - Result / bugs:
@@ -69,7 +69,7 @@ chmod +x UnityHub-x86_64.AppImage
 
 - [ ] `m_EditorVersion` is `6000.7.1f1`, and Help > About Unity shows the same version. Unity does not offer to upgrade the project. After opening and closing, `ProjectVersion.txt` is unchanged.
 - [ ] The checkout follows `docs/unity-setup.md` without undocumented manual steps. Note any step that differs. That setup doc still says only "Windows Build Support" and does not say Mono, and it does not mention Arch.
-- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file under `Assets/` has a corresponding asset. At `f9bb889`, all 219 `.meta` files under `Assets/` have unique GUIDs, with no missing or orphaned `.meta` files there.
+- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file under `Assets/` has a corresponding asset. At `85ec5d6`, all 390 `.meta` files under `Assets/` have unique GUIDs, with no missing or orphaned `.meta` files there.
 - [ ] `.gitignore` covers `Library/`, `Temp/`, `Logs/`, and `UserSettings/` at the repository root. `git check-ignore -v Library Temp Logs UserSettings` confirms they are ignored.
 - [ ] `git ls-files` lists no tracked files inside `Library/`, `Temp/`, `Logs/`, or `UserSettings/`.
 - [ ] After the first import, `git status` shows no unexplained changes. `Packages/packages-lock.json` now lists `com.unity.splines` 2.9.2, plus `com.unity.mathematics` 1.4.0 and `com.unity.settings-manager` 2.1.2. Cinemachine 6.7.0's lock entry specifies splines 2.8.4, and the resolved splines version is 2.9.2. If the lock file still changes, record the package and version Unity added or changed. Do not commit that change during this read-only check; just record it.
@@ -109,7 +109,8 @@ This smoke test is an editor check. If you also make a Windows player from this 
 
 ## Scene setup
 
-- [ ] File > Build Profiles, Scene List: `Assets/_Game/Scenes/Greybox_Arena.unity` is included and enabled, and it is the only scene.
+- [ ] File > Build Profiles, Scene List: these ten scenes are included and enabled, in this order: `Title`, `Opening`, `Tutorial`, `HomeBase_Printer`, `Sector1_Skybridge`, `Greybox_Arena`, `Sector3_Approach`, `Sector3_Arena`, `Cradle_Chamber`, and `Ending`, all under `Assets/_Game/Scenes/`. **Title** is scene 0. There is no separate credits scene; credits are on the Ending card.
+- [ ] Open `Assets/_Game/Scenes/Sector1_Skybridge.unity`. Before Play, it contains only **Main Camera**; `Sector1SkybridgeBootstrap` builds the level, player, camera, and HUD when the scene loads.
 - [ ] Open `Assets/_Game/Scenes/Greybox_Arena.unity`. **Hierarchy** is the list of objects in the scene. It contains Main Camera, Directional Light, Global Volume, ArenaFloor, WallRunWall, Platform_A, Platform_B, Platform_C, Player, TestDummy, CameraRig, CombatHud, and GreyboxArenaBootstrap.
 - [ ] Before Play, **WallRunWall**, **Platform_A**, **Platform_B**, **Platform_C**, and **TestDummy** are disabled. Their names are greyed out in the Hierarchy. To check, select one and look at the **Inspector** (the panel showing the selected object's settings): the checkbox to the left of its name, at the top, is unticked.
 - [ ] Select **Player**. Its Transform Position in the Inspector is X 0, Y 0.9, Z −6.
@@ -120,9 +121,197 @@ This smoke test is an editor check. If you also make a Windows player from this 
 
 - [ ] No GameObject shows "The referenced script on this Behaviour is missing!" or "Missing Prefab".
 - [ ] Player has CharacterController, GameInputReader, PlayerVitals, ThirdPersonPlayerController, and KatanaCombatController. Tuning references are assigned: MovementTuning on the player controller, CombatTuning on vitals, combat, and the dummy.
-- [ ] `Assets/_Game/Prefabs/` has no prefabs yet, only `.gitkeep`. Boss #1 is spawned in code, not from a prefab.
+- [ ] `Assets/_Game/Prefabs/` contains `PrinterStation.prefab`, an unused prefab with a Printer Station component. The Skybridge printer is created in code. Boss #1 is spawned in code, not from a prefab.
 - [ ] `Assets/_Game/Resources/Boss/` contains `DuelistArchetype.asset`, `Lian.asset`, and `Sector1.asset`. None shows a missing script.
 - [ ] Greybox materials use Universal Render Pipeline/Lit. No object is magenta.
+
+## Start at Title: full game flow
+
+Do this pass before the separate arena tests. Open **`Assets/_Game/Scenes/Title.unity`** by double-clicking it in the Project window, then press **Play**. Keep **Movement Test Mode** off on the arena's GreyboxArenaBootstrap for this pass.
+
+Expected route: **Title → pick → Opening (Pairing Lounge cutscene and kidnapping) → Tutorial (T0) → HomeBase_Printer → Sector1_Skybridge (CP0, S1, S2, S3, CP1, printer, purple gate, CP2) → Greybox_Arena (Lian) → Sector3_Approach (Crown Spire: three tiers, S3_S1 to S3_S4, C1 to C3, printer, S3_GATE) → Sector3_Arena (Astra Titan) → Cradle_Chamber (Heptarch Engine) → 18 s ending beat → Ending and credits → Title**. The Sector 3 and Final placeholder cards are no longer in the route.
+
+> This checklist was written from a static review of `85ec5d6`. Unity was not run. At that commit the static review expects three blockers: on the first entry to Sector3_Approach the player spawns at (0, 0.9, −6), off the start deck; the Sector 3 fall plane follows the player down, so a fall never respawns; and a death in Cradle_Chamber respawns the player at (0, 0.9, −22), outside the 20 m floor. If one of these happens, record it with the commit, and use the Editor shortcut below only to continue a diagnostic pass. A run that needed a shortcut is not a passing run.
+
+> **Moving the player for a shortcut:** in Play Mode, press Unity's **Pause** button (the Editor toolbar pause, not Esc), select **Player**, and set Transform Position in the Inspector. Place the player 2–3 m before a trigger and walk forward into it. Only use shortcuts for the separate diagnostic tests; the timed run must be played without them.
+
+### Title, pick, and Pairing Lounge
+
+- [ ] The title card **Pairing Lounge** appears with **Start** and **Quit**. The cursor is visible and unlocked. No checkpoint sound plays on Title.
+- [ ] Click **Start**. Opening shows **Pick 1 of 8**: Lian, Rhea, Astra, Noa, Kaede, Iris, Vela, and Mireille. Hovering over a girl plays a hover sound. **Confirm** is disabled until a girl is selected.
+- [ ] Select a girl other than Lian, for example **Rhea**, and click **Confirm**. The 3D Pairing Lounge cutscene starts: a 5 s sweet scene, then the 22 s MVP kidnapping. Record whether the chosen girl's name appears anywhere. The old kidnapping card is no longer shown, so note where the run seed is visible, if anywhere.
+- [ ] Let the cutscene finish without input. It loads **Tutorial** and the player stands at T0, (0, 0.9, 2).
+- [ ] In a separate run, press any key except Esc during the cutscene. It skips to Tutorial. Repeat with gamepad **A**. Then press gamepad **Start** during the cutscene: record whether it skips, opens the pause menu, or both. Press **Esc** during the cutscene: the pause menu should open and the cutscene should not skip. Resume and confirm the cutscene continues.
+
+### Keyboard and gamepad menus
+
+Do this before starting the main run, or afterward as a separate run.
+
+- [ ] From Title, use **Down/Up arrows** and **S/W**. Each single press should move the highlight by exactly one item. Confirm the same with the gamepad d-pad and left stick.
+- [ ] Select **Start** and press **Enter**. Repeat in another session with **Space** and with gamepad **A / Cross**. The opening screen should remain on the pick screen; one press must not also select a girl.
+- [ ] On the pick screen, move to Rhea and press Enter or gamepad A to select her. Move down to **Confirm** and press once. The lounge cutscene should start and play from its beginning. If the confirm press also skips the cutscene, record a failure.
+- [ ] Rest the mouse over one girl and use the keyboard to highlight another. The detail text and hover sound should not flicker between them.
+- [ ] In any pause menu, move between **Resume**, **Restart checkpoint**, **Quit to title**, and **Quit game** with keyboard and gamepad. Resuming with Space or gamepad A should not make the player jump.
+
+### T0 tutorial
+
+- [ ] Tutorial builds the lane. There is one **Player**, one camera rig, and one enabled Audio Listener. The cursor locks. No object is magenta; record it if the greybox decks are magenta.
+- [ ] Jump the 4 m gap at Z 12–16 and cross the 8 m gap at Z 24–32 with a jump and air dash.
+- [ ] Fight the training Striker at Z 42 through the white-parry and red-dodge lessons. The Striker drops no scrap.
+- [ ] Die or fall in the tutorial. The player respawns at the last tutorial checkpoint (T0 or T0_Combat at Z 34). Record whether the training Striker resets.
+- [ ] Wall-run the wall on the right of the 12 m gap at Z 60–72 and land on Z 72–80.
+- [ ] Reach Z 78. HomeBase_Printer loads. In a separate run, walk to Z 78 without doing the lessons or defeating the Striker; record whether the exit still opens.
+
+### Home-base printer
+
+- [ ] The player stands at (0, 0.9, 4). The HUD shows **Scrap 0**. The gold starter cache is at (−4, 0.5, 3).
+- [ ] Walk onto the lift at Z 19 before printing. It stays closed and Sector 1 does not load.
+- [ ] Open the printer with **E** or gamepad **RB** before collecting scrap, and try to buy the cheapest upgrade (30 scrap). **Not enough scrap.** appears. Close it with Esc; the pause menu should not open on the same press.
+- [ ] Collect the starter cache: Scrap 30. Buy one level-1 upgrade for 30. The print completes and Scrap is 0.
+- [ ] While the printer is open, press movement, attack, dash, and jump. The player does not move or attack. Press Esc or gamepad Start: the printer closes and the game does not pause. Walk out of range while it is open: it closes.
+- [ ] Stand next to the closed printer and try a deathblow on a target. Record whether the deathblow is blocked while merely in range.
+- [ ] Start a print, then leave the room or reload before it finishes. The upgrade is still granted.
+- [ ] After any upgrade, the lift turns cyan. Walk onto it at Z 19. Sector1_Skybridge loads at CP0, (0, 0.9, 2), with the same scrap and upgrades.
+
+### Skybridge: spawn, camera, and traversal
+
+- [ ] Sector1_Skybridge builds the level. There is one **Player**, one **CameraRig**, and one enabled Audio Listener. The player stands at CP0, **(0, 0.9, 2)**, facing +Z along the bridge.
+- [ ] The cursor locks and hides. The camera is behind the player and follows when moving. **Mouse** or the right stick orbits. No floor, platform, or character is magenta, and the Console shows no errors.
+- [ ] Try to walk backward at the start: the wall at Z 0 stops the player. Walk forward: the decks have solid colliders and do not let the player sink through.
+- [ ] Jump the 4 m gap at Z 48–52. Cross the 8 m gap at Z 64–72 with a jump and air dash. At 8 m/s a full jump covers about 5.5 m, and adding one 5 m air dash covers about 10.5 m.
+- [ ] Cross the moving platforms **FB1** (Z 92–100), **FB2** (around Z 128–140), and **FB3** (around Z 166–182). Each carries the player while standing on it. FB2 and FB3 must be at the near end to board and at the far end, or close to it, to leave.
+- [ ] Cross the stepping stones between Z 196 and Z 252 with 4 m jumps. Walk down the ramp from Z 264 (Y −4) to Z 304 (Y −10) without falling through at either end.
+- [ ] At Z 386, wait at X −6 on C3 and jump onto the roof of an orange car. Ride it across the 24 m gap and step off on C4 at Z 410–424.
+- [ ] Cross C5. Check that traffic cars do not push the player off the deck.
+- [ ] Walk off the end of S3 at Z 498. The player drops from Y −10 onto **D1** at Y −24 and keeps their HP. The camera follows down.
+- [ ] Cross tunnels T1–T9 to K1. Every T gap is 4 m or 8 m; use an air dash for Z 554–562 and Z 602–610. The printer at K1 leaves the right side of the room open toward K2.
+
+### Skybridge: squads and scrap
+
+- [ ] Trigger S1, S2, and S3. Robots stand on the floor (about Y −9 to −10 on the upper deck, Y −24 below), not about 10 m above it. Melee attacks hit them.
+- [ ] Lock on to a robot with the lock-on button. The camera targets it.
+- [ ] Clear each squad and collect its scrap. Walk along the edge of each squad deck and record whether a squad can be passed without fighting.
+- [ ] Die during a squad. After respawn the squad is back at its first wave, and scrap already credited is not given twice.
+- [ ] Fall off the bridge during a squad. The player respawns at the last checkpoint, loses 10% HP, and the squad resets.
+
+### Skybridge: checkpoints, falls, and squad retries
+
+- [ ] Touch CP1 and CP2. Each plays the checkpoint sound once.
+- [ ] Walk back through CP1 after touching CP2, then fall. The player respawns at CP2, not CP1.
+- [ ] Walk along the side of the CP1 trigger and record whether CP1 can be missed.
+- [ ] At the gate, CP2 respawns the player at (0, −25.1, 642), clear of the gate trigger. Respawn there and confirm the gate does not reload the arena immediately.
+- [ ] Fall off the bridge. The player respawns at the last checkpoint and loses 10% HP.
+
+### Skybridge: printer at K1
+
+- [ ] Open the printer. Twin Thrusters is available. Buy upgrades with scrap from the same wallet as the home printer.
+- [ ] While open, gameplay input is blocked. Pause while it is open closes it instead of pausing.
+- [ ] A denied purchase shows the reason: locked, maxed, or not enough scrap.
+
+### Boss gate and Lian
+
+- [ ] Enter the purple gate. Greybox_Arena loads with Lian. The player stands at (0, 0.9, −6).
+- [ ] Defeat Lian with two deathblows. About 1.5 s after she shuts down, **Sector3_Approach** loads. No Sector 3 placeholder card appears.
+- [ ] During Lian's phase transition, pause for at least 3 s and resume. Record whether the transition continues or jumps ahead.
+- [ ] Die to Lian. The player returns to Sector1_Skybridge at CP2, (0, −25.1, 642).
+
+### Crown Spire descent (Sector3_Approach)
+
+- [ ] On first entry, the player stands on **T1_Start** at about (23.96, 0.9, 1.41). **Expected failure at `85ec5d6`:** the player appears at (0, 0.9, −6), off the deck, and falls. Record the position.
+- [ ] Walk off a deck. The player should respawn at the last checkpoint and lose 10% HP. **Expected failure:** the fall plane moves down with the player, so the player keeps falling. Record it.
+- [ ] Ride lift **L1** from Y 0 to Y −8, **L2** from −16 to −24, and **L3** from −32 to −40. Each holds at the top, travels down, holds at the bottom, and returns. Record whether a lift snaps back to the top instead of holding at the bottom (its cycle is 7 s but its period is 4 s).
+- [ ] On tiers 1 and 3, cross the energy ring deck or take the side bypass. A ring deals 10 damage once per cycle. Its set 7 sounds play: warning, spawn, active loop.
+- [ ] Take the ramps and the 4 m and 8 m jumps on each tier. Each landing is 2 m lower.
+- [ ] Fight squads S3_S1, S3_S2, S3_S3, and S3_S4. Robots stand on the deck. Record whether a squad can be bypassed.
+- [ ] Touch C1, C2, C3, and S3_CP1. Walk back to an earlier checkpoint and fall; respawn should stay at the later one.
+- [ ] At the tip, use the printer on K1. It shares the run wallet.
+- [ ] Enter the gate at Z 52–53. Sector3_Arena loads.
+
+### Astra Titan (Sector3_Arena)
+
+- [ ] The player stands at (0, 0.9, −18). The Conductor is the Sector 3 girl drawn for this run (Astra, Iris, or Vela). Lock-on targets her.
+- [ ] Fight three segments of 320 HP. After each non-final deathblow the Titan grows over about 2.4 s. Set 7 Titan sounds play.
+- [ ] In Phase 3, the giant punch slows time to 0.2 for the parry window. Pause during the slow motion and resume: the slow motion returns, and afterward time returns to normal speed.
+- [ ] Hit the exposed core and gauntlet. Record whether hits on the exposed core damage the boss.
+- [ ] Die to the Titan. The player returns to Sector3_Approach at S3_GATE, (23.81, −47.1, 50), on the K2 deck. Re-enter the gate: the Titan is back at Phase 1, full HP, normal size, and normal time.
+- [ ] About 2.5 s after the Titan shuts down, Cradle_Chamber loads. Pause during that delay and record whether it advances early.
+
+### Heptarch Engine (Cradle_Chamber)
+
+- [ ] The player stands at (0, 0.9, −17.5) on the 40 m floor. Five plinths with holograms stand around the room. The engine is at (0, 6, 12).
+- [ ] Lock on to the engine. Fight three segments of 360 HP. The core is exposed after each break; deathblows remove segments. Record whether hits on the exposed core damage the boss.
+- [ ] Die to the engine. **Expected failure at `85ec5d6`:** the player respawns at (0, 0.9, −22), outside the floor, and falls, then respawns there again. Record it. The engine should reset to Phase 1 with full HP and normal time.
+- [ ] Walk off the floor edge. Record where the player respawns.
+- [ ] Win with the final deathblow. The 18 s ending beat starts: the cradle opens at 2.5 s, the chosen girl appears at 4.5 s, the light shifts red at 12 s, and the screen fades to black in the last 0.4 s. Then **Ending** loads.
+- [ ] Pause during the ending beat. It stops, and continues after resume.
+
+### Ending, credits, and new game
+
+- [ ] The Ending card uses the chosen girl's name and includes **Credits**. Click **Back to title** or press confirm. The title appears with a visible cursor.
+- [ ] Open the **DontDestroyOnLoad** section of the Hierarchy: there is exactly one **FlowBootstrap**, one **RunState**, one **PauseMenu**, one **PrototypeAudio**, and one **FlowAudio**. Each scene has only one active Audio Listener.
+- [ ] Click **Start** again. The pick screen has no previous selection. Choose a different girl and confirm. Scrap is 0, upgrades are gone, the starter cache is present again, cleared squads return, and movement and combat run at normal speed.
+- [ ] Optional: start another run choosing **Lian**. Confirm the run still reaches the Lian fight.
+
+**Seed note:** each confirmed run generates a new random seed automatically. There is no field for entering or reusing a seed. The seed was shown on the old kidnapping card, in the pause menu during a run, and on the Ending card. Death, retry, and **Restart checkpoint** keep the same seed. Write it down when reporting a bug.
+
+### Timed run (stopwatch, in the Editor)
+
+Use a separate, fresh run and play normally without Editor shortcuts.
+
+- [ ] Start a stopwatch when clicking **Start** on Title. Record splits below. Keep pauses recorded separately.
+- [ ] Stop the stopwatch when the Ending and credits appear.
+
+| Split | Actual time |
+|---|---|
+| Start on Title → lounge cutscene ends | |
+| Enter Tutorial → enter HomeBase_Printer | |
+| Leave home lift → enter Sector1_Skybridge | |
+| S1, S2, S3 cleared | |
+| Lian defeated | |
+| Enter Sector3_Approach → S3_GATE | |
+| Astra Titan defeated | |
+| Heptarch Engine defeated | |
+| Ending and credits | |
+
+- [ ] Record falls and deaths: ______. Record whether any squad was skipped: ______.
+- [ ] Compare the actual total with the official FAQ: "Provide at least 15 minutes of gameplay with a clear start and finish." QA's run-length figures are untimed estimates. Result: **Pass / Fail** ______.
+
+### Timed-run proof for the FAQ minimum (OBS capture by Peter)
+
+This is the real timed run. It must be a Windows or Linux player build if one exists, otherwise the Editor, and it must be played from Title to credits without shortcuts.
+
+- [ ] Build or commit tested: `git rev-parse --short HEAD` = ________. Build name or version: ________.
+- [ ] Start OBS and record the whole screen. Show the system clock in the recording, or note the clock time when recording starts.
+- [ ] Start on **Title**, click **Start**, and play the full route to the **Ending** card with credits. Do not cut the recording.
+- [ ] Start stamp (Title, Start clicked): ________. End stamp (credits visible): ________. Total: ________.
+- [ ] Death count: ________. Falls: ________. Pauses and total paused time: ________. Squads skipped: ________.
+- [ ] Save the video file name: ________. Keep it with the dated work records.
+- [ ] Pass only if the total from Title to credits is at least 15 minutes and the run has a clear start and finish. Official FAQ: "Provide at least 15 minutes of gameplay with a clear start and finish." Whether menu and cutscene time counts is unconfirmed.
+
+### Pause, Esc, and quit
+
+Click inside the Game view before pressing keys.
+
+- [ ] Start from Title and begin a run as above. In Skybridge or the arena, press **Esc**. The **Paused** menu shows **Run seed**, **Resume**, **Restart checkpoint**, **Quit to title**, and **Quit game**. The cursor becomes visible, and a pause sound plays. Moving platforms, traffic, and enemies stop.
+- [ ] While paused, move the mouse, press movement, jump, dash, attack, parry, deathblow, and lock-on keys, and try the gamepad. The player does not move or act, and the camera does not rotate.
+- [ ] Click **Resume**. The cursor locks and hides again, and the game continues at normal speed. The player does not attack. Click once more after resuming: a light attack should now happen normally.
+- [ ] Pause and resume again with **Esc**. Do the same once with the gamepad **Start** button if a gamepad is available. Resume once more with keyboard and gamepad confirm from the highlighted **Resume** item; the player should not jump. On both the pick screen and a later card, Esc pauses and the cursor stays visible after resuming.
+- [ ] Press Esc during Lian's first intro, wait a few seconds, and resume. The intro should continue from where it stopped.
+- [ ] During Lian's phase transition after the first deathblow, pause for at least 3 s and resume. The transition should continue for its remaining time instead of starting Phase 2 immediately.
+- [ ] Die in the directly opened **Greybox_Arena** so the retry intro plays in that scene. After 0.5 s, press **Esc**; the game pauses and the retry intro is not skipped. Press Esc again to resume; the intro continues. Repeat with gamepad **Start**. Another allowed key still skips the retry intro.
+- [ ] Pause in Skybridge at CP0 and click **Restart checkpoint**. Sector1_Skybridge reloads at CP0 with the same chosen girl and seed. Repeat at CP1.
+- [ ] Pause in Sector3_Approach, Sector3_Arena, and Cradle_Chamber and click **Restart checkpoint**. The same scene reloads at its checkpoint for that scene. In Sector3_Approach before any Sector 3 checkpoint, record where the player appears.
+- [ ] Buy or collect scrap, then pause and click **Quit to title**. The title appears, the cursor is visible, and the old run is cleared. Start another run: scrap is 0, upgrades are gone, and movement and combat run at normal speed.
+- [ ] Stop Unity Play Mode once while paused, and once while the printer is open. Open Title and press Play again. Esc should still open the pause menu, and a new run should accept gameplay input. The project disables domain reload, so record any leftover state.
+- [ ] On the title screen, click **Quit**. The keyboard and gamepad can also highlight **Quit**. In the Unity Editor, Play Mode should stop. Start Play Mode again, press **Esc**, and click **Quit game**; Play Mode should also stop. In a Windows player, if one has been built, these buttons should close the application.
+
+### Audio checks for the printer
+
+- [ ] In a run, listen at the printer: opening, closing, accepted purchase, printing, and completed printing each play their set 6 sound. A denied purchase plays the UI error sound. If the print animation is skipped, the printing sound stops and the completion sound plays.
+
+## Arena test setup
+
+Stop Play Mode and open **`Assets/_Game/Scenes/Greybox_Arena.unity`** directly to run all remaining tests in this file. When Play starts in this scene without a run, defeating Lian does not load the next scene.
 
 ## Play mode: 24 m arena, movement, and camera
 
@@ -148,7 +337,7 @@ Leave **Movement Test Mode** (`movementTestMode`) **off** (the default) for the 
 - [ ] Edit > Project Settings > Player > Other Settings > **Active Input Handling** is **Input System Package (New)**.
 - [ ] `com.unity.inputsystem` is installed. There is no `.inputactions` asset. `GameInputReader` creates the actions in code.
 - [ ] Trigger every action below. There is no exception saying the Input System is disabled.
-- [ ] There is no EventSystem or menu UI. Mark UI input N/A unless one was added.
+- [ ] The title, pick screen, cards, and pause menu use IMGUI. No EventSystem is expected, and none should be duplicated. The new menus use the mouse and do not need an Input System UI module.
 - [ ] One key press produces one action.
 
 | Action | Keyboard/Mouse | Gamepad |
@@ -163,6 +352,7 @@ Leave **Movement Test Mode** (`movementTestMode`) **off** (the default) for the 
 | Parry / Guard | Q or mouse back button | LB / L1 |
 | Deathblow | E | RB / R1 |
 | Lock-on | Middle mouse | R3 |
+| Pause / resume | Esc | Start |
 
 ## Boss #1, Lian
 
@@ -208,7 +398,7 @@ To encourage a dash charge, stand about 4 to 10 m away from Lian. The charge is 
 
 ## Audio
 
-- [ ] Outside Play Mode, select `Assets/_Game/Resources/Audio/AudioClipBank.asset`. The Inspector should show clips in every field, with no missing references, including **Enemy Block**, **Enemy Armored Hit**, **Player Guard**, and **Glaive Swing**. Preview one clip from `Assets/_Game/Audio/sfx/2027-01-01-set3/`, one from `Assets/_Game/Audio/sfx/2027-01-01-set4/`, and one from `Assets/_Game/Audio/sfx/2027-01-01-set5/`.
+- [ ] Outside Play Mode, select `Assets/_Game/Resources/Audio/AudioClipBank.asset`. The Inspector should show clips in every field, with no missing references, including the printer clips and **uiError**, **Enemy Block**, **Enemy Armored Hit**, **Player Guard**, and **Glaive Swing**. Preview one clip from each of `Assets/_Game/Audio/sfx/2027-01-01-set3/`, `2027-01-01-set4/`, `2027-01-01-set5/`, and `2027-01-01-set6/` under `Assets/_Game/Audio/sfx/`.
 - [ ] Press Play. The Hierarchy contains one **PrototypeAudio** object, and a checkpoint sound plays.
 - [ ] Listen for a bright chime on a white attack and a low alarm on a red attack. During a three-hit white Blade combo, each of the three hits should have its own chime; the delayed third hit should use the longer telegraph sound. Each of Lian's swings should play a glaive swing sound when the attack becomes active. Lian's red low spinning sweep should also play a scrape sound with the red alarm.
 - [ ] Listen for sounds on a normal parry, perfect parry, guard, and a hit taken by the player, and on both deathblows. The first deathblow should also start a longer transition sound. The final deathblow should play the boss shutdown sound, which is different from the first deathblow impact. A hit on Lian during her 1.0 s armor should play the armored-hit sound, not a clean katana hit.
@@ -228,7 +418,7 @@ Restart Play Mode for a fresh attempt. Leave **Movement Test Mode** (`movementTe
 - [ ] Check lock-on after respawn. Lock-on should be cleared, and the camera should face the direction the player faces. Pressing middle mouse once should lock on again.
 - [ ] Kill-and-retry again during a boss telegraph or active attack. The old attack should be cancelled, and the respawned player should not be hit by it.
 - [ ] Advance Lian to Phase 2 with a deathblow, then die again. Lian should return to Phase 1, segment 1, at full HP.
-- [ ] Retry once more and press a keyboard key shortly after 0.5 s into the retry intro. The intro should end early. A key pressed during the first 0.5 s should not skip it.
+- [ ] Retry once more and press a keyboard key other than **Esc** shortly after 0.5 s into the retry intro. The intro should end early. A key pressed during the first 0.5 s should not skip it.
 - [ ] After a retry, start a light attack and press Parry once, then make a single parry after waiting at least 0.60 s. No old buffered attack or parry should fire by itself.
 - [ ] Exit Play Mode and enter it again. The arena starts from the same default state, with the 5.33 s first intro.
 - [ ] The Console shows no errors during Play Mode, including on exit.

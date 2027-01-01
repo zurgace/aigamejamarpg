@@ -2410,3 +2410,7 @@ Keep everything else exactly as the first reference: clearly adult woman in her 
 | SciPy | 1.18.1 | Verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
 | python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
 | FFmpeg / ffprobe | 7.1.6-0+deb13u1 | Measured loudness and true peak; verified formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |
+
+## Pairing Lounge and printer checkpoint blockouts, 2027-01-01
+
+Script-drawn plans (`make_blockouts.py`, Python) with no AI imagery, written with Grok Bot (Jam World & Level Artist). See `concept-art/world/2027-01-01/key-locations/blockout/AI_LOG_blockouts.md`.

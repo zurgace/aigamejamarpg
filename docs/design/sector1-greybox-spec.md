@@ -4,6 +4,8 @@
 
 **Summary:** **648 m** horizontal length from Sector 1 start to the boss gate, descending **26 m**. First-run target **5.0 min**: 2.5 min traversal + 2.5 min squad combat. The 24 m boss arena lies beyond the gate. **Boss retries start at the boss gate checkpoint, CP2**, directly outside the boss gate.
 
+> **GDD v0.6.1:** Sector 1 is a linear corridor before boss slot 1. The player has only the **single jump and air dash** here. No double jump, wall run, wall jump or cliff dive is required or available. T0 uses two 4 m jumps across its final gap, and the home-base K1 printer room is flat. Enable the intermediate platforms at G09, G10 and G11 in **both MVP and Target**.
+
 ## 1. Coordinates and measurement
 
 - Unity coordinates: **+Z forward, +X right, +Y up**. Origin = center of the Sector 1 entrance at floor level.
@@ -39,7 +41,7 @@ Retune this table together with `player-controller-tuning.md`; reach values belo
 | −2 m | 6.50 m | 11.50 m | 4 m jump; 8 m air-dash jump | 4 m: **2.50 m (38%)**; 8 m: **3.50 m (30%)** |
 
 - The controller suggests a 7.5 m maximum for air-dash gaps. This layout uses **8 m**, as requested for the modular layout: 6 m is only 0.46 m beyond a level plain jump and 0.50 m shorter than a plain jump dropping 2 m. At 8 m, the player still has 2.54 m to spare.
-- **Wall-run:** each 12 m gap is covered by a 2 m entry jump followed by **10 m** of wall-running (1.18 s), leaving 3.6 m of the 13.6 m wall-run limit.
+- **Former wall-run gaps (v0.6.1):** G09, G10 and G11 each use their intermediate platform, creating two **4 m** single jumps. Walls are decorative.
 - Timed gaps at their farthest point are **12 m**, beyond the corresponding jump + air dash reach.
 - Reapply these checks if the controller changes.
 
@@ -52,7 +54,7 @@ Individual minute values are rounded to two decimals; the seconds columns are ex
 | 1 | Skybridge Causeway | Spectacle | 0–48 | 9 | 0 | 0.15 | Loudspeaker taunt; run along the causeway |
 | 2 | Broken causeway | Teach | 48–88 | 10 | 0 | 0.17 | Running jump; jump + air dash |
 | 3 | Floating buildings | Teach / Test | 88–196 | 33 | 0 | 0.55 | Moving platforms; timed jumps; optional scrap detour |
-| 4 | Wall-run facades | Teach / Test | 196–304 | 23 | 0 | 0.38 | Wall-run on right and left walls; descent to city |
+| 4 | Facade stepping platforms | Teach / Test | 196–304 | 23 | 0 | 0.38 | Single jumps across intermediate platforms; descent to city |
 | 5 | City traffic lesson | Teach | 304–350 | 15 | 0 | 0.25 | Traffic hazards; crossing signals; car-roof boarding |
 | 6 | Squad 1: Overpass plaza | Test | 350–368 | 0 | 45 | 0.75 | 3× Striker |
 | 7 | Collapsed highway | Test / Spectacle | 368–428 | 15 | 0 | 0.25 | Riding car roofs across a gap |
@@ -77,7 +79,7 @@ Individual minute values are rounded to two decimals; the seconds columns are ex
 | A3 Launch deck | 72–88 | 8 × 16 | 0 | — |
 
 - **CP0**, sector-start checkpoint, at (0, 0, 2). A back wall at Z = 0 prevents leaving the sector backward.
-- A1 has 1 m side rails (proposed). At **Z = 6**, trigger the drawn boss's loudspeaker taunt and subtitles without stopping movement. Use the saved `RunLineup`; support Lian, Kaede and Mireille.
+- A1 has 1 m side rails (proposed). At **Z = 6**, trigger the assigned boss's loudspeaker taunt and subtitles without stopping movement. Use the saved `RunLineup`; support Lian, Kaede and Mireille.
 - Show a jump prompt at Z = 40 and an air-dash prompt on A2 at Z = 54.
 - Background floating buildings frame the end of A3.
 
@@ -132,11 +134,11 @@ O1 branch (-X):   [M2] -4m- [O1a] -8m- [O1b cache 30]   (return the same way)
 
 | Element | Z (m) | Size X × Z (m), or gap | Top Y (m) | Traversal / notes |
 |---|---|---|---|---|
-| **G09** M3 → W1 | 196–208 | **12 m gap** | — | Wall-run (right); ΔY +0 m; wall-run portion 10 m |
+| **G09** M3 → W1 | 196–208 | **12 m gap** | — | Two 4 m single jumps via intermediate platform; ΔY +0 m |
 | W1 Wall-run landing | 208–218 | 8 × 10 | -4 | — |
-| **G10** W1 → W2 | 218–230 | **12 m gap** | — | Wall-run (left); ΔY +0 m; wall-run portion 10 m |
+| **G10** W1 → W2 | 218–230 | **12 m gap** | — | Two 4 m single jumps via intermediate platform; ΔY +0 m |
 | W2 Transfer platform | 230–240 | 8 × 10 | -4 | — |
-| **G11** W2 → W3 | 240–252 | **12 m gap** | — | Wall-run (right); ΔY +0 m; wall-run portion 10 m |
+| **G11** W2 → W3 | 240–252 | **12 m gap** | — | Two 4 m single jumps via intermediate platform; ΔY +0 m |
 | W3 Descent deck | 252–264 | 8 × 12 | -4 | — |
 | R1 City descent ramp | 264–304 | 12 × 40 | -4 | Ends at Y = -10 |
 
@@ -147,9 +149,9 @@ O1 branch (-X):   [M2] -4m- [O1a] -8m- [O1b cache 30]   (return the same way)
 | G11 | Right, X = +4 | 238–254 (16 m) | -6 to 0 | Z 244–248, X −3 to +3, Y -4; two 4 m gaps |
 
 - Each wall consists of two kit B2 panels, **0.5 m thick**, built outward from the listed surface. The 2 m lead-in beside each takeoff deck guides the player toward the wall; the 2 m extension beside the landing deck keeps the wall available through touchdown. Alternate sides to teach both directions.
-- Intended sequence: jump toward the wall, attach after about **2 m**, then wall-run **10 m (1.18 s)** to the landing edge. A full jump raises the player about 1.9 m by the attachment point; wall-running then lowers the player by about 0.57 m, so the player is still above the level landing deck.
+- **Intended sequence (v0.6.1):** jump 4 m to the intermediate platform, land, then jump 4 m to the next deck. Repeat at all three gaps.
 - A jump plus one air dash cannot cross these gaps: level reach is 10.54 m, while the gap is 12 m.
-- **MVP fallback:** basic wall-running is available from the T0 tutorial in every build (GDD v0.5.7), but Sector 1's MVP route keeps its alternative. In MVP, disable these three walls and enable the intermediate platforms listed above.
+- **All builds (v0.6.1):** disable wall-running on these three walls and enable the intermediate platforms listed above in both MVP and Target.
 - **R1** descends from Y = −4 to Y = −10 over 40 m (**8.5°**) and reveals the city traffic below. No grind rail is used here; the GDD introduces rails in Sector 2.
 
 ### 4.4 Beats 5–10 — City traffic and squad decks
@@ -257,6 +259,8 @@ S3---+   [ceiling Y=-16 ========================================================
 
 ### 4.6 Optional detours
 
+**v0.6.1:** both existing detours remain reachable with single jump and air dash. Do not add a later traversal requirement to either cache.
+
 | Detour | From | Route along X, with platform bounds | Return | Scrap |
 |---|---|---|---|---:|
 | **O1: floating cache** | M2, left edge X = −4, Y = −2 | **4 m** jump → **O1a**, X −14 to −8, Z 152–158 (6 × 6 m) → **8 m** air-dash jump → **O1b**, X −28 to −22, Z 152–158 (6 × 6 m). Both Y = −2 | Same route back to M2 | **30**, at (−25, −2, 155) |
@@ -348,7 +352,7 @@ The GDD economy defines scrap from robots, optional caches and bosses. Main-path
 
 **Critical path**
 1. CP0 → A1–A3 → FB1 → FB2 → FB3.
-2. Three wall-runs (or MVP stepping platforms) → R1 → city.
+2. Three pairs of single jumps across stepping platforms → R1 → city.
 3. C2 traffic lesson → S1 → car-roof crossing → S2 → C5 crossing → S3.
 4. D1 drop → T1–T9 tunnels → CP1 printer → CP2 boss gate checkpoint.
 
@@ -456,12 +460,22 @@ Store shared movement and level tuning in ScriptableObjects; keep collected pick
 
 - [ ] Confirm platform sizes, heights, gaps and arena dimensions are on the 2 m module, except the listed 1 m car roofs and combat pads; confirm all traffic lanes are 4 m wide.
 - [ ] Traverse the full critical path with base movement, without double jump, sprint or ledge grab.
-- [ ] Repeat the three wall-run sections using the MVP fallback.
+- [ ] Cross G09, G10 and G11 using the stepping platforms in both MVP and Target, with all stolen traversal locked.
 - [ ] Confirm each timed building crossing works during its signal and that FB2/FB3 cannot be crossed at the opposite extreme.
 - [ ] Cross every traffic lane on a cyan signal; ride a car across G12 and test automatic rider deposit.
 - [ ] Trigger each squad, verify barriers and exits, and confirm scrap totals with and without detours.
 - [ ] Test fall recovery in each section and death at CP0 and CP1.
 - [ ] Test boss gate entry and confirm every boss death respawns the player at **CP2, the boss gate checkpoint**.
+
+## 15. v0.6.1 progression and next sector
+
+- Under recommended GDD §10.5 Option 1, keep all scrap amounts above and add **10 XP per cleared squad**. Sector 1 main path: S1 **34**, S2 **36**, S3 **38**, total **108**, plus boss **80**. Optional caches remain **65**. Under Option 2, keep the existing scrap totals as spendable scrap and award the same progression values as separate XP.
+- Defeating the Sector 1 boss grants **double jump + her signature ability**. Default Lian; Kaede replaces Lian if Lian is picked.
+- **World changes after Sector 1 (PROPOSED):** there is no separate Sector 2 greybox document. Build one **12 m level gap** with no runnable wall in Sector 2, and one optional **5 m** high cache platform. These require double jump. Do not require acrobatics before boss slot 2.
+
+## 16. v0.6.1 side routes and previews (PROPOSED)
+
+Keep O1 and O2 as optional gold-scrap detours reachable with the starter kit. Near the floating buildings, show a **5 m** high preview ledge, and retain the decorative facade walls as a preview of later wall running; do not place an uncollectable cache there. Later gated caches are in Sectors 2 and 3 (GDD §4.8). Keep stretches between squads free of enemy spawns. Boss retry returns to **CP2** within **1.5 s** of choosing Retry, maximum **2.0 s**.
 
 *Written with Grok Bot, Jan 1, 2027.*
 

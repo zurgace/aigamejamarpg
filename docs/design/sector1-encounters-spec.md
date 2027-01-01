@@ -1,5 +1,7 @@
 # Sector 1 Enemy Encounter Spec — Robot-Girl Squads
 
+> **GDD v0.6.1:** fixed boss order **Lian → Iris → Astra → Heptarch Engine**, with replacement chains in GDD §7.2. The hero starts with the minimal kit in GDD §4.7; dash strike, air attacks and other extra moves unlock through levels or boss steals (GDD §10.5). Robots still drop scrap.
+
 > **Engine:** Unity URP. **Sources:** GDD v0.5 (`docs/GDD.md`, source of truth), `sector1-greybox-spec.md`, `player-controller-tuning.md`, `boss1-duelist-spec.md` and the robot-girl placeholder files on `claude-mode`.
 > **Values:** Unmarked values come from those sources. **(proposed)** marks a new value or behavior. A table, subsection or bullet marked **proposed** applies that mark to everything in it except values identified as GDD or greybox. Posture results derived from GDD multipliers are shown in the proposed move tables.
 > **Content:** All three robot types are clearly adult, fully covered in opaque armor, and original. Defeats are stylized sparks, loose parts and shutdowns. No gore, no copyrighted characters, nothing from `zurgace/placeholder-mmo`.
@@ -38,7 +40,7 @@ This mapping keeps the GDD and greybox compositions. R-4 Bulwark, R-5 Drone and 
 
 - **(proposed)** Aggro is measured horizontally inside the robot's own arena. The greybox trigger starts every fight and activates wave 1; aggro never starts a fight before that trigger. Once activated, robots track the player throughout the locked arena. All robots use 420°/s turning and a 0.4 m NavMesh radius.
 - Robot posture fills upward and recovers at **8/s after 2 s** (GDD). Player: 100 HP, 100 posture.
-- Player reference: light reach **2.2 m**, heavy **2.5 m**, front arc 100°; Dash Strike **4 m**; dash **5.0 m** in 0.18 s, i-frames **0.05–0.22 s**, cooldown **0.45 s**. Parry: perfect **0–0.10 s** (frames 1–6), normal **>0.10–0.20 s** (frames 7–12), then guard while held; 140° frontal arc.
+- Player reference: light reach **2.2 m**, heavy **2.5 m**, front arc 100°; Dash Strike **4 m**; dash **5.0 m** in 0.18 s, i-frames **0.00–0.20 s**, cooldown **0.45 s**. Parry: perfect **0–0.10 s** (frames 1–6), normal **>0.10–0.20 s** (frames 7–12), then guard while held; 140° frontal arc.
 
 ### 1.4 Shared attack rules
 
@@ -359,7 +361,7 @@ HP 0 and posture break override every active state. Regular robots do not use th
 
 **Single contact authority:** a player-side `ParryResolver` decides the result of every parry, guard or hit contact between an enemy attack and the player, and fires a single `OnParryResolved(result: Perfect|Normal|Guard|Hit, attacker, defender, attackId)` event per contact. `attacker` is the boss or enemy (the shooter for a projectile), `defender` is the player, and `attackId` identifies the individual hit. The resolver first applies the player's damage, posture and Focus changes, then fires the event. Bosses and enemies listen to it and apply their own recoil and posture changes exactly once. Audio and VFX for these contacts hook only `OnParryResolved`; bosses and enemies do not fire their own parry audio event. A red attack that connects resolves as `Hit`. A dodge, jump or miss with no contact fires no contact event and plays no impact sound. The separate hits the player lands on enemies keep their own damage events, and deathblows use `OnDeathblowImpact`. This replaces the former `OnBossAttackResolved` and `OnEnemyHitResolved` events; the prototype's `PlayerVitals.AttackResolved` must be migrated to the resolver too.
 
-Subscribe and unsubscribe with the encounter lifetime. Emit each event once. Existing audio files are in `Assets/_Game/Audio/sfx/2027-01-01-set2/`; telegraph, cloak and spawn sounds need new clips.
+Subscribe and unsubscribe with the encounter lifetime. Emit each event once. Existing audio files are in `audio/sfx/2027-01-01-set2/`; telegraph, cloak and spawn sounds need new clips.
 
 ## 6. Playtest checklist
 

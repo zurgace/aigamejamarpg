@@ -15,7 +15,7 @@
 
 ## 2. Shared movement assumptions and derived gaps
 
-Baseline: run 8.0 m/s, jump height 2.2 m, apex 0.38 s, downward gravity 45 m/s², one air dash of 5.0 m (GDD §5, controller tuning). No double jump, wall-run or grind rail is required on the MVP route. Basic wall-run is enabled in MVP (GDD v0.5.7) but optional here.
+Baseline: run 8.0 m/s, jump height 2.2 m, apex 0.38 s, downward gravity 45 m/s², one air dash of 5.0 m (GDD §5, controller tuning). **v0.6.1:** §15 adds traversal gates. Target requires double jump and the slot-2 acrobatics pack. MVP requires double jump and keeps a bypass for acrobatics because MVP skips Sector 2. No grind rail is required.
 
 Downward-landing reach: `J = 8 × (0.38 + √(2 × (2.2 − ΔY) / 45))`; `A = J + 5`.
 
@@ -263,7 +263,8 @@ Sector3_CrownSpire
 ## 14. Greybox validation checklist
 
 - [ ] All sizes, gaps and drops are on the 2 m module, except +1 m combat pads; lanes are 4 m wide.
-- [ ] Descend all three tiers with jumps, air dashes and lifts only.
+- [ ] Descend all three tiers in Target using double jump, wall run, wall jump and cliff dive with self-catch; verify that each gate blocks a player missing its required move.
+- [ ] Descend the MVP route with double jump and the acrobatics bypass.
 - [ ] Each tier drops exactly 16 m; the tip is at Y = −48.
 - [ ] Cross R1 and R2 through the timed cycle and through the bypass.
 - [ ] No energy ring exists in the Titan arena.
@@ -272,5 +273,28 @@ Sector3_CrownSpire
 - [ ] Enter the arena and confirm every boss death respawns at **CP2** in the last 4 m of K2.
 - [ ] Lock-on holds anywhere in the 48 m arena.
 - [ ] Drop shaft lands at Y = −80 without fall damage.
+
+## 15. v0.6.1 traversal gates (PROPOSED)
+
+These replacements preserve route endpoints, the **16 m** descent per tier and the final tip at **Y = −48**. Where this section differs from §§2–4, this section applies. World should rebuild the listed segments as straight modules.
+
+| Gate | Location | Target replacement | Required move |
+|---|---|---|---|
+| **S3-A cliff dive** | Tier 1, route **6–14** | Remove L1. Takeoff deck ends at route 6, **Y = 0**. Put a **6 m wide** marked hard-landing floor across route **6–14 at Y = −8**, connected to the remaining landing at route 14–18. Keep CP0 at route 2 | Cliff dive and self-catch. Walking off starts the dive; press Jump before impact |
+| **S3-B double jump** | Tier 2, route **110–132** | Deck **110–116** at Y = −24; **12 m** level gap **116–128**; deck **128–132** at Y = −24. No walls beside the gap | Double jump + air dash. Base jump + air dash reaches 10.54 m; with double jump, 13.92 m |
+| **S3-C wall run and wall jump** | Tier 3, route **238–264** | **22 m** gap from route **238**, Y = −42, to route **260**, Y = −46; landing deck **260–264**. First marked wall on the left runs beside route **239–249**. A divider covering the left half of the crossing at route **249** blocks continuing along that wall; the right-hand side remains open. The opposing right marked wall is **4 m** across, beside route **245–260**. Wall-jump from the first wall to the second, then run to the landing | Wall run and wall jump. Double jump + air dash reaches only about **15.34 m** with this 4 m drop |
+| **S3-D optional dive** | Tier 3, beside route **264–286** | Optional side branch: an **8 m** marked dive from a side platform at Y = −38 onto a 4 × 4 m cache platform at Y = −46, then a 4 m jump back to S3. Keep O4's existing bypass access | Cliff dive and self-catch, optional |
+| **S3-E optional double jump** | Tier 2, C2 deck at route **194–200** | Optional side cache platform **5 m** above C2, at **Y = −27**. Return by walking off onto the safe C2 deck | Double jump, optional |
+
+
+- O3 is currently off the tier 2 lane at route 116–132. Move O3's access to C2 or to the landing at route **128–132**, retaining its original 4 m access jump, unless using it as S3-E.
+- Disable ledge grabbing on the faces of divider walls and gate side walls so the player cannot bypass a gate. Do not add intermediate platforms to Target gates.
+- **MVP:** enable restore geometry for S3-A and S3-C matching §§2–4: L1 remains a lift, and tier 3 retains its original 4 m and 8 m jumps. Keep S3-B because MVP still grants double jump after slot 1. The rest of the MVP route can retain its existing geometry.
+- Keep the existing post-boss **32 m** scripted drop shaft safe; it does not require self-catch.
+- **Scrap:** keep §10 amounts. Under GDD §10.5 Option 1, add **10 XP per cleared squad**: Target squads give **45 + 64 + 53 = 162 XP**; MVP squads give **34 + 36 + 46 + 46 = 162 XP**. The boss reward in `Sector3.asset` remains **120**. Under Option 2, these squad bonuses apply only to separate XP.
+
+## 16. v0.6.1 optional wall-run cache (PROPOSED)
+
+Add optional **S3-F**, a **30 XP-scrap** gold cache on a **4 × 4 m** side platform off the **tier 3 C3 checkpoint (route 294–300, Y = −48)**. Separate it from C3 by a **16 m** level gap with a marked wall along the side, requiring wall run. Provide return wall segments for the trip back. Disable this branch in MVP, where acrobatics are not granted. Show its gold marker from C3. All optional side routes show the cache before entry and leave the main corridor unchanged (GDD §4.8).
 
 *Written with Grok Bot, Jan 1, 2027.*

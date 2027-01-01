@@ -1,5 +1,7 @@
 # Boss #1 — Sector 1 Duelist Build Spec
 
+> **GDD v0.6.1:** fixed boss order **Lian → Iris → Astra → Heptarch Engine**, with replacement chains in GDD §7.2. The hero starts with the minimal kit in GDD §4.7; dash strike, air attacks and other extra moves unlock through levels or boss steals (GDD §10.5). Robots still drop scrap.
+
 > **Engine:** Unity URP. **Source:** GDD v0.5, especially §4, §6, §7, §8.1 and §13. If this spec and GDD v0.5 disagree, the GDD wins.
 > **Values:** Unmarked numbers come from GDD v0.5. Values marked **proposed** are new implementation defaults. Whole tables or bullets marked **proposed** contain proposed values except where a value is identified as GDD.
 > **Scope:** One shared Duelist moveset for Lian, Kaede and Mireille. Lian is the worked example. Pacing budget: 5.5 min for the Sector 1 boss, including learning and retries (GDD §11).
@@ -8,7 +10,7 @@
 
 | Layer | Data | Shared by all Duelists? |
 |---|---|---|
-| Sector stats and rewards | `SectorData` for Sector 1 | Yes: HP, segments, posture, scrap, blueprint |
+| Sector stats and rewards | `SectorData` for Sector 1 | Yes: HP, segments, posture, scrap, slot traversal reward |
 | Fighting style | `BossArchetypeData` → `BossMoveData[]` | Yes: attacks, timing, hitboxes, damage, AI, telegraph colors |
 | Girl presentation | `GirlData` | No: model, weapon mesh, palette, cosmetic VFX/audio, portraits, banter |
 
@@ -103,7 +105,7 @@ Player posture is calculated from GDD percentages. Boss posture uses the same ba
 - **Low spinning sweep:** hitbox is 0–0.6 m high. Player jump height is 2.2 m. Use a visible gap under the blade so the jump reads clearly.
 - **Leaping overhead cut:** 0–12f crouch; 12–54f airborne; landing shadow follows the player until frame 30, then locks for the final 24f (0.40 s). If already in the air when a break occurs, the boss drops immediately to the NavMesh at a safe point below (**proposed**: 0.15 s, no damage) and the forced-break prompt is available right away.
 - **Gap between combo impacts:** Blade 1→2 is 30f (0.50 s) in Phase 1 and 27f (0.45 s) in Phase 2. Thrust hits are 24f (0.40 s) apart early in the flurry. These exceed the 0.30 s spam threshold when the player parries close to each impact.
-- Dodge (GDD): 5.0 m in 0.18 s, cooldown 0.45 s starting at dash start, i-frames 0.05–0.22 s (protection continues for 0.04 s after dash movement ends at 0.18 s).
+- Dodge (GDD): 5.0 m in 0.18 s, cooldown 0.45 s starting at dash start, i-frames 0.00–0.20 s (protection continues for 0.02 s after dash movement ends at 0.18 s).
 
 ### Perfect-parry recoil inside combos (**proposed resolution**)
 
@@ -335,7 +337,7 @@ Boss #1 music is **180 BPM, 4/4**: one beat = 1/3 s ≈ 0.333 s, and **one bar =
 2. **v0.6.0:** after the final deathblow lock ends at **0.90 s**, play the **2.5 s** gear-tear beat in GDD §2.2, which replaces the previous 2.5 s defeat Timeline. Armor lights dim. Afterwards she is in her full-coverage plug suit with her signature gear removed (GDD §2.3) and kneels. No gore.
 3. Play `defeat`: **"Go on. But ask her how she knew you'd win."**
 4. **v0.6.0:** award the following rewards once through the GDD §2.2 gear-tear timeline (0.90 s tear, 1.30 s acquisition), without spawning a second collectable. The previous fallback spawn point was 1.5 m in front of her, clamped inside the arena:
-   - **Sector 1 mobility core** → blueprint **Twin Thrusters** (+1 air dash charge). Printing cost: **60 scrap**. Label: **"Salvaged from Lian"**.
+   - **v0.6.1:** refit the defeated girl's gear onto the hero immediately → **double jump + her signature ability**: Lian **Command Sweep**, Kaede **Foldstep Draw**, or Mireille **Second Step**. No printing cost. Label: **"Salvaged from {girl}"**.
    - **80 scrap**.
 5. **Proposed collection:** auto-collect rewards when the defeat sequence ends, so the player cannot leave without them. Write `claimed_gear` and scrap to run state idempotently.
 6. Open the exit to the post-boss printer and create the post-boss checkpoint. Restore time scale and gameplay camera. Then show the shared operator comm and the chosen girl's foreshadowing message (GDD §6.3).
@@ -405,7 +407,7 @@ All clips use the shared adult humanoid rig and one two-handed long-blade grip. 
 | Asset | Fields |
 |---|---|
 | `CombatTuning` | Existing parry windows, spam settings, posture fractions, regen delays, deathblow ranges and durations. Read these; do not duplicate them per move |
-| `SectorData` | `archetype`, `healthSegments = 2`, `hpPerSegment = 300`, `posturePerPhase = [100,100]`, `scrap = 80`, `blueprint = TwinThrusters`, `arenaScene` |
+| `SectorData` | `archetype`, `healthSegments = 2`, `hpPerSegment = 300`, `posturePerPhase = [100,100]`, `scrap = 80`, `slotReward = DoubleJump`, plus `GirlData.stolenAbility`, `arenaScene` |
 | `BossArchetypeData` | `animatorController`, `moves: BossMoveData[]`, `phases: BossPhaseData[]`, movement speeds, spacing bands, anti-turtle settings, `perfectParryStaggerCount = 3`, `perfectParryStaggerSeconds = 1.5`, intro Timelines (first 16/3 s, retry 8/3 s)/deathblow (0.90 s)/transition (ends 8/3 s after non-final deathblow starts)/defeat Timelines |
 | `BossPhaseData` | Phase index, neutral interval frames, selection entries `{move, weight, minRange, maxRange, cooldownSeconds}`, cosmetic intensity |
 | `BossMoveData` | `id`, `animatorState`, `hits: BossHitData[]`, `linkRules`, tracking lock settings |

@@ -1,6 +1,6 @@
 # Player controller tuning targets — Unity URP
 
-> **Source of truth:** [GDD.md](../GDD.md) v0.5. Values marked **GDD** are reused exactly. Every value or behavior marked **proposed** is an addition for this spec. **Derived** values are calculated from those rules. Frames are conversions at 60 FPS (1 frame = 16.667 ms); store seconds and do not round stored values. Times are scaled gameplay time unless marked **real time**. Base character unless a row says otherwise.
+> **Source of truth:** [GDD.md](../GDD.md) v0.6.1. Values marked **GDD** are reused exactly. Every value or behavior marked **proposed** is an addition for this spec. **Derived** values are calculated from those rules. Frames are conversions at 60 FPS (1 frame = 16.667 ms); store seconds and do not round stored values. Times are scaled gameplay time unless marked **real time**. Base character unless a row says otherwise.
 
 ## 1. Ground movement
 
@@ -38,14 +38,14 @@
 | Coyote time | 0.12 s (7.2 f) after walking or running off an edge | GDD |
 | Coyote restrictions | One coyote jump only; cleared by any jump, air dash or wall-run. A coyote jump counts as the ground jump | proposed |
 | Jump buffer | 0.12 s (7.2 f) before landing; consumed on landing | GDD |
-| Double jump (target tier) | 85% of first jump = 1.87 m upward from current position; 0.350 s to its apex; once per airtime. Resets on landing only | height GDD; timing derived; reset proposed |
+| Double jump (MVP, unlocked by boss slot 1) | **1.6 m** upward from current position; **9.875 m/s** launch; **0.324 s** to apex; once per airtime. Resets on landing or completed mantle | **PROPOSED**, GDD §5.1 |
 | Air control | 24 m/s² acceleration toward input, up to run speed; 30 m/s² when steering against current motion | proposed |
 | Air drag with no input | 2 m/s², so jumps keep nearly all momentum | proposed |
 | Terminal fall speed | 30 m/s | proposed |
 | Ceiling hit | Set positive vertical velocity to 0 | proposed |
 | Landing | No landing recovery lock; buffered jump or movement starts immediately | proposed |
 
-MVP is single jump + air dash, plus basic wall-run from the T0 tutorial (GDD v0.5.7). Double jump and grind rails are target tier (GDD §12). MVP main routes must be traversable without target-tier moves (**proposed** level rule).
+**v0.6.1:** start with single jump + air dash in every build. Whoever fills **boss slot 1** grants double jump, in both MVP and Target. Whoever fills **boss slot 2** grants wall run, wall jump, cliff dive and self-catch. Grind rails remain Target tier. See GDD §5.1.
 
 ## 3. Dash / dodge
 
@@ -54,14 +54,14 @@ MVP is single jump + air dash, plus basic wall-run from the T0 tutorial (GDD v0.
 | Parameter | Target | Source |
 |---|---|---|
 | Distance / duration | 5.0 m / 0.18 s (10.8 f) → 27.78 m/s | GDD; speed derived |
-| i-frames | 0.05–0.22 s after dash start (3–13.2 f), lasting 0.17 s, including 0.04 s after movement ends | GDD |
+| i-frames | **0.00–0.20 s** after dash start (0–12 f), lasting **0.20 s**, including **0.02 s** after movement ends | **PROPOSED**, v0.6.1 |
 | Cooldown | 0.45 s (27 f), shared by ground and air dash | GDD; shared proposed |
 | Cooldown start | At dash start; 0.27 s remains after the 0.18 s dash ends | proposed |
 | Ground dash charges | No charge pool; available whenever cooldown is ready | proposed |
 | Dash Coils upgrade | −15% cooldown per level, 2 levels → 0.3825 s, then 0.315 s (additive −15%, −30%) | GDD effect; additive interpretation proposed |
 | Direction | Horizontal movement input relative to camera. No input: forward along facing, or backward away from the locked target | proposed |
 | Dash exit | Resume at the pre-dash horizontal speed, at least 8.0 m/s if movement is held; carry rail momentum up to 11 m/s. If no movement input, exit at 0 m/s on ground | proposed |
-| Collision | Stop at walls; do not pass through enemies or terrain. i-frames still last until 0.22 s | proposed |
+| Collision | Stop at walls; do not pass through enemies or terrain. i-frames still last until 0.20 s | proposed |
 | Gravity during ground dash | Stay grounded; if the dash leaves an edge, hold height until the dash ends | proposed |
 
 ### Cancel rules
@@ -72,7 +72,7 @@ MVP is single jump + air dash, plus basic wall-run from the T0 tutorial (GDD v0.
 | Attack startup or active frames → dash or parry | Not allowed; buffer the input | GDD (cancel only after active frames) |
 | Attack recovery → dash or parry | Immediate, from the end of active frames | GDD |
 | Dash → dash strike | Light input during dash starts Dash Strike (4 m gap closer); heavy does not cancel dash | dash strike GDD; timing proposed |
-| Dash → parry | Allowed after 0.10 s of the dash; ends dash movement. Existing dash i-frames still expire at 0.22 s | proposed |
+| Dash → parry | Allowed after 0.10 s of the dash; ends dash movement. Existing dash i-frames still expire at 0.20 s | proposed |
 | Dash → jump | Ground: allowed after the dash ends. Air: double jump allowed after the dash ends | proposed |
 | Unsuccessful parry → dash or attack | Allowed from 0.10 s after the parry press | proposed |
 | Guard → dash, jump or attack | Immediate | proposed |
@@ -86,8 +86,8 @@ MVP is single jump + air dash, plus basic wall-run from the T0 tutorial (GDD v0.
 
 | Parameter | Target | Source |
 |---|---|---|
-| Distance / duration / i-frames | 5.0 m / 0.18 s / 0.05–0.22 s | GDD |
-| Count per airtime | 1; 2 with Twin Thrusters | GDD |
+| Distance / duration / i-frames | 5.0 m / 0.18 s / **0.00–0.20 s** | distance/duration GDD; i-frames **PROPOSED** |
+| Count per airtime | 1; former Twin Thrusters upgrade retired in v0.6.1 | GDD |
 | Gravity during air dash | **0**. Hold height, then restore the vertical velocity from immediately before the dash | proposed |
 | Reset on landing | Yes, all charges | GDD |
 | Reset on wall-run | Yes, all charges | GDD |
@@ -101,6 +101,8 @@ MVP is single jump + air dash, plus basic wall-run from the T0 tutorial (GDD v0.
 | Dash against a wall | Still consumes the charge when it starts | proposed |
 
 ## 5. Wall-run
+
+**v0.6.1 unlock:** wall run and wall jump require `AcrobaticsUnlocked`, granted by boss slot 2. Before that, touching a marked wall does not start either move.
 
 **Feel goal:** automatic and forgiving to start, with a clear end before the player drops.
 
@@ -197,7 +199,7 @@ Let P = the enemy attack's posture damage.
 | Normal parry | >0.10–0.20 s | 7–12 | 0 damage | 0.25 × P | 1.0 × P | +2 Focus |
 | Guard | >0.20 s, while held | 13+ | 0 damage | 0.60 × P | 0 | −5 Focus/s |
 | Hit / mistimed | No parry or guard | — | Full damage | 1.0 × P | 0 | — |
-| Dash i-frames | 0.05–0.22 s into dash | 3–13.2 | 0 damage | 0 | 0 | Attack avoided |
+| Dash i-frames | 0.00–0.20 s into dash | 0–12 | 0 damage | 0 | 0 | Attack avoided |
 
 The table rows are **GDD**, except dash avoidance (**proposed** application of i-frames). At exact boundaries, give the player the better result: exactly 0.10 s = perfect, exactly 0.20 s = normal parry (**proposed**). Frame 1 starts at the press.
 
@@ -280,6 +282,38 @@ Deathblow input: **E** or **RB / R1**. Only a **fresh** Deathblow press triggers
 
 The GDD lists 0.10 s hitstop for parry without distinguishing normal parry in the tuning line, while §4.2 names it under perfect parry. This spec assigns 0.10 s to perfect parry. Overlapping hit-stops use the longest remaining duration rather than adding together (**proposed**).
 
+## Starter moveset
+
+**Minimal kit:** at level 1 the hero has a single jump, a three-hit light string, one heavy attack, one quick-draw and the dodge dash. The existing parry, guard and deathblow remain available because the tutorial teaches them. Air dash is the same dodge dash used in the air; it stays because T0 and Sector 1 already contain 8 m gaps. All other combat moves unlock through §10.5 levels or boss steals. The existing aerial light, aerial plunge and dash strike in §4.1 are no longer starter moves.
+
+Status below refers to **Unity commit 4f55c04**. New or changed values are **PROPOSED**. Times are seconds from the start of each move. Dodge-cancel windows are inclusive of their start; the end of the window is the end of the move.
+
+| Move | Status at 4f55c04 | Input | Startup / active / recovery | Damage / posture | Dodge cancel window | Forward step |
+|---|---|---|---|---|---|---|
+| Single jump | **EXISTS** | Space / A | 2.2 m high, apex at 0.38 s | — | — | — |
+| Light 1 | **EXISTS** | Left mouse / X | 0.10 / 0.08 / 0.22 | 10 / 8 | 0.18–0.40 s | 0.3 m (**NEW**, PROPOSED) |
+| Light 2 | **EXISTS** | Left mouse / X again | 0.08 / 0.08 / 0.22 | 10 / 8 | 0.16–0.38 s | 0.3 m (**NEW**, PROPOSED) |
+| Light 3 | **EXISTS** | Left mouse / X again | 0.10 / 0.10 / 0.35 | 14 / 12 | 0.20–0.55 s | 0.5 m (**NEW**, PROPOSED) |
+| Heavy — Rising Cut | **EXISTS** | Right mouse / Y | 0.35 / 0.12 / 0.45 | 25 / 30 | 0.47–0.92 s | 0.5 m (**NEW**, PROPOSED) |
+| Quick draw — **Reversed Tide** | **NEW** | **V / D-pad Right (PROPOSED)** | 0.20 sheathe / 0.10 draw cut / 0.35 | 20 / 22 | 0.30–0.65 s | 1.5 m during active frames |
+| Dodge dash | **EXISTS**; changed i-frames **PROPOSED** | Left Shift / B | 5.0 m in 0.18 s; cooldown 0.45 s from dash start | — | — | — |
+| Parry / guard | **EXISTS**, unchanged | Q or side mouse / LB | Unchanged (§4.2) | Unchanged | Unchanged | — |
+
+- **Light string:** existing 0.20 s input buffer; the next light starts 0.05 s into recovery. Light range 2.2 m, heavy range 2.5 m. Forward steps stop at walls, ledges and 1.0 m before an enemy. The light and heavy timings and damage match `CombatTuning.cs`; add the fixed forward steps to `KatanaCombatController.cs`.
+- **Heavy:** one hit, no charge at the start. It breaks Bulwark frontal shields. A second heavy hit is not needed for this build. Charged heavy unlocks at level 4 (§10.5).
+- **Quick draw — Reversed Tide:** on the ground, one press sheathes the katana (0.20 s), returns it in one fast horizontal cut across a **3.0 m long, 1.5 m wide** area in front of the hero, and recovers. The 20 damage and 22 posture apply once to each enemy in that area, up to 3. **Cooldown 4.0 s from the press.** No Focus cost and no charge. The hero gets **no i-frames**. A Bulwark's frontal shield **blocks** it. Ordinary enemies do not parry it; **Mireille's existing counter stance still counters it**, as it counters other attacks. It does not show a white or red enemy telegraph. An incoming hit during startup interrupts it; the cooldown still runs. Starts only from idle, running or attack recovery. Stop at walls and ledges.
+- **Dodge dash:** keep 5.0 m, 0.18 s, and the **0.45 s cooldown measured from dash start**, shared by ground and air. Change only the i-frames to **0.00–0.20 s (PROPOSED)**. Previously, and in Unity at 4f55c04, they were **0.05–0.22 s**: 0.17 s total, including **0.04 s after** movement ended. The new window starts immediately, lasts 0.20 s and ends 0.02 s after movement ends. It avoids red and white attacks. Cancelling the dash or hitting a wall does not extend it. The **0.12 s deathblow approach dash** is part of the existing invulnerable deathblow (§4.3); it does not use or reset the dodge cooldown.
+- **Difference from Kaede's Foldstep Draw:** Reversed Tide is a forward draw-cut with no teleport, a fixed 1.5 m step, 3.0 m hit area and 4.0 s cooldown. Foldstep Draw **blinks up to 5 m behind a targeted enemy**, then makes a stronger cut for 28 damage / 30 posture on a 7.0 s cooldown. Kaede's blink gets behind Bulwark shields and targets up to 5 m away.
+- **Dodge and Kaede:** the dodge moves in a straight line, stops at enemies and walls, and deals no damage. It does not reposition behind a target. Kaede's ability remains useful for closing distance and reaching an enemy's back. Neither the dodge nor the starter quick draw is a traversal teleport.
+- **Input check:** starter inputs do not use **F / RT, R / LT or C / D-pad Down**, which are the stolen-ability slots. V and D-pad Right are unused by the gameplay bindings at 4f55c04.
+
+### Playtest build, minimum
+
+- [ ] **Starter kit:** single jump, three-hit light string, one heavy, Reversed Tide quick draw, dodge dash with i-frames, and unchanged parry/guard. All other moves start locked.
+- [ ] **T0 tutorial lane:** teach single jump, jump + air dash, light and heavy attacks, quick draw, dodge and parry. Replace the former tutorial wall-run gap with the single-jump route in §6.2.2.
+- [ ] **Sector 1 mobs:** at least S1 and S2 (Strikers and Gunners), dropping scrap. Add a basic XP bar and levels 2–3 if time allows; otherwise keep only the starter kit in this first friends build.
+- [ ] **Boss #1:** Lian in the Skybridge arena, with the gear-tear on defeat. Show the double jump and her stolen ability if implemented; end on a short completion card that returns to the title.
+
 ## 8. Camera
 
 **Feel goal:** stable enough to read telegraphs, with small speed cues and no loss of control during traversal.
@@ -317,9 +351,9 @@ When several camera offsets apply, use the largest FOV rather than adding them (
 | Short hop, level | 2.77 m | 2.0 m | Immediate release |
 | Jump, level | **5.54 m** | **4.0 m** | 0.38 s up + 0.313 s down = 0.693 s |
 | Jump + 1 air dash, level | **10.54 m** | **7.5 m** | Each suspended air dash adds 5.0 m |
-| Jump + 2 air dashes, level (Twin Thrusters) | **15.54 m** | 11.0 m optional | Second dash waits for 0.45 s cooldown; still adds 5 m because frozen time extends flight |
-| Jump + double jump, level | **9.25 m** | 6.5 m | Double jump at first apex |
-| Jump + double jump + air dash, level | **14.25 m** | 10.0 m | |
+| Jump + 2 air dashes, level (former Twin Thrusters; retired) | **15.54 m** | Do not use for v0.6.1 routes | Second dash waits for 0.45 s cooldown; still adds 5 m because frozen time extends flight |
+| Jump + double jump, level | **8.92 m** | 6.5 m | Double jump at first apex; **PROPOSED** 1.6 m double jump |
+| Jump + double jump + air dash, level | **13.92 m** | **12.0 m gated gap** | Requires boss slot 1 |
 | Jump → air dash → wall-run → air dash, level | **27.77 m** | **20.0 m** | Straight line along one wall; full 1.6 s wall-run; ends wall-run 0.80 m above ground |
 | Same chain with a wall jump before the final air dash | **32.60 m** forward projection | 24.0 m optional | Also moves perpendicular to the wall at 6 m/s; allow room for that displacement |
 | One wall-run only | **13.6 m** | 10.0 m | Height loss 1.40 m over full duration |
@@ -328,8 +362,8 @@ When several camera offsets apply, use the largest FOV rather than adding them (
 | Coyote-time bonus | +0.96 m | **0 m** | Do not require coyote time for any route |
 | Max climb: jump | **2.2 m** | **1.8 m** | |
 | Max climb: jump + ledge grab | **4.2 m** | **3.4 m** | 2.2 m + 2.0 m grab reach |
-| Max climb: jump + double jump | **4.07 m** | **3.3 m** | |
-| Max climb: jump + double jump + ledge grab | **6.07 m** | **4.8 m** | |
+| Max climb: jump + double jump | **3.8 m** | **3.3 m** | |
+| Max climb: jump + double jump + ledge grab | **5.8 m** | **4.8–5.0 m** | A 5 m platform requires double jump |
 | Max climb: jump + one full wall-run + wall jump | **3.0 m** | 2.4 m | Wall jump from 0.80 m; **5.0 m** with ledge grab |
 | Max climb: jump + short wall-run (0.30 s) + wall jump | **4.4 m** | 3.5 m | Leave wall before downward drift; **6.4 m** with ledge grab |
 
@@ -722,7 +756,7 @@ Run at 30, 60 and 120 FPS where marked "all FPS". Pass/fail values are **propose
 | 3 | Walk up 30°, 45° and 55° slopes | 30° and 45° are walkable; 55° slides; no jitter on 45° edge | Sticking, bouncing, or climbing the steep slope |
 | 4 | Full jump and tap jump, all FPS | Full jump 2.2 ± 0.1 m, apex 0.38 ± 0.03 s; tap clearly lower | Arc changes noticeably with frame rate |
 | 5 | Coyote and jump buffer | Jump works 0.10 s after leaving edge; jump pressed 0.10 s before landing fires on landing | Extra midair jumps or missed buffered jumps |
-| 6 | Ground dash and air dash | Each moves 5.0 ± 0.2 m; only 1 air dash before reset, or 2 with Twin Thrusters | Passing through walls or gaining dashes from enemy hits |
+| 6 | Ground dash and air dash | Each moves 5.0 ± 0.2 m; only 1 air dash before reset | Passing through walls or gaining dashes from enemy hits |
 | 7 | Dodge red Duelist charge | A dash whose i-frames overlap impact avoids damage; a dash ending too early does not | Damage during i-frames or protection outside them |
 | 8 | Wall-run entry and chain | 8 of 10 attempts by a new player attach successfully; full run ≤1.6 s and ≤13.6 m | Repeated attachment to same wall, or frequent failed entries at shallow angles |
 | 9 | Wall-jump between two walls | Player crosses a 3 m gap reliably | Wall jump pushes into the original wall or camera loses the player |
@@ -759,5 +793,43 @@ These are recommendations only. GDD v0.3 has not been changed.
 | 9 | Left mouse is used for both light attack (click) and heavy attack (hold) | Clarify the hold behavior, or make heavy input right mouse / Y only |
 
 ---
+
+*Written with Grok Bot, Jan 1, 2027.*
+
+## 13. Previous dash timing
+
+The historical §12 dash entry records the v0.4 window, **0.05–0.22 s**. The current proposed window is **0.00–0.20 s** (§3).
+
+## 14. Traversal unlocks and gating (v0.6.1)
+
+Traversal powers come only from boss steals and are **permanently available in passive traversal slots**; they do not occupy an active ability slot. They persist through death and reloads.
+
+| Unlock | Source | Event IDs | Controller values |
+|---|---|---|---|
+| **Double jump** | Whoever fills **slot 1** | `OnAbilityAcquired(DoubleJump, girlId, 1)` | **1.6 m** upward from the current position, once per airtime (**PROPOSED**). Launch velocity **9.875 m/s**, apex **0.324 s**. Resets on landing or completed mantle only |
+| **Wall run** | Whoever fills **slot 2** | `OnAbilityAcquired(WallRun, girlId, 2)` | Marked walls only; **8.5 m/s**, maximum **1.6 s / 13.6 m**. Existing values |
+| **Wall jump** | Whoever fills **slot 2** | `OnAbilityAcquired(WallJump, girlId, 2)` | Jump during a wall run: **2.2 m** high, **6 m/s** away from the wall. Without along-wall input, launch angle is **62.6° above horizontal**. With along-wall input, also **8.0 m/s** tangent. Up to 3 wall runs per airtime |
+| **Cliff dive and self-catch** | Whoever fills **slot 2** | `OnAbilityAcquired(CliffDiveSelfCatch, girlId, 2)` | **PROPOSED:** dive from an edge when solid ground is at least **6 m** below. Walking off a marked dive cliff starts the dive after coyote time; elsewhere, press **Left Ctrl / L3** while airborne. After a **0.10 s** tuck, descend at **10 m/s** and move forward at up to **4 m/s**. Press **Jump** from **0.10 s after the dive starts until 0.2 m above the ground** to self-catch |
+
+- **Double-jump flavours:** Lian's command-seal step, Kaede's quick turning step, or Mireille's ballet-like second leap. Same physics for all three. Slot 1 also fires `OnAbilityAcquired` for her signature ability.
+- **Flags:** `DoubleJumpUnlocked` and `AcrobaticsUnlocked` default to false. Set them only at the 1.30 s acquisition point in §2.2, once. The acrobatics flag covers wall run, wall jump, cliff dive and self-catch.
+- **Coyote time and buffer:** keep **0.12 s** coyote time and **0.12 s** jump buffer. A press during coyote time after walking off a normal ledge is the ground jump. After that, a fresh press uses double jump if unlocked. Before double jump unlocks, an early air press is buffered only if landing occurs within 0.12 s.
+- **Air dash:** double jump and air dash can be used in either order. Double jump ends an active air-dash movement only after its 0.18 s; a jump pressed during the dash is buffered until the dash ends. Double jump does **not** restore air dash. Starting a wall run restores air dash but **not** double jump. Neither wall jumps nor self-catches require a remaining double jump.
+- **Jump priority:** during a cliff dive, Jump always performs self-catch. During a wall run, Jump performs wall jump. Otherwise, an airborne Jump performs double jump if available.
+- **Normal falls:** once acrobatics are unlocked, a normal fall of at least 6 m also allows self-catch if double jump has already been used and the hero is descending within **5.0–0.2 m** above solid ground. If double jump is still available, the first press uses double jump, and a later press can self-catch.
+- **Self-catch effect:** one per airtime. Stop downward speed, move **3 m forward over 0.30 s**, then descend at no more than **6 m/s** until landing. The next landing causes **no fall damage**. No combat i-frames.
+- **Fall damage (PROPOSED):** on the new marked hard-landing floors, a drop of **6–12 m** without self-catch deals **25 HP**; a drop **greater than 12 m** is fatal. Earlier existing drops, lifts and scripted drop shafts remain safe. A marked cliff must be at least **8 m** high to leave a usable catch window.
+- **Void:** self-catch can help glide toward a nearby ledge, but it creates no floor. Crossing a void volume still uses the existing void respawn. Missed catches on marked hard floors deal the damage above; if the hero survives, continue from that floor.
+- **Failure tuning for the first dive:** an **8 m** marked dive gives about **0.7 s** to self-catch at 10 m/s. Show a large catch prompt on the first one.
+
+### Routes by stage
+
+| Stage | Available traversal | Critical path | Optional routes |
+|---|---|---|---|
+| T0, home-base K1, Sector 1, before boss 1 | Single jump, air dash, ledge grab | 4 m jumps, 8 m jumps + air dash, stepping platforms across former wall-run gaps. No double jump, wall run or cliff dive | Existing O1 and O2 remain reachable with starter movement |
+| After boss 1, Sector 2 | Add double jump | At least one **12 m level gap**, beyond jump + air dash (**10.54 m**) and within jump + double jump + air dash (**13.92 m**), with no wall | A **5 m** raised cache platform, beyond jump + ledge grab (**4.2 m**) and within jump + double jump + ledge grab (**5.8 m**) |
+| After boss 2, Sector 3 and final approach | Add wall run, wall jump, cliff dive and self-catch | A **20 m** wall-run gap, a wall-jump crossing, and an **8 m** cliff dive + self-catch | Raised or side caches using wall run or a second dive |
+
+Calculate reach without Twin Thrusters. Kaede's blink requires a target and cannot cross traversal gates. Before boss 2, keep drops safe. The MVP skips Sector 2 and keeps its existing Sector 3 bypass route without acrobatics; double-jump gating still applies to MVP Sector 3.
 
 *Written with Grok Bot, Jan 1, 2027.*

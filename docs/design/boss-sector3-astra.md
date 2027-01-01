@@ -2,18 +2,18 @@
 
 > **Engine:** Unity URP. **Source:** GDD v0.5.8 (updated from v0.5.5 in the v0.5.8 pass), especially §4, §5, §6, §7, §8.3, §8.6 and §13. If this spec and GDD v0.5.5 disagree, the GDD wins.
 > **Values:** Unmarked numbers come from GDD v0.5.5. Values marked **proposed** are new implementation defaults. Whole tables or bullets marked **proposed** contain proposed values except where a value is identified as GDD. Energy-ring values are reused exactly from GDD §8.6, where that section marks them proposed.
-> **Scope:** One shared Conductor moveset plus the shared Titan growth module. **Astra is the primary presentation** in this doc (Peter's working direction, not final; see §12). Iris and Vela reuse the same archetype and are covered in the shorter §1.2. Sector 3 is in both the target build and MVP (GDD §7.2, §12). Pacing budget: 6.5 min for the Sector 3 boss, including learning and retries (GDD §11).
+> **Scope:** One shared Conductor moveset plus the shared Titan growth module. **Astra is the default Sector 3 boss** (GDD v0.6.1; §12). Vela replaces her if Astra is picked and is covered in §1.2. Iris has moved to Sector 2 and has no Titan phase. Sector 3 is in both the target build and MVP (GDD §7.2, §12). Pacing budget: 6.5 min for the Sector 3 boss, including learning and retries (GDD §11).
 
 ## 1. Modular framework
 
 | Layer | Data | Shared by all Conductors? |
 |---|---|---|
-| Sector stats and rewards | `SectorData` for Sector 3 | Yes: HP, segments, posture per phase, scrap, blueprint, arena, lock-on, deathblow anchor, Titan camera |
+| Sector stats and rewards | `SectorData` for Sector 3 | Yes: HP, segments, posture per phase, scrap, slot traversal reward, arena, lock-on, deathblow anchor, Titan camera |
 | Fighting style | `BossArchetypeData` (Conductor) → `BossMoveData[]` | Yes: attacks, timing, hitboxes, damage, AI, telegraph colors |
 | Titan growth module | `TitanModuleData` (**proposed** asset) | Yes: growth scale, gauntlet, giant moves, spectacle parry, gauntlet-down deathblow, shrink. Enabled only in Sector 3 (GDD §13) |
 | Girl presentation | `GirlData` | No: model, focus prop, palette, cosmetic VFX/audio, portraits, banter |
 
-- **Assignment (GDD v0.5.5, current rule):** read the boss from the saved `RunLineup`. The lineup is rolled once at character selection from the seven girls not picked, filtered to Conductors (Astra, Iris, Vela). Retries and reloads keep the same girl. **This doc presents Astra as the Sector 3 boss**; if the lineup draws Iris or Vela, the same fight runs with her presentation (§1.2).
+- **Assignment (GDD v0.6.1, current rule):** read the boss from the saved `RunLineup`. The fixed lineup is resolved once at character selection: **Astra**, or **Vela** if Astra is picked. Retries and reloads keep the same girl. Both use Astra's Titan module (§1.2).
 - Per-girl data cannot change gameplay timings, hitboxes, damage or telegraph colors (GDD §7.1).
 - Astra is a clearly adult cool star-navigator: midnight blue and gold, tall collar, long silver-blue hair, floating astrolabe disc. Original design only. No gore: damage and shutdown show sparks, broken armor parts and dimming lights. Livestream-safe throughout.
 - **Giant-scale framing stays tasteful:** the giant attacks with her hands, feet and energy, never with her body. Every Titan deathblow targets the mechanical Titan Core on the back of her right gauntlet; no strike targets her body. Break, kneel and shrink poses are neutral and balanced, following GDD §14 while shrinking (GDD §8.3).
@@ -41,20 +41,20 @@
 | `defeat` | "She told us exactly when you'd arrive..." |
 | `finalOperator` (only if Astra is a final-boss operator, not this boss) | "Every route led you to us. {chosen} knew it would." |
 
-### 1.2 Archetype reuse: Iris and Vela (shorter override list)
+### 1.2 Archetype reuse: Vela (shorter override list)
 
-**v0.5.8 locked styles:** Iris and Vela keep the Sector 3 slot, stats, Titan growth and giant punch, but now have their own Phase 1 kits (GDD §6.4). Iris: white boomerang ring throws; red thruster dive kick and ring trap. Vela: white prism beams; red gravity well and slam; turrets and drones; misfire openings. The shared table in §4 is Astra's kit. Giant phases stay shared.
+**v0.6.1:** Vela keeps the Sector 3 slot, stats, Titan growth and giant punch when she replaces Astra, and uses her own Phase 1 kit (GDD §6.4): white prism beams; red gravity well and slam; turrets and drones; misfire openings. The shared table in §4 is Astra's kit. Giant phases stay shared by Astra and Vela. Iris's Sector 2 fight is in `boss-sector2-rhea.md` §1.2.
 
 
-If the seeded lineup draws Iris or Vela for Sector 3, she gets the same Conductor moveset and the Titan module, with only these presentation overrides. Under the open fixed-assignment decision (§12), these apply only if Iris or Vela is given a boss role.
+When the player picks Astra, Vela gets the same Sector 3 presentation framework and Titan module, with her own kit and the following presentation overrides.
 
-| Field | Iris (G6) | Vela (G7) |
-|---|---|---|
-| Focus | Twin hovering rings, used as one projected focus | Prism lantern |
-| Palette (GDD §6.1) | Sky blue and silver (no hex in GDD; **proposed** sky blue `#6FB7E8`, silver `#C8CDD4`) | Indigo `#2F55D4` and lime (GDD; lime hex **proposed** `#A6D93B`) |
-| Projectile VFX tint (**proposed**) | Sky blue with silver flecks | Indigo `#2F55D4` with lime flecks |
-| Titan Core tint | Her own palette accent (GDD §8.3) | Indigo `#2F55D4` (GDD §8.3) |
-| Banter slots (`bossIntro` / `phaseChange` / `defeat`) | "{chosen} sends her love. Just kidding. I do!" / "New trick! Watch closely." / "Okay, okay! {chosen} said you'd be fun." | "Does {chosen} know you're testing my equipment without a permit?" / "Fascinating. Adding that to my notes." / "{chosen} designed half these locks herself. Odd, isn't it?" |
+| Field | Vela (G7) |
+|---|---|
+| Focus | Prism lantern |
+| Palette (GDD §6.1) | Indigo `#2F55D4` and lime (GDD; lime hex **proposed** `#A6D93B`) |
+| Projectile VFX tint (**proposed**) | Indigo `#2F55D4` with lime flecks |
+| Titan Core tint | Indigo `#2F55D4` (GDD §8.3) |
+| Banter slots (`bossIntro` / `phaseChange` / `defeat`) | "Does {chosen} know you're testing my equipment without a permit?" / "Fascinating. Adding that to my notes." / "{chosen} designed half these locks herself. Odd, isn't it?" |
 
 - Keep every girl's cosmetic colors away from red `#E0402F`, interaction purple `#8E5BD8` and the chosen girl's magenta. Vela's indigo is 38° of hue from interaction purple (GDD §14).
 
@@ -102,7 +102,7 @@ Player (base): 100 HP, 100 posture. Player posture recovers at 15/s after 1.5 s 
 | Dash strike | 12 | 10 |
 | Iaido Draw (stretch) | 35 | 40 |
 
-Upgrades apply on top. The Sector 3 blueprint (Titan Knuckle Servo) is printed after this fight, so it never affects it. Aerial parry is target tier and disabled in MVP; do not require it, because every projectile in this fight is parryable from the ground (**proposed**).
+Upgrades apply on top. The Sector 3 girl's stolen ability is acquired after this fight, so it never affects it. Aerial parry is target tier and disabled in MVP; do not require it, because every projectile in this fight is parryable from the ground (**proposed**).
 
 **Giant hurtboxes (proposed):** in P2–P3 the player can hit her legs, feet and the lowered right gauntlet; hits on any of them count normally. When the gauntlet is on the floor after a sweep, stomp or punch, it is the easiest target. No attack needs the player to reach her upper body.
 
@@ -162,7 +162,7 @@ HP damage, player posture and base tells come from GDD §8.3. The giant punch wi
 8. **Interruptions:** on player death, scene change or interruption, restore normal time scale and gameplay camera.
 9. **Double giant punch (proposed):** each strike runs the full sequence with its own slow-mo and prompt. A successful first parry does not cancel the second strike. If the first strike breaks her, cancel the second. Each strike counts separately for the assist miss count.
 10. **Fist:** every giant punch, including both strikes of the double giant punch, uses the right gauntlet that holds the Titan Core (GDD §8.3).
-11. **Implementation (GDD §13):** one reusable set-piece controller binds Astra (or the drawn Conductor), her right fist target and the hero. The approach Timeline drives the Cinemachine track and the slow-mo signal; camera PlayableDirectors use Unscaled Game Time; character Animators stay on scaled time so the fist visibly slows.
+11. **Implementation (GDD §13):** one reusable set-piece controller binds Astra (or Vela, if Astra is picked), her right fist target and the hero. The approach Timeline drives the Cinemachine track and the slow-mo signal; camera PlayableDirectors use Unscaled Game Time; character Animators stay on scaled time so the fist visibly slows.
 
 ### Tracking and movement during attacks (**proposed**)
 
@@ -173,7 +173,7 @@ HP damage, player posture and base tells come from GDD §8.3. The giant punch wi
 - **Giant stomp:** the circle follows the player until 24f (0.40 s) before impact, then locks. It is 3.0 m high, above the jump apex, so the player must leave it.
 - **Finger flick shockwave:** expands outward from her feet; use a swept radial test. Each player is hit at most once.
 - **Giant punch:** the fist aims at the hero during slow-mo (GDD §13). It cannot be dodged out of; the spectacle parry is the intended answer. **Proposed:** a dodge during slow-mo does not avoid it.
-- Dodge (GDD): 5.0 m in 0.18 s, cooldown 0.45 s starting at dash start, i-frames 0.05–0.22 s.
+- Dodge (GDD): 5.0 m in 0.18 s, cooldown 0.45 s starting at dash start, i-frames 0.00–0.20 s.
 
 ### Perfect-parry recoil (**proposed resolution**)
 
@@ -412,9 +412,9 @@ Growth transitions use **4 bars instead of Boss #1's 2**, because the deathblow 
 
 1. Final deathblow: at **0.40 s** the core cracks with sparks and light. After the hero's animation ends at **0.90 s**, she **shrinks back to human scale over 1.2 s**, still kneeling. Fire `OnBossShutdown` at the start of the shrink (**proposed** point).
 2. Keep the side shot through the shrink.
-3. **v0.6.0:** at **2.10 s** from the final deathblow start, after the shrink ends at **0.90 + 1.2 s**, play the **2.5 s** gear-tear beat in GDD §2.2. The same applies to Iris and Vela. It replaces the previous defeat beat and returns to the gameplay camera during its final 0.5 s. She ends in her full-coverage plug suit with her signature gear removed (GDD §2.3). During it, play `defeat`: **"She told us exactly when you'd arrive..."** (at 1.80 s into the gear-tear beat).
+3. **v0.6.0:** at **2.10 s** from the final deathblow start, after the shrink ends at **0.90 + 1.2 s**, play the **2.5 s** gear-tear beat in GDD §2.2. The same applies to Vela. It replaces the previous defeat beat and returns to the gameplay camera during its final 0.5 s. She ends in her full-coverage plug suit with her signature gear removed (GDD §2.3). During it, play `defeat`: **"She told us exactly when you'd arrive..."** (at 1.80 s into the gear-tear beat).
 4. **v0.6.0:** award the following rewards once through the GDD §2.2 gear-tear timeline (0.90 s tear, 1.30 s acquisition), without spawning a second collectable. The previous fallback spawn point was 1.5 m in front of her, clamped inside the arena:
-   - **Titan Core fragment** → blueprint **Titan Knuckle Servo** (heavy attacks deal +50% posture damage). Printing cost: **100 scrap**. Label: **"Salvaged from Astra"**.
+   - **v0.6.1:** refit the defeated girl's gear onto the hero immediately → Astra **Pocket Astrolabe** or Vela **Field Prism**. No printing cost. Label: **"Salvaged from {girl}"**.
    - **120 scrap**.
 5. Auto-collect rewards when the defeat sequence ends (**proposed**, as Boss #1).
 6. Open the exit arch and create the post-boss checkpoint. The exit leads across a short bridge to the post-boss printer, then the 8 m × 8 m drop shaft to the Bottom (GDD §6.2). Show the operator comm "That's the last sector. You'll find us at the bottom." and the chosen girl's foreshadowing message.
@@ -495,7 +495,7 @@ Reused exactly from GDD §8.6 (proposed there); this spec does not change them.
 | Facial poses | Cool/composed, defeated | 2 |
 | **Astra total** | | **3** |
 
-- **Budget:** 21 + 23 + 4 + 3 = **51**. Iris and Vela reuse everything except their own optional intro override and facial poses.
+- **Budget:** 21 + 23 + 4 + 3 = **51**. Vela reuses everything except their own optional intro override and facial poses.
 - **MVP cut:** drop Astra's intro override; mirror giant turns.
 
 ## 10. Unity implementation notes
@@ -505,7 +505,7 @@ Reused exactly from GDD §8.6 (proposed there); this spec does not change them.
 | Asset | Fields |
 |---|---|
 | `CombatTuning` | Existing parry, posture, deathblow and spectacle values (`spectacle_slowmo_scale = 0.20`, `spectacle_prompt_window = 0.60`, `spectacle_assist_window = 0.90`, `spectacle_success_posture = 40`, `spectacle_fail_damage = 35`) |
-| `SectorData` | `archetype = Conductor`, `arenaDiameter = 48`, `healthSegments = 3`, `hpPerSegment = 320`, `posturePerPhase = [100,140,160]`, `scrap = 120`, `blueprint = TitanKnuckleServo`, `lockOnReleaseDistance = 52`, `deathblowAnchor = TitanCoreAnchor` (P2–P3), `titanCameraDistance = [default, 6, 8]`, `titanCameraTargetHeight = [default, 5, 10]`, `titanCameraAimHeight = [default, 3, 4.5]`, `hazards = []` |
+| `SectorData` | `archetype = Conductor`, `arenaDiameter = 48`, `healthSegments = 3`, `hpPerSegment = 320`, `posturePerPhase = [100,140,160]`, `scrap = 120`, `slotReward = none`, signature from `GirlData.stolenAbility`, `lockOnReleaseDistance = 52`, `deathblowAnchor = TitanCoreAnchor` (P2–P3), `titanCameraDistance = [default, 6, 8]`, `titanCameraTargetHeight = [default, 5, 10]`, `titanCameraAimHeight = [default, 3, 4.5]`, `hazards = []` |
 | `BossArchetypeData` | Conductor controller, moves, phases, spacing, `perfectParryStaggerCount = 3`, `perfectParryStaggerSeconds = 1.5`, `musicBpm = 150`, intro Timelines (first 32/5 s, retry 16/5 s) |
 | `TitanModuleData` | `scaleP2`, `scaleP3`, `growthSeconds = 2.4`, `transitionBars = 4`, gauntlet prefab, spectacle Timelines, `titanGauntletDownTime = 0.50`, `titanCoreExposedHeight = 1.5`, `titanCoreExposedTime = 2.5`, `titanShrinkTime = 1.2` |
 | `BossHitData` | As Boss #1, plus `isProjectile`, `projectileSpeed`, `reflectable`, `isSpectacle`, per-phase hitbox dimensions |
@@ -579,7 +579,7 @@ Reused exactly from GDD §8.6 (proposed there); this spec does not change them.
 
 ## 11. Tuning and playtest checklist
 
-- [ ] Greybox with Astra; swap Iris or Vela if the lineup draws them: same timings, hitboxes and damage.
+- [ ] Greybox with Astra; swap in Vela if Astra is picked: same timings, hitboxes and damage.
 - [ ] Verify every hit at 60 FPS against the table.
 - [ ] Verify bolt and lance parries: perfect reflects at 18 m/s for 2× HP; normal and guard destroy.
 - [ ] Verify reflected damage can force a break but never kills.
@@ -601,15 +601,14 @@ Reused exactly from GDD §8.6 (proposed there); this spec does not change them.
 - [ ] Energy rings on tiers 1 and 3 match §8.6 and never appear in the arena.
 - [ ] Target (**proposed**): active fight about 3–5 min for a first-time player.
 
-## 12. Open decision: fixed vs random boss assignment (for Peter and Elf)
+## 12. Fixed boss assignment (decided, GDD v0.6.1)
 
-> **OPEN DECISION — not decided.** This doc follows Peter's working direction and presents Astra as the Sector 3 boss, but GDD v0.5.5 still uses the seeded random per-run draw (§7.2). Nothing below changes the GDD until Peter and Elf decide.
+Peter decided on fixed boss slots with replacement. The default run is **Lian → Iris → Astra → Heptarch Engine**.
 
-- **Lineup and seed:** if assignments become fixed, the `LineupRoller`, saved seed, seed display on the results screen and debug override are no longer needed.
-- **Titan Core tint:** the Sector 3 tint and accents become Astra's only (gold, §1.1); the Iris and Vela tint variants are dropped.
-- **Iris and Vela:** they become non-bosses. They could stay as kidnappers and final-boss operators, or take a role in the stretch Sector 4, unless Peter and Elf give them other roles.
-- **Astra picked:** needs a rule. Options: a set stand-in fights in Sector 3 (for example Iris), or picking a girl who is a fixed boss is disallowed on the selection screen.
-- **QA:** pick-and-lineup combinations drop from **90** (target build, GDD §7.2) to **8**, one per pick, and the lineup validation tests shrink accordingly.
-- **Cost:** the boss and main-cast estimate falls below 25 person-days (MVP 18), mainly from removing random selection and from fewer boss presentation checks; the exact saving needs a new estimate.
+- **Astra** is the default Sector 3 boss and keeps the Titan phase. If the player picks Astra, **Vela** replaces her and receives the same Titan module.
+- **Titan Core tint:** Astra uses gold; Vela uses indigo (§1.2). Iris no longer needs a Titan tint or giant animations.
+- **Rewards:** Astra grants **Pocket Astrolabe**; Vela grants **Field Prism**. The hero immediately refits the stolen gear (GDD §10.2).
+- **QA:** test the 8 fixed lineups, one per pick, using `BossSlotResolver`.
+- **Cost:** removing one Titan presentation reduces some checks; stolen abilities and acrobatics add work elsewhere. Re-estimate after the playtest build.
 
 *Written with Grok Bot, Jan 1, 2027.*

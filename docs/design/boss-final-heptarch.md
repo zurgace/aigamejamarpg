@@ -16,7 +16,7 @@
 
 - **Archetype (GDD §8.4):** a large four-armed war machine built by the rivals together, with a glowing core and operator comms. Proposed height about 12 m (GDD §8.4, proposed there), footprint about 8 m (World modeler notes).
 - **Design goal (GDD §8.4):** a remix of everything learned: strings to parry, red-glow charges to dodge, and one giant-punch callback using the same slow-mo sequence.
-- **Operators (GDD §6.2 beat 6, §7.2):** the rivals not drawn as sector bosses this run operate the engine as holograms on the plinths: **4 in the target build, 5 in the MVP**. They are never the chosen girl.
+- **Operators (GDD §6.2 beat 6, §7.2):** the unpicked rivals not assigned as sector bosses this run operate the engine under Option B as holograms on the plinths: **4 in the target build, 5 in the MVP**. They are never the chosen girl.
 - **Death (GDD §4.3, §8):** the engine dies only to a deathblow on its final segment. HP 0 forces a posture break. Deathblow impact at **0.40 s** (`OnDeathblowImpact`); both sides stay locked until **0.90 s**.
 - **Content:** original design only, no real people or existing characters, quotes or catchphrases. Outfits are personality-based and Twitch-streamable. Midriff, shoulders, shorts and tasteful cleavage are fine; no nudity, no sheer or see-through clothing, and all characters are clearly adult (GDD §14). Damage is sparks, armor parts and dimming lights, with no gore. Livestream-safe throughout.
 
@@ -55,7 +55,7 @@ Everything in MVP, plus Missile volley (parry to reflect, including into adds), 
 | Lock-on | `lockOnReleaseDistance` **44 m**, reacquisition **44 m** (**proposed**), measured horizontally to the engine root |
 | Movement (**proposed**) | Walk 3.5 m/s, turn 180°/s. Repositions rarely; reach comes from arm length |
 | Body collider (**proposed**) | 8 m diameter capsule matching the footprint |
-| Rewards | None listed: GDD §10.1 gives the final boss scrap "—" and §10.2 lists no final blueprint. The fight hands off to the ending |
+| Rewards | None listed: GDD §10.1 gives the final boss scrap "—" and §10.2 lists no final stolen ability. The fight hands off to the ending |
 
 Player (base): 100 HP, 100 posture. Player posture recovers at 15/s after 1.5 s without gaining posture. At 100, the player is staggered for 1.2 s (GDD §4.3).
 
@@ -215,7 +215,7 @@ See §7.1 for the music grid. Each transition lasts **4 bars (6.86 s at proposed
 
 **MVP:** holograms play idle loops and flicker while speaking. They never attack. Portraits in a horizontal UI strip highlight the current speaker (GDD §7.4).
 
-**Target assist attacks (proposed).** From Phase 2, every **14 s** the next operator in rotation performs one assist from her plinth. The assist depends on her **archetype**, so it works for any girl drawn as an operator:
+**Target assist attacks (proposed).** From Phase 2, every **14 s** the next operator in rotation performs one assist from her plinth. The assist depends on her **archetype**, so it works for any girl assigned as an operator:
 
 | Operator archetype | Girls | Assist | Telegraph | Startup | Response | HP / player posture |
 |---|---|---|---|---|---|---|
@@ -225,7 +225,7 @@ See §7.1 for the music grid. Each transition lasts **4 bars (6.86 s at proposed
 
 - **Rules:** at most one assist at a time. An assist never starts during an engine red telegraph, the spectacle sequence, a break, a deathblow or a transition, and is cancelled by any break. Reflected or parried assists never kill the engine.
 - **Posture credit:** parrying an assist adds posture to the **engine**, because the operators are projections and cannot be broken.
-- **Outfit state (v0.6.0, PROPOSED):** operators were not drawn as bosses, so their holograms show their normal personality outfits. If a future lineup includes a defeated girl as an operator, her hologram shows the gear-stripped plug-suit state (GDD §2.3). The Heptarch Engine itself has no gear-tear beat.
+- **Outfit state (v0.6.0, PROPOSED):** under Option B, operators were not bosses, so their holograms show their normal personality outfits. If a future lineup includes a defeated girl as an operator, her hologram shows the gear-stripped plug-suit state (GDD §2.3). The Heptarch Engine itself has no gear-tear beat.
 
 **Tint:** assists use the operator's palette as a quiet cosmetic layer; the white or red telegraph stays primary. Vela's assists use indigo `#2F55D4`. Magenta stays reserved for the chosen girl, who is never an operator.
 - **Plinths:** assists come from the hologram, not the base. Standing on a plinth gives no protection (GDD §8.4).
@@ -388,7 +388,7 @@ Reuse the Astra states, including `SpectacleWindup`, `SpectacleSlowMo`, `Spectac
 | `OnEndingReunion` | **New (proposed)** | picked girl id | Reunion music M13 |
 | `OnEndingRedShift` | Proposed by Audio | — | Lights turn red |
 | `OnEndingMaskSlip` | Proposed by Audio | — | Ceramic crack |
-| `OnEndingFinished` | **New (proposed)** | seed | Results screen with seed |
+| `OnEndingFinished` | **New (proposed)** | chosen girl, roster version | Results screen with chosen girl and roster version |
 
 **Audio cues (proposed mapping):** `telegraph_white`, `telegraph_red`, `player_guard` (Guard result), `enemy_block` (only if the engine ever blocks; it does not in this spec), `deathblow_standard` / `deathblow_final`, `phase_transition_stinger` (needs a 4-bar 140 BPM version), Cradle Chamber ambience loop and per-plinth hologram loops (Audio integration doc), `boss_shutdown`, ending `ending_red_shift_01` and `ending_ceramic_crack_01`. Player low-HP heartbeat at ≤ 30% HP.
 
@@ -409,7 +409,7 @@ One shared ending Timeline (GDD §7.4), binding the chosen girl's existing prefa
 | 13.0–17.0 s | **Mask slip:** close-up; her smile changes to a calm, possessive one. Subtitle: "Now nobody else gets to choose. Not them. Not you." Unsettling and slightly comedic in its sudden calm; no threat is acted on | Slow push-in to close-up; M14 detuned motif |
 | 17.0 s | `OnEndingMaskSlip`: soft ceramic-crack sound; hold 1.0 s | `ending_ceramic_crack_01` |
 | 18.0 s | Cut to black | — |
-| 18.5 s | Title card, then credits. `OnEndingFinished`: results screen shows the run seed (GDD §7.2) | M15 |
+| 18.5 s | Title card, then credits. `OnEndingFinished`: results screen shows the chosen girl and roster version (GDD §7.2) | M15 |
 
 - The ending is skippable only after the first viewing (**proposed**), and skipping goes to the title card.
 - Magenta accents on the chosen girl are allowed here; the red light is the ending's own cue (GDD §14).
@@ -426,7 +426,7 @@ One shared ending Timeline (GDD §7.4), binding the chosen girl's existing prefa
 - [ ] Banter speakers always come from `RunLineup.operatorIds`.
 - [ ] Lock-on holds anywhere in the 40 m chamber (44 m).
 - [ ] Music sync at proposed 140 BPM once Audio confirms.
-- [ ] Ending: cradle opens only after the final deathblow; reunion, red shift, mask slip, cut to black, credits, seed.
+- [ ] Ending: cradle opens only after the final deathblow; reunion, red shift, mask slip, cut to black, credits, results screen.
 - [ ] Retry restores Phase 1 and the same lineup.
 
 ## 13. Open questions
@@ -436,7 +436,7 @@ One shared ending Timeline (GDD §7.4), binding the chosen girl's existing prefa
 2. Target operator assists: should operators attack at all, or stay banter-only?
 3. Final-boss tempo: 140 BPM proposed; Audio to confirm.
 4. Should the final boss drop any scrap or gear? GDD lists none.
-5. Fixed vs random bosses (below).
+5. Closed: fixed boss slots with replacement (below).
 
 ### For Elf (The Nose Knows) — art and spectacle
 1. Heptarch Engine: four arms, and should it visually include motifs from the rivals (GDD §15)?
@@ -450,13 +450,14 @@ One shared ending Timeline (GDD §7.4), binding the chosen girl's existing prefa
 - **Name:** "Heptarch" means rule of seven, matching the intro line "All seven of us built this." The operators are 4 or 5, which is fine because the line refers to the seven rivals who built it.
 - Arena numbers in the brief match GDD v0.5.7 §8.4.
 
-## 14. Open decision: fixed vs random boss assignment (for Peter and Elf)
+## 14. Fixed boss assignment (decided, GDD v0.6.1)
 
-> **OPEN DECISION — not decided.** GDD v0.5.7 §7.2 still uses the seeded random draw.
+The **Heptarch Engine remains the final boss** for every pick. Its stats, moves and arena are unchanged. Miyako remains an optional ninth boss in optional stretch Sector 4.
 
-- The engine fight itself does not change: same stats, moves and arena.
-- **Operators:** with fixed sector bosses (for example Lian, Rhea, Astra), the operators become the other unpicked rivals. If the player picks a fixed boss, that sector needs a stand-in or the pick is disallowed; either way the operator list is still "unpicked rivals who are not sector bosses", so it can hold 4 or 5 girls. The plinth logic already handles both counts (4 lit in target, 5 in MVP), so build it from list length.
-- **Banter:** slot-based hooks already work for any operator list.
-- **Seed:** the results screen seed display would go away unless kept for other randomness.
+- **Default lineup:** Lian → Iris → Astra → Heptarch Engine. If the player picks one of these girls, the next girl in that slot replaces her (GDD §7.2).
+- **Operators, Option B:** the unpicked rivals who are not sector bosses: **4 in Target, 5 in MVP**. Build plinths from the saved list length.
+- **Operators, Option A:** the first five defeated girls appear as holograms in their gear-stripped plug suits; the others appear in the portrait strip (**PROPOSED**).
+- **Ability balance (PROPOSED):** stolen abilities deal **60% HP damage and 50% posture damage** to the engine, capped at **90 HP per health segment**. See GDD §10.2.
+- The results screen shows the chosen girl and roster version instead of a lineup seed. The ending always uses the chosen girl.
 
 *Written with Grok Bot, Jan 1, 2027.*

@@ -1,19 +1,19 @@
-# Boss #2 — Sector 2 Brawler (Rhea) Build Spec
+# Boss #2 — Sector 2 Foundry (Iris; Rhea and Noa replacements) Build Spec
 
 > **Engine:** Unity URP. **Source:** GDD v0.5.5, especially §4, §6, §7, §8.2, §8.6 and §13. If this spec and GDD v0.5.5 disagree, the GDD wins.
 > **Values:** Unmarked numbers come from GDD v0.5.5. Values marked **proposed** are new implementation defaults. Whole tables or bullets marked **proposed** contain proposed values except where a value is identified as GDD. Steam-vent values are reused exactly from GDD §8.6, where that section marks them proposed.
 > **Updated for GDD v0.5.9:** §13 defines Rhea's jazz timing. Fixed-second intro and transition timings are in §6.3 and §7.1.
-> **Scope:** Sector 2 Brawler fight with **Rhea as the fixed Sector 2 boss**. This fixed assignment is a draft direction and **not final** (§1.2). Sector 2 is part of the target build; MVP skips it (GDD §7.2, §12). Pacing budget: 5.5 min for the Sector 2 boss, including learning and retries (GDD §11).
+> **Scope (GDD v0.6.1):** **Iris is the default Sector 2 boss**. Rhea replaces Iris if the player picks Iris; Noa is the next reserve (§1.2). The rest of this document retains Rhea's detailed Brawler fight, whose timing is unchanged. Sector 2 is part of the target build; MVP skips it (GDD §7.2, §12). Pacing budget: 5.5 min for the Sector 2 boss, including learning and retries (GDD §11).
 
 ## 1. Modular framework
 
 | Layer | Data | What it holds for Rhea |
 |---|---|---|
-| Sector stats and rewards | `SectorData` for Sector 2 | HP, segments, posture, scrap, blueprint |
+| Sector stats and rewards | `SectorData` for Sector 2 | HP, segments, posture, scrap, slot acrobatics reward |
 | Fighting style | `BossArchetypeData` → `BossMoveData[]` | Brawler attacks, timing, hitboxes, damage, AI, telegraph colors |
 | Girl presentation | `GirlData` → Rhea | Model, gauntlets and furnace core, palette, cosmetic VFX/audio, portraits, banter |
 
-- Spawn **Rhea** as the Sector 2 boss in every run. Retries and reloads keep Rhea. The case where the player picked Rhea is unresolved (§1.2).
+- Spawn the Sector 2 boss resolved by `BossSlotResolver`: **Iris → Rhea → Noa**, skipping the picked girl. Retries and reloads keep the saved girl.
 - Keep Rhea's presentation in `GirlData`, separate from the Brawler moveset. Presentation data cannot change gameplay timings, hitboxes, damage or telegraph colors (GDD §7.1).
 - Rhea is a clearly adult original woman on the shared adult humanoid rig: a forge-brawler powerhouse who is loud and loves a good fight. Original design only. No gore: damage and shutdown show sparks, broken armor parts and dimming lights. Livestream-safe throughout.
 - Rhea's silhouette is built around her furnace chest core and hydraulic pile-driver gauntlets. She has visible cropped copper hair and wears a heavy plated exosuit. **She must not resemble Senator Armstrong:** she is not bald, wears no suit, and has no political imagery, symbols, slogans or borrowed catchphrases.
@@ -42,16 +42,29 @@
 - Rhea's orange is kept toward yellow-orange (hue about 35°, versus about 6° for red `#E0402F`). She uses neither interaction purple `#8E5BD8` nor the chosen girl's magenta.
 - Rhea's gauntlets must not cover the fist or core telegraph overlays.
 
-### 1.2 Open decision: fixed vs random boss assignment (for Peter and Elf)
+### 1.2 Fixed boss assignment (decided, GDD v0.6.1)
 
-> **OPEN DECISION — not final.** GDD v0.5.5 §7.2 still uses the seeded random per-run draw that Peter previously approved. This doc is written with fixed Rhea as a draft; confirm before changing the GDD or Unity lineup code.
+Peter decided on fixed boss slots with replacement. Default run: **Lian → Iris → Astra → Heptarch Engine**.
 
-- **Lineup code:** if the GDD drops the seeded random draw for fixed assignments, the lineup roller, saved seed logic, seed display and lineup debug controls are no longer needed. The encounter can load Rhea directly.
-- **Noa:** under GDD §7.2, Rhea and Noa are the two Brawlers, and picking one forces the other as the boss. With Rhea fixed, Noa becomes a non-boss (kidnapper and final-boss operator only) unless she is given another role.
-- **Player picks Rhea:** this needs a rule. Either Noa stands in using §1.3, or picking a fixed boss is disallowed. Never have the picked girl fight herself.
-- **QA:** if all three sector bosses are fixed, pick-and-lineup combinations drop from **90 to 8**, one per picked girl (or 5 if picking any of the three fixed bosses is disallowed).
-- **Cost:** the GDD estimate of **25 person-days** for the target build and **18** for MVP falls. Banter, random selection, seed display and validation are currently 2 person-days in the target build; fewer fightable presentations also remove weapon and boss-specific work. The final shared Heptarch Engine fight stays the same.
-- **Until decided:** build and test Rhea first. Keep presentation data separate so either decision can be implemented without changing the fight.
+| Slot 2 chain | Reward |
+|---|---|
+| **Iris** (default) | Acrobatics pack + **Wheelstep Rhythm**, a capoeira-inspired kick style |
+| **Rhea** (if Iris is picked) | Acrobatics pack flavoured as Rhea's furnace vents + **Foundry Piston** |
+| **Noa** (next reserve) | Acrobatics pack flavoured as Noa's rig stabilizers + **Catchline Draw** |
+
+The acrobatics pack is **wall run, wall jump, cliff dive and mid-air self-catch**. It always comes from slot 2. Rhea and Noa remain together as Sector 2 reserves; Noa appears in Option A or through the debug override under the normal one-pick rule.
+
+#### Iris — default Sector 2 fight (PROPOSED)
+
+- **Presentation:** adult airborne acrobat; sky blue and silver (**PROPOSED** sky blue `#6FB7E8`, silver `#C8CDD4`); twin hovering rings and back thruster fins. Gear label: **"Salvaged from Iris"**.
+- **Stats:** Sector 2 slot stats, **2 × 360 HP**, posture **120**, scrap **100**. **No Titan phase.**
+- **Phase 1:** white boomerang ring throws, both passes parryable; red thruster dive kick with a 3 m landing circle.
+- **Phase 2:** add the red ring trap (2.5 m radius, closes after 1.2 s) and a white capoeira-inspired spinning kick launched from a perimeter wall. Iris lands within melee reach after aerial attacks.
+- **Banter:** intro "{chosen} sends her love. Just kidding. I do!"; phase change "New trick! Watch closely."; defeat "Okay, okay! {chosen} said you'd be fun."
+- **Defeat:** gear-tear starts at **0.90 s** after the final deathblow begins, with no Titan shrink (GDD §2.2).
+- **Arena (PROPOSED):** keep the 28 m Foundry floor and open central 16 m. Add four **8 m × 6 m** marked perimeter wall panels and two **4 × 4 m**, **1 m** high side platforms with ramps. Iris demonstrates leaps from these walls; the player unlocks wall movement only after defeating her. Keep vents, entrance and exit clear. Rhea and Noa use the same arena.
+- **Route before the arena (PROPOSED):** Sector 2 requires double jump for at least one **12 m level gap** and offers an optional **5 m** high cache platform. It must not require wall run, wall jump or cliff dive.
+- Load the saved lineup; there is no seed display. Eight picks give eight lineups for QA.
 
 ### 1.3 Archetype reuse: Noa (optional override)
 
@@ -173,7 +186,7 @@ Overdrive boss values below include ×1.2. Keep fractional values; do not round.
 - **Charging shoulder ram:** lane follows the player for the first 36f, then locks for the final **18f (0.30 s)**. She travels along that lane during the 24 active frames, stopping at the arena boundary. The ram is 2.6 m high, above the 2.2 m basic jump, so the player must dodge sideways.
 - **Vent burst:** centered on the boss and fixed in place. The player at exactly 3.0 m is hit; beyond 3.0 m is safe. Jumping does not clear its 3.0 m height.
 - **Gap between combo impacts (base values; see §13.2 for variants):** Piston jab → hook is 42f (0.70 s) in Phase 1 and 39f (0.65 s) in Phase 2. Overdrive hits 1→2 and 2→3 are 30f (0.50 s) apart; hit 3→4 is 58f (≈0.97 s). These exceed the 0.30 s spam threshold when the player parries close to each impact.
-- Dodge (GDD): 5.0 m in 0.18 s, cooldown 0.45 s starting at dash start, i-frames 0.05–0.22 s (protection continues for 0.04 s after dash movement ends at 0.18 s).
+- Dodge (GDD): 5.0 m in 0.18 s, cooldown 0.45 s starting at dash start, i-frames 0.00–0.20 s (protection continues for 0.02 s after dash movement ends at 0.18 s).
 
 ### Perfect-parry recoil inside combos (**proposed resolution**)
 
@@ -427,7 +440,7 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
 2. **v0.6.0:** after the final deathblow lock ends at **0.90 s**, play the **2.5 s** gear-tear beat in GDD §2.2, which replaces the previous 2.5 s defeat Timeline. Her furnace core dims. Afterwards she is in her full-coverage plug suit with her signature gear removed (GDD §2.3) and kneels. No gore.
 3. Play `defeat`: **"Fine. Take the scrap. Ask her what she promised us."**
 4. **v0.6.0:** award the following rewards once through the GDD §2.2 gear-tear timeline (0.90 s tear, 1.30 s acquisition), without spawning a second collectable. The previous fallback spawn point was 1.5 m in front of her, clamped inside the arena:
-   - **Sector 2 armor core** → blueprint **Core Plate** (+25 max posture, guard posture cost −25%). Printing cost: **80 scrap**. Label: **"Salvaged from Rhea"**.
+   - **v0.6.1:** refit the defeated girl's gear onto the hero immediately → **acrobatics pack** + Iris **Wheelstep Rhythm**, Rhea **Foundry Piston**, or Noa **Catchline Draw**. No printing cost. Label: **"Salvaged from {girl}"**.
    - **100 scrap**.
 5. **Proposed collection:** auto-collect rewards when the defeat sequence ends, so the player cannot leave without them. Write `claimed_gear` and scrap to run state idempotently.
 6. Open the exit to the post-boss printer and create the post-boss checkpoint. Restore time scale and gameplay camera. Then show the shared operator comm and the chosen girl's foreshadowing message (GDD §6.3). After the printer, the hero takes the downward transfer lift to the **Crown Anchor** at the top of the inverted Crown Spire.
@@ -519,7 +532,7 @@ All clips use the shared adult humanoid rig and one two-fist grip. Author attack
 | Asset | Fields |
 |---|---|
 | `CombatTuning` | Existing parry windows, spam settings, posture fractions, regen delays, deathblow ranges and durations. Read these; do not duplicate them per move |
-| `SectorData` | `archetype = Brawler`, `arenaDiameter = 28`, `healthSegments = 2`, `hpPerSegment = 360`, `posturePerPhase = [120,120]`, `scrap = 100`, `blueprint = CorePlate`, `arenaScene`, `lockOnReleaseDistance = 30`, `deathblowAnchor = boss center`, `hazards = [FD2]` |
+| `SectorData` | `archetype = Brawler`, `arenaDiameter = 28`, `healthSegments = 2`, `hpPerSegment = 360`, `posturePerPhase = [120,120]`, `scrap = 100`, `slotReward = AcrobaticsPack`, plus `GirlData.stolenAbility`, `arenaScene`, `lockOnReleaseDistance = 30`, `deathblowAnchor = boss center`, `hazards = [FD2]` |
 | `BossArchetypeData` | `animatorController`, `moves: BossMoveData[]`, `phases: BossPhaseData[]`, movement speeds, spacing bands, anti-turtle settings, `perfectParryStaggerCount = 3`, `perfectParryStaggerSeconds = 1.5`, `musicBpm = 160`, intro Timelines (first 6 s, retry 3 s)/deathblow (0.90 s)/transition (ends 3 s after non-final deathblow starts)/defeat Timelines |
 | `BossPhaseData` | Phase index, neutral interval frames, selection entries `{move, weight, minRange, maxRange, cooldownSeconds}`, cosmetic intensity, `postureTakenMultiplier` (Phase 1: 1.0; Phase 2: 1.2) |
 | `BossMoveData` | `id`, `animatorState`, `hits: BossHitData[]`, `linkRules`, tracking lock settings |

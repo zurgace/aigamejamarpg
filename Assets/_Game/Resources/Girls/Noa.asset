@@ -22,4 +22,8 @@ MonoBehaviour:
   bossIntro: You picked {chosen}? You didn't even spar with me first!
   phaseChange: Okay, that one stung. Do it again.
   defeat: Ha! Fair win. Weird that {chosen} wasn't even scared, though.
+  gearId: gun_rig
+  gearSocket: SignatureGear
+  gearTearReaction: Hey, that's mine!
+  plugSuitColor: {r: 0.18, g: 0.2, b: 0.24, a: 1}
   overridesGameplayTimings: 0

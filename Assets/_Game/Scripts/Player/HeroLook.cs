@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Game.Player
 {
     /// <summary>
-    /// Placeholder hair and left-arm salvage gauntlet on the greybox capsule.
+    /// Placeholder hair and astral left hand on the greybox capsule.
     /// </summary>
     public class HeroLook : MonoBehaviour
     {
@@ -42,13 +42,28 @@ namespace Game.Player
             Game.Greybox.GreyboxPlay.Tint(hair, HairPalette.Current);
             _hair = hair.GetComponent<Renderer>();
 
-            var gauntlet = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            gauntlet.name = "SalvageGauntlet";
-            gauntlet.transform.SetParent(transform, false);
-            gauntlet.transform.localPosition = new Vector3(-0.42f, 0.05f, 0.12f);
-            gauntlet.transform.localScale = new Vector3(0.16f, 0.28f, 0.22f);
-            Destroy(gauntlet.GetComponent<Collider>());
-            Game.Greybox.GreyboxPlay.Tint(gauntlet, new Color(0.42f, 0.45f, 0.48f));
+            var cuff = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            cuff.name = "AstralCuff";
+            cuff.transform.SetParent(transform, false);
+            cuff.transform.localPosition = new Vector3(-0.38f, 0.08f, 0.02f);
+            cuff.transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            cuff.transform.localScale = new Vector3(0.12f, 0.04f, 0.12f);
+            Destroy(cuff.GetComponent<Collider>());
+            Game.Greybox.GreyboxPlay.Tint(cuff, new Color(0.35f, 0.38f, 0.42f));
+
+            var hand = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            hand.name = "AstralHand";
+            hand.transform.SetParent(transform, false);
+            hand.transform.localPosition = new Vector3(-0.42f, 0.02f, 0.22f);
+            hand.transform.localScale = new Vector3(0.16f, 0.12f, 0.20f);
+            Destroy(hand.GetComponent<Collider>());
+            Game.Greybox.GreyboxPlay.Tint(hand, new Color(0f, 0.941f, 1f, 0.85f));
+            var handRenderer = hand.GetComponent<Renderer>();
+            if (handRenderer != null)
+            {
+                handRenderer.material.EnableKeyword("_EMISSION");
+                handRenderer.material.SetColor("_EmissionColor", new Color(0f, 0.941f, 1f) * 1.6f);
+            }
 
             var palm = new GameObject("LeftPalm");
             palm.transform.SetParent(transform, false);

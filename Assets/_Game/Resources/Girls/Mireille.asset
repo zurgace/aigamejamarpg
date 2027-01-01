@@ -22,4 +22,8 @@ MonoBehaviour:
   bossIntro: For {chosen}, you climb down the whole tower? How devoted.
   phaseChange: Mm. You're better than you look.
   defeat: Run along. She's been counting the minutes.
+  gearId: fencing_bracer
+  gearSocket: SignatureGear
+  gearTearReaction: Careful with that. It cost more than your jacket.
+  plugSuitColor: {r: 0.18, g: 0.2, b: 0.24, a: 1}
   overridesGameplayTimings: 0

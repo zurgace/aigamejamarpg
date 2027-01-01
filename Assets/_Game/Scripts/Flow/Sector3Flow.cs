@@ -4,12 +4,12 @@ using UnityEngine;
 namespace Game.Flow
 {
     /// <summary>
-    /// After the Titan's final deathblow, award scrap and advance to the Cradle Chamber.
+    /// After the Titan shrink, play the gear-tear beat, then advance to the Cradle Chamber.
     /// </summary>
     public class Sector3Flow : MonoBehaviour
     {
         bool _sawBoss;
-        float _advanceLeft = -1f;
+        bool _started;
 
         void Update()
         {
@@ -17,27 +17,29 @@ namespace Game.Flow
             if (run == null || !run.InRun || PauseMenu.IsPaused)
                 return;
 
+            if (run.PendingGearTearSector == "sector3" && !_started)
+            {
+                GearTearSequence.Ensure().RecoverAndAdvance();
+                return;
+            }
+
             var boss = FindAnyObjectByType<ConductorBossController>();
             if (boss != null && boss.IsAlive)
                 _sawBoss = true;
 
-            if (_sawBoss && (boss == null || !boss.IsAlive) && _advanceLeft < 0f)
+            if (_sawBoss && (boss == null || !boss.IsAlive) && !_started)
             {
-                if (run.CreditScrap("sector3_boss", 120))
-                {
-                    var bossNow = FindAnyObjectByType<ConductorBossController>();
-                    Vector3 source = bossNow != null ? bossNow.transform.position : Vector3.zero;
-                    Game.Greybox.ScrapIntake.Play("sector3_boss", 120, Game.Greybox.ScrapIntakeKind.Enemy, source);
-                    Game.Greybox.ScrapIntake.Play("sector3_gear", 1, Game.Greybox.ScrapIntakeKind.BossGear, source);
-                }
-                _advanceLeft = 2.5f;
+                _started = true;
+                var girl = boss != null ? boss.Girl : null;
+                GearTearSequence.Ensure().Begin(
+                    "sector3",
+                    girl != null ? girl.id : "G3",
+                    girl,
+                    boss != null ? boss.transform : null,
+                    120,
+                    "sector3_boss",
+                    GameFlow.FinalScene);
             }
-
-            if (_advanceLeft < 0f)
-                return;
-            _advanceLeft -= Time.unscaledDeltaTime;
-            if (_advanceLeft <= 0f)
-                GameFlow.Load(GameFlow.FinalScene);
         }
     }
 }

@@ -22,4 +22,8 @@ MonoBehaviour:
   bossIntro: {chosen} was never going to leave this tower with you.
   phaseChange: I recalculate. You are harder to predict.
   defeat: She told us exactly when you'd arrive...
+  gearId: astrolabe_disc
+  gearSocket: SignatureGear
+  gearTearReaction: That disc wasn't part of the calculation.
+  plugSuitColor: {r: 0.18, g: 0.2, b: 0.24, a: 1}
   overridesGameplayTimings: 0

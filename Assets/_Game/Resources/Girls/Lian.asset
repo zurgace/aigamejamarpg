@@ -22,4 +22,8 @@ MonoBehaviour:
   bossIntro: You came all this way for {chosen}. Show me your discipline.
   phaseChange: Keep your guard up. I won't ask twice.
   defeat: Go on. But ask her how she knew you'd win.
+  gearId: glaive_guard
+  gearSocket: SignatureGear
+  gearTearReaction: Take the guard. You haven't taken my command.
+  plugSuitColor: {r: 0.18, g: 0.2, b: 0.24, a: 1}
   overridesGameplayTimings: 0

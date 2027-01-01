@@ -28,6 +28,10 @@ namespace Game.Flow
         readonly System.Collections.Generic.HashSet<string> _creditedSlots = new System.Collections.Generic.HashSet<string>();
         readonly System.Collections.Generic.HashSet<string> _clearedSquads = new System.Collections.Generic.HashSet<string>();
         readonly System.Collections.Generic.HashSet<string> _collectedCaches = new System.Collections.Generic.HashSet<string>();
+        readonly System.Collections.Generic.HashSet<string> _gearStripped = new System.Collections.Generic.HashSet<string>();
+        readonly System.Collections.Generic.HashSet<string> _seenGearTear = new System.Collections.Generic.HashSet<string>();
+        readonly System.Collections.Generic.HashSet<string> _claimedGear = new System.Collections.Generic.HashSet<string>();
+        public string PendingGearTearSector { get; private set; }
 
         BossRoster _roster;
 
@@ -101,6 +105,10 @@ namespace Game.Flow
             _creditedSlots.Clear();
             _clearedSquads.Clear();
             _collectedCaches.Clear();
+            _gearStripped.Clear();
+            _seenGearTear.Clear();
+            _claimedGear.Clear();
+            PendingGearTearSector = null;
             _sceneCheckpoints.Clear();
             _sceneCheckpointIds.Clear();
             SetCheckpoint("CP0", GameFlow.Sector1Scene, new Vector3(0f, 0.9f, 2f));
@@ -123,6 +131,10 @@ namespace Game.Flow
             _creditedSlots.Clear();
             _clearedSquads.Clear();
             _collectedCaches.Clear();
+            _gearStripped.Clear();
+            _seenGearTear.Clear();
+            _claimedGear.Clear();
+            PendingGearTearSector = null;
             _sceneCheckpoints.Clear();
             _sceneCheckpointIds.Clear();
             SetCheckpoint("CP0", GameFlow.Sector1Scene, new Vector3(0f, 0.9f, 2f));
@@ -270,6 +282,40 @@ namespace Game.Flow
         }
 
         public bool SquadCleared(string squadId) => _clearedSquads.Contains(squadId);
+
+        public void BeginGearTear(string sectorId)
+        {
+            PendingGearTearSector = sectorId;
+        }
+
+        public void MarkGearStripped(string bossId)
+        {
+            if (!string.IsNullOrEmpty(bossId))
+                _gearStripped.Add(bossId);
+        }
+
+        public bool GearStripped(string bossId) => !string.IsNullOrEmpty(bossId) && _gearStripped.Contains(bossId);
+
+        public void MarkGearTearSeen(string bossId)
+        {
+            if (!string.IsNullOrEmpty(bossId))
+                _seenGearTear.Add(bossId);
+        }
+
+        public bool SeenGearTear(string bossId) => !string.IsNullOrEmpty(bossId) && _seenGearTear.Contains(bossId);
+
+        public void ClaimGear(string gearId)
+        {
+            if (!string.IsNullOrEmpty(gearId))
+                _claimedGear.Add(gearId);
+        }
+
+        public bool GearClaimed(string gearId) => !string.IsNullOrEmpty(gearId) && _claimedGear.Contains(gearId);
+
+        public void ClearPendingGearTear()
+        {
+            PendingGearTearSector = null;
+        }
 
         public string BossNameForSector(string sectorId)
         {

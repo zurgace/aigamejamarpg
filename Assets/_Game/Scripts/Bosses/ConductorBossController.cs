@@ -19,6 +19,7 @@ namespace Game.Bosses
         [SerializeField] Transform player;
 
         public Transform Transform => transform;
+        public GirlData Girl => girl;
         public Transform DeathblowAnchor => _phase > 1 && _core != null ? _core : transform;
         public bool IsAlive => _state != State.Shutdown;
         public bool IsBroken => _state == State.Broken || _state == State.ForcedBroken;

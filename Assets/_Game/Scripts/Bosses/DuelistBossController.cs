@@ -19,6 +19,7 @@ namespace Game.Bosses
         [SerializeField] Renderer bodyRenderer;
 
         public Transform Transform => transform;
+        public GirlData Girl => girl;
         public bool IsAlive => _state != BossState.Shutdown;
         public bool IsBroken => _state == BossState.Broken || _state == BossState.ForcedBroken;
         public bool IsInvulnerable => _state == BossState.PhaseTransition || _state == BossState.Deathblow || _state == BossState.Intro;

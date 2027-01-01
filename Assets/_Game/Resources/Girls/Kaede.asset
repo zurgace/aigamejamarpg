@@ -22,4 +22,8 @@ MonoBehaviour:
   bossIntro: I will stand between you and {chosen}. Please draw.
   phaseChange: A fine blade. Now show me more.
   defeat: She asked us to be gentle with you. I wonder why.
+  gearId: sword_guard
+  gearSocket: SignatureGear
+  gearTearReaction: Keep it. A weapon is only a weapon.
+  plugSuitColor: {r: 0.18, g: 0.2, b: 0.24, a: 1}
   overridesGameplayTimings: 0

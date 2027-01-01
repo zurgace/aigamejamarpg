@@ -39,6 +39,12 @@ namespace Game.Combat
         public static event System.Action<string> OnEnergyRingDeactivated;
         public static event System.Action<string> OnEnergyRingPassBy;
         public static event System.Action<string, int, string> OnScrapIntake;
+        public static event System.Action<string, string> OnBossGearTearStarted;
+        public static event System.Action<string, string> OnBossGearTear;
+        public static event System.Action<string, bool> OnBossStrippedState;
+        public static event System.Action<string, string> OnBossGearAcquired;
+        public static event System.Action<string, bool> OnBossGearTearEnded;
+        public static event System.Action<string, int> OnBossRewardsGranted;
 
         public static int NextAttackId()
         {
@@ -89,5 +95,17 @@ namespace Game.Combat
         public static void RaiseEnergyRingPassBy(string ringId) => OnEnergyRingPassBy?.Invoke(ringId);
         public static void RaiseScrapIntake(string sourceId, int amount, string kind) =>
             OnScrapIntake?.Invoke(sourceId, amount, kind);
+        public static void RaiseBossGearTearStarted(string bossId, string gearId) =>
+            OnBossGearTearStarted?.Invoke(bossId, gearId);
+        public static void RaiseBossGearTear(string bossId, string gearId) =>
+            OnBossGearTear?.Invoke(bossId, gearId);
+        public static void RaiseBossStrippedState(string bossId, bool stripped) =>
+            OnBossStrippedState?.Invoke(bossId, stripped);
+        public static void RaiseBossGearAcquired(string bossId, string gearId) =>
+            OnBossGearAcquired?.Invoke(bossId, gearId);
+        public static void RaiseBossGearTearEnded(string bossId, bool skipped) =>
+            OnBossGearTearEnded?.Invoke(bossId, skipped);
+        public static void RaiseBossRewardsGranted(string bossId, int scrap) =>
+            OnBossRewardsGranted?.Invoke(bossId, scrap);
     }
 }

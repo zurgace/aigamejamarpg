@@ -22,4 +22,8 @@ MonoBehaviour:
   bossIntro: {chosen} sends her love. Just kidding. I do!
   phaseChange: New trick! Watch closely.
   defeat: Okay, okay! {chosen} said you'd be fun.
+  gearId: thruster_fins
+  gearSocket: SignatureGear
+  gearTearReaction: Wow, you really took my thrusters.
+  plugSuitColor: {r: 0.18, g: 0.2, b: 0.24, a: 1}
   overridesGameplayTimings: 0

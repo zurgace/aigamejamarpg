@@ -4,13 +4,13 @@ using UnityEngine;
 namespace Game.Flow
 {
     /// <summary>
-    /// After Lian's final deathblow, advance a started run to the Sector 3 card.
+    /// After Lian's final deathblow, play the gear-tear beat, then advance to Sector 3.
     /// Direct arena opens without a run stay in the fight.
     /// </summary>
     public class Sector1Flow : MonoBehaviour
     {
         bool _sawBoss;
-        float _advanceLeft = -1f;
+        bool _started;
 
         void Update()
         {
@@ -18,28 +18,29 @@ namespace Game.Flow
             if (run == null || !run.InRun || PauseMenu.IsPaused)
                 return;
 
+            if (run.PendingGearTearSector == "sector1" && !_started)
+            {
+                GearTearSequence.Ensure().RecoverAndAdvance();
+                return;
+            }
+
             var boss = FindAnyObjectByType<DuelistBossController>();
             if (boss != null && boss.IsAlive)
                 _sawBoss = true;
 
-            if (_sawBoss && (boss == null || !boss.IsAlive) && _advanceLeft < 0f)
+            if (_sawBoss && (boss == null || !boss.IsAlive) && !_started)
             {
-                run.UnlockSector1Blueprint();
-                if (run.CreditScrap("sector1_boss", 80))
-                {
-                    var bossNow = FindAnyObjectByType<DuelistBossController>();
-                    Vector3 source = bossNow != null ? bossNow.transform.position : Vector3.zero;
-                    Game.Greybox.ScrapIntake.Play("sector1_boss", 80, Game.Greybox.ScrapIntakeKind.Enemy, source);
-                    Game.Greybox.ScrapIntake.Play("sector1_gear", 1, Game.Greybox.ScrapIntakeKind.BossGear, source);
-                }
-                _advanceLeft = 1.5f;
+                _started = true;
+                var girl = boss != null ? boss.Girl : null;
+                GearTearSequence.Ensure().Begin(
+                    "sector1",
+                    girl != null ? girl.id : "G1",
+                    girl,
+                    boss != null ? boss.transform : null,
+                    80,
+                    "sector1_boss",
+                    GameFlow.Sector3Scene);
             }
-
-            if (_advanceLeft < 0f)
-                return;
-            _advanceLeft -= Time.unscaledDeltaTime;
-            if (_advanceLeft <= 0f)
-                GameFlow.Load(GameFlow.Sector3Scene);
         }
     }
 }

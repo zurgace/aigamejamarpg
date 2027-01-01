@@ -22,4 +22,8 @@ MonoBehaviour:
   bossIntro: Built anything for {chosen}? Let's test it.
   phaseChange: Still standing? Good. I hate short fights.
   defeat: Fine. Take the scrap. Ask her what she promised us.
+  gearId: pile_driver_gauntlets
+  gearSocket: SignatureGear
+  gearTearReaction: Hey! Those were finally calibrated!
+  plugSuitColor: {r: 0.18, g: 0.2, b: 0.24, a: 1}
   overridesGameplayTimings: 0

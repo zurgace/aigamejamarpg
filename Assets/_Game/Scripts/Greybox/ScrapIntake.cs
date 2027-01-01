@@ -35,9 +35,7 @@ namespace Game.Greybox
                 bit.transform.position = source + Random.insideUnitSphere * 0.25f;
                 bit.transform.localScale = Vector3.one * 0.12f;
                 Object.Destroy(bit.GetComponent<Collider>());
-                GreyboxPlay.Tint(bit, i % 2 == 0
-                    ? new Color(0.55f, 0.78f, 0.80f)
-                    : new Color(0.62f, 0.64f, 0.66f));
+                GreyboxPlay.Tint(bit, new Color(0f, 0.941f, 1f));
                 var flyer = bit.AddComponent<ScrapBitFlyer>();
                 flyer.Begin(palm, fallback, PullSeconds);
             }
@@ -51,6 +49,7 @@ namespace Game.Greybox
         Vector3 _fallback;
         float _life;
         float _age;
+        LineRenderer _thread;
 
         public void Begin(Transform palm, Vector3 fallback, float seconds)
         {
@@ -58,6 +57,13 @@ namespace Game.Greybox
             _palm = palm;
             _fallback = fallback;
             _life = Mathf.Max(0.05f, seconds);
+            _thread = gameObject.AddComponent<LineRenderer>();
+            _thread.positionCount = 2;
+            _thread.startWidth = 0.025f;
+            _thread.endWidth = 0.01f;
+            _thread.material = new Material(Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Sprites/Default"));
+            _thread.startColor = new Color(0f, 0.941f, 1f, 0.9f);
+            _thread.endColor = new Color(0.75f, 0.95f, 1f, 0.4f);
         }
 
         void Update()
@@ -66,6 +72,11 @@ namespace Game.Greybox
             float u = Mathf.Clamp01(_age / _life);
             Vector3 end = _palm != null ? _palm.position : _fallback;
             transform.position = Vector3.Lerp(_start, end, u * u);
+            if (_thread != null)
+            {
+                _thread.SetPosition(0, end);
+                _thread.SetPosition(1, transform.position);
+            }
             if (u >= 1f)
                 Destroy(gameObject);
         }

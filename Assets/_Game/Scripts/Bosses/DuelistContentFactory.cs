@@ -21,6 +21,7 @@ namespace Game.Bosses
             sector.posturePerPhase = new[] { 100f, 100f };
             sector.scrap = 80;
             sector.blueprint = "TwinThrusters";
+            sector.lockOnReleaseDistance = 25f;
             return sector;
         }
 

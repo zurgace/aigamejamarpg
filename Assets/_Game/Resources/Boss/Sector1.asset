@@ -21,3 +21,4 @@ MonoBehaviour:
   - 100
   scrap: 80
   blueprint: TwinThrusters
+  lockOnReleaseDistance: 25

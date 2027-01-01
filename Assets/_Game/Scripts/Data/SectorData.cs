@@ -12,5 +12,6 @@ namespace Game.Data
         public float[] posturePerPhase = { 100f, 100f };
         public int scrap = 80;
         public string blueprint = "TwinThrusters";
+        public float lockOnReleaseDistance = 25f;
     }
 }

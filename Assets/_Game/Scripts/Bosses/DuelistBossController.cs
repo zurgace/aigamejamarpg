@@ -28,7 +28,7 @@ namespace Game.Bosses
         public bool CanReceiveDeathblow => IsBroken && IsAlive;
         public bool ForcedBreak => _state == BossState.ForcedBroken;
         public TelegraphKind CurrentTelegraph { get; private set; }
-        public float LockOnReleaseDistance = 25f;
+        public float LockOnReleaseDistance => sector != null ? sector.lockOnReleaseDistance : 25f;
         int _attackId;
         public string CurrentHitId => _move != null && _hitIndex >= 0 && _move.hits != null && _hitIndex < _move.hits.Length
             ? _move.hits[_hitIndex].id

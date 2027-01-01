@@ -145,6 +145,13 @@ namespace Game.Flow
                 CombatEvents.RaiseAbilityAcquired(signature, girlId, 1);
                 run.GrantSignature(signature);
             }
+            if (_sectorId == "sector3")
+            {
+                string girlId = _girl != null ? _girl.id : _bossId;
+                string signature = girlId == "G7" ? "FieldPrism" : "PocketAstrolabe";
+                CombatEvents.RaiseAbilityAcquired(signature, girlId, 3);
+                run.GrantSignature(signature);
+            }
             if (run.CreditScrap(_scrapSlot, _scrap) && playIntake)
             {
                 Vector3 source = _boss != null ? _boss.position : Vector3.zero;

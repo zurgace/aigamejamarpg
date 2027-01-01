@@ -487,6 +487,16 @@ namespace Game.Player
                 TryStartFoundryPiston();
                 return;
             }
+            if (run != null && run.SignatureAbility == "PocketAstrolabe")
+            {
+                TryStartPocketAstrolabe();
+                return;
+            }
+            if (run != null && run.SignatureAbility == "FieldPrism")
+            {
+                TryStartFieldPrism();
+                return;
+            }
             TryStartQuickDraw();
         }
 
@@ -518,6 +528,78 @@ namespace Game.Player
             else if (_pistonPhase == 2 && _pistonTimer >= 0.35f)
             {
                 _pistonPhase = 0;
+            }
+        }
+
+        void TryStartPocketAstrolabe()
+        {
+            if (_quickDrawBuffer <= 0f || _pistonCooldown > 0f || _phase != AttackPhase.Idle)
+                return;
+            _quickDrawBuffer = 0f;
+            _pistonCooldown = 7f;
+            LastCombatEvent = "Pocket Astrolabe";
+            Vector3 origin = transform.position + Vector3.up * 1.1f;
+            var hits = Physics.SphereCastAll(origin, 0.45f, transform.forward, 12f, hitMask, QueryTriggerInteraction.Ignore);
+            int struck = 0;
+            foreach (var hit in hits)
+            {
+                if (hit.transform == transform || hit.transform.IsChildOf(transform))
+                    continue;
+                var target = hit.collider.GetComponentInParent<ICombatTarget>();
+                if (target == null || !target.IsAlive)
+                    continue;
+                target.ReceiveAttack(new AttackInfo
+                {
+                    Attacker = gameObject,
+                    Damage = 26f,
+                    PostureDamage = 24f,
+                    Telegraph = TelegraphKind.None,
+                    HitPoint = hit.point,
+                    HitDirection = transform.forward,
+                    AttackId = CombatEvents.NextAttackId()
+                });
+                struck++;
+                if (struck >= 3)
+                    break;
+            }
+        }
+
+        void TryStartFieldPrism()
+        {
+            if (_quickDrawBuffer <= 0f || _pistonCooldown > 0f || _phase != AttackPhase.Idle)
+                return;
+            _quickDrawBuffer = 0f;
+            _pistonCooldown = 10f;
+            LastCombatEvent = "Field Prism";
+            ICombatTarget nearest = null;
+            float best = 10f;
+            var targets = CombatRegistry.DeathblowTargets;
+            for (int i = 0; i < targets.Count; i++)
+            {
+                var target = targets[i] as ICombatTarget;
+                if (target == null || !target.IsAlive || target.Transform == null)
+                    continue;
+                float dist = Vector3.Distance(transform.position, target.Transform.position);
+                if (dist < best)
+                {
+                    best = dist;
+                    nearest = target;
+                }
+            }
+            if (nearest == null)
+                return;
+            for (int shot = 0; shot < 6; shot++)
+            {
+                nearest.ReceiveAttack(new AttackInfo
+                {
+                    Attacker = gameObject,
+                    Damage = 4f,
+                    PostureDamage = 3f,
+                    Telegraph = TelegraphKind.None,
+                    HitPoint = nearest.Transform.position,
+                    HitDirection = (nearest.Transform.position - transform.position).normalized,
+                    AttackId = CombatEvents.NextAttackId()
+                });
             }
         }
 

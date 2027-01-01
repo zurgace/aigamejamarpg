@@ -275,3 +275,19 @@ These tools were used on the repository. Add a dated row whenever one of them ne
 | Claude Code | Repository work. The hero animation mock-up records Claude Opus 5.6 running as a Cursor cloud agent. | 2027-01-01 | Anthropic output ownership is recorded in the animation mock-up section. Which Anthropic agreement applied is needs check. |
 
 Add a dated row for each later use of Grok Build, Cursor, Claude Code, or any other coding or writing agent.
+
+## Added 2027-01-01: Sector 1 and Duelist music direction
+- Grok Bot (AI), version not shown: wrote `docs/audio/sector1-duelist-music-direction.md` on Jan 1, 2027 (ET). Planning document only; no music generated and no licensed assets used. Suno prompts in it are drafts.
+
+## Added 2027-01-01: combat, traversal, pickup and UI placeholder SFX set 2
+
+27 original procedural sounds in audio/sfx/2027-01-01-set2/. No third-party samples or recordings were used. No real or synthesized voices were used.
+
+| Tool | Version / model | What it produced | Date | License / terms link |
+| --- | --- | --- | --- | --- |
+| Grok Bot (AI) | Not shown | make_sfx_2027-01-01_set2.py, 27 placeholder SFX and README.md in audio/sfx/2027-01-01-set2/ | 2027-01-01 (ET) | [Verify official terms before submission](https://x.ai/legal/terms-of-service) |
+| Python | 3.13.5 | Ran synthesis and verification scripts | 2027-01-01 (ET) | [PSF License](https://docs.python.org/3/license.html) |
+| NumPy | 2.6.0 | Procedural synthesis | 2027-01-01 (ET) | [BSD-3-Clause](https://numpy.org/doc/stable/license.html) |
+| SciPy | 1.18.1 | Filtering, synthesis and verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
+| python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit mono WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
+| FFmpeg / ffprobe | 7.1.6 | Verified file formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |

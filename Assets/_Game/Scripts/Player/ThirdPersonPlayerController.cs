@@ -23,6 +23,7 @@ namespace Game.Player
 
         public event System.Action WallRunStarted;
         public event System.Action WallRunEnded;
+        public static event System.Action Respawned;
 
         CharacterController _controller;
         GameInputReader _input;
@@ -398,11 +399,13 @@ namespace Game.Player
             }
 
             MoveToCheckpoint();
+            Respawned?.Invoke();
         }
 
         void RetryAfterDeath()
         {
             MoveToCheckpoint();
+            Respawned?.Invoke();
             _vitals?.ResetVitals();
             _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Respawn, true);
 

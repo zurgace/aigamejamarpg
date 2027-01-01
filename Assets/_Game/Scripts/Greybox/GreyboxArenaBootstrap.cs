@@ -24,6 +24,7 @@ namespace Game.Greybox
         void Awake()
         {
             Game.Combat.CombatClock.Ensure();
+            Game.Audio.PrototypeAudio.Ensure();
             EnsureTuning();
             EnsureLighting();
             EnsureArenaGeometry();

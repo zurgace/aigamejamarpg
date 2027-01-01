@@ -17,6 +17,7 @@ namespace Game.Player
         public bool DeathblowPromptVisible { get; private set; }
         public IDeathblowTarget CurrentDeathblowTarget { get; private set; }
         public string LastCombatEvent { get; private set; } = "";
+        public static event System.Action<IDeathblowTarget> DeathblowStarted;
 
         enum AttackPhase { Idle, Startup, Active, Recovery }
 
@@ -415,6 +416,7 @@ namespace Game.Player
             _deathblowTimer = 0f;
             _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Deathblow, true);
             CurrentDeathblowTarget?.BeginDeathblowLock(gameObject);
+            DeathblowStarted?.Invoke(CurrentDeathblowTarget);
             LastCombatEvent = "Deathblow";
 
             _deathblowApproachFrom = transform.position;

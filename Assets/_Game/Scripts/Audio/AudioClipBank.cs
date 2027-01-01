@@ -1,0 +1,24 @@
+using UnityEngine;
+
+namespace Game.Audio
+{
+    /// <summary>
+    /// Clip references for the prototype hooks. The WAV files stay in Assets/_Game/Audio.
+    /// </summary>
+    [CreateAssetMenu(menuName = "Game/Audio Clip Bank", fileName = "AudioClipBank")]
+    public class AudioClipBank : ScriptableObject
+    {
+        public AudioClip[] normalParry;
+        public AudioClip[] perfectParry;
+        public AudioClip[] guardBlock;
+        public AudioClip[] playerDamage;
+        public AudioClip deathblowStandard;
+        public AudioClip deathblowFinal;
+        public AudioClip phaseTransitionStinger;
+        public AudioClip[] telegraphWhite;
+        public AudioClip telegraphWhiteLong;
+        public AudioClip[] telegraphRed;
+        public AudioClip respawn;
+        public AudioClip checkpoint;
+    }
+}

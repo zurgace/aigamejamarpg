@@ -29,6 +29,7 @@ namespace Game.Greybox
         {
             // New order: arrival, hallway A, rest, hallway B, jump quest, printer.
             Deck("Arrival", 0f, 16f, 12f, 0f);
+            StructureKit.Place("Assets/_Game/Environment/Sector1/Skybridge/Meshes/s1_arrival_deck_12x12.fbx", new Vector3(0f, 0f, 6f));
             Ramp("ToCity", 16f, 28f, 12f, 0f, -10f);
             Deck("C1", 28f, 74f, 24f, -10f);
             Deck("S1", 74f, 92f, 18f, -10f);
@@ -57,7 +58,15 @@ namespace Game.Greybox
             Pad("S3_Pad_R", 6f, 236f, -9f, 4f, 4f);
             Ramp("D1", 240f, 252f, 8f, -10f, -24f);
             Deck("DropDeck", 252f, 258f, 8f, -24f);
-            Ramp("LiftToQuest", 248f, 284f, 8f, -24f, 0f);
+            var lift = StructureKit.Place("Assets/_Game/Environment/Sector1/Skybridge/Meshes/s1_tunnel_lift_24m.fbx", new Vector3(0f, -24f, 258f));
+            var liftMover = lift.AddComponent<MovingDeck>();
+            liftMover.axis = Vector3.up;
+            liftMover.shuttle = true;
+            liftMover.amplitude = 12f;
+            liftMover.hold = 2f;
+            liftMover.travel = 4f;
+            liftMover.period = (liftMover.hold + liftMover.travel) * 2f;
+            Deck("QuestArrival", 278f, 284f, 8f, 0f);
 
             const float q = 284f;
             Deck("A1", q + 0f, q + 48f, 12f, 0f);
@@ -65,13 +74,17 @@ namespace Game.Greybox
             Deck("A3", q + 72f, q + 88f, 8f, 0f);
             Moving("FB1", 0f, q + 96f, 8f, 8f, 0f, Vector3.right, 4f, 6f, 0f, false, 1.5f, 1.5f);
             Deck("M1", q + 108f, q + 120f, 12f, -2f);
+            StructureKit.Place("Assets/_Game/Environment/Sector1/Skybridge/Meshes/s1_landing_deck_stamina_6x8.fbx", new Vector3(0f, -2f, q + 114f));
             Moving("FB2", 0f, q + 132f, 8f, 8f, -2f, Vector3.forward, 2f, 7f, 0f, true, 1.5f, 2f);
             Deck("M2", q + 148f, q + 162f, 8f, -2f);
             Moving("FB3", 0f, q + 170f, 8f, 8f, -4f, Vector3.forward, 4f, 8f, 2f, true, 1.75f, 2.25f);
             Deck("M3", q + 186f, q + 196f, 8f, -4f);
-            Deck("MVP_G09", q + 200f, q + 204f, 6f, -4f);
-            Deck("MVP_G10", q + 222f, q + 226f, 6f, -4f);
-            Deck("MVP_G11", q + 244f, q + 248f, 6f, -4f);
+            StructureKit.Place("Assets/_Game/Environment/Sector1/Skybridge/Meshes/s1_stepping_pad_4x4.fbx", new Vector3(0f, -4f, q + 202f));
+            StructureKit.Place("Assets/_Game/Environment/Sector1/Skybridge/Meshes/s1_stepping_pad_4x4.fbx", new Vector3(0f, -4f, q + 224f));
+            StructureKit.Place("Assets/_Game/Environment/Sector1/Skybridge/Meshes/s1_stepping_pad_4x4.fbx", new Vector3(0f, -4f, q + 246f));
+            LandingPad.Place("S1_Land_G09", new Vector3(0f, -3f, q + 202f), new Vector3(4f, 3f, 4f));
+            LandingPad.Place("S1_Land_G10", new Vector3(0f, -3f, q + 224f), new Vector3(4f, 3f, 4f));
+            LandingPad.Place("S1_Land_G11", new Vector3(0f, -3f, q + 246f), new Vector3(4f, 3f, 4f));
             Wall("Wall_G09", 4.25f, q + 194f, q + 210f, -4f, false);
             Wall("Wall_G10", -4.25f, q + 216f, q + 232f, -4f, false);
             Wall("Wall_G11", 4.25f, q + 238f, q + 254f, -4f, false);

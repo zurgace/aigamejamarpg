@@ -186,6 +186,7 @@ namespace Game.Greybox
         void BuildJumpQuest()
         {
             JumpQuestStart.Place("S2-JQ", new Vector3(0f, 1f, 96f), true);
+            StructureKit.Place("Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_trial_pylon_2x4.fbx", new Vector3(0f, 0f, 96f));
             var shard = GreyboxPlay.Box("S2_GearShard", new Vector3(0f, 1f, 96f), Vector3.one, new Color(0.95f, 0.79f, 0.30f));
             shard.GetComponent<Collider>().isTrigger = true;
             shard.AddComponent<GearShardPickup>();
@@ -194,12 +195,13 @@ namespace Game.Greybox
             RequiredTraversal.Place("S2_Required_G1", new Vector3(0f, 1f, 120f), new Vector3(6f, 4f, 12f), "double_jump");
             LandingPad.Place("S2_Land_G1", new Vector3(0f, 1f, 130f), new Vector3(6f, 3f, 6f));
             GreyboxPlay.Box("S2_W1_Deck", new Vector3(0f, -0.25f, 140f), new Vector3(6f, 0.5f, 8f), new Color(0.4f, 0.42f, 0.46f));
-            var w1 = GreyboxPlay.Box("S2_W1_Wall", new Vector3(3.2f, 3f, 150f), new Vector3(0.5f, 6f, 16f), new Color(0.13f, 0.78f, 0.85f));
+            var w1 = StructureKit.Place("Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_w1_wall_14x10.fbx", new Vector3(-3.6f, 0f, 153f));
+            w1.name = "S2_W1_Wall";
             w1.layer = 8;
             w1.tag = "WallRunnable";
-            RequiredTraversal.Place("S2_Required_W1", new Vector3(0f, 1f, 150f), new Vector3(8f, 4f, 16f), "wall_run");
-            LandingPad.Place("S2_Land_W1", new Vector3(0f, 1f, 162f), new Vector3(6f, 3f, 6f));
-            GreyboxPlay.Box("S2_W1_Land", new Vector3(0f, -0.25f, 162f), new Vector3(6f, 0.5f, 6f), new Color(0.4f, 0.42f, 0.46f));
+            RequiredTraversal.Place("S2_Required_W1", new Vector3(0f, 1f, 153f), new Vector3(8f, 4f, 18f), "wall_run");
+            LandingPad.Place("S2_Land_W1", new Vector3(0f, 1f, 166f), new Vector3(6f, 3f, 8f));
+            StructureKit.Place("Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_w1_landing_deck_6x8.fbx", new Vector3(0f, 0f, 166f));
             var w2a = GreyboxPlay.Box("S2_W2_WallA", new Vector3(-3.2f, 3f, 174f), new Vector3(0.5f, 6f, 10f), new Color(0.13f, 0.78f, 0.85f));
             w2a.layer = 8;
             w2a.tag = "WallRunnable";
@@ -209,6 +211,7 @@ namespace Game.Greybox
             RequiredTraversal.Place("S2_Required_W2", new Vector3(0f, 1f, 178f), new Vector3(8f, 4f, 18f), "wall_jump");
             GreyboxPlay.Box("S2_W2_Land", new Vector3(0f, -0.25f, 194f), new Vector3(6f, 0.5f, 8f), new Color(0.4f, 0.42f, 0.46f));
             LandingPad.Place("S2_Land_W2", new Vector3(0f, 1f, 194f), new Vector3(6f, 3f, 6f));
+            StructureKit.Place("Assets/_Game/Environment/Sector2/Foundry/Meshes/s2_trial_exit_gate_6x6.fbx", new Vector3(0f, 0f, 200f));
             var gate = new GameObject("S2_TrialExit");
             gate.transform.position = new Vector3(0f, 1f, 200f);
             var box = gate.AddComponent<BoxCollider>();

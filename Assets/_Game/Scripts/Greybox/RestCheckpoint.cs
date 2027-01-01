@@ -20,15 +20,18 @@ namespace Game.Greybox
 
         public static RestCheckpoint Create(string restId, string checkpointId, Vector3 center, string sceneName)
         {
-            var room = GreyboxPlay.Box(restId + "_Room", center + Vector3.up * 2f, new Vector3(12f, 4f, 12f), new Color(0.42f, 0.40f, 0.48f));
-            var renderer = room.GetComponent<Renderer>();
-            if (renderer != null)
-                renderer.enabled = false;
-            var roomCollider = room.GetComponent<Collider>();
-            if (roomCollider != null)
-                roomCollider.isTrigger = true;
+            var root = new GameObject(restId + "_RestCheckpoint");
+            root.transform.position = center;
+            StructureKit.Place("Assets/_Game/Environment/Shared/RestCheckpoint/Meshes/shared_rest_room_12x12.fbx", center);
+            var room = new GameObject(restId + "_Room");
+            room.transform.position = center + Vector3.up * 2f;
+            var roomCollider = room.AddComponent<BoxCollider>();
+            roomCollider.isTrigger = true;
+            roomCollider.size = new Vector3(8f, 4f, 8f);
 
-            var pad = GreyboxPlay.Box(restId + "_Pad", center + Vector3.up * 0.05f, new Vector3(2.4f, 0.1f, 2.4f), new Color(0.557f, 0.357f, 0.847f));
+            var pad = StructureKit.Place("Assets/_Game/Environment/Shared/RestCheckpoint/Meshes/shared_rest_pad_2x2.fbx", center + new Vector3(0f, 0f, 0.5f));
+            pad.name = restId + "_Pad";
+            StructureKit.Place("Assets/_Game/Environment/Shared/RestCheckpoint/Meshes/shared_rest_baselink_console_2x2.fbx", center + new Vector3(2.6f, 0f, 2.2f), -25f);
             var rest = pad.AddComponent<RestCheckpoint>();
             rest.restId = restId;
             rest.checkpointId = checkpointId;

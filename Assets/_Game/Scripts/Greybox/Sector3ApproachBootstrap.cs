@@ -287,20 +287,25 @@ namespace Game.Greybox
         {
             GreyboxPlay.Box("S3_HallLink", new Vector3(20f, -0.25f, 0f), new Vector3(40f, 0.5f, 6f), new Color(0.35f, 0.38f, 0.42f));
             GreyboxPlay.Box("S3_HallA", new Vector3(40f, -0.25f, 40f), new Vector3(18f, 0.5f, 80f), new Color(0.35f, 0.38f, 0.42f));
+            StructureKit.Place("Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_hall_widen_4to18.fbx", new Vector3(40f, 0f, 8f));
+            StructureKit.Place("Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_hall_turn90_6x6.fbx", new Vector3(40f, 0f, 80f), 90f);
             GreyboxPlay.Box("S3_RestDeck", new Vector3(40f, -0.25f, 85f), new Vector3(18f, 0.5f, 10f), new Color(0.35f, 0.38f, 0.42f));
             RestCheckpoint.Create("s3_rest", "S3-RC", new Vector3(40f, 0f, 86f), GameFlow.Sector3Scene);
+            StructureKit.Place("Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_hall_turn90_6x6.fbx", new Vector3(40f, 0f, 90f), -90f);
             GreyboxPlay.Box("S3_HallB", new Vector3(40f, -0.25f, 135f), new Vector3(20f, 0.5f, 90f), new Color(0.35f, 0.38f, 0.42f));
             Vector3 hallEnd = new Vector3(40f, 0f, 180f);
             Vector3 spiral = At(0f);
             Vector3 delta = spiral - hallEnd;
             var link = GreyboxPlay.Box("S3_HallToSpiral", (hallEnd + spiral) * 0.5f + Vector3.down * 0.25f, new Vector3(8f, 0.5f, delta.magnitude), new Color(0.35f, 0.38f, 0.42f));
             link.transform.rotation = Quaternion.LookRotation(delta.normalized, Vector3.up);
+            StructureKit.Place("Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_jq_entry_arch_6x6.fbx", hallEnd);
             JumpQuestStart.Place("S3-JQ", hallEnd + Vector3.up, false);
             JumpQuestExit.Place("S3-JQ-Exit", At(294f) + Vector3.up);
             Checkpoint("S3-RC", new Vector3(40f, 0.9f, 86f), new Vector3(40f, 1f, 86f));
             Checkpoint("S3-JQ", hallEnd + Vector3.up * 0.9f, hallEnd + Vector3.up);
             RequiredTraversal.Place("S3_Required_Dive", spiral + Vector3.up, new Vector3(6f, 4f, 6f), "cliff_dive");
             LandingPad.Place("S3_Land_C1", At(94f) + Vector3.up, new Vector3(6f, 3f, 6f));
+            StructureKit.Place("Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_landing_deck_stamina_6x8.fbx", At(94f));
         }
 
         void Barricades(Vector3 centre, float heading, float width)

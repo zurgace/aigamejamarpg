@@ -827,3 +827,92 @@ Five original procedural stereo ambience loops in audio/ambience/2027-01-01/: sk
 | SciPy | 1.18.1 | Filtering and verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
 | python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit stereo WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
 | FFmpeg / ffprobe | 7.1.6 | Measured loudness and true peak; verified formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |
+
+# AI_LOG — Key locations and cover study (2027-01-01)
+
+Owner: Jam World & Level Artist. Date: 2027-01-01 (America/Detroit).
+
+The Sector 1 checkpoint alcove pick (02) was held back pending a redo for the greybox boss gate. It is not in `concept-art/world/2027-01-01/key-locations/`.
+
+## Tool
+- Cloud image generation (GenerateImage), run from the box. Nothing was run on Peter's PCs.
+- The tool does not report its model name, seed, steps, CFG or sampler, so none are logged.
+- Output sizes: 16:9 = 1280×720, 4:3 = 1152×864, 3:4 = 864×1152, all JPEG.
+- Style references:
+  - `concept-art/placeholders/2027-01-01/picks/hero_pick_seed1102.png` (style on all calls; the hero's likeness on the cover calls)
+  - `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png` (style)
+- Extra references:
+  - `concept-art/world/2027-01-01/05_printer_hub.jpg` (printer gantry design, for both printer images)
+  - `concept-art/world/2027-01-01/sector1-skybridge/boss_gate_sector1.jpg` (alcove position, for the alcove)
+  - `concept-art/world/2027-01-01/01_establishing_wide.jpg` (Sector 1 skyline, for the covers)
+
+## Sources
+- docs/GDD.md and docs/overview.md on claude-mode, re-read on 2027-01-01. Both are unchanged since 69f3b9c (GDD v0.3); claude-mode HEAD was d3c9d2b at the check.
+- docs/qa/itch-submission-checklist.md: the cover image is 630 × 500, the title must stay readable as a small thumbnail, and the cover must have no QR codes, URLs, download links or playtest requests. docs/qa/jam-compliance-checklist.md repeats the no-QR/URL rule.
+
+## Shared style suffix (environment images)
+"Stylized 3D anime game environment concept art, matching the rendering style of the reference character sheets: clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, flat colours, simple clean low-poly-friendly shapes, no painterly texture. Use the references for art style only. Absolutely no characters, no people, no human figures, no silhouettes of people, no statues, no portraits of people. Readable silhouettes, baked-lighting friendly. No text, no letters, no logos, no user interface."
+
+## Generated images
+
+| Raw file | Aspect | Pick | Status |
+|---|---|---|---|
+| key-locations/raw/hub_s3_a.jpg | 16:9 | — | REJECTED: the room stayed white and steel like 05, with almost no midnight blue, so it did not read as Sector 3 |
+| key-locations/raw/hub_s3_b.jpg | 16:9 | `concept-art/world/2027-01-01/key-locations/01_printer_hub_sector3.jpg` | kept (reroll) |
+| key-locations/raw/alcove_a.jpg | 16:9 | key-locations/02_printer_checkpoint_alcove_sector1.jpg | held back pending a redo for the greybox boss gate |
+| key-locations/raw/heptarch_arena_a.jpg | 16:9 | `concept-art/world/2027-01-01/key-locations/03_heptarch_engine_arena_cradle_chamber.jpg` | kept |
+| key-locations/raw/kidnap_lounge_a.jpg | 16:9 | `concept-art/world/2027-01-01/key-locations/04_kidnapping_pairing_lounge.jpg` | kept |
+| cover-study/raw/cover_wide_a.jpg | 16:9 | `concept-art/world/2027-01-01/cover-study/comp_A_wide_16x9.jpg` | kept |
+| cover-study/raw/cover_capsule_a.jpg | 4:3 | `concept-art/world/2027-01-01/cover-study/comp_B_capsule_4x3.jpg` | kept |
+| cover-study/raw/cover_vertical_a.jpg | 3:4 | `concept-art/world/2027-01-01/cover-study/comp_C_vertical_3x4.jpg` | kept |
+
+## Prompts
+
+### hub_s3_a (rejected)
+Interior of the 3D-printer upgrade hub as it appears in Sector 3, the Crown Spire, at the top of a shattered future-tech megastructure. The printer is the same design as in the printer hub reference: a tall rectangular gantry frame of four posts and a top crossbeam, with a mechanical print head hanging from the crossbeam, over a round raised printing platform that glows cyan from its centre. The room is built of white and brushed stainless steel panels with midnight-blue inlay panels, black hexagonal heat-tile bands and ornate gold filigree. White rectangular power cabinets and gold-trimmed gear racks line the walls. A glowing cyan route line on the floor leads from the printer to an arched exit. Tall arched windows show a deep twilight sky with stars, a broken orbital ring and a sea of clouds far below, and pale gold-white light from the Titan Core spills in. Elegant, calm safe-haven mood, clean and bright. + style suffix
+
+### hub_s3_b (kept)
+Interior of the 3D-printer upgrade hub as it appears in Sector 3, the Crown Spire, at the top of a shattered future-tech megastructure. The printer is the same design as in the printer hub reference: a tall rectangular gantry frame of four posts and a top crossbeam, with a mechanical print head hanging from the crossbeam, over a round raised printing platform that glows cyan from its centre. Keep the same room layout as the printer hub reference, but change the materials to the Crown Spire palette: the walls are mostly deep midnight-blue panels framed by white and brushed stainless steel ribs, with gold filigree trim and narrow black hexagonal heat-tile bands. The floor is midnight blue and white plating. White rectangular power cabinets with midnight-blue doors and gold trim, and gold-trimmed gear racks, line the walls. A glowing cyan route line on the floor leads from the printer to a tall pointed arched exit. Tall pointed arch windows show a deep twilight sky with stars, a broken orbital ring and a sea of clouds far below. Pale gold-white light from the Titan Core spills in. Elegant, calm safe-haven mood. + style suffix
+
+### alcove_a
+Close view of the small 3D-printer checkpoint alcove beside the Sector 1 boss gate of a shattered future-tech megastructure, matching the small cyan-glowing alcove at the left base of the boss gate in the boss gate reference. A compact recessed alcove set into the stainless steel wall beside the monumental gate pylon, its interior glowing soft cyan like a safe checkpoint. Inside the alcove stands a small, compact version of the same printer: [same gantry sentence as above] The alcove frame is brushed stainless steel with matte black hexagonal heat-tile panels and gold filigree seams. A glowing cyan floor line leads into the alcove. To the right, part of the huge boss gate with its glowing crimson-red energy seal is visible. Rust-red dusty sky above. The alcove reads clearly as a small safe rest point before the boss. + style suffix
+
+### heptarch_arena_a
+The final boss arena of a shattered future-tech megastructure: the Cradle Chamber at the very bottom, deep underground. A vast, wide, open circular combat floor of dark steel plating with subtle concentric inlay rings, completely empty, with no machine and no boss in it. Around the edge, a ring of tall alcoves and pillars, and four evenly spaced raised operator marker plinths at the arena rim, each with a dim holographic projector pad, left empty. At the far back, a huge closed cradle-like structure, a tall pod-shaped frame of curved steel ribs and gold filigree, sealed and dark, hinting that something is held inside. The walls are grimy industrial plating mixed with stainless steel, black hexagonal heat-tile panels and gold filigree, with faint cyan conduits. The floor is flat, open and evenly lit, with large clear areas where floor telegraphs would read easily. Dim, heavy, ominous lighting with a cold cyan and deep red undertone. Wide shot from a slightly raised camera, showing the whole floor. + style suffix
+
+### kidnap_lounge_a
+The Pairing Lounge at the very top of a shattered future-tech megastructure, the place where the opening kidnapping happens, shown as an empty environment just after the abduction. An elegant circular lounge of white and brushed stainless steel with ornate gold filigree and black hexagonal panels. In the centre, a circular display platform with eight tall portrait frames arranged in a ring; the frames are blank, dark and empty, with no images. One frame's spot on the platform is marked by a fading warm glow, and the floor around it is disturbed. On one wall, a katana rack with an empty slot, and a katana lying on the floor beneath it. A capture-drone docking ring hangs open from the ceiling above the centre. Tall panoramic windows show the rust-red sky and the shattered megastructure dropping away far below. The mood shifts from warm and romantic to cold and threatening: soft warm light fading, cold cyan and crimson shadows creeping in. Wide cinematic shot, empty room. + style suffix
+
+### Cover suffix
+"Stylized 3D anime key art, matching the rendering style of the hero reference: clean thin dark outlines, crisp two-tone cel shading, flat colours. Only the hero appears; no other people, no real people. No text, no letters, no title, no logos, no user interface, no QR codes, no links."
+Hero sentence: "The hero is the same character as in the hero reference sheet: an adult man with short dark hair, a serious expression, dark charcoal and black tactical armour with small orange accents, and a katana carried on his back."
+Skyline sentence: "Background: the Sector 1 Skybridge skyline of a shattered future-tech megastructure, a vast rust-red dusty sky, a tall launch tower with two long horizontal mechanical catcher arms, floating broken building fragments, and glowing cyan traversal lanes running along skybridges between the fragments."
+
+### cover_wide_a (16:9)
+Cover composition study, wide. [hero sentence] He stands in the right third of the frame, seen from a slightly low angle, three-quarter view, katana drawn and held low at his side, looking toward the viewer. [skyline sentence] The left half of the image is open rust-red sky and distant skyline, kept calm and uncluttered as empty space for a title to be added later. Strong readable silhouette, dramatic rim light. + cover suffix
+
+### cover_vertical_a (3:4)
+Cover composition study, vertical portrait format. [hero sentence] He stands in the lower half of the frame, centred, seen from a slightly low angle, katana drawn and resting on his shoulder, looking toward the viewer. [skyline sentence] The top third of the image is open rust-red sky, kept calm and uncluttered as empty space for a title to be added later. Strong readable silhouette, dramatic rim light. + cover suffix
+
+### cover_capsule_a (4:3)
+Cover composition study for a landscape capsule. [hero sentence] He is shown from the waist up on the right side of the frame, katana drawn and raised, looking toward the viewer, large and bold so he reads clearly as a small thumbnail. [skyline sentence] The left side is open rust-red sky, kept calm and uncluttered as empty space for a title to be added later. Bold simple shapes, strong silhouette, high contrast. + cover suffix
+
+## Script-made images (Python/Pillow, no AI)
+- cover-study/make_cover_crops.py produced:
+  - `concept-art/world/2027-01-01/cover-study/cover_A_wide_630x500.png`: 16:9 wide cropped to 630×500 (source box x 353–1260, y 0–720), weighted to the right to keep the hero.
+  - `concept-art/world/2027-01-01/cover-study/cover_B_capsule_630x500.png`: 4:3 capsule cropped to 630×500 (source box x 31–1120, y 0–864).
+  - `concept-art/world/2027-01-01/cover-study/cover_C_vertical_on_630x500.png`: the 3:4 vertical scaled to 375×500 and centred on a 630×500 canvas. The sides are filled with a sky gradient sampled from the empty sky at the top of the vertical image, and the edges are feathered over 24 px. A first version extended the edge columns and left horizontal streaks, so it was replaced.
+  - `concept-art/world/2027-01-01/cover-study/guide_A_wide_crop_box.png`, `concept-art/world/2027-01-01/cover-study/guide_B_capsule_crop_box.png`: cyan crop boxes drawn on the raws.
+  - `concept-art/world/2027-01-01/cover-study/guide_A_wide_title_area.png`, `concept-art/world/2027-01-01/cover-study/guide_B_capsule_title_area.png`, `concept-art/world/2027-01-01/cover-study/guide_C_vertical_title_area.png`: a yellow title-area box and a thin cyan 5% safe margin drawn on each 630×500 crop.
+  - `concept-art/world/2027-01-01/cover-study/cover_thumbnail_check.png`: the three crops at full size, 50% and 25%.
+- `concept-art/world/2027-01-01/contact_sheet_key-locations_cover.png` and make_contact_key_cover.py: labelled contact sheet of the key locations, two references and the three 630×500 crops.
+- No title text was added to any cover.
+
+## GDD basis and filled gaps
+- Printer: GDD §10.1 puts printers at the home base after the intro and at a checkpoint before each boss gate (and after each boss). overview.md beat 4 reaches "the printer checkpoint before the boss gate". The Sector 3 hub reuses the 05 gantry and layout in Crown Spire materials (midnight blue, white, gold; Astra's palette and the Sector 3 set). The alcove matches the small cyan alcove at the left base of the Sector 1 boss gate image, with a compact version of the same gantry. The GDD does not describe the printer's look, so the design comes from 05.
+- Heptarch Engine: GDD §8.4 places it at "The Bottom: Cradle Chamber". It is a large four-armed war machine with a glowing core; its moves include a laser sweep with a line on the floor, a charge, a giant-scale core overdrive punch, and summoned adds from a hatch. §7.4 puts operator holograms at the arena's operator markers (four operators in the target build, five in the MVP). The arena is empty, with no boss, because Elf owns the boss design. The GDD gives no arena size or look, so the vast circular floor, the four plinths, the closed cradle at the back and the dark palette are my choices. I drew four plinths; the MVP would need five.
+- Kidnapping: GDD §6.2 places it in the "Pairing Lounge" at the top of the megastructure, with eight portraits on a circular display. The other seven surround the chosen girl, the remaining rivals close a capture drone around her, and the hero's katana drops from a wall rack. The image shows the lounge just after the abduction, with no people: eight blank frames, the katana on the floor under an empty rack, and an open drone docking ring. The drone ring and the look of the lounge are my choices.
+- Cover: the hero matches hero_pick_seed1102.png, set against the Sector 1 skyline. The GDD describes the hero with "hair over the eyes", but the brief says to match the pick, which shows his eyes, so the pick was followed. The 630×500 size comes from the itch checklist, not the GDD.
+
+## Checks
+- Every image was viewed. The kept environment images have no people. The covers show only the hero. There are no vehicles, brands, logos, text or QR codes.

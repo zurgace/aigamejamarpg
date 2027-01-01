@@ -28,6 +28,8 @@ The Unity project lives at the repository root. Open it with **Unity 6000.7.1f1*
 - [`concept-art/world/2027-01-01/sector2/`](concept-art/world/2027-01-01/sector2/) — Sector 2 (Foundry Stacks) environment concepts.
 - [`concept-art/world/2027-01-01/sector3/`](concept-art/world/2027-01-01/sector3/) — Sector 3 (Crown Spire) environment concepts.
 - [`concept-art/world/2027-01-01/skyboxes/`](concept-art/world/2027-01-01/skyboxes/) — skybox set for Sectors 1–3.
+- [`concept-art/world/2027-01-01/key-locations/`](concept-art/world/2027-01-01/key-locations/) — key location concepts: Sector 3 printer hub, Heptarch Engine arena, and Pairing Lounge. The Sector 1 checkpoint alcove pick is held back pending a redo for the greybox boss gate.
+- [`concept-art/world/2027-01-01/cover-study/`](concept-art/world/2027-01-01/cover-study/) — cover composition study: wide, capsule and vertical layouts, plus 630×500 itch crops and guides.
 
 ## Animation mock-up
 

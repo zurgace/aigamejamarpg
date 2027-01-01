@@ -152,6 +152,13 @@ namespace Game.Player
                 _curseLeft = 0f;
         }
 
+        public void Heal(float amount)
+        {
+            if (!IsAlive || amount <= 0f)
+                return;
+            _hp = Mathf.Min(MaxHp, _hp + amount);
+        }
+
         public void ApplyCurseDamage(float damage)
         {
             if (!IsAlive || damage <= 0f)

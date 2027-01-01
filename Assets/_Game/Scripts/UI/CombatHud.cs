@@ -101,6 +101,9 @@ namespace Game.UI
             if (combat != null)
             {
                 GUI.Label(new Rect(28, 150, width - 24, 20), combat.LastCombatEvent);
+                var runAbility = Game.Flow.RunState.Instance;
+                if (runAbility != null && runAbility.SignatureAbility == "LanternExchange")
+                    GUI.Label(new Rect(28, 168, width - 24, 20), "Lantern Exchange");
                 if (combat.DeathblowPromptVisible)
                 {
                     var style = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };

@@ -11,6 +11,8 @@ namespace Game.Greybox
     /// </summary>
     public class Sector4LanternWardBootstrap : MonoBehaviour
     {
+        GameObject _exitBarrier;
+        bool _dropping;
         void Awake()
         {
             Game.Combat.CombatClock.Ensure();
@@ -59,7 +61,13 @@ namespace Game.Greybox
                 if (wall != null && wall.name.StartsWith("S4_Wall_"))
                     wall.position += new Vector3(0f, -50f, 182f);
             }
-            Deck("S4_ExitLane", 200f, 210f, 6f, -50f, lane);
+            Deck("S4_ExitLane", 200f, 202f, 6f, -50f, lane);
+            Deck("S4_PostBossPrinter", 202f, 218f, 14f, -50f, deck);
+            Deck("S4_ShaftLip", 218f, 220f, 8f, -50f, lane);
+            PrinterStation.Create("sector4_postboss", new Vector3(-4f, -50f, 210f), new Vector3(-1f, -49.1f, 210f), 4);
+            PlaceCheckpoint("S4_CP3", new Vector3(0f, -49f, 210f), new Vector3(0f, -49.1f, 210f));
+            BuildDropShaft();
+            _exitBarrier = GreyboxPlay.Box("S4_ExitBarrier", new Vector3(0f, -46f, 200f), new Vector3(6f, 8f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
             PrinterStation.Create("sector4_preboss", new Vector3(-4f, -50f, 144f), new Vector3(-1f, -49.1f, 144f), 3);
             PlaceCheckpoint("S4_CP2", new Vector3(0f, -49f, 158f), new Vector3(0f, -49.1f, 158f));
             SpawnMiyako();
@@ -79,9 +87,33 @@ namespace Game.Greybox
             if (player.transform.position.z >= 158f)
                 run.SetCheckpoint("S4_CP2", GameFlow.Sector4Scene, new Vector3(0f, -49.1f, 158f));
             var boss = FindAnyObjectByType<Game.Bosses.MiyakoBossController>();
-            bool torn = run.SeenGearTear("G9");
-            if (boss != null && !boss.IsAlive && torn && !GearTearSequence.IsPlaying && player.transform.position.z >= 206f)
+            bool open = boss != null && !boss.IsAlive && run.SeenGearTear("G9") && !GearTearSequence.IsPlaying;
+            if (_exitBarrier != null)
+                _exitBarrier.SetActive(!open);
+            if (open && player.transform.position.z >= 210f)
+                run.SetCheckpoint("S4_CP3", GameFlow.Sector4Scene, new Vector3(0f, -49.1f, 210f));
+            if (open && !_dropping && player.transform.position.z >= 218.5f)
+            {
+                _dropping = true;
+                player.BeginDropShaft();
+                player.transform.position = new Vector3(0f, -49.1f, 222f);
+            }
+            if (_dropping && player.transform.position.y <= -81.1f)
                 GameFlow.Load(GameFlow.FinalScene);
+        }
+
+        void BuildDropShaft()
+        {
+            var tube = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            tube.name = "S4_DropShaft";
+            tube.transform.position = new Vector3(0f, -66f, 222f);
+            tube.transform.localScale = new Vector3(8f, 16f, 8f);
+            GreyboxPlay.Tint(tube, new Color(0.22f, 0.26f, 0.24f));
+            var tubeCollider = tube.GetComponent<Collider>();
+            if (tubeCollider != null)
+                tubeCollider.enabled = false;
+            var landing = GreyboxPlay.Box("S4_ShaftLanding", new Vector3(0f, -82.25f, 222f), new Vector3(8f, 0.5f, 8f), new Color(0.24f, 0.28f, 0.26f));
+            landing.name = "S4_ShaftLanding";
         }
 
         void SpawnMiyako()

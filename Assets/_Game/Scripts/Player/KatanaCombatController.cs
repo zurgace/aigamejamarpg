@@ -58,6 +58,13 @@ namespace Game.Player
         int _quickDrawPhase;
         bool _quickDrawHit;
         float _pistonCooldown;
+        float _lanternCooldown;
+        float _lanternStartup;
+        float _lanternHpAtStart;
+        float _lanternHealed;
+        ICombatTarget _lanternMark;
+        float _lanternMarkLeft;
+        float _lanternTick;
         float _pistonTimer;
         int _pistonPhase;
         bool _pistonHit;
@@ -137,6 +144,9 @@ namespace Game.Player
                 _quickDrawCooldown -= dt;
             if (_pistonCooldown > 0f)
                 _pistonCooldown -= dt;
+            if (_lanternCooldown > 0f)
+                _lanternCooldown -= dt;
+            TickLanternExchange(dt);
             if (_light4Window > 0f)
                 _light4Window -= dt;
             if (_riposteUntil > 0f)
@@ -497,7 +507,84 @@ namespace Game.Player
                 TryStartFieldPrism();
                 return;
             }
+            if (run != null && run.SignatureAbility == "LanternExchange")
+            {
+                TryStartLanternExchange();
+                return;
+            }
             TryStartQuickDraw();
+        }
+
+        void TryStartLanternExchange()
+        {
+            if (_quickDrawBuffer <= 0f || _lanternCooldown > 0f || _lanternStartup > 0f || _phase != AttackPhase.Idle)
+                return;
+            _quickDrawBuffer = 0f;
+            _lanternStartup = 0.30f;
+            _lanternHpAtStart = _vitals != null ? _vitals.Hp : 0f;
+            LastCombatEvent = "Lantern Exchange";
+        }
+
+        void TickLanternExchange(float dt)
+        {
+            if (_lanternStartup > 0f)
+            {
+                if (_vitals != null && _vitals.Hp < _lanternHpAtStart)
+                {
+                    _lanternStartup = 0f;
+                    return;
+                }
+                _lanternStartup -= dt;
+                if (_lanternStartup <= 0f)
+                    ResolveLanternExchange();
+            }
+            if (_lanternMarkLeft <= 0f || _lanternMark == null || !_lanternMark.IsAlive)
+                return;
+            _lanternMarkLeft -= dt;
+            _lanternTick -= dt;
+            if (_lanternTick > 0f)
+                return;
+            _lanternTick = 1f;
+            _lanternMark.ReceiveAttack(new AttackInfo
+            {
+                Attacker = gameObject,
+                Damage = 5f,
+                PostureDamage = 4f,
+                Telegraph = TelegraphKind.None,
+                HitPoint = _lanternMark.Transform.position,
+                HitDirection = transform.forward,
+                StolenAbility = true
+            });
+        }
+
+        void ResolveLanternExchange()
+        {
+            _lanternCooldown = 12f;
+            if (_vitals != null)
+            {
+                float room = Mathf.Max(0f, 45f - _lanternHealed);
+                float heal = Mathf.Min(15f, room);
+                _vitals.Heal(heal);
+                _lanternHealed += heal;
+            }
+            ICombatTarget nearest = null;
+            float best = 8f;
+            var targets = CombatRegistry.DeathblowTargets;
+            for (int i = 0; i < targets.Count; i++)
+            {
+                var target = targets[i] as ICombatTarget;
+                if (target == null || !target.IsAlive || target.Transform == null)
+                    continue;
+                float dist = Vector3.Distance(transform.position, target.Transform.position);
+                if (dist < best)
+                {
+                    best = dist;
+                    nearest = target;
+                }
+            }
+            _lanternMark = nearest;
+            _lanternMarkLeft = nearest != null ? 3f : 0f;
+            _lanternTick = 0f;
         }
 
         void TryStartFoundryPiston()

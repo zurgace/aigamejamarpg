@@ -67,6 +67,7 @@ namespace Game.Player
         bool _jumpCutApplied;
         Vector3 _spawnPosition;
         float _fallRespawnY = float.NaN;
+        bool _dropShaft;
 
         public void Configure(MovementTuning movementTuning, Transform cam)
         {
@@ -83,6 +84,14 @@ namespace Game.Player
         {
             _fallRespawnY = y;
         }
+
+        public void BeginDropShaft()
+        {
+            _dropShaft = true;
+            _fallRespawnY = -90f;
+        }
+
+        public bool InDropShaft => _dropShaft;
 
         void Awake()
         {
@@ -566,7 +575,7 @@ namespace Game.Player
 
         void Respawn()
         {
-            if (_vitals != null)
+            if (_vitals != null && !_dropShaft)
                 _vitals.ApplyFallDamage(tuning.fallRespawnHpFraction);
             if (_vitals != null && !_vitals.IsAlive)
             {

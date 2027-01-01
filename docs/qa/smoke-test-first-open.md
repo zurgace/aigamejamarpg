@@ -1,5 +1,7 @@
 # Unity URP first-open smoke test
 
+> **QA Re-review 31 (`4816ddd`), Jan 1, 2027:** READY on static review — Peter can move from **`45006d2`** to **`4816ddd`**. Sector 4 squad decks now have side walls, and the simulated corner escapes are blocked. Confirm a clean Console on the first Editor open.
+
 > **QA Re-review 30 (`3374d76`), Jan 1, 2027:** NOT READY — stay on **`45006d2`**. The Sector 3 fall planes, Sector 3 squad barriers and triggers are fixed, and the previous Sector 4 curb jump is blocked. Sector 4 squads can still be skipped by double jumping and dashing around the outer ends of their exit barriers.
 
 > **QA Re-review 29 (`dfe121b`), Jan 1, 2027:** NOT READY — stay on **`45006d2`**. The Re-review 28 fixes work, but Sector 3's fall planes respawn the player on the main route after C1 and C2, and all six Sector 3 and Sector 4 squads can be skipped.
@@ -631,3 +633,11 @@ Standing check, do this first: for every boss the lineup can reach, break the bo
 2. Sector 3: repeat the descent through C1 and C2. At each of S3_S1, S3_S2 and S3_S3, check that walking across either side of the deck starts the squad. Try the 1 m combat pad and 2 m barricades against the 6 m barriers. Walk through each deck after clearing it and complete the S3-C wall run.
 3. For each of S4_S1, S4_S2 and S4_S3, confirm S4_LockSpan covers the full deck. Try jumping over the curb beside the gate, and try jumping outward off either side corner near the exit, then double jumping and dashing back to the exit lane. The last maneuver succeeds in the 3374d76 simulation.
 4. After clearing each Sector 4 squad, confirm the parent barrier and its S4_LockSpan child both disable. Before the next checkpoint, die and Retry, then use Pause → Restart Checkpoint; the cleared exit must stay open. Start another squad and die, and separately fall, mid-fight; Retry must reset that squad with the entry open and the exit closed. Repeat with Restart Checkpoint during a fight.
+
+## Re-review 31 checks (4816ddd, READY on static review), Jan 1, 2027
+
+1. For each of S4_S1, S4_S2 and S4_S3, walk in along the central lane and back out before triggering the squad. The side walls are already active, but the entrance must be open.
+2. Trigger each squad and try to leave around both corners of the exit and around the entry. The side walls must meet both locks without gaps.
+3. Clear the squad and confirm both side walls disable with the exit. Before the next checkpoint, die and Retry, then use Pause → Restart Checkpoint; the cleared squad's locks and side walls must remain disabled.
+4. Die or fall during another Sector 4 fight and confirm the squad resets with the entry open and the exit and side walls active.
+5. From the S4-C1 lane, optionally double jump to the S4-O1 cache, return, and cross the 8 m gap. Later, confirm the drop shaft is unobstructed.

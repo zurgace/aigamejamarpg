@@ -2158,3 +2158,51 @@ Nothing in `Bosses/`, `Player/`, `Combat/`, `Enemies/` or `Flow/` changed in thi
 This range adds or changes no files under `Assets/`. The full audit of `3374d76` matches `dfe121b`: **2,031 files, 421.52 MiB**, including .meta files and actual LFS content. **703** LFS-attributed assets, all valid. **0 missing metas, 0 orphan metas, 0 duplicate GUIDs, 0 invalid GUIDs.** The five new or updated QA documents are outside `Assets/` and do not need Unity .meta files. The run-time estimate is unchanged and still needs a timed recording.
 
 Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs.
+
+## Re-review 31 (3374d76..4816ddd), Jan 1, 2027, 2:45 PM ET, static only
+
+**Range:** `3374d76..4816ddd`, one commit, `4816dddbb4ae158925cdf156714b2ce9e249a379`, committed Jan 1, 2027 at 2:40 PM ET and confirmed as the tip of `origin/claude-mode`. The only game change is 20 added lines in `Assets/_Game/Scripts/Greybox/Sector4LanternWardBootstrap.cs`; the rest are copies of the Re-review 30 QA docs. Line numbers below are for `4816ddd`, relative to `Assets/_Game/Scripts/`.
+
+**Verdict: READY** for moving Peter from `45006d2` to `4816ddd`, on static review only. The Re-review 30 blocker is fixed, and no new blocker was found. Confirm a clean Console on the first Editor open.
+
+### 1. Standing boss check — PASS
+
+No changes to bosses, player combat, enemies or flow. `Player/KatanaCombatController.cs:572, 664, 976` still uses the generic `CombatRegistry.DeathblowTargets`. Lian and Mireille (Duelist), Kaede, Iris and Noa (Iris), Rhea, Astra and Vela (Conductor), Miyako, and Heptarch all still register as deathblow targets and subscribe to `ParryResolver.OnParryResolved`. `UseModel` remains false for `Bosses/IrisVisual.cs:11`, `Bosses/MiyakoVisual.cs:11` and `Bosses/LianVisual.cs:11`.
+
+### 2. Sector 4 side walls — fixed
+
+`Greybox/Sector4LanternWardBootstrap.cs:62, 70, 75, 125-140` adds two invisible solid boxes to each squad deck, parented to that deck's exit lock with world position, rotation and scale preserved.
+
+| Deck | Wall centers and extent along x | z extent | Floor to top |
+|---|---|---|---|
+| S4_S1 | ±10.00 to ±10.40 | 19.60–40.40 | −48 to −42 |
+| S4_S2 | ±11.00 to ±11.40 | 67.60–90.40 | −50 to −44 |
+| S4_S3 | ±11.00 to ±11.40 | 101.60–124.40 | −50 to −44 |
+
+- **No gaps:** each wall's inner face meets the end of the 20 m or 22 m lock span at the deck edge. The locks are 0.4 m thick, ±0.2 m around each end, and the side walls extend from 0.4 m before the entry to 0.4 m after the exit. All 12 joints touch along the full 0.4 m lock thickness and the full 6 m height.
+- **Height:** 6 m, which is 1.24 m above the 4.76 m double jump from the 1 m curb. The walls are created by `GreyboxPlay.Box` and are not put on layer 8 or tagged `WallRunnable`, so they cannot be wall-run.
+- **Corner simulation:** `docs/qa/sim/run_s4_rr31.py` reuses the edge search called by `rr30_followup.py`. On the old geometry it reproduces 15 escapes from valid starts on S4_S1 and 3 each on S4_S2 and S4_S3. With the new walls, all three decks have **0 escapes**. An additional 1,996 trials jumped from both sides at the entry corners, middle sides and exit corners, and from the incoming lane, before and after triggering. None reached the exit lane or the S4-O1 cache. The remaining skipped starts were positions outside the incoming lane next to a closed entry lock.
+
+### 3. Intended paths and initial state — PASS
+
+- The walls are active before the trigger because they are children of the exit lock, which an uncleared squad keeps closed from scene construction (`Enemies/SquadTrigger.cs:80-87`).
+- The incoming lanes are 4 m wide (x −2 to 2); the walls begin at x ±10 or ±11. The player can walk in from the lane and, before triggering, walk back out through the open entry. Sampled entry, deck and backtracking paths had no intersections with the side walls.
+- After triggering, the entry and exit lock and both side walls enclose the player until the squad is cleared, as intended. Death or another valid reset returns the player to the checkpoint.
+- **S4-O1:** the cache spans x 11–15, z 44–48, at y −47, 3.6 m beyond the end of the S4_S1 side walls. The intended access is a double jump from the S4-C1 lane (`docs/design/sector4-miyako-stretch-spec.md:158`). The sampled path to the cache is clear; 8 of 12 simulated jumps reached it.
+- **S4 C1 crossing and shaft:** the central crossing from z 52 to 60 and the shaft at z 222 are clear of the walls. The S4 C1 double-jump crossing still lands.
+- Non-blocking: the walls are invisible, and the inner face of each wall now limits how close to the outer edge the player can stand on the 0.25 m side curb.
+- Non-blocking fallback case: if the kit had no exit lock, the walls would have no parent (`:130-135`). The normal kit provides all six exit locks, and `BuildRoute()` creates them before the walls.
+
+### 4. Clear, Retry and Restart Checkpoint — PASS
+
+- **Clear:** `Enemies/SquadTrigger.cs:95-106` deactivates the entry and exit parents, which also deactivates both side walls and the exit span.
+- **After a clear:** death Retry and fall Retry (`Player/ThirdPersonPlayerController.cs:586-600`) leave cleared squads unchanged (`Enemies/SquadTrigger.cs:36-39>). Pause → Restart Checkpoint reloads the scene (`Flow/PauseMenu.cs:236-243>). `PlaceSquad()` then deactivates both locks, including their child walls, for every cleared squad before returning (`Greybox/Sector4LanternWardBootstrap.cs:345-354`). This runs during `Awake()`, before the first rendered frame.
+- **Mid-fight:** death or fall Retry destroys the robots and director, unlatches the trigger, opens the entry and keeps the exit and its side walls closed (`Enemies/SquadTrigger.cs:40-63`). Restart Checkpoint rebuilds the same initial state for an uncleared squad.
+
+### 5. Compile and assets — PASS
+
+- Roslyn C# 9 offline build: the unmodified runtime and Editor builds report only the same 20 and 21 mismatches with the older Unity 2021 reference assemblies. Compatibility builds of runtime and Editor, including `CradleEntranceTests` and `DeathblowPromptTests`, have **0 errors and 0 warnings**. Logs: `docs/qa/rr31-compile/`.
+- No asset, package or disclosure changes. The asset audit from Re-review 30 still applies: 2,031 files, 421.52 MiB, valid LFS, no missing metas and no duplicate GUIDs.
+- Previous non-blocking notes remain, including the invisible Sector 4 barriers and the optional S3-D side access.
+
+Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs.

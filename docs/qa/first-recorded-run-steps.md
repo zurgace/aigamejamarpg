@@ -1,5 +1,7 @@
 # First recorded Title-to-credits run
 
+> **QA Re-review 31 (`4816ddd`), Jan 1, 2027:** READY on static review — Peter can move from **`45006d2`** to **`4816ddd`**. Sector 4 squad decks now have side walls, and the simulated corner escapes are blocked. Confirm a clean Console on the first Editor open.
+
 > **QA Re-review 30 (`3374d76`), Jan 1, 2027:** NOT READY — stay on **`45006d2`**. The Sector 3 fall planes, Sector 3 squad barriers and triggers are fixed, and the previous Sector 4 curb jump is blocked. Sector 4 squads can still be skipped by double jumping and dashing around the outer ends of their exit barriers.
 
 > **QA Re-review 29 (`dfe121b`), Jan 1, 2027:** NOT READY — stay on **`45006d2`**. The Re-review 28 fixes work, but Sector 3's fall planes respawn the player on the main route after C1 and C2, and all six Sector 3 and Sector 4 squads can be skipped.
@@ -60,3 +62,4 @@ Editor Play Mode from Title.unity on CachyOS. Headings refer to docs/qa/smoke-te
 36. **Once fixed:** in Sector 3, descend past C1 and C2 without being respawned on solid ground. Fight every Sector 3 and Sector 4 squad when recording; if any squad is bypassed, note it in the run log. Confirm the S3-B prompt "Double jump, then dash." and ride each lift without a teleport.
 37. **Re-review 30, 3374d76 is NOT READY (Jan 1, 2027).** Stay on 45006d2 for the recorded run and friend build. Sector 3 fall planes and squad locks now pass in simulation, but all three Sector 4 squads can be skipped by jumping around the outer ends of the exit barriers.
 38. **Once fixed:** confirm both Editor test classes run, cross every Sector 4 squad gate only after clearing the squad, and confirm the full-width Sector 4 barriers open on clear and stay open after Retry and Restart Checkpoint.
+39. **Re-review 31, 4816ddd is READY on static review (Jan 1, 2027).** Use claude-mode at 4816ddd for the recorded run and friend build. On the first Editor open, confirm a clean Console and run the EditMode tests. In Sector 4, confirm each squad's side walls disappear when the squad is cleared and stay disabled after Retry.

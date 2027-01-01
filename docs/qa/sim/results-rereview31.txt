@@ -1,0 +1,73 @@
+Re-review 31, 4816ddd: side walls thickness 0.40 m, height 6.00 m, center offset outside edge 0.20 m, extra length 0.80 m
+Curb double jump: 4.80 m; margin below wall top: 1.20 m
+S4_S1: exit lock 1; walls x=±10.00..±10.40, y=-48.00..-42.00, z=19.60..40.40
+  locks span x=-10.00..10.00; wall extends 0.20 m beyond outer faces of both locks
+S4_S2: exit lock 3; walls x=±11.00..±11.40, y=-50.00..-44.00, z=67.60..90.40
+  locks span x=-11.00..11.00; wall extends 0.20 m beyond outer faces of both locks
+S4_S3: exit lock 5; walls x=±11.00..±11.40, y=-50.00..-44.00, z=101.60..124.40
+  locks span x=-11.00..11.00; wall extends 0.20 m beyond outer faces of both locks
+
+Boundary continuity with closed entry and exit
+PASS | S4_S1 side left / entry span: x separation 0.00 m, z overlap 0.40 m, vertical overlap 6.00 m
+PASS | S4_S1 side left / exit span: x separation 0.00 m, z overlap 0.40 m, vertical overlap 6.00 m
+PASS | S4_S1 side right / entry span: x separation 0.00 m, z overlap 0.40 m, vertical overlap 6.00 m
+PASS | S4_S1 side right / exit span: x separation 0.00 m, z overlap 0.40 m, vertical overlap 6.00 m
+PASS | S4_S2 side left / entry span: x separation 0.00 m, z overlap 0.40 m, vertical overlap 6.00 m
+PASS | S4_S2 side left / exit span: x separation 0.00 m, z overlap 0.40 m, vertical overlap 6.00 m
+PASS | S4_S2 side right / entry span: x separation 0.00 m, z overlap 0.40 m, vertical overlap 6.00 m
+PASS | S4_S2 side right / exit span: x separation 0.00 m, z overlap 0.40 m, vertical overlap 6.00 m
+PASS | S4_S3 side left / entry span: x separation 0.00 m, z overlap 0.40 m, vertical overlap 6.00 m
+PASS | S4_S3 side left / exit span: x separation 0.00 m, z overlap 0.40 m, vertical overlap 6.00 m
+PASS | S4_S3 side right / entry span: x separation 0.00 m, z overlap 0.40 m, vertical overlap 6.00 m
+PASS | S4_S3 side right / exit span: x separation 0.00 m, z overlap 0.40 m, vertical overlap 6.00 m
+
+Original rr30 edge search
+rr30 baseline | S4_S1: 15 escapes from valid starts; 21 total including overlapping starts
+rr30 baseline | S4_S2: 3 escapes from valid starts; 3 total including overlapping starts
+rr30 baseline | S4_S3: 3 escapes from valid starts; 3 total including overlapping starts
+rr31 side walls | S4_S1: 0 escapes from valid starts; 0 total including overlapping starts
+rr31 side walls | S4_S2: 0 escapes from valid starts; 0 total including overlapping starts
+rr31 side walls | S4_S3: 0 escapes from valid starts; 0 total including overlapping starts
+
+Additional jumps around entry, sides and exit
+NO BYPASS | S4_S1 entry corners (closed): 0/96 reached exit lane or cache; skipped overlapping starts=0; max feet=4.76 
+NO BYPASS | S4_S1 entry corners (pretrigger): 0/96 reached exit lane or cache; skipped overlapping starts=0; max feet=4.76 
+NO BYPASS | S4_S1 exit corners (closed): 0/144 reached exit lane or cache; skipped overlapping starts=0; max feet=4.76 
+NO BYPASS | S4_S1 exit corners (pretrigger): 0/148 reached exit lane or cache; skipped overlapping starts=0; max feet=4.76 
+NO BYPASS | S4_S1 incoming lane (closed): 0/48 reached exit lane or cache; skipped overlapping starts=6; max feet=4.76 
+NO BYPASS | S4_S1 incoming lane (pretrigger): 0/72 reached exit lane or cache; skipped overlapping starts=0; max feet=4.76 
+NO BYPASS | S4_S1 middle side (closed): 0/32 reached exit lane or cache; skipped overlapping starts=0; max feet=4.76 
+NO BYPASS | S4_S1 middle side (pretrigger): 0/32 reached exit lane or cache; skipped overlapping starts=0; max feet=4.76 
+NO BYPASS | S4_S2 entry corners (closed): 0/96 reached exit lane or cache; skipped overlapping starts=0; max feet=4.76 
+NO BYPASS | S4_S2 entry corners (pretrigger): 0/96 reached exit lane or cache; skipped overlapping starts=0; max feet=4.76 
+NO BYPASS | S4_S2 exit corners (closed): 0/144 reached exit lane or cache; skipped overlapping starts=0; max feet=4.76 
+NO BYPASS | S4_S2 exit corners (pretrigger): 0/144 reached exit lane or cache; skipped overlapping starts=0; max feet=4.76 
+NO BYPASS | S4_S2 incoming lane (closed): 0/48 reached exit lane or cache; skipped overlapping starts=6; max feet=4.76 
+NO BYPASS | S4_S2 incoming lane (pretrigger): 0/72 reached exit lane or cache; skipped overlapping starts=0; max feet=4.76 
+NO BYPASS | S4_S2 middle side (closed): 0/32 reached exit lane or cache; skipped overlapping starts=0; max feet=4.76 
+NO BYPASS | S4_S2 middle side (pretrigger): 0/32 reached exit lane or cache; skipped overlapping starts=0; max feet=4.76 
+NO BYPASS | S4_S3 entry corners (closed): 0/96 reached exit lane or cache; skipped overlapping starts=0; max feet=4.76 
+NO BYPASS | S4_S3 entry corners (pretrigger): 0/96 reached exit lane or cache; skipped overlapping starts=0; max feet=4.76 
+NO BYPASS | S4_S3 exit corners (closed): 0/144 reached exit lane or cache; skipped overlapping starts=0; max feet=4.76 
+NO BYPASS | S4_S3 exit corners (pretrigger): 0/144 reached exit lane or cache; skipped overlapping starts=0; max feet=4.76 
+NO BYPASS | S4_S3 incoming lane (closed): 0/48 reached exit lane or cache; skipped overlapping starts=6; max feet=4.76 
+NO BYPASS | S4_S3 incoming lane (pretrigger): 0/72 reached exit lane or cache; skipped overlapping starts=0; max feet=4.76 
+NO BYPASS | S4_S3 middle side (closed): 0/32 reached exit lane or cache; skipped overlapping starts=0; max feet=4.76 
+NO BYPASS | S4_S3 middle side (pretrigger): 0/32 reached exit lane or cache; skipped overlapping starts=0; max feet=4.76 
+
+Intended routes
+PASS | S4_S1 pretrigger: 0/5906 entry, deck and backtracking samples hit side walls
+PASS | S4_S1 cleared: 0/6166 entry, deck and backtracking samples hit side walls
+PASS | S4_S2 pretrigger: 0/7170 entry, deck and backtracking samples hit side walls
+PASS | S4_S2 cleared: 0/7430 entry, deck and backtracking samples hit side walls
+PASS | S4_S3 pretrigger: 0/7170 entry, deck and backtracking samples hit side walls
+PASS | S4_S3 cleared: 0/7430 entry, deck and backtracking samples hit side walls
+PASS | cache S4-O1: 0 side-wall hits; minimum horizontal distance 4.44 m (S4_S1)
+PASS | S4 C1 crossing: 0 side-wall hits; minimum horizontal distance 13.37 m (S4_S2)
+PASS | S4 C1 return: 0 side-wall hits; minimum horizontal distance 13.37 m (S4_S2)
+PASS | S4 central route: 0 side-wall hits; minimum horizontal distance 10.00 m (S4_S1)
+PASS | shaft: 0 side-wall hits; minimum horizontal distance 98.22 m (S4_S3)
+PASS | jump from S4-C1 lane to cache after clearing S4_S1: 8/12 landed on cache
+
+S4 C1 unchanged crossing
+PASS | S4 C1 8 m gap, double jump without dash: landing 9.68 m

@@ -2976,3 +2976,54 @@ Assembly, not a generation pass: each chosen jpg was saved as PNG, the light gre
 - Vela's gravity sphere is clear in the front, side and three-quarter views and is not visible in the back view. Her indigo is a saturated blue-indigo close to the previous sheet, not a flat #2F55D4 fill.
 - Astra has the floating astrolabe disc and no physical lance. The lance is treated as an energy effect, and she was left as she is.
 - Lian's known boot mismatch (block heels in the three-quarter view) is unchanged. She had no passes left, and the fighting-style read is fine.
+
+# 2027-01-01: Placeholder faceless protagonist turnaround and hair colours
+
+## Tools and date
+
+- Date: 2027-01-01 (America/Detroit, ET).
+- Grok Bot built-in cloud image generation, GenerateImage. All generations were 16:9, returned as 1280x720 JPEG files. The tool does not expose a seed.
+- No local image models and none of Peter's PCs were used.
+- Pillow on the agent box was used for cropping, masking, rough placement guides, canvas extension and PNG conversion. These edits are not counted as generation passes.
+- No files from zurgace/placeholder-mmo were used. No third-party licensed assets were added.
+- Nothing was committed or sent by this task.
+
+## References
+
+- Earlier hero turnaround, for rendering style and layout only: hero_turnaround.png
+- Kaede turnaround, for the position and angle of the sheathed katana only: kaede_turnaround_v2.png
+
+## Pass counts
+
+| Sheet | Passes used | Cap | Final |
+|---|---|---|---|
+| Protagonist turnaround | 4 | 7 | final/protagonist_turnaround.png, from turnaround pass 4, with the palm close-up from turnaround pass 3 added on the right |
+| Hair colours | 1 | 3 | final/protagonist_hair_colors.png, from hair pass 1 |
+| Total | 5 | 10 | |
+
+## Design changes added during the task
+
+Peter added the following after the first two turnaround passes and the first hair-colour pass. These changes were applied from turnaround pass 3 onward:
+
+- A plain, practical sheathed katana at the protagonist's left hip, worn at a diagonal like Kaede's.
+- A mechanical salvage gauntlet on his left hand and forearm only: muted gunmetal segmented armour with a cyan-white hexagonal grille intake in the palm. His right hand remains an ordinary glove.
+- A small inset close-up of the gauntlet palm, added to the final turnaround without an additional generation pass.
+- The original belt pouch was removed in the selected revision.
+
+The rest of the design is unchanged: an original, clearly adult man in his twenties, average build, generic medium-short hair, and eyes and eyebrows hidden by bangs and a soft shadow. The default hair colour is black. Hair colour is the only planned character-creation option. The hair-colour sheet shows head and bust only, so the katana and gauntlet are outside its framing.
+
+## Pass log
+
+- Turnaround pass 1: initial design; hair resembled a bowl cut and the facial shadow was faint.
+- Turnaround pass 2: more generic hair and a clearer facial shadow.
+- Hair colours pass 1: six colours: black, brown, blonde, silver-white, red and blue. Selected. A later manual recolouring test was discarded because of edge artifacts.
+- Turnaround pass 3: added katana and gauntlet; gauntlet was missing or on the wrong arm in several views. Only its close-up inset was reused.
+- Turnaround pass 4: corrected the equipment placement in all four views. Selected.
+
+Prompts and reference lists are saved in prompts/.
+
+## Remaining minor issues
+
+- The gauntlet hands are slightly larger than the opposite gloved hand.
+- In the back view, the katana's attachment to the belt is not clearly visible.
+- In the hair-colour sheet, a few individual hair strands differ slightly between portraits.

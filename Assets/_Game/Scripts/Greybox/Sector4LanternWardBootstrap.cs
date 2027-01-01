@@ -79,7 +79,8 @@ namespace Game.Greybox
             if (player.transform.position.z >= 158f)
                 run.SetCheckpoint("S4_CP2", GameFlow.Sector4Scene, new Vector3(0f, -49.1f, 158f));
             var boss = FindAnyObjectByType<Game.Bosses.MiyakoBossController>();
-            if (boss != null && !boss.IsAlive && player.transform.position.z >= 206f)
+            bool torn = run.SeenGearTear("G9");
+            if (boss != null && !boss.IsAlive && torn && !GearTearSequence.IsPlaying && player.transform.position.z >= 206f)
                 GameFlow.Load(GameFlow.FinalScene);
         }
 
@@ -92,7 +93,7 @@ namespace Game.Greybox
             boss.transform.position = new Vector3(0f, -49.1f, 182f);
             GreyboxPlay.Tint(boss, girl != null ? girl.palettePrimary : new Color(0.72f, 0.86f, 0.78f));
             var staff = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            staff.name = "MiyakoStaff";
+            staff.name = "SignatureGear";
             staff.transform.SetParent(boss.transform, false);
             staff.transform.localPosition = new Vector3(0.45f, 0.1f, 0.2f);
             staff.transform.localScale = new Vector3(0.12f, 0.9f, 0.12f);

@@ -103,6 +103,8 @@ namespace Game.Flow
             {
                 if (FindAnyObjectByType<Game.Greybox.Sector4LanternWardBootstrap>() == null)
                     new GameObject("Sector4LanternWardBootstrap").AddComponent<Game.Greybox.Sector4LanternWardBootstrap>();
+                if (FindAnyObjectByType<Sector4Flow>() == null)
+                    new GameObject("Sector4Flow").AddComponent<Sector4Flow>();
                 return;
             }
 

@@ -133,6 +133,7 @@ namespace Game.Flow
 
             uint seed = LineupRoller.NewSeed();
             Lineup = LineupRoller.Roll(_roster, chosen.id, seed);
+            Sector4Enabled = Sector4Route.Ready && chosen.id != "G9";
             ChosenId = chosen.id;
             ChosenName = chosen.displayName;
             InRun = true;

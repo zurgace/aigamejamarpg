@@ -154,7 +154,7 @@ namespace Game.Bosses
             ClearMissiles();
             CurrentTelegraph = TelegraphKind.None;
             NameplateVisible = _introSeen;
-            LastBanter = _introSeen ? "" : OperatorLine(0, "All seven of us built this. Let's see you break it.");
+            LastBanter = _introSeen ? "" : OperatorLine(0, FinalIntroLine());
             SpectacleActive = false;
             RestoreTime();
             transform.position = new Vector3(0f, 6f, 12f);
@@ -768,7 +768,7 @@ namespace Game.Bosses
                 _abilityHpThisSegment = 0f;
                 LastBanter = _phase == 2
                     ? OperatorLine(1, "She's watching, you know.")
-                    : OperatorLine(2, "All seven of us built this. Let's see you break it.");
+                    : OperatorLine(2, FinalIntroLine());
             }
         }
 
@@ -872,6 +872,14 @@ namespace Game.Bosses
                 return;
             var source = _state == State.Transition ? PlayerVitals.InvulnerabilitySource.PhaseTransition : PlayerVitals.InvulnerabilitySource.Intro;
             _playerVitals.SetInvulnerable(source, locked);
+        }
+
+        static string FinalIntroLine()
+        {
+            var run = Game.Flow.RunState.Instance;
+            if (run != null && run.Lineup != null && run.Lineup.pickedId == "G9")
+                return "We built this together. Let's see you break it.";
+            return "All seven of us built this. Let's see you break it.";
         }
 
         static string OperatorLine(int index, string line)

@@ -83,6 +83,8 @@ namespace Game.Bosses
         float _farTimer;
         float _punchCooldown;
         float _abilityHpThisSegment;
+        readonly System.Collections.Generic.List<HeptarchMissile> _missiles = new System.Collections.Generic.List<HeptarchMissile>();
+        int _missilesFired;
 
         public void Configure(SectorData sectorData, Transform playerTransform)
         {
@@ -149,6 +151,7 @@ namespace Game.Bosses
             _abilityHpThisSegment = 0f;
             _farTimer = 0f;
             _punchCooldown = 0f;
+            ClearMissiles();
             CurrentTelegraph = TelegraphKind.None;
             NameplateVisible = _introSeen;
             LastBanter = _introSeen ? "" : OperatorLine(0, "All seven of us built this. Let's see you break it.");
@@ -257,6 +260,7 @@ namespace Game.Bosses
                 _armorTimer -= dt;
             if (_punchCooldown > 0f)
                 _punchCooldown -= dt;
+            TickMissiles(dt);
             if (!IsAlive || _state == State.Intro || _state == State.Transition || _state == State.Deathblow || _state == State.Shutdown || _state == State.Ending)
                 return;
 
@@ -306,8 +310,9 @@ namespace Game.Bosses
             int blades = _phase == 1 ? 60 : _phase == 2 ? 40 : 30;
             int laser = _phase == 1 ? 40 : _phase == 2 ? 25 : 20;
             int charge = _phase >= 2 ? 20 : 0;
+            int missiles = Game.Flow.BuildProfile.Target && _phase >= 2 ? (_phase == 2 ? 15 : 10) : 0;
             int punch = _phase >= 3 && _punchCooldown <= 0f ? 20 : 0;
-            int total = blades + laser + charge + punch;
+            int total = blades + laser + charge + missiles + punch;
             int roll = _rng.Next(total);
             if (roll < blades)
                 return "blades";
@@ -315,6 +320,8 @@ namespace Game.Bosses
                 return "laser";
             if (roll < blades + laser + charge)
                 return "charge";
+            if (roll < blades + laser + charge + missiles)
+                return "missiles";
             return "punch";
         }
 
@@ -340,7 +347,8 @@ namespace Game.Bosses
             _bladeWarned = 0;
             _hitThisSwing = false;
             _attackId = CombatEvents.NextAttackId();
-            bool white = id == "blades" || id == "punch";
+            bool white = id == "blades" || id == "punch" || id == "missiles";
+            _missilesFired = 0;
             CurrentTelegraph = white ? TelegraphKind.WhiteParryable : TelegraphKind.RedUnparryable;
             SetTint(white ? Color.white : new Color(0.878f, 0.251f, 0.184f));
             CombatEvents.RaiseEnemyAttackStarted(gameObject, _attackId, CurrentTelegraph);
@@ -378,7 +386,7 @@ namespace Game.Bosses
                 return;
             }
 
-            float startup = _moveId == "laser" ? 1.1f : _moveId == "charge" ? 1f : 1.2f;
+            float startup = _moveId == "laser" ? 1.1f : _moveId == "charge" || _moveId == "missiles" ? 1f : 1.2f;
             if (_stateTimer < startup)
                 return;
             if (_moveId == "punch")
@@ -409,6 +417,71 @@ namespace Game.Bosses
                 if (_stateTimer >= startup + 22f / 24f)
                     BeginRecovery(1.1f);
             }
+            else if (_moveId == "missiles")
+            {
+                while (_missilesFired < 4 && _stateTimer >= startup + _missilesFired * 0.30f)
+                    FireMissile();
+                if (_missilesFired >= 4 && _stateTimer >= startup + 0.90f)
+                    BeginRecovery(0.80f);
+            }
+        }
+
+        void FireMissile()
+        {
+            _missilesFired++;
+            if (player == null)
+                return;
+            var go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            go.name = "HeptarchMissile";
+            go.transform.position = transform.position + Vector3.up * 2f + transform.right * ((_missilesFired % 2 == 0) ? 1.2f : -1.2f);
+            go.transform.localScale = Vector3.one * 0.45f;
+            go.GetComponent<Renderer>().material.color = Color.white;
+            var collider = go.GetComponent<Collider>();
+            if (collider != null)
+                collider.enabled = false;
+            var missile = go.AddComponent<HeptarchMissile>();
+            Vector3 dir = player.position - go.transform.position;
+            missile.Launch(this, player, dir, CombatEvents.NextAttackId());
+            _missiles.Add(missile);
+            CombatEvents.RaiseEnemyAttackActive(gameObject, _attackId);
+        }
+
+        void TickMissiles(float dt)
+        {
+            for (int i = _missiles.Count - 1; i >= 0; i--)
+            {
+                var missile = _missiles[i];
+                if (missile == null || missile.Spent)
+                {
+                    _missiles.RemoveAt(i);
+                    continue;
+                }
+                missile.Tick(dt);
+            }
+        }
+
+        public void NotifyMissileContact(HeptarchMissile missile, ParryResult result)
+        {
+            if (missile == null)
+                return;
+            if (result == ParryResult.Perfect)
+            {
+                AddPosture(18f);
+                missile.Reflect();
+                return;
+            }
+            AddPosture(12f);
+            missile.Expire();
+        }
+
+        void ClearMissiles()
+        {
+            for (int i = 0; i < _missiles.Count; i++)
+            {
+                if (_missiles[i] != null)
+                    _missiles[i].Expire();
+            }
+            _missiles.Clear();
         }
 
         void TickBlades()
@@ -705,6 +778,7 @@ namespace Game.Bosses
             _breakElapsed = 0f;
             _coreExposed = false;
             CurrentTelegraph = TelegraphKind.None;
+            ClearMissiles();
             SpectacleActive = false;
             RestoreTime();
             SetTint(new Color(1f, 0.85f, 0.2f));
@@ -719,6 +793,7 @@ namespace Game.Bosses
             _breakElapsed = 0f;
             _coreExposed = false;
             CurrentTelegraph = TelegraphKind.None;
+            ClearMissiles();
             SpectacleActive = false;
             RestoreTime();
             SetTint(new Color(1f, 0.55f, 0.15f));

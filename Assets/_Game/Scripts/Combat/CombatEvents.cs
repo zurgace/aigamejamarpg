@@ -28,6 +28,16 @@ namespace Game.Combat
         public static event System.Action<GameObject, int, TelegraphKind> OnEnemyAttackStarted;
         public static event System.Action<GameObject, int> OnEnemyAttackActive;
         public static event System.Action<GameObject, CloakChange> OnEnemyCloakChanged;
+        public static event System.Action<GameObject, int, int> OnTitanGrowthStarted;
+        public static event System.Action<GameObject> OnTitanCoreAbsorbed;
+        public static event System.Action<GameObject, int> OnTitanGrowthEnded;
+        public static event System.Action<GameObject, int> OnGiantPunchWindupStarted;
+        public static event System.Action<GameObject, int> OnGiantPunchSlowMoStarted;
+        public static event System.Action<GameObject, bool> OnTitanGauntletLanded;
+        public static event System.Action<string> OnEnergyRingWarning;
+        public static event System.Action<string> OnEnergyRingActivated;
+        public static event System.Action<string> OnEnergyRingDeactivated;
+        public static event System.Action<string> OnEnergyRingPassBy;
 
         public static int NextAttackId()
         {
@@ -53,5 +63,28 @@ namespace Game.Combat
         {
             OnEnemyCloakChanged?.Invoke(enemy, change);
         }
+
+        public static void RaiseTitanGrowthStarted(GameObject boss, int fromPhase, int toPhase) =>
+            OnTitanGrowthStarted?.Invoke(boss, fromPhase, toPhase);
+
+        public static void RaiseTitanCoreAbsorbed(GameObject boss) =>
+            OnTitanCoreAbsorbed?.Invoke(boss);
+
+        public static void RaiseTitanGrowthEnded(GameObject boss, int phase) =>
+            OnTitanGrowthEnded?.Invoke(boss, phase);
+
+        public static void RaiseGiantPunchWindupStarted(GameObject boss, int attackId) =>
+            OnGiantPunchWindupStarted?.Invoke(boss, attackId);
+
+        public static void RaiseGiantPunchSlowMoStarted(GameObject boss, int attackId) =>
+            OnGiantPunchSlowMoStarted?.Invoke(boss, attackId);
+
+        public static void RaiseTitanGauntletLanded(GameObject boss, bool forced) =>
+            OnTitanGauntletLanded?.Invoke(boss, forced);
+
+        public static void RaiseEnergyRingWarning(string ringId) => OnEnergyRingWarning?.Invoke(ringId);
+        public static void RaiseEnergyRingActivated(string ringId) => OnEnergyRingActivated?.Invoke(ringId);
+        public static void RaiseEnergyRingDeactivated(string ringId) => OnEnergyRingDeactivated?.Invoke(ringId);
+        public static void RaiseEnergyRingPassBy(string ringId) => OnEnergyRingPassBy?.Invoke(ringId);
     }
 }

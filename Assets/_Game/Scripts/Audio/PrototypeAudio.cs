@@ -28,6 +28,12 @@ namespace Game.Audio
         int _glaiveIndex;
         int _shotIndex;
         bool _playerWasBroken;
+        AudioSource _growthSource;
+        AudioSource _slowMoSource;
+        AudioSource _shockwaveLoop;
+        AudioSource _ringLoop;
+        int _passIndex;
+        int _boltLaunchIndex;
 
         public static void Ensure()
         {
@@ -43,6 +49,10 @@ namespace Game.Audio
             _source = CreateSource(false);
             _chargeSource = CreateSource(false);
             _cloakLoop = CreateSource(true);
+            _growthSource = CreateSource(false);
+            _slowMoSource = CreateSource(false);
+            _shockwaveLoop = CreateSource(true);
+            _ringLoop = CreateSource(true);
             for (int i = 0; i < _pool.Length; i++)
                 _pool[i] = CreateSource(false);
         }
@@ -67,6 +77,16 @@ namespace Game.Audio
             DeathblowFeedback.OnDeathblowImpact += HandleDeathblowImpact;
             KatanaCombatController.DeathblowStarted += HandleDeathblowStarted;
             ThirdPersonPlayerController.Respawned += HandleRespawned;
+            CombatEvents.OnTitanGrowthStarted += HandleTitanGrowthStarted;
+            CombatEvents.OnTitanCoreAbsorbed += HandleTitanCoreAbsorbed;
+            CombatEvents.OnTitanGrowthEnded += HandleTitanGrowthEnded;
+            CombatEvents.OnGiantPunchWindupStarted += HandleGiantPunchWindup;
+            CombatEvents.OnGiantPunchSlowMoStarted += HandleGiantPunchSlowMo;
+            CombatEvents.OnTitanGauntletLanded += HandleGauntletLanded;
+            CombatEvents.OnEnergyRingWarning += HandleRingWarning;
+            CombatEvents.OnEnergyRingActivated += HandleRingActivated;
+            CombatEvents.OnEnergyRingDeactivated += HandleRingDeactivated;
+            CombatEvents.OnEnergyRingPassBy += HandleRingPassBy;
         }
 
         void Start()
@@ -87,6 +107,17 @@ namespace Game.Audio
             DeathblowFeedback.OnDeathblowImpact -= HandleDeathblowImpact;
             KatanaCombatController.DeathblowStarted -= HandleDeathblowStarted;
             ThirdPersonPlayerController.Respawned -= HandleRespawned;
+            CombatEvents.OnTitanGrowthStarted -= HandleTitanGrowthStarted;
+            CombatEvents.OnTitanCoreAbsorbed -= HandleTitanCoreAbsorbed;
+            CombatEvents.OnTitanGrowthEnded -= HandleTitanGrowthEnded;
+            CombatEvents.OnGiantPunchWindupStarted -= HandleGiantPunchWindup;
+            CombatEvents.OnGiantPunchSlowMoStarted -= HandleGiantPunchSlowMo;
+            CombatEvents.OnTitanGauntletLanded -= HandleGauntletLanded;
+            CombatEvents.OnEnergyRingWarning -= HandleRingWarning;
+            CombatEvents.OnEnergyRingActivated -= HandleRingActivated;
+            CombatEvents.OnEnergyRingDeactivated -= HandleRingDeactivated;
+            CombatEvents.OnEnergyRingPassBy -= HandleRingPassBy;
+            StopSet7Loops();
         }
 
         void Update()
@@ -112,6 +143,28 @@ namespace Game.Audio
         {
             if (_bank == null)
                 return;
+
+            var conductor = attacker != null ? attacker.GetComponent<ConductorBossController>() : null;
+            if (conductor != null && (conductor.CurrentMoveId == "punch" || conductor.CurrentMoveId == "double" || conductor.SpectacleActive || result == ContactResult.Perfect && _slowMoSource != null && _slowMoSource.isPlaying))
+            {
+                if (_slowMoSource != null)
+                    _slowMoSource.Stop();
+                if (result == ContactResult.Perfect)
+                {
+                    Play(_bank.titanSpectacleParry, 1f, 1f);
+                    return;
+                }
+                if (result == ContactResult.Hit)
+                {
+                    Play(_bank.titanPunchHit, 1f, 1f);
+                    return;
+                }
+            }
+            if (conductor != null && conductor.CurrentMoveId == "flick" && result == ContactResult.Hit)
+            {
+                Play(_bank.titanShockwaveImpact, 1f, 1f);
+                return;
+            }
 
             switch (result)
             {
@@ -187,8 +240,23 @@ namespace Game.Audio
                 return;
 
             var boss = enemy.GetComponent<DuelistBossController>();
+            var conductor = enemy.GetComponent<ConductorBossController>();
             var robot = enemy.GetComponent<SquadRobot>();
-            string hitId = boss != null ? boss.CurrentHitId : robot != null ? robot.CurrentHitId : null;
+            string hitId = boss != null ? boss.CurrentHitId : robot != null ? robot.CurrentHitId : conductor != null ? conductor.CurrentMoveId : null;
+
+            if (conductor != null)
+            {
+                if (hitId == "lance")
+                    Play(_bank.astraLanceTell, 1f, 0.8f);
+                else if (hitId == "pull")
+                    Play(_bank.astraPullSuction, 1f, 0.9f);
+                else if (hitId == "sweep")
+                    Play(_bank.titanSweepTell, 1f, 0.85f);
+                else if (hitId == "stomp")
+                    Play(_bank.titanStompTell, 1f, 0.85f);
+                else if (hitId == "punch" || hitId == "double")
+                    Play(_bank.titanPunchWindup, 1f, 1f);
+            }
 
             if (hitId == "sweep")
                 Play(Next(_bank.lowSweepScrape, ref _scrapeIndex), 1f, 0.95f);
@@ -202,7 +270,10 @@ namespace Game.Audio
                 return;
             }
 
-            bool delayed = hitId == "blade_3" || hitId == "thrust_5" || hitId == "delayed_cut";
+            if (conductor != null && (hitId == "punch" || hitId == "double"))
+                return;
+
+            bool delayed = hitId == "blade_3" || hitId == "thrust_5" || hitId == "delayed_cut" || hitId == "lance";
             Play(delayed ? _bank.telegraphWhiteLong : Next(_bank.telegraphWhite, ref _whiteIndex), 1f, 1f);
         }
 
@@ -215,6 +286,13 @@ namespace Game.Audio
             if (boss != null)
             {
                 Play(Next(_bank.glaiveSwing, ref _glaiveIndex), 1f, 0.92f);
+                return;
+            }
+
+            var conductor = enemy.GetComponent<ConductorBossController>();
+            if (conductor != null)
+            {
+                PlayConductorActive(conductor);
                 return;
             }
 
@@ -254,6 +332,125 @@ namespace Game.Audio
         void HandleRespawned()
         {
             Play(_bank != null ? _bank.respawn : null, 1f, 1f);
+            StopSet7Loops();
+        }
+
+        void PlayConductorActive(ConductorBossController conductor)
+        {
+            if (_bank == null || conductor == null)
+                return;
+            switch (conductor.CurrentMoveId)
+            {
+                case "bolts":
+                    if (HasClips(_bank.astraBoltLaunch))
+                    {
+                        int index = Mathf.Clamp(conductor.BoltIndex - 1, 0, _bank.astraBoltLaunch.Length - 1);
+                        Play(_bank.astraBoltLaunch[index], 1f, 1f);
+                    }
+                    break;
+                case "lance":
+                    Play(_bank.astraLanceLaunch, 1f, 1f);
+                    break;
+                case "pull":
+                    Play(_bank.astraPullRelease, 1f, 1f);
+                    break;
+                case "sweep":
+                    Play(_bank.titanPalmSweep, 1f, 1f);
+                    break;
+                case "stomp":
+                    Play(_bank.titanStomp, 1f, 1f);
+                    break;
+                case "flick":
+                    Play(_bank.titanFlickLaunch, 1f, 1f);
+                    if (_bank.titanShockwaveTravelLoop != null)
+                    {
+                        _shockwaveLoop.clip = _bank.titanShockwaveTravelLoop;
+                        _shockwaveLoop.volume = 0.75f;
+                        _shockwaveLoop.Play();
+                    }
+                    break;
+            }
+        }
+
+        void HandleTitanGrowthStarted(GameObject boss, int fromPhase, int toPhase)
+        {
+            if (_bank == null)
+                return;
+            _growthSource.clip = toPhase >= 3 ? _bank.titanGrowthP3 : _bank.titanGrowthP2;
+            _growthSource.volume = 1f;
+            _growthSource.Play();
+        }
+
+        void HandleTitanCoreAbsorbed(GameObject boss)
+        {
+            Play(_bank != null ? _bank.titanCoreAbsorb : null, 1f, 1f);
+        }
+
+        void HandleTitanGrowthEnded(GameObject boss, int phase)
+        {
+            if (_growthSource != null && _growthSource.isPlaying)
+                _growthSource.Stop();
+            Play(_bank != null ? _bank.titanGrowthSettle : null, 1f, 0.85f);
+        }
+
+        void HandleGiantPunchWindup(GameObject boss, int attackId)
+        {
+            // Wind-up audio already plays from OnEnemyAttackStarted.
+        }
+
+        void HandleGiantPunchSlowMo(GameObject boss, int attackId)
+        {
+            if (_bank == null)
+                return;
+            Play(Next(_bank.telegraphWhite, ref _whiteIndex), 1f, 1f);
+            if (_bank.titanPunchSlowMo != null)
+            {
+                _slowMoSource.clip = _bank.titanPunchSlowMo;
+                _slowMoSource.volume = 0.9f;
+                _slowMoSource.Play();
+            }
+        }
+
+        void HandleGauntletLanded(GameObject boss, bool forced)
+        {
+            Play(_bank != null ? _bank.deathblowStandard : null, 1f, 0.7f);
+        }
+
+        void HandleRingWarning(string ringId)
+        {
+            Play(_bank != null ? _bank.energyRingWarning : null, 1f, 0.85f);
+        }
+
+        void HandleRingActivated(string ringId)
+        {
+            Play(_bank != null ? _bank.energyRingSpawn : null, 1f, 0.9f);
+            if (_bank != null && _bank.energyRingActiveLoop != null)
+            {
+                _ringLoop.clip = _bank.energyRingActiveLoop;
+                _ringLoop.volume = 0.75f;
+                _ringLoop.Play();
+            }
+        }
+
+        void HandleRingDeactivated(string ringId)
+        {
+            if (_ringLoop != null && _ringLoop.isPlaying)
+                _ringLoop.Stop();
+        }
+
+        void HandleRingPassBy(string ringId)
+        {
+            if (_bank == null || !HasClips(_bank.energyRingPassBy))
+                return;
+            Play(Next(_bank.energyRingPassBy, ref _passIndex), 1f, 0.85f);
+        }
+
+        void StopSet7Loops()
+        {
+            if (_growthSource != null) _growthSource.Stop();
+            if (_slowMoSource != null) _slowMoSource.Stop();
+            if (_shockwaveLoop != null) _shockwaveLoop.Stop();
+            if (_ringLoop != null) _ringLoop.Stop();
         }
 
         void WatchTelegraph(Transform id, TelegraphKind telegraph, string hitId)

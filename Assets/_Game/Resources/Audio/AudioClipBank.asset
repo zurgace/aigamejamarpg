@@ -123,3 +123,32 @@ MonoBehaviour:
   - {fileID: 8300000, guid: da43aac04ba44d3f9f0bbba46b991a93, type: 3}
   - {fileID: 8300000, guid: 5fdcc2ef512d4702a486bdd443de8c60, type: 3}
   - {fileID: 8300000, guid: 062131f34d904a8cb091838902ddcb4c, type: 3}
+  astraBoltLaunch:
+  - {fileID: 8300000, guid: f79d0428e9264516a5860929a099a995, type: 3}
+  - {fileID: 8300000, guid: 09ffd3391c634951bc3095ef072d6bf7, type: 3}
+  - {fileID: 8300000, guid: c2aaa88dfce247e2aa87dcee85406fd6, type: 3}
+  astraLanceTell: {fileID: 8300000, guid: 05d80f685e64451b9887a68e6ec5a6a7, type: 3}
+  astraLanceLaunch: {fileID: 8300000, guid: b0a917f806c640a39445f9ab5e830a50, type: 3}
+  astraPullSuction: {fileID: 8300000, guid: 5792cdfe69a24862a2ba69321b8bc10a, type: 3}
+  astraPullRelease: {fileID: 8300000, guid: 9682b6e5950f461d9103bdf24552638e, type: 3}
+  titanCoreAbsorb: {fileID: 8300000, guid: c4c507f369584eb8bd7d01b0e04d0cff, type: 3}
+  titanGrowthP2: {fileID: 8300000, guid: 4f5e3701fa1b4045bd9aa6e293b27a39, type: 3}
+  titanGrowthP3: {fileID: 8300000, guid: 3a9d94f3dda54bff9ccf11bccf1e6111, type: 3}
+  titanGrowthSettle: {fileID: 8300000, guid: 04fc6a0936c9411f937eaea9d31dff45, type: 3}
+  titanSweepTell: {fileID: 8300000, guid: 92f9d12d0b4e48f299913e882f980138, type: 3}
+  titanStompTell: {fileID: 8300000, guid: dbd277ba29f549db90724e8d3cca19e8, type: 3}
+  titanPalmSweep: {fileID: 8300000, guid: 6fbd1828582a423d84a0e2782084eaf4, type: 3}
+  titanStomp: {fileID: 8300000, guid: 748e36ffcd7d4c28af854924b2d209e2, type: 3}
+  titanFlickLaunch: {fileID: 8300000, guid: 734d4807133b4d458695cc0fbaff0556, type: 3}
+  titanShockwaveTravelLoop: {fileID: 8300000, guid: 1f76fae0b7a64e19ba932c9df9da243d, type: 3}
+  titanShockwaveImpact: {fileID: 8300000, guid: dfea9659349e4d9491f063b4b0e25caa, type: 3}
+  titanPunchWindup: {fileID: 8300000, guid: c11034af3e3841918df1f388af168122, type: 3}
+  titanPunchSlowMo: {fileID: 8300000, guid: 340a6b4279fc40978e5e3bf203d37041, type: 3}
+  titanSpectacleParry: {fileID: 8300000, guid: e2156cda605444fc87515382bd328a11, type: 3}
+  titanPunchHit: {fileID: 8300000, guid: f60bcec698a04cc3b078275340d94b7c, type: 3}
+  energyRingWarning: {fileID: 8300000, guid: 82fd5902a1da4751acc8b5ba2dd133b9, type: 3}
+  energyRingSpawn: {fileID: 8300000, guid: 6b6c3ef0ccc344c180766231f8049183, type: 3}
+  energyRingActiveLoop: {fileID: 8300000, guid: 50a9ab57fc284862b904190268c56ad9, type: 3}
+  energyRingPassBy:
+  - {fileID: 8300000, guid: ec8a341646344b5f8bbd452e3a479b25, type: 3}
+  - {fileID: 8300000, guid: 50252d398e824c6d8cc946d5ecece92c, type: 3}

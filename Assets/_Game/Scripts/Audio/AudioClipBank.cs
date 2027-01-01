@@ -59,5 +59,29 @@ namespace Game.Audio
         public AudioClip endingRedShift;
         public AudioClip[] infiltratorWalk;
         public AudioClip[] infiltratorRun;
+        public AudioClip[] astraBoltLaunch;
+        public AudioClip astraLanceTell;
+        public AudioClip astraLanceLaunch;
+        public AudioClip astraPullSuction;
+        public AudioClip astraPullRelease;
+        public AudioClip titanCoreAbsorb;
+        public AudioClip titanGrowthP2;
+        public AudioClip titanGrowthP3;
+        public AudioClip titanGrowthSettle;
+        public AudioClip titanSweepTell;
+        public AudioClip titanStompTell;
+        public AudioClip titanPalmSweep;
+        public AudioClip titanStomp;
+        public AudioClip titanFlickLaunch;
+        public AudioClip titanShockwaveTravelLoop;
+        public AudioClip titanShockwaveImpact;
+        public AudioClip titanPunchWindup;
+        public AudioClip titanPunchSlowMo;
+        public AudioClip titanSpectacleParry;
+        public AudioClip titanPunchHit;
+        public AudioClip energyRingWarning;
+        public AudioClip energyRingSpawn;
+        public AudioClip energyRingActiveLoop;
+        public AudioClip[] energyRingPassBy;
     }
 }

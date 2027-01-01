@@ -41,6 +41,8 @@ namespace Game.Bosses
         public bool NameplateVisible { get; private set; }
         public bool IntroIsRetry { get; private set; }
         public int PerfectParryCount => _perfectCount;
+        public string CurrentMoveId => _moveId;
+        public int BoltIndex => _boltsFired;
         public System.Action<float, float> OnBossPostureChanged;
 
         enum State { Intro, Idle, Attack, Recovery, Stagger, Broken, ForcedBroken, Deathblow, Transition, Shrink, Shutdown }
@@ -312,6 +314,16 @@ namespace Game.Bosses
 
             if (_transitionElapsed >= growStart)
             {
+                if (!_growthAudioStarted)
+                {
+                    _growthAudioStarted = true;
+                    CombatEvents.RaiseTitanGrowthStarted(gameObject, _phase - 1, _phase);
+                }
+                if (_phase == 2 && !_coreAbsorbFired)
+                {
+                    _coreAbsorbFired = true;
+                    CombatEvents.RaiseTitanCoreAbsorbed(gameObject);
+                }
                 float u = Mathf.Clamp01((_transitionElapsed - growStart) / growth);
                 transform.localScale = Vector3.one * Mathf.Lerp(start, target, u);
                 SetTitanVisible(true);
@@ -335,6 +347,7 @@ namespace Game.Bosses
             SetTitanVisible(true);
             SetPlayerLock(false);
             ApplyPalette();
+            CombatEvents.RaiseTitanGrowthEnded(gameObject, _phase);
         }
 
         static bool SkipPressed()
@@ -529,6 +542,8 @@ namespace Game.Bosses
             CurrentTelegraph = white ? TelegraphKind.WhiteParryable : TelegraphKind.RedUnparryable;
             SetTint(white ? Color.white : new Color(0.878f, 0.251f, 0.184f));
             CombatEvents.RaiseEnemyAttackStarted(gameObject, _attackId, CurrentTelegraph);
+            if (id == "punch" || id == "double")
+                CombatEvents.RaiseGiantPunchWindupStarted(gameObject, _attackId);
             if (id == "stomp" && player != null)
                 _stompPoint = player.position;
             if (id == "lance" && player != null)
@@ -540,6 +555,7 @@ namespace Game.Bosses
                 _lanceDir.Normalize();
             }
             _ringRadius = 0.4f;
+            _flickPassed = false;
         }
 
         void TickAttack(float dt)
@@ -577,6 +593,7 @@ namespace Game.Bosses
                 {
                     SpawnShot(false);
                     _boltsFired++;
+                    CombatEvents.RaiseEnemyAttackActive(gameObject, _attackId);
                     if (_boltsFired < 3)
                     {
                         _attackId = CombatEvents.NextAttackId();
@@ -647,7 +664,13 @@ namespace Game.Bosses
             }
             else if (move == "flick")
             {
-                hit = Mathf.Abs(Distance() - _ringRadius) < 0.9f && PlayerFeet() < 0.8f;
+                bool nearRing = Mathf.Abs(Distance() - _ringRadius) < 0.9f;
+                if (nearRing && PlayerFeet() >= 0.8f && !_flickPassed)
+                {
+                    _flickPassed = true;
+                    CombatEvents.RaiseEnergyRingPassBy("flick");
+                }
+                hit = nearRing && PlayerFeet() < 0.8f;
                 damage = 18f;
                 posture = 25f;
             }
@@ -728,6 +751,7 @@ namespace Game.Bosses
             Time.timeScale = titan != null ? titan.spectacleSlowMoScale : 0.2f;
             CurrentTelegraph = TelegraphKind.WhiteParryable;
             SetTint(Color.white);
+            CombatEvents.RaiseGiantPunchSlowMoStarted(gameObject, _attackId);
         }
 
         void TickSpectacle()
@@ -876,6 +900,7 @@ namespace Game.Bosses
             land.y = CoreHeight();
             _gauntlet.position = land;
             _gauntlet.localScale = Vector3.one * (_phase >= 3 ? 2.2f : 1.6f);
+            CombatEvents.RaiseTitanGauntletLanded(gameObject, _state == State.ForcedBroken);
         }
 
         void RecoverFromBreak()
@@ -981,6 +1006,10 @@ namespace Game.Bosses
             }
         }
 
+        bool _growthAudioStarted;
+        bool _coreAbsorbFired;
+        bool _flickPassed;
+
         public void EndDeathblowLock()
         {
             if (_pendingShutdown)
@@ -1003,6 +1032,8 @@ namespace Game.Bosses
                 _coreExposed = false;
                 _state = State.Transition;
                 _transitionElapsed = 0f;
+                _growthAudioStarted = false;
+                _coreAbsorbFired = false;
                 LastBanter = girl != null ? girl.phaseChange : "";
                 RaisePosture();
             }

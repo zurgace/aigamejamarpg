@@ -2749,3 +2749,16 @@ Clean thin dark outlines, crisp two-tone cel shading with one darker tone per co
 
 Redraw the first reference image as ONE full-body figure only: the same inventor woman in true left-facing side profile, facing left, on a plain light grey background. Correct her arm: in the first reference the side-view arm hangs straight down beside the apron. Both arms must be in the same A-pose. In a true side profile both arms overlap, so only ONE arm is visible: a straight arm angled forward and downward about 35 degrees below horizontal, elbow straight, with the open empty hand held out in front of the thigh, and clear grey background between that arm and the body. No arm hangs straight down. Use the second reference only as the arm-pose guide: its side-view arm angles forward and down in A-pose.
 Keep everything else exactly as the first reference: clearly adult woman in her mid-twenties, round glasses, shy-smart cute face with a small gentle smile, long wavy dark indigo hair to mid-back, fitted indigo work apron with lime trim and a lime waist tie over a fitted indigo armored bodysuit with a high closed collar, lime gloves, indigo boots with lime trim, one small prism lantern with an indigo frame and lime glow floating near her shoulder. Fully covered. Same clean flat cel-shaded anime style, clean thin dark outlines, two-tone cel shading. No text.
+
+## Added 2027-01-01: SFX set 7 — Sector 3 Astra and Titan
+
+27 original procedural sounds in Assets/_Game/Audio/sfx/2027-01-01-set7/: Astra's human-scale attacks, Titan Core absorption and growth, giant attacks, spectacle parry, shockwave and energy rings. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. Other fight moments reuse existing clips from earlier sets.
+
+| Tool | Version / model | What it produced | Date | License / terms link |
+| --- | --- | --- | --- | --- |
+| Grok Bot (AI) | Not shown | make_sfx_2027-01-01_set7.py, 27 procedural Sector 3 Astra and Titan SFX, set 7 README, and unity-audio-integration.md mappings | 2027-01-01 (ET) | [Verify official terms before submission](https://x.ai/legal/terms-of-service) |
+| Python | 3.13.5 | Ran synthesis and verification scripts | 2027-01-01 (ET) | [PSF License](https://docs.python.org/3/license.html) |
+| NumPy | 2.6.0 | Procedural synthesis | 2027-01-01 (ET) | [BSD-3-Clause](https://numpy.org/doc/stable/license.html) |
+| SciPy | 1.18.1 | Verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
+| python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
+| FFmpeg / ffprobe | 7.1.6-0+deb13u1 | Measured loudness and true peak; verified formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |

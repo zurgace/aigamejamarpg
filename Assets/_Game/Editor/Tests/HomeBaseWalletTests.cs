@@ -110,5 +110,45 @@ namespace Game.Tests
             Assert.AreEqual(0, _run.ScrapWallet);
             Assert.AreEqual(0, _run.Xp);
         }
+
+        [Test]
+        public void DuplicateRewardsDoNotCreditTwice()
+        {
+            Assert.IsTrue(_run.CreditScrap("robot_a", 8));
+            Assert.IsFalse(_run.CreditScrap("robot_a", 8));
+            Assert.IsTrue(_run.CollectCache("home_starter", 30));
+            Assert.IsFalse(_run.CollectCache("home_starter", 30));
+            _run.MarkSquadCleared("S1");
+            Assert.IsTrue(_run.SquadCleared("S1"));
+            _run.MarkSquadCleared("S1");
+            Assert.AreEqual(38, _run.ScrapWallet);
+            Assert.AreEqual(38, _run.Xp);
+        }
+
+        [Test]
+        public void RetryKeepsWalletAndSpentBalance()
+        {
+            _run.AddXp(218);
+            Assert.IsTrue(_run.TrySpendWallet(100));
+            Assert.AreEqual(118, _run.ScrapWallet);
+            Assert.AreEqual(218, _run.Xp);
+            Assert.AreEqual(118, _run.ScrapWallet);
+            Assert.AreEqual(218, _run.Xp);
+        }
+
+        [Test]
+        public void BeginRunResetsWallet()
+        {
+            _run.AddXp(80);
+            _run.GrantSignature("CommandSweep");
+            var girl = ScriptableObject.CreateInstance<Game.Data.GirlData>();
+            girl.id = "G1";
+            girl.displayName = "Lian";
+            _run.BeginRun(girl);
+            Assert.AreEqual(0, _run.ScrapWallet);
+            Assert.AreEqual(0, _run.Xp);
+            Assert.AreEqual(0, _run.OwnedAbilityCount);
+            Object.DestroyImmediate(girl);
+        }
     }
 }

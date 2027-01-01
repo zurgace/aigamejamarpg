@@ -45,6 +45,7 @@ namespace Game.Flow
         string _message;
         float _messageUntil;
         bool _eatInteract;
+        int _fallbackRetries;
 
         public static HomeBaseTravel Ensure()
         {
@@ -89,7 +90,7 @@ namespace Game.Flow
             var vitals = motor != null ? motor.GetComponent<PlayerVitals>() : null;
             if (!run.InRun || motor == null || vitals == null || !vitals.IsAlive)
                 return;
-            if (GearTearSequence.IsPlaying || DeathScreen.IsOpen || PauseMenu.IsPaused || BossFightNearby(motor.transform))
+            if (GearTearSequence.IsPlaying || DeathScreen.IsOpen || PauseMenu.IsPaused || BossFightNearby(motor.transform) || Game.Enemies.SquadTrigger.AnyEncounterActive())
                 return;
             if (!Application.CanStreamedLevelBeLoaded(GameFlow.HomeBaseScene))
             {
@@ -146,6 +147,7 @@ namespace Game.Flow
         {
             _goingHome = goingHome;
             _destination = scene;
+            _fallbackRetries = 0;
             _phase = Phase.FadingOut;
             _fade = 0f;
             IsReturning = !goingHome;
@@ -240,8 +242,9 @@ namespace Game.Flow
         {
             var run = RunState.Ensure();
             string fallback = _goingHome && run.HasReturnAnchor ? run.ReturnScene : (run.HasReturnAnchor ? run.ReturnCheckpointScene : run.CheckpointScene);
-            if (!string.IsNullOrEmpty(fallback) && Application.CanStreamedLevelBeLoaded(fallback))
+            if (_fallbackRetries < 3 && !string.IsNullOrEmpty(fallback) && Application.CanStreamedLevelBeLoaded(fallback))
             {
+                _fallbackRetries++;
                 _destination = fallback;
                 _goingHome = false;
                 IsReturning = true;
@@ -250,10 +253,27 @@ namespace Game.Flow
                 _phase = Phase.Loading;
                 return;
             }
+            RestoreAtSavedPrinter(run);
             _phase = Phase.Idle;
             IsReturning = false;
             RestoreControl();
             Show("Travel failed.");
+            Debug.LogWarning("Home base travel failed after 3 retries. Restored the player at the saved printer.");
+        }
+
+        static void RestoreAtSavedPrinter(RunState run)
+        {
+            var motor = FindAnyObjectByType<ThirdPersonPlayerController>();
+            if (motor == null || run == null || !run.HasReturnAnchor)
+                return;
+            var controller = motor.GetComponent<CharacterController>();
+            if (controller != null)
+                controller.enabled = false;
+            motor.transform.SetPositionAndRotation(run.ReturnPosition, run.ReturnRotation);
+            if (controller != null)
+                controller.enabled = true;
+            motor.ClearVelocity();
+            motor.SetCheckpoint(run.ReturnSpawnPosition);
         }
 
         void TickReturnPad()

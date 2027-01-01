@@ -27,6 +27,21 @@ namespace Game.Enemies
         public bool Latched => _latched;
         public int ClearBonusXp = 10;
 
+        public static bool AnyEncounterActive()
+        {
+            foreach (var trigger in FindObjectsByType<SquadTrigger>())
+            {
+                if (trigger == null || !trigger._latched)
+                    continue;
+                if (Game.Flow.RunState.Ensure().SquadCleared(trigger.squadId))
+                    continue;
+                if (trigger._director != null && trigger._director.Cleared)
+                    continue;
+                return true;
+            }
+            return false;
+        }
+
         public static void ResetActiveSquads()
         {
             foreach (var trigger in FindObjectsByType<SquadTrigger>())

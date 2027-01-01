@@ -768,6 +768,9 @@ namespace Game.Player
             var run = Game.Flow.RunState.Instance;
             float damage = run != null && run.Level >= 8 ? 28f : 20f;
             float posture = run != null && run.Level >= 8 ? 30f : 22f;
+            float scale = FallbackSignatureScale(run);
+            damage *= scale;
+            posture *= scale;
             Vector3 center = transform.position + transform.forward * 1.5f + Vector3.up;
             Collider[] hits = Physics.OverlapBox(center, new Vector3(0.75f, 1f, 1.5f), transform.rotation, hitMask, QueryTriggerInteraction.Ignore);
             int count = 0;
@@ -1221,6 +1224,23 @@ namespace Game.Player
             _quickDrawCooldown = Mathf.Max(0f, quickDraw);
             _pistonCooldown = Mathf.Max(0f, piston);
             _lanternCooldown = Mathf.Max(0f, lantern);
+        }
+
+        static float FallbackSignatureScale(Game.Flow.RunState run)
+        {
+            if (run == null || string.IsNullOrEmpty(run.SignatureAbility))
+                return 1f;
+            switch (run.SignatureAbility)
+            {
+                case "FoldstepDraw":
+                case "SecondStep":
+                case "CommandSweep":
+                case "CatchlineDraw":
+                case "WheelstepRhythm":
+                    return run.AbilityMultiplier(run.SignatureAbility);
+                default:
+                    return 1f;
+            }
         }
 
         float AbilityScale()

@@ -123,7 +123,7 @@ namespace Game.Flow
             const float width = 280f;
             float x = Screen.width * 0.5f - width * 0.5f;
             float y = Screen.height * 0.5f - 150f;
-            GUI.Box(new Rect(x, y, width, 300f), "Paused");
+            GUI.Box(new Rect(x, y, width, 340f), "Paused");
 
             var run = RunState.Instance;
             if (run != null && run.Lineup != null)
@@ -134,6 +134,8 @@ namespace Game.Flow
             DrawPauseButton(x, y + 138f, 2, "Quit to title");
             DrawPauseButton(x, y + 178f, 3, "Quit game");
             DrawPauseButton(x, y + 218f, 4, "Settings");
+            if (GUI.Button(new Rect(x + 40f, y + 258f, 200f, 28f), Game.Combat.GameFeel.ShakeEnabled ? "Shake: On" : "Shake: Off"))
+                Game.Combat.GameFeel.ShakeEnabled = !Game.Combat.GameFeel.ShakeEnabled;
         }
 
         void DrawPauseButton(float x, float y, int index, string label)

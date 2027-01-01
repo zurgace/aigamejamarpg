@@ -47,6 +47,11 @@ namespace Game.Player
         bool _deathblowPressedLatched;
         bool _lightPressedLatched;
         bool _heavyPressedLatched;
+        float _quickDrawBuffer;
+        float _quickDrawCooldown;
+        float _quickDrawTimer;
+        int _quickDrawPhase;
+        bool _quickDrawHit;
 
         public void Configure(CombatTuning combatTuning)
         {
@@ -73,6 +78,10 @@ namespace Game.Player
                 _lightPressedLatched = true;
             if (_input.HeavyPressed)
                 _heavyPressedLatched = true;
+            if (_input.QuickDrawPressed)
+                _quickDrawBuffer = 0.20f;
+            if (!(Time.timeScale <= 0f && !Game.Flow.PauseMenu.IsPaused))
+                _quickDrawBuffer -= Time.unscaledDeltaTime;
 
             CombatClock.Ensure();
             if (CombatClock.StepsThisFrame <= 0)
@@ -102,11 +111,23 @@ namespace Game.Player
                 return;
             }
 
+            if (_quickDrawCooldown > 0f)
+                _quickDrawCooldown -= dt;
+            if (_quickDrawPhase > 0)
+            {
+                TickQuickDraw(dt);
+                return;
+            }
+
             if (_performingDeathblow)
             {
                 TickDeathblow(dt);
                 return;
             }
+
+            TryStartQuickDraw();
+            if (_quickDrawPhase > 0)
+                return;
 
             UpdateParry(dt);
             UpdateDeathblowPrompt();
@@ -271,6 +292,90 @@ namespace Game.Player
             _hitThisSwing = false;
             _queuedLight = false;
             _queuedHeavy = false;
+            StepForward(heavy ? 0.5f : comboIndex >= 2 ? 0.5f : 0.3f);
+        }
+
+        void StepForward(float distance)
+        {
+            var controller = GetComponent<CharacterController>();
+            if (controller == null || distance <= 0f)
+                return;
+            Vector3 step = transform.forward * distance;
+            if (Physics.Raycast(transform.position + Vector3.up, transform.forward, distance + 0.4f, ~0, QueryTriggerInteraction.Ignore))
+                return;
+            controller.Move(step);
+        }
+
+        void TickQuickDraw(float dt)
+        {
+            _quickDrawTimer += dt;
+            if (_quickDrawPhase == 1 && _quickDrawTimer >= 0.20f)
+            {
+                _quickDrawPhase = 2;
+                _quickDrawTimer = 0f;
+                StepForward(1.5f);
+            }
+            else if (_quickDrawPhase == 2)
+            {
+                if (!_quickDrawHit)
+                    TryQuickDrawHit();
+                if (_quickDrawTimer >= 0.10f)
+                {
+                    _quickDrawPhase = 3;
+                    _quickDrawTimer = 0f;
+                }
+            }
+            else if (_quickDrawPhase == 3 && _quickDrawTimer >= 0.35f)
+            {
+                _quickDrawPhase = 0;
+            }
+        }
+
+        void TryStartQuickDraw()
+        {
+            if (_quickDrawBuffer <= 0f || _quickDrawCooldown > 0f || _phase != AttackPhase.Idle)
+                return;
+            if (_motor != null && !_motor.IsGrounded)
+                return;
+            _quickDrawBuffer = 0f;
+            var run = Game.Flow.RunState.Instance;
+            _quickDrawCooldown = run != null && run.Level >= 7 ? 3f : 4f;
+            _quickDrawPhase = 1;
+            _quickDrawTimer = 0f;
+            _quickDrawHit = false;
+            LastCombatEvent = "Reversed Tide";
+        }
+
+        void TryQuickDrawHit()
+        {
+            _quickDrawHit = true;
+            var run = Game.Flow.RunState.Instance;
+            float damage = run != null && run.Level >= 8 ? 28f : 20f;
+            float posture = run != null && run.Level >= 8 ? 30f : 22f;
+            Vector3 center = transform.position + transform.forward * 1.5f + Vector3.up;
+            Collider[] hits = Physics.OverlapBox(center, new Vector3(0.75f, 1f, 1.5f), transform.rotation, hitMask, QueryTriggerInteraction.Ignore);
+            int count = 0;
+            foreach (var hit in hits)
+            {
+                if (hit.transform == transform || hit.transform.IsChildOf(transform))
+                    continue;
+                var target = hit.GetComponentInParent<ICombatTarget>();
+                if (target == null || !target.IsAlive)
+                    continue;
+                target.ReceiveAttack(new AttackInfo
+                {
+                    Attacker = gameObject,
+                    Damage = damage,
+                    PostureDamage = posture,
+                    Telegraph = TelegraphKind.WhiteParryable,
+                    HitPoint = hit.ClosestPoint(center),
+                    HitDirection = transform.forward
+                });
+                Game.Combat.GameFeel.Impact(hit.ClosestPoint(center), true);
+                count++;
+                if (count >= 3)
+                    break;
+            }
         }
 
         void TickAttack(float dt)
@@ -397,6 +502,7 @@ namespace Game.Player
                 CombatEvents.RaisePlayerAttack(result, hit.gameObject, CombatEvents.NextAttackId());
                 _vitals?.AddFocus(tuning.hitFocusGain);
                 LastCombatEvent = _currentIsHeavy ? "Heavy hit" : $"Light {_comboIndex + 1}";
+                Game.Combat.GameFeel.Impact(hit.ClosestPoint(origin), _currentIsHeavy || _comboIndex >= 2);
                 break;
             }
         }

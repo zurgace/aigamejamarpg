@@ -16,8 +16,8 @@ namespace Game.Player
         public bool IsDashing { get; private set; }
         public bool IsWallRunning { get; private set; }
         public bool IsInvulnerable => _dashIFrameTimer >= 0f
-            && _dashIFrameTimer >= (tuning != null ? tuning.dashIFrameStart : 0.05f)
-            && _dashIFrameTimer <= (tuning != null ? tuning.dashIFrameEnd : 0.22f);
+            && _dashIFrameTimer >= (tuning != null ? tuning.dashIFrameStart : 0f)
+            && _dashIFrameTimer <= (tuning != null ? tuning.dashIFrameEnd : 0.20f);
         public Vector3 PlanarVelocity => new Vector3(_velocity.x, 0f, _velocity.z);
         public int AirDashChargesRemaining => _airDashCharges;
 
@@ -31,6 +31,8 @@ namespace Game.Player
         Vector3 _velocity;
         float _coyoteTimer;
         float _jumpBufferTimer;
+        float _dashBufferTimer;
+        bool _doubleJumpUsed;
         float _dashCooldownTimer;
         float _dashTimer;
         float _dashIFrameTimer = -1f;
@@ -87,7 +89,7 @@ namespace Game.Player
 
             if (_vitals != null && !_vitals.IsAlive)
             {
-                RetryAfterDeath();
+                Game.Flow.DeathScreen.Show(this);
                 return;
             }
 
@@ -131,6 +133,7 @@ namespace Game.Player
             if (IsGrounded)
             {
                 _coyoteTimer = tuning.coyoteTime;
+                _doubleJumpUsed = false;
                 ResetAirDash();
                 if (_velocity.y < 0f)
                     _velocity.y = -tuning.groundedStickForce;
@@ -145,6 +148,10 @@ namespace Game.Player
             _dashCooldownTimer -= dt;
             if (_input.JumpPressed)
                 _jumpBufferTimer = tuning.jumpBuffer;
+            if (_input.DashPressed)
+                _dashBufferTimer = tuning.actionBuffer > 0f ? tuning.actionBuffer : 0.20f;
+            if (Time.timeScale > 0f)
+                _dashBufferTimer -= dt;
         }
 
         void ApplyMove(float dt)
@@ -174,7 +181,8 @@ namespace Game.Player
             if (_jumpBufferTimer <= 0f)
                 return;
 
-            if (IsWallRunning)
+            var acrobatics = Game.Flow.RunState.Instance;
+            if (IsWallRunning && acrobatics != null && acrobatics.AcrobaticsUnlocked)
             {
                 WallJump();
                 _jumpBufferTimer = 0f;
@@ -188,6 +196,16 @@ namespace Game.Player
                 _jumpBufferTimer = 0f;
                 _jumpCutApplied = false;
                 IsGrounded = false;
+                return;
+            }
+
+            var run = Game.Flow.RunState.Instance;
+            if (!IsGrounded && run != null && run.DoubleJumpUnlocked && !_doubleJumpUsed)
+            {
+                _velocity.y = tuning.doubleJumpLaunch > 0f ? tuning.doubleJumpLaunch : 9.875f;
+                _doubleJumpUsed = true;
+                _jumpBufferTimer = 0f;
+                _jumpCutApplied = false;
             }
         }
 
@@ -208,8 +226,9 @@ namespace Game.Player
 
         void TryStartDash()
         {
-            if (!_input.DashPressed || _dashCooldownTimer > 0f)
+            if (_dashBufferTimer <= 0f || _dashCooldownTimer > 0f)
                 return;
+            _dashBufferTimer = 0f;
             if (!IsGrounded && _airDashCharges <= 0)
                 return;
 
@@ -288,6 +307,9 @@ namespace Game.Player
 
         void TryStartWallRun()
         {
+            var run = Game.Flow.RunState.Instance;
+            if (run == null || !run.AcrobaticsUnlocked)
+                return;
             if (IsGrounded || IsWallRunning)
                 return;
             if (_input.Move.sqrMagnitude < 0.04f)
@@ -408,13 +430,18 @@ namespace Game.Player
                 _vitals.ApplyFallDamage(tuning.fallRespawnHpFraction);
             if (_vitals != null && !_vitals.IsAlive)
             {
-                RetryAfterDeath();
+                Game.Flow.DeathScreen.Show(this);
                 return;
             }
 
             MoveToCheckpoint();
             Game.Enemies.SquadTrigger.ResetActiveSquads();
             Respawned?.Invoke();
+        }
+
+        public void RetryNow()
+        {
+            RetryAfterDeath();
         }
 
         void RetryAfterDeath()
@@ -433,14 +460,12 @@ namespace Game.Player
             string scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
             if (run != null && run.InRun && scene == Game.Flow.GameFlow.BossScene)
             {
-                run.SetCheckpoint("CP2", Game.Flow.GameFlow.Sector1Scene, new Vector3(0f, -25.1f, 642f));
-                Game.Flow.GameFlow.Load(Game.Flow.GameFlow.Sector1Scene);
+                FindAnyObjectByType<Game.Bosses.DuelistBossController>()?.RetryEncounter();
                 return;
             }
             if (run != null && run.InRun && scene == Game.Flow.GameFlow.Sector3ArenaScene)
             {
-                run.SetCheckpoint("S3_GATE", Game.Flow.GameFlow.Sector3Scene, new Vector3(23.81f, -47.1f, 50f));
-                Game.Flow.GameFlow.Load(Game.Flow.GameFlow.Sector3Scene);
+                FindAnyObjectByType<Game.Bosses.ConductorBossController>()?.RetryEncounter();
                 return;
             }
             if (run != null && run.InRun && scene == Game.Flow.GameFlow.FinalScene)

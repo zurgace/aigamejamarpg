@@ -34,7 +34,7 @@ namespace Game.Greybox
         void Update()
         {
             var run = RunState.Ensure();
-            bool printed = run.TemperedEdge + run.PostureBreaker + run.ReinforcedPlating + run.TwinThrusters > 0;
+            bool printed = run.CacheCollected("home_starter") || run.TemperedEdge + run.PostureBreaker + run.ReinforcedPlating + run.TwinThrusters > 0;
             var lift = GameObject.Find("HomeLift");
             if (lift != null)
                 lift.GetComponent<Renderer>().material.color = printed ? new Color(0.24f, 0.78f, 0.85f) : new Color(0.25f, 0.25f, 0.28f);

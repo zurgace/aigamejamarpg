@@ -164,7 +164,7 @@ namespace Game.Flow
 
             GUI.Label(new Rect(60, 250, 460, 40), Details[_selected]);
             int cost = NextCost(Ids[_selected], run.UpgradeLevel(Ids[_selected]));
-            GUI.Label(new Rect(60, 290, 300, 22), cost > 0 ? "Cost " + cost : "Maxed");
+            GUI.Label(new Rect(60, 290, 300, 22), cost > 0 ? "Free" : "Maxed");
             if (_printLeft > 0f)
                 GUI.Label(new Rect(60, 320, 300, 22), "Printing...");
             if (!string.IsNullOrEmpty(_denyMessage))
@@ -230,7 +230,7 @@ namespace Game.Flow
             var run = RunState.Ensure();
             string id = Ids[_selected];
             int level = run.UpgradeLevel(id);
-            int cost = NextCost(id, level);
+            int cost = 0;
             bool locked = id == "twin_thrusters" && !run.Sector1Blueprint;
             if (locked)
             {

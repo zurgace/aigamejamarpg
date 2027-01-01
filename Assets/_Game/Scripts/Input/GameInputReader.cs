@@ -23,6 +23,7 @@ namespace Game.Input
         public bool ParryHeld { get; private set; }
         public bool DeathblowPressed { get; private set; }
         public bool LockOnPressed { get; private set; }
+        public bool QuickDrawPressed { get; private set; }
 
         InputAction _move;
         InputAction _look;
@@ -34,6 +35,7 @@ namespace Game.Input
         InputAction _parry;
         InputAction _deathblow;
         InputAction _lockOn;
+        InputAction _quickDraw;
 
         void Awake()
         {
@@ -81,6 +83,7 @@ namespace Game.Input
             ParryHeld = false;
             DeathblowPressed = false;
             LockOnPressed = false;
+            QuickDrawPressed = false;
         }
 
         void Update()
@@ -105,6 +108,7 @@ namespace Game.Input
             ParryHeld = _parry.IsPressed();
             DeathblowPressed = _deathblow.WasPressedThisFrame();
             LockOnPressed = _lockOn.WasPressedThisFrame();
+            QuickDrawPressed = _quickDraw.WasPressedThisFrame();
         }
 
         void BuildActions()
@@ -137,6 +141,8 @@ namespace Game.Input
             _lockOn = new InputAction("LockOn", InputActionType.Button);
             _lockOn.AddBinding("<Mouse>/middleButton");
             _lockOn.AddBinding("<Gamepad>/rightStickPress");
+
+            _quickDraw = Button("QuickDraw", "<Keyboard>/v", "<Gamepad>/dpad/right");
         }
 
         static InputAction Button(string name, string keyboardOrMouse, string gamepad)
@@ -159,6 +165,7 @@ namespace Game.Input
             _parry?.Enable();
             _deathblow?.Enable();
             _lockOn?.Enable();
+            _quickDraw?.Enable();
         }
 
         void DisableAll()
@@ -173,6 +180,7 @@ namespace Game.Input
             _parry?.Disable();
             _deathblow?.Disable();
             _lockOn?.Disable();
+            _quickDraw?.Disable();
         }
 
         void DisposeAll()
@@ -187,6 +195,7 @@ namespace Game.Input
             _parry?.Dispose();
             _deathblow?.Dispose();
             _lockOn?.Dispose();
+            _quickDraw?.Dispose();
         }
     }
 }

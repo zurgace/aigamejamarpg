@@ -121,7 +121,12 @@ namespace Game.Flow
             var run = RunState.Ensure();
             run.ClaimGear(_gearId);
             if (_sectorId == "sector1")
+            {
                 run.UnlockSector1Blueprint();
+                run.UnlockDoubleJump();
+            }
+            if (_sectorId == "sector2")
+                run.UnlockAcrobatics();
             if (run.CreditScrap(_scrapSlot, _scrap) && playIntake)
             {
                 Vector3 source = _boss != null ? _boss.position : Vector3.zero;

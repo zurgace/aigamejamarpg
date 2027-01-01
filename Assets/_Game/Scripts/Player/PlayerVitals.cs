@@ -27,9 +27,15 @@ namespace Game.Player
         public bool IsStaggered { get; private set; }
         public bool IsGuarding { get; set; }
         public float Hp => _hp;
-        public float MaxHp => tuning != null ? tuning.playerMaxHp : 100f;
+        public float MaxHp => (tuning != null ? tuning.playerMaxHp : 100f) + LevelBonus() * 10f;
         public float Posture => _posture;
-        public float MaxPosture => tuning != null ? tuning.playerPostureMax : 100f;
+        public float MaxPosture => (tuning != null ? tuning.playerPostureMax : 100f) + LevelBonus() * 5f;
+
+        static int LevelBonus()
+        {
+            var run = Game.Flow.RunState.Instance;
+            return run != null && run.InRun ? Mathf.Max(0, run.Level - 1) : 0;
+        }
         public float Focus { get; private set; }
 
         ParryResolver _resolver;
@@ -150,6 +156,13 @@ namespace Game.Player
 
             int attackId = attack.AttackId != 0 ? attack.AttackId : (_resolver != null ? _resolver.NextAttackId() : 0);
             _resolver?.Emit(ParryResolver.FromParry(result), attack.Attacker, gameObject, attackId);
+        }
+
+        public void RestoreLevelGain(float amount)
+        {
+            if (!IsAlive || amount <= 0f)
+                return;
+            _hp = Mathf.Min(MaxHp, _hp + amount);
         }
 
         public void ApplyFallDamage(float fraction)

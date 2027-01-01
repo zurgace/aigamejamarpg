@@ -41,9 +41,9 @@ namespace Game.Greybox
             Deck("MVP_G09", 200f, 204f, 6f, -4f);
             Deck("MVP_G10", 222f, 226f, 6f, -4f);
             Deck("MVP_G11", 244f, 248f, 6f, -4f);
-            Wall("Wall_G09", 4.25f, 194f, 210f, -4f);
-            Wall("Wall_G10", -4.25f, 216f, 232f, -4f);
-            Wall("Wall_G11", 4.25f, 238f, 254f, -4f);
+            Wall("Wall_G09", 4.25f, 194f, 210f, -4f, false);
+            Wall("Wall_G10", -4.25f, 216f, 232f, -4f, false);
+            Wall("Wall_G11", 4.25f, 238f, 254f, -4f, false);
 
             Deck("W1", 208f, 218f, 8f, -4f);
             Deck("W2", 230f, 240f, 8f, -4f);
@@ -233,9 +233,11 @@ namespace Game.Greybox
             mover.travel = travel;
         }
 
-        static void Wall(string name, float x, float z0, float z1, float midY)
+        static void Wall(string name, float x, float z0, float z1, float midY, bool runnable = true)
         {
             var go = Box(name, new Vector3(x, midY, (z0 + z1) * 0.5f), new Vector3(0.5f, 6f, z1 - z0), new Color(0.13f, 0.78f, 0.85f));
+            if (!runnable)
+                return;
             go.layer = 8;
             go.tag = "WallRunnable";
         }

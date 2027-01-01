@@ -101,9 +101,8 @@ namespace Game.Greybox
             GreyboxPlay.Box("T0_Runup", new Vector3(0f, -0.25f, 20f), new Vector3(8f, 0.5f, 8f), deck);
             GreyboxPlay.Box("T0_Combat", new Vector3(0f, -0.25f, 40f), new Vector3(16f, 0.5f, 16f), deck);
             GreyboxPlay.Box("T0_WallRunup", new Vector3(0f, -0.25f, 54f), new Vector3(8f, 0.5f, 12f), deck);
-            var wall = GreyboxPlay.Box("T0_Wall", new Vector3(4.25f, 3f, 66f), new Vector3(0.5f, 6f, 12f), new Color(0.13f, 0.78f, 0.85f));
-            wall.layer = 8;
-            wall.tag = "WallRunnable";
+            GreyboxPlay.Box("T0_Wall", new Vector3(4.25f, 3f, 66f), new Vector3(0.5f, 6f, 12f), new Color(0.13f, 0.78f, 0.85f));
+            GreyboxPlay.Box("T0_Step", new Vector3(0f, -0.25f, 66f), new Vector3(4f, 0.5f, 4f), deck);
             GreyboxPlay.Box("T0_Land", new Vector3(0f, -0.25f, 76f), new Vector3(8f, 0.5f, 8f), deck);
             Checkpoint("T0", new Vector3(0f, 0.9f, 2f), new Vector3(0f, 1f, 2f));
             Checkpoint("T0_Combat", new Vector3(0f, 0.9f, 34f), new Vector3(0f, 1f, 34f));

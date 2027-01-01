@@ -23,6 +23,10 @@ namespace Game.Flow
         public int ReinforcedPlating { get; private set; }
         public int TwinThrusters { get; private set; }
         public int HairIndex { get; private set; }
+        public int Level { get; private set; } = 1;
+        public int Xp { get; private set; }
+        public bool DoubleJumpUnlocked { get; private set; }
+        public bool AcrobaticsUnlocked { get; private set; }
         public bool Sector1Blueprint { get; private set; }
         public string PendingUpgradeId { get; private set; }
         readonly System.Collections.Generic.HashSet<string> _creditedSlots = new System.Collections.Generic.HashSet<string>();
@@ -100,6 +104,10 @@ namespace Game.Flow
             ChosenName = chosen.displayName;
             InRun = true;
             Scrap = 0;
+            Level = 1;
+            Xp = 0;
+            DoubleJumpUnlocked = false;
+            AcrobaticsUnlocked = false;
             TemperedEdge = 0;
             PostureBreaker = 0;
             ReinforcedPlating = 0;
@@ -127,6 +135,10 @@ namespace Game.Flow
             ChosenName = null;
             Lineup = null;
             Scrap = 0;
+            Level = 1;
+            Xp = 0;
+            DoubleJumpUnlocked = false;
+            AcrobaticsUnlocked = false;
             TemperedEdge = 0;
             PostureBreaker = 0;
             ReinforcedPlating = 0;
@@ -267,6 +279,7 @@ namespace Game.Flow
             if (string.IsNullOrEmpty(slotId) || amount <= 0 || !_creditedSlots.Add(slotId))
                 return false;
             Scrap += amount;
+            AddXp(amount);
             return true;
         }
 
@@ -275,7 +288,41 @@ namespace Game.Flow
             if (!_collectedCaches.Add(cacheId))
                 return false;
             Scrap += amount;
+            AddXp(amount);
             return true;
+        }
+
+        static readonly int[] LevelXp = { 0, 0, 60, 135, 210, 290, 440, 550, 720, 780, 840 };
+
+        public void AddXp(int amount)
+        {
+            if (amount <= 0 || Level >= 10)
+                return;
+            Xp += amount;
+            int before = Level;
+            while (Level < 10 && Xp >= LevelXp[Level + 1])
+                Level++;
+            if (Level > before)
+            {
+                var vitals = Object.FindAnyObjectByType<Game.Player.PlayerVitals>();
+                vitals?.RestoreLevelGain((Level - before) * 10f);
+            }
+        }
+
+        public void UnlockDoubleJump()
+        {
+            DoubleJumpUnlocked = true;
+        }
+
+        public void UnlockAcrobatics()
+        {
+            AcrobaticsUnlocked = true;
+        }
+
+        public void GrantMvpSector3Bonus()
+        {
+            if (_creditedSlots.Add("mvp_sector3_transition"))
+                AddXp(191);
         }
 
         public bool CacheCollected(string cacheId) => _collectedCaches.Contains(cacheId);

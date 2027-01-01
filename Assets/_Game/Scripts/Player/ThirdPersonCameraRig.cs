@@ -46,6 +46,10 @@ namespace Game.Player
 
         public void Shake(float amplitude, float seconds)
         {
+            if (!Game.Combat.GameFeel.ShakeEnabled)
+                return;
+            if (amplitude < _shakeAmplitude && _shakeTime > 0f)
+                return;
             _shakeAmplitude = amplitude;
             _shakeTime = seconds;
         }

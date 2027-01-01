@@ -28,8 +28,10 @@ MonoBehaviour:
   dashDistance: 5
   dashDuration: 0.18
   dashCooldown: 0.45
-  dashIFrameStart: 0.05
-  dashIFrameEnd: 0.22
+  dashIFrameStart: 0
+  dashIFrameEnd: 0.2
+  actionBuffer: 0.2
+  doubleJumpLaunch: 9.875
   airDashCharges: 1
   wallRunMaxTime: 1.6
   wallRunSpeed: 8.5

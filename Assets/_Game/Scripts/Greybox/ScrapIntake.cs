@@ -18,6 +18,8 @@ namespace Game.Greybox
     {
         public const float Radius = 8f;
         public const float PullSeconds = 0.40f;
+        static readonly GameObject[] Pool = new GameObject[16];
+        static int _poolIndex;
 
         public static void Play(string sourceId, int amount, ScrapIntakeKind kind, Vector3 source)
         {
@@ -30,13 +32,22 @@ namespace Game.Greybox
             int bits = Mathf.Clamp(amount / 4, 2, 6);
             for (int i = 0; i < bits; i++)
             {
-                var bit = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                bit.name = "ScrapBit";
+                var bit = Pool[_poolIndex];
+                if (bit == null)
+                {
+                    bit = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    bit.name = "ScrapBit";
+                    Pool[_poolIndex] = bit;
+                }
+                _poolIndex = (_poolIndex + 1) % Pool.Length;
+                bit.SetActive(true);
                 bit.transform.position = source + Random.insideUnitSphere * 0.25f;
                 bit.transform.localScale = Vector3.one * 0.12f;
                 Object.Destroy(bit.GetComponent<Collider>());
                 GreyboxPlay.Tint(bit, new Color(0f, 0.941f, 1f));
-                var flyer = bit.AddComponent<ScrapBitFlyer>();
+                var flyer = bit.GetComponent<ScrapBitFlyer>();
+                if (flyer == null)
+                    flyer = bit.AddComponent<ScrapBitFlyer>();
                 flyer.Begin(palm, fallback, PullSeconds);
             }
         }
@@ -95,7 +106,7 @@ namespace Game.Greybox
                 _thread.SetPosition(1, transform.position);
             }
             if (u >= 1f)
-                Destroy(gameObject);
+                gameObject.SetActive(false);
         }
     }
 }

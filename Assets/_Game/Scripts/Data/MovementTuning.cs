@@ -26,8 +26,10 @@ namespace Game.Data
         public float dashDistance = 5.0f;
         public float dashDuration = 0.18f;
         public float dashCooldown = 0.45f;
-        public float dashIFrameStart = 0.05f;
-        public float dashIFrameEnd = 0.22f;
+        public float dashIFrameStart = 0.00f;
+        public float dashIFrameEnd = 0.20f;
+        public float actionBuffer = 0.20f;
+        public float doubleJumpLaunch = 9.875f;
         public int airDashCharges = 1;
 
         [Header("Wall-run")]

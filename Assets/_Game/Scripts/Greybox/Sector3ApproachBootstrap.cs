@@ -19,6 +19,8 @@ namespace Game.Greybox
             GreyboxPlay.EnsureLight();
             BuildRoute();
             var run = RunState.Ensure();
+            if (run.InRun)
+                run.GrantMvpSector3Bonus();
             Vector3 start = new Vector3(23.96f, 0.9f, 1.41f);
             Vector3 spawn = start;
             if (run.InRun)

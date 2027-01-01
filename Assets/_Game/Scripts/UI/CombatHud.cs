@@ -30,7 +30,7 @@ namespace Game.UI
         void HandleLevelUp(int level)
         {
             string toast = level == 3 ? "Level 3 — Closing Current. Light ×4."
-                : level == 4 ? "Level 4 — Anvil Rise. Hold Heavy."
+                : level == 4 ? "Level 4 — Anvil Rise. Hold Heavy, then release."
                 : level == 5 ? "Level 5 — Crosswind Pair and Drop Anchor. Air attacks unlocked."
                 : level == 6 ? "Level 6 — Backcurrent. Light after a perfect parry."
                 : "Level " + level;

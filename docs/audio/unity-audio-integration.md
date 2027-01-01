@@ -13,6 +13,7 @@ Master                         user master volume
 ├── Music                      user music volume; Lowpass for pause and slow-mo; Highpass for combat
 │   ├── Music_Sector           duck gain; Sector stems: Base, Traversal, Combat rhythm, Combat guitars
 │   ├── Music_Boss             duck gain; boss stems: leads and band for each phase
+│   └── Music_Stings           posture-break, deathblow, victory, defeat and music-box stings
 ├── Ambience                   user ambience volume
 │   └── Ambience_Bed           duck gain; sector, printer and boss pre-fight loops
 ├── SFX                        user SFX volume
@@ -28,8 +29,7 @@ Master                         user master volume
 │   │       ├── SFX_Boss_Shutdown    Astra and Vela shutdown; ducked under gear-tear (proposed)
 │   │       └── SFX_Boss_Overdrive   Rhea overdrive loop; ducked under telegraphs (proposed)
 │   ├── SFX_Telegraph          white/red attack warnings; never ducked
-│   ├── SFX_World              scrap pickups, printer, environment one-shots
-│   └── Stingers               phase-transition, deathblow sting and nameplate slam; follows the SFX slider, not Music
+│   └── SFX_World              scrap pickups, printer, environment one-shots
 ├── UI                         user UI volume; never ducked
 └── Comms                      reserved for comms or loudspeaker cues
 ~~~
@@ -258,8 +258,8 @@ Volume is the AudioSource volume multiplier on top of the file's baked level. Pi
 | `Assets/_Game/Audio/sfx/2027-01-01-set3/glaive_swing_03.wav` | `OnEnemyAttackActive` (first active frame), Boss #1 or another Duelist boss using the glaive moveset; select the swing by `attackId`. Stop or cut if the attack is interrupted by a break; quicker follow-up hits | `SFX/SFX_Enemy/SFX_Enemy_Boss` | `glaive_swing` (01-03) | Pitch 0.95-1.05; vol 0.85-1.00 | Partial 3D, 0.6 |
 | `Assets/_Game/Audio/sfx/2027-01-01-set3/boss_stagger_01.wav` | `OnBossStaggered` (3 perfect parries in a row, 1.5 s stagger) | `SFX/SFX_Enemy/SFX_Enemy_Boss` | Fixed | Pitch 0.98-1.02; vol 1.00 | Partial 3D, 0.5 |
 | `Assets/_Game/Audio/sfx/2027-01-01-set3/deathblow_prompt_01.wav` | `OnBossBroken` (normal or forced), when the deathblow prompt appears. Play about 0.15-0.25 s after `posture_break` so they do not mask each other (assumption) | `SFX/SFX_Combat/SFX_Finisher` | Fixed | Pitch 1.00; vol 1.00 | 2D, 0 |
-| `Assets/_Game/Audio/sfx/2027-01-01-set3/phase_transition_stinger_01.wav` | Non-final Sector 1 deathblow. The 2.667 s file and the 2.667 s transition timer both start at the deathblow press. Playback starts on that press, from the beginning of the file, and Phase 2 starts 2.667 s later. Routed to `SFX/Stingers`, not Music. Do not play it on the final deathblow | `SFX/Stingers` | Fixed | Pitch 1.00; vol 1.00 | 2D, 0 |
-| `Assets/_Game/Audio/sfx/2027-01-01-set3/nameplate_slam_01.wav` | `OnBossNameplate`, first intro at 2.67 s (downbeat of bar 3). On retry the nameplate shows at the start of the 2.67 s retry intro (proposed), so play it on `OnBossIntroStarted` with `isRetry = true` **(assumption)** | `SFX/Stingers` | Fixed | Pitch 1.00; vol 1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/phase_transition_stinger_01.wav` | `OnDeathblowStarted` for a non-final deathblow (segment 1). The 2.667 s file spans the deathblow and the phase transition (2.67 s, 2 bars at 180 BPM, from the deathblow start) and ends when Phase 2 starts. Do not play it on the final deathblow **(assumption: start point)** | `Music/Music_Stings` | Fixed | Pitch 1.00; vol 1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set3/nameplate_slam_01.wav` | `OnBossNameplate`, first intro at 2.67 s (downbeat of bar 3). On retry the nameplate shows at the start of the 2.67 s retry intro (proposed), so play it on `OnBossIntroStarted` with `isRetry = true` **(assumption)** | `SFX/SFX_World` | Fixed | Pitch 1.00; vol 1.00 | 2D, 0 |
 | `Assets/_Game/Audio/sfx/2027-01-01-set3/boss_shutdown_01.wav` | `OnBossShutdown`, start of the 2.5 s defeat Timeline. Replaces the temporary `robot_enemy_destroy` reuse | `SFX/SFX_Enemy/SFX_Enemy_Boss` | Fixed | Pitch 1.00; vol 1.00 | Partial 3D, 0.5 |
 | `Assets/_Game/Audio/sfx/2027-01-01-set3/perfect_parry_01.wav` | Player-side `OnParryResolved` with `result = Perfect`. Replaces the temporary use of `parry_clang_02`/`04` | `SFX/SFX_Combat/SFX_Parry` | `perfect_parry` (01-04) | Pitch 1.00-1.03; vol 0.97-1.00 | Partial 3D, 0.3 |
 | `Assets/_Game/Audio/sfx/2027-01-01-set3/perfect_parry_02.wav` | Player-side `OnParryResolved` with `result = Perfect`. Replaces the temporary use of `parry_clang_02`/`04` | `SFX/SFX_Combat/SFX_Parry` | `perfect_parry` (01-04) | Pitch 1.00-1.03; vol 0.97-1.00 | Partial 3D, 0.3 |
@@ -572,7 +572,7 @@ Intended location: `Assets/_Game/Audio/sfx/2027-01-01-set13/`. Sources: GDD v0.6
 
 Default event: `OnEnemyAttackStarted(enemyId, attackId, telegraphColor)` at startup frame 0, once per hit. Each row below lists the enemy and stable attack keys.
 
-The local Unity snapshot `a local Unity snapshot (rr21)` uses `OnEnemyAttackStarted(GameObject, int attackId, TelegraphKind)`. Most controllers allocate that integer with `CombatEvents.NextAttackId()`, so it identifies an attack instance and changes every time. Resolve the stable key from the enemy when handling the event, as `PrototypeAudio.HandleEnemyAttackStarted()` already does: `DuelistBossController.CurrentHitId`, `SquadRobot.CurrentHitId`, `ConductorBossController.CurrentMoveId` or `HeptarchBossController.CurrentMoveId`. Expose equivalent stable keys for Iris and the substitute bosses; Iris currently sends the constant 1. Keep the runtime `attackId` for tracking and cancelling that instance. Alternatively, register each runtime `attackId` against its stable move key before emitting the event. Key the lookup table by **enemy type + stable key**, because keys such as `sweep` and `charge` are shared by different controllers.
+The local Unity snapshot `(local)` uses `OnEnemyAttackStarted(GameObject, int attackId, TelegraphKind)`. Most controllers allocate that integer with `CombatEvents.NextAttackId()`, so it identifies an attack instance and changes every time. Resolve the stable key from the enemy when handling the event, as `PrototypeAudio.HandleEnemyAttackStarted()` already does: `DuelistBossController.CurrentHitId`, `SquadRobot.CurrentHitId`, `ConductorBossController.CurrentMoveId` or `HeptarchBossController.CurrentMoveId`. Expose equivalent stable keys for Iris and the substitute bosses; Iris currently sends the constant 1. Keep the runtime `attackId` for tracking and cancelling that instance. Alternatively, register each runtime `attackId` against its stable move key before emitting the event. Key the lookup table by **enemy type + stable key**, because keys such as `sweep` and `charge` are shared by different controllers.
 
 Unmarked keys exist in that local snapshot. Keys marked **(proposed)** are audio lookup names to assign to the named move, using the codes in the substitute boss specs where those specs provide them. Any implementation with different IDs can bind those existing IDs to the same clips.
 
@@ -1083,3 +1083,78 @@ GDD v0.5 resolves the earlier timing conflicts. The values below are the resolve
 `PrototypeAudio` plays clips from `Resources/Audio/AudioClipBank`. Guard plays the renamed set 4 `player_guard` clips through the `playerGuard` slot, with set 3 `guardBlock` as fallback. `OnPlayerAttackResolved` plays `katanaHit` on a boss or non-robot target, `robotEnemyHit` on a squad robot or the test dummy, `enemyBlock` on `Blocked`, and `enemyArmoredHit` on `Armored`. A boss hit during armor raises `Armored`. Telegraph, low-sweep scrape, and Gunner charge play from `OnEnemyAttackStarted`. Glaive swing, Striker swing and Gunner shot play from `OnEnemyAttackActive`. Lancer cloak-out plays from `OnEnemyCloakChanged`: `Revealing` uses `lancer_cloak_out_01`, and a player-hit reveal uses `lancer_cloak_out_02`. `OnEnemyAttackStarted` does not play cloak-out.
 
 10. **Lancer cloak-out timing (resolved in GDD v0.5.4).** Cloak-out audio and VFX hook `OnEnemyCloakChanged(enemyId, Revealing)` on frame 0 of the 24f Reveal state, at least 0.40 s before `OnEnemyAttackStarted`. A player hit reveals through the same event and plays `lancer_cloak_out_02`, with no attack following. `OnEnemyAttackStarted` plays only the telegraph.
+
+<!-- set23:start -->
+## Appendix: Set 23 — Miyako and Sector 4 placeholders
+
+Intended location: `Assets/_Game/Audio/sfx/2027-01-01-set23/`. Stretch content. Sources: `docs/design/sector4-handoff.md`, `docs/design/sector4-miyako-stretch-spec.md` and `docs/GDD.md` v0.7.0 on claude-mode at `e0fef87`. The audio requirements are unchanged from `6466d10`, which was used to generate the files. File names and audio IDs match the handoff exactly. The Miyako-specific curse events are those listed in spec §8 (**PROPOSED**) and still need to be wired in Unity.
+
+The handoff has 24 audio entries: 18 SFX entries producing **21 files**, two music entries and four banter entries. Music and banter remain placeholders without files. This set was newly synthesized rather than derived from existing recordings or clips. There is no separate lantern ambience loop in the list; lantern flame texture is part of `ambience_lantern_ward_loop`.
+
+Import one-shots as ADPCM or PCM, Decompress On Load, Force to Mono, Normalize off. Use PCM or high-quality Vorbis for loops. Import the stereo ambience without forcing mono, preferably as Vorbis, Compressed In Memory. Loop whole files.
+
+**Lethal warning and mixing.** When Miyako is channelling a heal and 6 × curse stacks ≥ current player HP, play `miyako_curse_lethal_warning_01` once on a dedicated 2D `UI` source that is never ducked and is reserved from voice stealing. It lasts 1.00 s: two heavy dry knocks followed by a rough, dissonant tone rising from 880 to 1760 Hz. It differs from the short, soft curse-stack tones, the bright white telegraph chimes and the lower red telegraph alarms. Then play `miyako_curse_lethal_tick_01` every 0.5 s while still lethal. The handoff and spec §7.2 define this separate repeating tick; GDD §6.5 and spec §4.10 instead say the initial warning repeats every 0.5 s. Use only one repeat pattern. While lethal, duck the heal channel, ambience and curse-stack audio by −6 dB on their AudioSources; release over 150 ms when the warning clears **(proposed)**. Keep overlapping white and red attack telegraphs at full level.
+
+Stop all lethal audio with a 20 ms fade on `OnCurseLethalWarningCleared`, `OnMiyakoHealCompleted(stacksHit)`, `OnMiyakoHealInterrupted`, player death or reset. If the same channel becomes lethal again, start the initial warning again.
+
+**Other rules.** Use existing shared white telegraphs for M1, M5 and M8, and red telegraphs for M2, M4, M6 and M7; M3 and M9 have no colored telegraph. Play contact sounds only from player-side `OnParryResolved`. Curse bolts cannot be parried, guarded or reflected. M6 lantern burst also adds a curse stack through `OnCurseStackChanged(stacks)`. For M7, limit simultaneous bolt-launch copies to two **(proposed)**. If the curse kills the player, play only `miyako_curse_kill_01` instead of `miyako_heal_sour_01`; resolve both events in the same frame and choose one sound. Ward cleansing plays `miyako_ward_cleanse_01` only, without also playing `miyako_curse_strip_01`. Stop Miyako loops on encounter reset, player death, shutdown or scene unload. Reuse shared staff impact and parry sounds for M1 and M5, `boss_shutdown_01` for defeat and the shared gear-tear; duck her shutdown under the gear-tear as agreed for Astra and Vela. M8 can be reflected by a perfect parry; there is no dedicated M8 reflection sound in this set. Nothing needs to sync to 145 BPM.
+
+| File | Trigger | Mixer group | Variation | Pitch / volume | Spatial |
+| --- | --- | --- | --- | --- | --- |
+| No file: `music_miyako_boss` | Miyako boss fight starts; 145 BPM is only the spec timing target; Placeholder / TBD; music is on hold | `Music` | `music_miyako_boss` | — | 2D, 0 |
+| No file: `music_sector4_lantern_ward` | Enter Sector 4 Lantern Ward corridor; Placeholder / TBD; music is on hold | `Music` | `music_sector4_lantern_ward` | — | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set23/ambience_lantern_ward_loop.wav` | Enter Sector 4 Lantern Ward; crossfade in over 1-2 s, continue through the Miyako fight, and crossfade out when leaving through the drop shaft or unloading the scene | `Ambience/Ambience_Bed` | `ambience_lantern_ward_loop` | Pitch 1.00; vol 0.70 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_staff_knock_01.wav` | OnBossIntroStarted(boss id, isRetry), Miyako, once on the staff-tap animation frame; first intro and retry | `SFX/SFX_Enemy/SFX_Enemy_Boss` | `miyako_staff_knock_01` | Pitch 1.00; vol 0.80 | 3D, 0.7 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_staff_swing_01.wav` | OnEnemyAttackActive, Miyako M1 staff strike combo, each of the two hits | `SFX/SFX_Enemy/SFX_Enemy_Boss` | `miyako_staff_swing_01` | Pitch 1.00; vol 0.80 | 3D, 0.7 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_staff_swing_02.wav` | OnEnemyAttackActive, Miyako M5 staff sweep | `SFX/SFX_Enemy/SFX_Enemy_Boss` | `miyako_staff_swing_02` | Pitch 1.00; vol 0.80 | 3D, 0.7 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_curse_bolt_launch_01.wav` | OnProjectileFired(projectile id, shooter id), Miyako M2, M4 and M7, each curse bolt | `SFX/SFX_Enemy/SFX_Enemy_Boss` | `miyako_curse_bolt_launch_01` | Pitch 1.00; vol 0.80 | 3D, 0.7 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_curse_bolt_hit_01.wav` | OnParryResolved(result = Hit), Miyako M2, M4 or M7 curse bolt | `SFX/SFX_Combat/SFX_Hit` | `miyako_curse_bolt_hit_01` | Pitch 1.00; vol 0.90 | Partial 3D, 0.3 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_curse_stack_01.wav` | OnCurseStackChanged(stacks = 1), only when the curse stack count increases; if a new curse is applied at 3 stacks, do not repeat | `UI` | `miyako_curse_stack_01` | Pitch 1.00; vol 0.70 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_curse_stack_02.wav` | OnCurseStackChanged(stacks = 2), only when the curse stack count increases; if a new curse is applied at 3 stacks, do not repeat | `UI` | `miyako_curse_stack_02` | Pitch 1.00; vol 0.70 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_curse_stack_03.wav` | OnCurseStackChanged(stacks = 3), only when the curse stack count increases; if a new curse is applied at 3 stacks, do not repeat | `UI` | `miyako_curse_stack_03` | Pitch 1.00; vol 0.70 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_curse_strip_01.wav` | OnCurseStackStripped(stacks); fallback only if that event is absent: OnParryResolved(result = Perfect), Miyako M1, M5 or M8, when the player had a curse stack | `UI` | `miyako_curse_strip_01` | Pitch 1.00; vol 0.70 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_heal_channel_loop.wav` | OnMiyakoHealStarted, Miyako M3 (2.50 s) or M9 (2.00 s); continue through any lethal-warning hold; stop on OnMiyakoHealCompleted(stacksHit), OnMiyakoHealInterrupted, death or reset | `SFX/SFX_Enemy/SFX_Enemy_Boss` | `miyako_heal_channel_loop` | Pitch 1.00; vol 0.55 | Partial 3D, 0.5 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_heal_complete_01.wav` | OnMiyakoHealCompleted(stacksHit = 0); not when the player is killed by the curse | `SFX/SFX_Enemy/SFX_Enemy_Boss` | `miyako_heal_complete_01` | Pitch 1.00; vol 0.80 | 3D, 0.7 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_heal_sour_01.wav` | OnMiyakoHealCompleted(stacksHit), when stacksHit > 0 and the player survives | `SFX/SFX_Combat/SFX_Hit` | `miyako_heal_sour_01` | Pitch 1.00; vol 0.90 | Partial 3D, 0.3 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_heal_interrupt_01.wav` | OnMiyakoHealInterrupted, Miyako | `SFX/SFX_Enemy/SFX_Enemy_Boss` | `miyako_heal_interrupt_01` | Pitch 1.00; vol 0.80 | 3D, 0.7 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_lantern_burst_01.wav` | OnEnemyAttackActive, Miyako M6 lantern burst; play once even if several targets are hit | `SFX/SFX_Enemy/SFX_Enemy_Boss` | `miyako_lantern_burst_01` | Pitch 1.00; vol 0.90 | Partial 3D, 0.5 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_staff_wave_01.wav` | OnProjectileFired(projectile id, shooter id), Miyako M8; if no projectile event fires, OnEnemyAttackActive for M8 | `SFX/SFX_Enemy/SFX_Enemy_Boss` | `miyako_staff_wave_01` | Pitch 1.00; vol 0.85 | Partial 3D, 0.5 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_curse_lethal_warning_01.wav` | OnCurseLethalWarning(projectedDamage, lethal), only when lethal = true; play once at the start of the warning | `UI` | `miyako_curse_lethal_warning_01` | Pitch 1.00; vol 1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_curse_lethal_tick_01.wav` | While OnCurseLethalWarning remains lethal, every 0.5 s starting 1.0 s after the initial warning; stop on OnCurseLethalWarningCleared, heal completion, interruption, death or reset | `UI` | `miyako_curse_lethal_tick_01` | Pitch 1.00; vol 0.90 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_curse_kill_01.wav` | OnPlayerKilledByCurse; play instead of miyako_heal_sour_01 for the same heal | `SFX/SFX_Combat/SFX_Finisher` | `miyako_curse_kill_01` | Pitch 1.00; vol 1.00 | 2D, 0 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_ward_lit_01.wav` | OnCurseStackChanged(stacks), when the curse goes from 0 to 1 or more; once for both ward lanterns; also on reset of a lantern after 8 s if it relights while the player is cursed | `SFX/SFX_World` | `miyako_ward_lit_01` | Pitch 1.00; vol 0.60 | Partial 3D, 0.5 |
+| `Assets/_Game/Audio/sfx/2027-01-01-set23/miyako_ward_cleanse_01.wav` | OnWardLanternCleansed(lanternId, stacks) | `SFX/SFX_World` | `miyako_ward_cleanse_01` | Pitch 1.00; vol 0.80 | Partial 3D, 0.3 |
+| No file: `vo_miyako_intro` | OnBossIntroStarted, Miyako first intro; Subtitle only: "You look terrible. Let me fix that. Permanently." | `Comms` | `vo_miyako_intro` | — | 2D, 0 |
+| No file: `vo_miyako_phase` | OnPhaseTransitionStarted(upcoming phase), Miyako; Subtitle only: "Stop squirming. This is for your own good." | `Comms` | `vo_miyako_phase` | — | 2D, 0 |
+| No file: `vo_miyako_defeat` | Miyako gear-tear beat, 1.80 s; Subtitle only: "Fine. Go get {chosen}. Don't come crying to me when it hurts." | `Comms` | `vo_miyako_defeat` | — | 2D, 0 |
+| No file: `vo_miyako_gear_tear` | OnBossGearTear, Miyako gear-tear beat; Subtitle only: "Hey, that's mine! It's also medical equipment." | `Comms` | `vo_miyako_gear_tear` | — | 2D, 0 |
+
+**Set 23 coverage of the 24 handoff entries**
+
+| # | Audio ID | Delivery |
+| --- | --- | --- |
+| 1 | `music_miyako_boss` | Placeholder, no audio file |
+| 2 | `music_sector4_lantern_ward` | Placeholder, no audio file |
+| 3 | `ambience_lantern_ward_loop` | Audio file |
+| 4 | `miyako_staff_knock_01` | Audio file |
+| 5 | `miyako_staff_swing_01`, `miyako_staff_swing_02` | Audio file |
+| 6 | `miyako_curse_bolt_launch_01` | Audio file |
+| 7 | `miyako_curse_bolt_hit_01` | Audio file |
+| 8 | `miyako_curse_stack_01`, `miyako_curse_stack_02`, `miyako_curse_stack_03` | Audio file |
+| 9 | `miyako_curse_strip_01` | Audio file |
+| 10 | `miyako_heal_channel_loop` | Audio file |
+| 11 | `miyako_heal_complete_01` | Audio file |
+| 12 | `miyako_heal_sour_01` | Audio file |
+| 13 | `miyako_heal_interrupt_01` | Audio file |
+| 14 | `miyako_lantern_burst_01` | Audio file |
+| 15 | `miyako_staff_wave_01` | Audio file |
+| 16 | `miyako_curse_lethal_warning_01` | Audio file |
+| 17 | `miyako_curse_lethal_tick_01` | Audio file |
+| 18 | `miyako_curse_kill_01` | Audio file |
+| 19 | `miyako_ward_lit_01` | Audio file |
+| 20 | `miyako_ward_cleanse_01` | Audio file |
+| 21 | `vo_miyako_intro` | Placeholder, no audio file |
+| 22 | `vo_miyako_phase` | Placeholder, no audio file |
+| 23 | `vo_miyako_defeat` | Placeholder, no audio file |
+| 24 | `vo_miyako_gear_tear` | Placeholder, no audio file |
+<!-- set23:end -->

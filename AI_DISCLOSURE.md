@@ -3524,6 +3524,20 @@ Unity paths: `Assets/_Game/Environment/HeroProps/` and `concept-art/world/2027-0
 | python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
 | FFmpeg / ffprobe | 7.1.6-0+deb13u1 | Verified formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |
 
+
+## Added 2027-01-01: SFX set 23 for Miyako and Sector 4
+
+21 original procedural placeholder sounds in Assets/_Game/Audio/sfx/2027-01-01-set23/: Miyako staff, curse bolt, curse stack, heal, lethal-curse warning, curse death and ward lantern sounds, plus the Lantern Ward ambience loop. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. The two music entries and four banter voice entries in the handoff were not generated. Source: docs/design/sector4-handoff.md and docs/design/sector4-miyako-stretch-spec.md on claude-mode; generated from 6466d10 and rechecked against e0fef87 (GDD v0.7.0). Imported unwired; curse events wait on Peter's sign-off.
+
+| Tool | Version / model | What it produced | Date | License / terms link |
+| --- | --- | --- | --- | --- |
+| Grok Bot (AI) | Not shown | make_sfx_2027-01-01_set23.py, 21 procedural set 23 SFX, the set README, and the set 23 mapping in unity-audio-integration.md | 2027-01-01 (ET) | [Verify official terms before submission](https://x.ai/legal/terms-of-service) |
+| Python | 3.13.5 | Ran synthesis and verification scripts | 2027-01-01 (ET) | [PSF License](https://docs.python.org/3/license.html) |
+| NumPy | 2.6.0 | Procedural synthesis | 2027-01-01 (ET) | [BSD-3-Clause](https://numpy.org/doc/stable/license.html) |
+| SciPy | 1.18.1 | Procedural synthesis and verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
+| python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
+| FFmpeg / ffprobe | 7.1.6-0+deb13u1 | Verified formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |
+
 # AI disclosure entry: Hero parkour animations (2027-01-01)
 
 Placeholder hero parkour clips for the Asmongold AI Game Jam 2027 entry. Committed in 71f01fe.

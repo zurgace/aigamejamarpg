@@ -180,6 +180,17 @@ namespace Game.Player
                     chosen = boss.transform;
                 }
             }
+            foreach (var robot in FindObjectsByType<Game.Enemies.SquadRobot>())
+            {
+                if (robot == null || !robot.isActiveAndEnabled || !robot.IsAlive)
+                    continue;
+                float dist = Vector3.Distance(followTarget.position, robot.transform.position);
+                if (dist < best)
+                {
+                    best = dist;
+                    chosen = robot.transform;
+                }
+            }
             foreach (var conductor in FindObjectsByType<Game.Bosses.ConductorBossController>())
             {
                 if (conductor == null || !conductor.IsAlive)

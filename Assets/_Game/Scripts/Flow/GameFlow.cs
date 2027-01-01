@@ -17,6 +17,9 @@ namespace Game.Flow
         public static void Load(string sceneName)
         {
             PauseMenu.ForceResume();
+            PauseMenu.ResetStatics();
+            PrinterStation.FinishOrClearPending();
+            PrinterStation.ResetStatics();
             Time.timeScale = 1f;
             SceneManager.LoadScene(sceneName);
         }

@@ -31,8 +31,8 @@ namespace Game.Greybox
             controller.center = Vector3.zero;
             player.AddComponent<Game.Input.GameInputReader>();
             var vitals = player.AddComponent<PlayerVitals>();
-            var combat = ScriptableObject.CreateInstance<CombatTuning>();
-            var movement = ScriptableObject.CreateInstance<MovementTuning>();
+            var combat = GameAssets.Combat();
+            var movement = GameAssets.Movement();
             vitals.Configure(combat);
             player.AddComponent<KatanaCombatController>().Configure(combat);
             var motor = player.AddComponent<ThirdPersonPlayerController>();
@@ -61,7 +61,7 @@ namespace Game.Greybox
                 rig = rigGo.AddComponent<ThirdPersonCameraRig>();
             }
             rig.Configure(player.transform, player.GetComponent<Game.Input.GameInputReader>());
-            var movement = ScriptableObject.CreateInstance<MovementTuning>();
+            var movement = GameAssets.Movement();
             var run = Game.Flow.RunState.Instance;
             if (run != null && run.InRun)
                 movement.airDashCharges = 1 + run.TwinThrusters;

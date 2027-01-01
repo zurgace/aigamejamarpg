@@ -31,9 +31,23 @@ namespace Game.Flow
         int _selected;
         float _printLeft;
         string _printingId;
+        string _denyMessage;
         Camera _uiCamera;
         Camera _gameCamera;
         Transform _player;
+
+        public static void ResetStatics()
+        {
+            BlocksCombatInput = false;
+            IsOpen = false;
+        }
+
+        public static void FinishOrClearPending()
+        {
+            var run = RunState.Instance;
+            if (run != null && !string.IsNullOrEmpty(run.PendingUpgradeId))
+                run.CompletePendingUpgrade();
+        }
 
         public static PrinterStation Create(string id, Vector3 printerPosition, Vector3 standing, int sector)
         {
@@ -75,14 +89,23 @@ namespace Game.Flow
             }
 
             bool inRange = _player != null && standingSpot != null &&
-                Vector3.Distance(_player.position, standingSpot.position) <= interactionRadius;
+                HorizontalDistance(_player.position, standingSpot.position) <= interactionRadius;
             BlocksCombatInput = _open || inRange;
+
+            if (PauseMenu.IsPaused)
+                return;
 
             if (_printLeft > 0f)
             {
                 _printLeft -= Time.unscaledDeltaTime;
                 if (SkipPrint() || _printLeft <= 0f)
                     FinishPrint();
+                return;
+            }
+
+            if (_open && !inRange)
+            {
+                Close();
                 return;
             }
 
@@ -99,8 +122,18 @@ namespace Game.Flow
             }
         }
 
+        static float HorizontalDistance(Vector3 a, Vector3 b)
+        {
+            a.y = 0f;
+            b.y = 0f;
+            return Vector3.Distance(a, b);
+        }
+
         void OnGUI()
         {
+            if (PauseMenu.IsPaused)
+                return;
+
             if (!_open)
             {
                 if (BlocksCombatInput && !_open)
@@ -129,6 +162,8 @@ namespace Game.Flow
             GUI.Label(new Rect(60, 290, 300, 22), cost > 0 ? "Cost " + cost : "Maxed");
             if (_printLeft > 0f)
                 GUI.Label(new Rect(60, 320, 300, 22), "Printing...");
+            if (!string.IsNullOrEmpty(_denyMessage))
+                GUI.Label(new Rect(60, 340, 420, 22), _denyMessage);
             if (GUI.Button(new Rect(60, 360, 140, 32), "Print"))
                 TryPrint();
             if (GUI.Button(new Rect(220, 360, 140, 32), "Close"))
@@ -137,16 +172,20 @@ namespace Game.Flow
 
         void Open()
         {
+            if (PauseMenu.IsPaused)
+                return;
             _open = true;
             IsOpen = true;
             _selected = 0;
+            _denyMessage = null;
             FlowEvents.RaisePrinterOpened(printerId);
+            SetGameplayEnabled(false);
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             EnsureUiCamera();
         }
 
-        void Close()
+        public void Close()
         {
             if (!_open)
                 return;
@@ -157,8 +196,26 @@ namespace Game.Flow
                 _uiCamera.enabled = false;
             if (_gameCamera != null)
                 _gameCamera.enabled = true;
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+            if (!PauseMenu.IsPaused)
+            {
+                SetGameplayEnabled(true);
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
+            }
+        }
+
+        void OnDestroy()
+        {
+            if (_printLeft > 0f)
+                FinishPrint();
+            if (_open)
+                ResetStatics();
+        }
+
+        static void SetGameplayEnabled(bool enabled)
+        {
+            foreach (var reader in FindObjectsByType<Game.Input.GameInputReader>())
+                reader.SetGameplayEnabled(enabled);
         }
 
         void TryPrint()
@@ -170,29 +227,42 @@ namespace Game.Flow
             int level = run.UpgradeLevel(id);
             int cost = NextCost(id, level);
             bool locked = id == "twin_thrusters" && !run.Sector1Blueprint;
-            if (locked || cost <= 0 || !run.TrySpend(cost))
+            if (locked)
             {
+                _denyMessage = "Twin Thrusters is locked.";
+                FlowEvents.RaisePrinterPurchaseDenied(id);
+                return;
+            }
+            if (cost <= 0)
+            {
+                _denyMessage = "That upgrade is already maxed.";
+                FlowEvents.RaisePrinterPurchaseDenied(id);
+                return;
+            }
+            if (!run.TrySpend(cost))
+            {
+                _denyMessage = "Not enough scrap.";
                 FlowEvents.RaisePrinterPurchaseDenied(id);
                 return;
             }
 
+            _denyMessage = null;
             FlowEvents.RaisePrinterPurchaseAccepted(id);
             FlowEvents.RaisePrinterStarted(id);
             _printingId = id;
+            run.BeginPendingUpgrade(id);
             _printLeft = 2f;
         }
 
         void FinishPrint()
         {
             var run = RunState.Ensure();
-            run.SetUpgradeLevel(_printingId, run.UpgradeLevel(_printingId) + 1);
+            run.CompletePendingUpgrade();
             var player = _player != null ? _player.gameObject : null;
             if (player != null)
             {
-                var combat = player.GetComponent<KatanaCombatController>();
-                // Re-apply from a fresh base copy so repeated prints do not stack multipliers.
-                var freshCombat = ScriptableObject.CreateInstance<Game.Data.CombatTuning>();
-                var freshMove = ScriptableObject.CreateInstance<Game.Data.MovementTuning>();
+                var freshCombat = Game.Data.GameAssets.Combat();
+                var freshMove = Game.Data.GameAssets.Movement();
                 UpgradeApplier.Apply(player, freshCombat, freshMove);
                 player.GetComponent<ThirdPersonPlayerController>()?.Configure(freshMove, FindAnyObjectByType<ThirdPersonCameraRig>()?.Pivot);
             }

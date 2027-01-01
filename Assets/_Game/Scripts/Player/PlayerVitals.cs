@@ -54,6 +54,13 @@ namespace Game.Player
             ResetVitals();
         }
 
+        public void ApplyTuning(CombatTuning combatTuning)
+        {
+            tuning = combatTuning;
+            if (_hp > MaxHp)
+                _hp = MaxHp;
+        }
+
         void Awake()
         {
             _combat = GetComponent<KatanaCombatController>();

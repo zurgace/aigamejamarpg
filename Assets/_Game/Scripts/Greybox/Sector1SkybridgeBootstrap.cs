@@ -136,10 +136,10 @@ namespace Game.Greybox
             controller.center = Vector3.zero;
             player.AddComponent<Game.Input.GameInputReader>();
             var vitals = player.AddComponent<PlayerVitals>();
-            vitals.Configure(ScriptableObject.CreateInstance<CombatTuning>());
+            var combat = GameAssets.Combat();
+            var movement = GameAssets.Movement();
+            vitals.Configure(combat);
             var motor = player.AddComponent<ThirdPersonPlayerController>();
-            var combat = ScriptableObject.CreateInstance<CombatTuning>();
-            var movement = ScriptableObject.CreateInstance<MovementTuning>();
             player.AddComponent<Game.Player.KatanaCombatController>().Configure(combat);
             Game.Flow.UpgradeApplier.Apply(player, combat, movement);
             motor.SetCheckpoint(spawn);
@@ -177,7 +177,7 @@ namespace Game.Greybox
             var motor = player.GetComponent<ThirdPersonPlayerController>();
             rig.Configure(player.transform, player.GetComponent<Game.Input.GameInputReader>());
             var movement = player.GetComponent<ThirdPersonPlayerController>();
-            var tuned = ScriptableObject.CreateInstance<MovementTuning>();
+            var tuned = GameAssets.Movement();
             var run = RunState.Ensure();
             if (run.InRun)
                 tuned.airDashCharges = 1 + run.TwinThrusters;
@@ -319,7 +319,12 @@ namespace Game.Greybox
             go.transform.localScale = scale;
             var renderer = go.GetComponent<Renderer>();
             if (renderer != null)
+            {
+                var floor = GameAssets.Floor();
+                if (floor != null)
+                    renderer.sharedMaterial = floor;
                 renderer.material.color = color;
+            }
             return go;
         }
     }

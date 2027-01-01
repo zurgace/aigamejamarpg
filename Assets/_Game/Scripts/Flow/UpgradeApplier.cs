@@ -33,7 +33,14 @@ namespace Game.Flow
             if (movement != null)
                 movement.airDashCharges = 1 + run.TwinThrusters;
 
-            player.GetComponent<PlayerVitals>()?.Configure(combat);
+            var vitals = player.GetComponent<PlayerVitals>();
+            if (vitals != null)
+            {
+                if (vitals.Hp <= 0f || vitals.MaxHp <= 0f)
+                    vitals.Configure(combat);
+                else
+                    vitals.ApplyTuning(combat);
+            }
             player.GetComponent<KatanaCombatController>()?.Configure(combat);
         }
     }

@@ -85,7 +85,7 @@ namespace Game.Input
 
         void Update()
         {
-            if (Game.Flow.PauseMenu.IsPaused || Game.Flow.PauseMenu.ConsumeResumeClick)
+            if (Game.Flow.PauseMenu.IsPaused || Game.Flow.PauseMenu.ConsumeResumeClick || Game.Flow.PrinterStation.IsOpen)
             {
                 ClearFrame();
                 return;

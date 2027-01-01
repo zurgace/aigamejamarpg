@@ -23,6 +23,7 @@ namespace Game.Flow
         public int ReinforcedPlating { get; private set; }
         public int TwinThrusters { get; private set; }
         public bool Sector1Blueprint { get; private set; }
+        public string PendingUpgradeId { get; private set; }
         readonly System.Collections.Generic.HashSet<string> _creditedSlots = new System.Collections.Generic.HashSet<string>();
         readonly System.Collections.Generic.HashSet<string> _clearedSquads = new System.Collections.Generic.HashSet<string>();
         readonly System.Collections.Generic.HashSet<string> _collectedCaches = new System.Collections.Generic.HashSet<string>();
@@ -92,10 +93,13 @@ namespace Game.Flow
             PostureBreaker = 0;
             ReinforcedPlating = 0;
             TwinThrusters = 0;
-            Sector1Blueprint = false;
+            Sector1Blueprint = true;
+            PendingUpgradeId = null;
             _creditedSlots.Clear();
             _clearedSquads.Clear();
             _collectedCaches.Clear();
+            _sceneCheckpoints.Clear();
+            _sceneCheckpointIds.Clear();
             SetCheckpoint("CP0", GameFlow.Sector1Scene, new Vector3(0f, 0.9f, 2f));
             FlowEvents.RaiseGirlSelected(chosen.id);
         }
@@ -112,9 +116,12 @@ namespace Game.Flow
             ReinforcedPlating = 0;
             TwinThrusters = 0;
             Sector1Blueprint = false;
+            PendingUpgradeId = null;
             _creditedSlots.Clear();
             _clearedSquads.Clear();
             _collectedCaches.Clear();
+            _sceneCheckpoints.Clear();
+            _sceneCheckpointIds.Clear();
             SetCheckpoint("CP0", GameFlow.Sector1Scene, new Vector3(0f, 0.9f, 2f));
         }
 
@@ -159,11 +166,40 @@ namespace Game.Flow
 
         public void SetCheckpoint(string id, string scene, Vector3 position)
         {
+            if (_sceneCheckpointIds.TryGetValue(scene, out var existing) && Rank(id) < Rank(existing))
+                return;
             CheckpointId = id;
             CheckpointScene = scene;
             CheckpointPosition = position;
             _sceneCheckpoints[scene] = position;
             _sceneCheckpointIds[scene] = id;
+        }
+
+        static int Rank(string id)
+        {
+            switch (id)
+            {
+                case "CP0": return 0;
+                case "CP1": return 1;
+                case "CP2": return 2;
+                case "S3_CP": return 0;
+                case "S3_GATE": return 1;
+                case "S3_ARENA": return 2;
+                default: return 0;
+            }
+        }
+
+        public void BeginPendingUpgrade(string id)
+        {
+            PendingUpgradeId = id;
+        }
+
+        public void CompletePendingUpgrade()
+        {
+            if (string.IsNullOrEmpty(PendingUpgradeId))
+                return;
+            SetUpgradeLevel(PendingUpgradeId, UpgradeLevel(PendingUpgradeId) + 1);
+            PendingUpgradeId = null;
         }
 
         public void UseCheckpointForScene(string scene)

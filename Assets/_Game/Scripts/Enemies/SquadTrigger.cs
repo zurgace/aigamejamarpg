@@ -24,6 +24,39 @@ namespace Game.Enemies
         public SquadDirector Director => _director;
         public bool Latched => _latched;
 
+        public static void ResetActiveSquads()
+        {
+            foreach (var trigger in FindObjectsByType<SquadTrigger>())
+                trigger.ResetIfUncleared();
+        }
+
+        public void ResetIfUncleared()
+        {
+            if (Game.Flow.RunState.Ensure().SquadCleared(squadId))
+                return;
+            if (_director != null)
+            {
+                foreach (var robot in FindObjectsByType<SquadRobot>())
+                {
+                    if (robot != null && robot.SlotId != null && robot.SlotId.StartsWith(squadId))
+                        Destroy(robot.gameObject);
+                }
+                Destroy(_director.gameObject);
+                _director = null;
+            }
+            _latched = false;
+            _delay = spawnDelay;
+            if (_player != null)
+            {
+                var box = GetComponent<BoxCollider>();
+                if (box != null && box.bounds.Contains(_player.position))
+                {
+                    _latched = true;
+                    _delay = spawnDelay;
+                }
+            }
+        }
+
         public void Configure(string id, int fight, Transform player, Vector3 center, Vector3 size, SquadWave[] waves)
         {
             squadId = id;

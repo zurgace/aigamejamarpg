@@ -81,6 +81,7 @@ namespace Game.Enemies
         EnemyMoveData _move;
         GunnerProjectile _liveShot;
         Vector3 _lockedForward;
+        float _floorY = 0.9f;
 
         public event System.Action<GameObject, GameObject, int> OnEnemyParried;
 
@@ -121,6 +122,7 @@ namespace Game.Enemies
             }
             _hp = data.maxHp;
             _posture = 0f;
+            _floorY = transform.position.y;
             State = RobotState.Spawning;
             _frame = 48;
             SetColliders(false);
@@ -346,6 +348,7 @@ namespace Game.Enemies
                 {
                     float step = _move.id == "lunging_stab" ? 6f / Mathf.Max(1, hit.activeFrames) : hit.forwardStep / Mathf.Max(1, hit.activeFrames);
                     transform.position += _lockedForward * step;
+                    HoldFloorHeight();
                 }
 
                 if (hit.shape != EnemyHitShape.Projectile)
@@ -590,8 +593,13 @@ namespace Game.Enemies
             }
 
             transform.position += dir * speed * CombatClock.StepSeconds;
+            HoldFloorHeight();
+        }
+
+        void HoldFloorHeight()
+        {
             var p = transform.position;
-            p.y = Mathf.Max(0.9f, p.y);
+            p.y = _floorY;
             transform.position = p;
         }
 

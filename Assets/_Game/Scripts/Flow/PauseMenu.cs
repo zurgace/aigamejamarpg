@@ -33,6 +33,19 @@ namespace Game.Flow
             menu?.Resume();
         }
 
+        public static void ResetStatics()
+        {
+            IsPaused = false;
+            ConsumeResumeClick = false;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetOnLoad()
+        {
+            ResetStatics();
+            PrinterStation.ResetStatics();
+        }
+
         void Update()
         {
             if (ConsumeResumeClick && MouseReleased())
@@ -45,10 +58,13 @@ namespace Game.Flow
                     Activate(_focus);
             }
 
-            if (PrinterStation.IsOpen && !IsPaused)
-                return;
             if (!PausePressed())
                 return;
+            if (PrinterStation.IsOpen && !IsPaused)
+            {
+                FindAnyObjectByType<PrinterStation>()?.Close();
+                return;
+            }
             if (IsPaused)
                 Resume();
             else

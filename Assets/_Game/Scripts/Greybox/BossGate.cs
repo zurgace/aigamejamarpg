@@ -9,7 +9,7 @@ namespace Game.Greybox
         public string destinationScene;
         public string checkpointId = "CP2";
         public string checkpointScene;
-        public Vector3 checkpointPosition = new Vector3(0f, -25.1f, 646f);
+        public Vector3 checkpointPosition = new Vector3(0f, -25.1f, 642f);
 
         void OnTriggerEnter(Collider other)
         {

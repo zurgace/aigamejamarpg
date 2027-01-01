@@ -413,12 +413,14 @@ namespace Game.Player
             }
 
             MoveToCheckpoint();
+            Game.Enemies.SquadTrigger.ResetActiveSquads();
             Respawned?.Invoke();
         }
 
         void RetryAfterDeath()
         {
             MoveToCheckpoint();
+            Game.Enemies.SquadTrigger.ResetActiveSquads();
             Respawned?.Invoke();
             _vitals?.ResetVitals();
             _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Respawn, true);
@@ -431,7 +433,7 @@ namespace Game.Player
             string scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
             if (run != null && run.InRun && scene == Game.Flow.GameFlow.BossScene)
             {
-                run.SetCheckpoint("CP2", Game.Flow.GameFlow.Sector1Scene, new Vector3(0f, -25.1f, 646f));
+                run.SetCheckpoint("CP2", Game.Flow.GameFlow.Sector1Scene, new Vector3(0f, -25.1f, 642f));
                 Game.Flow.GameFlow.Load(Game.Flow.GameFlow.Sector1Scene);
                 return;
             }

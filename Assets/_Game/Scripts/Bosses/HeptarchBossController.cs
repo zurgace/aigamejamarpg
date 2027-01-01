@@ -38,6 +38,7 @@ namespace Game.Bosses
         public int PerfectParryCount => _perfectCount;
         public string CurrentMoveId => _moveId;
         public bool EndingReady { get; private set; }
+        public bool FightHeld { get; private set; } = true;
 
         enum State { Intro, Idle, Attack, Recovery, Stagger, Broken, ForcedBroken, Deathblow, Transition, Shutdown, Ending }
 
@@ -102,9 +103,15 @@ namespace Game.Bosses
             }
         }
 
+        public void BeginFight()
+        {
+            FightHeld = false;
+        }
+
         public void RetryEncounter()
         {
             _introSeen = true;
+            FightHeld = true;
             RestoreTime();
             SetPlayerLock(false);
             ResetEncounter();
@@ -142,8 +149,28 @@ namespace Game.Bosses
             }
         }
 
+        void OnEnable()
+        {
+            ParryResolver.OnParryResolved += HandleParryResolved;
+        }
+
+        void OnDisable()
+        {
+            ParryResolver.OnParryResolved -= HandleParryResolved;
+        }
+
+        void HandleParryResolved(ContactResult result, GameObject attacker, GameObject defender, int attackId)
+        {
+            if (attacker != gameObject)
+                return;
+            if (result == ContactResult.Perfect || result == ContactResult.Normal)
+                NotifyParried(result == ContactResult.Perfect ? ParryResult.Perfect : ParryResult.Normal, defender);
+        }
+
         void Update()
         {
+            if (FightHeld)
+                return;
             if (player == null)
             {
                 var vitals = FindAnyObjectByType<PlayerVitals>();
@@ -528,7 +555,14 @@ namespace Game.Bosses
         }
 
         public void ApplyPostureDamage(float amount, GameObject source) => AddPosture(amount);
-        public void NotifyParried(ParryResult result, GameObject defender) { }
+        public void NotifyParried(ParryResult result, GameObject defender)
+        {
+            if (!IsAlive || IsBroken || _moveId != "blades" || _armorTimer > 0f)
+                return;
+            AddPosture(result == ParryResult.Perfect ? 27f : 18f);
+            if (result == ParryResult.Perfect)
+                CountPerfect();
+        }
 
         public void BeginDeathblowLock(GameObject attacker)
         {

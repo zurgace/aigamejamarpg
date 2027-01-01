@@ -242,6 +242,32 @@ namespace Game.Enemies
             };
         }
 
+        public static SquadWave[] BuildFinalMvpS1(string squadId, Vector3 origin)
+        {
+            return new[]
+            {
+                Wave(WaveTrigger.OnArenaTrigger, 2, 30,
+                    Slot(squadId + "_Striker_A", RobotKind.Striker, origin, -4f, 2f),
+                    Slot(squadId + "_Striker_B", RobotKind.Striker, origin, 0f, 2f),
+                    Slot(squadId + "_Striker_C", RobotKind.Striker, origin, 4f, 2f),
+                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, -6f, 8f),
+                    Slot(squadId + "_Gunner_B", RobotKind.Gunner, origin, 6f, 8f))
+            };
+        }
+
+        public static SquadWave[] BuildFinalMvpS2(string squadId, Vector3 origin)
+        {
+            return new[]
+            {
+                Wave(WaveTrigger.OnArenaTrigger, 2, 30,
+                    Slot(squadId + "_Striker_A", RobotKind.Striker, origin, -3f, 2f),
+                    Slot(squadId + "_Striker_B", RobotKind.Striker, origin, 3f, 2f),
+                    Slot(squadId + "_Gunner_A", RobotKind.Gunner, origin, -6f, 8f),
+                    Slot(squadId + "_Gunner_B", RobotKind.Gunner, origin, 0f, 8f),
+                    Slot(squadId + "_Gunner_C", RobotKind.Gunner, origin, 6f, 8f))
+            };
+        }
+
         public static SquadWave[] BuildS3(Vector3 origin)
         {
             var lancerB = Slot("S3_Lancer_B", RobotKind.Lancer, origin, 4f, 12f);

@@ -2,8 +2,6 @@
 
 02 alcove: no separate image; use concept-art/world/2027-01-01/sector1-skybridge/printer_checkpoint_room_v2.jpg (stream-safe checked 2027-01-01).
 
-Plinth grid resolved in GDD v0.5.1 §8.4: polar placement at radius 14 m, 2 m holograms, 6×4 m vestibule. Where these notes still say 16 m or 2.4 m, the GDD wins; notes update pending.
-
 Date: 2027-01-01. Follows the format of `concept-art/world/2027-01-01/sector1-skybridge/README.md` on `claude-mode`, with the Modeler notes expanded into piece tables.
 
 - `key-locations/03_heptarch_engine_arena_cradle_chamber_v2.jpg` supersedes the four-plinth v1. Keep v1 for history.
@@ -16,7 +14,7 @@ Date: 2027-01-01. Follows the format of `concept-art/world/2027-01-01/sector1-sk
 ### Sources and naming
 
 - **Spec** = `docs/design/sector1-greybox-spec.md`. **GDD** = GDD v0.4. Values without a tag in the tables cite one of these.
-- **Designer v0.5** = Cradle Chamber numbers received from the Designer on 2027-01-01, Designer-proposed for GDD v0.5 §8.4. They are not yet in the committed GDD.
+- **GDD v0.5.1** = `docs/GDD.md` (2027-01-01). The Cradle Chamber section follows its §8.4. GDD v0.5.1 changes nothing for 01 or 04.
 - **(proposed)** = this note's own suggestion. The Designer has not confirmed it.
 - Existing kit IDs A1–A6, B1–B6 and C1–C24 are the labels on the Sector 1 kit sheets A, B and C1–C4. **NEW** pieces have IDs H (hub), F (final arena) and P (Pairing Lounge).
 - Build to the numbers here where they differ from the concept images.
@@ -106,66 +104,69 @@ Layout: reuse the K1 printer room, 14 × 16 m (Spec §4.7). In local coordinates
 
 ## 03 — Heptarch Engine arena (Cradle Chamber)
 
-Reference: `key-locations/03_heptarch_engine_arena_cradle_chamber_v2.jpg` (five plinths). All arena dimensions in this section are **Designer-proposed for GDD v0.5 §8.4** unless tagged otherwise.
+Reference: `key-locations/03_heptarch_engine_arena_cradle_chamber_v2.jpg` (five plinths). All arena dimensions in this section are from **GDD v0.5.1 §8.4** unless tagged otherwise.
 
-Local origin at the floor centre. Take 0° as +Z (cradle at the back) and 180° as −Z (entry at the front). The Designer did not state whether angles run clockwise or anticlockwise; this note takes them clockwise when viewed from above, so +90° is +X **(proposed convention)**. The layout is symmetric either way.
+Local origin at the floor centre. 0° is +Z (cradle at the back) and 180° is −Z (entry at the front). Angles run from +Z toward +X, so +90° is +X (GDD v0.5.1 §8.4).
 
-- Floor: flat 40 m circle, radius 20 m. This replaces the question of a proposed final-arena size.
-- Plinths: 5 at radius 16 m, at 180°, 108°, 36°, 324° and 252° (72° apart). Each base is an octagon 4 m across and 1 m tall, with solid collision, and doubles as cover. Each hologram is 2 m in diameter and 2.4 m tall, does not collide, and contains a life-size operator.
-- Cradle: 8 m wide × 6 m deep on a 1 m dais, recessed into a back-wall alcove, front face at the rim. Arch 10 m tall. Opens on the final deathblow.
-- Engine: about 12 m tall. Starts docked at radius 12 m on the 0° axis (0, 0, 12), then moves to centre. The engine itself belongs to Elf's boss design; model only the room and markers.
-- Entry: 6 × 6 m doorway at 180°, seals behind the player.
+- Floor: flat 40 m circle, radius 20 m, with no pits or hazards. The walls rise at the rim. The floor pattern is **concentric rings every 2 m of radius**, at radii 2, 4, 6 … 20 m.
+- Plinths: 5 at radius **14 m**, at 180°, 108°, 36°, 324° and 252° (72° apart). Each base is an octagon 4 m across and 1 m tall, with solid collision, and doubles as cover from missiles. Each hologram is 2 m in diameter and **2 m tall**, does not collide, and contains a life-size operator.
+- Cradle: 8 m wide × 6 m deep on a 1 m dais, recessed into a back-wall alcove, front face at the rim (Z = 20). Arch 10 m tall. Stays closed during the fight and opens on the final deathblow.
+- Engine: about 12 m tall, with an approximately 8 m footprint. Starts docked at radius 12 m on the 0° axis (0, 0, 12), then moves to centre. The engine itself belongs to Elf's boss design; model only the room and markers.
+- Entry: 6 × 6 m doorway centred at (0, −20), seals behind the player. Outside it, a **6 m wide × 4 m deep vestibule** runs from Z = −20 to Z = −24 and holds the boss-gate checkpoint; retries start there.
 - Ceiling: dome, 24 m at the centre and 16 m at the rim.
 
-| Plinth | Angle | X, Z at radius 16 m | Nearest 2 m grid point |
-|---|---|---|---|
-| F2-1 | 180° | (0, −16) | (0, −16), exact |
-| F2-2 | 108° | (15.22, −4.94) | (16, −4), about 1.23 m away |
-| F2-3 | 36° | (9.41, 12.94) | (10, 12), about 1.11 m away |
-| F2-4 | 324° | (−9.41, 12.94) | (−10, 12) |
-| F2-5 | 252° | (−15.22, −4.94) | (−16, −4) |
+| Plinth | Angle | X, Z at radius 14 m (GDD v0.5.1 §8.4) |
+|---|---|---|
+| F2-1 (front) | 180° | (0.00, −14.00) |
+| F2-2 | 108° | (13.31, −4.33) |
+| F2-3 | 36° | (8.23, 11.33) |
+| F2-4 | 324° | (−8.23, 11.33) |
+| F2-5 | 252° | (−13.31, −4.33) |
 
-### Grid conflicts to send back to the Designer
+### Placement and module rules (resolved by GDD v0.5.1 §8.4)
 
-- Only the 180° plinth lands on the 2 m grid. Snapping the other four breaks the even 72° spacing and moves them off radius 16 m. Keep the exact radial positions and treat them as an exception, or let the Designer choose snapped positions. Exact positions are used here **(proposed choice)**.
-- The plinth bases and the cradle dais are 1 m tall. Spec §1 allows 1 m only as a half-step exception for car roofs and raised squad pads; add these two to that exception. A 1 m base is below the 2.2 m jump height (GDD §5), so players can jump onto the plinths unless the collider is taller or the Designer wants that; confirm which.
-- The 2.4 m hologram height is not a multiple of 2 m. It is a visual effect only, so this does not affect the layout.
-- The circular rim cannot follow a square grid. Split the floor into rectangular inner tiles on the 2 m grid and use custom curved edge pieces **(proposed)**.
-- The 180° plinth stands directly in front of the entry. Its base extends 2 m each side of its centre, so its outer side is at about radius 18 m, leaving about 2 m between the plinth and the doorway at radius 20 m. Straight-line distance between neighbouring plinth centres is about 18.8 m. Confirm the player's start position beside this plinth.
-- The dome between the 16 m rim and 24 m centre, and the 72° plinth steps, also produce fractional coordinates. Snap only the main dimensions and pivots **(proposed)**.
+- **Polar placement:** place the plinths, cradle, engine start and entry by angle and radius from the arena centre. Do not snap them to world-grid points. The earlier 1.1–1.2 m offsets from the Cartesian grid are expected, because no set of 2 m grid points forms an even pentagon. At radius 14 m the offsets remain and are intentional.
+- **What uses the 2 m module:** the pieces themselves (4 m plinth bases, 8 × 6 m cradle, 6 m doorway, 2 m holograms) and the floor pattern (concentric rings every 2 m of radius). Size the wall segments to the rim. The holograms are now 2 m tall, which resolves the earlier 2.4 m flag.
+- **Half-module props:** the 1 m plinth bases and the 1 m cradle dais stay as intentional half-module heights, the same exception used for car roofs and combat pads. GDD v0.5.1 calls them non-traversal props.
+- **Remaining minor question:** a 1 m plinth is still below the 2.2 m jump height (GDD §5). Since the plinths are non-traversal props, use the visible 1 m convex collider unless the Designer wants invisible taller collision to keep players off them **(proposed default)**.
+- **Entry clearance:** the 180° plinth's base spans radius 12–16 m, leaving **4 m** of clear floor between the doorway and the plinth, plus the 4 m vestibule. Put the player start marker inside that clear floor or bring the player in from the vestibule along the centre line **(proposed marker placement)**.
+- Other clearances given by GDD v0.5.1: rear plinth bases to the docked engine about 2.2 m; every plinth base at least 4 m from the rim wall; adjacent plinth centres 16.5 m apart.
 
 | ID | Piece | Dimensions | Status / reuse |
 |---|---|---|---|
-| F1 | Circular floor | 40 m diameter, 0.5 m thick (thickness from Spec §1) | **NEW**, scaled from the C22 pattern. C22 is only 24 m across; do not non-uniformly scale its mesh. Reuse its concentric inlay pattern, materials and flat floor construction |
-| C1, C2 | Inner floor tiles | 2 × 2 m and 4 × 8 m, 0.5 m thick | Optional reuse under the top surface; F1 should read as one flat floor |
+| F1 | Circular floor | 40 m diameter, 0.5 m thick (thickness from Spec §1); concentric rings every 2 m of radius | **NEW**, based on the C22 pattern. C22 is only 24 m across; do not scale its mesh. Rebuild the rings at the 2 m spacing and reuse C22's materials and flat floor construction |
+| C1, C2 | Underlying floor | 2 × 2 m and 4 × 8 m, 0.5 m thick | Not needed for the visible floor; use F1's polar rings so the visible pattern stays concentric |
 | F2 | Operator plinth, 5 instances | Octagon base 4 m across, 1 m tall | **NEW**. C16 raised combat pad (4 × 4 m, +1 m) has the same height and can inform the collider, but it is square and has a ramp |
-| F3 | Operator hologram | Cylinder 2 m diameter × 2.4 m tall | **NEW**; purple `#8E5BD8` |
+| F3 | Operator hologram | Cylinder 2 m diameter × 2 m tall | **NEW**; purple `#8E5BD8` |
 | F4 | Cradle | 8 m wide × 6 m deep, arch 10 m tall | **NEW** |
 | F5 | Cradle dais and back alcove | Dais 1 m tall; alcove 10 m wide × 6 m deep × 12 m tall to enclose the cradle **(alcove size proposed)** | **NEW**; can adapt the wall recess idea of C7 |
 | F6 | Dome | 40 m diameter, 24 m centre, 16 m rim | **NEW**; 10 segments of 36° **(proposed segmentation)** |
-| F7 | Perimeter wall alcove segment | 10 segments, 16 m tall at the rim, matching the dome **(proposed segmentation)** | **NEW**; B2 wall panels are only 8 × 6 m and can stack as filler, but are straight |
+| F7 | Perimeter wall alcove segment | 10 segments, 16 m tall at the rim, matching the dome **(proposed segmentation)**; each spans 36° of the rim, about 12.57 m of arc | **NEW**; B2 wall panels are only 8 × 6 m and can stack as filler, but are straight |
 | C23 | Sealing entry gate | Opening 6 × 6 m | Reuse C23, whose opening is already 6 m wide × 6 m tall, with a purple seal `#8E5BD8` |
-| C24 | Entry corridor | 6 m wide, 6 m clearance | Reuse C24 behind the entry |
+| F9 | Entry vestibule | 6 m wide × 4 m deep, Z = −20 to −24; height 6 m **(proposed height)** | **NEW**, shortened variant of C24 (6 m wide × 10 m long, 6 m clearance). Holds the boss-gate checkpoint |
+| C21 | Boss-gate checkpoint marker | 2 × 2 m, flush; place at (0, 0, −22) **(proposed marker position)** | Reuse C21, purple |
+| C24 | Entry corridor | 6 m wide × 10 m long, 6 m clearance | Reuse C24 behind the vestibule, starting at Z = −24 |
 | F8 | Summon hatch | 4 × 4 m on the outer rim **(proposed size)**, flush when closed | **NEW**. GDD §8.4 summons 2 robot adds from a hatch in phase 2 |
 | C4 | 1 m ramp to dais | 2 m wide, rise 1 m, about 20° | Optional reuse only if the dais must be walkable; default is to keep the player off it **(proposed)** |
 
 - Materials: dark steel floor `#3A3E47`, steel `#C8CBD0` / `#7C8086`, black hex `#232429`, gold `#C9A45C`, cyan conduits `#3CDFE7`, purple plinths `#8E5BD8`. No red lighting; the v1 red hexagonal wall panels are already removed in v2.
 - Lighting: dark mood, slightly brighter than v1. Bake a broad, neutral cool fill over the whole floor so white and red telegraphs and the engine's landing shadow stay readable (as in the Boss #1 spec's arena lighting note). Bake faint cyan from wall conduits. Keep blue-grey shadows; avoid strong black patches or bright baked spots on the floor. Hologram glow is emissive; bake only a faint purple pool around each plinth.
 - Collision: one flat floor collider. Perimeter collision on the full rim, 4 m visible with invisible collision continuing upward, following Spec §13's 4 m perimeter **(extension proposed for this arena)**. Plinths: convex octagon colliders, solid cover; add them as NavMesh obstacles or cut them from the NavMesh. Holograms: no collision. Entry gate: collider enabled when sealed. Cradle front: closed collider until the final deathblow.
-- Gameplay: five empty operator markers, one hologram per operator from `RunLineup.operatorIds`; show only those needed, 4 in the target build and 5 in the MVP (GDD §7.4). Name the markers `Operator_01` to `Operator_05` **(proposed names)**. For four operators, GDD says to build positions from the list length; keep all five plinths as cover and leave one hologram off, unless the Designer decides otherwise **(proposed)**.
-- Add markers for engine dock (0, 0, 12), engine centre (0, 0, 0), player start and two add spawn points. Unlike the Sector 1 arena, this fight has adds (GDD §8.4). Keep the centre of the floor clear for charges and the giant punch.
+- Gameplay: five empty operator markers, one hologram per operator from `RunLineup.operatorIds`; show only those needed, 4 in the target build and 5 in the MVP (GDD §7.4). Name the markers `Operator_01` to `Operator_05` **(proposed names)**. Fill plinths 1 → 5 in roster order (GDD v0.5.1 §8.4). In the target build, plinths 1–4 are lit and plinth 5 stays dark; in the MVP, all five are lit. Keep all five bases as cover.
+- Add markers for engine dock (0, 0, 12), engine centre (0, 0, 0), player start, the retry checkpoint in the vestibule, and two add spawn points. Unlike the Sector 1 arena, this fight has adds (GDD §8.4). Keep the centre of the floor clear for charges and the giant punch.
 - The 24 m centre clearance covers the roughly 12 m engine. At the dock position, radius 12 m, confirm the dome is still well above 12 m; it is roughly 19.2 m for a straight conical slope and 21–22 m for a rounded dome **(estimate, depends on profile)**.
 - Camera: third-person orbit 4.5 m behind, with collision pull-in (GDD §5). Exclude holograms from camera collision.
 
-### Differences between the v2 concept art and the Designer numbers
+### Differences between the v2 concept art and GDD v0.5.1 §8.4
 
-- **Plinth positions:** the art has two plinths flanking the cradle at the back, two at the left and right sides, and one at the near centre. This roughly matches the five angles, including the 180° plinth just in front of the entry. In the art, however, the plinths sit close to the outer rim; the Designer places them at radius 16 m, 4 m inside the 20 m rim.
+- **Plinth positions:** the art has two plinths flanking the cradle at the back, two at the left and right sides, and one at the near centre. This roughly matches the five angles, including the 180° plinth just in front of the entry. In the art, however, the plinths sit close to the outer rim; GDD v0.5.1 places them at radius 14 m, 6 m inside the 20 m rim, leaving a wider walkable band behind them.
 - **Plinth size:** the concept plinths look smaller and lower than 4 m across and 1 m tall, and read as decorative markers rather than cover. The Designer makes them solid cover.
-- **Holograms:** the art shows empty purple cylinders. The final holograms contain life-size operators and are 2 m in diameter and 2.4 m tall.
+- **Holograms:** the art shows empty purple cylinders. The final holograms contain life-size operators and are 2 m in diameter and 2 m tall.
 - **Cradle:** the art shows the closed cradle on three low steps at floor level, slightly forward into the room. The Designer puts it on a 1 m dais, recessed into a back-wall alcove, with its front face at the rim. The arch in the art looks narrower and lower relative to the room than an 8 m wide, 10 m tall cradle would in a precisely measured build; build to the numbers.
 - **Cradle opening:** the art shows the cradle permanently closed. The model must open on the final deathblow, so split the doors.
 - **Ceiling:** the art shows a dark, mostly flat ceiling with ribs, and the dome is not visible. Model the 24 m / 16 m dome.
-- **Entry:** the entry doorway is behind the camera and not shown in the art. The 6 × 6 m sealing doorway at 180° must be added.
+- **Entry:** the entry doorway is behind the camera and not shown in the art. Add the 6 × 6 m sealing doorway at 180°, the 4 m of clear floor inside it, and the 6 × 4 m checkpoint vestibule outside it.
+- **Floor pattern:** the art has a few faint concentric rings at irregular apparent spacing with radial and rectangular seams. Rebuild it as concentric rings every 2 m of radius.
 - **Summon hatch:** not shown in the art.
 - **Engine:** the art is empty by design. Leave dock and centre markers for the roughly 12 m engine.
 
@@ -207,7 +208,7 @@ Layout **(proposed unless cited)**: a circular main floor 24 m in diameter, with
 | Location | Reused kit pieces | New pieces |
 |---|---|---|
 | 01 Sector 3 printer hub | C20, C21, C1, C2, A6, B2, C24, C18, B5 collider; optional B1, B6 | H1–H5 |
-| 03 Cradle Chamber | C23, C24; C22 pattern only; optional C1, C2, C4, B2; C16 as reference for plinth height | F1–F8 |
+| 03 Cradle Chamber | C21, C23, C24; C22 pattern only; optional C4, B2; C16 as reference for plinth height | F1–F9 |
 | 04 Pairing Lounge | C22, C2, C1, A6; optional B2, B4, B1; hero katana | P2–P6, P8, P9; P1 variant of C22; P7 only if no hero katana exists |
 
 Nothing from `zurgace/placeholder-mmo` is to be used.

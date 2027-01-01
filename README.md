@@ -36,6 +36,7 @@ The Unity project lives at the repository root. Open it with **Unity 6000.7.1f1*
 - [`concept-art/world/2027-01-01/skyboxes/`](concept-art/world/2027-01-01/skyboxes/) — skybox set for Sectors 1–3.
 - [`concept-art/world/2027-01-01/key-locations/`](concept-art/world/2027-01-01/key-locations/) — key location concepts: Sector 3 printer hub, Heptarch Engine arena, and Pairing Lounge. The Sector 1 checkpoint alcove pick is held back pending a redo for the greybox boss gate.
 - [`concept-art/world/2027-01-01/key-locations/MODELER_NOTES.md`](concept-art/world/2027-01-01/key-locations/MODELER_NOTES.md) — modeler notes for key locations 01, 03, and 04.
+- [`concept-art/world/2027-01-01/MODELER_NOTES_sectors2-3_skyboxes.md`](concept-art/world/2027-01-01/MODELER_NOTES_sectors2-3_skyboxes.md) — modeler notes for Sectors 2–3 and skyboxes.
 - [`concept-art/world/2027-01-01/cover-study/`](concept-art/world/2027-01-01/cover-study/) — cover composition study: wide, capsule and vertical layouts, plus 630×500 itch crops and guides.
 
 ## Audio

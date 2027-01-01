@@ -100,6 +100,33 @@ namespace Game.Bosses
             return data;
         }
 
+        public static BossArchetypeData CreateVelaArchetype()
+        {
+            var data = CreateConductorArchetype();
+            data.name = "VelaArchetype";
+            data.moves = new[]
+            {
+                Move("v1", "Prism beam", 1, true, 54, 9, 54, 18f, 25f, 25f, 37.5f, 40f),
+                Move("v4", "Gravity well and slam", 1, false, 48, 60, 60, 20f, 28f, 0f, 0f, 4f),
+                Move("sweep", "Giant palm sweep", 2, false, 66, 18, 60, 22f, 30f, 0f, 0f, 10f),
+                Move("stomp", "Giant stomp", 2, false, 72, 12, 66, 24f, 32f, 0f, 0f, 4f),
+                Move("punch", "Giant punch", 2, true, 72, 1, 72, 35f, 50f, 0f, 40f, 48f),
+                Move("flick", "Finger flick shockwave", 3, false, 60, 90, 54, 18f, 25f, 0f, 0f, 48f),
+                Move("double", "Double giant punch", 3, true, 72, 1, 84, 35f, 50f, 0f, 40f, 48f)
+            };
+            data.aiWeights = new[]
+            {
+                Weight("v1", 3f, 40f, 30f, 10f, 10f, 2f),
+                Weight("v4", 0f, 24f, 25f, 15f, 15f, 6f),
+                Weight("sweep", 0f, 16f, 0f, 35f, 25f, 4f),
+                Weight("stomp", 0f, 20f, 0f, 30f, 20f, 5f),
+                Weight("punch", 0f, 52f, 0f, 35f, 20f, 8f),
+                Weight("flick", 0f, 52f, 0f, 0f, 20f, 6f),
+                Weight("double", 0f, 52f, 0f, 0f, 15f, 12f)
+            };
+            return data;
+        }
+
         static BossMoveData Move(string id, string name, int minPhase, bool parryable, int startup, int active, int recovery, float damage, float posture, float normal, float perfect, float range)
         {
             return new BossMoveData

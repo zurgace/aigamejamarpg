@@ -46,7 +46,7 @@ namespace Game.Greybox
             boss.layer = 7;
             var controller = boss.AddComponent<ConductorBossController>();
             controller.Configure(
-                LoadArchetype(),
+                LoadArchetype(girl),
                 LoadSector(),
                 girl,
                 LoadTitan(),
@@ -73,8 +73,13 @@ namespace Game.Greybox
             return astra != null ? astra : ConductorContentFactory.CreateAstra();
         }
 
-        static BossArchetypeData LoadArchetype()
+        static BossArchetypeData LoadArchetype(GirlData girl)
         {
+            if (girl != null && girl.id == "G7")
+            {
+                var vela = Resources.Load<BossArchetypeData>("Boss/VelaArchetype");
+                return vela != null ? vela : ConductorContentFactory.CreateVelaArchetype();
+            }
             var asset = Resources.Load<BossArchetypeData>("Boss/ConductorArchetype");
             return asset != null ? asset : ConductorContentFactory.CreateConductorArchetype();
         }

@@ -466,7 +466,7 @@ namespace Game.Bosses
         {
             if (_attackCount == 0)
             {
-                string opener = _phase == 1 ? "bolts" : _phase == 2 ? "sweep" : "flick";
+                string opener = _phase == 1 ? (HasMove("v1") ? "v1" : "bolts") : _phase == 2 ? "sweep" : "flick";
                 if (HasMove(opener))
                     return opener;
             }
@@ -551,6 +551,8 @@ namespace Game.Bosses
             {
                 case "bolts": return dist >= 5f && dist <= 24f;
                 case "lance": return dist >= 8f && dist <= 40f;
+                case "v1": return dist >= 3f && dist <= 40f;
+                case "v4": return dist <= 24f;
                 case "pull": return dist <= 6f;
                 case "sweep": return dist <= (_phase >= 3 ? 16f : 10f);
                 case "stomp": return dist <= (_phase >= 3 ? 20f : 14f);
@@ -653,6 +655,8 @@ namespace Game.Bosses
                 _stompPoint = player.position;
             if (_moveId == "pull" && _stateTimer >= startup - 0.30f && _stateTimer < startup)
                 PullPlayer(dt);
+            if (_moveId == "v4" && _stateTimer >= startup && _stateTimer < startup + 1.00f)
+                PullPlayer(dt);
             if (_stateTimer < startup)
                 return;
 
@@ -684,7 +688,7 @@ namespace Game.Bosses
                 return;
             }
 
-            if (_moveId == "lance")
+            if (_moveId == "lance" || _moveId == "v1")
             {
                 if (!_hitThisSwing)
                 {
@@ -692,7 +696,16 @@ namespace Game.Bosses
                     _hitThisSwing = true;
                 }
                 if (_stateTimer >= startup + 0.05f)
-                    BeginRecovery(0.90f);
+                    BeginRecovery(RecoverySeconds(_moveId));
+                return;
+            }
+
+            if (_moveId == "v4")
+            {
+                if (_stateTimer >= startup + 1.00f && !_hitThisSwing)
+                    ResolveMelee("v4");
+                if (_stateTimer >= startup + 1.00f)
+                    BeginRecovery(RecoverySeconds(_moveId));
                 return;
             }
 
@@ -721,6 +734,12 @@ namespace Game.Bosses
                 hit = Distance() <= 6f && player.position.y <= 3f;
                 damage = 15f;
                 posture = 20f;
+            }
+            else if (move == "v4")
+            {
+                hit = Distance() <= 4f;
+                damage = 20f;
+                posture = 28f;
             }
             else if (move == "sweep")
             {
@@ -1257,7 +1276,8 @@ namespace Game.Bosses
             var motor = player.GetComponent<CharacterController>();
             Vector3 to = transform.position - player.position;
             to.y = 0f;
-            if (to.sqrMagnitude < 0.01f || to.magnitude > 6f)
+            float limit = _moveId == "v4" ? 4f : 6f;
+            if (to.sqrMagnitude < 0.01f || to.magnitude > limit)
                 return;
             Vector3 step = to.normalized * (2f / 0.30f) * dt;
             if (motor != null)
@@ -1386,7 +1406,7 @@ namespace Game.Bosses
             var hit = FindHit(move);
             if (hit != null)
                 return hit.parryable;
-            return move == "bolts" || move == "lance" || move == "punch" || move == "double";
+            return move == "bolts" || move == "lance" || move == "v1" || move == "punch" || move == "double";
         }
 
         float Startup(string move)

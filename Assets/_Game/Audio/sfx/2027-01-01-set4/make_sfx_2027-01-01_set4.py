@@ -1117,7 +1117,7 @@ def low_sweep_scrape(seed, v):
     x += 0.12 * sparks(rng, dur, [8, 11][v], decay=0.55)
     return ffilt(x, lo=450, hi=8500)
 
-def player_blocked_hit(seed, v):
+def player_guard(seed, v):
     """Dull guarded hit with a strained, falling chip; weaker and shorter than a parry."""
     rng = np.random.default_rng(seed)
     dur = [0.30, 0.32, 0.28][v]
@@ -1290,13 +1290,13 @@ def add(name, x, peak, desc, event, loop=False):
 
 add("low_sweep_scrape_01", low_sweep_scrape(10101, 0), -7.0,
     "Gritty blade-on-floor scrape with a thin rising squeal and a few sparks; builds over the 0.70 s sweep startup.",
-    "OnTelegraphStarted, Boss #1 (Kaede shares the Duelist moveset), Low spinning sweep (red, 42f / 0.70 s startup); layers with telegraph_red")
+    "OnEnemyAttackStarted, startup frame 0, Boss #1 (Kaede shares the Duelist moveset), Low spinning sweep, telegraphColor = red (42f / 0.70 s startup); layers with telegraph_red")
 add("low_sweep_scrape_02", low_sweep_scrape(10102, 1), -7.0,
     "Low-sweep scrape variant, higher and slightly faster friction, with more sparks.",
-    "OnTelegraphStarted, Boss #1 Low spinning sweep; alternate variant; layers with telegraph_red")
+    "OnEnemyAttackStarted, startup frame 0, Boss #1 Low spinning sweep, telegraphColor = red; alternate variant; layers with telegraph_red")
 
 for i in range(3):
-    add(f"player_blocked_hit_{i+1:02d}", player_blocked_hit(10201 + i, i), [-7.5, -7.5, -8.0][i],
+    add(f"player_guard_{i+1:02d}", player_guard(10201 + i, i), [-7.5, -7.5, -8.0][i],
         ["Weak, dull guarded impact with two dry chips and a short falling tick. No bright ring.",
          "Guarded impact variant, slightly higher muted clack with the same chipping and falling tick.",
          "Guarded impact variant, lower and shorter, with a duller chip."][i],
@@ -1311,7 +1311,7 @@ for i in range(3):
         ["R-1 Striker arm-blade swing: short mid-high whoosh with a faint servo.",
          "R-1 Striker swing variant, slightly lower and longer.",
          "R-1 Striker swing variant, longest and lowest, suited to Delayed cut."][i],
-        "R-1 Striker (r1_striker) enters Attack for Slash 1, Slash 2 or Delayed cut (proposed mapping to state)")
+        "OnEnemyAttackActive, first active frame, R-1 Striker (r1_striker), Slash 1, Slash 2, Delayed cut or Low sweep")
 
 for i in range(3):
     add(f"striker_hit_{i+1:02d}", striker_hit(10601 + i, i), -3.5,
@@ -1325,7 +1325,7 @@ add("lancer_cloak_in_01", lancer_cloak_in(), -9.0,
     "Lancer (r2_lancer) OnEnemyCloakChanged cloaking; enters Cloaked")
 add("lancer_cloak_out_01", lancer_cloak_out(False), -8.0,
     "Rising synthetic chime over the 0.40 s reveal.",
-    "Lancer OnEnemyCloakChanged revealing; Reveal state, 24f / 0.40 s")
+    "Lancer OnEnemyAttackStarted for an attack coming out of cloak, startup frame 0; see Lancer timing note. A reveal that does not lead to an attack uses OnEnemyCloakChanged revealing")
 add("lancer_cloak_out_02", lancer_cloak_out(True), -9.0,
     "Abrupt short electronic snap and static burst when a player hit breaks the cloak.",
     "Lancer revealed immediately by a player hit (Cloaked to Flinch), ending in OnEnemyCloakChanged visible (assumption)")
@@ -1335,19 +1335,19 @@ add("lancer_cloaked_shimmer_loop", lancer_cloaked_loop(), -20.0,
 
 add("gunner_laser_charge_01", gunner_charge(10801, 1.0, 0), -10.0,
     "Steady rising electronic charge tone, 1.000 s, matching the Aimed shot startup (60f).",
-    "R-3 Gunner (r3_gunner) OnEnemyTelegraphStarted, Aimed shot (1.00 s)")
+    "R-3 Gunner (r3_gunner) OnEnemyAttackStarted, startup frame 0, Aimed shot (1.00 s)")
 add("gunner_laser_charge_02", gunner_charge(10802, 0.8, 1), -10.5,
     "Rising charge tone with two carbine clicks, 0.800 s, matching Twin shot 1 (48f).",
-    "R-3 Gunner OnEnemyTelegraphStarted, Twin shot 1 (0.80 s)")
+    "R-3 Gunner OnEnemyAttackStarted, startup frame 0, Twin shot 1 (0.80 s)")
 add("gunner_laser_charge_03", gunner_charge(10803, 35 / 60, 2), -10.5,
     "Short rising charge tone with one click, 0.583 s, matching Twin shot 2 (35f).",
-    "R-3 Gunner OnEnemyTelegraphStarted, Twin shot 2 (35f / 0.583 s)")
+    "R-3 Gunner OnEnemyAttackStarted, startup frame 0, Twin shot 2 (35f / 0.583 s)")
 add("gunner_laser_shot_01", gunner_shot(10901, 0), -6.0,
     "Laser shot: bright descending electric zap, noise snap and a short low punch.",
-    "OnProjectileFired from R-3 Gunner (firing frame, 1f active)")
+    "OnEnemyAttackActive, first active frame, R-3 Gunner laser shot (firing frame, 1f active)")
 add("gunner_laser_shot_02", gunner_shot(10902, 1), -6.0,
     "Laser shot variant with a slightly different descending zap.",
-    "OnProjectileFired from R-3 Gunner; alternate variant")
+    "OnEnemyAttackActive, first active frame, R-3 Gunner laser shot; alternate variant")
 
 def finish_one_shot(name, x, peak):
     x = np.asarray(x, dtype=np.float64)
@@ -1382,16 +1382,35 @@ if __name__ == "__main__":
 
 {count} original procedural sounds. All files are 48 kHz, 24-bit PCM, mono WAV. No third-party samples and no real or synthesized voices were used.
 
-Names and timings come from GDD v0.5 and the Boss #1, player-controller and Sector 1 encounter specs on claude-mode (713? replaced below) and docs/.
+Names and timings come from GDD v0.5.3 and the Boss #1, player-controller and Sector 1 encounter specs on claude-mode (713? replaced below) and docs/.
 
 | File | Duration | Description | Spec event | Loop | Source / license |
 | --- | --- | --- | --- | --- | --- |
 {rows}
 
+## Renames for GDD v0.5.3
+
+Set 4 is already committed on claude-mode to Assets/_Game/Audio/sfx/2027-01-01-set4/ under the old names. The audio itself is unchanged. Rename each WAV and each Unity .meta file in that folder:
+
+| Old file | New file |
+| --- | --- |
+| player_blocked_hit_01.wav | player_guard_01.wav |
+| player_blocked_hit_01.wav.meta | player_guard_01.wav.meta |
+| player_blocked_hit_02.wav | player_guard_02.wav |
+| player_blocked_hit_02.wav.meta | player_guard_02.wav.meta |
+| player_blocked_hit_03.wav | player_guard_03.wav |
+| player_blocked_hit_03.wav.meta | player_guard_03.wav.meta |
+
+Rename inside Unity so it moves the WAV and its .meta file together. Otherwise use git mv on both files and keep the contents of each .meta file unchanged, especially its GUID, so Unity references such as AudioClipBank still point to the same clips. Then update the committed README.md and make_sfx_2027-01-01_set4.py, keeping their own .meta files.
+
+## Lancer timing note
+
+The Lancer cloak-out-to-attack sound is mapped to OnEnemyAttackStarted. GDD v0.5.3 §9.1 and the Sector 1 encounter spec still say a cloaked Lancer reveals for 0.40 s (24 frames) before any telegraph. If that earlier reveal is retained, the reveal sound must start during the earlier reveal so it matches the visual; see the conflict recorded in unity-audio-integration.md. Play only one reveal sound per reveal.
+
 ## Notes
 
 - Low sweep scrape: play alongside the red alarm when the Low spinning sweep starts (0.70 s startup). Stop it early with a short fade if the boss is staggered or broken. The Duelist moveset is shared, so the same scrape also fits Lian and Mireille.
-- Guard: set 4 player_blocked_hit files replace the set 3 guard_block files for OnParryResolved result Guard. They are quieter and shorter than parries. In the GDD, guarding a white attack deals no HP damage but adds 60% of the attack's posture damage; the falling tick represents that loss.
+- Guard: set 4 player_guard files are the default for OnParryResolved result Guard, when the player blocks an enemy attack. Keep the set 3 guard_block files as fallbacks, used only if player_guard is unavailable. If an enemy blocks the player's attack, use set 5 enemy_block. They are quieter and shorter than parries. In the GDD, guarding a white attack deals no HP damage but adds 60% of the attack's posture damage; the falling tick represents that loss.
 - Player posture break: if the contact that breaks posture also plays a guard or damage sound, play player_posture_break as well and reduce the contact sound by 3-4 dB.
 - Striker swings and hits: a swing with no contact has no sub-bass. A Striker hit uses striker_hit instead of player_damage, not both. Parried or guarded Striker attacks use the parry or guard sound.
 - Cloak: lancer_cloaked_shimmer_loop is 3.000 s, 144,000 samples, exactly periodic. The cloaking spec describes a soft looping electronic warble for up to 3.0 s.

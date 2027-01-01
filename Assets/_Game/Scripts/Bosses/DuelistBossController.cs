@@ -29,6 +29,8 @@ namespace Game.Bosses
         public bool ForcedBreak => _state == BossState.ForcedBroken;
         public TelegraphKind CurrentTelegraph { get; private set; }
         public float LockOnReleaseDistance => sector != null ? sector.lockOnReleaseDistance : 25f;
+        public bool IsArmored => _armorTimer > 0f;
+        public bool LastDeathblowWasFinal { get; private set; }
         int _attackId;
         public string CurrentHitId => _move != null && _hitIndex >= 0 && _move.hits != null && _hitIndex < _move.hits.Length
             ? _move.hits[_hitIndex].id
@@ -329,6 +331,7 @@ namespace Game.Bosses
             _deathblowApplied = false;
             _pendingShutdown = false;
             _pendingTransition = false;
+            LastDeathblowWasFinal = false;
             _sequenceStartUnscaled = Time.unscaledTime;
             CurrentTelegraph = TelegraphKind.None;
         }
@@ -343,7 +346,8 @@ namespace Game.Bosses
             _deathblowApplied = true;
             _state = BossState.Deathblow;
             CurrentTelegraph = TelegraphKind.None;
-            if (_segment < (sector != null ? sector.healthSegments : 2))
+            LastDeathblowWasFinal = _segment >= (sector != null ? sector.healthSegments : 2);
+            if (!LastDeathblowWasFinal)
             {
                 _pendingTransition = true;
                 LastBanter = girl != null ? girl.phaseChange : "";
@@ -403,6 +407,7 @@ namespace Game.Bosses
             _deathblowApplied = false;
             _pendingShutdown = false;
             _pendingTransition = false;
+            LastDeathblowWasFinal = false;
             _cooldowns.Clear();
             _lastMoveId = null;
             _sameMoveCount = 0;
@@ -789,7 +794,13 @@ namespace Game.Bosses
         {
             Vector3 next = transform.position + delta;
             Vector3 flat = new Vector3(next.x, 0f, next.z);
-            const float arenaLimit = 11.4f;
+            const float arenaRadius = 12f;
+            const float wallHalfThickness = 0.2f;
+            float bodyRadius = 0.5f;
+            var capsule = GetComponent<CapsuleCollider>();
+            if (capsule != null)
+                bodyRadius = capsule.radius * Mathf.Max(transform.lossyScale.x, transform.lossyScale.z);
+            float arenaLimit = arenaRadius - wallHalfThickness - bodyRadius;
             if (flat.magnitude > arenaLimit)
             {
                 flat = flat.normalized * arenaLimit;

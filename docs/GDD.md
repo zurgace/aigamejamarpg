@@ -1,9 +1,13 @@
-# [TITLE] — Game Design Document v0.5.3 (revised draft)
+# [TITLE] — Game Design Document v0.5.4 (revised draft)
 
 > **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
+
+## Changelog v0.5.4 (Jan 1, 2027)
+
+- **Lancer reveal timing:** keeps the 0.40 s reveal before the telegraph. Cloak-out audio and VFX hook the existing `OnEnemyCloakChanged(enemyId, Revealing)` at the start of the 24f Reveal state, at least 0.40 s before `OnEnemyAttackStarted`. No new event was added, and `OnEnemyAttackStarted` must not play cloak-out (§9).
 
 ## Changelog v0.5.3 (Jan 1, 2027)
 
@@ -924,7 +928,7 @@ Based on the Character Artist's visor-state sheets. The sheets specify color nam
 - **Idle and alert:** idle visors are dim; alert visors are brighter and slightly narrower. Both keep the same base hue. These base lights are identification only.
 - **Telegraph override:** during a telegraph, the whole visor switches immediately to **white `#FFFFFF`** for a parryable attack or **red `#E0402F`** for an attack to dodge, and the weapon or attack shows the same telegraph. The override lasts until the attack's active frames end or the attack is interrupted; then the visor returns to its base color for the current state. Each following hit in a combo uses its own telegraph color. Do not blend a telegraph color with the base color.
 - **Hurt / stunned:** broken, flickering segments in the base color. Entering Broken clears any telegraph. The Gunner's crimson plating stays matte and never glows.
-- **Cloaked Lancer:** a faint gold `#E8C35A` visor glint, in addition to the existing shimmer, dotted cyan outline and looping electronic warble. The glint is faint and never white or red. A cloaked Lancer still reveals fully for 0.40 s before any telegraph.
+- **Cloaked Lancer:** a faint gold `#E8C35A` visor glint, in addition to the existing shimmer, dotted cyan outline and looping electronic warble. The glint is faint and never white or red. A cloaked Lancer still reveals fully for 0.40 s before any telegraph. **Reveal timing (v0.5.4):** the reveal starts a 24f (0.40 s) Reveal state and fires `OnEnemyCloakChanged(enemyId, Revealing)` on its first frame. That's the cloak-out audio and VFX hook, not `OnEnemyAttackStarted`. It always lands **at least** 0.40 s before `OnEnemyAttackStarted`, or longer if the Lancer then waits for an attack token. A player hit also reveals it through the same event, with no attack following.
 
 **Art-name mapping for Sector 1 (proposed)**
 

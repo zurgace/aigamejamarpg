@@ -25,6 +25,7 @@ namespace Game.Audio
         int _redIndex;
         int _scrapeIndex;
         int _swingIndex;
+        int _glaiveIndex;
         int _shotIndex;
         bool _playerWasBroken;
 
@@ -62,6 +63,7 @@ namespace Game.Audio
             CombatEvents.OnEnemyAttackStarted += HandleEnemyAttackStarted;
             CombatEvents.OnEnemyAttackActive += HandleEnemyAttackActive;
             CombatEvents.OnPlayerAttackResolved += HandlePlayerAttack;
+            CombatEvents.OnEnemyCloakChanged += HandleCloakChanged;
             DeathblowFeedback.OnDeathblowImpact += HandleDeathblowImpact;
             KatanaCombatController.DeathblowStarted += HandleDeathblowStarted;
             ThirdPersonPlayerController.Respawned += HandleRespawned;
@@ -78,6 +80,7 @@ namespace Game.Audio
             CombatEvents.OnEnemyAttackStarted -= HandleEnemyAttackStarted;
             CombatEvents.OnEnemyAttackActive -= HandleEnemyAttackActive;
             CombatEvents.OnPlayerAttackResolved -= HandlePlayerAttack;
+            CombatEvents.OnEnemyCloakChanged -= HandleCloakChanged;
             DeathblowFeedback.OnDeathblowImpact -= HandleDeathblowImpact;
             KatanaCombatController.DeathblowStarted -= HandleDeathblowStarted;
             ThirdPersonPlayerController.Respawned -= HandleRespawned;
@@ -140,9 +143,35 @@ namespace Game.Audio
 
         void HandlePlayerAttack(PlayerAttackResult result, GameObject target, int attackId)
         {
-            // Sector 1 has no blocking enemy. EnemyBlock stays empty until a clip exists.
-            if (result == PlayerAttackResult.Blocked && _bank != null)
-                Play(Pick(_bank.enemyBlock), 1f, 1f);
+            if (_bank == null)
+                return;
+
+            if (result == PlayerAttackResult.Blocked)
+            {
+                Play(Pick(_bank.enemyBlock), 1f, 0.95f);
+                return;
+            }
+
+            if (result == PlayerAttackResult.Armored)
+            {
+                Play(Pick(_bank.enemyArmoredHit), 1f, 0.95f);
+                return;
+            }
+
+            bool robot = target != null && (target.GetComponentInParent<SquadRobot>() != null || target.GetComponentInParent<TestDummyEnemy>() != null);
+            Play(Pick(robot ? _bank.robotEnemyHit : _bank.katanaHit), 1f, 0.96f);
+        }
+
+        void HandleCloakChanged(GameObject enemy, CloakChange change)
+        {
+            if (_bank == null)
+                return;
+            if (change == CloakChange.Cloaking)
+                Play(_bank.lancerCloakIn, 1f, 1f);
+            else if (change == CloakChange.Revealing)
+                Play(_bank.lancerCloakOut, 1f, 1f);
+            else if (change == CloakChange.ForcedReveal)
+                Play(_bank.lancerCloakBreak, 1f, 1f);
         }
 
         void HandleEnemyAttackStarted(GameObject enemy, int attackId, TelegraphKind telegraphColor)
@@ -174,6 +203,13 @@ namespace Game.Audio
         {
             if (_bank == null || enemy == null)
                 return;
+
+            var boss = enemy.GetComponent<DuelistBossController>();
+            if (boss != null)
+            {
+                Play(Next(_bank.glaiveSwing, ref _glaiveIndex), 1f, 0.92f);
+                return;
+            }
 
             var robot = enemy.GetComponent<SquadRobot>();
             if (robot == null || robot.Data == null)
@@ -245,22 +281,7 @@ namespace Game.Audio
         {
             _robotStates.TryGetValue(robot.transform, out var previous);
             if (robot.State != previous)
-            {
                 _robotStates[robot.transform] = robot.State;
-                if (_bank != null && robot.Data != null)
-                {
-                        if (robot.Data.kind == RobotKind.Lancer)
-                    {
-                        if (robot.State == RobotState.Cloaked)
-                            Play(_bank.lancerCloakIn, 1f, 1f);
-                        else if (previous == RobotState.Cloaked && robot.State == RobotState.Reveal)
-                            Play(_bank.lancerCloakOut, 1f, 1f);
-                        else if (previous == RobotState.Cloaked)
-                            Play(_bank.lancerCloakBreak, 1f, 1f);
-                    }
-
-                }
-            }
 
             if (robot.State == RobotState.Cloaked)
             {

@@ -160,6 +160,7 @@ namespace Game.Enemies
                     {
                         SetTint(_baseColor);
                         State = RobotState.WaitingForToken;
+                        CombatEvents.RaiseEnemyCloakChanged(gameObject, CloakChange.Visible);
                     }
                     break;
                 case RobotState.Telegraph:
@@ -607,6 +608,7 @@ namespace Game.Enemies
             State = RobotState.Cloaked;
             _frame = Mathf.RoundToInt(Data.cloakDuration * 60f);
             CurrentTelegraph = TelegraphKind.None;
+            CombatEvents.RaiseEnemyCloakChanged(gameObject, CloakChange.Cloaking);
         }
 
         void BeginReveal()
@@ -615,6 +617,7 @@ namespace Game.Enemies
             _frame = Data.revealFrames;
             _cloakCooldown = Mathf.RoundToInt(Data.cloakCooldown * 60f);
             _visibleFrames = 0;
+            CombatEvents.RaiseEnemyCloakChanged(gameObject, CloakChange.Revealing);
         }
 
         void RevealFromHit()
@@ -622,6 +625,7 @@ namespace Game.Enemies
             _cloakCooldown = Mathf.RoundToInt(Data.cloakCooldown * 60f);
             _visibleFrames = 0;
             SetTint(_baseColor);
+            CombatEvents.RaiseEnemyCloakChanged(gameObject, CloakChange.ForcedReveal);
         }
 
         void TryFlinch()

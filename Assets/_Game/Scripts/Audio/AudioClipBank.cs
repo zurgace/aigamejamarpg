@@ -23,8 +23,12 @@ namespace Game.Audio
         public AudioClip checkpoint;
         public AudioClip[] playerGuard;
         public AudioClip[] enemyBlock;
+        public AudioClip[] enemyArmoredHit;
+        public AudioClip[] katanaHit;
+        public AudioClip[] robotEnemyHit;
         public AudioClip[] lowSweepScrape;
         public AudioClip playerPostureBreak;
+        public AudioClip[] glaiveSwing;
         public AudioClip[] strikerSwing;
         public AudioClip strikerSwingDelayed;
         public AudioClip[] strikerHit;

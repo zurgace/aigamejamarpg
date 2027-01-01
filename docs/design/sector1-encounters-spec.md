@@ -124,7 +124,7 @@ Based on the Character Artist's visor-state sheets. The sheets specify color nam
 - **Idle and alert:** idle visors are dim; alert visors are brighter and slightly narrower. Both keep the same base hue. These base lights are identification only.
 - **Telegraph override:** during a telegraph, the whole visor switches immediately to **white `#FFFFFF`** for a parryable attack or **red `#E0402F`** for an attack to dodge, and the weapon or attack shows the same telegraph. The override lasts until the attack's active frames end or the attack is interrupted; then the visor returns to its base color for the current state. Each following hit in a combo uses its own telegraph color. Do not blend a telegraph color with the base color.
 - **Hurt / stunned:** broken, flickering segments in the base color. Entering Broken clears any telegraph. The Gunner's crimson plating stays matte and never glows.
-- **Cloaked Lancer:** a faint gold `#E8C35A` visor glint, in addition to the existing shimmer, dotted cyan outline and looping electronic warble. The glint is faint and never white or red. A cloaked Lancer still reveals fully for 0.40 s before any telegraph.
+- **Cloaked Lancer:** a faint gold `#E8C35A` visor glint, in addition to the existing shimmer, dotted cyan outline and looping electronic warble. The glint is faint and never white or red. A cloaked Lancer still reveals fully for 0.40 s before any telegraph. **Reveal timing (v0.5.4):** the reveal starts a 24f (0.40 s) Reveal state and fires `OnEnemyCloakChanged(enemyId, Revealing)` on its first frame. That's the cloak-out audio and VFX hook, not `OnEnemyAttackStarted`. It always lands **at least** 0.40 s before `OnEnemyAttackStarted`, or longer if the Lancer then waits for an attack token. A player hit also reveals it through the same event, with no attack following.
 
 ## 2. Squad AI
 
@@ -349,7 +349,7 @@ HP 0 and posture break override every active state. Regular robots do not use th
 | `OnEnemyParried` | enemy ID, attackId | Optional internal, non-audio reaction hook derived only from a Perfect or Normal result. No audio or VFX; enemies listen directly to `OnParryResolved` by default |
 | `OnProjectileFired` / `OnProjectileEnded` | projectile ID, shooter ID, result | Shot sound and trail; stop the trail when the projectile ends. Contact sounds, parry and reflection VFX come only from `OnParryResolved` |
 | `OnEnemyDamaged` | enemy ID, HP, posture | `robot_enemy_hit_01..03`, sparks, HUD |
-| `OnEnemyCloakChanged` | enemy ID, cloaking/revealing/visible | Distortion material, dotted outline, faint gold `#E8C35A` visor glint, warble loop, reveal chime |
+| `OnEnemyCloakChanged` | enemy ID, cloaking/revealing/visible (Revealing fires on Reveal frame 0, ≥0.40 s before `OnEnemyAttackStarted`; this is the cloak-out hook) | Distortion material, dotted outline, faint gold `#E8C35A` visor glint, warble loop, reveal chime |
 | `OnEnemyBroken` | enemy ID | `posture_break_01..02`, deathblow prompt |
 | `OnDeathblowImpact` | segment, isFinal; target enemy | Hero animation event at **0.40 s (frame 24)**: kill once, hit-stop, camera shake, `deathblow_finisher_01..02`, flash and sparks |
 | `OnEnemyShutdown` | enemy ID, slot ID | `robot_enemy_destroy_01..02`, parts and dimming lights |

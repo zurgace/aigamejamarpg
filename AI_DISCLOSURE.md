@@ -4297,3 +4297,129 @@ Previews in (local)
 
 - Hand-built. No generative tools.
 - Jam World & Level Artist, Jan 1, 2027: 17 home-base module meshes and the HomeBase atlas textures, made procedurally in Blender and Pillow. No generative image or 3D models.
+
+## 2027-01-01: Robot boar and robot hawk turnarounds (PLACEHOLDERS)
+
+**Placeholder art.** Two more non-human fodder robot enemies. Elf owns the final robot art; these sheets are not final designs.
+
+Peter's request, relayed for this pair: add a couple more mobs, same pipeline as the dog, bear, spider and knight.
+
+| Robot | Role | Glow / visor colour | Chosen source | Final |
+|---|---|---|---|---|
+| Robot boar | low armored charger, quadruped, tusk-like ram plate | Lancer gold #E8C35A | pass 3 | `(local)` |
+| Robot hawk | flying diver drone, bird-of-prey silhouette, wings spread, folded-wing inset | Gunner cyan-blue #25AEF5 | pass 4, then a non-generative scale composite | `(local)` |
+
+Both finals are 1280×720 PNG, plain light grey background (239,239,239), no text. Views: front, side, back, three-quarter, plus a ~1.7 m human silhouette for scale. The hawk also has a folded-wing inset.
+
+### Tools
+
+- Grok Bot built-in cloud image generation (GenerateImage): all boar and hawk sheet generations. Seeds are not exposed.
+- Python with Pillow and NumPy: saved attempts, measured figure gaps and scale, converted the chosen boar pass to PNG, normalized the plain background toward (239,239,239), and built the hawk scale composite. No redrawing of the generated designs.
+- References: earlier placeholder robot-girl turnarounds, visor and arsenal sheets, and the previous dog and bear fodder sheets. No third-party art assets were added.
+- No jobs were run on Peter's PCs. Nothing from zurgace/placeholder-mmo was used. Nothing was committed to git.
+
+### Passes
+
+| Sheet | Generations | Cap | Chosen |
+|---|---|---|---|
+| Boar | 3 | 7 | pass 3 |
+| Hawk | 5 | 7 | pass 4, scaled in a composite |
+
+Boar pass 1 came out bear-like and too tall. Boar pass 2 was a better low charger but had the labels FRONT, SIDE, BACK and THREE-QUARTER, so it was not chosen. Boar pass 3 has no text, separated views, gold eyes and a ram plate. Against the 1.7 m silhouette, the top of the back is about 1.04 m, so the shoulder is about 1.0 m.
+
+Hawk passes 1 and 2 had a good design and a folded inset, but the wingspan was about 3.25 m against the 1.7 m silhouette, and the gaps were tight. Hawk pass 3 dropped the folded inset. Hawk pass 4 restored the folded-wing inset and kept the views separated, but the wingspan was still about 2.34 m. Hawk pass 5 did not produce a stricter side profile and was not chosen. The pass 4 hawk figures were then scaled to 0.685 and spaced apart on the same ground line, keeping the original human silhouette. This is a layout scale fix, not a redraw. Front-view wingspan is about 1.60 m against the 1.7 m figure. Gaps between figures are about 91 px.
+
+### Known leftovers
+
+- Boar: side and three-quarter views face left. Gold eyes. No white or red glow.
+- Hawk: the second view is a three-quarter side view, not a strict orthographic profile. The folded-wing inset is present and separated. Cyan-blue eyes and wing accents. No white or red glow. The figures are smaller on the sheet after the scale composite, so the crops are softer than the earlier sheets.
+
+## 2027-01-01: Robot boar and robot hawk placeholder 3D models
+
+Status: PLACEHOLDERS. Elf owns final robot art. These are not final game assets.
+Source sheets: `(local)` (boar_turnaround.png and hawk_turnaround.png).
+
+### Tools
+
+- Tripo, via the user-tripo connector, on Peter's paid Tripo plan. Rights in Tripo-generated content belong to Peter. Peter approved Tripo credits for fodder robots.
+- Blender 4.3.2 on the shared box: inspection, uniform scaling, FBX/GLB re-export, and preview renders. No geometry was remodelled.
+- Python / Pillow: cleaned front, side and back crops, padded to 768×768 on light grey.
+- No jobs were run on Peter's PCs. Nothing from zurgace/placeholder-mmo was used. Nothing was committed to git.
+
+### Tripo operations
+
+Tripo did not report a credit balance or a per-task credit cost, so no credit amounts are listed here.
+
+#### Image uploads (6)
+
+All 6 uploads succeeded.
+
+| Crop | Object key |
+|---|---|
+| boar front | creation/up/img/2814749767807684/270101/01a2d33e-d8c3-796f-b1ab-f59d6c40efa6/in.png |
+| boar side | creation/up/img/2814749767807684/270101/01a2d33e-dd49-7e54-87d8-a020c61fe591/in.png |
+| boar back | creation/up/img/2814749767807684/270101/01a2d33e-e13f-7c51-9716-371c31e240f7/in.png |
+| hawk front | creation/up/img/2814749767807684/270101/01a2d33e-e5d7-7721-b565-50097a61fb87/in.png |
+| hawk side | creation/up/img/2814749767807684/270101/01a2d33e-ea97-7888-a221-1172845761d7/in.png |
+| hawk back | creation/up/img/2814749767807684/270101/01a2d33e-ef28-7a16-8069-d1cf775301ac/in.png |
+
+#### Multiview generations (2)
+
+One generation per robot. HD family, model version v3.5-20261108, textured, PBR, texture quality standard. All succeeded. None was regenerated.
+
+| Robot | Task id | Model id | Face limit | Views | Idempotency key |
+|---|---|---|---|---|---|
+| Boar | 01a2d33f-348a-751c-b875-e552a74bf694 | 01a2d340-a8cd-7d7d-8ae0-884d155281f3 | 8000 | front, left (side), back | jca24-boar-fodder-multiview-1 |
+| Hawk | 01a2d33f-3ee7-730f-a7e4-333b581e2793 | 01a2d340-8392-79bd-9416-b15b1f881b71 | 6000 | front, left (side), back | jca24-hawk-fodder-multiview-1 |
+
+Side crops face left, so they were passed as the left view. The hawk side crop is the three-quarter side view from the sheet.
+
+#### Rigs (2)
+
+One rig each. Rig model version v3.0-20260909, spec unity. Both succeeded.
+
+| Robot | Topology | Task id | Rigged model id | Bones |
+|---|---|---|---|---|
+| Boar | quadruped | 01a2d341-3199-746d-a14b-016c4feed942 | 01a2d341-8915-7b1d-9a81-014bcf5f7d04 | 23 |
+| Hawk | avian | 01a2d341-37b4-7d86-b58a-613879abc1d7 | 01a2d341-985f-7aea-a9c6-3816f2fa64df | 33 |
+
+Tripo offers an avian topology, so the hawk was rigged rather than left unrigged.
+
+#### Exports (4)
+
+| Robot | GLB task id | FBX task id |
+|---|---|---|
+| Boar | 01a2d342-29bf-7588-b287-e7977a25d193 | 01a2d342-2e59-70fa-8087-1f657dd98527 |
+| Hawk | 01a2d342-344e-78da-a891-58d8e6dedc7c | 01a2d342-3915-728a-94b1-2648b57272f2 |
+
+FBX preset blender, textures embedded.
+
+### Blender checks (4.3.2, staged FBX)
+
+| Robot | Tris | Target | Bones | Size XYZ (m) | Scale check | Non-manifold edges |
+|---|---|---|---|---|---|---|
+| Boar | 7590 | ~8000 | 23 | 1.8556 × 0.7471 × 1.0001 | shoulder / top of back = 1.00 m | 0 |
+| Hawk | 5944 | ~6000 | 33 | 0.7914 × 1.6000 × 0.8667 | wingspan = 1.60 m | 0 |
+
+Uniform scale applied in Blender: boar ×1.855632 from a 0.5389 m back peak, hawk ×1.6 from a 1.0 m wingspan. Textures are embedded 2048 maps: base colour, metallic, normal, roughness. Both models face +X.
+
+GLB mesh positions match the scaled FBX bounds. Importing a GLB into Blender also creates an Icosphere bone custom-shape helper, which is excluded from the FBX checks. The FBX imports are the clean geometry check: 0 non-manifold edges, no loose vertices.
+
+### Glow check
+
+Boar eyes are gold. Hawk eyes and wing accents are cyan-blue. Rendered front, side and back views show no cyan glow on the boar and no gold glow on the hawk. No white glow and no red glow. Bright highlights on the metal are specular, not emissive white.
+
+### Rig quality
+
+Placeholder rigs only. The boar quadruped has four leg chains, but the names and parents are mixed, and one chain named tripo::1_Left_Limb runs upward at the rear instead of down a leg. The hawk avian rig has wing, head, tail and leg chains, plus an extra three-bone chain from the root along one wing. The hawk FBX mesh has 32 vertex groups for 33 bones. Expect cleanup before production animation.
+
+### Files
+
+Staged in `(local)`:
+
+- boar_fodder_placeholder.fbx, boar_fodder_placeholder.glb
+- hawk_fodder_placeholder.fbx, hawk_fodder_placeholder.glb
+
+Previews in `(local)`:
+
+- {boar,hawk}_{front,side,back}.png

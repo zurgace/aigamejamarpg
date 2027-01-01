@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "clip": "hero_jump",
+  "fbx": "hero_jump.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 12,
+  "duration": 0.366667,
+  "events": [
+    {
+      "name": "takeoff",
+      "functionName": "takeoff",
+      "frame": 4,
+      "time": 0.1,
+      "normalizedTime": 0.272727,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "apex",
+      "functionName": "apex",
+      "frame": 12,
+      "time": 0.366667,
+      "normalizedTime": 1.0,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "metadata": {
+    "source": "cc0/AnimationLibrary_Godot_Standard.glb",
+    "source_action": "Jump_Start_Rig",
+    "source_profile": "quaternius",
+    "source_fps": 21.0526,
+    "source_start": 2.0,
+    "source_end": 10.0,
+    "root": "inplace",
+    "mirror": false,
+    "scale": 0.9357420339189745,
+    "mapped_bones": 52,
+    "handedness_corrected": false
+  }
+}

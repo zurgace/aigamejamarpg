@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "clip": "hero_dash_l",
+  "fbx": "hero_dash_l.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 9,
+  "duration": 0.266667,
+  "events": [
+    {
+      "name": "dash_move_end",
+      "functionName": "dash_move_end",
+      "frame": 6,
+      "time": 0.166667,
+      "normalizedTime": 0.625,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "metadata": {
+    "source": "sources/mockup_HeroRobot_80ed908.fbx",
+    "source_action": "HeroRig|Dash_L",
+    "source_profile": "mockup",
+    "source_fps": 104.0,
+    "source_start": 1.0,
+    "source_end": 27.0,
+    "root": "inplace",
+    "mirror": false,
+    "scale": 0.918898268003773,
+    "mapped_bones": 22,
+    "handedness_corrected": false
+  }
+}

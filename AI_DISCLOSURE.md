@@ -3540,3 +3540,13 @@ The retargeted Ajian motions are ground locomotion or drops. Blender edits turne
 
 ## Credits
 Ajian motion data is MIT; retain the notice in docs/anim-refs/CREDITS.md. Cloud image-tool credits were not reported.
+
+# AI disclosure entry: P0 hero animation batch 1 (2027-01-01)
+
+Ten placeholder hero clips in Assets/_Game/Characters/Protagonist/Animations/: hero_idle_combat, hero_walk, hero_run, hero_jump, hero_fall, hero_land, and hero_dash_f/b/l/r. Sources and licenses are in docs/animation/SOURCES_AND_LICENSES.md.
+
+## Sources
+- hero-animation-mockup HeroRobot.fbx, commit 80ed908: project-made placeholder animation, already logged above. Used for idle, walk, run and the four dashes. No third-party motion.
+- Quaternius Universal Animation Library, AnimationLibrary_Godot_Standard.glb, CC0 1.0. Used for hero_jump (Jump_Start_Rig), hero_fall (Jump_Loop_Rig) and hero_land (Jump_Land_Rig). Credit "Quaternius" is optional under CC0.
+- Ajian Motion was not used in this batch.
+- Blender 4.3.2 retimed and exported the clips. No Tripo or Meshy credits were used.

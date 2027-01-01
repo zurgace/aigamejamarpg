@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "clip": "hero_fall",
+  "fbx": "hero_fall.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 31,
+  "duration": 1.0,
+  "events": [],
+  "metadata": {
+    "source": "cc0/AnimationLibrary_Godot_Standard.glb",
+    "source_action": "Jump_Loop_Rig",
+    "source_profile": "quaternius",
+    "source_fps": 75.0,
+    "source_start": 0.0,
+    "source_end": 75.0,
+    "root": "inplace",
+    "mirror": false,
+    "scale": 0.9357420339189745,
+    "mapped_bones": 52,
+    "handedness_corrected": false
+  }
+}

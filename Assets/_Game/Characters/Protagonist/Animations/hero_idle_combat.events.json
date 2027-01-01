@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "clip": "hero_idle_combat",
+  "fbx": "hero_idle_combat.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 91,
+  "duration": 3.0,
+  "events": [],
+  "metadata": {
+    "source": "sources/mockup_HeroRobot_80ed908.fbx",
+    "source_action": "HeroRig|Stand",
+    "source_profile": "mockup",
+    "source_fps": 60.0,
+    "source_start": 1.0,
+    "source_end": 181.0,
+    "root": "inplace",
+    "mirror": false,
+    "scale": 0.918898268003773,
+    "mapped_bones": 22,
+    "handedness_corrected": false
+  }
+}

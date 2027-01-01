@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "clip": "hero_walk",
+  "fbx": "hero_walk.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 22,
+  "duration": 0.7,
+  "events": [
+    {
+      "name": "footstep",
+      "functionName": "footstep",
+      "frame": 1,
+      "time": 0.0,
+      "normalizedTime": 0.0,
+      "stringParameter": "Left",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "footstep",
+      "functionName": "footstep",
+      "frame": 12,
+      "time": 0.366667,
+      "normalizedTime": 0.52381,
+      "stringParameter": "Right",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "metadata": {
+    "source": "sources/mockup_HeroRobot_80ed908.fbx",
+    "source_action": "HeroRig|Jog",
+    "source_profile": "mockup",
+    "source_fps": 60.0,
+    "source_start": 1.0,
+    "source_end": 43.0,
+    "root": "inplace",
+    "mirror": false,
+    "scale": 0.918898268003773,
+    "mapped_bones": 22,
+    "handedness_corrected": false
+  }
+}

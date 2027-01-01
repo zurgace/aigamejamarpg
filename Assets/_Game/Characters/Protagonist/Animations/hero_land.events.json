@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "clip": "hero_land",
+  "fbx": "hero_land.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 7,
+  "duration": 0.2,
+  "events": [
+    {
+      "name": "land",
+      "functionName": "land",
+      "frame": 2,
+      "time": 0.033333,
+      "normalizedTime": 0.166667,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "metadata": {
+    "source": "cc0/AnimationLibrary_Godot_Standard.glb",
+    "source_action": "Jump_Land_Rig",
+    "source_profile": "quaternius",
+    "source_fps": 120.0,
+    "source_start": 0.0,
+    "source_end": 24.0,
+    "root": "inplace",
+    "mirror": false,
+    "scale": 0.9357420339189745,
+    "mapped_bones": 52,
+    "handedness_corrected": false
+  }
+}

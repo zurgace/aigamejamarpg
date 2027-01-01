@@ -63,7 +63,17 @@ namespace Game.Greybox
             Place("s4_lane_4x12", new Vector3(0f, -48f, 40f), 0f);
             Place("s4_gap_takeoff_4x4", new Vector3(0f, -48f, 48f), 0f);
             Place("s4_gap_landing_4x8", new Vector3(0f, -50f, 60f), 0f);
-            Place("s4_cache_o1", new Vector3(13f, -47f, 46f), 0f);
+            var cache = Place("s4_cache_o1", new Vector3(13f, -47f, 46f), 0f);
+            var cacheCollider = cache.GetComponent<Collider>();
+            if (cacheCollider == null)
+                cacheCollider = cache.AddComponent<BoxCollider>();
+            cacheCollider.isTrigger = true;
+            var cachePickup = cache.GetComponent<ScrapPickup>();
+            if (cachePickup == null)
+                cachePickup = cache.AddComponent<ScrapPickup>();
+            cachePickup.cacheId = "s4_o1";
+            cachePickup.amount = 30;
+            cachePickup.collectRadius = 1.2f;
             Place("s4_squad_deck_s2_s3", new Vector3(0f, -50f, 68f), 0f);
             PlaceLock(2, 68f, -50f);
             PlaceLock(3, 90f, -50f);
@@ -100,8 +110,8 @@ namespace Game.Greybox
             PlaceCheckpoint("S4_CP2", new Vector3(0f, -49f, 158f), new Vector3(0f, -49.1f, 158f));
             SpawnMiyako();
             PlaceLanternPosts();
-            PlaceWardLantern(new Vector3(10f, -50f, 182f));
-            PlaceWardLantern(new Vector3(-10f, -50f, 182f));
+            PlaceWardLantern(new Vector3(14f, -50f, 182f));
+            PlaceWardLantern(new Vector3(-14f, -50f, 182f));
 
             PlaceCheckpoint("S4_CP0", new Vector3(0f, -47f, 4f), new Vector3(0f, -47.1f, 4f));
             PlaceCheckpoint("S4_C1", new Vector3(0f, -47f, 46f), new Vector3(0f, -47.1f, 46f));
@@ -183,9 +193,14 @@ namespace Game.Greybox
                 var collider = filter.GetComponent<Collider>();
                 if (collider != null)
                     collider.isTrigger = true;
-                filter.gameObject.AddComponent<WardLanternCleanse>();
             }
-            lantern.AddComponent<WardLanternCleanse>();
+            var cleanse = lantern.AddComponent<WardLanternCleanse>();
+            var reach = lantern.GetComponent<SphereCollider>();
+            if (reach == null)
+                reach = lantern.AddComponent<SphereCollider>();
+            reach.isTrigger = true;
+            reach.radius = 2f;
+            cleanse.Bind(reach);
         }
 
         void Update()
@@ -383,11 +398,19 @@ namespace Game.Greybox
 
     public class WardLanternCleanse : MonoBehaviour
     {
-        static float _readyAt;
+        float _readyAt;
         static PlayerVitals _vitals;
         Renderer[] _cores;
         MaterialPropertyBlock _block;
         bool _lit;
+
+        public void Bind(SphereCollider reach)
+        {
+            if (reach == null)
+                return;
+            reach.isTrigger = true;
+            reach.radius = Mathf.Max(2f, reach.radius);
+        }
 
         void Awake()
         {
@@ -400,6 +423,7 @@ namespace Game.Greybox
             if (_vitals == null)
                 _vitals = FindAnyObjectByType<PlayerVitals>();
             bool lit = _vitals != null && _vitals.CurseStacks > 0 && Time.time >= _readyAt;
+            TryCleanse(_vitals);
             if (_cores == null || lit == _lit)
                 return;
             _lit = lit;
@@ -415,9 +439,19 @@ namespace Game.Greybox
 
         void OnTriggerEnter(Collider other)
         {
-            var vitals = other.GetComponentInParent<PlayerVitals>();
-            var motor = other.GetComponentInParent<ThirdPersonPlayerController>();
-            if (vitals == null || motor == null || !motor.IsDashing || vitals.CurseStacks <= 0 || Time.time < _readyAt)
+            TryCleanse(other.GetComponentInParent<PlayerVitals>());
+        }
+
+        void TryCleanse(PlayerVitals vitals)
+        {
+            if (vitals == null || vitals.CurseStacks <= 0 || Time.time < _readyAt)
+                return;
+            var motor = vitals.GetComponent<ThirdPersonPlayerController>();
+            if (motor == null || !motor.IsDashing)
+                return;
+            Vector3 delta = vitals.transform.position - transform.position;
+            delta.y = 0f;
+            if (delta.magnitude > 2f)
                 return;
             vitals.StripCurseStack();
             _readyAt = Time.time + 8f;

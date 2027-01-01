@@ -1211,6 +1211,11 @@ namespace Game.Player
             _windowScale = 1f;
             CurrentDeathblowTarget = null;
             DeathblowPromptVisible = false;
+            _lanternHealed = 0f;
+            _lanternCooldown = 0f;
+            _lanternStartup = 0f;
+            _lanternMark = null;
+            _lanternMarkLeft = 0f;
         }
 
         void CancelCombat()

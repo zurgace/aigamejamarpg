@@ -284,7 +284,7 @@ namespace Game.Flow
             string sector2 = run.BossNameForSector("sector2");
             string sector3 = run.BossNameForSector("sector3");
             string body =
-                "The other seven surround " + chosen + ".\n" +
+                "The other eight surround " + chosen + ".\n" +
                 "Sector 1 fight: " + sector1 + "\n" +
                 "Sector 2 fight: " + sector2 + "\n" +
                 "Sector 3 fight: " + sector3 + "\n" +

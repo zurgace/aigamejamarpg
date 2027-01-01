@@ -18,7 +18,7 @@ namespace Game.Greybox
         Transform _hatchLeafA;
         Transform _hatchLeafB;
         Transform _katana;
-        readonly Transform[] _rivals = new Transform[7];
+        readonly Transform[] _rivals = new Transform[8];
         float _time;
         bool _playing;
         bool _sweet;
@@ -283,9 +283,9 @@ namespace Game.Greybox
             int rival = 0;
             foreach (var girl in run.Girls())
             {
-                if (girl == null || girl.id == run.ChosenId || rival >= 7)
+                if (girl == null || girl.id == run.ChosenId || rival >= 8)
                     continue;
-                float angle = (180f + (rival + 0.5f) * 360f / 7f) * Mathf.Deg2Rad;
+                float angle = (180f + (rival + 0.5f) * 360f / 8f) * Mathf.Deg2Rad;
                 var body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
                 body.name = "Rival_" + girl.displayName;
                 body.transform.position = new Vector3(Mathf.Sin(angle) * 3.6f, 0.9f, Mathf.Cos(angle) * 3.6f);

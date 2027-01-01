@@ -1,0 +1,329 @@
+using Game.Data;
+using Game.Input;
+using UnityEngine;
+
+namespace Game.Player
+{
+    [RequireComponent(typeof(CharacterController))]
+    [RequireComponent(typeof(GameInputReader))]
+    public class ThirdPersonPlayerController : MonoBehaviour
+    {
+        [SerializeField] MovementTuning tuning;
+        [SerializeField] Transform cameraTransform;
+        [SerializeField] Transform visualRoot;
+
+        public bool IsGrounded { get; private set; }
+        public bool IsDashing { get; private set; }
+        public bool IsWallRunning { get; private set; }
+        public bool IsInvulnerable => IsDashing && _dashTimer >= (tuning != null ? tuning.dashIFrameStart : 0.05f)
+            && _dashTimer <= (tuning != null ? tuning.dashIFrameEnd : 0.22f);
+        public Vector3 PlanarVelocity => new Vector3(_velocity.x, 0f, _velocity.z);
+        public int AirDashChargesRemaining => _airDashCharges;
+
+        public event System.Action WallRunStarted;
+        public event System.Action WallRunEnded;
+
+        CharacterController _controller;
+        GameInputReader _input;
+        PlayerVitals _vitals;
+        Vector3 _velocity;
+        float _coyoteTimer;
+        float _jumpBufferTimer;
+        float _dashCooldownTimer;
+        float _dashTimer;
+        Vector3 _dashDirection;
+        int _airDashCharges;
+        float _wallRunTimer;
+        Vector3 _wallNormal;
+        Vector3 _wallRunDirection;
+        bool _jumpCutApplied;
+        Vector3 _spawnPosition;
+
+        public void Configure(MovementTuning movementTuning, Transform cam)
+        {
+            tuning = movementTuning;
+            cameraTransform = cam;
+        }
+
+        void Awake()
+        {
+            _controller = GetComponent<CharacterController>();
+            _input = GetComponent<GameInputReader>();
+            _vitals = GetComponent<PlayerVitals>();
+            _spawnPosition = transform.position;
+            if (visualRoot == null)
+                visualRoot = transform;
+            ResetAirDash();
+        }
+
+        void Update()
+        {
+            if (tuning == null)
+                return;
+
+            float dt = Time.deltaTime;
+            UpdateGrounded();
+            UpdateTimers(dt);
+
+            if (_vitals != null && (!_vitals.IsAlive || _vitals.IsStaggered))
+            {
+                ApplyGravity(dt);
+                MoveController(dt);
+                return;
+            }
+
+            if (IsDashing)
+            {
+                TickDash(dt);
+                MoveController(dt);
+                return;
+            }
+
+            if (IsWallRunning)
+            {
+                TickWallRun(dt);
+                MoveController(dt);
+                return;
+            }
+
+            TryStartDash();
+            TryStartJump();
+            ApplyMove(dt);
+            TryStartWallRun();
+            ApplyGravity(dt);
+            MoveController(dt);
+            FaceMoveDirection(dt);
+
+            if (transform.position.y < tuning.fallRespawnY)
+                Respawn();
+        }
+
+        void UpdateGrounded()
+        {
+            IsGrounded = _controller.isGrounded;
+            if (IsGrounded)
+            {
+                _coyoteTimer = tuning.coyoteTime;
+                ResetAirDash();
+                if (_velocity.y < 0f)
+                    _velocity.y = -tuning.groundedStickForce;
+                EndWallRun();
+            }
+        }
+
+        void UpdateTimers(float dt)
+        {
+            _coyoteTimer -= dt;
+            _jumpBufferTimer -= dt;
+            _dashCooldownTimer -= dt;
+            if (_input.JumpPressed)
+                _jumpBufferTimer = tuning.jumpBuffer;
+        }
+
+        void ApplyMove(float dt)
+        {
+            Vector2 stick = _input.Move;
+            Vector3 wish = CameraRelative(stick);
+            float targetSpeed = (_input.SprintHeld && stick.sqrMagnitude > 0.01f) ? tuning.sprintSpeed : tuning.runSpeed;
+            Vector3 target = wish * targetSpeed;
+            Vector3 planar = new Vector3(_velocity.x, 0f, _velocity.z);
+            float rate = target.sqrMagnitude > planar.sqrMagnitude ? tuning.acceleration : tuning.deceleration;
+            planar = Vector3.MoveTowards(planar, target, rate * dt);
+            _velocity.x = planar.x;
+            _velocity.z = planar.z;
+        }
+
+        void FaceMoveDirection(float dt)
+        {
+            Vector3 planar = PlanarVelocity;
+            if (planar.sqrMagnitude < 0.05f)
+                return;
+            Quaternion target = Quaternion.LookRotation(planar.normalized, Vector3.up);
+            visualRoot.rotation = Quaternion.RotateTowards(visualRoot.rotation, target, tuning.turnSpeed * dt);
+        }
+
+        void TryStartJump()
+        {
+            if (_jumpBufferTimer <= 0f)
+                return;
+
+            if (IsWallRunning)
+            {
+                WallJump();
+                _jumpBufferTimer = 0f;
+                return;
+            }
+
+            if (_coyoteTimer > 0f)
+            {
+                float jumpSpeed = Mathf.Sqrt(2f * tuning.gravityUp * tuning.jumpHeight);
+                _velocity.y = jumpSpeed;
+                _coyoteTimer = 0f;
+                _jumpBufferTimer = 0f;
+                _jumpCutApplied = false;
+                IsGrounded = false;
+            }
+        }
+
+        void ApplyGravity(float dt)
+        {
+            if (IsGrounded && _velocity.y <= 0f)
+                return;
+
+            if (!_input.JumpHeld && _velocity.y > 0f && !_jumpCutApplied)
+            {
+                _velocity.y *= tuning.jumpCutMultiplier;
+                _jumpCutApplied = true;
+            }
+
+            float gravity = _velocity.y > 0f ? tuning.gravityUp : tuning.gravityDown;
+            _velocity.y -= gravity * dt;
+        }
+
+        void TryStartDash()
+        {
+            if (!_input.DashPressed || _dashCooldownTimer > 0f)
+                return;
+            if (!IsGrounded && _airDashCharges <= 0)
+                return;
+
+            Vector3 dir = CameraRelative(_input.Move);
+            if (dir.sqrMagnitude < 0.01f)
+                dir = visualRoot.forward;
+            dir.y = 0f;
+            dir.Normalize();
+
+            IsDashing = true;
+            _dashTimer = 0f;
+            _dashDirection = dir;
+            _dashCooldownTimer = tuning.dashCooldown;
+            if (!IsGrounded)
+                _airDashCharges--;
+            _velocity = dir * (tuning.dashDistance / Mathf.Max(0.01f, tuning.dashDuration));
+            _velocity.y = 0f;
+        }
+
+        void TickDash(float dt)
+        {
+            _dashTimer += dt;
+            float speed = tuning.dashDistance / Mathf.Max(0.01f, tuning.dashDuration);
+            _velocity = _dashDirection * speed;
+            _velocity.y = 0f;
+            if (_dashTimer >= tuning.dashDuration)
+            {
+                IsDashing = false;
+                _velocity.x *= 0.35f;
+                _velocity.z *= 0.35f;
+            }
+        }
+
+        void TryStartWallRun()
+        {
+            if (IsGrounded || IsWallRunning)
+                return;
+            if (_input.Move.sqrMagnitude < 0.04f)
+                return;
+
+            Vector3 origin = transform.position + Vector3.up * 1.0f;
+            Vector3 right = visualRoot.right;
+            if (TryFindWall(origin, right, out RaycastHit hit) || TryFindWall(origin, -right, out hit))
+            {
+                BeginWallRun(hit);
+            }
+        }
+
+        bool TryFindWall(Vector3 origin, Vector3 direction, out RaycastHit hit)
+        {
+            return Physics.Raycast(origin, direction, out hit, tuning.wallRunDetectDistance, tuning.wallRunMask, QueryTriggerInteraction.Ignore)
+                && Mathf.Abs(hit.normal.y) < 0.35f;
+        }
+
+        void BeginWallRun(RaycastHit hit)
+        {
+            IsWallRunning = true;
+            _wallRunTimer = 0f;
+            _wallNormal = hit.normal;
+            Vector3 along = Vector3.Cross(Vector3.up, _wallNormal).normalized;
+            if (Vector3.Dot(along, visualRoot.forward) < 0f)
+                along = -along;
+            _wallRunDirection = along;
+            ResetAirDash();
+            WallRunStarted?.Invoke();
+        }
+
+        void TickWallRun(float dt)
+        {
+            _wallRunTimer += dt;
+            _velocity = _wallRunDirection * tuning.wallRunSpeed;
+            _velocity.y = -tuning.wallRunDownDrift;
+
+            Vector3 origin = transform.position + Vector3.up * 1.0f;
+            bool stillOnWall = Physics.Raycast(origin, -_wallNormal, tuning.wallRunDetectDistance + 0.15f, tuning.wallRunMask, QueryTriggerInteraction.Ignore);
+            if (!stillOnWall || _wallRunTimer >= tuning.wallRunMaxTime || IsGrounded)
+                EndWallRun();
+
+            if (_input.JumpPressed || _jumpBufferTimer > 0f)
+                WallJump();
+        }
+
+        void WallJump()
+        {
+            float jumpSpeed = Mathf.Sqrt(2f * tuning.gravityUp * tuning.wallJumpHeight);
+            _velocity = _wallNormal * tuning.wallJumpAwaySpeed + Vector3.up * jumpSpeed;
+            _jumpBufferTimer = 0f;
+            EndWallRun();
+        }
+
+        void EndWallRun()
+        {
+            if (!IsWallRunning)
+                return;
+            IsWallRunning = false;
+            WallRunEnded?.Invoke();
+        }
+
+        void ResetAirDash()
+        {
+            _airDashCharges = tuning != null ? tuning.airDashCharges : 1;
+        }
+
+        void MoveController(float dt)
+        {
+            _controller.Move(_velocity * dt);
+            if (_vitals != null)
+                _vitals.IsInvulnerable = IsInvulnerable;
+        }
+
+        Vector3 CameraRelative(Vector2 stick)
+        {
+            Transform cam = cameraTransform;
+            if (cam == null)
+            {
+                var rig = FindAnyObjectByType<ThirdPersonCameraRig>();
+                if (rig != null && rig.Pivot != null)
+                    cam = rig.Pivot;
+            }
+            if (cam == null && Camera.main != null)
+                cam = Camera.main.transform;
+            if (cam == null)
+                cam = transform;
+            Vector3 forward = cam.forward;
+            Vector3 right = cam.right;
+            forward.y = 0f;
+            right.y = 0f;
+            forward.Normalize();
+            right.Normalize();
+            Vector3 wish = forward * stick.y + right * stick.x;
+            return wish.sqrMagnitude > 1f ? wish.normalized : wish;
+        }
+
+        void Respawn()
+        {
+            _controller.enabled = false;
+            transform.position = _spawnPosition;
+            _controller.enabled = true;
+            _velocity = Vector3.zero;
+            _vitals?.ResetVitals();
+        }
+    }
+}

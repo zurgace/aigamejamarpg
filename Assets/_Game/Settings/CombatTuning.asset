@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20b3b6a6aa51de7b786f802c9b05b374, type: 3}
+  m_Name: CombatTuning
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Data.CombatTuning
+  playerMaxHp: 100
+  playerPostureMax: 100
+  playerPostureRecoverPerSecond: 15
+  playerPostureRecoverDelay: 1.5
+  playerStaggerTime: 1.2
+  staggerDamageTakenMultiplier: 1.25
+  parryPerfectWindow: 0.1
+  parryNormalWindowEnd: 0.2
+  parrySpamWindow: 0.3
+  parrySpamShrink: 0.3
+  parryMinWindow: 0.08
+  parryWindowRecoverTime: 0.6
+  parryArcDegrees: 140
+  perfectParryPostureMult: 1.5
+  normalParryPlayerPostureFrac: 0.25
+  guardPlayerPostureFrac: 0.6
+  perfectParryFocusRestore: 10
+  normalParryFocusGain: 2
+  hitFocusGain: 4
+  guardFocusDrainPerSecond: 5
+  light1Startup: 0.1
+  light1Active: 0.08
+  light1Recovery: 0.22
+  light1Damage: 10
+  light1Posture: 8
+  light2Startup: 0.08
+  light2Active: 0.08
+  light2Recovery: 0.22
+  light2Damage: 10
+  light2Posture: 8
+  light3Startup: 0.1
+  light3Active: 0.1
+  light3Recovery: 0.35
+  light3Damage: 14
+  light3Posture: 12
+  comboBuffer: 0.2
+  heavyStartup: 0.35
+  heavyActive: 0.12
+  heavyRecovery: 0.45
+  heavyDamage: 25
+  heavyPosture: 30
+  heavyHoldThreshold: 0.22
+  lightRange: 2.1
+  heavyRange: 2.4
+  attackRadius: 0.7
+  deathblowRange: 2.2
+  deathblowDuration: 0.9
+  dummyMaxHp: 40
+  dummyPostureMax: 40
+  dummyPostureRecoverPerSecond: 8
+  dummyPostureRecoverDelay: 2
+  dummyBrokenTime: 3
+  dummySwingInterval: 2.4
+  dummyTelegraphTime: 0.55
+  dummyAttackActive: 0.12
+  dummyAttackRange: 2.3
+  dummyParryableDamage: 12
+  dummyParryablePosture: 20
+  dummyUnparryableDamage: 18
+  dummyUnparryablePosture: 25
+  dummyRecoilTime: 0.4

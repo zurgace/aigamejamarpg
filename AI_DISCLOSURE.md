@@ -454,3 +454,11 @@ An original feminine agile infiltrator android in matte black with thin gold tri
 
 An original feminine agile infiltrator android in matte black with gold trim, slender and curvy. Her head is an elegant matte black mask-like face plate framed by gold edges, with no eyes or mouth. She wears a short segmented armoured collar and overlapping tapered hip plates, with long slim legs and compact light feet. Entirely mechanical and fully covered in opaque, form-fitting armour shells with elegant curves. Clearly an adult with mature proportions, about seven heads tall. No human skin and no anatomical detail. Stylized anime character design sharing the panel construction of the first reference robot and the clean thin dark outlines and crisp two-tone cel shading of the second reference. Single character, full body, front view, standing upright and confident, head level, shoulders back, feet slightly apart, both arms relaxed and held a little away from the body. Clean readable silhouette. Both hands open and empty, palms facing the viewer, five clearly separated articulated fingers on each hand. Plain light grey background, character-sheet framing, entire character visible from head to feet with space around her. No weapons, no text, no logos, no symbols.
 
+# 2027-01-01: Unity URP project skeleton
+
+**New work.** Unity project files, prototype C# scripts, greybox scene, and `docs/unity-setup.md` for the jam entry. Nothing was copied from another game project.
+
+- **AI tool:** Grok 4.7, running as a Cursor cloud agent. It wrote the project setup, scripts, scene YAML, and docs.
+- **Other tools (not AI):** Unity 6000.7.1f1 editor files and the official 3D URP project template shipped with that editor; Unity package sources used only for a local compile check.
+- **Not used:** assets, scenes, shaders, or code from any other game.
+- **Verification:** the editor could not be licensed on the cloud machine, so Play Mode was not run. Scripts compiled against the Unity 6.7 reference assemblies.

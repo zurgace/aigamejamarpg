@@ -1,0 +1,131 @@
+using Game.Input;
+using Unity.Cinemachine;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Game.Player
+{
+    /// <summary>
+    /// Third-person orbit camera. Uses Cinemachine 3 when the package is loaded,
+    /// and keeps a follow target the player controller can read.
+    /// </summary>
+    public class ThirdPersonCameraRig : MonoBehaviour
+    {
+        [SerializeField] Transform followTarget;
+        [SerializeField] GameInputReader input;
+        [SerializeField] float distance = 4.5f;
+        [SerializeField] float mouseSensitivity = 0.12f;
+        [SerializeField] float gamepadSensitivity = 120f;
+        [SerializeField] float minPitch = -25f;
+        [SerializeField] float maxPitch = 55f;
+        [SerializeField] float lockOnRange = 25f;
+
+        public Transform Pivot => _pivot;
+        public bool LockOnActive => _lockTarget != null;
+
+        Transform _pivot;
+        CinemachineCamera _cmCamera;
+        float _yaw;
+        float _pitch = 12f;
+        Transform _lockTarget;
+
+        public void Configure(Transform target, GameInputReader reader)
+        {
+            followTarget = target;
+            input = reader;
+            if (_pivot != null && followTarget != null)
+                _pivot.position = followTarget.position + Vector3.up * 1.4f;
+        }
+
+        void Awake()
+        {
+            if (followTarget == null)
+                followTarget = transform;
+
+            var pivotGo = new GameObject("CameraPivot");
+            _pivot = pivotGo.transform;
+            _pivot.position = followTarget.position + Vector3.up * 1.4f;
+            _yaw = followTarget.eulerAngles.y;
+
+            Camera cam = Camera.main;
+            if (cam == null)
+            {
+                var camGo = new GameObject("Main Camera");
+                cam = camGo.AddComponent<Camera>();
+                cam.tag = "MainCamera";
+                camGo.AddComponent<AudioListener>();
+            }
+
+            if (cam.GetComponent<CinemachineBrain>() == null)
+                cam.gameObject.AddComponent<CinemachineBrain>();
+
+            var vcamGo = new GameObject("CM ThirdPerson");
+            _cmCamera = vcamGo.AddComponent<CinemachineCamera>();
+            _cmCamera.Follow = _pivot;
+            _cmCamera.LookAt = _pivot;
+            var thirdPerson = vcamGo.AddComponent<CinemachineThirdPersonFollow>();
+            thirdPerson.CameraDistance = distance;
+            thirdPerson.ShoulderOffset = new Vector3(0.4f, 0.2f, 0f);
+            thirdPerson.VerticalArmLength = 0.4f;
+            thirdPerson.CameraSide = 1f;
+            thirdPerson.Damping = new Vector3(0.1f, 0.15f, 0.2f);
+
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
+
+        void LateUpdate()
+        {
+            if (followTarget == null || _pivot == null)
+                return;
+
+            if (input != null && input.LockOnPressed)
+                ToggleLockOn();
+
+            Vector2 look = input != null ? input.Look : Vector2.zero;
+            bool mouseLook = Mouse.current != null && Mouse.current.delta.ReadValue().sqrMagnitude > 0.01f;
+            float scale = mouseLook ? mouseSensitivity : gamepadSensitivity * Time.deltaTime;
+            _yaw += look.x * scale;
+            _pitch -= look.y * scale;
+            _pitch = Mathf.Clamp(_pitch, minPitch, maxPitch);
+
+            if (_lockTarget != null)
+            {
+                Vector3 toTarget = _lockTarget.position - followTarget.position;
+                toTarget.y = 0f;
+                if (toTarget.sqrMagnitude > 0.01f)
+                    _yaw = Quaternion.LookRotation(toTarget).eulerAngles.y;
+                if (toTarget.magnitude > lockOnRange)
+                    _lockTarget = null;
+            }
+
+            _pivot.position = followTarget.position + Vector3.up * 1.4f;
+            _pivot.rotation = Quaternion.Euler(_pitch, _yaw, 0f);
+        }
+
+        void ToggleLockOn()
+        {
+            if (_lockTarget != null)
+            {
+                _lockTarget = null;
+                return;
+            }
+
+            var targets = FindObjectsByType<Game.Enemies.TestDummyEnemy>();
+            float best = lockOnRange;
+            Transform chosen = null;
+            foreach (var dummy in targets)
+            {
+                if (dummy == null || !dummy.IsAlive)
+                    continue;
+                float dist = Vector3.Distance(followTarget.position, dummy.transform.position);
+                if (dist < best)
+                {
+                    best = dist;
+                    chosen = dummy.transform;
+                }
+            }
+            _lockTarget = chosen;
+        }
+    }
+}

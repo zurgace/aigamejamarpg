@@ -40,9 +40,14 @@ jobs:
         env:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
         run: |
           if [ -z "$UNITY_EMAIL" ] || [ -z "$UNITY_PASSWORD" ]; then
             echo "Missing UNITY_EMAIL or UNITY_PASSWORD. Add them in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          if [ -z "$UNITY_LICENSE" ]; then
+            echo "Missing UNITY_LICENSE. GameCI needs the Unity license file contents for a Personal license. Add UNITY_LICENSE in Settings > Secrets and variables > Actions."
             exit 1
           fi
 

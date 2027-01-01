@@ -562,7 +562,7 @@ namespace Game.Player
             }
             if (run != null && run.InRun && scene == Game.Flow.GameFlow.Sector2Scene)
             {
-                FindAnyObjectByType<Game.Bosses.IrisBossController>()?.RetryEncounter();
+                Game.Combat.Sector2BossLookup.Find()?.RetryEncounter();
                 return;
             }
             if (run != null && run.InRun && scene == Game.Flow.GameFlow.Sector3ArenaScene)

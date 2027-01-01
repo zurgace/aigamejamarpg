@@ -483,6 +483,7 @@ namespace Game.Player
                 var boss = hit.GetComponentInParent<Game.Bosses.DuelistBossController>();
                 var conductor = hit.GetComponentInParent<Game.Bosses.ConductorBossController>();
                 var heptarch = hit.GetComponentInParent<Game.Bosses.HeptarchBossController>();
+                var sector2 = hit.GetComponentInParent<Game.Combat.ISector2Boss>();
                 var dummy = hit.GetComponentInParent<TestDummyEnemy>();
                 bool ignored = target.IsInvulnerable;
                 if (dummy != null && dummy.IsBroken && dummy.IsAlive)
@@ -493,6 +494,8 @@ namespace Game.Player
                     ignored = true;
                 if (heptarch != null && heptarch.ForcedBreak)
                     ignored = true;
+                if (sector2 != null && sector2.ForcedBreak)
+                    ignored = true;
 
                 target.ReceiveAttack(info);
                 _hitThisSwing = true;
@@ -502,7 +505,7 @@ namespace Game.Player
                     break;
                 }
 
-                bool armored = (boss != null && boss.IsArmored) || (conductor != null && conductor.IsArmored) || (heptarch != null && heptarch.IsArmored);
+                bool armored = (boss != null && boss.IsArmored) || (conductor != null && conductor.IsArmored) || (heptarch != null && heptarch.IsArmored) || (sector2 != null && sector2.IsArmored);
                 var result = armored ? PlayerAttackResult.Armored : PlayerAttackResult.Hit;
                 CombatEvents.RaisePlayerAttack(result, hit.gameObject, CombatEvents.NextAttackId());
                 _vitals?.AddFocus(tuning.hitFocusGain);
@@ -512,35 +515,27 @@ namespace Game.Player
             }
         }
 
+        public void RefreshDeathblowPrompt()
+        {
+            UpdateDeathblowPrompt();
+        }
+
         void UpdateDeathblowPrompt()
         {
             CurrentDeathblowTarget = null;
             DeathblowPromptVisible = false;
             float best = float.MaxValue;
             IDeathblowTarget chosen = null;
-            foreach (var dummy in FindObjectsByType<TestDummyEnemy>())
+            foreach (var behaviour in FindObjectsByType<MonoBehaviour>())
             {
-                if (dummy == null || !dummy.isActiveAndEnabled || !dummy.IsAlive)
+                if (behaviour == null || !behaviour.isActiveAndEnabled)
                     continue;
-                ConsiderDeathblow(dummy, tuning.deathblowRange, ref best, ref chosen);
+                var target = behaviour as IDeathblowTarget;
+                if (target == null)
+                    continue;
+                float range = target.ForcedBreak ? 6.0f : tuning.deathblowRange;
+                ConsiderDeathblow(target, range, ref best, ref chosen);
             }
-            foreach (var boss in FindObjectsByType<Game.Bosses.DuelistBossController>())
-            {
-                float range = boss != null && boss.ForcedBreak ? 6.0f : tuning.deathblowRange;
-                ConsiderDeathblow(boss, range, ref best, ref chosen);
-            }
-            foreach (var conductor in FindObjectsByType<Game.Bosses.ConductorBossController>())
-            {
-                float range = conductor != null && conductor.ForcedBreak ? 6.0f : tuning.deathblowRange;
-                ConsiderDeathblow(conductor, range, ref best, ref chosen);
-            }
-            foreach (var heptarch in FindObjectsByType<Game.Bosses.HeptarchBossController>())
-            {
-                float range = heptarch != null && heptarch.ForcedBreak ? 6.0f : tuning.deathblowRange;
-                ConsiderDeathblow(heptarch, range, ref best, ref chosen);
-            }
-            foreach (var robot in FindObjectsByType<SquadRobot>())
-                ConsiderDeathblow(robot, tuning.deathblowRange, ref best, ref chosen);
 
             CurrentDeathblowTarget = chosen;
             DeathblowPromptVisible = chosen != null;
@@ -550,13 +545,7 @@ namespace Game.Player
         {
             if (target == null || !target.CanReceiveDeathblow)
                 return;
-            Transform anchor = target.Transform;
-            var conductor = target as Game.Bosses.ConductorBossController;
-            if (conductor != null && conductor.DeathblowAnchor != null)
-                anchor = conductor.DeathblowAnchor;
-            var heptarch = target as Game.Bosses.HeptarchBossController;
-            if (heptarch != null && heptarch.DeathblowAnchor != null)
-                anchor = heptarch.DeathblowAnchor;
+            Transform anchor = target.DeathblowAnchor != null ? target.DeathblowAnchor : target.Transform;
             float dist = Vector3.Distance(transform.position, anchor.position);
             if (dist <= range && dist < best)
             {
@@ -579,13 +568,9 @@ namespace Game.Player
             _deathblowApproachTo = transform.position;
             if (CurrentDeathblowTarget != null)
             {
-                Vector3 target = CurrentDeathblowTarget.Transform.position;
-                var conductor = CurrentDeathblowTarget as Game.Bosses.ConductorBossController;
-                if (conductor != null && conductor.DeathblowAnchor != null)
-                    target = conductor.DeathblowAnchor.position;
-                var heptarch = CurrentDeathblowTarget as Game.Bosses.HeptarchBossController;
-                if (heptarch != null && heptarch.DeathblowAnchor != null)
-                    target = heptarch.DeathblowAnchor.position;
+                Vector3 target = CurrentDeathblowTarget.DeathblowAnchor != null
+                    ? CurrentDeathblowTarget.DeathblowAnchor.position
+                    : CurrentDeathblowTarget.Transform.position;
                 Vector3 away = transform.position - target;
                 away.y = 0f;
                 if (away.sqrMagnitude < 0.001f)
@@ -632,9 +617,10 @@ namespace Game.Player
             var boss = CurrentDeathblowTarget as Game.Bosses.DuelistBossController;
             var conductor = CurrentDeathblowTarget as Game.Bosses.ConductorBossController;
             var heptarch = CurrentDeathblowTarget as Game.Bosses.HeptarchBossController;
-            int segment = boss != null ? boss.Segment : conductor != null ? conductor.Segment : heptarch != null ? heptarch.Segment : 0;
+            var sector2 = CurrentDeathblowTarget as Game.Combat.ISector2Boss;
+            int segment = boss != null ? boss.Segment : conductor != null ? conductor.Segment : heptarch != null ? heptarch.Segment : sector2 != null ? sector2.Segment : 0;
             CurrentDeathblowTarget?.ReceiveDeathblow(gameObject);
-            bool isFinal = (boss != null && boss.LastDeathblowWasFinal) || (conductor != null && conductor.LastDeathblowWasFinal) || (heptarch != null && heptarch.LastDeathblowWasFinal);
+            bool isFinal = (boss != null && boss.LastDeathblowWasFinal) || (conductor != null && conductor.LastDeathblowWasFinal) || (heptarch != null && heptarch.LastDeathblowWasFinal) || (sector2 != null && sector2.LastDeathblowWasFinal);
             DeathblowFeedback.Fire(segment, isFinal);
             LastCombatEvent = "Deathblow impact";
         }

@@ -5,6 +5,71 @@
 > **Scope:** **Fallback, MVP and Target.** Mireille is the second substitute in **Lian → Kaede → Mireille**. **No Titan phase.** Boss budget: **5.5 min**, including learning and retries, the same as Lian.
 > **XP/scrap:** 1 scrap = 1 XP. Her defeat grants **80 XP/scrap**. Printer refinements are free.
 
+## Build readiness
+
+Checked read-only against `claude-mode` at **`9490059`**; Unity was not run. **BUILD-READY** means the rules can be coded and tested now; **NEEDS ART** means the finished presentation needs art or animation; **OPEN** means a design question remains.
+
+### What exists in Unity
+
+Mireille has only her `GirlData` asset, `Assets/_Game/Resources/Girls/Mireille.asset` (`G8`, `gearId = fencing_bracer`), a place in `BossSlotResolver.Slot1`, and the reward mapping to `SecondStep` in `GearTearSequence`. There is **no Mireille controller, echo component or `MireilleArchetype.asset`**.
+
+If a saved lineup names Mireille, `GreyboxArenaBootstrap.EnsureDuelist()` does not give her her own identity: every slot 1 girl other than Kaede (`G5`) becomes `Lian_Duelist`, using `DuelistBossController`, `Boss/DuelistArchetype` and `Boss/Lian`. The fight is therefore Lian's, and its gear-tear grants Lian's gear and Command Sweep. Normal selection never picks Mireille, because `BossSlotResolver` only skips the picked girl: picking Lian gives Kaede, and every other pick gives Lian. Mireille can appear only through a saved fallback lineup or a future debug override.
+
+| Part | Status | Current build and next step |
+|---|---|---|
+| Stats | **BUILD-READY** | `Boss/Sector1` supplies Lian with 2 × 300 HP and posture 100. Use the same sector for Mireille |
+| M1 Curtain Thrust and echoes | **BUILD-READY** | Missing. Reuse Lian's thrust-flurry clips; build the shared echo system here |
+| M2 Petal Turn and echoes | **NEEDS ART** | New pirouette clip; temporary: Lian's spinning clip with root rotation |
+| M3 Rising Curtain | **BUILD-READY** | Missing. Reuse Lian's leaping-overhead clips with a thrust layer |
+| M4 Encore Volley | **NEEDS ART** | Missing. Needs red phantom-rapier VFX; temporary: red floor markers |
+| M5 En Garde and M5c Answering Point | **NEEDS ART** | New stance clip; temporary: Lian's low idle guard without telegraph colour |
+| Echo system | **NEEDS ART** | Missing. Echo rules are settled; needs the phantom rapier mesh |
+| Armor | **BUILD-READY** | Lian's controller has the separate 1.0 s armor. No super armor |
+| Phase transition | **BUILD-READY** | Can reuse `DuelistBossController`'s 2.67 s transition |
+| Arena use | **BUILD-READY** | Shared Skybridge arena; add Mireille's advance and lunge on the same floor |
+| Gear-tear | **NEEDS ART** | Reward mapping exists but is unreachable while she spawns as Lian. Needs the detachable bracer, blade rig and rapier, and the usable Second Step attack |
+| Character model | **NEEDS ART** | No Mireille gameplay model is spawned |
+| Banter | **BUILD-READY** | Lines are in `Girls/Mireille.asset`; display them after spawning her as herself |
+| Audio events | **BUILD-READY** | Lian's controller emits the shared attack events. Add `OnMireilleEcho`, `OnMireilleStance` and the other events in §10.3 |
+| Art direction | **OPEN** | Elf's questions in §12, including the outfit choice; they do not block building the fight |
+
+### Stub-replacement order for Unity
+
+After every step, start a debug run with Mireille, finish both phases, check her rewards and test a retry. Leave Lian's and Kaede's fights unchanged.
+
+1. In `GreyboxArenaBootstrap.EnsureDuelist()`, spawn `G8` on `DuelistBossController` with `Girls/Mireille` and a copy of Lian's content. Keep this as an interim stub so her own name, double jump, `fencing_bracer` gear and `SecondStep` reward are granted. Add a development-only override to reach her. Also make the existing-controller branch respect the saved lineup.
+2. Create `Resources/Boss/MireilleArchetype.asset` and the **`MireilleEchoController` (PROPOSED)** from §10.1. Switch Mireille to **M1** with its echoes and **M3**, and enable both in both phases for this interim step.
+3. Add M2, then M4, replacing any remaining copied moves.
+4. Add M5 and M5c, then the Phase 2 third hits, §5 AI weights and links.
+5. Clear echoes and the stance on break, deathblow, player death and retry; connect events and banter.
+6. Implement Second Step and confirm double jump still works.
+7. Swap in Mireille's model, final animations, echo VFX, detachable gear and specific audio. Mark her ready for fallback selection only after this unique kit passes.
+
+### Animation clip list — details in §9
+
+| Mireille clip | Source | New clips |
+|---|---|---:|
+| Locomotion | Lian's idle, walk, run, strafe and backstep, with a right-arm guard layer | 0 |
+| M1 thrusts and M5c | Lian's thrust-flurry startup and repeated thrust, retimed | 0 |
+| M2 pirouettes | New pirouette, split for M2a and M2b; reuse for M2c with the rapier kept in the right hand | 1 |
+| M3 Rising Curtain | Lian's leaping-overhead crouch, air and landing, with a thrust upper-body layer | 0 |
+| M4 Encore Volley | Lian's shared intro salute, rapier upright | 0 |
+| M5 En Garde | New low stance with entry and recovery | 1 |
+| Intro and phase transition | Shared clips plus the new pirouette | 0 |
+| Reactions, break, deathblow, defeat | Shared Duelist clips | 0 |
+| Echoes and volley projections | Pooled phantom weapon mesh; no animation clip | 0 |
+| Hero Second Step | Hero's existing katana animation | 0 |
+| **MVP total** | | **2** |
+| Target additions | Ballet idle, M1c turning thrust, leaping lunge, intro/transition salute; optional gliding dance walk | 4 |
+
+### Code mismatches
+
+- **Unity fix:** spawn Mireille as herself instead of Lian, including when an existing Duelist is reconfigured.
+- **Unity fix:** route `G8` to her own archetype and implement M1–M5, echoes and the stance.
+- **Unity fix:** the stance must emit `PlayerAttackResult.Blocked` for absorbed hits; `KatanaCombatController` currently reports only `Armored` or `Hit` for its katana hits.
+- **Unity fix:** implement Second Step; `GearTearSequence` only stores and announces it.
+- **Fairness:** Mireille's spec meets the floor: shortest white warning 0.40 s, shortest red warning 0.90 s. The current Lian-based stub still uses Lian's old low spinning sweep, **0.70 s**, in both the asset and factory at `9490059`; it must be **0.80 s**. This is a **Unity fix** for the interim stub.
+
 ## 1. Modular framework
 
 | Layer | Data | What it holds for Mireille |

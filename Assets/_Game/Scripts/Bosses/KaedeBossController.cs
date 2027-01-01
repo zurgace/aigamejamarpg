@@ -80,6 +80,33 @@ namespace Game.Bosses
             ClearCues();
         }
 
+        void OnEnable()
+        {
+            ParryResolver.OnParryResolved += HandleParryResolved;
+        }
+
+        void OnDisable()
+        {
+            ParryResolver.OnParryResolved -= HandleParryResolved;
+        }
+
+        void HandleParryResolved(ContactResult result, GameObject attacker, GameObject defender, int attackId)
+        {
+            if (attacker != gameObject)
+                return;
+            if (result == ContactResult.Perfect || result == ContactResult.Normal)
+                NotifyParried(result == ContactResult.Perfect ? ParryResult.Perfect : ParryResult.Normal, defender);
+        }
+
+        public void BeginDeathblowLock(GameObject attacker)
+        {
+            if (!CanReceiveDeathblow && _state != State.Deathblow)
+                return;
+            _state = State.Deathblow;
+            CurrentTelegraph = TelegraphKind.None;
+            ClearCues();
+        }
+
         void Update()
         {
             if (_player == null || !IsAlive)
@@ -234,6 +261,8 @@ namespace Game.Bosses
             if (_armorTimer > 0f)
                 return;
             _posture = Mathf.Min(MaxPosture, _posture + amount);
+            if (_posture >= MaxPosture && _state != State.Broken && _state != State.ForcedBroken && _state != State.Deathblow && IsAlive)
+                Break();
         }
 
         public void NotifyParried(ParryResult result, GameObject defender)

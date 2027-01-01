@@ -49,5 +49,39 @@ namespace Game.Combat
         void ReceiveDeathblow(GameObject attacker);
         void BeginDeathblowLock(GameObject attacker) { }
         void EndDeathblowLock() { }
+        bool ForcedBreak => false;
+        Transform DeathblowAnchor => Transform;
+    }
+
+    /// <summary>
+    /// Sector 2 slot fight. Iris, Rhea and Noa share this lookup.
+    /// </summary>
+    public interface ISector2Boss : ICombatTarget, IDeathblowTarget
+    {
+        new Transform Transform { get; }
+        Game.Data.GirlData Girl { get; }
+        bool ForcedBreak { get; }
+        bool IsArmored { get; }
+        bool LastDeathblowWasFinal { get; }
+        int Segment { get; }
+        int Phase { get; }
+        float Hp { get; }
+        float MaxHp { get; }
+        string DisplayName { get; }
+        float LockOnReleaseDistance { get; }
+        void RetryEncounter();
+    }
+
+    public static class Sector2BossLookup
+    {
+        public static ISector2Boss Find()
+        {
+            foreach (var behaviour in Object.FindObjectsByType<MonoBehaviour>())
+            {
+                if (behaviour is ISector2Boss boss)
+                    return boss;
+            }
+            return null;
+        }
     }
 }

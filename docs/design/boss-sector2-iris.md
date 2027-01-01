@@ -5,6 +5,84 @@
 > **Scope:** **MVP and Target.** Iris is the default Sector 2 boss. Rhea and Noa are slot 2 substitutes, covered by `boss-sector2-rhea.md`. **Iris has no Titan phase.** Boss budget: **5.5 min Target / 4.0 min MVP (PROPOSED)**, including learning and retries.
 > **XP/scrap:** 1 scrap = 1 XP. Her defeat grants **100 XP/scrap**. Printer refinements are free.
 
+## Build readiness
+
+Checked read-only against `claude-mode` at **`9490059`**; Unity was not run. Iris uses `IrisBossController`, which also runs Rhea and Noa until their own kits land. **BUILD-DONE** means the code already implements that part as specified; it still needs a playtest. **BUILD-READY** means the rules can be coded now. **NEEDS ART** means the finished presentation needs art or animation. **OPEN** means a design question remains. A part that exists only partly is not marked BUILD-DONE.
+
+| Part | Status | Current build and next step |
+|---|---|---|
+| Fixed slot selection | **BUILD-DONE** | `Sector2FoundryBootstrap.ResolveGirl()` reads the saved lineup or `BossSlotResolver`; picking Rhea gives Iris, and picking Iris gives Rhea |
+| Stats | **BUILD-READY** | MVP **2 × 280 HP**, posture 120, Phase 2 ×1.2 posture and breaks exist. Target **2 × 360 HP**, posture regeneration and three-perfect stagger are missing |
+| I1 Boomerang ring | **BUILD-READY** | White 0.80 s outbound throw, 12 damage / 20 posture and 12 m/s flight match. Return pause and warning, correct reflected damage and parries are incomplete |
+| I2 Cobalt Cartwheel | **NEEDS ART** | All three hits are present with matching damage and posture. Impact times differ, hit shapes are simplified, and the three clips are missing |
+| I3 Thruster dive kick | **BUILD-READY** | Red 1.00 s, 3 m radius, 26 damage / 35 posture and 1.30 s recovery match. Iris does not rise, move or land for it |
+| I4 Wall-kick rebound | **BUILD-READY** | White 1.00 s warning exists. Iris moves instantly to the floor near the wall; the hit is a short white lane dealing 18 / 26 |
+| I5 Ring trap | **BUILD-READY** | Phase 2 only; red 1.20 s, 2.5 m radius, 22 damage / 30 posture match |
+| Platform perches | **BUILD-READY** | Missing |
+| Armor | **BUILD-DONE** | Separate 1.0 s armor after transition or break timeout: HP damage applies, posture gain does not. No super armor |
+| Parries and deathblows | **BUILD-READY** | Controller methods exist, but the current player code does not reach them (§ mismatch list) |
+| Intro and phase transition | **BUILD-READY** | Two phases and segment refill exist; timings are shorter than specified |
+| Arena geometry | **BUILD-DONE** | `Sector2FoundryBootstrap.BuildArena()` places the 28 m floor, four wall panels, two platforms and ramps, and two vent sockets |
+| Steam vents | **BUILD-READY** | Vent sockets only; no active Phase 2 damage cycle was found |
+| Gear-tear rewards | **BUILD-DONE** | For `G6` and `thruster_fins`, `GearTearSequence` calls `UnlockAcrobatics()` and emits `WallRun`, `WallJump`, `CliffDiveSelfCatch`, then `WheelstepRhythm`, with 100 XP/scrap. Triggering this in normal play depends on fixing deathblows |
+| Gear-tear art and signature ability | **NEEDS ART** | The tear targets a placeholder cube unless `SignatureGear` exists. Needs detachable thruster fins and ring launchers. No usable Wheelstep Rhythm attack was found |
+| Character model | **NEEDS ART** | Current boss is a tinted capsule |
+| Banter data | **BUILD-DONE** | `Girls/Iris.asset` contains the intro, phase change, defeat and gear-tear reaction |
+| Intro and phase banter display | **BUILD-READY** | `GearTearSequence` shows the reaction and defeat lines; `IrisBossController` does not display intro or phase-change lines |
+| Audio events | **BUILD-READY** | `OnEnemyAttackStarted` reaches `PrototypeAudio`. Follow-up cartwheel hits and `OnEnemyAttackActive` are missing |
+| Retry | **BUILD-READY** | Retry resets HP, posture, phase and rings at the fixed boss position. Steam vents and perches must be cleared once added |
+| Art direction | **OPEN** | Elf's questions in §12 remain open; they do not block completing the fight |
+
+### Completion order for Unity
+
+Iris already has her own controller, so complete it in place. Keep at least I1 or I2 and one red attack available throughout. **Do not remove Rhea's and Noa's shared fallback:** either gate each Iris-only change or give those two their own controllers before changing shared behavior. After every step, run both phases, the gear-tear, the exit and a retry.
+
+1. Add Iris to `KatanaCombatController`'s deathblow search and connect `ParryResolver.OnParryResolved` to her parry handler; show her in `CombatHud`.
+2. Add Target HP of 360 per segment while keeping MVP at 280; verify the acrobatics grant after a real victory.
+3. Correct I3 and I5 presentation, then I2 timing and hit shapes, one move at a time.
+4. Fix the boomerang return and reflection, then the Phase 2 second ring.
+5. Add platform perches and the actual dive, wall kick and landings.
+6. Add steam vents, posture regeneration, three-perfect stagger and §5 AI.
+7. Set intro and transition timing, banter and remaining events; implement Wheelstep Rhythm.
+8. Swap in Iris's model, final animations, detachable gear and specific audio.
+
+### Animation clip list — details in §9
+
+| Iris clip | Source | New clips |
+|---|---|---:|
+| Locomotion | Shared idle, walk, run, strafe and backstep | 0 |
+| Intro ring toss | Shared intro plus a new upper-body toss | 1 |
+| I1 boomerang | New throw; mirror for the second ring | 1 |
+| I2 Cobalt Cartwheel | New low sweep, palm-supported spin and rising heel | 3 |
+| I3 dive kick | Shared jump rise plus new downward kick and landing | 1 |
+| I4 wall-kick rebound | Shared jump plus new wall-plant pose; reuse spinning kick for launch | 1 |
+| Hover and perch | New hover loop | 1 |
+| I5 ring trap | Conductor overhead cast, retimed | 0 |
+| Landings, reactions, break, deathblow, transition, defeat | Shared landing, break and Duelist reaction clips | 0 |
+| Hero Wheelstep Rhythm | Iris's palm-supported spin and rising heel, retimed | 0 |
+| **MVP total** | | **8** |
+| Target additions | Perch pose, taunt pose, unique intro or phase pose | 3 |
+
+### Code mismatches
+
+| Part | Code at `9490059` | This spec |
+|---|---|---|
+| HP | `Resources/Boss/Sector2.asset` stores 2 segments × **280 HP**, used for every run | **2 × 280 MVP / 2 × 360 Target (decided)**. Add Target selection |
+| Deathblow | `KatanaCombatController` does not search for `IrisBossController` | Deathblows remove each segment |
+| Parries | No script subscribes Iris to `ParryResolver.OnParryResolved`, and no external call to her `NotifyParried()` was found | Parries give Iris posture and deflect rings |
+| Wall kick | Moves instantly to an anchor at Y 0.9, or stays put if none is valid. Hit is within 2.8 m in a frontal cone | Leap, plant, then travel along a lane up to 12 m and land. Wall anchors should be 1 m inward; code places them on the wall centre line |
+| Cartwheel | Hits at 0.60, 1.10 and 1.60 s, all with the same frontal cone. Only the first hit emits a start event | Spec spacing gives hits at **0.60, 1.20 and 2.03 s**: 36f, then 6f active + 30f, then 8f active + 42f. Separate arcs and a warning for each hit |
+| Dive | Marks the player's position immediately; Iris stays where she is | Track for 36f, lock, rise, dive and land; show the landing circle |
+| Boomerang | Flies to the player's captured position and returns immediately. Throws only on the ground | Fly 3 m beyond the player, pause 0.50 s with a white return warning, then return. Throw from platform perches too |
+| Ring recovery | Iris enters Recovery as soon as she throws, so she can start another move while the ring is flying | Recover after the ring returns |
+| Reflected ring | A reflected ring always deals 5 HP + 5 posture on reaching Iris. A perfect parry also deals 5 HP + 10 posture immediately, for a perfect total of 10 HP + 15 posture plus parry posture. While any ring is out, `NotifyParried()` sends every parry to the ring handler | On impact: perfect **10 HP + 10 posture**, normal **5 HP + 5 posture**, plus the parry's own posture. The normal reflection matches |
+| Second ring | The second Phase 2 ring is thrown immediately after the first returns, without a new 0.80 s warning | New I1c warning of 0.80 s |
+| Active and recovery | Contact is instantaneous and recovery is clamped to 1.10–1.30 s | Use §4 active frames; this clamp already contains I2–I5 recoveries |
+| Events and HUD | Start events use id 1; no `OnEnemyAttackActive`. No floor decals; `CombatHud` does not read Iris | Unique id and start/active events per hit; white and red floor markers |
+| Intro and transition | Every intro 2.67 s; transition 1.2 s after the deathblow | First intro 6.00 s, retry 3.00 s, transition 3.00 s total |
+| Gear-tear | Rewards and `thruster_fins` id match. Gear-tear starts when `Sector2Flow` sees that Iris is no longer alive | Keep the rewards. Add final gear art and Wheelstep Rhythm |
+
+**Fairness:** the current Iris attacks meet the duration floor. White starts are 0.60, 0.80 and 1.00 s, with cartwheel hits 0.50 s apart; red starts are 1.00 and 1.20 s. The returning ring and the second Phase 2 ring have no separate warning, which is the remaining readability problem.
 ## 1. Modular framework
 
 | Layer | Data | What it holds for Iris |

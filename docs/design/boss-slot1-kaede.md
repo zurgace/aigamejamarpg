@@ -5,6 +5,83 @@
 > **Scope:** **MVP and Target.** Kaede replaces Lian in slot 1 when the player picks Lian. Mireille is the next reserve. **Kaede has no Titan phase and no spectral blades.** Boss budget: **5.5 min**, including learning and retries, the same as Lian.
 > **XP/scrap:** 1 scrap = 1 XP. Her defeat grants **80 XP/scrap**. Printer refinements are free.
 
+## Build readiness
+
+Checked read-only against `claude-mode` at **`9490059`**; Unity was not run. Kaede's controller and archetype asset are unchanged since the first version at `eb4072c`. **BUILD-READY** means the rules can be coded and tested now; **NEEDS ART** means the finished presentation needs art or animation; **OPEN** means a design question remains. Every difference from the current build is listed below as a **Unity fix** or a **doc fix**.
+
+| Part | Status | Current build and next step |
+|---|---|---|
+| Stats | **BUILD-READY** | 2 × 300 HP, posture 100, 2.5 s break and 1.0 s armor match. Add posture regeneration, three-perfect stagger and approach movement |
+| K1 Low Reed | **BUILD-READY** | Exists as the Phase 1 draw. Restore 0.60 s in Phase 2, add active frames and use the 100° arc |
+| K2 Paired Draw | **NEEDS ART** | Missing. Use a new draw and resheath clip; temporary: Lian's Blade combo hits 1 and 2 |
+| K3 Sidefold Draw | **BUILD-READY** | Missing front and side teleports. Reuse K1's draw once the shared teleport is built |
+| K4 Held Breath | **BUILD-READY** | Red 3.5 m circle, 1.0 s startup and damage match |
+| K5 Backstep Draw | **NEEDS ART** | A rear teleport exists, but its warning and cues must be corrected. Needs the destination diamond, afterimage and HUD arrow |
+| K6 Patient Edge (Target) | **BUILD-READY** | Missing. Reuse the draw and hold its starting pose |
+| Armor | **BUILD-READY** | The 1.0 s armor after transition or break timeout exists. No super armor |
+| Phase transition | **BUILD-READY** | Both transitions exist; correct the total time to 2.67 s and reuse Lian's transition |
+| Arena use | **BUILD-READY** | Add NavMesh movement and valid teleport destinations on the Skybridge |
+| Gear-tear | **NEEDS ART** | `Girls/Kaede.asset` uses `sword_guard`; rewards grant double jump, `FoldstepDraw` and 80 XP/scrap. Needs the detachable sheath rig and teleport sash, and the usable Foldstep Draw attack |
+| Character model | **NEEDS ART** | Current boss is a white capsule |
+| Banter | **BUILD-READY** | Lines are in `Girls/Kaede.asset`. Show intro and phase-change subtitles; the gear-tear already shows its lines |
+| Audio events | **BUILD-READY** | Only `OnEnemyAttackStarted` is emitted by the controller. Add the events in §10.3 |
+| Art direction | **OPEN** | Elf's questions in §12 remain open; they do not block building the fight |
+
+### Stub-replacement order for Unity
+
+Keep `KaedeBossController` and keep K1 and K4 available throughout. After every step, finish both phases, check the gear-tear and test a retry.
+
+1. Add Kaede to `KatanaCombatController`'s deathblow search, connect parries through `ParryResolver.OnParryResolved`, and show her telegraphs and health in `CombatHud`. Until then, a forced break has no deathblow target in that search.
+2. Load `Boss/KaedeArchetype` into `KaedeBossController`, add K1 recovery and active frames, and keep K4 on its current values.
+3. Correct the existing Phase 2 rear teleport before relying on it: full pre-warning, transit, rear cues and correct recovery. If the cues cannot be shown, use K1 and K4 only.
+4. Add movement, posture regeneration and the three-perfect stagger.
+5. Add K2 and then K3, one move at a time, followed by §5 selection weights.
+6. Correct intro and transition timing, events and banter; implement Foldstep Draw.
+7. Add Target K6 and the optional Phase 2 link.
+8. Swap in Kaede's model, final animations, detachable gear and specific audio.
+
+### Animation clip list — details in §9
+
+| Kaede clip | Source | New clips |
+|---|---|---:|
+| Locomotion | Lian's idle, walk, run, strafe and backstep | 0 |
+| Single draw: K1, K2a, K2c, K3, K5, K6 | New draw clip; use a longer hold for K2c, K5 and K6 | 1 |
+| Resheath | New resheath clip | 1 |
+| K2b returning draw | Mirror the new draw or reuse it with the blade kept in the right hand | 0 |
+| Teleport | Lian's Dash charge crouch, then combat idle | 0 |
+| K4 red area slash | Lian's low spinning sweep, retimed to Kaede's 1.0 s warning | 0 |
+| Intro and phase transition | Shared clips plus the resheath clip | 0 |
+| Reactions, break, deathblow, defeat | Shared Duelist clips | 0 |
+| Hero Foldstep Draw | Hero's existing draw animation | 0 |
+| **MVP total** | | **2** |
+| Target additions | Reverse draw, spinning area slash, rear-arrival pose, bow/sheathing pose | 4 |
+
+### Differences between the current code and this spec
+
+**Timing units:** `BossHitData` stores whole frames at 60 FPS and converts them with `StartupSeconds()`. `KaedeBossController` ignores that asset and stores seconds directly. Converted values agree for K1 in Phase 1 (36f = 0.60 s), K4 (60f = 1.0 s) and K5's attack after arrival (54f = 0.90 s). Using seconds is not itself a mismatch; the controller should read the asset so there is one source. No value was stored in the wrong unit.
+
+| Area | Code at `9490059` | This spec | Resolution |
+|---|---|---|---|
+| Deathblow | `KatanaCombatController` does not include `KaedeBossController` when choosing a deathblow target | Only deathblows remove segments | **Unity fix** |
+| Attack list | Only Draw, Circle and Phase 2 Rear | K1–K5, plus Target K6 | **Unity fix:** add K2, K3 and K6 |
+| K1 Phase 2 | Startup 0.50 s | 36f (0.60 s) in both phases | **Unity fix** |
+| Hit resolution | Instant circle hit at startup's end; no active window and no forward step; then 0.85 s recovery for every white hit | 6f active windows, shaped arcs, forward steps where listed; recovery K1 0.80 s, K5 1.00 s | **Unity fix** |
+| Rear attack K5 | 12 damage / 20 posture, like K1 | 14 damage / 22 posture, matching K5 in the asset | **Unity fix:** use K5's damage and its separate parry posture |
+| Teleport tells | Rear only: 0.40 s small indigo cube behind the player, then an immediate jump. No transit or departure afterimage. The destination is recalculated at arrival, 2.4 m behind the player; the cube is 1.6 m behind | 0.40 s pre-warning + 0.25 s transit, destination locked from the first frame, 2.2 m preferred distance, diamond, afterimage, double click and "Behind" HUD arrow. Rear impact at 1.55 s; code reaches it at 1.30 s | **Unity fix** |
+| Other teleports | No front or side teleport, cooldown, repeat limit or NavMesh validation | §4.1 | **Unity fix** |
+| Archetype asset | `Resources/Boss/KaedeArchetype.asset` exists with three moves: K1, K4 and K5. Their frame values match. `aiWeights` is empty, and no script loads the asset | All six moves and AI weights | **Unity fix:** add missing moves and weights and load the asset |
+| Move id | K1's move id in that asset is `sword_guard`, which is also Kaede's gear id | K1–K6 | **Unity fix:** rename the move to `low_reed` (**PROPOSED**). Do not rename the gear |
+| Gear-tear | `Girls/Kaede.asset` has `gearId = sword_guard`. `Sector1Flow` starts the gear-tear for `G5`; it grants double jump, `FoldstepDraw` and 80 XP/scrap | Keep `sword_guard` and the display name "Sheath Rig and Teleport Sash" | Matches. Keep the id |
+| Foldstep Draw | `RunState.GrantSignature()` stores the ability name; no usable Foldstep Draw attack was found | Usable hero ability | **Unity fix** |
+| Events | Controller emits only `CombatEvents.OnEnemyAttackStarted(gameObject, 1, telegraph)`. No `OnEnemyAttackActive`, `OnKaedeTeleport`, `OnKaedeSheathed` or `OnKaedeBanter`. `NotifyParried()` exists, but nothing in the current scripts calls Kaede's parry handler | Unique id per hit, active and teleport events, parry posture through `ParryResolver` (§10.3) | **Unity fix** |
+| HUD | `CombatHud` shows telegraphs for test dummies and Duelist, Conductor and Heptarch bosses only | White and red warnings for every hit | **Unity fix** |
+| Fairness floor | White draws: 0.60 s, 0.50 s and 0.90 s. Red circle: 1.0 s | White ≥ 0.33 s (20f), red ≥ 0.80 s (48f) | The durations pass in both code and this spec; shortest doc attack is 21f (K2b Phase 2). Keep the full warnings. The missing rear cues are a separate **Unity fix** |
+| Movement and posture | Kaede turns and teleports but never walks. No posture regeneration and no three-perfect stagger. Phase 2 neutral interval is 0.80 s | §2, §5 and §6; Phase 2 neutral 0.50 s | **Unity fix** |
+| Intro and transition | Every intro lasts 2.67 s. Transition lasts 1.2 s after the deathblow, about 2.1 s total | First intro 5.33 s; retry 2.67 s; transition 2.67 s total | **Unity fix** |
+| Spawning | If a `DuelistBossController` already exists, `GreyboxArenaBootstrap.EnsureDuelist()` reconfigures it as Lian before checking the lineup | Read the saved lineup | **Unity fix:** check the lineup first |
+| Controller design | Separate `KaedeBossController`, already connected to spawning, retry, camera, death screen and `Sector1Flow` | §10.1 previously proposed extending `DuelistBossController` or adding a component, and called the archetype new | **Doc fix, applied:** keep and extend the existing controller, because replacing a working controller and its connections would add risk without improving the fight |
+| Gear event order | At 1.30 s, `GearTearSequence` emits ability events, then scrap intake, then `OnBossGearAcquired` and `OnBossRewardsGranted` | §7.3 lists gear acquired, rewards, abilities, then scrap | **Doc fix, deferred:** aligning the docs to the existing shared sequence would be simpler, but GDD §2.2 owns this order. Align the GDD and all boss specs together in a later pass; the rewards themselves match |
+
 ## 1. Modular framework
 
 | Layer | Data | What it holds for Kaede |
@@ -444,11 +521,11 @@ Kaede is scheduled for the **Jan 15** substitute checkpoint in `parallel-work-br
 | Asset | Fields / use |
 |---|---|
 | `Assets/_Game/Resources/Boss/Sector1.asset` (`SectorData`) | Keep `id = sector1`, `healthSegments = 2`, `hpPerSegment = 300`, `posturePerPhase = [100,100]`, `scrap = 80`, `lockOnReleaseDistance = 25` |
-| `Assets/_Game/Resources/Boss/KaedeArchetype.asset` (**new**) | Copy `DuelistArchetype.asset`, keep Duelist style, replace moves and AI weights. Neutral **0.80 / 0.50 s**. Do not mutate Lian's asset |
+| `Assets/_Game/Resources/Boss/KaedeArchetype.asset` (**exists** at `9490059`) | Extend the existing asset, keep Duelist style, add the missing moves and AI weights. Neutral **0.80 / 0.50 s**. Do not mutate Lian's asset |
 | `GirlData` → `Assets/_Game/Resources/Girls/Kaede.asset` | Preserve `id = G5` and `gearId = sword_guard`. Add an optional archetype override, or map G5 to Kaede's archetype in the roster, so spawning reads the saved lineup |
 | `BossMoveData` / `BossHitData` | K1–K6 timings, posture, shapes, telegraph and lock frames. Add teleport prefix fields: enabled, front/side/rear, pre-warning frames per phase, transit **15f**, max distance **6 m** |
-| `DuelistBossController` / `DuelistContentFactory` | Extend the existing controller with teleport state, or add a Kaede component alongside it. Make any procedural fallback produce the same Kaede data. Do not let the fallback silently restore Lian's moves |
-| `GreyboxArenaBootstrap.cs` | `LoadBossArchetype()` currently loads `Boss/DuelistArchetype`. Route G5 to Kaede's archetype here and in the main gameplay spawner |
+| `KaedeBossController` | **Doc fix:** keep and extend the existing `KaedeBossController`, which already handles Kaede's spawning, retry, camera and gear-tear connections. Make it read `Boss/KaedeArchetype`. Any procedural fallback must produce the same Kaede data, never Lian's moves |
+| `GreyboxArenaBootstrap.cs` | `EnsureDuelist()` already spawns `KaedeBossController` for `G5`. Pass `Boss/KaedeArchetype` to it there, and make the existing-controller branch respect the saved lineup |
 | Telegraph and VFX | Pool one URP decal or mesh each for the destination diamond, afterimage, white attack arc and red circle. Keep telegraph materials separate from girl tints |
 | Hero ability | Add Foldstep Draw to the ability inventory; no existing Foldstep implementation was found in the checked commit |
 

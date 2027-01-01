@@ -9,7 +9,7 @@ namespace Game.Bosses
     /// Sector 2 Iris. Rhea and Noa reuse this slot fight until their own kits land.
     /// Missing authored clips are listed by the Sector 2 bootstrap report.
     /// </summary>
-    public class IrisBossController : MonoBehaviour, ICombatTarget, IDeathblowTarget
+    public class IrisBossController : MonoBehaviour, ICombatTarget, IDeathblowTarget, ISector2Boss
     {
         public Transform Transform => transform;
         public GirlData Girl => _girl;
@@ -108,6 +108,33 @@ namespace Game.Bosses
             CurrentTelegraph = TelegraphKind.None;
             LastDeathblowWasFinal = false;
             _deathblowApplied = false;
+        }
+
+        void OnEnable()
+        {
+            ParryResolver.OnParryResolved += HandleParryResolved;
+        }
+
+        void OnDisable()
+        {
+            ParryResolver.OnParryResolved -= HandleParryResolved;
+        }
+
+        void HandleParryResolved(ContactResult result, GameObject attacker, GameObject defender, int attackId)
+        {
+            if (attacker != gameObject)
+                return;
+            if (result == ContactResult.Perfect || result == ContactResult.Normal)
+                NotifyParried(result == ContactResult.Perfect ? ParryResult.Perfect : ParryResult.Normal, defender);
+        }
+
+        public void BeginDeathblowLock(GameObject attacker)
+        {
+            if (!CanReceiveDeathblow && _state != State.Deathblow)
+                return;
+            _state = State.Deathblow;
+            CurrentTelegraph = TelegraphKind.None;
+            ClearRing();
         }
 
         void Update()
@@ -402,7 +429,12 @@ namespace Game.Bosses
                 EnterBreak();
         }
 
-        public void ApplyPostureDamage(float amount, GameObject source) => AddPosture(amount);
+        public void ApplyPostureDamage(float amount, GameObject source)
+        {
+            AddPosture(amount);
+            if (_posture >= MaxPosture && _state != State.Broken && _state != State.ForcedBroken && _state != State.Deathblow && IsAlive)
+                EnterBreak();
+        }
 
         public void NotifyParried(ParryResult result, GameObject defender)
         {

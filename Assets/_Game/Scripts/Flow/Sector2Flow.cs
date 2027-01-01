@@ -21,7 +21,7 @@ namespace Game.Flow
                 return;
             }
 
-            var boss = FindAnyObjectByType<IrisBossController>();
+            var boss = Game.Combat.Sector2BossLookup.Find();
             if (boss != null && boss.IsAlive)
                 _sawBoss = true;
 
@@ -29,11 +29,12 @@ namespace Game.Flow
             {
                 _started = true;
                 var girl = boss != null ? boss.Girl : null;
+                var body = boss as MonoBehaviour;
                 GearTearSequence.Ensure().Begin(
                     "sector2",
                     girl != null ? girl.id : "G6",
                     girl,
-                    boss != null ? boss.transform : null,
+                    body != null ? body.transform : null,
                     100,
                     "sector2_boss",
                     null);

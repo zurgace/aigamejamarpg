@@ -72,7 +72,7 @@ chmod +x UnityHub-x86_64.AppImage
 - [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file under `Assets/` has a corresponding asset. At `f9bb889`, all 219 `.meta` files under `Assets/` have unique GUIDs, with no missing or orphaned `.meta` files there.
 - [ ] `.gitignore` covers `Library/`, `Temp/`, `Logs/`, and `UserSettings/` at the repository root. `git check-ignore -v Library Temp Logs UserSettings` confirms they are ignored.
 - [ ] `git ls-files` lists no tracked files inside `Library/`, `Temp/`, `Logs/`, or `UserSettings/`.
-- [ ] After the first import, `git status` shows no unexplained changes. `Packages/packages-lock.json` now lists `com.unity.splines` 2.9.2, plus `com.unity.mathematics` 1.4.0 and `com.unity.settings-manager` 2.1.2. Cinemachine 6.7.0's lock entry depends on splines 2.9.2. If the lock file still changes, record the package and version Unity added or changed. Do not commit that change during this read-only check; just record it.
+- [ ] After the first import, `git status` shows no unexplained changes. `Packages/packages-lock.json` now lists `com.unity.splines` 2.9.2, plus `com.unity.mathematics` 1.4.0 and `com.unity.settings-manager` 2.1.2. Cinemachine 6.7.0's lock entry specifies splines 2.8.4, and the resolved splines version is 2.9.2. If the lock file still changes, record the package and version Unity added or changed. Do not commit that change during this read-only check; just record it.
 
 ## Import and packages
 

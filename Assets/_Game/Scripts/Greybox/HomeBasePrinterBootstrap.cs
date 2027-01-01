@@ -66,8 +66,10 @@ namespace Game.Greybox
         {
             Color wall = new Color(0.78f, 0.80f, 0.82f);
             GreyboxPlay.Box("K1_Floor", new Vector3(0f, -0.25f, 8f), new Vector3(14f, 0.5f, 16f), new Color(0.49f, 0.50f, 0.53f));
-            GreyboxPlay.Box("K1_Wall_L", new Vector3(-7.25f, 4f, 8f), new Vector3(0.5f, 8f, 16f), wall);
-            GreyboxPlay.Box("K1_Wall_R", new Vector3(7.25f, 4f, 8f), new Vector3(0.5f, 8f, 16f), wall);
+            GreyboxPlay.Box("K1_Wall_L_A", new Vector3(-7.25f, 4f, 5f), new Vector3(0.5f, 8f, 10f), wall);
+            GreyboxPlay.Box("K1_Wall_L_B", new Vector3(-7.25f, 4f, 15f), new Vector3(0.5f, 8f, 2f), wall);
+            GreyboxPlay.Box("K1_Wall_R_A", new Vector3(7.25f, 4f, 5f), new Vector3(0.5f, 8f, 10f), wall);
+            GreyboxPlay.Box("K1_Wall_R_B", new Vector3(7.25f, 4f, 15f), new Vector3(0.5f, 8f, 2f), wall);
             GreyboxPlay.Box("K1_Wall_BackL", new Vector3(-4.5f, 4f, 0f), new Vector3(5f, 8f, 0.5f), wall);
             GreyboxPlay.Box("K1_Wall_BackR", new Vector3(4.5f, 4f, 0f), new Vector3(5f, 8f, 0.5f), wall);
             GreyboxPlay.Box("K1_Ceiling", new Vector3(0f, 8f, 8f), new Vector3(14f, 0.4f, 16f), wall);
@@ -85,7 +87,7 @@ namespace Game.Greybox
             pickup.collectRadius = 1f;
 
             GreyboxPlay.Box("HomeLift", new Vector3(0f, 0.05f, 19f), new Vector3(6f, 0.1f, 6f), new Color(0.25f, 0.25f, 0.28f));
-            GreyboxPlay.Box("ReturnPad", new Vector3(4f, 0.05f, 13f), new Vector3(2f, 0.1f, 2f), new Color(0.13f, 0.78f, 0.85f));
+            HomeBaseGrowth.Build(RunState.Ensure());
             var cp = new GameObject("K1_Trigger");
             cp.transform.position = new Vector3(0f, 1f, 2f);
             var box = cp.AddComponent<BoxCollider>();

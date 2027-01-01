@@ -179,6 +179,17 @@ namespace Game.Player
                     chosen = dummy.transform;
                 }
             }
+            foreach (var kaede in FindObjectsByType<Game.Bosses.KaedeBossController>())
+            {
+                if (kaede == null || !kaede.IsAlive)
+                    continue;
+                float dist = Vector3.Distance(followTarget.position, kaede.transform.position);
+                if (dist < best)
+                {
+                    best = dist;
+                    chosen = kaede.transform;
+                }
+            }
             foreach (var boss in FindObjectsByType<Game.Bosses.DuelistBossController>())
             {
                 if (boss == null || !boss.IsAlive)

@@ -178,7 +178,7 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] **The printer shows 0 charges at home.** Open the printer with **E** or gamepad **RB** before collecting scrap. The top line shows **Refinement charges 0**. Try to print Tempered Edge 0/3: it is refused with "No refinement charges. Defeat a sector boss to earn one." and stays at 0/3. The tutorial and home room should not tell you to print an upgrade. Close it with Esc; the pause menu should not open on the same press.
 - [ ] Collect the starter cache: Scrap 30, added once. Cyan scrap fragments fly along constellation threads (the floor colour must NOT change) toward the hero's left hand (model or capsule) and disappear after about 0.40 s. Record whether a suction sound or metallic clink plays.
 - [ ] After collecting the starter cache, open the printer again. Scrap stays 30, the printer still shows **Refinement charges 0**, and printing is still refused.
-- [ ] Walk within about 3.5 m of the gold cache before collecting it: "Collect the gold cache to open the lift." appears near the bottom of the screen and disappears once the cache is collected. It does not show at the spawn point (about 4.1 m away). Note whether a first-time player would find the cache without it.
+- [ ] From `51aaf25`, the home cache hint is room-wide. Before collecting the gold cache, "Collect the gold cache to open the lift." appears near the bottom of the screen from the spawn point and anywhere else in the room. It disappears once the cache is collected.
 - [ ] Before any charge is earned, the printer's upgrade label reads **Needs a charge** (not "Free").
 - [ ] While the printer is open, press movement, attack, dash, and jump. The player does not move or attack. Press Esc or gamepad Start: the printer closes and the game does not pause. Walk out of range while it is open: it closes.
 - [ ] Stand next to the closed printer and try a deathblow on a target. The deathblow should not be blocked while the printer is closed.
@@ -250,6 +250,34 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] When the Titan shuts down, its remaining projectiles disappear. No projectile hits the player during the beat. If the player falls to their death during the beat, re-enter the arena: the missing reward should be granted once and the next scene should load.
 - [ ] Repeat viewing: once a boss girl's beat has finished, later runs remember it. In a separate run against the same girl, pressing a key before 0.50 s must not skip it; after 0.50 s, one press should grant any missing reward once and load the next scene once. Controls and damage should be normal in the next scene.
 - [ ] The Heptarch Engine has no gear-tear beat and goes directly to the 18 s ending beat.
+
+
+### Sector 2 Foundry (Sector2_Foundry), from 45da707
+
+- [ ] After Lian's gear-tear, Sector2_Foundry loads. The player stands at (0, 0.9, 4). Double jump is already unlocked.
+- [ ] G1 is a 12 m gap, edges Z 46 and Z 58. Try single jump plus air dash: it should fall short (about 10.54 m). Cross with double jump plus air dash (about 13.92 m).
+- [ ] Fall into G1. The player respawns at S2_G1, (0, 0.9, 42), before the gap, and loses 10% max HP. Repeat falls until HP reaches 0. The Defeated card appears. Retry returns to the checkpoint with full HP.
+- [ ] Fight S2_S1 and S2_S2. Optional cache S2_O1 is at (−12, 5.5, 90), on a platform at Y +5. Record whether double jump reaches it.
+- [ ] Iris, or Rhea if Iris was picked, or Noa if Rhea was picked, has 2 × 280 HP. Die and Retry: the boss resets to segment 1. Record the name on the death card and compare it with the lineup.
+- [ ] After the Sector 2 gear-tear, acrobatics is unlocked. The beat does not load Sector 3.
+- [ ] G2 is a 20 m wall-run gap. Cross it with wall run and wall jump. If a wall jump drops forward speed and the landing cannot be reached, stop and log it. A fall returns to S2_A1 at Z 182.
+- [ ] At the dive edge, Z 216, drop to the hard floor at Y −8. Press Jump during the dive to self-catch. An uncaught dive of 6 m or more costs 25% max HP.
+- [ ] Walk to the exit portal at Z 230, Y −8. Sector3_Approach loads at S3_Start, (23.96, 0.9, 1.41). If acrobatics is not unlocked, the portal does not load Sector 3.
+- [ ] Die or reload after the grant, before the exit. Acrobatics stays unlocked, Iris does not respawn, and the exit still opens.
+
+### Crown Spire changes from 45da707
+
+- [ ] Lift L1 is gone. Drop from T1_Start to the hard floor at Y −8. Lift L2 is still there.
+- [ ] Lift L3 is gone. Cross the wall-run gate to T3_Land at Y −40. If the landing cannot be reached, stop and log it.
+- [ ] Squad S3_S4 is gone. S4_Deck is open passage.
+
+### Windows workflow and installer, friend build only
+
+- [ ] Run **Build Windows playtest** manually on claude-mode. It is workflow_dispatch only.
+- [ ] Confirm the run used Unity 6000.7.1f1, StandaloneWindows64, and an LFS checkout, and that no secret value appears in the log.
+- [ ] Download the draft release. Prefer it over Actions artifacts, because the repo is public.
+- [ ] The friend build may be the installer or the portable ZIP. Do not upload the installer, or a ZIP that contains the installer, to the jam itch.io page. The jam upload is one ZIP of the plain build folder.
+- [ ] Send the friend build only to friends who are not jam members. Do not ask jam members to playtest.
 
 ### Crown Spire descent (Sector3_Approach)
 

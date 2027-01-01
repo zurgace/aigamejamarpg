@@ -72,7 +72,7 @@ namespace Game.Greybox
             float z = player.transform.position.z;
             string hint = null;
             if (z > 30f && z < 46f)
-                hint = "Wall-run route — unlock this power later.";
+                hint = "Double jump, then air dash across the gap.";
             else if (run != null && run.AcrobaticsUnlocked && z > 178f && z < 190f)
                 hint = "Jump toward the cyan wall to wall-run. Hold forward and press Jump to wall-jump across.";
             else if (run != null && run.AcrobaticsUnlocked && z > 208f && z < 218f)
@@ -129,6 +129,7 @@ namespace Game.Greybox
             Place("s2_arena_wall_panel_8x6", new Vector3(28.25f, 6f, 46f));
             Place("s2_preview_ledge_4x4", new Vector3(26f, 8f, 54f));
             Place("s2_cache_platform_4x4", new Vector3(-8f, 0f, 90f));
+            Place("s2_step_block_4x4x1", new Vector3(-12f, 2f, 90f));
             Place("s2_cache_platform_4x4", new Vector3(-12f, 5f, 90f));
             Place("s2_bg_stack_cluster", new Vector3(-50f, -20f, 60f), 20f, false);
             Place("s2_bg_foundry_stack_24m", new Vector3(40f, -16f, 20f), 0f, false);
@@ -305,12 +306,20 @@ namespace Game.Greybox
 
         static GirlData ResolveGirl(RunState run)
         {
-            string picked = run != null ? run.ChosenId : null;
-            if (picked == "G6")
-                return Resources.Load<GirlData>("Girls/Rhea");
-            if (picked == "G2")
-                return Resources.Load<GirlData>("Girls/Noa");
-            return Resources.Load<GirlData>("Girls/Iris");
+            if (run != null && run.Lineup != null)
+            {
+                for (int i = 0; i < run.Lineup.sectorIds.Count; i++)
+                {
+                    if (run.Lineup.sectorIds[i] == "sector2")
+                    {
+                        var saved = run.FindGirl(run.Lineup.bossIds[i]);
+                        if (saved != null && saved.id != run.ChosenId)
+                            return saved;
+                    }
+                }
+            }
+            string id = BossSlotResolver.Resolve("sector2", run != null ? run.ChosenId : null) ?? "G6";
+            return Resources.Load<GirlData>(id == "G2" ? "Girls/Rhea" : id == "G4" ? "Girls/Noa" : "Girls/Iris");
         }
 
         static void Checkpoint(string id, Vector3 respawn, Vector3 trigger)

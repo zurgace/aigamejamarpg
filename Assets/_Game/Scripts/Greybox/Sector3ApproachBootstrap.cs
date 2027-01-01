@@ -178,10 +178,11 @@ namespace Game.Greybox
 
         static void WallRunGate()
         {
-            var left = GreyboxPlay.Box("S3_C_WallLeft", new Vector3(-19.2f, -28f, 16.9f), new Vector3(0.5f, 8f, 10f), new Color(0.13f, 0.78f, 0.85f));
+            // Gap from T3_Lane (Y -32) to T3_Land (Y -40). Walls sit 4 m apart so a tangent wall jump reaches the far wall.
+            var left = GreyboxPlay.Box("S3_C_WallLeft", new Vector3(-15.2f, -32f, 17.4f), new Vector3(0.5f, 10f, 8f), new Color(0.13f, 0.78f, 0.85f));
             left.layer = 8;
             left.tag = "WallRunnable";
-            var right = GreyboxPlay.Box("S3_C_WallRight", new Vector3(-15.0f, -32f, 14.2f), new Vector3(0.5f, 8f, 12f), new Color(0.13f, 0.78f, 0.85f));
+            var right = GreyboxPlay.Box("S3_C_WallRight", new Vector3(-18.7f, -34f, 15.2f), new Vector3(0.5f, 10f, 8f), new Color(0.13f, 0.78f, 0.85f));
             right.layer = 8;
             right.tag = "WallRunnable";
             Deck("S3_C_Land", -19.59f, -40f, 13.87f, 4f, 6f, 208.1f, new Color(0.78f, 0.80f, 0.82f));

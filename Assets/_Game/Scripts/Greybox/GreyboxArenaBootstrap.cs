@@ -271,11 +271,35 @@ namespace Game.Greybox
                 return;
             }
 
+            var run = Game.Flow.RunState.Instance;
+            string slot1 = Game.Flow.BossSlotResolver.Resolve("sector1", run != null ? run.ChosenId : null);
+            if (run != null && run.Lineup != null)
+            {
+                for (int i = 0; i < run.Lineup.sectorIds.Count; i++)
+                {
+                    if (run.Lineup.sectorIds[i] == "sector1")
+                        slot1 = run.Lineup.bossIds[i];
+                }
+            }
+
             var boss = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            boss.name = "Lian_Duelist";
             boss.transform.position = new Vector3(0f, 0.9f, 0f);
             boss.layer = 7;
             ApplyMaterial(boss, dummyMaterial);
+            if (slot1 == "G5")
+            {
+                var kaede = Resources.Load<GirlData>("Girls/Kaede");
+                boss.name = "Kaede_Duelist";
+                if (kaede != null)
+                    ApplyMaterial(boss, dummyMaterial);
+                var kaedeController = boss.AddComponent<Game.Bosses.KaedeBossController>();
+                kaedeController.Configure(kaede, player);
+                if (boss.GetComponent<Renderer>() != null && kaede != null)
+                    boss.GetComponent<Renderer>().material.color = kaede.palettePrimary;
+                return;
+            }
+
+            boss.name = "Lian_Duelist";
             var controller = boss.AddComponent<Game.Bosses.DuelistBossController>();
             controller.Configure(
                 LoadBossArchetype(),

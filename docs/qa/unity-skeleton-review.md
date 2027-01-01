@@ -555,7 +555,7 @@ Static, read-only review. The latest fetch still showed `acdcc37`. Nothing was c
 
 ### Smoke test
 
-The committed smoke test is still usable for the first open and matches the scene and gameplay. Its minimum commit `f9bb889` remains an ancestor of the tip. Because of the one outdated sentence on line 75, a corrected copy is at `docs/qa/smoke-test-first-open.md`, with the one-line diff in `the re-review 7 smoke-test diff`.
+The committed smoke test is still usable for the first open and matches the scene and gameplay. Its minimum commit `f9bb889` remains an ancestor of the tip. Because of the one outdated sentence on line 75, a corrected copy is at `docs/qa/smoke-test-first-open.md`, with the one-line diff in `unity-rereview7-smoke.diff`.
 
 
 ## Re-review 8 9:50 AM EST, 4f55c04
@@ -680,7 +680,7 @@ At `59f531b`, `Assets/` contains 291 `.meta` files with unique, valid GUIDs. No 
 
 ### Smoke test
 
-`docs/qa/smoke-test-first-open.md` now starts at Title and covers the full route through credits, keyboard and gamepad menus, Skybridge checkpoints and squad retries, scrap, the printer, a timed run, pause, and quit. It retains the CachyOS install steps. The diff against the committed `claude-mode` copy is `the re-review 9 smoke-test diff`.
+`docs/qa/smoke-test-first-open.md` now starts at Title and covers the full route through credits, keyboard and gamepad menus, Skybridge checkpoints and squad retries, scrap, the printer, a timed run, pause, and quit. It retains the CachyOS install steps. The diff against the committed `claude-mode` copy is `unity-rereview9-smoke.diff`.
 
 ## Re-review 10 10:14 AM EST, 85ec5d6
 
@@ -772,7 +772,7 @@ Compared with the developer's claim of about 28 min skilled and about 40 min on 
 
 ### Smoke test
 
-\`docs/qa/smoke-test-first-open.md\` now starts at Title and covers the lounge, T0, home printer, Skybridge, Lian, Crown Spire, Astra, the Heptarch, the ending beat, credits, pause and quit, a stopwatch timed run, and a new section for Peter's OBS timed-run proof (build or commit, start and end stamps, death count, video file). The CachyOS steps are kept. The diff against the committed copy is \`the re-review 10 smoke-test diff\`, and it applies cleanly.
+\`docs/qa/smoke-test-first-open.md\` now starts at Title and covers the lounge, T0, home printer, Skybridge, Lian, Crown Spire, Astra, the Heptarch, the ending beat, credits, pause and quit, a stopwatch timed run, and a new section for Peter's OBS timed-run proof (build or commit, start and end stamps, death count, video file). The CachyOS steps are kept. The diff against the committed copy is \`unity-rereview10-smoke.diff\`, and it applies cleanly.
 
 ## Re-review 11 10:20 AM EST, 9e89e8d
 
@@ -827,7 +827,7 @@ The player is respawned at the checkpoint as soon as they stand on those decks, 
 
 ### Smoke test
 
-The committed \`docs/qa/smoke-test-first-open.md\` at \`9e89e8d\` is byte-identical to the re-review 10 local copy. It still says \`85ec5d6\`, still lists the three old blockers as expected failures, and does not mention the squad barriers, the lesson gate, or the Kidnapping card. It does not match the code at the tip. The corrected local copy is \`docs/qa/smoke-test-first-open.md\`, and the diff against the committed copy is \`the re-review 11 smoke-test diff\`, which applies cleanly. The smoke test describes itself as an editor check, so the recorded run should be the editor in Play Mode from \`Title.unity\`, with Movement Test Mode off.
+The committed \`docs/qa/smoke-test-first-open.md\` at \`9e89e8d\` is byte-identical to the re-review 10 local copy. It still says \`85ec5d6\`, still lists the three old blockers as expected failures, and does not mention the squad barriers, the lesson gate, or the Kidnapping card. It does not match the code at the tip. The corrected local copy is \`docs/qa/smoke-test-first-open.md\`, and the diff against the committed copy is \`unity-rereview11-smoke.diff\`, which applies cleanly. The smoke test describes itself as an editor check, so the recorded run should be the editor in Play Mode from \`Title.unity\`, with Movement Test Mode off.
 
 ### Run length
 
@@ -866,9 +866,9 @@ No regression found. `Sector3ApproachBootstrap.cs` is the only code file changed
 
 ### Smoke test and recorded run
 
-The committed smoke test at `aca936f` is identical to the corrected re-review 11 copy. It still expects the re-review 11 blocker on tiers 2 and 3, so it does not match the tip. The corrected copy is `docs/qa/smoke-test-first-open.md`; the diff `the re-review 12 smoke-test diff` applies cleanly.
+The committed smoke test at `aca936f` is identical to the corrected re-review 11 copy. It still expects the re-review 11 blocker on tiers 2 and 3, so it does not match the tip. The corrected copy is `docs/qa/smoke-test-first-open.md`; the diff `unity-rereview12-smoke.diff` applies cleanly.
 
-The 15 ordered steps are in `docs/qa/first-recorded-run-steps.md`.
+The 15 ordered steps are in `first-recorded-run-steps.md`.
 
 Run length is unchanged: an untimed estimate of about 20.5 min skilled and about 33 min on a first clear.
 
@@ -913,7 +913,7 @@ Fetched `claude-mode` fresh. The tip is `951c515` "Add the MVP hair-colour picke
 
 ### Documents
 
-Both documents are now committed, and both committed copies matched the previous local copies. Updated `docs/qa/smoke-test-first-open.md` and `docs/qa/first-recorded-run-steps.md` for the hair step, the timer starting at Title Start before the picker, Pause Settings, and the scrap VFX. Diffs: `the re-review 13 smoke-test diff` and `the re-review 13 recorded-run diff`; both apply cleanly.
+Both documents are now committed, and both committed copies matched the previous local copies. Updated `docs/qa/smoke-test-first-open.md` and `first-recorded-run-steps.md` for the hair step, the timer starting at Title Start before the picker, Pause Settings, and the scrap VFX. Diffs: `unity-rereview13-smoke.diff` and `unity-rereview13-steps.diff`; both apply cleanly.
 
 Run length is essentially unchanged: an untimed estimate of about 20.5 min skilled and about 33 min on a first clear, plus a few seconds for the hair picker.
 
@@ -959,7 +959,7 @@ The MVP route and scene order are unchanged. The salvage gauntlet becomes a cyan
 
 ### Documents and run length
 
-Both committed documents matched the previous local copies. Updated `docs/qa/smoke-test-first-open.md` and `docs/qa/first-recorded-run-steps.md`. Diffs: `the re-review 14 smoke-test diff` and `the re-review 14 recorded-run diff`; both apply cleanly.
+Both committed documents matched the previous local copies. Updated `docs/qa/smoke-test-first-open.md` and `first-recorded-run-steps.md`. Diffs: `unity-rereview14-smoke.diff` and `unity-rereview14-steps.diff`; both apply cleanly.
 
 Run length changes by only about 1 second: Lian's post-shutdown wait grows from 1.5 s to 2.5 s, and Astra's stays 2.5 s. The untimed estimate remains about 20.5 min skilled and about 33 min on a first clear.
 
@@ -999,7 +999,7 @@ The commit adds no new assets. All eight changed scripts still have their `.meta
 
 ### Documents and run length
 
-Both committed documents still described the re-review 14 bugs. Corrected `docs/qa/smoke-test-first-open.md` and `docs/qa/first-recorded-run-steps.md`. Diffs: `the re-review 15 smoke-test diff` and `the re-review 15 recorded-run diff`; both apply cleanly. The two extra 0.5 s blends add one second to a run, so the untimed estimate remains about 20.5 min skilled and about 33 min on a first clear.
+Both committed documents still described the re-review 14 bugs. Corrected `docs/qa/smoke-test-first-open.md` and `first-recorded-run-steps.md`. Diffs: `unity-rereview15-smoke.diff` and `unity-rereview15-steps.diff`; both apply cleanly. The two extra 0.5 s blends add one second to a run, so the untimed estimate remains about 20.5 min skilled and about 33 min on a first clear.
 
 ## Re-review 16 11:17 AM EST, 75e108e
 
@@ -1046,7 +1046,7 @@ Fetched `claude-mode` fresh. The tip is `75e108e` "Import the rigged protagonist
 
 ### Documents
 
-Started from the committed copies, which matched the previous local copies, and added the protagonist-or-capsule check to `docs/qa/smoke-test-first-open.md` and `docs/qa/first-recorded-run-steps.md`, recording the known hair issue. Diffs: `the re-review 16 smoke-test diff` and `the re-review 16 recorded-run diff`; both apply cleanly.
+Started from the committed copies, which matched the previous local copies, and added the protagonist-or-capsule check to `docs/qa/smoke-test-first-open.md` and `first-recorded-run-steps.md`, recording the known hair issue. Diffs: `unity-rereview16-smoke.diff` and `unity-rereview16-steps.diff`; both apply cleanly.
 
 ## Re-review 17 11:55 AM EST, 3d67d52..99563c4
 
@@ -1103,7 +1103,7 @@ Unchanged: about 20.5 minutes skilled and about 33 minutes on a first clear. In-
 
 ### Documents
 
-Started from the committed copies at 99563c4. Updated docs/qa/smoke-test-first-open.md and docs/qa/first-recorded-run-steps.md with the run #28 checks and the three hair-slot checks. Diffs: the re-review 17 smoke-test diff and the re-review 17 recorded-run diff; both apply cleanly.
+Started from the committed copies at 99563c4. Updated docs/qa/smoke-test-first-open.md and first-recorded-run-steps.md with the run #28 checks and the three hair-slot checks. Diffs: unity-rereview17-smoke.diff and unity-rereview17-steps.diff; both apply cleanly.
 
 ## Re-review 18 11:57 AM EST, 99563c4..fb7053a
 
@@ -1151,7 +1151,7 @@ About 20.5 minutes skilled and about 33 minutes on a first clear, if upgrades ar
 
 ### Documents
 
-Updated docs/qa/smoke-test-first-open.md and docs/qa/first-recorded-run-steps.md. Diffs against fb7053a: the re-review 18 smoke-test diff and the re-review 18 recorded-run diff; both apply cleanly.
+Updated docs/qa/smoke-test-first-open.md and first-recorded-run-steps.md. Diffs against fb7053a: unity-rereview18-smoke.diff and unity-rereview18-steps.diff; both apply cleanly.
 
 ## Re-review 19 12:01 PM EST, fb7053a..62a3be4
 
@@ -1223,7 +1223,7 @@ About 20.5 minutes skilled and about 33 minutes on a first clear, consistent wit
 
 ### Documents
 
-Updated docs/qa/smoke-test-first-open.md and docs/qa/first-recorded-run-steps.md. Diffs against 62a3be4: the re-review 19 smoke-test diff and the re-review 19 recorded-run diff; both apply cleanly.
+Updated docs/qa/smoke-test-first-open.md and first-recorded-run-steps.md. Diffs against 62a3be4: unity-rereview19-smoke.diff and unity-rereview19-steps.diff; both apply cleanly.
 
 ## Re-review 20 (62a3be4..197418c, Unity run #32), Jan 1, 2027 12:05 PM ET, static only
 Verdict: READY for the recorded run and the friend build at 197418c.
@@ -1231,3 +1231,100 @@ Verdict: READY for the recorded run and the friend build at 197418c.
 - The home cache hint draws via OnGUI, but only while the cache is uncollected AND the player is within 3.5 m of the cache at (-4, 0.5, 3) (HomeBasePrinterBootstrap.cs:43-44, 77). MINOR: it's not a room-wide hint, so a player who never approaches the cache never sees it. Consider showing it room-wide or when near the lift (z >= ~14). The lift gate is unchanged (line 37).
 - Scrap: if both shaders are missing, ScrapMaterial() returns null and sharedMaterial = null (ScrapIntake.cs:62) renders the URP error magenta, not "untinted". This is effectively unreachable because URP/Lit always ships. The floor material is no longer touched. Correct.
 - The QA docs in docs/qa match rr19.
+
+
+## Re-review 21 (197418c..45da707), Jan 1, 2027 12:55 PM ET, static only
+
+Fetched `origin/claude-mode`. The reviewed tip is `45da7071a29a5fc593f17d8704821360e1796b5f`. One commit is past it: `132d539` (12:48 PM ET) "GDD v0.6.4: full scope, parallel work breakdown, accepted S2 decisions". It changes only docs (GDD, design specs, parallel-work-breakdown, schedule-check). It records Peter's Jan 1 decisions: remove the extra MVP squads now that Sector 2 ships, and slot 2 boss health 2 × 280 HP in MVP. No code or assets changed after `45da707`.
+
+Commits in range:
+- `51aaf25` (12:04 PM ET) Show the home cache lift hint throughout the room
+- `57153dc` (12:30 PM ET) Sector 1 Skybridge kit v2 detail pass
+- `f3ef876` (12:42 PM ET) Add a one-click Windows playtest installer pipeline
+- `45da707` (12:47 PM ET) Wire the Sector 2 Foundry route, Iris fight, and acrobatics gates
+
+Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs. `docs/team-plan.md` was not edited.
+
+**Verdict: NOT READY** for the recorded Title-to-credits run at `45da707`, and **NOT READY** for the friend build at `45da707`. Two new required crossings, the Sector 2 G2 wall-run gap and the Sector 3 wall-run gate that replaced lift L3, are not shown to be crossable by the code as written, and neither has been played. Stay on `51aaf25` for the recorded run and the friend build until those two crossings are fixed or proven in Play Mode. `51aaf25` has the room-wide home hint and does not have Sector 2 or the installer pipeline.
+
+### Soft-lock risks (first)
+
+1. **G2 wall-run gap, 20 m, after Iris.** `ThirdPersonPlayerController.cs:445` sets the wall-jump velocity to `_wallNormal * 6 + up * JumpLaunchVelocity`. The along-wall speed of 8.5 m/s is discarded, so the wall jump goes straight across and does not carry the player forward. The spec sequence (`docs/design/sector2-greybox-spec.md:141`) is left wall run about 7 m, wall jump across, right wall run for the rest. Dividers are at d +2 and d +10 (`Sector2FoundryBootstrap.cs:122-123`). If the player reaches the end of the right wall, a sideways jump has no forward speed toward the landing, whose near edge is at Z 208. A miss falls below Y −6 (`Sector2FoundryBootstrap.cs:54-55`) and returns to S2_A1 at Z 182, so it is a retry, not a permanent trap, unless the crossing cannot be completed at all. **Not proven crossable. Play it before calling the run ready.**
+2. **Sector 3 wall-run gate replacing L3.** `Sector3ApproachBootstrap.cs:179-188` places two axis-aligned walls, left at (−19.2, −28, 16.9) size 0.5 × 8 × 10 and right at (−15.0, −32, 14.2) size 0.5 × 8 × 12, plus a landing deck at T3_Land (−19.59, −40, 13.87). The old lift went from Y −32 to Y −40. The spec's S3-C gate (`docs/design/sector3-greybox-spec.md:287`) is a 22 m gap with a divider that forces the wall jump. The built gate has no divider, and the wall-jump code drops forward speed (`ThirdPersonPlayerController.cs:445`). The fall plane after C2 is Y −54, so a miss returns to C2. **Required path. Not proven crossable.**
+3. **G1 12 m gap, before acrobatics.** Edges are Z 46 and Z 58 (`concept-art/world/2027-01-01/sector2-kit3d/NOTES.md:11`). Analytic reach: single jump 5.54 m, jump + air dash 10.54 m, jump + double jump 8.92 m, jump + double jump + air dash 13.92 m (`gap_check.json`; the 6000 Hz numeric dash cases are marked wrong in `NOTES.md:45`). The pre-Lian starter kit (single jump + dash) cannot cross 12 m. Double jump is granted by Lian's gear-tear (`GearTearSequence.cs:127`), and Sector 1 then loads Sector 2 (`Sector1Flow.cs:43`). So G1 is crossable with the kit the player has on entering Sector 2, and it is not crossable with the starter kit alone. That matches the spec (`sector2-greybox-spec.md:12`). Not a soft lock if double jump was granted. The hint at Z 30–46 says "Wall-run route — unlock this power later." (`Sector2FoundryBootstrap.cs:74-75`), which is the wrong move for G1.
+4. **G1 fall respawn.** A fall below Y −6 outside the arena respawns the player (`Sector2FoundryBootstrap.cs:54-55`, `ThirdPersonPlayerController.cs:132-134`). S2_G1 is at Z 42, before the gap, rank 1 (`RunState.cs:229`). Respawn uses the motor checkpoint (`ThirdPersonPlayerController.cs:502`, `:561-564`), which `RunCheckpoint` updates (`RunCheckpoint.cs:20-22`). The respawn point is on the takeoff side, so a fall does not loop.
+5. **10% HP per fall can kill.** `Respawn` applies `fallRespawnHpFraction` 0.10 (`ThirdPersonPlayerController.cs:494-495`, `MovementTuning.asset:49`). At 10% HP or less, the fall kills. The player is not moved (`ThirdPersonPlayerController.cs:496-499`), and the death card is shown. While dead, Update shows the card and returns (`ThirdPersonPlayerController.cs:91-94`). Retry calls `RetryNow`, which moves to the checkpoint and resets vitals (`ThirdPersonPlayerController.cs:505-512`). No loop.
+6. **Acrobatics grant.** `UnlockAcrobatics` sets the flag (`RunState.cs:333-335`). It is cleared only by a new run (`RunState.cs:112`, `:145`). `RunState` is DontDestroyOnLoad (`RunState.cs:61`, `:74`), so Retry and a scene reload in the same session keep it. The sector 2 gear-tear grants it (`GearTearSequence.cs:129-131`), including recovery (`GearTearSequence.cs:208-211` calls `Acquire`). Granting twice only sets true again. If the scene reloads after the grant, Iris is not spawned (`Sector2FoundryBootstrap.cs:285`), and the exit still checks the flag (`Sector2FoundryBootstrap.cs:59`). Retry after Iris does not clear the flag. No case found where Retry loses the grant while the exit stays gated. There is no disk save, so quitting the game ends the run; that is unchanged.
+7. **Exit gate.** The exit loads Sector 3 when the run is active, acrobatics is unlocked, Z ≥ 228 and Y < −6 (`Sector2FoundryBootstrap.cs:59-62`). The exit deck is at Y −8, so the player stands near Y −7.1, which is below −6. The dive edge is at Z 216, the hard floor is at Y −8, Z 220, and the exit deck is at Z 227 (`Sector2FoundryBootstrap.cs:124-127`). The floors meet, so walking to Z 228 is possible after the drop. The dive is not required to be caught: an uncaught dive that drops 6 m or more costs 25% max HP (`ThirdPersonPlayerController.cs:198-199`), and the drop is 8 m. Past Z 216 the fall plane is Y −16 (`Sector2FoundryBootstrap.cs:52-53`), so standing on the lower floor does not respawn the player. The gate can be satisfied.
+8. **Sector 3 after removing L1 and L3.** L1 is replaced by a hard floor at (20.33, −8, 12.76) with T1_Land still there, and a dive trigger at (22.16, 0.2, 9.21). The drop is 8 m, above the start fall plane of Y −24. L3 is replaced by the wall-run gate in item 2. L2 remains. S3_S4 is removed and S4_Deck stays as passage. Every later deck is still connected if the wall-run gate can be crossed. Item 2 is the open risk.
+9. **Scenes and transitions.** `GameFlow.Sector2Scene` is `Sector2_Foundry`. Build settings order: Title, Opening, Tutorial, HomeBase_Printer, Sector1_Skybridge, Sector2_Foundry, Greybox_Arena, Sector3_Approach, Sector3_Arena, Cradle_Chamber, and the rest, 11 enabled scenes. The scene meta GUID `3495be88ad334660bdcbd1e8ef2bd737` matches. `FlowBootstrap` adds `Sector2FoundryBootstrap` for that scene. Lian's gear-tear loads Sector 2 (`Sector1Flow.cs:43`). A pending Sector 1 tear whose saved next scene is Sector 3 is rewritten to Sector 2 (`GearTearSequence.cs:205-206`). The Sector 2 tear passes a null next scene (`Sector2Flow.cs:39`), so it stays in Sector 2, and the portal is the exit. Sector 2 checkpoints S2_CP0, S2_G1, S2_CP1, S2_CP2, S2_CP3, S2_A1, S2_A2, S2_CP4 have ranks 0–7 (`RunState.cs:228-235`). The exit sets S3_Start at (23.96, 0.9, 1.41).
+10. **Iris.** `Sector2.asset` has healthSegments 2 and hpPerSegment 280. `MaxHp` is hpPerSegment (`IrisBossController.cs:28`), and a non-final deathblow advances the segment and refills HP. So the fight is 2 × 280. Retry resets segment 1, HP, phase and posture (`IrisBossController.cs:74-90`). Posture is 120/120. `GearStripped` and `GearTearSeen` are written but not read by gameplay, so the Rhea/Noa reuse does not break a defeated-flag check.
+
+### Blockers
+
+- **G2 and the Sector 3 wall-run gate are not shown to be crossable** (soft-lock items 1 and 2). Both are on the required route to credits. Until a Play Mode crossing succeeds, the recorded run and the friend build at `45da707` are NOT READY.
+
+### Majors
+
+- **Slot 2 lineup does not match the spawned boss when Rhea is picked.** `LineupRoller.FixedSlot` (`LineupRoller.cs:66-79`) picks the first of G6 Iris, G2 Rhea, G4 Noa that is not the picked girl. `Sector2FoundryBootstrap.ResolveGirl` (`Sector2FoundryBootstrap.cs:296-301`) spawns Rhea if Iris was picked, Noa if Rhea was picked, otherwise Iris. If the player picked Rhea (G2), the lineup says Iris, but Noa spawns. Not a soft lock. The signature follows the spawned girl (`GearTearSequence.cs:136`).
+- **Optional S2 cache is probably unreachable.** The cache platform is at Y +5 (`Sector2FoundryBootstrap.cs:147`), and the cache is at Y 5.5. Jump apex is 2.2 m, and a double jump from the apex adds about 1.6 m, about 3.8 m total. The spec expects a ledge grab (`sector2-greybox-spec.md:90`), and no ledge-grab code exists in `Assets/_Game/Scripts`. Optional, 30 scrap. Not a route block.
+
+### Minors
+
+- Home hint: `51aaf25` sets `_showCacheHint = !run.CacheCollected("home_starter")` (`HomeBasePrinterBootstrap.cs:43`) and shows "Collect the gold cache to open the lift." while that is true (`HomeBasePrinterBootstrap.cs:54-58`). It is room-wide and hides after the cache is collected. Verified. The lift still opens after the cache.
+- G1 hint names wall-run instead of double jump (`Sector2FoundryBootstrap.cs:74-75`).
+- `SignatureAbility` is not cleared in `BeginRun`. Leftover from the previous run until the next Sector 2 tear. Not a gate.
+- Self-catch sets vertical speed to 0 and ends the dive (`ThirdPersonPlayerController.cs:241-246`). Gravity then resumes. It is a slow-down, not a ledge grab. The exit does not require a successful catch.
+- Workflow trigger is `workflow_dispatch` only (`.github/workflows/build-windows.yml:14-15`). The friend plan asked for workflow_dispatch plus pushes to claude-mode. The comment says push runs are expensive. Acceptable for a manual friend build.
+- `permissions: contents: write` (`build-windows.yml:17-18`) is used to create a draft release.
+- The secrets check tests UNITY_EMAIL and UNITY_PASSWORD and does not echo them (`build-windows.yml:39-47`). UNITY_LICENSE is passed to the builder (`build-windows.yml:65`) and is optional per `docs/playtest/PETER-SETUP.md`.
+- Checkout uses LFS (`build-windows.yml:49-52`). Library cache key includes the StandaloneWindows64 target (`build-windows.yml:54-60`).
+- `game-ci/unity-builder@v4`, `unityVersion: 6000.7.1f1`, `targetPlatform: StandaloneWindows64`, `containerRegistryImageVersion: "4"` (`build-windows.yml:62-73`). The comment says image version 3 has no 6000.7.1f1 windows-mono tag. Not verified against Docker Hub in this review.
+- The build step checks the exe and UnityCrashHandler64.exe and removes Burst debug and backup folders (`build-windows.yml:75-92`). It uploads `windows-build` from `build/StandaloneWindows64` (`build-windows.yml:94-100`).
+- The package job builds the Inno installer and a portable ZIP, and uploads both. It creates draft release `playtest-<run_number>` (`build-windows.yml:197-218`). The repo is public, so Actions artifacts can be downloaded by anyone. `PETER-SETUP.md:73` says to prefer the draft release.
+- The workflow file is identical on `main` at `c9373dc` and on `45da707`.
+- The workflow has not been run in this review. No Windows build was produced.
+
+### Installer compliance
+
+FAQ snapshot `sources/faq-2027-01-01.md`:
+
+> Provide a way to play the game without a bundled installer, webcam, VR headset or separate login. Describe that option and its controls in the entry instructions. Never post files, credentials or keys. Do not ask anyone to disable security tools or grant unnecessary permissions. Open #submission-support.
+
+> Spawn entries need no ZIP. For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page. Maximum 512 MiB compressed, 2 GiB unpacked, 10,000 entries and 512 MiB per file. Use stored or Deflate compression. Maximum 200× expansion per file and overall. No passwords, nested archives, disk images or file links. Include a playable export for browser games. Leave the reviewed ZIP unchanged. The jam retrieves the ZIP from itch.io. You don’t have to select or upload a local file.
+
+> Do not solicit downloads or playtesting from jam members.
+
+> Do not ask jam members to playtest.
+
+Call: the itch.io upload must be one standalone ZIP. An Inno Setup installer `.exe` as that upload is not a ZIP, so it does not meet "one free standalone ZIP the only upload". An installer `.exe` inside the ZIP is a bundled installer, and the FAQ requires a way to play without a bundled installer. Whether an installer `.exe` inside the ZIP also counts as a nested archive or a disk image is not stated. [UNCONFIRMED, ask #submission-support]. The jam ZIP should be the plain Windows build folder (exe, UnityCrashHandler64.exe, and the data folder), zipped once. The installer and the portable ZIP are friend-only conveniences, and they should not be uploaded to the jam itch.io page.
+
+The portable ZIP contains the build folder, `PLAY - double click me.bat`, and `HOW TO PLAY.txt`. It does not contain the installer. It is still a friend build, not automatically the jam ZIP, because the jam ZIP should be the plain build folder. Whether the extra .bat and text file are allowed inside the jam ZIP is not stated. [UNCONFIRMED, ask #submission-support]. Safer to leave them out of the jam ZIP.
+
+Playtest docs: `docs/playtest/HOW-TO-PLAY-WINDOWS.md` and `docs/playtest/PETER-SETUP.md` address friends. They do not ask jam members to playtest or download. Keep testers to friends who are not jam members, as the friend plan says.
+
+### Metadata, LFS, disclosure, performance
+
+- `Assets/` has 525 `.meta` files, unique valid GUIDs, none missing. The only orphan is the old root `Assets.meta`.
+- 185 new files in the range. 70 new binary assets are LFS pointers. No new FBX or PNG is stored as a raw binary.
+- Sector 2 kit materials remap to `M_S2_KitAtlas`, and the atlas texture GUIDs resolve. The catalog `Resources/Boss/Sector2Kit.asset` has 51 references and its script GUID matches `Sector2KitCatalog.cs.meta`.
+- `AI_DISCLOSURE.md` adds entries for the Sector 1 kit v2, the Windows playtest pipeline, and the Sector 2 kit. No new generative 3D tool is claimed for the kits. The pipeline entry names AI assistance.
+- No compile error was found by reading. Unity was not run.
+- Performance: Sector 2 places kit pieces with LOD and COL children. No new real-time light count was counted as a red flag. 60 FPS on the RTX 2070 is unmeasured.
+
+### Run length: ESTIMATE, untimed
+
+Previous estimate, before Sector 2: about 20.5 min skilled and about 33 min first clear.
+
+| Segment | Skilled (min) | First clear (min) |
+|---|---:|---:|
+| Previous total, before Sector 2 | 20.5 | 33.0 |
+| Sector 2, 230 m, G1, two squads, Iris 2 × 280, gear-tear, G2, dive | +5.5 | +9.0 |
+| Sector 3, S3_S4 removed and lifts replaced by a drop and a wall-run gate | −0.3 | −0.5 |
+| **New total** | **about 25.5** | **about 41.5** |
+
+Both stay above the FAQ minimum of 15 minutes, if the route can be completed. Nothing was timed.
+
+### Recommendation
+
+Stay on `51aaf25` for the recorded run and the friend build. Move to `45da707` only after G2 and the Sector 3 wall-run gate are crossed in Play Mode, or after the wall jump keeps forward speed. Do not put the installer in the jam ZIP.

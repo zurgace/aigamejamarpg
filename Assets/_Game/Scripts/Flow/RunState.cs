@@ -110,6 +110,7 @@ namespace Game.Flow
             Xp = 0;
             DoubleJumpUnlocked = false;
             AcrobaticsUnlocked = false;
+            SignatureAbility = null;
             TemperedEdge = 0;
             PostureBreaker = 0;
             ReinforcedPlating = 0;
@@ -143,6 +144,7 @@ namespace Game.Flow
             Xp = 0;
             DoubleJumpUnlocked = false;
             AcrobaticsUnlocked = false;
+            SignatureAbility = null;
             TemperedEdge = 0;
             PostureBreaker = 0;
             ReinforcedPlating = 0;

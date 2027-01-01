@@ -26,18 +26,21 @@ namespace Game.Flow
             }
 
             var boss = FindAnyObjectByType<DuelistBossController>();
-            if (boss != null && boss.IsAlive)
+            var kaede = FindAnyObjectByType<KaedeBossController>();
+            bool alive = (boss != null && boss.IsAlive) || (kaede != null && kaede.IsAlive);
+            if (alive)
                 _sawBoss = true;
 
-            if (_sawBoss && (boss == null || !boss.IsAlive) && !_started)
+            if (_sawBoss && !alive && !_started)
             {
                 _started = true;
-                var girl = boss != null ? boss.Girl : null;
+                var girl = kaede != null ? kaede.Girl : boss != null ? boss.Girl : null;
+                Transform body = kaede != null ? kaede.transform : boss != null ? boss.transform : null;
                 GearTearSequence.Ensure().Begin(
                     "sector1",
                     girl != null ? girl.id : "G1",
                     girl,
-                    boss != null ? boss.transform : null,
+                    body,
                     80,
                     "sector1_boss",
                     GameFlow.Sector2Scene);

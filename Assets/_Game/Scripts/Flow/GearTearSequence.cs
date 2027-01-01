@@ -138,7 +138,13 @@ namespace Game.Flow
                 run.GrantSignature(signature);
             }
             if (_sectorId == "sector1")
-                CombatEvents.RaiseAbilityAcquired("DoubleJump", _girl != null ? _girl.id : _bossId, 1);
+            {
+                string girlId = _girl != null ? _girl.id : _bossId;
+                CombatEvents.RaiseAbilityAcquired("DoubleJump", girlId, 1);
+                string signature = girlId == "G5" ? "FoldstepDraw" : girlId == "G8" ? "SecondStep" : "CommandSweep";
+                CombatEvents.RaiseAbilityAcquired(signature, girlId, 1);
+                run.GrantSignature(signature);
+            }
             if (run.CreditScrap(_scrapSlot, _scrap) && playIntake)
             {
                 Vector3 source = _boss != null ? _boss.position : Vector3.zero;

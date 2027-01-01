@@ -442,7 +442,8 @@ namespace Game.Player
 
         void WallJump()
         {
-            _velocity = _wallNormal * tuning.wallJumpAwaySpeed + Vector3.up * tuning.JumpLaunchVelocity;
+            Vector3 tangent = _wallRunDirection * tuning.wallRunSpeed;
+            _velocity = _wallNormal * tuning.wallJumpAwaySpeed + tangent + Vector3.up * tuning.JumpLaunchVelocity;
             _jumpBufferTimer = 0f;
             EndWallRun();
         }
@@ -526,6 +527,7 @@ namespace Game.Player
             if (run != null && run.InRun && scene == Game.Flow.GameFlow.BossScene)
             {
                 FindAnyObjectByType<Game.Bosses.DuelistBossController>()?.RetryEncounter();
+                FindAnyObjectByType<Game.Bosses.KaedeBossController>()?.RetryEncounter();
                 return;
             }
             if (run != null && run.InRun && scene == Game.Flow.GameFlow.Sector2Scene)

@@ -72,6 +72,9 @@ namespace Game.Flow
 
         string BuildBody()
         {
+            var kaede = FindAnyObjectByType<KaedeBossController>();
+            if (kaede != null && kaede.IsAlive)
+                return kaede.DisplayName + "\nPhase " + kaede.Phase + "\nHP left " + kaede.Hp.ToString("0") + " / " + kaede.MaxHp.ToString("0");
             var duelist = FindAnyObjectByType<DuelistBossController>();
             if (duelist != null && duelist.IsAlive)
                 return duelist.DisplayName + "\nPhase " + duelist.Phase + "\nHP left " + duelist.Hp.ToString("0") + " / " + duelist.MaxHp.ToString("0");

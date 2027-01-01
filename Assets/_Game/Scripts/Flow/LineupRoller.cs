@@ -48,7 +48,9 @@ namespace Game.Flow
                     throw new InvalidOperationException("No candidates for " + sector.id);
 
                 string chosen = pool[rng.NextIndex(pool.Count)].id;
-                chosen = FixedSlot(sector.id, pickedId, chosen);
+                string resolved = BossSlotResolver.Resolve(sector.id, pickedId);
+                if (!string.IsNullOrEmpty(resolved))
+                    chosen = resolved;
                 if (result.bossIds.Contains(chosen))
                     throw new InvalidOperationException("Duplicate boss: " + chosen);
 

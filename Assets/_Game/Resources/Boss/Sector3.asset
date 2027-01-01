@@ -18,8 +18,22 @@ MonoBehaviour:
   hpPerSegment: 320
   posturePerPhase:
   - 100
-  - 100
-  - 100
-  scrap: 90
-  blueprint: 
+  - 140
+  - 160
+  scrap: 120
+  blueprint: TitanKnuckleServo
   lockOnReleaseDistance: 52
+  arenaDiameter: 48
+  deathblowAnchor: TitanCoreAnchor
+  titanCameraDistance:
+  - 4.5
+  - 6
+  - 8
+  titanCameraTargetHeight:
+  - 1.4
+  - 5
+  - 10
+  titanCameraAimHeight:
+  - 1.4
+  - 3
+  - 4.5

@@ -371,11 +371,14 @@ namespace Game.Player
                     HitDirection = transform.forward
                 };
                 var boss = hit.GetComponentInParent<Game.Bosses.DuelistBossController>();
+                var conductor = hit.GetComponentInParent<Game.Bosses.ConductorBossController>();
                 var dummy = hit.GetComponentInParent<TestDummyEnemy>();
                 bool ignored = target.IsInvulnerable;
                 if (dummy != null && dummy.IsBroken && dummy.IsAlive)
                     ignored = false;
                 if (boss != null && boss.ForcedBreak)
+                    ignored = true;
+                if (conductor != null && conductor.ForcedBreak)
                     ignored = true;
 
                 target.ReceiveAttack(info);
@@ -386,7 +389,8 @@ namespace Game.Player
                     break;
                 }
 
-                var result = boss != null && boss.IsArmored ? PlayerAttackResult.Armored : PlayerAttackResult.Hit;
+                bool armored = (boss != null && boss.IsArmored) || (conductor != null && conductor.IsArmored);
+                var result = armored ? PlayerAttackResult.Armored : PlayerAttackResult.Hit;
                 CombatEvents.RaisePlayerAttack(result, hit.gameObject, CombatEvents.NextAttackId());
                 _vitals?.AddFocus(tuning.hitFocusGain);
                 LastCombatEvent = _currentIsHeavy ? "Heavy hit" : $"Light {_comboIndex + 1}";
@@ -411,6 +415,11 @@ namespace Game.Player
                 float range = boss != null && boss.ForcedBreak ? 6.0f : tuning.deathblowRange;
                 ConsiderDeathblow(boss, range, ref best, ref chosen);
             }
+            foreach (var conductor in FindObjectsByType<Game.Bosses.ConductorBossController>())
+            {
+                float range = conductor != null && conductor.ForcedBreak ? 6.0f : tuning.deathblowRange;
+                ConsiderDeathblow(conductor, range, ref best, ref chosen);
+            }
             foreach (var robot in FindObjectsByType<SquadRobot>())
                 ConsiderDeathblow(robot, tuning.deathblowRange, ref best, ref chosen);
 
@@ -422,7 +431,11 @@ namespace Game.Player
         {
             if (target == null || !target.CanReceiveDeathblow)
                 return;
-            float dist = Vector3.Distance(transform.position, target.Transform.position);
+            Transform anchor = target.Transform;
+            var conductor = target as Game.Bosses.ConductorBossController;
+            if (conductor != null && conductor.DeathblowAnchor != null)
+                anchor = conductor.DeathblowAnchor;
+            float dist = Vector3.Distance(transform.position, anchor.position);
             if (dist <= range && dist < best)
             {
                 best = dist;
@@ -445,6 +458,9 @@ namespace Game.Player
             if (CurrentDeathblowTarget != null)
             {
                 Vector3 target = CurrentDeathblowTarget.Transform.position;
+                var conductor = CurrentDeathblowTarget as Game.Bosses.ConductorBossController;
+                if (conductor != null && conductor.DeathblowAnchor != null)
+                    target = conductor.DeathblowAnchor.position;
                 Vector3 away = transform.position - target;
                 away.y = 0f;
                 if (away.sqrMagnitude < 0.001f)
@@ -489,9 +505,10 @@ namespace Game.Player
                 return;
             _deathblowImpactFired = true;
             var boss = CurrentDeathblowTarget as Game.Bosses.DuelistBossController;
-            int segment = boss != null ? boss.Segment : 0;
+            var conductor = CurrentDeathblowTarget as Game.Bosses.ConductorBossController;
+            int segment = boss != null ? boss.Segment : conductor != null ? conductor.Segment : 0;
             CurrentDeathblowTarget?.ReceiveDeathblow(gameObject);
-            bool isFinal = boss != null && boss.LastDeathblowWasFinal;
+            bool isFinal = (boss != null && boss.LastDeathblowWasFinal) || (conductor != null && conductor.LastDeathblowWasFinal);
             DeathblowFeedback.Fire(segment, isFinal);
             LastCombatEvent = "Deathblow impact";
         }

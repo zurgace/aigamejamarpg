@@ -138,6 +138,9 @@ namespace Game.Player
                 var boss = _lockTarget.GetComponent<Game.Bosses.DuelistBossController>();
                 if (boss != null)
                     return boss.LockOnReleaseDistance;
+                var conductor = _lockTarget.GetComponent<Game.Bosses.ConductorBossController>();
+                if (conductor != null)
+                    return conductor.LockOnReleaseDistance;
             }
             return lockOnRange;
         }
@@ -151,6 +154,9 @@ namespace Game.Player
             }
 
             float best = lockOnRange;
+            var titan = FindAnyObjectByType<Game.Bosses.ConductorBossController>();
+            if (titan != null && titan.IsAlive)
+                best = titan.LockOnReleaseDistance;
             Transform chosen = null;
             foreach (var dummy in FindObjectsByType<Game.Enemies.TestDummyEnemy>())
             {
@@ -172,6 +178,17 @@ namespace Game.Player
                 {
                     best = dist;
                     chosen = boss.transform;
+                }
+            }
+            foreach (var conductor in FindObjectsByType<Game.Bosses.ConductorBossController>())
+            {
+                if (conductor == null || !conductor.IsAlive)
+                    continue;
+                float dist = Vector3.Distance(followTarget.position, conductor.transform.position);
+                if (dist < best)
+                {
+                    best = dist;
+                    chosen = conductor.transform;
                 }
             }
             _lockTarget = chosen;

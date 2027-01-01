@@ -6,13 +6,20 @@ namespace Game.Greybox
 {
     public class BossGate : MonoBehaviour
     {
+        public string destinationScene;
+        public string checkpointId = "CP2";
+        public string checkpointScene;
+        public Vector3 checkpointPosition = new Vector3(0f, -25.1f, 646f);
+
         void OnTriggerEnter(Collider other)
         {
             if (other.GetComponentInParent<PlayerVitals>() == null)
                 return;
             var run = RunState.Ensure();
-            run.SetCheckpoint("CP2", GameFlow.Sector1Scene, new Vector3(0f, -25.1f, 646f));
-            GameFlow.Load(GameFlow.BossScene);
+            string scene = string.IsNullOrEmpty(checkpointScene) ? GameFlow.Sector1Scene : checkpointScene;
+            string dest = string.IsNullOrEmpty(destinationScene) ? GameFlow.BossScene : destinationScene;
+            run.SetCheckpoint(checkpointId, scene, checkpointPosition);
+            GameFlow.Load(dest);
         }
     }
 }

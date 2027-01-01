@@ -8,13 +8,15 @@ namespace Game.Greybox
     {
         public string checkpointId = "CP0";
         public Vector3 respawn;
+        public string sceneName;
 
         void OnTriggerEnter(Collider other)
         {
             if (other.GetComponentInParent<PlayerVitals>() == null)
                 return;
             var run = RunState.Ensure();
-            run.SetCheckpoint(checkpointId, GameFlow.Sector1Scene, respawn);
+            string scene = string.IsNullOrEmpty(sceneName) ? GameFlow.Sector1Scene : sceneName;
+            run.SetCheckpoint(checkpointId, scene, respawn);
             other.GetComponentInParent<ThirdPersonPlayerController>()?.SetCheckpoint(respawn);
         }
     }

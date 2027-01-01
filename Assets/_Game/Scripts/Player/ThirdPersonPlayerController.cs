@@ -428,15 +428,23 @@ namespace Game.Player
             FindAnyObjectByType<ThirdPersonCameraRig>()?.ResetForRetry();
 
             var run = Game.Flow.RunState.Instance;
-            if (run != null && run.InRun && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == Game.Flow.GameFlow.BossScene)
+            string scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            if (run != null && run.InRun && scene == Game.Flow.GameFlow.BossScene)
             {
                 run.SetCheckpoint("CP2", Game.Flow.GameFlow.Sector1Scene, new Vector3(0f, -25.1f, 646f));
                 Game.Flow.GameFlow.Load(Game.Flow.GameFlow.Sector1Scene);
                 return;
             }
+            if (run != null && run.InRun && scene == Game.Flow.GameFlow.Sector3ArenaScene)
+            {
+                run.SetCheckpoint("S3_GATE", Game.Flow.GameFlow.Sector3Scene, new Vector3(0f, 0.9f, 68f));
+                Game.Flow.GameFlow.Load(Game.Flow.GameFlow.Sector3Scene);
+                return;
+            }
 
             var boss = FindAnyObjectByType<Game.Bosses.DuelistBossController>();
             boss?.RetryEncounter();
+            FindAnyObjectByType<Game.Bosses.ConductorBossController>()?.RetryEncounter();
         }
 
         void TickRespawnIFrames(float dt)

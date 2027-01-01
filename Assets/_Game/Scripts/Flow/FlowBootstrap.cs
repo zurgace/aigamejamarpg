@@ -64,11 +64,24 @@ namespace Game.Flow
                 return;
             }
 
+            if (name == GameFlow.Sector3Scene)
+            {
+                if (FindAnyObjectByType<Game.Greybox.Sector3ApproachBootstrap>() == null)
+                    new GameObject("Sector3ApproachBootstrap").AddComponent<Game.Greybox.Sector3ApproachBootstrap>();
+                return;
+            }
+
+            if (name == GameFlow.Sector3ArenaScene)
+            {
+                if (FindAnyObjectByType<Game.Greybox.Sector3ArenaBootstrap>() == null)
+                    new GameObject("Sector3ArenaBootstrap").AddComponent<Game.Greybox.Sector3ArenaBootstrap>();
+                return;
+            }
+
             FlowScreen? screen = name switch
             {
                 GameFlow.TitleScene => FlowScreen.Title,
                 GameFlow.OpeningScene => FlowScreen.Opening,
-                GameFlow.Sector3Scene => FlowScreen.Sector3,
                 GameFlow.FinalScene => FlowScreen.Final,
                 GameFlow.EndingScene => FlowScreen.Ending,
                 _ => null

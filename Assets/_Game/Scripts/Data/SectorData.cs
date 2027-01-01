@@ -13,5 +13,10 @@ namespace Game.Data
         public int scrap = 80;
         public string blueprint = "TwinThrusters";
         public float lockOnReleaseDistance = 25f;
+        public float arenaDiameter = 24f;
+        public string deathblowAnchor = "center";
+        public float[] titanCameraDistance = { 4.5f, 6f, 8f };
+        public float[] titanCameraTargetHeight = { 1.4f, 5f, 10f };
+        public float[] titanCameraAimHeight = { 1.4f, 3f, 4.5f };
     }
 }

@@ -18,8 +18,11 @@ EditorBuildSettings:
     path: Assets/_Game/Scenes/Greybox_Arena.unity
     guid: afc0e5e10cdf18196693b492bfa36f88
   - enabled: 1
-    path: Assets/_Game/Scenes/Sector3_Placeholder.unity
-    guid: 42e645886e6d452687b7087f19de576f
+    path: Assets/_Game/Scenes/Sector3_Approach.unity
+    guid: eb9acf6ffcf74df8bc34fa86fab3f81a
+  - enabled: 1
+    path: Assets/_Game/Scenes/Sector3_Arena.unity
+    guid: 8003b7ffeff3490ca6062f7dfc3f4a13
   - enabled: 1
     path: Assets/_Game/Scenes/Final_Placeholder.unity
     guid: cd2c9f63b1ff458a84ecfdbf5e01c532

@@ -92,6 +92,26 @@ namespace Game.UI
                     GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "RED  —  DODGE / JUMP");
             }
 
+            var conductor = FindAnyObjectByType<Game.Bosses.ConductorBossController>();
+            if (conductor != null && conductor.IsAlive)
+            {
+                float x = Screen.width - 296;
+                GUI.Box(new Rect(x, 116, 280, 118), $"{conductor.DisplayName}  P{conductor.Phase}  seg {conductor.Segment}");
+                DrawBar(x + 12, 144, 256, 16, conductor.Hp / Mathf.Max(1f, conductor.MaxHp), new Color(0.75f, 0.2f, 0.22f), $"HP {conductor.Hp:0}/{conductor.MaxHp:0}");
+                DrawBar(x + 12, 168, 256, 16, conductor.Posture / Mathf.Max(1f, conductor.MaxPosture), new Color(0.85f, 0.7f, 0.2f), $"Posture {conductor.Posture:0}/{conductor.MaxPosture:0}");
+                GUI.Label(new Rect(x + 12, 190, 256, 20), $"Perfect streak {conductor.PerfectParryCount}/3");
+                if (!string.IsNullOrEmpty(conductor.LastBanter))
+                    GUI.Label(new Rect(x + 12, 208, 256, 20), Game.Flow.Banter.Format(conductor.LastBanter));
+                if (conductor.NameplateVisible)
+                    GUI.Label(new Rect(Screen.width * 0.5f - 160, 48, 320, 28), $"{conductor.DisplayName} — Sector 3");
+                if (conductor.SpectacleActive)
+                    GUI.Label(new Rect(Screen.width * 0.5f - 160, 140, 320, 36), "PARRY  —  GIANT PUNCH");
+                else if (conductor.CurrentTelegraph == TelegraphKind.WhiteParryable)
+                    GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "WHITE  —  PARRY");
+                else if (conductor.CurrentTelegraph == TelegraphKind.RedUnparryable)
+                    GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "RED  —  DODGE / JUMP");
+            }
+
             var squads = FindObjectsByType<SquadTrigger>();
             float squadY = 250f;
             foreach (var squad in squads)

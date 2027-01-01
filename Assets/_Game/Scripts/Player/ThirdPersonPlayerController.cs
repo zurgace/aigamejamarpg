@@ -15,6 +15,23 @@ namespace Game.Player
         public bool IsGrounded { get; private set; }
         public bool IsDashing { get; private set; }
         public bool IsWallRunning { get; private set; }
+        public bool AirAttackHover { get; set; }
+        public bool Plunging { get; private set; }
+        float _plungeHover;
+
+        public void BeginPlunge()
+        {
+            Plunging = true;
+            _plungeHover = 0.20f;
+            _velocity.x = 0f;
+            _velocity.z = 0f;
+        }
+
+        public void EndPlunge()
+        {
+            Plunging = false;
+            _plungeHover = 0f;
+        }
         public bool IsInvulnerable => _dashIFrameTimer >= 0f
             && _dashIFrameTimer >= (tuning != null ? tuning.dashIFrameStart : 0f)
             && _dashIFrameTimer <= (tuning != null ? tuning.dashIFrameEnd : 0.20f);
@@ -121,6 +138,15 @@ namespace Game.Player
             {
                 TickWallRun(dt);
                 MoveController(dt);
+                return;
+            }
+
+            if (Plunging)
+            {
+                TickPlunge(dt);
+                MoveController(dt);
+                if (IsGrounded)
+                    EndPlunge();
                 return;
             }
 
@@ -291,8 +317,26 @@ namespace Game.Player
             }
         }
 
+        void TickPlunge(float dt)
+        {
+            _velocity.x = 0f;
+            _velocity.z = 0f;
+            if (_plungeHover > 0f)
+            {
+                _plungeHover -= dt;
+                _velocity.y = 0f;
+                return;
+            }
+            _velocity.y = -24f;
+        }
+
         void ApplyGravity(float dt)
         {
+            if (AirAttackHover)
+            {
+                _velocity.y = 0f;
+                return;
+            }
             if (IsGrounded && _velocity.y <= 0f)
                 return;
 

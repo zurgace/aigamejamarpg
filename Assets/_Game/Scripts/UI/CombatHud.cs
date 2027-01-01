@@ -13,6 +13,44 @@ namespace Game.UI
         [SerializeField] PlayerVitals player;
         [SerializeField] KatanaCombatController combat;
         [SerializeField] ThirdPersonPlayerController motor;
+        string _levelToast;
+        float _levelToastUntil;
+        readonly System.Collections.Generic.Queue<string> _queuedToasts = new System.Collections.Generic.Queue<string>();
+
+        void OnEnable()
+        {
+            Game.Flow.RunState.OnLevelUp += HandleLevelUp;
+        }
+
+        void OnDisable()
+        {
+            Game.Flow.RunState.OnLevelUp -= HandleLevelUp;
+        }
+
+        void HandleLevelUp(int level)
+        {
+            string toast = level == 3 ? "Level 3 — Closing Current. Light ×4."
+                : level == 4 ? "Level 4 — Anvil Rise. Hold Heavy."
+                : level == 5 ? "Level 5 — Crosswind Pair and Drop Anchor. Air attacks unlocked."
+                : level == 6 ? "Level 6 — Backcurrent. Light after a perfect parry."
+                : "Level " + level;
+            if (Game.Flow.GearTearSequence.IsPlaying)
+                _queuedToasts.Enqueue(toast);
+            else
+                ShowToast(toast);
+        }
+
+        void ShowToast(string toast)
+        {
+            _levelToast = toast;
+            _levelToastUntil = Time.unscaledTime + 3.2f;
+        }
+
+        void Update()
+        {
+            if (_queuedToasts.Count > 0 && !Game.Flow.GearTearSequence.IsPlaying && Time.unscaledTime >= _levelToastUntil)
+                ShowToast(_queuedToasts.Dequeue());
+        }
 
         public void Configure(PlayerVitals vitals, KatanaCombatController combatController, ThirdPersonPlayerController controller)
         {
@@ -42,6 +80,10 @@ namespace Game.UI
                 DrawBar(28, 68, width - 24, 16, player.Posture / Mathf.Max(1f, player.MaxPosture), new Color(0.85f, 0.7f, 0.2f), $"Posture {player.Posture:0}/{player.MaxPosture:0}");
                 var progress = Game.Flow.RunState.Ensure();
                 GUI.Label(new Rect(28, 90, width - 24, 20), $"Lv {progress.Level}  XP {progress.Xp}  Scrap {progress.Scrap}");
+                if (!string.IsNullOrEmpty(_levelToast) && Time.unscaledTime < _levelToastUntil)
+                    GUI.Label(new Rect(Screen.width * 0.5f - 220, 84, 440, 28), _levelToast);
+                if (combat != null && combat.RiposteWindowOpen)
+                    GUI.Label(new Rect(Screen.width * 0.5f - 120, 168, 240, 24), "BACKCURRENT");
                 if (player.IsStaggered)
                     GUI.Label(new Rect(28, 110, width - 24, 20), "STAGGERED");
             }

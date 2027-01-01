@@ -12,6 +12,7 @@ namespace Game.Player
         [SerializeField] LayerMask hitMask = ~0;
 
         public bool IsAttacking => _phase != AttackPhase.Idle;
+        public bool RiposteWindowOpen => _riposteUntil > 0f;
         public bool IsParrying => _parryWindowActive && _parryElapsed <= CurrentNormalWindowEnd;
         public bool IsGuarding { get; private set; }
         public bool DeathblowPromptVisible { get; private set; }
@@ -22,7 +23,8 @@ namespace Game.Player
         public static event System.Action<IDeathblowTarget> DeathblowStarted;
         public static event System.Action AttackWhiffed;
 
-        enum AttackPhase { Idle, Startup, Active, Recovery }
+        enum AttackPhase { Idle, Charging, Startup, Active, Recovery }
+        enum HeroMove { Light1, Light2, Light3, Light4, Heavy, ChargedHeavy, AirLight1, AirLight2, Plunge, Riposte }
 
         GameInputReader _input;
         PlayerVitals _vitals;
@@ -59,6 +61,16 @@ namespace Game.Player
         float _pistonTimer;
         int _pistonPhase;
         bool _pistonHit;
+        HeroMove _move;
+        bool _heavyReleasedLatched;
+        float _chargeTimer;
+        bool _chargeNeedsRelease;
+        float _riposteUntil;
+        GameObject _riposteAttacker;
+        int _airLights;
+        bool _plungeLanded;
+        readonly System.Collections.Generic.HashSet<ICombatTarget> _plungeHits = new System.Collections.Generic.HashSet<ICombatTarget>();
+        float _light4Window;
 
         public void Configure(CombatTuning combatTuning)
         {
@@ -85,6 +97,8 @@ namespace Game.Player
                 _lightPressedLatched = true;
             if (_input.HeavyPressed)
                 _heavyPressedLatched = true;
+            if (_input.HeavyReleased)
+                _heavyReleasedLatched = true;
             if (_input.QuickDrawPressed)
                 _quickDrawBuffer = 0.20f;
             if (!(Time.timeScale <= 0f && !Game.Flow.PauseMenu.IsPaused))
@@ -102,6 +116,7 @@ namespace Game.Player
                 _deathblowPressedLatched = false;
                 _lightPressedLatched = false;
                 _heavyPressedLatched = false;
+                _heavyReleasedLatched = false;
             }
         }
 
@@ -122,6 +137,12 @@ namespace Game.Player
                 _quickDrawCooldown -= dt;
             if (_pistonCooldown > 0f)
                 _pistonCooldown -= dt;
+            if (_light4Window > 0f)
+                _light4Window -= dt;
+            if (_riposteUntil > 0f)
+                _riposteUntil -= dt;
+            if (_motor != null && _motor.IsGrounded)
+                _airLights = 0;
             if (_pistonPhase > 0)
             {
                 TickFoundryPiston(dt);
@@ -165,8 +186,10 @@ namespace Game.Player
                 _parryBuffered = false;
             }
 
+            TickCharge(dt);
             BufferInputs(dt);
             TickAttack(dt);
+            TickPlungeCombat();
 
             if (_parryBuffered && (_phase == AttackPhase.Idle || _phase == AttackPhase.Recovery))
             {
@@ -275,10 +298,24 @@ namespace Game.Player
                 _queuedLight = true;
                 _comboBufferTimer = tuning.comboBuffer;
             }
-            if (_heavyPressedLatched || (_input.HeavyHeld && _phase == AttackPhase.Idle))
+            var run = Game.Flow.RunState.Instance;
+            bool charged = run != null && run.ChargedHeavyUnlocked;
+            if (!charged && _heavyPressedLatched)
             {
                 _queuedHeavy = true;
                 _comboBufferTimer = tuning.comboBuffer;
+            }
+            if (charged && _heavyPressedLatched && _phase == AttackPhase.Idle)
+            {
+                if (_motor != null && !_motor.IsGrounded && run.AirAttacksUnlocked && !_motor.IsWallRunning)
+                    StartMove(HeroMove.Plunge);
+                else if (_motor == null || _motor.IsGrounded)
+                {
+                    _phase = AttackPhase.Charging;
+                    _chargeTimer = 0f;
+                    _move = HeroMove.Heavy;
+                    LastCombatEvent = "Charging";
+                }
             }
 
             _comboBufferTimer -= dt;
@@ -291,22 +328,119 @@ namespace Game.Player
             if (_phase == AttackPhase.Idle)
             {
                 if (_queuedHeavy)
-                    StartAttack(true, 0);
+                    StartMove(HeroMove.Heavy);
                 else if (_queuedLight)
-                    StartAttack(false, 0);
+                    TryStartLight();
+            }
+            else if (_phase == AttackPhase.Recovery && _queuedLight && _light4Window > 0f && _comboIndex == 2 && run != null && run.Light4Unlocked)
+            {
+                StartMove(HeroMove.Light4);
             }
         }
 
-        void StartAttack(bool heavy, int comboIndex)
+        void TryStartLight()
         {
-            _currentIsHeavy = heavy;
-            _comboIndex = comboIndex;
+            var run = Game.Flow.RunState.Instance;
+            if (_riposteUntil > 0f && run != null && run.RiposteUnlocked && (_motor == null || _motor.IsGrounded))
+            {
+                _riposteUntil = 0f;
+                StartMove(HeroMove.Riposte);
+                return;
+            }
+            if (_motor != null && !_motor.IsGrounded)
+            {
+                if (run != null && run.AirAttacksUnlocked && !_motor.IsWallRunning && _airLights < 2)
+                    StartMove(_airLights == 0 ? HeroMove.AirLight1 : HeroMove.AirLight2);
+                return;
+            }
+            if (_light4Window > 0f && _comboIndex == 2 && run != null && run.Light4Unlocked)
+            {
+                StartMove(HeroMove.Light4);
+                return;
+            }
+            StartMove(HeroMove.Light1);
+        }
+
+        void TickCharge(float dt)
+        {
+            if (_chargeNeedsRelease && !_input.HeavyHeld)
+                _chargeNeedsRelease = false;
+            if (_phase != AttackPhase.Charging)
+                return;
+            if (_vitals != null && (!_vitals.IsAlive || _vitals.IsStaggered))
+            {
+                CancelCharge();
+                return;
+            }
+            _chargeTimer += dt;
+            if (_heavyReleasedLatched || !_input.HeavyHeld)
+            {
+                bool charged = _chargeTimer >= tuning.chargedHeavyHold;
+                _phase = AttackPhase.Idle;
+                StartMove(charged ? HeroMove.ChargedHeavy : HeroMove.Heavy);
+            }
+        }
+
+        void CancelCharge()
+        {
+            if (_phase == AttackPhase.Charging)
+                _phase = AttackPhase.Idle;
+            _chargeTimer = 0f;
+            _chargeNeedsRelease = _input != null && _input.HeavyHeld;
+        }
+
+        void StartMove(HeroMove move)
+        {
+            _move = move;
+            _currentIsHeavy = move == HeroMove.Heavy || move == HeroMove.ChargedHeavy || move == HeroMove.Plunge;
+            _comboIndex = move == HeroMove.Light2 ? 1 : move == HeroMove.Light3 ? 2 : move == HeroMove.Light4 ? 3 : move == HeroMove.AirLight2 ? 1 : 0;
             _phase = AttackPhase.Startup;
             _phaseTimer = 0f;
             _hitThisSwing = false;
             _queuedLight = false;
             _queuedHeavy = false;
-            StepForward(heavy ? 0.5f : comboIndex >= 2 ? 0.5f : 0.3f);
+            _light4Window = 0f;
+            if (move == HeroMove.AirLight1 || move == HeroMove.AirLight2)
+            {
+                _airLights++;
+                if (_motor != null)
+                    _motor.AirAttackHover = true;
+            }
+            if (move == HeroMove.Plunge)
+            {
+                _plungeLanded = false;
+                _plungeHits.Clear();
+                _motor?.BeginPlunge();
+            }
+            if (move == HeroMove.Riposte && _riposteAttacker != null)
+            {
+                Vector3 to = _riposteAttacker.transform.position - transform.position;
+                to.y = 0f;
+                if (to.sqrMagnitude > 0.01f)
+                    transform.rotation = Quaternion.LookRotation(to.normalized, Vector3.up);
+                IsGuarding = false;
+                if (_vitals != null)
+                    _vitals.IsGuarding = false;
+            }
+            float step = move == HeroMove.Light4 ? 0.4f : _currentIsHeavy ? 0.5f : _comboIndex >= 2 ? 0.5f : 0.3f;
+            if (move != HeroMove.Riposte && move != HeroMove.Plunge && move != HeroMove.AirLight1 && move != HeroMove.AirLight2)
+                StepForward(step);
+            LastCombatEvent = move.ToString();
+            PoseVisual(move);
+        }
+
+        void StartAttack(bool heavy, int comboIndex)
+        {
+            if (heavy)
+                StartMove(HeroMove.Heavy);
+            else if (comboIndex <= 0)
+                StartMove(HeroMove.Light1);
+            else if (comboIndex == 1)
+                StartMove(HeroMove.Light2);
+            else if (comboIndex == 2)
+                StartMove(HeroMove.Light3);
+            else
+                StartMove(HeroMove.Light4);
         }
 
         void StepForward(float distance)
@@ -461,7 +595,7 @@ namespace Game.Player
 
         void TickAttack(float dt)
         {
-            if (_phase == AttackPhase.Idle)
+            if (_phase == AttackPhase.Idle || _phase == AttackPhase.Charging || _move == HeroMove.Plunge)
                 return;
 
             _phaseTimer += dt;
@@ -487,18 +621,81 @@ namespace Game.Player
             else if (_phase == AttackPhase.Recovery)
             {
                 bool canCancel = _phaseTimer >= 0.05f;
-                if (canCancel && !_currentIsHeavy && _queuedLight && _comboIndex < 2)
+                if (_motor != null)
+                    _motor.AirAttackHover = false;
+                var run = Game.Flow.RunState.Instance;
+                int comboLimit = run != null && run.Light4Unlocked ? 3 : 2;
+                if (canCancel && !_currentIsHeavy && _queuedLight && _comboIndex < comboLimit && _move != HeroMove.AirLight1 && _move != HeroMove.AirLight2 && _move != HeroMove.Riposte)
                 {
                     StartAttack(false, _comboIndex + 1);
                     return;
                 }
+                if (canCancel && _queuedLight && _move == HeroMove.AirLight1)
+                {
+                    StartMove(HeroMove.AirLight2);
+                    return;
+                }
                 if (_phaseTimer >= recovery)
+                {
+                    if (_comboIndex == 2 && run != null && run.Light4Unlocked)
+                        _light4Window = 0.30f;
                     CancelAttack();
+                }
             }
         }
 
         void GetCurrentTimings(out float startup, out float active, out float recovery, out float damage, out float posture, out float range)
         {
+            if (_move == HeroMove.ChargedHeavy)
+            {
+                startup = tuning.chargedHeavyStartup;
+                active = tuning.chargedHeavyActive;
+                recovery = tuning.chargedHeavyRecovery;
+                damage = ScaleLevel(tuning.chargedHeavyDamage, false);
+                posture = ScaleLevel(tuning.chargedHeavyPosture, false);
+                range = tuning.heavyRange;
+                return;
+            }
+            if (_move == HeroMove.AirLight1 || _move == HeroMove.AirLight2)
+            {
+                startup = 0.08f;
+                active = 0.08f;
+                recovery = 0.20f;
+                damage = ScaleLevel(8f, false);
+                posture = ScaleLevel(6f, false);
+                range = tuning.lightRange;
+                return;
+            }
+            if (_move == HeroMove.Plunge)
+            {
+                startup = 0.20f;
+                active = 0.02f;
+                recovery = 0.30f;
+                damage = ScaleLevel(22f, false);
+                posture = ScaleLevel(25f, false);
+                range = 2.5f;
+                return;
+            }
+            if (_move == HeroMove.Riposte)
+            {
+                startup = 0.08f;
+                active = 0.08f;
+                recovery = 0.24f;
+                damage = 18f;
+                posture = 22f;
+                range = tuning.lightRange;
+                return;
+            }
+            if (_move == HeroMove.Light4)
+            {
+                startup = tuning.light4Startup;
+                active = tuning.light4Active;
+                recovery = tuning.light4Recovery;
+                damage = ScaleLevel(tuning.light4Damage, false);
+                posture = ScaleLevel(tuning.light4Posture, false);
+                range = tuning.lightRange;
+                return;
+            }
             if (_currentIsHeavy)
             {
                 startup = tuning.heavyStartup;
@@ -624,7 +821,10 @@ namespace Game.Player
             if (target == null || !target.CanReceiveDeathblow)
                 return;
             Transform anchor = target.DeathblowAnchor != null ? target.DeathblowAnchor : target.Transform;
-            float dist = Vector3.Distance(transform.position, anchor.position);
+            Vector3 delta = transform.position - anchor.position;
+            if (target is Game.Bosses.ConductorBossController)
+                delta.y = 0f;
+            float dist = delta.magnitude;
             if (dist <= range && dist < best)
             {
                 best = dist;
@@ -708,6 +908,108 @@ namespace Game.Player
             _phase = AttackPhase.Idle;
             _phaseTimer = 0f;
             _comboIndex = 0;
+            if (_motor != null)
+            {
+                _motor.AirAttackHover = false;
+                if (_motor.Plunging)
+                    _motor.EndPlunge();
+            }
+            ResetVisual();
+        }
+
+        float ScaleLevel(float value, bool riposte)
+        {
+            if (riposte)
+                return value;
+            var run = Game.Flow.RunState.Instance;
+            if (run == null)
+                return value;
+            if (run.Level >= 10)
+                return value * 1.10f;
+            if (run.Level >= 9)
+                return value * 1.05f;
+            return value;
+        }
+
+        void TickPlungeCombat()
+        {
+            if (_move != HeroMove.Plunge || _motor == null)
+                return;
+            if (_motor.Plunging)
+            {
+                StrikePlunge(false);
+                return;
+            }
+            if (!_plungeLanded && _phase != AttackPhase.Idle)
+            {
+                _plungeLanded = true;
+                StrikePlunge(true);
+                _phase = AttackPhase.Recovery;
+                _phaseTimer = 0f;
+                return;
+            }
+            if (_plungeLanded && _phase == AttackPhase.Recovery)
+            {
+                _phaseTimer += Time.deltaTime;
+                if (_phaseTimer >= 0.30f)
+                    CancelAttack();
+            }
+        }
+
+        void StrikePlunge(bool shockwave)
+        {
+            float radius = shockwave ? 2.5f : 2.2f;
+            Collider[] hits = Physics.OverlapSphere(transform.position + Vector3.up * 0.4f, radius, hitMask, QueryTriggerInteraction.Ignore);
+            foreach (var hit in hits)
+            {
+                var target = hit.GetComponentInParent<ICombatTarget>();
+                if (target == null || !target.IsAlive || !_plungeHits.Add(target))
+                    continue;
+                target.ReceiveAttack(new AttackInfo
+                {
+                    Attacker = gameObject,
+                    Damage = ScaleLevel(22f, false),
+                    PostureDamage = ScaleLevel(25f, false),
+                    Telegraph = TelegraphKind.RedUnparryable,
+                    HitPoint = hit.ClosestPoint(transform.position),
+                    HitDirection = Vector3.down
+                });
+            }
+        }
+
+        void PoseVisual(HeroMove move)
+        {
+            var visual = transform.Find("Protagonist");
+            if (visual == null)
+                return;
+            float pitch = move == HeroMove.Plunge || move == HeroMove.ChargedHeavy ? 18f : move == HeroMove.Light4 ? -12f : 8f;
+            visual.localRotation = Quaternion.Euler(pitch, 0f, move == HeroMove.AirLight2 ? -16f : 10f);
+        }
+
+        void ResetVisual()
+        {
+            var visual = transform.Find("Protagonist");
+            if (visual != null)
+                visual.localRotation = Quaternion.identity;
+        }
+
+        void OnEnable()
+        {
+            ParryResolver.OnParryResolved += HandlePerfectParry;
+        }
+
+        void OnDisable()
+        {
+            ParryResolver.OnParryResolved -= HandlePerfectParry;
+        }
+
+        void HandlePerfectParry(ContactResult result, GameObject attacker, GameObject defender, int attackId)
+        {
+            var run = Game.Flow.RunState.Instance;
+            if (run == null || !run.RiposteUnlocked || result != ContactResult.Perfect || defender != gameObject)
+                return;
+            _riposteUntil = 0.60f;
+            _riposteAttacker = attacker;
         }
 
         public void ResetForRetry()
@@ -732,6 +1034,9 @@ namespace Game.Player
             _pistonTimer = 0f;
             _pistonPhase = 0;
             _pistonHit = false;
+            _chargeTimer = 0f;
+            _riposteUntil = 0f;
+            _airLights = 0;
             _windowScale = 1f;
             CurrentDeathblowTarget = null;
             DeathblowPromptVisible = false;

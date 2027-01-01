@@ -27,6 +27,11 @@ namespace Game.Flow
         public int Xp { get; private set; }
         public bool DoubleJumpUnlocked { get; private set; }
         public bool AcrobaticsUnlocked { get; private set; }
+        public bool Light4Unlocked => InRun && Level >= 3;
+        public bool ChargedHeavyUnlocked => InRun && Level >= 4;
+        public bool AirAttacksUnlocked => InRun && Level >= 5 && DoubleJumpUnlocked;
+        public bool RiposteUnlocked => InRun && Level >= 6;
+        public static event System.Action<int> OnLevelUp;
         public bool Sector1Blueprint { get; private set; }
         public int RefinementCharges { get; private set; }
         public string PendingUpgradeId { get; private set; }
@@ -327,6 +332,8 @@ namespace Game.Flow
             {
                 var vitals = Object.FindAnyObjectByType<Game.Player.PlayerVitals>();
                 vitals?.RestoreLevelGain((Level - before) * 10f);
+                for (int level = before + 1; level <= Level; level++)
+                    OnLevelUp?.Invoke(level);
             }
         }
 

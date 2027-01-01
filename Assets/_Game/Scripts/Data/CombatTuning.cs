@@ -46,6 +46,11 @@ namespace Game.Data
         public float light3Damage = 14f;
         public float light3Posture = 12f;
         public float comboBuffer = 0.20f;
+        public float light4Startup = 0.10f;
+        public float light4Active = 0.10f;
+        public float light4Recovery = 0.35f;
+        public float light4Damage = 16f;
+        public float light4Posture = 14f;
 
         [Header("Heavy")]
         public float heavyStartup = 0.35f;
@@ -54,6 +59,12 @@ namespace Game.Data
         public float heavyDamage = 25f;
         public float heavyPosture = 30f;
         public float heavyHoldThreshold = 0.25f;
+        public float chargedHeavyHold = 0.60f;
+        public float chargedHeavyStartup = 0.00f;
+        public float chargedHeavyActive = 0.12f;
+        public float chargedHeavyRecovery = 0.45f;
+        public float chargedHeavyDamage = 35f;
+        public float chargedHeavyPosture = 40f;
 
         [Header("Hit volumes")]
         public float lightRange = 2.2f;

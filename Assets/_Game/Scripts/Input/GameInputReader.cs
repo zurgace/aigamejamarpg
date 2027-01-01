@@ -19,6 +19,7 @@ namespace Game.Input
         public bool LightPressed { get; private set; }
         public bool HeavyPressed { get; private set; }
         public bool HeavyHeld { get; private set; }
+        public bool HeavyReleased { get; private set; }
         public bool ParryPressed { get; private set; }
         public bool ParryHeld { get; private set; }
         public bool DeathblowPressed { get; private set; }
@@ -79,6 +80,7 @@ namespace Game.Input
             LightPressed = false;
             HeavyPressed = false;
             HeavyHeld = false;
+            HeavyReleased = false;
             ParryPressed = false;
             ParryHeld = false;
             DeathblowPressed = false;
@@ -104,6 +106,7 @@ namespace Game.Input
             LightPressed = _light.WasPressedThisFrame();
             HeavyPressed = _heavy.WasPressedThisFrame();
             HeavyHeld = _heavy.IsPressed();
+            HeavyReleased = _heavy.WasReleasedThisFrame();
             ParryPressed = _parry.WasPressedThisFrame();
             ParryHeld = _parry.IsPressed();
             DeathblowPressed = _deathblow.WasPressedThisFrame();

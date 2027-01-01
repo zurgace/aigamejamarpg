@@ -1,0 +1,92 @@
+{
+  "clip": "lian_leap_land",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 38,
+  "durationSeconds": 1.233333,
+  "loop": false,
+  "source": "custom keyed on Lian_Outfit.fbx (67 bones, Glaive rigidly weighted 100% to Right_Hand)",
+  "rightHandSocket": {
+    "localPositionBlenderM": [
+      0.0021,
+      0.0479,
+      -0.0009
+    ],
+    "localRotationQuatWXYZ": [
+      0.3674,
+      0.2885,
+      0.0057,
+      0.8842
+    ],
+    "localRotationEulerDeg": [
+      14.91,
+      -30.39,
+      130.8
+    ],
+    "gripT": 0.5,
+    "glaiveLengthM": 1.2462
+  },
+  "events": [
+    {
+      "name": "telegraph_red",
+      "functionName": "telegraph_red",
+      "frame": 1,
+      "time": 0.0,
+      "normalizedTime": 0.0,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "hit_window_start",
+      "functionName": "hit_window_start",
+      "frame": 4,
+      "time": 0.1,
+      "normalizedTime": 0.081081,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "land",
+      "functionName": "land",
+      "frame": 5,
+      "time": 0.133333,
+      "normalizedTime": 0.108108,
+      "stringParameter": "BladeFloorImpact",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "hit",
+      "functionName": "hit",
+      "frame": 5,
+      "time": 0.133333,
+      "normalizedTime": 0.108108,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "footstep",
+      "functionName": "footstep",
+      "frame": 5,
+      "time": 0.133333,
+      "normalizedTime": 0.108108,
+      "stringParameter": "Both",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "hit_window_end",
+      "functionName": "hit_window_end",
+      "frame": 8,
+      "time": 0.233333,
+      "normalizedTime": 0.189189,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "revision": "2027-01-01 proof-sheet corrections"
+}

@@ -1,0 +1,67 @@
+{
+  "clip": "lian_intro_salute",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 81,
+  "durationSeconds": 2.666667,
+  "loop": false,
+  "source": "custom keyed on Lian_Outfit.fbx; 67 body bones plus Glaive_Salute (child of Right_Hand); Glaive weighted 100% to Glaive_Salute",
+  "rightHandSocket": {
+    "localPositionBlenderM": [
+      0.0021,
+      0.0479,
+      -0.0009
+    ],
+    "localRotationQuatWXYZ": [
+      0.3674,
+      0.2885,
+      0.0057,
+      0.8842
+    ],
+    "localRotationEulerDeg": [
+      14.91,
+      -30.39,
+      130.8
+    ],
+    "gripT": 0.5,
+    "glaiveLengthM": 1.2462
+  },
+  "events": [
+    {
+      "name": "footstep",
+      "functionName": "footstep",
+      "frame": 16,
+      "time": 0.5,
+      "normalizedTime": 0.1875,
+      "stringParameter": "Left",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "salute_peak",
+      "functionName": "salute_peak",
+      "frame": 28,
+      "time": 0.9,
+      "normalizedTime": 0.3375,
+      "stringParameter": "",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    },
+    {
+      "name": "footstep",
+      "functionName": "footstep",
+      "frame": 64,
+      "time": 2.1,
+      "normalizedTime": 0.7875,
+      "stringParameter": "Right",
+      "floatParameter": 0.0,
+      "intParameter": 0
+    }
+  ],
+  "revision": "2027-01-01 proof-sheet corrections",
+  "weapon_bones": [
+    "Glaive_Salute"
+  ],
+  "note": "Glaive follows the normal Right_Hand socket at the start and end. She plants it at her right side by frame 18, salutes fist-in-palm at frames 28-56, picks it up at frame 68, and returns to guard. All bone scales are 1.",
+  "weaponBonePath": "Armature/Hips/Spine/Chest/UpperChest/Right_Shoulder/Right_UpperArm/Right_LowerArm/Right_Hand/Glaive_Salute"
+}

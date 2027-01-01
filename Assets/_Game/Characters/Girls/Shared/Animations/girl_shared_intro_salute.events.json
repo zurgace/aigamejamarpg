@@ -5,7 +5,7 @@
   "endFrame": 81,
   "durationSeconds": 2.666667,
   "loop": false,
-  "source": "custom keyed on Lian_Outfit.fbx (67 bones, Glaive rigidly weighted 100% to Right_Hand)",
+  "source": "custom keyed on Lian_Outfit.fbx; 67 body bones plus Glaive_Salute (child of Right_Hand); Glaive weighted 100% to Glaive_Salute",
   "rightHandSocket": {
     "localPositionBlenderM": [
       0.0021,
@@ -57,5 +57,11 @@
       "floatParameter": 0.0,
       "intParameter": 0
     }
-  ]
+  ],
+  "revision": "2027-01-01 proof-sheet corrections",
+  "weapon_bones": [
+    "Glaive_Salute"
+  ],
+  "note": "Glaive follows the normal Right_Hand socket at the start and end. She plants it at her right side by frame 18, salutes fist-in-palm at frames 28-56, picks it up at frame 68, and returns to guard. All bone scales are 1.",
+  "weaponBonePath": "Armature/Hips/Spine/Chest/UpperChest/Right_Shoulder/Right_UpperArm/Right_LowerArm/Right_Hand/Glaive_Salute"
 }

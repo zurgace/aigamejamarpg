@@ -3820,3 +3820,35 @@ Ajian Motion BVH files are MIT, Copyright (c) 2026 Ajian Motion contributors. Th
 # AI disclosure entry: Hero katana rig v2 (2027-01-01)
 
 Adopted the QA-approved katana rig v2 on the live hairslot hero model. The drawn blade, sheathed hilt, and scabbard are separate meshes. Visibility is driven by KatanaDraw and KatanaSheathe. The six batch 3 combat clips were replaced in place, and hero_parry was added from the rebased katana-rig export. Built with Blender on the box. No Tripo or Meshy credits. Unity import, avatar mapping, and weapon-curve playback were not run here because the Editor license is unavailable.
+
+# AI disclosure entry: P0 girl animation batch 3
+
+# AI_DISCLOSURE Entry — anim-p0-girls-batch3
+
+- **Date:** 2027-01-01 (America/Detroit, UTC-5)
+- **Assets:** 7 custom 3D animation FBX clips + normalizedTime sidecars (`Assets/_Game/Characters/Lian/Animations/`)
+- **Tools used:** Blender 4.x headless Python (`girl_poses.py`, `rig_glaive.py`, `build_custom_girls.py`, `motion_paths.py`), Pillow for proof sheet composition.
+- **Sources:** Procedurally keyframed on `Lian_Outfit.fbx` (67-bone Humanoid rig); no external mocap or Mixamo assets used.
+- **Credits used:** 0 (local box compute only).
+
+## Revision — 2027-01-01 (America/Detroit, UTC-5)
+
+- Revised clips: `lian_glaive_combo_3`, `lian_glaive_low_sweep`.
+- Tools: Blender 4.x headless Python (`fix_revision.py`, `validate_revision.py`, `render_revision.py`) and Pillow.
+- Credits used: 0 (cloud box compute only).
+
+# AI disclosure entry: P0 girl animation batch 4
+
+# AI_DISCLOSURE Entry — anim-p0-girls-batch4
+
+- **Date:** 2027-01-01 (America/Detroit, UTC-5)
+- **Assets:** 6 custom 3D animation FBX clips + normalizedTime sidecars (`Assets/_Game/Characters/Lian/Animations/`)
+- **Tools used:** Blender 4.x headless Python (`girl_poses.py`, `rig_glaive.py`, `build_custom_girls.py`, `motion_paths.py`), Pillow for proof sheet composition.
+- **Sources:** Procedurally keyframed on `Lian_Outfit.fbx` (67-bone Humanoid rig); no external mocap or Mixamo assets used.
+- **Credits used:** 0 (local box compute only).
+
+## Revision — 2027-01-01 (America/Detroit, UTC-5)
+
+- Revised clips: `lian_thrust_final`, `lian_leap_land`, `lian_intro_salute`.
+- Tools: Blender 4.x headless Python (`fix_revision.py`, `validate_revision.py`, `render_revision.py`) and Pillow.
+- Credits used: 0 (cloud box compute only).

@@ -69,3 +69,9 @@ Committed as placeholder clips. Previews and motion plots were left out.
 # Glaive RightHand socket
 
 The shared girl clips keep the glaive weighted to `Right_Hand`. In Unity, attach the separate glaive as a child of the Humanoid `RightHand` bone. The grip sits 0.623 m from the butt, halfway along the 1.246 m shaft, centered in the palm.
+
+# Glaive_Salute weapon bone
+
+`lian_intro_salute` and `girl_shared_intro_salute` carry an extra bone at `Armature/Hips/Spine/Chest/UpperChest/Right_Shoulder/Right_UpperArm/Right_LowerArm/Right_Hand/Glaive_Salute`. Its rest transform matches `Right_Hand`. The embedded glaive is weighted to `Glaive_Salute`; the 67 body bones and Humanoid mapping stay the same.
+
+The target character needs that child transform under `Right_Hand`. On those two clips, the clip transform mask has to keep the `Glaive_Salute` curves. Outside the salute, reset `Glaive_Salute` to its rest transform. Iris's feet dip up to 0.4 cm on the shared salute, so foot IK should handle that.

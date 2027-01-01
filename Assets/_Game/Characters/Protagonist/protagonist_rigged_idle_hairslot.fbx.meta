@@ -55,7 +55,7 @@ ModelImporter:
     clipAnimations:
     - serializedVersion: 16
       name: Idle
-      takeName: Armature|Scene
+      takeName: Scene
       firstFrame: 1
       lastFrame: 423
       wrapMode: 0

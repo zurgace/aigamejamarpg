@@ -12,7 +12,7 @@ namespace Game.Player
         [SerializeField] LayerMask hitMask = ~0;
 
         public bool IsAttacking => _phase != AttackPhase.Idle;
-        public bool IsParrying => _parryHeldTime >= 0f && _parryHeldTime <= CurrentNormalWindowEnd;
+        public bool IsParrying => _parryWindowActive && _parryElapsed <= CurrentNormalWindowEnd;
         public bool IsGuarding { get; private set; }
         public bool DeathblowPromptVisible { get; private set; }
         public IDeathblowTarget CurrentDeathblowTarget { get; private set; }
@@ -31,7 +31,9 @@ namespace Game.Player
         bool _queuedHeavy;
         bool _currentIsHeavy;
         bool _hitThisSwing;
-        float _parryHeldTime = -1f;
+        float _parryElapsed = -1f;
+        bool _parryWindowActive;
+        bool _parryBuffered;
         float _lastParryPressTime = -999f;
         float _windowScale = 1f;
         float _timeSinceParryPress = 999f;
@@ -82,20 +84,32 @@ namespace Game.Player
                 return;
             }
 
-            if (_input.ParryPressed || IsGuarding)
+            bool attackLocked = _phase == AttackPhase.Startup || _phase == AttackPhase.Active;
+            if ((_input.ParryPressed || _parryBuffered) && attackLocked)
             {
-                if (_phase != AttackPhase.Idle && _phase != AttackPhase.Recovery)
-                    return;
-                CancelAttack();
+                _parryBuffered = true;
+            }
+            else if (_input.ParryPressed || IsGuarding)
+            {
+                if (_phase == AttackPhase.Recovery)
+                    CancelAttack();
+                _parryBuffered = false;
             }
 
             BufferInputs(dt);
             TickAttack(dt);
+
+            if (_parryBuffered && (_phase == AttackPhase.Idle || _phase == AttackPhase.Recovery))
+            {
+                CancelAttack();
+                BeginParryWindow();
+                _parryBuffered = false;
+            }
         }
 
         public ParryResult EvaluateIncomingAttack(in AttackInfo attack)
         {
-            if (_motor != null && _motor.IsInvulnerable)
+            if ((_vitals != null && _vitals.IsInvulnerable) || (_motor != null && _motor.IsInvulnerable))
                 return ParryResult.Dodged;
 
             Vector3 toAttacker = attack.Attacker != null
@@ -108,13 +122,13 @@ namespace Game.Player
             if (!attack.CanBeParried)
                 return ParryResult.Hit;
 
-            if (inArc && _parryHeldTime >= 0f && _parryHeldTime <= CurrentPerfectWindowEnd)
+            if (inArc && _parryWindowActive && _parryElapsed >= 0f && _parryElapsed <= CurrentPerfectWindowEnd)
             {
                 LastCombatEvent = "Perfect parry";
                 return ParryResult.Perfect;
             }
 
-            if (inArc && _parryHeldTime >= 0f && _parryHeldTime <= CurrentNormalWindowEnd)
+            if (inArc && _parryWindowActive && _parryElapsed > CurrentPerfectWindowEnd && _parryElapsed <= CurrentNormalWindowEnd)
             {
                 LastCombatEvent = "Parry";
                 return ParryResult.Normal;
@@ -137,36 +151,50 @@ namespace Game.Player
 
         void UpdateParry(float dt)
         {
-            if (_input.ParryPressed)
-            {
-                if (Time.time - _lastParryPressTime <= tuning.parrySpamWindow)
-                    _windowScale = Mathf.Max(tuning.parryMinWindow / Mathf.Max(0.01f, tuning.parryNormalWindowEnd),
-                        _windowScale * (1f - tuning.parrySpamShrink));
-                _lastParryPressTime = Time.time;
-                _timeSinceParryPress = 0f;
-                _parryHeldTime = 0f;
-            }
+            bool attackLocked = _phase == AttackPhase.Startup || _phase == AttackPhase.Active;
+            if (_input.ParryPressed && !attackLocked)
+                BeginParryWindow();
 
-            if (_parryHeldTime >= 0f)
+            if (_parryWindowActive)
             {
-                if (_input.ParryHeld)
+                _parryElapsed += dt;
+                if (_parryElapsed > CurrentNormalWindowEnd)
                 {
-                    _parryHeldTime += dt;
-                    IsGuarding = _parryHeldTime > CurrentNormalWindowEnd;
+                    _parryWindowActive = false;
+                    IsGuarding = _input.ParryHeld;
                 }
                 else
                 {
-                    _parryHeldTime = -1f;
                     IsGuarding = false;
                 }
             }
             else
             {
-                IsGuarding = false;
+                IsGuarding = _input.ParryHeld && _parryElapsed > CurrentNormalWindowEnd;
+                if (!_input.ParryHeld)
+                {
+                    IsGuarding = false;
+                    _parryElapsed = -1f;
+                }
             }
 
             if (_vitals != null)
                 _vitals.IsGuarding = IsGuarding;
+        }
+
+        void BeginParryWindow()
+        {
+            if (Time.time - _lastParryPressTime <= tuning.parrySpamWindow)
+                _windowScale = Mathf.Max(tuning.parryMinWindow / Mathf.Max(0.01f, tuning.parryNormalWindowEnd),
+                    _windowScale * (1f - tuning.parrySpamShrink));
+            else if (_timeSinceParryPress >= tuning.parryWindowRecoverTime)
+                _windowScale = 1f;
+
+            _lastParryPressTime = Time.time;
+            _timeSinceParryPress = 0f;
+            _parryElapsed = 0f;
+            _parryWindowActive = true;
+            IsGuarding = false;
         }
 
         void BufferInputs(float dt)
@@ -336,8 +364,7 @@ namespace Game.Player
         {
             _performingDeathblow = true;
             _deathblowTimer = 0f;
-            if (_vitals != null)
-                _vitals.IsInvulnerable = true;
+            _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Deathblow, true);
             LastCombatEvent = "Deathblow";
         }
 
@@ -348,8 +375,7 @@ namespace Game.Player
             {
                 CurrentDeathblowTarget?.ReceiveDeathblow(gameObject);
                 _performingDeathblow = false;
-                if (_vitals != null)
-                    _vitals.IsInvulnerable = false;
+                _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Deathblow, false);
                 CurrentDeathblowTarget = null;
                 DeathblowPromptVisible = false;
             }
@@ -366,7 +392,11 @@ namespace Game.Player
         {
             CancelAttack();
             IsGuarding = false;
-            _parryHeldTime = -1f;
+            _parryElapsed = -1f;
+            _parryWindowActive = false;
+            _parryBuffered = false;
+            if (_performingDeathblow)
+                _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Deathblow, false);
             _performingDeathblow = false;
         }
     }

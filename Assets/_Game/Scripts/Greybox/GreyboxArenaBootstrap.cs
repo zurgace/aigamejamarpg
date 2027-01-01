@@ -85,8 +85,9 @@ namespace Game.Greybox
             ApplyMaterial(player, playerMaterial);
 
             var controller = player.AddComponent<CharacterController>();
-            controller.height = 2f;
-            controller.radius = 0.4f;
+            controller.height = movementTuning != null ? movementTuning.capsuleHeight : 1.8f;
+            controller.radius = movementTuning != null ? movementTuning.capsuleRadius : 0.35f;
+            controller.stepOffset = movementTuning != null ? movementTuning.stepOffset : 0.35f;
             controller.center = Vector3.zero;
 
             player.AddComponent<GameInputReader>();

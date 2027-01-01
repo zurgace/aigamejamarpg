@@ -11,7 +11,16 @@ namespace Game.Player
         public Transform Transform => transform;
         public bool IsAlive => _hp > 0f;
         public bool IsBroken => IsStaggered;
-        public bool IsInvulnerable { get; set; }
+        public bool IsInvulnerable => _invulnerabilityFlags != 0;
+
+        [System.Flags]
+        public enum InvulnerabilitySource
+        {
+            None = 0,
+            Dash = 1 << 0,
+            Deathblow = 1 << 1,
+            Respawn = 1 << 2
+        }
         public bool IsStaggered { get; private set; }
         public bool IsGuarding { get; set; }
         public float Hp => _hp;
@@ -26,7 +35,16 @@ namespace Game.Player
         float _posture;
         float _timeSincePostureGain;
         float _staggerTimer;
+        int _invulnerabilityFlags;
         KatanaCombatController _combat;
+
+        public void SetInvulnerable(InvulnerabilitySource source, bool enabled)
+        {
+            if (enabled)
+                _invulnerabilityFlags |= (int)source;
+            else
+                _invulnerabilityFlags &= ~(int)source;
+        }
 
         public void Configure(CombatTuning combatTuning)
         {
@@ -74,7 +92,7 @@ namespace Game.Player
             _posture = 0f;
             Focus = 0f;
             IsStaggered = false;
-            IsInvulnerable = false;
+            _invulnerabilityFlags = 0;
             _timeSincePostureGain = 999f;
         }
 
@@ -121,6 +139,13 @@ namespace Game.Player
                     AddPosture(attack.PostureDamage);
                     break;
             }
+        }
+
+        public void ApplyFallDamage(float fraction)
+        {
+            if (!IsAlive)
+                return;
+            _hp = Mathf.Max(0f, _hp - MaxHp * Mathf.Clamp01(fraction));
         }
 
         public void ApplyPostureDamage(float amount, GameObject source)

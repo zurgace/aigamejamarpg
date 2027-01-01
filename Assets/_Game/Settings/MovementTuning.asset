@@ -16,10 +16,11 @@ MonoBehaviour:
   sprintSpeed: 10.5
   acceleration: 40
   deceleration: 50
-  turnSpeed: 720
+  turnSpeed: 900
   jumpHeight: 2.2
   timeToApex: 0.38
-  gravityUp: 30
+  gravityUp: 30.471
+  deriveRisingPhysics: 1
   gravityDown: 45
   jumpCutMultiplier: 0.5
   coyoteTime: 0.12
@@ -33,11 +34,17 @@ MonoBehaviour:
   wallRunMaxTime: 1.6
   wallRunSpeed: 8.5
   wallRunDownDrift: 1.2
-  wallRunDetectDistance: 0.7
+  wallRunDetectDistance: 0.6
   wallJumpAwaySpeed: 6
-  wallJumpHeight: 2
+  wallJumpHeight: 2.2
   wallRunMask:
     serializedVersion: 2
-    m_Bits: 4294967295
-  groundedStickForce: 4
+    m_Bits: 256
+  wallRunTag: WallRunnable
+  wallRunTagFallback: WallRun
+  groundedStickForce: 2
   fallRespawnY: -20
+  fallRespawnHpFraction: 0.1
+  capsuleHeight: 1.8
+  capsuleRadius: 0.35
+  stepOffset: 0.35

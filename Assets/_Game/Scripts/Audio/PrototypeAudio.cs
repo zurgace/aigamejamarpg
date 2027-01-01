@@ -1,5 +1,6 @@
 using Game.Bosses;
 using Game.Combat;
+using Game.Data;
 using Game.Enemies;
 using Game.Player;
 using UnityEngine;
@@ -13,10 +14,17 @@ namespace Game.Audio
     {
         AudioClipBank _bank;
         AudioSource _source;
+        AudioSource _chargeSource;
+        AudioSource _cloakLoop;
         readonly System.Collections.Generic.Dictionary<Transform, TelegraphKind> _telegraphs = new System.Collections.Generic.Dictionary<Transform, TelegraphKind>();
+        readonly System.Collections.Generic.Dictionary<Transform, RobotState> _robotStates = new System.Collections.Generic.Dictionary<Transform, RobotState>();
         int _parryIndex;
         int _whiteIndex;
         int _redIndex;
+        int _scrapeIndex;
+        int _swingIndex;
+        int _shotIndex;
+        bool _playerWasBroken;
 
         public static void Ensure()
         {
@@ -29,10 +37,19 @@ namespace Game.Audio
         void Awake()
         {
             _bank = Resources.Load<AudioClipBank>("Audio/AudioClipBank");
-            _source = gameObject.AddComponent<AudioSource>();
-            _source.playOnAwake = false;
-            _source.spatialBlend = 0f;
-            _source.dopplerLevel = 0f;
+            _source = CreateSource(false);
+            _chargeSource = CreateSource(false);
+            _cloakLoop = CreateSource(true);
+        }
+
+        AudioSource CreateSource(bool loop)
+        {
+            var source = gameObject.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.loop = loop;
+            source.spatialBlend = 0f;
+            source.dopplerLevel = 0f;
+            return source;
         }
 
         void OnEnable()
@@ -65,8 +82,24 @@ namespace Game.Audio
             foreach (var dummy in FindObjectsByType<TestDummyEnemy>())
                 WatchTelegraph(dummy.transform, dummy.CurrentTelegraph, null);
 
+            bool anyCloaked = false;
+            bool anyGunnerCharging = false;
             foreach (var robot in FindObjectsByType<SquadRobot>())
-                WatchTelegraph(robot.transform, robot.CurrentTelegraph, null);
+            {
+                WatchTelegraph(robot.transform, robot.CurrentTelegraph, robot.CurrentHitId);
+                WatchRobot(robot, ref anyCloaked, ref anyGunnerCharging);
+            }
+
+            if (!anyCloaked && _cloakLoop.isPlaying)
+                _cloakLoop.Stop();
+            if (!anyGunnerCharging && _chargeSource.isPlaying)
+                _chargeSource.Stop();
+
+            var vitals = FindAnyObjectByType<PlayerVitals>();
+            bool broken = vitals != null && vitals.IsStaggered;
+            if (broken && !_playerWasBroken)
+                Play(_bank != null ? _bank.playerPostureBreak : null, 1f, 1f);
+            _playerWasBroken = broken;
         }
 
         void HandleParry(ContactResult result, GameObject attacker, GameObject defender, int attackId)
@@ -83,12 +116,26 @@ namespace Game.Audio
                     Play(Pick(_bank.normalParry), 0.99f, 0.875f);
                     break;
                 case ContactResult.Guard:
-                    Play(Pick(_bank.guardBlock), 1f, 0.9f);
+                    var guard = HasClips(_bank.playerBlockedHit) ? _bank.playerBlockedHit : _bank.guardBlock;
+                    Play(Pick(guard), 1f, 0.95f);
                     break;
                 case ContactResult.Hit:
-                    Play(Pick(_bank.playerDamage), 1f, 0.96f);
+                    Play(HitClip(attacker), 1f, 0.96f);
                     break;
             }
+        }
+
+        AudioClip HitClip(GameObject attacker)
+        {
+            var robot = attacker != null ? attacker.GetComponent<SquadRobot>() : null;
+            if (robot != null && robot.Data != null && robot.Data.kind == RobotKind.Striker)
+            {
+                if (robot.CurrentMoveId == "delayed_cut" && _bank.strikerHitDelayed != null)
+                    return _bank.strikerHitDelayed;
+                if (HasClips(_bank.strikerHit))
+                    return Pick(_bank.strikerHit);
+            }
+            return Pick(_bank.playerDamage);
         }
 
         void HandleDeathblowImpact(int segment, bool isFinal)
@@ -120,6 +167,15 @@ namespace Game.Audio
             if (telegraph == TelegraphKind.None || _bank == null)
                 return;
 
+            if (hitId == "sweep")
+                Play(Next(_bank.lowSweepScrape, ref _scrapeIndex), 1f, 0.95f);
+
+            var robot = id.GetComponent<SquadRobot>();
+            if (robot != null && robot.Data != null && robot.Data.kind == RobotKind.Gunner)
+            {
+                PlayCharge(robot.CurrentHitId);
+            }
+
             if (telegraph == TelegraphKind.RedUnparryable)
             {
                 Play(Next(_bank.telegraphRed, ref _redIndex), 1f, 1f);
@@ -130,9 +186,68 @@ namespace Game.Audio
             Play(delayed ? _bank.telegraphWhiteLong : Next(_bank.telegraphWhite, ref _whiteIndex), 1f, 1f);
         }
 
+        void WatchRobot(SquadRobot robot, ref bool anyCloaked, ref bool anyGunnerCharging)
+        {
+            _robotStates.TryGetValue(robot.transform, out var previous);
+            if (robot.State != previous)
+            {
+                _robotStates[robot.transform] = robot.State;
+                if (_bank != null && robot.Data != null)
+                {
+                    if (robot.Data.kind == RobotKind.Striker && robot.State == RobotState.Attack)
+                    {
+                        bool delayed = robot.CurrentMoveId == "delayed_cut";
+                        Play(delayed && _bank.strikerSwingDelayed != null ? _bank.strikerSwingDelayed : Next(_bank.strikerSwing, ref _swingIndex), 1f, 0.92f);
+                    }
+
+                    if (robot.Data.kind == RobotKind.Lancer)
+                    {
+                        if (robot.State == RobotState.Cloaked)
+                            Play(_bank.lancerCloakIn, 1f, 1f);
+                        else if (previous == RobotState.Cloaked && robot.State == RobotState.Reveal)
+                            Play(_bank.lancerCloakOut, 1f, 1f);
+                        else if (previous == RobotState.Cloaked)
+                            Play(_bank.lancerCloakBreak, 1f, 1f);
+                    }
+
+                    if (robot.Data.kind == RobotKind.Gunner && robot.State == RobotState.Attack)
+                        Play(Next(_bank.gunnerShot, ref _shotIndex), 1f, 0.95f);
+                }
+            }
+
+            if (robot.State == RobotState.Cloaked)
+            {
+                anyCloaked = true;
+                if (_bank != null && _bank.lancerCloakLoop != null && !_cloakLoop.isPlaying)
+                {
+                    _cloakLoop.clip = _bank.lancerCloakLoop;
+                    _cloakLoop.Play();
+                }
+            }
+
+            if (robot.Data != null && robot.Data.kind == RobotKind.Gunner && robot.State == RobotState.Telegraph)
+                anyGunnerCharging = true;
+        }
+
+        void PlayCharge(string hitId)
+        {
+            if (_bank == null)
+                return;
+            AudioClip clip = hitId == "twin_1" ? _bank.gunnerChargeTwin1
+                : hitId == "twin_2" ? _bank.gunnerChargeTwin2
+                : _bank.gunnerChargeAimed;
+            if (clip == null)
+                return;
+            _chargeSource.Stop();
+            _chargeSource.clip = clip;
+            _chargeSource.pitch = 1f;
+            _chargeSource.volume = 1f;
+            _chargeSource.Play();
+        }
+
         AudioClip Pick(AudioClip[] clips)
         {
-            if (clips == null || clips.Length == 0)
+            if (!HasClips(clips))
                 return null;
             _parryIndex = (_parryIndex + 1) % clips.Length;
             return clips[_parryIndex];
@@ -140,11 +255,16 @@ namespace Game.Audio
 
         static AudioClip Next(AudioClip[] clips, ref int index)
         {
-            if (clips == null || clips.Length == 0)
+            if (!HasClips(clips))
                 return null;
             var clip = clips[index % clips.Length];
             index++;
             return clip;
+        }
+
+        static bool HasClips(AudioClip[] clips)
+        {
+            return clips != null && clips.Length > 0 && clips[0] != null;
         }
 
         void Play(AudioClip clip, float pitch, float volume)

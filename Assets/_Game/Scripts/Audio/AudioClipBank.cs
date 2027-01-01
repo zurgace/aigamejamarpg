@@ -20,5 +20,20 @@ namespace Game.Audio
         public AudioClip[] telegraphRed;
         public AudioClip respawn;
         public AudioClip checkpoint;
+        public AudioClip[] playerBlockedHit;
+        public AudioClip[] lowSweepScrape;
+        public AudioClip playerPostureBreak;
+        public AudioClip[] strikerSwing;
+        public AudioClip strikerSwingDelayed;
+        public AudioClip[] strikerHit;
+        public AudioClip strikerHitDelayed;
+        public AudioClip lancerCloakIn;
+        public AudioClip lancerCloakOut;
+        public AudioClip lancerCloakBreak;
+        public AudioClip lancerCloakLoop;
+        public AudioClip gunnerChargeAimed;
+        public AudioClip gunnerChargeTwin1;
+        public AudioClip gunnerChargeTwin2;
+        public AudioClip[] gunnerShot;
     }
 }

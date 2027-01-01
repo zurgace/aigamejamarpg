@@ -31,6 +31,15 @@ namespace Game.Enemies
         public EnemyData Data { get; private set; }
         public RobotState State { get; private set; } = RobotState.Dormant;
         public TelegraphKind CurrentTelegraph { get; private set; }
+        public string CurrentMoveId => _move != null ? _move.id : null;
+        public string CurrentHitId
+        {
+            get
+            {
+                var hit = CurrentHit();
+                return hit != null ? hit.id : null;
+            }
+        }
         public bool HoldsToken { get; private set; }
         public bool IsCloaked => State == RobotState.Cloaked;
         public int FightIndex { get; private set; } = 1;

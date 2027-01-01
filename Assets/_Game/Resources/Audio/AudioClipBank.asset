@@ -42,3 +42,29 @@ MonoBehaviour:
   - {fileID: 8300000, guid: a353a4ba8bde465a9e8b481ff0caf981, type: 3}
   respawn: {fileID: 8300000, guid: 84533f4c1cd44b2786ad0d0c4992feb3, type: 3}
   checkpoint: {fileID: 8300000, guid: fda8e8af2ad1416aa0c330a49d1a6090, type: 3}
+  playerBlockedHit:
+  - {fileID: 8300000, guid: c3641208e31a42feb4437ee34d693d79, type: 3}
+  - {fileID: 8300000, guid: 82d668de241a43e6949be68624c09679, type: 3}
+  - {fileID: 8300000, guid: da8b84089b664aa8bb9aac95adad6e91, type: 3}
+  lowSweepScrape:
+  - {fileID: 8300000, guid: 60e6a755477c4d0a9dae86849ab382ce, type: 3}
+  - {fileID: 8300000, guid: 97837aa5ba4a4f7da0299b5b49f86aad, type: 3}
+  playerPostureBreak: {fileID: 8300000, guid: 52ad390808a84740adf6bafbb3696e2f, type: 3}
+  strikerSwing:
+  - {fileID: 8300000, guid: 0580808d813e43d285dcb0b69d2151e9, type: 3}
+  - {fileID: 8300000, guid: 333c99596c9346c09fcc1a44584cdda0, type: 3}
+  strikerSwingDelayed: {fileID: 8300000, guid: 0d50c77a25474860b2383acf79bea04d, type: 3}
+  strikerHit:
+  - {fileID: 8300000, guid: 4779949ac3704b459e7f254efba3f85c, type: 3}
+  - {fileID: 8300000, guid: a071ad86919d46bdb08a7efd0758bd1c, type: 3}
+  strikerHitDelayed: {fileID: 8300000, guid: d5b9988de6d7473ea637e1b6f54dc535, type: 3}
+  lancerCloakIn: {fileID: 8300000, guid: fb689f2ee7cd403b9308365db5dc26fc, type: 3}
+  lancerCloakOut: {fileID: 8300000, guid: d378dc5d11624871a8625554fa8098e9, type: 3}
+  lancerCloakBreak: {fileID: 8300000, guid: dec8df070fee4ff998ea17344f152872, type: 3}
+  lancerCloakLoop: {fileID: 8300000, guid: 10ff053417fd48d480b46bf8cc02876e, type: 3}
+  gunnerChargeAimed: {fileID: 8300000, guid: f26971eb505a4bce8313fc28439c5f7a, type: 3}
+  gunnerChargeTwin1: {fileID: 8300000, guid: b8711c45f3cf4168a65ccf4f3d2db9aa, type: 3}
+  gunnerChargeTwin2: {fileID: 8300000, guid: 087edc2a1b1145fba8d8a4aa8bd0c662, type: 3}
+  gunnerShot:
+  - {fileID: 8300000, guid: 5e8e10d5c78c4b1e9136555d9221d216, type: 3}
+  - {fileID: 8300000, guid: 5f8363b55c3f4970b149bf7ea02abdaf, type: 3}

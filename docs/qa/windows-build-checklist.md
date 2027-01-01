@@ -1,5 +1,7 @@
 # Windows x86_64 build checklist
 
+Sourcing, Jan 1, 2027: FAQ quotes come from https://joinaigamejam.com/#/faq. Items marked [UNCONFIRMED, ask #submission-support] are not confirmed by the FAQ. Team targets and internal testing, build, and record-keeping procedures are team choices, not jam rules.
+
 > Written Jan 1, 2027. Use this for each Windows release candidate, and repeat it on the exact ZIP that will be uploaded to itch.io.
 
 - Tester:
@@ -9,12 +11,16 @@
 - ZIP name and SHA-256:
 - Result / bugs:
 
-Mark optional or unimplemented optional features **N/A** and write down why. Anything that blocks launching or finishing the game must be fixed before submission.
+Mark optional or unimplemented optional features **N/A** and write down why. **Team target:** fix anything that blocks launching or finishing the game before submission.
+
+> FAQ: "Test your game yourself, including controls and setup."
 
 ## Build configuration
 
 - [ ] The build uses the Unity version pinned in `ProjectSettings/ProjectVersion.txt`, with Windows Build Support (Mono or IL2CPP, whichever the project uses) installed.
 - [ ] Build target is Windows, and the architecture is x86_64.
+  - FAQ: "Target a Windows PC or web browser."
+  - Team choice: Windows x86_64 only.
 - [ ] File > Build Settings (Unity 6: File > Build Profiles > Scene List) includes every scene needed from the start of the game to the ending. The first enabled scene is the intended start scene. No test-only scenes are required to play.
 - [ ] The player settings show the correct product name and company name.
 - [ ] The shipping build is a non-development build: **Development Build**, **Autoconnect Profiler**, **Script Debugging**, and **Wait For Managed Debugger** are off.
@@ -23,18 +29,28 @@ Mark optional or unimplemented optional features **N/A** and write down why. Any
 
 ## Package the itch.io ZIP
 
-The game ships on one platform only: Windows PC, as one free standalone ZIP. That ZIP is the only upload on the itch.io page.
+**Team choice:** the game ships on one platform only, Windows PC. Upload one free standalone ZIP; that ZIP is the only upload on the itch.io page.
+
+> FAQ: "For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page." FAQ: "Target a Windows PC or web browser."
 
 - [ ] The ZIP contains the game `.exe`, its matching `*_Data` folder, and every runtime file Unity produced beside it, such as `UnityPlayer.dll`, `MonoBleedingEdge/`, or `GameAssembly.dll` and `*_Data/il2cpp_data` where applicable.
+  - FAQ: "For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page."
+  - The listed Unity files are a team packaging check.
 - [ ] The `.exe` is at the root of the ZIP or in a single top-level folder. Record its relative path: ______.
 - [ ] No folder named `*_BurstDebugInformation_DoNotShip` is present anywhere in the ZIP.
 - [ ] No folder named `*_BackUpThisFolder_ButDontShipItWithYourGame` is present anywhere in the ZIP.
 - [ ] The ZIP excludes Unity project folders (`Library/`, `Temp/`, `Logs/`, `UserSettings/`), source files, crash logs, and local secrets such as `.env` files.
+  - FAQ: "Keep private files and credentials out of public chat." FAQ: "Never post files, credentials or keys."
+  - Excluding project folders and logs is a team procedure.
 - [ ] The compressed ZIP is at most **512 MiB** (536,870,912 bytes). Measured size: ______.
+  - FAQ: "Maximum 512 MiB compressed, 2 GiB unpacked, 10,000 entries and 512 MiB per file."
 - [ ] The sum of the uncompressed sizes of all files in the ZIP is at most **2 GiB** (2,147,483,648 bytes). Measured size: ______.
+  - FAQ: "Maximum 512 MiB compressed, 2 GiB unpacked, 10,000 entries and 512 MiB per file."
 - [ ] The ZIP contains no nested archives (for example `.zip`, `.7z`, `.rar`, `.tar`, `.gz`, `.tgz`, `.bz2`, `.xz`) and no disk images (for example `.iso`, `.img`, `.vhd`, `.vhdx`, `.dmg`). Check by file contents as well as extensions, in case an archive was renamed.
+  - FAQ: "No passwords, nested archives, disk images or file links." FAQ: "The scanner does not reject those extensions alone. It also checks file contents. A nested archive or disk image can put a build on hold, even inside an engine export."
 - [ ] The ZIP passes an integrity test, such as `unzip -t game.zip`, and all listed paths extract without errors.
 - [ ] Record the SHA-256 of the final ZIP so the uploaded file can be matched to the tested one.
+  - FAQ: "With your permission, the scanner downloads the ZIP from itch.io, checks the pinned file, records its SHA-256 fingerprint, scans for threats and periodically checks for changes."
 
 Check sizes and list entries with Python 3:
 
@@ -54,20 +70,28 @@ with zipfile.ZipFile(path) as z:
 PY
 ```
 
+> FAQ: "Maximum 512 MiB compressed, 2 GiB unpacked, 10,000 entries and 512 MiB per file."
+
+> The script above checks only total compressed and unpacked size.
+
 ## Extract, first launch, and offline play
 
 - [ ] Extract the final ZIP into a new, empty folder. Launch the game by running its `.exe` from that folder, without Unity installed and without copying any extra files into it.
+  - FAQ: "For itch.io, make one free standalone ZIP the only upload hosted directly on your itch.io game page."
 - [ ] Do a first launch on a clean Windows 10 or Windows 11 x64 machine or VM: no previous saves, registry PlayerPrefs, or game data for this game, and no Unity editor. Record the Windows version.
 - [ ] First launch reaches the start screen. Record any Windows SmartScreen prompt, missing DLL error, or request to install a runtime, and the exact steps needed to get past it.
-- [ ] The extracted game runs **without installing extra software or runtimes**, as the jam requires. If the first launch needs an extra runtime, record that dependency and fix the build before submission.
+- [ ] **Team target:** the extracted game runs **without installing extra software or runtimes**. If the first launch needs an extra runtime, record that dependency and fix the build before submission. The game also provides a way to play without a bundled installer or separate login.
+  - FAQ: "Provide a way to play without a VR headset, webcam, bundled runtime installer or separate login. Include minimum specs, controls and setup instructions." FAQ: "Provide a way to play the game without a bundled installer, webcam, VR headset or separate login."
+  - [UNCONFIRMED, ask #submission-support] Must the extracted game run without the player installing any extra software or runtime? Separate official page, Competition rules (https://joinaigamejam.com/#/rules): "The game must work without installing extra software, including runtimes." **Coordinator decision needed:** this is not an FAQ quote.
 - [ ] With networking fully disabled, launch the game, start a new game, play through a scene transition, save or reach a checkpoint, quit, and relaunch. No screen hangs waiting for a network connection.
+  - Team test: offline play is not separately specified by the FAQ.
 - [ ] Relaunch the game a second time on the same machine. It starts normally and keeps its settings.
 - [ ] Launch from a folder path containing spaces. The game starts and loads its data.
 - [ ] Check the player log at `%USERPROFILE%\AppData\LocalLow\<Company>\<Product>\Player.log` after each test session. Record any exceptions, missing-file errors, or crashes.
 
 ## Performance target
 
-Target: **60 FPS** (about 16.67 ms per frame) on both **Low** and **Medium**, on an **RTX 2070**, **Ryzen 7 2700X**, and **32 GB RAM**.
+**Team target:** **60 FPS** (about 16.67 ms per frame) on both **Low** and **Medium**, on an **RTX 2070**, **Ryzen 7 2700X**, and **32 GB RAM**.
 
 Before testing, record the hardware, driver, resolution, V-Sync and frame-cap settings, and commit. Run these measurements on cloud compute during a sprint that excludes Peter's PCs; if equivalent hardware is unavailable, mark the hardware result as unverified rather than passed.
 
@@ -83,6 +107,7 @@ Before testing, record the hardware, driver, resolution, V-Sync and frame-cap se
 - [ ] For each capture, record average FPS, average frame time, 99th-percentile frame time, and the worst hitch. Treat a run as passing when frame times stay at or below 16.67 ms with only rare, brief exceptions, and note any sustained drop below 60 FPS.
 - [ ] Run a non-profiled pass with V-Sync off and no frame cap to see headroom, then confirm normal behavior with the default settings.
 - [ ] Play continuously for at least 15 minutes, including several scene transitions. Memory use does not grow steadily, and performance does not degrade.
+  - Team stability test, separate from the jam’s gameplay-length minimum.
 
 | Build | Preset | Resolution | Avg FPS | Avg frame time (ms) | P99 frame time (ms) | Worst hitch (ms) |
 |---|---|---|---|---|---|---|
@@ -104,8 +129,11 @@ Before testing, record the hardware, driver, resolution, V-Sync and frame-cap se
 ## Controls
 
 - [ ] Keyboard and mouse can start the game, navigate every menu, move the player, move the camera, attack, parry, and use every other gameplay action.
+  - Team choice: keyboard and mouse support.
 - [ ] Gamepad support: record **supported** or **not supported**: ______. If supported, repeat the full control and menu test with a gamepad, including pause, switching back to keyboard and mouse, and disconnecting and reconnecting the gamepad.
 - [ ] A control list is visible from the main menu or pause menu. Every listed control matches the action it performs.
+  - FAQ: "Include minimum specs, controls and setup instructions." FAQ: "Test your game yourself, including controls and setup."
+  - Showing the control list inside the game is a team choice.
 - [ ] If rebinding is supported, rebind one action, confirm the new binding works and the old one does not, restart the game to check persistence, and restore defaults. Otherwise mark N/A.
 - [ ] Pause during gameplay and during combat. The game freezes, and resume returns to the same state without applying a missed action.
 - [ ] Settings or pause menus release the cursor when needed and capture it again when gameplay resumes.
@@ -135,3 +163,4 @@ Before testing, record the hardware, driver, resolution, V-Sync and frame-cap se
 ## Sign-off
 
 - [ ] Record the tested commit, ZIP SHA-256, test date, and any remaining bugs in that day's work record.
+  - FAQ: "Keep dated design notes, screenshots, version history, AI usage records and project files. Organizers may ask privately for evidence."

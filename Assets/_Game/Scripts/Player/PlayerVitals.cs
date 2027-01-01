@@ -130,6 +130,7 @@ namespace Game.Player
                     break;
                 case ParryResult.Guarded:
                     AddPosture(attack.PostureDamage * tuning.guardPlayerPostureFrac);
+                    attack.Attacker?.GetComponent<Game.Bosses.DuelistBossController>()?.NotifyGuardedOrHit();
                     break;
                 default:
                     float damage = attack.Damage;
@@ -137,6 +138,7 @@ namespace Game.Player
                         damage *= tuning.staggerDamageTakenMultiplier;
                     _hp = Mathf.Max(0f, _hp - damage);
                     AddPosture(attack.PostureDamage);
+                    attack.Attacker?.GetComponent<Game.Bosses.DuelistBossController>()?.NotifyGuardedOrHit();
                     break;
             }
         }

@@ -346,17 +346,29 @@ namespace Game.Player
         {
             CurrentDeathblowTarget = null;
             DeathblowPromptVisible = false;
-            var dummies = FindObjectsByType<TestDummyEnemy>();
-            foreach (var dummy in dummies)
+            float best = float.MaxValue;
+            IDeathblowTarget chosen = null;
+            foreach (var dummy in FindObjectsByType<TestDummyEnemy>())
+                ConsiderDeathblow(dummy, tuning.deathblowRange, ref best, ref chosen);
+            foreach (var boss in FindObjectsByType<Game.Bosses.DuelistBossController>())
             {
-                if (dummy == null || !dummy.CanReceiveDeathblow)
-                    continue;
-                if (Vector3.Distance(transform.position, dummy.transform.position) <= tuning.deathblowRange)
-                {
-                    CurrentDeathblowTarget = dummy;
-                    DeathblowPromptVisible = true;
-                    return;
-                }
+                float range = boss != null && boss.ForcedBreak ? 6.0f : tuning.deathblowRange;
+                ConsiderDeathblow(boss, range, ref best, ref chosen);
+            }
+
+            CurrentDeathblowTarget = chosen;
+            DeathblowPromptVisible = chosen != null;
+        }
+
+        void ConsiderDeathblow(IDeathblowTarget target, float range, ref float best, ref IDeathblowTarget chosen)
+        {
+            if (target == null || !target.CanReceiveDeathblow)
+                return;
+            float dist = Vector3.Distance(transform.position, target.Transform.position);
+            if (dist <= range && dist < best)
+            {
+                best = dist;
+                chosen = target;
             }
         }
 

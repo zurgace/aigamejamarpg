@@ -81,7 +81,6 @@ namespace Game.Bosses
         bool _deathblowApplied;
         bool _pendingShutdown;
         bool _pendingTransition;
-        float _sequenceStartUnscaled;
         float _transitionElapsed;
         float _introElapsed;
         PlayerVitals _playerVitals;
@@ -148,6 +147,9 @@ namespace Game.Bosses
 
         void TickSequence(float unscaledDt)
         {
+            if (_state == BossState.Deathblow)
+                _transitionElapsed += unscaledDt;
+
             if (_state == BossState.Intro)
             {
                 _introElapsed += unscaledDt;
@@ -346,7 +348,7 @@ namespace Game.Bosses
             _pendingShutdown = false;
             _pendingTransition = false;
             LastDeathblowWasFinal = false;
-            _sequenceStartUnscaled = Time.unscaledTime;
+            _transitionElapsed = 0f;
             CurrentTelegraph = TelegraphKind.None;
         }
 
@@ -391,7 +393,6 @@ namespace Game.Bosses
                 _posture = 0f;
                 _perfectCount = 0;
                 _state = BossState.PhaseTransition;
-                _transitionElapsed = _sequenceStartUnscaled > 0f ? Time.unscaledTime - _sequenceStartUnscaled : 0f;
                 SetPlayerIntroLock(true);
                 SetTint(girl != null ? girl.paletteAccent : Color.gray);
                 RaisePosture();

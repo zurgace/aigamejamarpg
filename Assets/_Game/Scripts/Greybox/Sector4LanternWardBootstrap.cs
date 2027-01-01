@@ -1,3 +1,4 @@
+using Game.Enemies;
 using Game.Flow;
 using Game.Player;
 using UnityEngine;
@@ -25,6 +26,7 @@ namespace Game.Greybox
             }
             var player = GreyboxPlay.EnsurePlayer(spawn);
             player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(-62f);
+            PlaceSquads(player.transform);
             GreyboxPlay.EnsureHud(player);
             GreyboxPlay.EnsureCamera(player);
             Cursor.lockState = CursorLockMode.Locked;
@@ -61,6 +63,27 @@ namespace Game.Greybox
                 return;
             if (player.transform.position.z >= 150f)
                 GameFlow.Load(GameFlow.FinalScene);
+        }
+
+        void PlaceSquads(Transform player)
+        {
+            var run = RunState.Ensure();
+            PlaceSquad("S4_S1", player, new Vector3(0f, -47f, 22f), SquadTrigger.BuildS4MvpS1("S4_S1", new Vector3(0f, -47.1f, 30f)), run.SquadCleared("S4_S1"), 0, 20f, 20f, 40f, -48f);
+            PlaceSquad("S4_S2", player, new Vector3(0f, -49f, 70f), SquadTrigger.BuildS4MvpS2("S4_S2", new Vector3(0f, -49.1f, 79f)), run.SquadCleared("S4_S2"), 5, 22f, 68f, 90f, -50f);
+            PlaceSquad("S4_S3", player, new Vector3(0f, -49f, 104f), SquadTrigger.BuildS4MvpS3("S4_S3", new Vector3(0f, -49.1f, 113f)), run.SquadCleared("S4_S3"), 6, 22f, 102f, 124f, -50f);
+        }
+
+        static void PlaceSquad(string id, Transform player, Vector3 trigger, Game.Enemies.SquadWave[] waves, bool cleared, int bonus, float width, float entryZ, float exitZ, float floorY)
+        {
+            if (cleared)
+                return;
+            var go = new GameObject("SquadTrigger_" + id);
+            var squad = go.AddComponent<Game.Enemies.SquadTrigger>();
+            squad.Configure(id, 1, player, trigger, new Vector3(width, 6f, 3f), waves);
+            squad.ClearBonusXp = bonus;
+            var entry = GreyboxPlay.Box(id + "_EntryBarrier", new Vector3(0f, floorY + 4f, entryZ), new Vector3(width, 8f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
+            var exit = GreyboxPlay.Box(id + "_ExitBarrier", new Vector3(0f, floorY + 4f, exitZ), new Vector3(width, 8f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
+            squad.SetBarriers(entry, exit);
         }
 
         static void Deck(string name, float z0, float z1, float width, float floorY, Color color)

@@ -3613,3 +3613,54 @@ Committed placeholder files: concept-art/placeholders/2027-01-01/turnarounds/miy
 - **External or licensed assets:** none.
 - **Prior assets reused:** none. Nothing from `zurgace/placeholder-mmo`. Sector 1 and Sector 2 kit conventions (naming, pivots, atlas layout, export pipeline) were followed; this kit was generated procedurally.
 - **References consulted:** `docs/design/sector3-greybox-spec.md` (claude-mode commit `132d539bc1f83eedb5a12a66ced1a05a4191097e`, blob `d8654467ff5fba5204bc868e732ed19a124c6bbc`), `docs/GDD.md` v0.6.5, `docs/design/boss-sector3-astra.md`, the earlier Sector 3 blockout and Sector 3 concept art for context.
+
+# AI disclosure entry: Lian outfit and plug-suit placeholder pair (2027-01-01)
+
+Placeholder 3D pair for Lian (Sector 1 Boss #1). Elf (TheNoseKnows) owns the final boss art, so these models are placeholders. Committed as a placeholder. Elf owns the final art.
+
+## Tools and date
+- Date: 2027-01-01 (America/Detroit, ET).
+- Tripo (cloud, via the Tripo MCP connector): multiview-to-model, remesh, rig (Unity-style humanoid), retarget idle, export.
+- Blender 4.3.2 and Python/Pillow on the agent box: glaive separation and shaft bridge, plug-suit arm alignment, weight transfer onto the shared rig, Hair_Tint slots, joint subdivision, scale to 1.75 m, idle test, FBX/GLB export, previews.
+- gltf-transform was used earlier to decode Tripo GLBs that use EXT_meshopt_compression, which Blender 4.3 cannot import.
+- No Meshy generation. Nothing ran on Peter's PCs. Committed placeholder models and textures. Previews were not committed.
+
+## Source
+- Outfit and plug-suit turnaround crops (local crops) (outfit_front/left/back/three_quarter.png, plug_front/left/back/three_quarter.png), from lian_outfit_v1.png and lian_plugsuit.png.
+
+## Tripo jobs used
+Times are UTC from the Tripo task list (ET = UTC-5).
+
+| Time (UTC) | Type | Task id | Result id | Notes |
+|---|---|---|---|---|
+| 16:48:33 | multiview_to_model | 01a2d227-2dee-70ce-8f87-dd6db05de74e | model 01a2d228-1830-73c7-898a-d3b4ce631bdc | outfit, v3.5-20261108 |
+| 16:48:38 | multiview_to_model | 01a2d227-35bc-7b0b-bd69-a483b8d5bb05 | model 01a2d228-1bfd-7f34-84af-908f6842756d | plug suit, v3.5-20261108 |
+| 16:50:31 | remesh_model | 01a2d228-fbf3-7507-86b0-bec1ae614516 | model 01a2d229-9ba1-788a-b9b9-4150079db7eb | P-v3.0-20260909 |
+| 16:50:32 | remesh_model | 01a2d229-018f-7efa-a819-ffa143e02178 | model 01a2d229-cc42-7798-806a-bc0c2a67a482 | P-v3.0-20260909 |
+| 16:51:56 | rig_model | 01a2d22a-48be-7426-b5a8-f19ebf6fb800 | model 01a2d22a-7922-706b-9bea-18fa924ca33d | v3.0-20260909, outfit rig |
+| 16:51:57 | export_model | 01a2d22a-4eb3-7f2a-8773-66d1aa8e1f11 | | plug low-poly export |
+| 16:53:05 | retarget_model | 01a2d22b-58ff-7548-80ba-06c51b845e5c | | idle standing_relax |
+| 16:53:07 | export_model | 01a2d22b-5e83-70c2-9606-ceb0cc353b01 | | outfit rigged export |
+| 16:53:27 | export_model | 01a2d22b-ad8d-7d6a-94a0-ef42edc7eeb6 | | idle clip export |
+
+No new Tripo jobs were started while finishing this delivery.
+
+## Credits
+- The Tripo connector exposes no balance or per-task cost. Published Tripo Studio reference prices used for the protagonist entry: HD model 30, smart retopology 35, rigging 20. Remesh, retarget and export prices are not listed there.
+- Meshy was not used.
+
+## Blender work
+- One shared 67-bone Unity-style humanoid rig, taken from the rigged outfit. Plug-suit weights transferred onto that armature.
+- Crescent glaive kept as a separate mesh, weighted 100% to Hips. Missing shaft bridged.
+- Hair moved to its own material slot. Delivered base colour is a light greyscale tint base. Original-colour hair textures are kept as references.
+- Local subdivision around knees, elbows and hips for the deep-bend check. Outfit 25,389 tris, plug suit 24,184 tris, both under 30k.
+- A later joint weight-smoothing pass was rejected because it dented the plug-suit inner elbow.
+- Scaled to 1.75 m, feet at z=0.
+- Skin influences limited to 4 per vertex for Unity.
+
+## Output
+- final/Lian_Outfit.fbx, final/Lian_Outfit.glb
+- final/Lian_PlugSuit.fbx, final/Lian_PlugSuit.glb
+- final/Lian_Both.fbx, final/Lian_Both.glb (both body meshes on the shared rig, for the tear-frame toggle)
+- final/Lian_Outfit_idle.fbx, final/Lian_Outfit_idle.glb
+- final/textures/ 2048x2048 maps

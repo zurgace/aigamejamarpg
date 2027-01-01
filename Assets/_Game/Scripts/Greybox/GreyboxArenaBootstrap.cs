@@ -302,6 +302,8 @@ namespace Game.Greybox
                 combatTuning,
                 player,
                 boss.GetComponent<Renderer>());
+            if (girl == null || girl.id == "G1")
+                Game.Bosses.LianVisual.TryAttach(boss);
         }
 
         static string ResolveSlot1(Game.Flow.RunState run)

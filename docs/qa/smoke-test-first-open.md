@@ -1,10 +1,10 @@
 # Unity URP first-open smoke test
 
-> For Peter on CachyOS (Arch Linux). Local corrected copy matching the game at `5f3e9b1` or later. This copy is not committed.
+> For Peter on CachyOS (Arch Linux). Local corrected copy matching the game at `75e108e` or later. This copy is not committed.
 
 - Tester:
 - Test date (actual):
-- Branch and commit: `claude-mode` @ `5f3e9b1` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
+- Branch and commit: `claude-mode` @ `75e108e` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
 - Unity version: **6000.7.1f1** (Unity 6.7 LTS, changeset `d6f3d73be958`), from `ProjectSettings/ProjectVersion.txt`
 - Machine: CachyOS (Arch Linux). No Windows PC is confirmed for this test.
 - Result / bugs:
@@ -69,7 +69,7 @@ chmod +x UnityHub-x86_64.AppImage
 
 - [ ] `m_EditorVersion` is `6000.7.1f1`, and Help > About Unity shows the same version. Unity does not offer to upgrade the project. After opening and closing, `ProjectVersion.txt` is unchanged.
 - [ ] The checkout follows `docs/unity-setup.md` without undocumented manual steps. Note any step that differs. That setup doc still says only "Windows Build Support" and does not say Mono, and it does not mention Arch.
-- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file under `Assets/` has a corresponding asset. At `5f3e9b1`, all 396 `.meta` files under `Assets/` have unique GUIDs, with no missing or orphaned `.meta` files there.
+- [ ] Every tracked file and folder under `Assets/` has a corresponding `.meta` file, and every `.meta` file under `Assets/` has a corresponding asset. At `75e108e`, all 413 `.meta` files under `Assets/` have unique GUIDs, with no missing or orphaned `.meta` files there.
 - [ ] `.gitignore` covers `Library/`, `Temp/`, `Logs/`, and `UserSettings/` at the repository root. `git check-ignore -v Library Temp Logs UserSettings` confirms they are ignored.
 - [ ] `git ls-files` lists no tracked files inside `Library/`, `Temp/`, `Logs/`, or `UserSettings/`.
 - [ ] After the first import, `git status` shows no unexplained changes. `Packages/packages-lock.json` now lists `com.unity.splines` 2.9.2, plus `com.unity.mathematics` 1.4.0 and `com.unity.settings-manager` 2.1.2. Cinemachine 6.7.0's lock entry specifies splines 2.8.4, and the resolved splines version is 2.9.2. If the lock file still changes, record the package and version Unity added or changed. Do not commit that change during this read-only check; just record it.
@@ -131,7 +131,7 @@ Do this pass before the separate arena tests. Open **`Assets/_Game/Scenes/Title.
 
 Expected route: **Title → Hair colour → pick → Opening (Pairing Lounge cutscene and kidnapping) → Tutorial (T0) → HomeBase_Printer → Sector1_Skybridge (CP0, S1, S2, S3, CP1, printer, purple gate, CP2) → Greybox_Arena (Lian, gear-tear beat) → Sector3_Approach (Crown Spire: three tiers, S3_S1 to S3_S4, C1 to C3, printer, S3_GATE) → Sector3_Arena (Astra Titan, gear-tear beat) → Cradle_Chamber (Heptarch Engine) → 18 s ending beat → Ending and credits → Title**. The Sector 3 and Final placeholder cards are no longer in the route.
 
-> This checklist was written from a static review of `5f3e9b1`. Unity was not run. That review found no blocker from Title to credits. If a blocker happens anyway, record it with the commit, and use the Editor shortcut below only to continue a diagnostic pass. A run that needed a shortcut is not a passing run.
+> This checklist was written from a static review of `75e108e`. Unity was not run. That review found no blocker from Title to credits. If a blocker happens anyway, record it with the commit, and use the Editor shortcut below only to continue a diagnostic pass. A run that needed a shortcut is not a passing run.
 
 > **Moving the player for a shortcut:** in Play Mode, press Unity's **Pause** button (the Editor toolbar pause, not Esc), select **Player**, and set Transform Position in the Inspector. Place the player 2–3 m before a trigger and walk forward into it. Only use shortcuts for the separate diagnostic tests; the timed run must be played without them.
 
@@ -159,7 +159,9 @@ Do this before starting the main run, or afterward as a separate run.
 ### T0 tutorial
 
 - [ ] Tutorial builds the lane. There is one **Player**, one camera rig, and one enabled Audio Listener. The cursor locks. No object is magenta; record it if the greybox decks are magenta.
-- [ ] The hero has hair in the colour chosen at Title and a glowing cyan astral left hand with a cuff. Neither part is magenta. The same colour remains through every later scene, death, and restart.
+- [ ] **Protagonist model or capsule appears, and movement, lock-on, hair, and the palm VFX are fine either way.** Record which visual appears. The imported model appears if its FBX and idle have been pulled with Git LFS and its avatar is a valid Humanoid; otherwise only the capsule appears. There is only one hero visual. Walk in each direction: the hero faces the direction of movement, and the feet stay at the bottom of the CharacterController without floating or sinking. The model adds no colliders and is not moved by animation root motion. The camera follows, the player can lock on to the training Striker, and after a death or fall the same visual is still present and the player can take damage again after respawn protection ends.
+- [ ] If the imported model appears, its idle loops, and the left hand is cyan and glowing. It still shows the idle pose while walking; there are no walk or run animations yet. Record any overly metallic or pink rendering, and check that no idle animation is missing.
+- [ ] The capsule fallback has hair in the colour chosen at Title and a glowing cyan astral left hand with a cuff. Neither part is magenta. The same colour remains through every later scene, death, and restart. **Known issue at 75e108e:** the imported model keeps the hair colour in its texture; the picker saves the choice but does not change the model's hair.
 - [ ] Jump the 4 m gap at Z 12–16 and cross the 8 m gap at Z 24–32 with a jump and air dash.
 - [ ] Fight the training Striker at Z 42 through the white-parry and red-dodge lessons. The Striker drops no scrap and plays no scrap intake effect.
 - [ ] Die or fall in the tutorial. The player respawns at the last tutorial checkpoint (T0 or T0_Combat at Z 34). Record whether the training Striker resets.
@@ -171,7 +173,7 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] The player stands at (0, 0.9, 4). The HUD shows **Scrap 0**. The gold starter cache is at (−4, 0.5, 3).
 - [ ] Walk onto the lift at Z 19 before printing. It stays closed and Sector 1 does not load.
 - [ ] Open the printer with **E** or gamepad **RB** before collecting scrap, and try to buy the cheapest upgrade (30 scrap). **Not enough scrap.** appears. Close it with Esc; the pause menu should not open on the same press.
-- [ ] Collect the starter cache: Scrap 30, added once. Muted cyan scrap fragments fly along constellation threads (expected to look dark grey, like the floor material) toward the hero's left hand and disappear after about 0.40 s. Record whether a suction sound or metallic clink plays.
+- [ ] Collect the starter cache: Scrap 30, added once. Muted cyan scrap fragments fly along constellation threads (expected to look dark grey, like the floor material) toward the hero's left hand (model or capsule) and disappear after about 0.40 s. Record whether a suction sound or metallic clink plays.
 - [ ] Buy one level-1 upgrade for 30. The print completes and Scrap is 0.
 - [ ] While the printer is open, press movement, attack, dash, and jump. The player does not move or attack. Press Esc or gamepad Start: the printer closes and the game does not pause. Walk out of range while it is open: it closes.
 - [ ] Stand next to the closed printer and try a deathblow on a target. The deathblow should not be blocked while the printer is closed.
@@ -226,7 +228,7 @@ Do this before starting the main run, or afterward as a separate run.
 
 ### Gear-tear beat after Lian and Astra
 
-- [ ] During the beat, the camera cuts to the hero's cyan astral left hand and the boss's signature gear. At about 0.90 s the gear disappears and the boss changes colour; at about 1.30 s the scrap is awarded. Subtitles show the boss's reaction and defeat line.
+- [ ] During the beat, the camera cuts to the hero's cyan astral left hand (model or capsule) and the boss's signature gear. At about 0.90 s the gear disappears and the boss changes colour; at about 1.30 s the scrap is awarded. Subtitles show the boss's reaction and defeat line.
 - [ ] Try to move, jump, dash, and attack during the beat. The player does not act and takes no damage from attacks. On the next scene, the player can move, can take damage again, and the camera follows normally.
 - [ ] Write down Scrap before the final deathblow. After Lian, Scrap has increased by **80**; after Astra, by **120**. Each reward is added only once.
 - [ ] On the first viewing (before this girl's beat has ever finished on this machine), repeatedly press Enter, Space, other keys, and gamepad A. The beat does not skip and plays the full 2.5 s plus the 0.5 s return.
@@ -324,7 +326,7 @@ Click inside the Game view before pressing keys.
 - [ ] While paused, move the mouse, press movement, jump, dash, attack, parry, deathblow, and lock-on keys, and try the gamepad. The player does not move or act, and the camera does not rotate.
 - [ ] In the pause menu, choose **Settings** with mouse, keyboard, or gamepad. The same Hair colour picker opens and the game stays paused. Move, jump, and attack: nothing happens in the game.
 - [ ] Change the preview, then press **Esc** or gamepad **Start**. The pause menu returns with **Settings** highlighted, still paused, and the hair keeps its previous colour.
-- [ ] Open **Settings** again, choose another colour, and confirm with Enter, gamepad **A**, or **Apply**. The pause menu returns and the hero's hair changes to that colour; the game stays paused. Choose **Resume**: time, cursor, and controls return to normal.
+- [ ] Open **Settings** again, choose another colour, and confirm with Enter, gamepad **A**, or **Apply**. The pause menu returns and the capsule hero's hair changes to that colour (known issue: the imported model's hair does not change); the game stays paused. Choose **Resume**: time, cursor, and controls return to normal.
 - [ ] Change the hair back to the original colour through **Settings**, or note the colour now in use. Stop Play Mode once while the Settings picker is open, then start Play Mode from Title again: the game is not frozen and accepts input.
 - [ ] Click **Resume**. The cursor locks and hides again, and the game continues at normal speed. The player does not attack. Click once more after resuming: a light attack should now happen normally.
 - [ ] Pause and resume again with **Esc**. Do the same once with the gamepad **Start** button if a gamepad is available. Resume once more with keyboard and gamepad confirm from the highlighted **Resume** item; the player should not jump. On both the pick screen and a later card, Esc pauses and the cursor stays visible after resuming.

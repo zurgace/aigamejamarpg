@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Game.Bosses
 {
     /// <summary>
-    /// Sector 2 Rhea. Interim kit: Piston jab into hook, and Grab and toss.
+    /// Sector 2 Rhea. Jab into hook, uppercut, ground slam, and Grab and toss.
     /// </summary>
     public class RheaBossController : MonoBehaviour, ICombatTarget, IDeathblowTarget, ISector2Boss, IBossHud
     {
@@ -32,7 +32,7 @@ namespace Game.Bosses
         public string CurrentHitId => _hitId;
 
         enum State { Intro, Idle, Attack, Recovery, Broken, ForcedBroken, Deathblow, Transition, Shutdown }
-        enum Move { None, JabHook, Grab }
+        enum Move { None, JabHook, Grab, Uppercut, Slam }
 
         BossArchetypeData _archetype;
         SectorData _sector;
@@ -51,6 +51,7 @@ namespace Game.Bosses
         int _attackId;
         string _hitId;
         bool _struck;
+        bool _slamHit;
         bool _deathblowApplied;
         bool _pendingTransition;
         bool _pendingShutdown;
@@ -134,7 +135,7 @@ namespace Game.Bosses
                     TickAttack();
                     break;
                 case State.Recovery:
-                    if (_timer >= 1.10f)
+                    if (_timer >= RecoverySeconds())
                         EnterIdle();
                     break;
                 case State.Broken:
@@ -160,6 +161,10 @@ namespace Game.Bosses
             float dist = Vector3.Distance(Flat(transform.position), Flat(_player.position));
             if (dist < 2.6f)
                 Begin(Move.Grab);
+            else if (dist < 2.8f)
+                Begin(Move.Uppercut);
+            else if (dist < 3.5f)
+                Begin(Move.Slam);
             else
                 Begin(Move.JabHook);
         }
@@ -179,9 +184,20 @@ namespace Game.Bosses
             _struck = false;
             _timer = 0f;
             _attackId = CombatEvents.NextAttackId();
+            _slamHit = false;
             if (_move == Move.Grab)
             {
                 _hitId = "grab";
+                CurrentTelegraph = TelegraphKind.RedUnparryable;
+            }
+            else if (_move == Move.Uppercut)
+            {
+                _hitId = "uppercut";
+                CurrentTelegraph = TelegraphKind.WhiteParryable;
+            }
+            else if (_move == Move.Slam)
+            {
+                _hitId = "slam";
                 CurrentTelegraph = TelegraphKind.RedUnparryable;
             }
             else if (_hitIndex == 0)
@@ -207,9 +223,13 @@ namespace Game.Bosses
             {
                 _struck = true;
                 CombatEvents.RaiseEnemyAttackActive(gameObject, _attackId);
-                Strike();
+                if (_move != Move.Slam)
+                    Strike();
             }
-            if (_timer < startup + 0.12f)
+            if (_move == Move.Slam)
+                TickSlam(startup);
+            float active = _move == Move.Slam ? 0.40f : 0.12f;
+            if (_timer < startup + active)
                 return;
             if (_move == Move.JabHook && _hitIndex == 0)
             {
@@ -226,6 +246,8 @@ namespace Game.Bosses
         {
             if (_move == Move.Grab)
                 return 0.80f;
+            if (_move == Move.Uppercut || _move == Move.Slam)
+                return 0.90f;
             if (_hitIndex == 0)
                 return 0.70f;
             return _phase >= 2 ? 0.55f : 0.60f;
@@ -236,11 +258,11 @@ namespace Game.Bosses
             if (_playerVitals == null || !_playerVitals.IsAlive)
                 return;
             Vector3 to = Flat(_player.position) - Flat(transform.position);
-            float range = _move == Move.Grab ? 2.4f : 2.8f;
+            float range = _move == Move.Grab ? 2.4f : _move == Move.Uppercut ? 2.6f : 2.8f;
             if (to.magnitude > range || Vector3.Dot(transform.forward, to.normalized) < 0.2f)
                 return;
-            float damage = _move == Move.Grab ? 30f : _hitIndex == 0 ? 15f : 18f;
-            float posture = _move == Move.Grab ? 20f : _hitIndex == 0 ? 25f : 30f;
+            float damage = _move == Move.Grab ? 30f : _move == Move.Uppercut ? 20f : _hitIndex == 0 ? 15f : 18f;
+            float posture = _move == Move.Grab ? 20f : _move == Move.Uppercut ? 22f : _hitIndex == 0 ? 25f : 30f;
             _playerVitals.ReceiveAttack(new AttackInfo
             {
                 Attacker = gameObject,
@@ -259,7 +281,7 @@ namespace Game.Bosses
                 return;
             _hp = Mathf.Max(0f, _hp - attack.Damage);
             if (_state != State.Broken && _armorTimer <= 0f)
-                AddPosture(attack.PostureDamage);
+                AddPosture(SuperArmored ? attack.PostureDamage * 0.5f : attack.PostureDamage);
             if (_hp <= 0f)
                 EnterForcedBreak();
             else if (_posture >= MaxPosture && _state != State.Broken)
@@ -277,9 +299,13 @@ namespace Game.Bosses
         {
             if (CurrentTelegraph != TelegraphKind.WhiteParryable || _armorTimer > 0f)
                 return;
-            float posture = result == ParryResult.Perfect
-                ? (_phase >= 2 && _hitIndex > 0 ? 54f : _hitIndex > 0 ? 45f : 37.5f)
-                : (_phase >= 2 && _hitIndex > 0 ? 36f : _hitIndex > 0 ? 30f : 25f);
+            float posture;
+            if (_move == Move.Uppercut)
+                posture = result == ParryResult.Perfect ? (_phase >= 2 ? 39.6f : 33f) : (_phase >= 2 ? 26.4f : 22f);
+            else
+                posture = result == ParryResult.Perfect
+                    ? (_phase >= 2 && _hitIndex > 0 ? 54f : _hitIndex > 0 ? 45f : 37.5f)
+                    : (_phase >= 2 && _hitIndex > 0 ? 36f : _hitIndex > 0 ? 30f : 25f);
             AddPosture(posture);
         }
 
@@ -319,6 +345,46 @@ namespace Game.Bosses
                 _state = State.Transition;
                 _timer = 0f;
             }
+        }
+
+        bool SuperArmored => _state == State.Attack && (_move == Move.Uppercut || _move == Move.Slam || _move == Move.Grab);
+
+        float RecoverySeconds()
+        {
+            if (_move == Move.Uppercut)
+                return 0.90f;
+            if (_move == Move.Slam)
+                return 1.20f;
+            return 1.10f;
+        }
+
+        void TickSlam(float startup)
+        {
+            if (_slamHit || _playerVitals == null || !_playerVitals.IsAlive)
+                return;
+            float active = _timer - startup;
+            Vector3 to = Flat(_player.position) - Flat(transform.position);
+            float dist = to.magnitude;
+            float feet = _player.position.y;
+            var motor = _player.GetComponent<CharacterController>();
+            if (motor != null)
+                feet = _player.position.y + motor.center.y - motor.height * 0.5f;
+            bool inner = active <= 0.10f && dist <= 2.5f;
+            float ring = Mathf.Lerp(2.5f, 6.0f, Mathf.Clamp01(active / 0.40f));
+            bool shock = dist <= ring && feet <= 0.6f;
+            if (!inner && !shock)
+                return;
+            _slamHit = true;
+            _playerVitals.ReceiveAttack(new AttackInfo
+            {
+                Attacker = gameObject,
+                Damage = 28f,
+                PostureDamage = 40f,
+                Telegraph = TelegraphKind.RedUnparryable,
+                HitPoint = _player.position,
+                HitDirection = to.sqrMagnitude > 0.01f ? to.normalized : transform.forward,
+                AttackId = _attackId
+            });
         }
 
         void EnterIdle()

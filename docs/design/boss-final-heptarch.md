@@ -392,7 +392,7 @@ Reuse the Astra states, including `SpectacleWindup`, `SpectacleSlowMo`, `Spectac
 | `OnEndingReunion` | **New (proposed)** | picked girl id | Reunion music M13 |
 | `OnEndingRedShift` | Proposed by Audio | — | Lights turn red |
 | `OnEndingMaskSlip` | Proposed by Audio | — | Ceramic crack |
-| `OnEndingFinished` | **New (proposed)** | chosen girl, roster version | Results screen with chosen girl and roster version |
+| `OnEndingFinished` | **New (proposed)** | chosen girl, roster version | Fires once when the results screen opens, after credits. Results show the chosen girl and roster version |
 
 **Audio cues (proposed mapping):** `telegraph_white`, `telegraph_red`, `player_guard` (Guard result), `enemy_block` (only if the engine ever blocks; it does not in this spec), `deathblow_standard` / `deathblow_final`, `phase_transition_stinger` (needs a 4-bar 140 BPM version), Cradle Chamber ambience loop and per-plinth hologram loops (Audio integration doc), `boss_shutdown`, ending `ending_red_shift_01` and `ending_ceramic_crack_01`. Player low-HP heartbeat at ≤ 30% HP.
 
@@ -400,20 +400,21 @@ Reuse the Astra states, including `SpectacleWindup`, `SpectacleSlowMo`, `Spectac
 
 One shared ending Timeline (GDD §7.4), binding the chosen girl's existing prefab with her sweet and possessive expressions. Budget 2.5 min including credits (GDD §11). Livestream-safe: no violence, no gore, nothing sexual; the threat is implied by expression, lighting and words (GDD §6.2).
 
-| Time from final impact | Beat | Camera and audio |
+| Time from start of final deathblow | Beat | Camera and audio |
 |---|---|---|
 | 0.00 s | Final deathblow starts | Side shot on hero and core |
 | 0.40 s | `OnDeathblowImpact` (`isFinal = true`): core opens with sparks and light; engine begins to shut down | `deathblow_final`, hit-stop 0.12 s |
 | 0.90 s | Lock ends. `OnBossShutdown`: engine kneels and collapses, lights dim; operator holograms flicker out one by one in plinth order over 1.5 s; adds shut down | Pull back to a wide shot of the chamber |
 | 2.5 s | `OnCradleOpened`: cradle doors split and open over 2.0 s; warm light spills out | Slow push toward the cradle |
 | 4.5 s | Chosen girl steps out onto the dais, unharmed, in her normal outfit | `OnEndingStarted` |
-| 5.0–11.0 s | **Reunion:** she runs to the hero and stops about 1.2 m away, gentle smile: "You came all the way down for me." `OnEndingReunion` | M13; two-shot at eye level, 3 m |
+| 5.0–11.0 s | **Reunion:** she runs to the hero and stops about 1.2 m away, gentle smile; her personal reunion line from [`cinematic-spec.md`](cinematic-spec.md) §6.3 (fallback: "You came all the way down for me."). `OnEndingReunion` | M13; two-shot at eye level, 3 m |
 | 11.0–12.0 s | Hold on the warm two-shot | Music thins |
 | 12.0 s | `OnEndingRedShift`: chamber lights shift to red over 1.0 s | `ending_red_shift_01` |
-| 13.0–17.0 s | **Mask slip:** close-up; her smile changes to a calm, possessive one. Subtitle: "Now nobody else gets to choose. Not them. Not you." Unsettling and slightly comedic in its sudden calm; no threat is acted on | Slow push-in to close-up; M14 detuned motif |
+| 13.0–17.0 s | **Mask slip:** close-up; her smile changes to a calm, possessive one. Subtitle: her personal mask-slip line from [`cinematic-spec.md`](cinematic-spec.md) §6.3 (fallback: "Now nobody else gets to choose. Not them. Not you."). Unsettling and slightly comedic in its sudden calm; no threat is acted on | Slow push-in to close-up; M14 detuned motif |
 | 17.0 s | `OnEndingMaskSlip`: soft ceramic-crack sound; hold 1.0 s | `ending_ceramic_crack_01` |
 | 18.0 s | Cut to black | — |
-| 18.5 s | Title card, then credits. `OnEndingFinished`: results screen shows the chosen girl and roster version (GDD §7.2) | M15 |
+| 18.5 s | Title card, then credits | M15 |
+| After credits | **Results screen** opens: shows the chosen girl and roster version (GDD §7.2). Fire `OnEndingFinished(chosenId, rosterVersion)` once, when this screen opens | — |
 
 - The ending is skippable only after the first viewing (**proposed**), and skipping goes to the title card.
 - Magenta accents on the chosen girl are allowed here; the red light is the ending's own cue (GDD §14).
@@ -462,6 +463,6 @@ The **Heptarch Engine remains the final boss** for every pick. Its stats, moves 
 - **Operators, Option B:** the unpicked rivals who are not sector bosses: **4 in both MVP and Target**. Build plinths from the saved list length.
 - **Operators, Option A:** the first five defeated girls appear as holograms in their gear-stripped plug suits; the others appear in the portrait strip (**PROPOSED**).
 - **Ability balance (PROPOSED):** stolen abilities deal **60% HP damage and 50% posture damage** to the engine, capped at **90 HP per health segment**. See GDD §10.2.
-- The results screen shows the chosen girl and roster version instead of a lineup seed. The ending always uses the chosen girl.
+- The results screen shows the chosen girl and roster version. The ending always uses the chosen girl.
 
 *Written with Grok Bot, Jan 1, 2027.*

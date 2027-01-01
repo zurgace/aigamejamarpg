@@ -1,4 +1,4 @@
-# Parallel Work Breakdown — GDD v0.6.5
+# Parallel Work Breakdown — GDD v0.6.6
 
 *Written with Grok Bot, Jan 1, 2027 (America/Detroit). Schedule dates are **PROPOSED**.*
 
@@ -94,8 +94,8 @@ Work down each list. If an item is blocked, move to the next independent item an
 
 #### Designer
 
-1. **Today, Jan 1 — this run:** end-to-end integration checklist (`integration-checklist.md`, written), cinematic spec (`cinematic-spec.md`, being written in parallel) and Kaede fight doc (`boss-slot1-kaede.md`, being written in parallel).
-2. **Today, Jan 1 — later runs:** Vela fight doc (`boss-slot3-vela.md`, already being written), Sector 2 and Sector 3 encounters, Mireille fight doc, Noa fight doc.
+1. **Done, Jan 1:** end-to-end integration checklist (`integration-checklist.md`), cinematic spec (`cinematic-spec.md`) and Kaede fight doc (`boss-slot1-kaede.md`).
+2. **Done, Jan 1:** Vela (`boss-slot3-vela.md`), Mireille (`boss-slot1-mireille.md`) and Noa (`boss-slot2-noa.md`) fight docs, plus Sector 2 and Sector 3 encounters (`sector2-encounters-spec.md`, `sector3-encounters-spec.md`). Final-approach squads still need an encounter spec.
 3. Stolen abilities and printer UI spec.
 4. Target extras spec.
 5. Balance and documentation fixes from playtests.
@@ -147,7 +147,9 @@ Hero and Lian concept work are removed from the active queue; support Lian's cle
 3. Finish full default movesets for Lian, Iris, Astra and Heptarch; Titan giant punch; stolen abilities and printer. Add the Target override for slot 2 health: `Sector2.asset` currently stores the MVP value, 280.
 4. Swap in Lian's cleaned model, then Iris and robots, as they arrive. This can run in parallel with other Unity work.
 5. Replace substitute stubs: Kaede, Rhea and Vela, then Mireille and Noa. **Depends on:** M2 defaults and each fight spec.
-6. Kidnapping and mask-slip ending for all eight girls. **Depends on:** `cinematic-spec.md`, portraits or models.
+6. Kidnapping and mask-slip ending for all eight girls. **Depends on:** `cinematic-spec.md` (done), portraits or models.
+   - **Unity fix — kidnapping:** `PairingLoungeBootstrap` still runs the old **22 s, two-boss** kidnapping. Replace it with the **26 s, three-boss** timeline and bind all three bosses from the saved lineup.
+   - **Unity fix — ending:** `EndingBeat` starts about **0.9 s late**, at the end of the final deathblow lock. Start its clock when the final deathblow starts.
 7. Integrate remaining environments, skyboxes and SFX.
 8. Target extras in the order listed in §a.
 9. Daily Windows smoke build throughout; release candidate after Jan 24.
@@ -184,11 +186,11 @@ Substitutes are needed only when the player picks the default girl of that slot.
 
 | Order | Girl | Slot chain | Current status | Target date (PROPOSED) |
 |---:|---|---|---|---|
-| 1 | **Kaede** | Lian → **Kaede** → Mireille | Dedicated `boss-slot1-kaede.md` being written Jan 1; needs its unique Unity kit | Jan 11 |
-| 2 | **Rhea** | Iris → **Rhea** → Noa | Spec done: `boss-sector2-rhea.md`. Unity uses **Iris's fight as a stub** | Jan 11 |
-| 3 | **Vela** | Astra → **Vela** | Dedicated `boss-slot3-vela.md` being written Jan 1; needs its unique Unity kit | Jan 11 |
-| 4 | **Mireille** | Second reserve in slot 1 | Shared Duelist spec and GDD §6.4; dedicated fight doc due Jan 1 | Jan 15 |
-| 5 | **Noa** | Second reserve in slot 2 | Gun-kata subsection in `boss-sector2-rhea.md` §12.2; dedicated fight doc due Jan 1. Unity uses **Iris's fight as a stub** | Jan 15 |
+| 1 | **Kaede** | Lian → **Kaede** → Mireille | Spec **done**: `boss-slot1-kaede.md`; needs its unique Unity kit (`KaedeArchetype.asset`) | Jan 11 |
+| 2 | **Rhea** | Iris → **Rhea** → Noa | Spec done: `boss-sector2-rhea.md` (Rhea only). Unity uses **Iris's fight as a stub** | Jan 11 |
+| 3 | **Vela** | Astra → **Vela** | Spec **done**: `boss-slot3-vela.md`; needs its unique Unity kit | Jan 11 |
+| 4 | **Mireille** | Second reserve in slot 1 | Spec **done**: [`boss-slot1-mireille.md`](boss-slot1-mireille.md); needs its unique Unity kit (`MireilleArchetype.asset`) | Jan 15 |
+| 5 | **Noa** | Second reserve in slot 2 | Spec **done**: [`boss-slot2-noa.md`](boss-slot2-noa.md); needs its unique Unity gun-kata kit. Unity uses **Iris's fight as a stub** | Jan 15 |
 
 **Interim fallback (PROPOSED), for new runs only:**
 
@@ -197,7 +199,7 @@ Substitutes are needed only when the player picks the default girl of that slot.
 3. If no later girl in that chain is ready, keep the normally assigned substitute and give her a **placeholder kit**: the default boss's moves on the shared rig, with her own name, portrait, banter and colour. This is how Rhea uses Iris's stub now.
 4. Never use the picked girl as a boss, never duplicate a girl, and never skip a sector or boss. Recalculate the four Heptarch operators from the actual lineup.
 5. Every fallback grants the slot's traversal unlock and XP. It gives the substitute's own signature ability if ready; otherwise give a generic copy of that slot's default signature ability.
-6. Vela's fallback keeps Astra's Titan growth and giant punch. Sector 2 fallbacks never get Titan growth.
+6. If only Vela's turrets are deferred, disable only her turret module; she keeps her own fight. Vela's fallback keeps Astra's Titan growth and giant punch. Sector 2 fallbacks never get Titan growth.
 7. Save the resolved lineup at run start and read that saved lineup in every arena. Retries and reloads keep it.
 
 The full matrix is in [`integration-checklist.md`](integration-checklist.md) §3.
@@ -218,17 +220,17 @@ Existing boss specs: Lian (`boss1-duelist-spec.md`), Iris (`boss-sector2-iris.md
 
 ### Designer specs still to deliver, in priority order
 
-Parallel writers are producing the cinematic spec and the Kaede and Vela documents. The Designer coordinator edits the GDD and this breakdown.
+The cinematic spec and the Kaede, Vela, Mireille and Noa documents are done and integrated into GDD v0.6.6. The Designer coordinator edits the GDD and this breakdown.
 
 | Priority | Spec | Delivery |
 |---:|---|---|
 | — | [`integration-checklist.md`](integration-checklist.md): end-to-end integration and substitute fallback | **Written today, Jan 1** |
-| 1 | `cinematic-spec.md`: opening, kidnapping and ending | **Today, Jan 1 — this run**, parallel writer in progress |
-| 2 | `boss-slot1-kaede.md`: Kaede fight | **Today, Jan 1 — this run**, parallel writer in progress |
-| 3 | `boss-slot3-vela.md`: Vela fight | **Today, Jan 1 — later run**; already being written in parallel |
-| 4 | Sector 2 and Sector 3 encounter specs, including final-approach squads | **Today, Jan 1 — later run** |
-| 5 | Mireille fight doc | **Today, Jan 1 — later run** |
-| 6 | Noa fight doc | **Today, Jan 1 — later run** |
+| 1 | [`cinematic-spec.md`](cinematic-spec.md): opening, kidnapping and ending | **Done, Jan 1; integrated into GDD v0.6.6** |
+| 2 | [`boss-slot1-kaede.md`](boss-slot1-kaede.md): Kaede fight | **Done, Jan 1; integrated into GDD v0.6.6** |
+| 3 | [`boss-slot3-vela.md`](boss-slot3-vela.md): Vela fight | **Done, Jan 1; integrated into GDD v0.6.6** |
+| 4 | [`sector2-encounters-spec.md`](sector2-encounters-spec.md) and [`sector3-encounters-spec.md`](sector3-encounters-spec.md) | **Done, Jan 1**; final-approach squad encounter spec remains |
+| 5 | [`boss-slot1-mireille.md`](boss-slot1-mireille.md): Mireille fight | **Done, Jan 1; integrated into GDD v0.6.6** |
+| 6 | [`boss-slot2-noa.md`](boss-slot2-noa.md): Noa fight | **Done, Jan 1; integrated into GDD v0.6.6** |
 | 7 | Stolen abilities and printer UI spec | **Then, Jan 3 (PROPOSED)** |
 | 8 | Target extras spec | **Jan 9 (PROPOSED)** |
 

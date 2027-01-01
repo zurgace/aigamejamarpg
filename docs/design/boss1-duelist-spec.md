@@ -6,14 +6,14 @@
 
 > **Engine:** Unity URP. **Source:** GDD v0.5, especially §4, §6, §7, §8.1 and §13. If this spec and GDD v0.5 disagree, the GDD wins.
 > **Values:** Unmarked numbers come from GDD v0.5. Values marked **proposed** are new implementation defaults. Whole tables or bullets marked **proposed** contain proposed values except where a value is identified as GDD.
-> **Scope:** One shared Duelist moveset for Lian, Kaede and Mireille. Lian is the worked example. Pacing budget: 5.5 min for the Sector 1 boss, including learning and retries (GDD §11).
+> **Scope (v0.6.6):** this document defines **Lian's moveset** and the shared Sector 1 framework. Kaede uses [`boss-slot1-kaede.md`](boss-slot1-kaede.md) and `KaedeArchetype.asset`; Mireille uses [`boss-slot1-mireille.md`](boss-slot1-mireille.md) and `MireilleArchetype.asset`. The three girls share the arena, slot stats, rewards and controller framework, not one moveset. Pacing budget: 5.5 min for the Sector 1 boss, including learning and retries (GDD §11).
 
 ## 1. Modular framework
 
 | Layer | Data | Shared by all Duelists? |
 |---|---|---|
 | Sector stats and rewards | `SectorData` for Sector 1 | Yes: HP, segments, posture, scrap, slot traversal reward |
-| Fighting style | `BossArchetypeData` → `BossMoveData[]` | Yes: attacks, timing, hitboxes, damage, AI, telegraph colors |
+| Fighting style | `BossArchetypeData` → `BossMoveData[]` | No: separate assets for Lian (`DuelistArchetype`), Kaede (`KaedeArchetype`) and Mireille (`MireilleArchetype`); only telegraph color rules are shared |
 | Girl presentation | `GirlData` | No: model, weapon mesh, palette, cosmetic VFX/audio, portraits, banter |
 
 - Read the boss from the saved `RunLineup`. The lineup is rolled once at character selection from the seven girls not picked, filtered to Duelists. Retries and reloads keep the same girl.
@@ -76,11 +76,13 @@ Upgrades apply on top. Aerial parry is target tier (GDD §4.2 and §12) and disa
 - **Spam penalty:** each press within 0.30 s of the previous press, including exactly 0.30 s, shortens the total window opened by that repeated press by 30%, minimum 0.08 s. The window recovers after 0.60 s without pressing. A press more than 0.30 s but less than 0.60 s after the previous one keeps the existing penalty without adding another. These timers use scaled gameplay time.
   - Total window: 0.20 → 0.14 → 0.098 → 0.08 s.
   - Scale both sub-windows by the same factor, keeping perfect at half of the total. At the minimum, perfect is 0–0.04 s (inclusive) and normal is >0.04–0.08 s.
-- **Telegraphs:** white = parryable, red = unparryable, must dodge or jump. Red telegraphs are visible at least **0.5 s before impact**. All proposed red startups below are at least 0.7 s and show red from their first frame.
+- **Telegraphs:** white = parryable, red = unparryable, must dodge or jump. White telegraphs need at least **0.33 s** and red telegraphs at least **0.80 s** before impact (GDD §4.2). All attacks below show their color from the first frame. **Flag (v0.6.6):** the red **Low spinning sweep** still has **0.70 s (42f)**; extend it to at least **0.80 s (48f)**.
 - **Proposed cue design:** white flash plays 12f (0.20 s) before impact on every white hit; red uses a triangular warning icon and a low alarm, white uses a diamond icon and a bright chime. Add an edge-of-screen indicator if the boss is off-screen.
 - Girl-colored trails are separate from telegraphs and never replace them.
 
-## 4. Shared attack table
+## 4. Lian's attack table
+
+**This table is Lian's kit.** Kaede's and Mireille's attacks are in [`boss-slot1-kaede.md`](boss-slot1-kaede.md) §4 and [`boss-slot1-mireille.md`](boss-slot1-mireille.md) §4. Use this table for either substitute only as an interim placeholder if her own kit is missing.
 
 HP damage, player posture and base tells come from GDD §8.1. The dash charge startup is also GDD (0.8 s). Parry windows are GDD. **All other timing, audio cues, ranges, shapes, follow-ups and boss posture values in this table are proposed.** The GDD colors only the dash charge explicitly; **proposed:** blade combo and thrust flurry are white, and low spinning sweep and leaping overhead cut are red, matching their listed responses.
 
@@ -185,7 +187,7 @@ For other bosses, use the same base multipliers on that attack's posture value: 
 
 **Trailer timing (calculated, assuming the next attack is scripted as Blade combo):** in Phase 1, perfect-parry the whole first blade combo (0 s, 0.50 s, 1.40 s; hit 3 is the delayed cut with 0.80 s startup), then the first hit of the next blade combo after 1.5 s stagger + 0.80 s neutral + 0.60 s startup. That is **4 perfect parries, 4.30 s of gameplay time** from first parry to break. In Phase 2, the first three are at 0 s, 0.45 s and 1.30 s (hit 3 startup 0.75 s), followed by 1.5 s stagger + 0.50 s neutral + 0.60 s startup = **3.90 s**. Add 0.30 s real time for the three earlier perfect-parry hit-stops if none overlap. The gap before the fourth parry is 2.90 s in Phase 1 and 2.60 s in Phase 2, both under the 3.0 s regeneration delay. Random AI or player positioning can make a normal playthrough longer; script the fourth attack for a trailer.
 
-**Audio and Unity (proposed):** emit `OnBossPostureChanged` with the resulting posture and maximum after every nonzero change. Enemy attacks contacting the player play their contact audio and VFX only from `OnParryResolved` (§10.3). Use distinct sounds for a clean player hit, a blocked player hit, a normal parry, a perfect parry, a player guard, a hit on the player, and a posture break. If the boss blocks, play only the boss-block sound; if an attack is avoided, play no posture-impact sound. Store these values as per-move and per-hit data shared by all Duelist girls.
+**Audio and Unity (proposed):** emit `OnBossPostureChanged` with the resulting posture and maximum after every nonzero change. Enemy attacks contacting the player play their contact audio and VFX only from `OnParryResolved` (§10.3). Use distinct sounds for a clean player hit, a blocked player hit, a normal parry, a perfect parry, a player guard, a hit on the player, and a posture break. If the boss blocks, play only the boss-block sound; if an attack is avoided, play no posture-impact sound. Store these values as per-move and per-hit data in each girl's archetype; the values here are Lian's.
 
 <!-- posture-matrix:end -->
 
@@ -371,7 +373,7 @@ Used by the Sector 1 layout spec as the interface at the end of Skybridge Causew
 
 ## 9. Animation list (**proposed**)
 
-All clips use the shared adult humanoid rig and one two-handed long-blade grip. Author attacks with separate timing segments or let the runtime warp each segment to move data. Counts are planning estimates.
+Lian's clips use the shared adult humanoid rig and a two-handed glaive grip. Author attacks with separate timing segments or let the runtime warp each segment to move data. Counts are planning estimates.
 
 | Shared Duelist group | Clips | Count |
 |---|---|---|
@@ -399,7 +401,7 @@ All clips use the shared adult humanoid rig and one two-handed long-blade grip. 
 
 - **Animation budget:** 32 shared Duelist clips + 1 hero clip + 4 Lian-specific clips/poses = **37**. Add 5 only if the stretch horse entrance is built.
 - **MVP cut:** drop both Lian-specific body animations and use the shared ones; drop backward walk and one strafe (mirror the other), or use a reduced blend tree. Facial poses can be blend shapes.
-- Lian props: crescent glaive fitted to the shared hand socket, plus crimson/bronze cosmetic trails and sparks. Kaede and Mireille reuse the shared set with their own weapons.
+- Lian props: crescent glaive fitted to the shared hand socket, plus crimson/bronze cosmetic trails and sparks. Kaede and Mireille may reuse shared locomotion and reactions, but use their own weapons and attack clips: Kaede's curved blade and Mireille's slender rapier.
 - Keep braids and coat tails as secondary motion. Check that they do not cover the weapon tip during telegraphs.
 
 ## 10. Unity implementation notes
@@ -477,7 +479,7 @@ All clips use the shared adult humanoid rig and one two-handed long-blade grip. 
 
 ## 11. Tuning and playtest checklist
 
-- [ ] Greybox the fight with Lian, then swap in Kaede or Mireille: same timings, hitboxes and damage; different weapon, palette and banter.
+- [ ] Greybox the fight with Lian, then swap in Kaede or Mireille: same slot stats, arena and rewards; each loads her own timings, hitboxes, weapon, palette and banter.
 - [ ] Verify every hit at 60 FPS against the table, and check that timing stays consistent at lower render rates.
 - [ ] Verify perfect (0–0.10 s), normal (>0.10–0.20 s), guard and spam-shortened parries, including exact boundaries and attacks from behind.
 - [ ] Check that Lian's crimson palette is distinguishable from red telegraphs, and that white telegraphs read against the floor.
@@ -498,10 +500,10 @@ All clips use the shared adult humanoid rig and one two-handed long-blade grip. 
 
 ## 12. Locked fighting styles (GDD v0.5.8)
 
-Telegraphs keep the existing design: white `#FFFFFF` = parryable, red `#E0402F` = dodge / unparryable (GDD §8 top and §9.1). All new numbers are **PROPOSED**. Slot stats stay 2 × 300 HP and posture 100 for all three Duelists. The §4 shared table is now **Lian's kit**; Kaede and Mireille use their own kits below.
+Telegraphs keep the existing design: white `#FFFFFF` = parryable, red `#E0402F` = dodge / unparryable (GDD §8 top and §9.1). All new numbers are **PROPOSED**. Slot stats stay 2 × 300 HP and posture 100 for all three Duelists. The §4 table is **Lian's kit**; Kaede and Mireille use their own kits below and the full specs [`boss-slot1-kaede.md`](boss-slot1-kaede.md) and [`boss-slot1-mireille.md`](boss-slot1-mireille.md). Mireille fights with a **slender rapier**.
 
 - **Lian:** proud general, crescent glaive, on foot. White sweeping arcs (wide glaive combo, 150° arcs, 4 m reach) and a white spinning combo of three spins. Red charging thrust (the dash charge, 0.8 s tell) and red spinning low sweep (jump). The horse stays a back-burner stretch entrance only.
-- **Kaede:** stoic iaido swordswoman, teleport dashes. White quick-draw slashes, including a two-slash draw string. Red delayed area slash: she sheathes, a red circle of radius 3.5 m forms around her, and the slash lands after 1.0 s; leave the circle. Teleport dash: reappears up to 6 m away in 0.25 s with no hitbox. **No spectral blades.**
-- **Mireille:** ballet fencer. White thrust flurry and pirouette cuts. Rapier echoes repeat each move **a fixed 0.40 s later**; each echo is white and is parried on its own beat with a fresh press. Red leaping lunge and red rapier-echo volley (three red echoes, 0.40 s apart). **Riposte:** en garde stance held 1.2 s, blade tip level, soft chime, no telegraph color; a player hit during the stance triggers a white counter thrust (0.30 s startup) that can be parried. If nobody attacks, the stance ends and she recovers for 0.8 s, open to hits.
+- **Kaede:** stoic iaido swordswoman, teleport dashes. White quick-draw slashes, including a two-slash draw string. Red delayed area slash: she sheathes, a red circle of radius 3.5 m forms around her, and the slash lands after 1.0 s; leave the circle. Teleport dash: shows a 0.30–0.40 s warning, then reappears up to 6 m away in 0.25 s with no hitbox; her attack warning starts on arrival. **No spectral blades.**
+- **Mireille:** ballet fencer. White thrust flurry and pirouette cuts. Rapier echoes repeat each hit of her white thrust and pirouette attacks **a fixed 0.40 s later**; each echo is white and is parried on its own beat with a fresh press. Red attacks, the stance and the counter do not echo. Perfect-parrying the final echo extends her recovery by **0.20 s**. Red leaping lunge and red rapier-echo volley (three red echoes, 0.40 s apart). **Riposte:** en garde stance held 1.2 s, blade tip level, soft chime, no telegraph color; a player hit during the stance deals no damage or posture and triggers a white counter thrust (**0.40 s** startup) that can be parried. If nobody attacks, the stance ends and she recovers for 0.8 s, open to hits.
 - **Tempo (v0.5.9, closed):** Sector 1 and the Lian (Boss #1) fight stay at **180 BPM**: first intro **5.33 s**, retry **2.67 s**, transition **2.67 s**. Sector 3 (Astra) stays at 150 BPM, with the Titan phases in half time. Music production is on hold while Peter and Elf decide who owns it, so these tempos are timing targets, not final tracks (GDD §8.1).
 

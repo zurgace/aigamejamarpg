@@ -76,7 +76,11 @@ namespace Game.UI
 
             if (player != null)
             {
-                DrawBar(28, 44, width - 24, 16, player.Hp / Mathf.Max(1f, player.MaxHp), new Color(0.75f, 0.2f, 0.22f), $"HP {player.Hp:0}/{player.MaxHp:0}");
+                Color hpColor = new Color(0.75f, 0.2f, 0.22f);
+                var miyako = FindAnyObjectByType<Game.Bosses.MiyakoBossController>();
+                if (Game.Flow.CurseCueSettings.TemporaryLethalFlash && miyako != null && miyako.LethalHealWarning && Mathf.PingPong(Time.unscaledTime * 4f, 1f) > 0.45f)
+                    hpColor = new Color(0.714f, 1f, 0.231f);
+                DrawBar(28, 44, width - 24, 16, player.Hp / Mathf.Max(1f, player.MaxHp), hpColor, $"HP {player.Hp:0}/{player.MaxHp:0}");
                 DrawBar(28, 68, width - 24, 16, player.Posture / Mathf.Max(1f, player.MaxPosture), new Color(0.85f, 0.7f, 0.2f), $"Posture {player.Posture:0}/{player.MaxPosture:0}");
                 var progress = Game.Flow.RunState.Ensure();
                 GUI.Label(new Rect(28, 90, width - 24, 20), $"Lv {progress.Level}  XP {progress.Xp}  Scrap {progress.Scrap}");

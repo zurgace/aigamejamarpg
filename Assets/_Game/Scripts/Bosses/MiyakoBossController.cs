@@ -40,6 +40,8 @@ namespace Game.Bosses
         public string LastBanter { get; private set; } = "";
         public bool NameplateVisible { get; private set; }
         public int PerfectParryCount => _perfectCount;
+        public bool LethalHealWarning { get; private set; }
+        float _lethalWarnedAt = -1f;
 
         enum State { Intro, Idle, Attack, Recovery, Broken, ForcedBroken, Deathblow, Transition, Shutdown }
 
@@ -287,7 +289,8 @@ namespace Game.Bosses
                 case Move.Heal:
                 case Move.DesperateHeal:
                     float channel = _move == Move.DesperateHeal ? 2.00f : 2.50f;
-                    if (_timer >= channel)
+                    TickLethalWarning();
+                    if (_timer >= channel && LethalWarningReady())
                         CompleteHeal();
                     break;
             }
@@ -320,8 +323,30 @@ namespace Game.Bosses
                 BeginRecovery(0.80f);
         }
 
+        void TickLethalWarning()
+        {
+            bool lethal = Game.Flow.CurseCueSettings.TemporaryLethalFlash
+                && _playerVitals != null
+                && _playerVitals.CurseStacks > 0
+                && 6f * _playerVitals.CurseStacks >= _playerVitals.Hp;
+            if (lethal && !LethalHealWarning)
+                _lethalWarnedAt = Time.time;
+            if (!lethal)
+                _lethalWarnedAt = -1f;
+            LethalHealWarning = lethal;
+        }
+
+        bool LethalWarningReady()
+        {
+            if (!Game.Flow.CurseCueSettings.TemporaryLethalFlash || !LethalHealWarning)
+                return true;
+            return _lethalWarnedAt >= 0f && Time.time - _lethalWarnedAt >= 1f;
+        }
+
         void CompleteHeal()
         {
+            LethalHealWarning = false;
+            _lethalWarnedAt = -1f;
             _hp = Mathf.Min(MaxHp, _hp + 60f);
             if (_playerVitals != null && _playerVitals.CurseStacks > 0)
                 _playerVitals.ApplyCurseDamage(6f * _playerVitals.CurseStacks);
@@ -451,7 +476,10 @@ namespace Game.Bosses
             if (!IsAlive || IsInvulnerable || _state == State.ForcedBroken)
                 return;
             if (_state == State.Attack && (_move == Move.Heal || _move == Move.DesperateHeal))
+            {
+                LethalHealWarning = false;
                 BeginRecovery(0.40f);
+            }
             _hp = Mathf.Max(0f, _hp - attack.Damage);
             if (_state != State.Broken && _armorTimer <= 0f)
                 AddPosture(attack.PostureDamage);

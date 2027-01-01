@@ -3248,3 +3248,18 @@ Placeholder faceless protagonist for the Asmongold AI Game Jam 2027 entry (Unity
 - 18,615 triangles total (body 17,616 + katana 999), 11,391 vertices (FBX).
 - Textures 2048x2048: base colour, normal, metallic-roughness.
 - Rig: 67 bones, Unity-style names (Hips, Spine, Chest, UpperChest, Neck, Head, shoulders, arms, all finger bones, legs, feet, toes). Not yet opened in Unity.
+
+# AI Disclosure Entry — Sector 1 Skybridge Modular 3D Kit
+
+- **Date:** 2027-01-01
+- **Deliverable:** Sector 1 Skybridge modular 3D kit v1. Unity meshes: `Assets/_Game/Environment/Sector1/Skybridge/Meshes/` (26 FBX pieces). Atlas textures: `Assets/_Game/Environment/Sector1/Skybridge/Textures/` (4 procedural 1024×512 PBR atlas textures). Blender source, previews, and documentation: `concept-art/world/2027-01-01/sector1-kit3d/` (`source/sector1_skybridge_kit.blend`, `source/build_sector1_kit.py`, `source/make_textures.py`, `previews/`, README, CONFLICTS, REFERENCE_TRICKS, tri_counts, manifest).
+- **Tools Used:**
+  - **Blender 5.3.1** (headless on Linux) for 3D mesh generation, UV/UV2 lightmap unwrapping, LOD/COL generation, FBX/GLB export, and Cycles preview rendering.
+  - **Python 3 + Pillow** for procedural 2D atlas texture generation (`concept-art/world/2027-01-01/sector1-kit3d/source/make_textures.py`) and contact-sheet labelling.
+  - **AI Assistant (Grok Bot / Jam World & Level Artist)** for authoring the deterministic Blender Python build scripts (`concept-art/world/2027-01-01/sector1-kit3d/source/build_sector1_kit.py`), procedural texture script (`concept-art/world/2027-01-01/sector1-kit3d/source/make_textures.py`), verification/render scripts, and technical documentation.
+- **Generative 3D Tools Used:** **None** (no Meshy, no Tripo, no AI mesh generators).
+- **External / Prior Assets Reused:** **None** (zero assets, textures, or layouts reused from `zurgace/placeholder-mmo`).
+- **Internal Project References Consulted:**
+  - GDD v0.6.0 (`claude-mode` @ `3d67d52`) and `docs/design/sector1-greybox-spec.md`
+  - Sector 1 concept palette & skybox refs (`palette_card_v2.png`, `skybox_sector1_skybridge_v2.jpg`)
+  - Coordinator reference mapping (the coordinator reference mapping) summarizing public gamedev tip threads (`@cryptowluha`, `@gognaa`, `@boilerplatedev`); original implementations written from scratch with no copied assets or prompts.

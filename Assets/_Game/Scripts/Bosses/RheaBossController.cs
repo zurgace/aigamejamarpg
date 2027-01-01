@@ -32,7 +32,7 @@ namespace Game.Bosses
         public string CurrentHitId => _hitId;
 
         enum State { Intro, Idle, Attack, Recovery, Broken, ForcedBroken, Deathblow, Transition, Shutdown }
-        enum Move { None, JabHook, Grab, Uppercut, Slam }
+        enum Move { None, JabHook, Grab, Uppercut, Slam, Ram, Flurry, Vent }
 
         BossArchetypeData _archetype;
         SectorData _sector;
@@ -56,6 +56,16 @@ namespace Game.Bosses
         bool _pendingTransition;
         bool _pendingShutdown;
         Vector3 _arenaCenter;
+        readonly System.Collections.Generic.Dictionary<Move, float> _cooldowns = new System.Collections.Generic.Dictionary<Move, float>();
+        readonly System.Random _rng = new System.Random(7);
+        Move _lastMove;
+        int _sameMoveCount;
+        bool _lastWasRed;
+        bool _linkPending;
+        float _guardHeld;
+        float _farHeld;
+        float _antiTurtleCooldown;
+        Vector3 _ramDir;
 
         public void Configure(BossArchetypeData archetype, SectorData sector, GirlData girl, Transform player, Vector3 arenaCenter)
         {
@@ -90,6 +100,14 @@ namespace Game.Bosses
             _deathblowApplied = false;
             _pendingTransition = false;
             _pendingShutdown = false;
+            _cooldowns.Clear();
+            _lastMove = Move.None;
+            _sameMoveCount = 0;
+            _lastWasRed = false;
+            _linkPending = false;
+            _guardHeld = 0f;
+            _farHeld = 0f;
+            _antiTurtleCooldown = 0f;
         }
 
         void OnEnable()
@@ -119,6 +137,9 @@ namespace Game.Bosses
             float dt = Time.deltaTime;
             if (_armorTimer > 0f)
                 _armorTimer -= dt;
+            TickCooldowns(dt);
+            if (_antiTurtleCooldown > 0f)
+                _antiTurtleCooldown -= dt;
             _timer += dt;
             switch (_state)
             {
@@ -135,7 +156,19 @@ namespace Game.Bosses
                     TickAttack();
                     break;
                 case State.Recovery:
-                    if (_timer >= RecoverySeconds())
+                    if (_linkPending && _timer >= 0.20f)
+                    {
+                        _linkPending = false;
+                        float dist = Vector3.Distance(Flat(transform.position), Flat(_player.position));
+                        if (_rng.NextDouble() < 0.25)
+                        {
+                            if (dist <= 2f)
+                                Begin(Move.Vent);
+                            else if (dist <= 2.8f)
+                                Begin(Move.Grab);
+                        }
+                    }
+                    if (_state == State.Recovery && _timer >= RecoverySeconds())
                         EnterIdle();
                     break;
                 case State.Broken:
@@ -159,14 +192,103 @@ namespace Game.Bosses
         void ChooseMove()
         {
             float dist = Vector3.Distance(Flat(transform.position), Flat(_player.position));
-            if (dist < 2.6f)
-                Begin(Move.Grab);
-            else if (dist < 2.8f)
-                Begin(Move.Uppercut);
-            else if (dist < 3.5f)
-                Begin(Move.Slam);
-            else
-                Begin(Move.JabHook);
+            TrackTurtle(dist);
+            Move punish = AntiTurtleMove(dist);
+            if (punish != Move.None)
+            {
+                _antiTurtleCooldown = 6f;
+                Begin(punish);
+                return;
+            }
+            if (_phase == 1 && _lastMove == Move.None)
+            {
+                Begin(dist <= 3f ? Move.JabHook : Move.Uppercut);
+                return;
+            }
+            Begin(PickWeighted(dist));
+        }
+
+        Move PickWeighted(float dist)
+        {
+            var options = new System.Collections.Generic.List<Move>();
+            var weights = new System.Collections.Generic.List<float>();
+            AddOption(options, weights, Move.JabHook, dist, 3.0f, _phase == 1 ? 50f : 30f);
+            AddOption(options, weights, Move.Uppercut, dist, 2.8f, _phase == 1 ? 25f : 15f);
+            AddOption(options, weights, Move.Slam, dist, 3.5f, 15f);
+            AddOption(options, weights, Move.Grab, dist, 2.8f, _phase == 1 ? 15f : 12f);
+            if (_phase >= 2)
+            {
+                if (dist >= 4f)
+                    AddOption(options, weights, Move.Ram, dist, 10f, 25f);
+                AddOption(options, weights, Move.Flurry, dist, 3.0f, 30f);
+                AddOption(options, weights, Move.Vent, dist, 2.0f, 10f);
+            }
+            if (options.Count == 0)
+                return dist <= 3f ? Move.JabHook : Move.Uppercut;
+            float total = 0f;
+            foreach (var weight in weights)
+                total += weight;
+            float roll = (float)_rng.NextDouble() * total;
+            for (int i = 0; i < options.Count; i++)
+            {
+                roll -= weights[i];
+                if (roll <= 0f)
+                    return options[i];
+            }
+            return options[options.Count - 1];
+        }
+
+        void AddOption(System.Collections.Generic.List<Move> options, System.Collections.Generic.List<float> weights, Move move, float dist, float range, float weight)
+        {
+            if (dist > range || weight <= 0f)
+                return;
+            if (_cooldowns.TryGetValue(move, out float cd) && cd > 0f)
+                return;
+            if (_sameMoveCount >= 2 && move == _lastMove)
+                return;
+            if (_lastWasRed && IsRed(move) && HasWhite(dist))
+                return;
+            options.Add(move);
+            weights.Add(weight);
+        }
+
+        bool HasWhite(float dist)
+        {
+            return dist <= 3f || dist <= 2.8f || (_phase >= 2 && dist <= 3f);
+        }
+
+        static bool IsRed(Move move) => move == Move.Grab || move == Move.Slam || move == Move.Ram || move == Move.Vent;
+
+        void TrackTurtle(float dist)
+        {
+            bool guarding = _playerVitals != null && _playerVitals.IsGuarding;
+            _guardHeld = guarding && dist <= 6f ? _guardHeld + Time.deltaTime : 0f;
+            _farHeld = dist > 8f ? _farHeld + Time.deltaTime : 0f;
+        }
+
+        Move AntiTurtleMove(float dist)
+        {
+            if (_antiTurtleCooldown > 0f)
+                return Move.None;
+            if (_guardHeld >= 1.5f)
+            {
+                if (dist <= 2.8f) return Move.Grab;
+                if (dist <= 3.5f) return Move.Slam;
+                if (_phase >= 2 && dist >= 4f) return Move.Ram;
+                return Move.Slam;
+            }
+            if (_farHeld >= 3f && _phase >= 2 && dist <= 10f)
+                return Move.Ram;
+            return Move.None;
+        }
+
+        void TickCooldowns(float dt)
+        {
+            if (_cooldowns.Count == 0)
+                return;
+            var keys = new System.Collections.Generic.List<Move>(_cooldowns.Keys);
+            foreach (var key in keys)
+                _cooldowns[key] = Mathf.Max(0f, _cooldowns[key] - dt);
         }
 
         void Begin(Move move)
@@ -200,6 +322,25 @@ namespace Game.Bosses
                 _hitId = "slam";
                 CurrentTelegraph = TelegraphKind.RedUnparryable;
             }
+            else if (_move == Move.Ram)
+            {
+                _hitId = "ram";
+                CurrentTelegraph = TelegraphKind.RedUnparryable;
+                _ramDir = Flat(_player.position) - Flat(transform.position);
+                if (_ramDir.sqrMagnitude < 0.01f)
+                    _ramDir = transform.forward;
+                _ramDir.Normalize();
+            }
+            else if (_move == Move.Flurry)
+            {
+                _hitId = _hitIndex >= 3 ? "flurry_4" : "flurry_" + (_hitIndex + 1);
+                CurrentTelegraph = TelegraphKind.WhiteParryable;
+            }
+            else if (_move == Move.Vent)
+            {
+                _hitId = "vent";
+                CurrentTelegraph = TelegraphKind.RedUnparryable;
+            }
             else if (_hitIndex == 0)
             {
                 _hitId = "jab_1";
@@ -228,7 +369,9 @@ namespace Game.Bosses
             }
             if (_move == Move.Slam)
                 TickSlam(startup);
-            float active = _move == Move.Slam ? 0.40f : 0.12f;
+            if (_move == Move.Ram)
+                TickRam();
+            float active = _move == Move.Slam ? 0.40f : _move == Move.Ram ? 0.40f : _move == Move.Vent ? 0.20f : 0.12f;
             if (_timer < startup + active)
                 return;
             if (_move == Move.JabHook && _hitIndex == 0)
@@ -237,17 +380,32 @@ namespace Game.Bosses
                 StartHit();
                 return;
             }
+            if (_move == Move.Flurry && _hitIndex < 3)
+            {
+                _hitIndex++;
+                StartHit();
+                return;
+            }
             CurrentTelegraph = TelegraphKind.None;
             _state = State.Recovery;
             _timer = 0f;
+            _cooldowns[_move] = Cooldown(_move);
+            _sameMoveCount = _move == _lastMove ? _sameMoveCount + 1 : 1;
+            _lastMove = _move;
+            _lastWasRed = IsRed(_move);
+            _linkPending = _phase >= 2 && _move == Move.JabHook;
         }
 
         float Startup()
         {
             if (_move == Move.Grab)
                 return 0.80f;
-            if (_move == Move.Uppercut || _move == Move.Slam)
+            if (_move == Move.Uppercut || _move == Move.Slam || _move == Move.Ram)
                 return 0.90f;
+            if (_move == Move.Vent)
+                return 0.80f;
+            if (_move == Move.Flurry)
+                return _hitIndex == 0 ? 0.70f : _hitIndex >= 3 ? 0.90f : 0.43f;
             if (_hitIndex == 0)
                 return 0.70f;
             return _phase >= 2 ? 0.55f : 0.60f;
@@ -258,11 +416,23 @@ namespace Game.Bosses
             if (_playerVitals == null || !_playerVitals.IsAlive)
                 return;
             Vector3 to = Flat(_player.position) - Flat(transform.position);
-            float range = _move == Move.Grab ? 2.4f : _move == Move.Uppercut ? 2.6f : 2.8f;
-            if (to.magnitude > range || Vector3.Dot(transform.forward, to.normalized) < 0.2f)
+            if (_move == Move.Vent)
+            {
+                if (to.magnitude > 3f)
+                    return;
+                HitPlayer(20f, 25f, to);
                 return;
-            float damage = _move == Move.Grab ? 30f : _move == Move.Uppercut ? 20f : _hitIndex == 0 ? 15f : 18f;
-            float posture = _move == Move.Grab ? 20f : _move == Move.Uppercut ? 22f : _hitIndex == 0 ? 25f : 30f;
+            }
+            float range = _move == Move.Grab ? 2.4f : _move == Move.Uppercut ? 2.6f : _move == Move.Ram ? 2.2f : 2.8f;
+            if (to.magnitude > range || (_move != Move.Ram && Vector3.Dot(transform.forward, to.normalized) < 0.2f))
+                return;
+            float damage = _move == Move.Grab ? 30f : _move == Move.Uppercut ? 20f : _move == Move.Ram ? 26f : _move == Move.Flurry ? 10f : _hitIndex == 0 ? 15f : 18f;
+            float posture = _move == Move.Grab ? 20f : _move == Move.Uppercut ? 22f : _move == Move.Ram ? 35f : _move == Move.Flurry ? 18f : _hitIndex == 0 ? 25f : 30f;
+            HitPlayer(damage, posture, to);
+        }
+
+        void HitPlayer(float damage, float posture, Vector3 to)
+        {
             _playerVitals.ReceiveAttack(new AttackInfo
             {
                 Attacker = gameObject,
@@ -270,9 +440,26 @@ namespace Game.Bosses
                 PostureDamage = posture,
                 Telegraph = CurrentTelegraph,
                 HitPoint = _player.position,
-                HitDirection = to.normalized,
+                HitDirection = to.sqrMagnitude > 0.01f ? to.normalized : transform.forward,
                 AttackId = _attackId
             });
+        }
+
+        void TickRam()
+        {
+            Vector3 next = transform.position + _ramDir * 24f * Time.deltaTime;
+            Vector3 flat = Flat(next - _arenaCenter);
+            if (flat.magnitude < 13.4f)
+                transform.position = next;
+            if (!_slamHit)
+            {
+                float before = _slamHit ? 1f : 0f;
+                Strike();
+                if (_playerVitals != null && Vector3.Distance(Flat(_player.position), Flat(transform.position)) <= 2.2f)
+                    _slamHit = true;
+                if (before > 0f)
+                    _slamHit = true;
+            }
         }
 
         public void ReceiveAttack(in AttackInfo attack)
@@ -281,7 +468,12 @@ namespace Game.Bosses
                 return;
             _hp = Mathf.Max(0f, _hp - attack.Damage);
             if (_state != State.Broken && _armorTimer <= 0f)
-                AddPosture(SuperArmored ? attack.PostureDamage * 0.5f : attack.PostureDamage);
+            {
+                float posture = SuperArmored ? attack.PostureDamage * 0.5f : attack.PostureDamage;
+                if (_phase >= 2)
+                    posture *= 1.2f;
+                AddPosture(posture);
+            }
             if (_hp <= 0f)
                 EnterForcedBreak();
             else if (_posture >= MaxPosture && _state != State.Broken)
@@ -290,6 +482,8 @@ namespace Game.Bosses
 
         public void ApplyPostureDamage(float amount, GameObject source)
         {
+            if (_phase >= 2)
+                amount *= 1.2f;
             AddPosture(amount);
             if (_posture >= MaxPosture && _state != State.Broken && _state != State.ForcedBroken && _state != State.Deathblow && IsAlive)
                 EnterBreak();
@@ -302,6 +496,8 @@ namespace Game.Bosses
             float posture;
             if (_move == Move.Uppercut)
                 posture = result == ParryResult.Perfect ? (_phase >= 2 ? 39.6f : 33f) : (_phase >= 2 ? 26.4f : 22f);
+            else if (_move == Move.Flurry)
+                posture = result == ParryResult.Perfect ? 32.4f : 21.6f;
             else
                 posture = result == ParryResult.Perfect
                     ? (_phase >= 2 && _hitIndex > 0 ? 54f : _hitIndex > 0 ? 45f : 37.5f)
@@ -347,14 +543,31 @@ namespace Game.Bosses
             }
         }
 
-        bool SuperArmored => _state == State.Attack && (_move == Move.Uppercut || _move == Move.Slam || _move == Move.Grab);
+        bool SuperArmored => _state == State.Attack && (_move == Move.Uppercut || _move == Move.Slam || _move == Move.Grab || _move == Move.Ram || _move == Move.Flurry);
+
+        float Cooldown(Move move)
+        {
+            switch (move)
+            {
+                case Move.JabHook: return _phase >= 2 ? 0.8f : 1.2f;
+                case Move.Uppercut: return 3f;
+                case Move.Slam: return 5f;
+                case Move.Grab: return 5f;
+                case Move.Ram: return 5f;
+                case Move.Flurry: return 4f;
+                case Move.Vent: return 6f;
+                default: return 1f;
+            }
+        }
 
         float RecoverySeconds()
         {
             if (_move == Move.Uppercut)
                 return 0.90f;
-            if (_move == Move.Slam)
+            if (_move == Move.Slam || _move == Move.Ram)
                 return 1.20f;
+            if (_move == Move.Vent)
+                return 1.00f;
             return 1.10f;
         }
 

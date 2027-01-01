@@ -7,23 +7,28 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: tripo_node_01a2d1e8-24aa-7d53-96a4-4158d2c5e673_material
-    second: {fileID: 2100000, guid: 20df7eab81254b15a8c32c807f715c58, type: 2}
+      name: Lian_Outfit_Body
+    second: {fileID: 2100000, guid: a1b2c3d4e5f6478890a1b2c3d4e5f601, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Protagonist_Body
-    second: {fileID: 2100000, guid: 20df7eab81254b15a8c32c807f715c58, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: AstralHand_Emissive
-    second: {fileID: 2100000, guid: acbd4b15f7874c45b712a58adf985f50, type: 2}
+      name: Lian_PlugSuit_Body
+    second: {fileID: 2100000, guid: a1b2c3d4e5f6478890a1b2c3d4e5f602, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Hair_Tint
-    second: {fileID: 2100000, guid: 7ef98bc89cf440fe9e2a9c09642ad6cc, type: 2}
+    second: {fileID: 2100000, guid: a1b2c3d4e5f6478890a1b2c3d4e5f603, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hair_Tint_PlugSuit
+    second: {fileID: 2100000, guid: a1b2c3d4e5f6478890a1b2c3d4e5f604, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GlaiveShaft_Bridge
+    second: {fileID: 2100000, guid: a1b2c3d4e5f6478890a1b2c3d4e5f605, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0

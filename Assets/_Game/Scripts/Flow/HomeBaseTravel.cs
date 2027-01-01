@@ -34,7 +34,10 @@ namespace Game.Flow
             "sector2_postboss",
             "sector3_postboss",
             "sector4_postboss",
-            "final_approach"
+            "final_approach",
+            "s1_rest",
+            "s2_rest",
+            "s3_rest"
         };
 
         Phase _phase = Phase.Idle;
@@ -234,6 +237,8 @@ namespace Game.Flow
             }
             if (vitals != null && run.HasReturnAnchor)
                 vitals.RestoreTravelState(run.ReturnHp, run.ReturnPosture, run.ReturnFocus, run.ReturnCurse);
+            if (_goingHome)
+                motor.GetComponent<PlayerResources>()?.RefillAll();
             combat?.RestoreCooldowns(run.ReturnQuickDrawCooldown, run.ReturnPistonCooldown, run.ReturnLanternCooldown);
             var rig = FindAnyObjectByType<ThirdPersonCameraRig>();
             rig?.ResetForRetry();

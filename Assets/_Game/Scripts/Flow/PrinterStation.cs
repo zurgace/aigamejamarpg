@@ -194,6 +194,11 @@ namespace Game.Flow
                 return;
             _open = true;
             IsOpen = true;
+            var opener = FindAnyObjectByType<ThirdPersonPlayerController>();
+            var vitals = opener != null ? opener.GetComponent<PlayerVitals>() : null;
+            if (vitals != null)
+                vitals.Heal(vitals.MaxHp);
+            opener?.GetComponent<Game.Player.PlayerResources>()?.RefillAll();
             _selected = 0;
             _denyMessage = null;
             FlowEvents.RaisePrinterOpened(printerId);

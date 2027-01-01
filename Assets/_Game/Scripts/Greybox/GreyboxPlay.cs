@@ -36,6 +36,7 @@ namespace Game.Greybox
             var movement = GameAssets.Movement();
             vitals.Configure(combat);
             player.AddComponent<KatanaCombatController>().Configure(combat);
+            player.AddComponent<PlayerResources>();
             var motor = player.AddComponent<ThirdPersonPlayerController>();
             Game.Flow.UpgradeApplier.Apply(player, combat, movement);
             motor.SetCheckpoint(spawn);

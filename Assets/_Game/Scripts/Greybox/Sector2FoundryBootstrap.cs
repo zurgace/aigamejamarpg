@@ -33,6 +33,8 @@ namespace Game.Greybox
             else if (Game.Flow.HomeBaseTravel.IsReturning)
                 spawn = run.ReturnPosition;
             var player = GreyboxPlay.EnsurePlayer(spawn);
+            if (run.InRun && spawn.z >= 94f && spawn.z <= 200f && !run.AcrobaticsUnlocked)
+                Game.Player.PlayerResources.WallRunTrial = true;
             player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(-6f);
             PlaceSquads(player.transform);
             SpawnBoss(player.transform);
@@ -51,9 +53,9 @@ namespace Game.Greybox
             if (player == null || run == null)
                 return;
             float z = player.transform.position.z;
-            if (z >= 216f)
+            if (z >= 316f)
                 player.SetFallRespawnY(-16f);
-            else if (z < 132f || z > 164f)
+            else if (z < 232f || z > 264f)
                 player.SetFallRespawnY(-6f);
             else
                 player.SetFallRespawnY(-20f);
@@ -68,7 +70,7 @@ namespace Game.Greybox
             }
 #endif
 
-            if (run.InRun && run.AcrobaticsUnlocked && player.transform.position.z >= 228f && player.transform.position.y < -6f)
+            if (run.InRun && run.AcrobaticsUnlocked && player.transform.position.z >= 328f && player.transform.position.y < -6f)
             {
                 run.SetCheckpoint("S3_Start", GameFlow.Sector3Scene, new Vector3(0f, 12.9f, 0f));
                 GameFlow.Load(GameFlow.Sector3Scene);
@@ -85,9 +87,9 @@ namespace Game.Greybox
             string hint = null;
             if (z > 30f && z < 46f)
                 hint = "Double jump, then air dash across the gap.";
-            else if (run != null && run.AcrobaticsUnlocked && z > 178f && z < 190f)
+            else if (run != null && run.AcrobaticsUnlocked && z > 278f && z < 290f)
                 hint = "Wall jump, then dash to the far wall.";
-            else if (run != null && run.AcrobaticsUnlocked && z > 208f && z < 218f)
+            else if (run != null && run.AcrobaticsUnlocked && z > 308f && z < 318f)
                 hint = "Jump to self-catch.";
             if (hint != null)
                 GUI.Label(new Rect(Screen.width * 0.5f - 260f, 48f, 520f, 28f), hint);
@@ -112,39 +114,36 @@ namespace Game.Greybox
             Lanes(8f, 16f);
             Place("s2_squad_deck_18x18", new Vector3(0f, 0f, 25f));
             Barriers(25f);
-            Place("s2_g1_takeoff_4x12", new Vector3(0f, 0f, 40f));
-            Place("s2_g1_landing_4x8", new Vector3(0f, 0f, 62f));
-            for (int k = 0; k < 6; k++)
-                Place("s2_fd3_molten_surface_8x8", new Vector3(-4f + 8f * (k % 2), -10f, 42f + 8f * (k / 2)), 0f, false);
+            RestCheckpoint.Create("s2_rest", "S2-RC", new Vector3(0f, 0f, 48f), GameFlow.Sector2Scene);
             Place("s2_squad_deck_20x20", new Vector3(0f, 0f, 76f));
             Barriers(76f);
             Lanes(86f, 94f);
-            Lanes(94f, 106f);
-            Place("s2_k1_printer_room_14x16", new Vector3(0f, 0f, 106f));
-            PlacePrinter("s2_c20_printer_4x4", new Vector3(-4f, 0f, 114f));
-            Place("s2_c21_checkpoint_pad_2x2", new Vector3(0f, 0f, 110f));
-            Place("s2_c24_k2_corridor_6x10", new Vector3(0f, 0f, 122f));
-            Place("s2_c21_checkpoint_pad_2x2", new Vector3(0f, 0f, 130f));
-            Place("s2_c23_boss_gate_6x6", new Vector3(0f, 0f, 132f));
-            HeroPropVisual.Place("hp_boss_gate_seal", new Vector3(0f, 3f, 131.5f), 0f, false);
-            Place("s2_arena_connector_6x2", new Vector3(0f, 0f, 134f), 180f);
-            BuildArena(148f);
-            Place("s2_arena_connector_6x2", new Vector3(0f, 0f, 164f));
-            Place("s2_k1_printer_room_14x16", new Vector3(0f, 0f, 164f));
-            PlacePrinter("s2_c20_printer_4x4", new Vector3(-4f, 0f, 172f));
-            Place("s2_c21_checkpoint_pad_2x2", new Vector3(0f, 0f, 168f));
-            Place("s2_deck_arrival_8x8", new Vector3(0f, 0f, 184f));
-            Place("s2_g2_wall_left_12x10", new Vector3(-2f, 0f, 186f), 0f, true, true);
-            Place("s2_g2_wall_right_14x10", new Vector3(2f, 0f, 194f), 0f, true, true);
-            Place("s2_g2_divider_2m", new Vector3(1f, 0f, 190f));
-            Place("s2_g2_divider_2m", new Vector3(-1f, 0f, 198f));
-            var g2Landing = Place("s2_g2_landing_6x8", new Vector3(0f, 0f, 212f));
+            BuildJumpQuest();
+            Place("s2_k1_printer_room_14x16", new Vector3(0f, 0f, 206f));
+            PlacePrinter("s2_c20_printer_4x4", new Vector3(-4f, 0f, 214f));
+            Place("s2_c21_checkpoint_pad_2x2", new Vector3(0f, 0f, 210f));
+            Place("s2_c24_k2_corridor_6x10", new Vector3(0f, 0f, 222f));
+            Place("s2_c21_checkpoint_pad_2x2", new Vector3(0f, 0f, 230f));
+            Place("s2_c23_boss_gate_6x6", new Vector3(0f, 0f, 232f));
+            HeroPropVisual.Place("hp_boss_gate_seal", new Vector3(0f, 3f, 231.5f), 0f, false);
+            Place("s2_arena_connector_6x2", new Vector3(0f, 0f, 234f), 180f);
+            BuildArena(248f);
+            Place("s2_arena_connector_6x2", new Vector3(0f, 0f, 264f));
+            Place("s2_k1_printer_room_14x16", new Vector3(0f, 0f, 264f));
+            PlacePrinter("s2_c20_printer_4x4", new Vector3(-4f, 0f, 272f));
+            Place("s2_c21_checkpoint_pad_2x2", new Vector3(0f, 0f, 268f));
+            Place("s2_deck_arrival_8x8", new Vector3(0f, 0f, 284f));
+            Place("s2_g2_wall_left_12x10", new Vector3(-2f, 0f, 286f), 0f, true, true);
+            Place("s2_g2_wall_right_14x10", new Vector3(2f, 0f, 294f), 0f, true, true);
+            Place("s2_g2_divider_2m", new Vector3(1f, 0f, 290f));
+            Place("s2_g2_divider_2m", new Vector3(-1f, 0f, 298f));
+            var g2Landing = Place("s2_g2_landing_6x8", new Vector3(0f, 0f, 312f));
             if (_kit != null && _kit.Find("s2_g2_landing_6x8") != null)
                 g2Landing.transform.localScale = new Vector3(g2Landing.transform.localScale.x * (7.5f / 6f), g2Landing.transform.localScale.y, g2Landing.transform.localScale.z);
-            Place("s2_g3_dive_edge_6x2", new Vector3(0f, 0f, 215f));
-            Place("s2_g3_hard_floor_6x8", new Vector3(0f, -8f, 220f));
-            Place("s2_exit_deck_6x6", new Vector3(0f, -8f, 227f));
-            Place("s2_exit_portal_frame_4x4", new Vector3(0f, -8f, 230f));
+            Place("s2_g3_dive_edge_6x2", new Vector3(0f, 0f, 315f));
+            Place("s2_g3_hard_floor_6x8", new Vector3(0f, -8f, 320f));
+            Place("s2_exit_deck_6x6", new Vector3(0f, -8f, 327f));
+            Place("s2_exit_portal_frame_4x4", new Vector3(0f, -8f, 330f));
             Place("s2_preview_ledge_4x4", new Vector3(26f, 8f, 38f));
             Place("s2_arena_wall_panel_8x6", new Vector3(28.25f, 6f, 46f));
             Place("s2_preview_ledge_4x4", new Vector3(26f, 8f, 54f));
@@ -157,26 +156,60 @@ namespace Game.Greybox
             HeroPropVisual.Place("hp_s2_foundry_crucible_gantry", new Vector3(10.5f, 0f, 100f), -90f, false);
             HeroPropVisual.Place("hp_s2_foundry_stack_chunk", new Vector3(11f, 0f, 22f), 180f, false);
 
-            PrinterStation.Create("sector2_preboss", new Vector3(-4f, 0f, 114f), new Vector3(-1f, 0.9f, 114f), 2);
-            PrinterStation.Create("sector2_postboss", new Vector3(-4f, 0f, 172f), new Vector3(-1f, 0.9f, 172f), 2);
+            PrinterStation.Create("sector2_preboss", new Vector3(-4f, 0f, 214f), new Vector3(-1f, 0.9f, 214f), 2);
+            PrinterStation.Create("sector2_postboss", new Vector3(-4f, 0f, 272f), new Vector3(-1f, 0.9f, 272f), 2);
             Checkpoint("S2_CP0", new Vector3(0f, 0.9f, 4f), new Vector3(0f, 1f, 2f));
-            Checkpoint("S2_G1", new Vector3(0f, 0.9f, 42f), new Vector3(0f, 1f, 42f));
-            Checkpoint("S2_CP1", new Vector3(0f, 0.9f, 110f), new Vector3(0f, 1f, 108f));
-            Checkpoint("S2_CP2", new Vector3(0f, 0.9f, 130f), new Vector3(0f, 1f, 130f));
-            Checkpoint("S2_CP3", new Vector3(0f, 0.9f, 168f), new Vector3(0f, 1f, 166f));
-            Checkpoint("S2_A1", new Vector3(0f, 0.9f, 182f), new Vector3(0f, 1f, 182f));
-            Checkpoint("S2_A2", new Vector3(0f, 0.9f, 210f), new Vector3(0f, 1f, 210f));
-            Checkpoint("S2_CP4", new Vector3(0f, -7.1f, 225f), new Vector3(0f, -7f, 225f));
+            Checkpoint("S2-RC", new Vector3(0f, 0.9f, 48f), new Vector3(0f, 1f, 48f));
+            Checkpoint("S2-JQ", new Vector3(0f, 0.9f, 96f), new Vector3(0f, 1f, 96f));
+            Checkpoint("S2_G1", new Vector3(0f, 0.9f, 108f), new Vector3(0f, 1f, 108f));
+            Checkpoint("S2_CP1", new Vector3(0f, 0.9f, 210f), new Vector3(0f, 1f, 208f));
+            Checkpoint("S2_CP2", new Vector3(0f, 0.9f, 230f), new Vector3(0f, 1f, 230f));
+            Checkpoint("S2_CP3", new Vector3(0f, 0.9f, 268f), new Vector3(0f, 1f, 266f));
+            Checkpoint("S2_A1", new Vector3(0f, 0.9f, 282f), new Vector3(0f, 1f, 282f));
+            Checkpoint("S2_A2", new Vector3(0f, 0.9f, 310f), new Vector3(0f, 1f, 310f));
+            Checkpoint("S2_CP4", new Vector3(0f, -7.1f, 325f), new Vector3(0f, -7f, 325f));
 
-            var cache = GreyboxPlay.Box("S2_O1", new Vector3(-12f, 5.5f, 90f), Vector3.one, new Color(0.95f, 0.79f, 0.30f));
+            var cache = GreyboxPlay.Box("S2_O1", new Vector3(-12f, 5.5f, 130f), Vector3.one, new Color(0.95f, 0.79f, 0.30f));
             cache.GetComponent<Collider>().isTrigger = true;
             var pickup = cache.AddComponent<ScrapPickup>();
             pickup.cacheId = "s2_o1";
             pickup.amount = 30;
             pickup.collectRadius = 1.2f;
 
-            MarkDive(new Vector3(0f, 0.2f, 216f));
-            MarkHardFloor(new Vector3(0f, -8f, 220f));
+            MarkDive(new Vector3(0f, 0.2f, 316f));
+            MarkHardFloor(new Vector3(0f, -8f, 320f));
+        }
+
+        void BuildJumpQuest()
+        {
+            JumpQuestStart.Place("S2-JQ", new Vector3(0f, 1f, 96f), true);
+            GreyboxPlay.Box("S2_TrialPylon", new Vector3(3f, 1.5f, 96f), new Vector3(1f, 3f, 1f), new Color(0.95f, 0.79f, 0.30f));
+            Place("s2_g1_takeoff_4x12", new Vector3(0f, 0f, 108f));
+            Place("s2_g1_landing_4x8", new Vector3(0f, 0f, 130f));
+            RequiredTraversal.Place("S2_Required_G1", new Vector3(0f, 1f, 120f), new Vector3(6f, 4f, 12f), "double_jump");
+            LandingPad.Place("S2_Land_G1", new Vector3(0f, 1f, 130f), new Vector3(6f, 3f, 6f));
+            GreyboxPlay.Box("S2_W1_Deck", new Vector3(0f, -0.25f, 140f), new Vector3(6f, 0.5f, 8f), new Color(0.4f, 0.42f, 0.46f));
+            var w1 = GreyboxPlay.Box("S2_W1_Wall", new Vector3(3.2f, 3f, 150f), new Vector3(0.5f, 6f, 16f), new Color(0.13f, 0.78f, 0.85f));
+            w1.layer = 8;
+            w1.tag = "WallRunnable";
+            RequiredTraversal.Place("S2_Required_W1", new Vector3(0f, 1f, 150f), new Vector3(8f, 4f, 16f), "wall_run");
+            LandingPad.Place("S2_Land_W1", new Vector3(0f, 1f, 162f), new Vector3(6f, 3f, 6f));
+            GreyboxPlay.Box("S2_W1_Land", new Vector3(0f, -0.25f, 162f), new Vector3(6f, 0.5f, 6f), new Color(0.4f, 0.42f, 0.46f));
+            var w2a = GreyboxPlay.Box("S2_W2_WallA", new Vector3(-3.2f, 3f, 174f), new Vector3(0.5f, 6f, 10f), new Color(0.13f, 0.78f, 0.85f));
+            w2a.layer = 8;
+            w2a.tag = "WallRunnable";
+            var w2b = GreyboxPlay.Box("S2_W2_WallB", new Vector3(3.2f, 3f, 184f), new Vector3(0.5f, 6f, 10f), new Color(0.13f, 0.78f, 0.85f));
+            w2b.layer = 8;
+            w2b.tag = "WallRunnable";
+            RequiredTraversal.Place("S2_Required_W2", new Vector3(0f, 1f, 178f), new Vector3(8f, 4f, 18f), "wall_jump");
+            GreyboxPlay.Box("S2_W2_Land", new Vector3(0f, -0.25f, 194f), new Vector3(6f, 0.5f, 8f), new Color(0.4f, 0.42f, 0.46f));
+            LandingPad.Place("S2_Land_W2", new Vector3(0f, 1f, 194f), new Vector3(6f, 3f, 6f));
+            var gate = new GameObject("S2_TrialExit");
+            gate.transform.position = new Vector3(0f, 1f, 200f);
+            var box = gate.AddComponent<BoxCollider>();
+            box.isTrigger = true;
+            box.size = new Vector3(8f, 4f, 2f);
+            gate.AddComponent<WallRunTrialExit>();
         }
 
         void BuildArena(float centerZ)
@@ -341,7 +374,7 @@ namespace Game.Greybox
             var sector = Resources.Load<SectorData>("Boss/Sector2");
             var boss = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             boss.name = girl != null ? girl.displayName + "_Slot2" : "Iris_Slot2";
-            boss.transform.position = new Vector3(0f, 0.9f, 150f);
+            boss.transform.position = new Vector3(0f, 0.9f, 250f);
             bool rheaLook = girl != null && girl.id == "G2";
             GreyboxPlay.Tint(boss, rheaLook ? new Color(0.188f, 0.204f, 0.231f) : girl != null ? girl.palettePrimary : new Color(0.44f, 0.72f, 0.91f));
             if (rheaLook)
@@ -363,13 +396,13 @@ namespace Game.Greybox
             if (UseRheaController && girl != null && girl.id == "G2" && rheaKit != null)
             {
                 var rhea = boss.AddComponent<RheaBossController>();
-                rhea.Configure(rheaKit, sector, girl, player, new Vector3(0f, 0f, 148f));
+                rhea.Configure(rheaKit, sector, girl, player, new Vector3(0f, 0f, 248f));
                 if (run.Sector2BossDefeated)
                     rhea.RestoreDefeat();
                 return;
             }
             var controller = boss.AddComponent<IrisBossController>();
-            controller.Configure(sector, girl, player, new Vector3(0f, 0f, 148f));
+            controller.Configure(sector, girl, player, new Vector3(0f, 0f, 248f));
             if (girl == null || girl.id == "G6")
                 IrisVisual.TryAttach(boss);
             if (run.Sector2BossDefeated)

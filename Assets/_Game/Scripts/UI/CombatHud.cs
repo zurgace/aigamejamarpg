@@ -81,7 +81,7 @@ namespace Game.UI
         void OnGUI()
         {
             const int width = 340;
-            GUI.Box(new Rect(16, 16, width, 184), "Prototype");
+            GUI.Box(new Rect(16, 16, width, 228), "Prototype");
 
             if (player != null)
             {
@@ -92,6 +92,16 @@ namespace Game.UI
                 DrawBar(28, 44, width - 24, 16, player.Hp / Mathf.Max(1f, player.MaxHp), hpColor, $"HP {player.Hp:0}/{player.MaxHp:0}");
                 DrawCursePips(28, 62, player.CurseStacks);
                 DrawBar(28, 78, width - 24, 16, player.Posture / Mathf.Max(1f, player.MaxPosture), new Color(0.85f, 0.7f, 0.2f), $"Posture {player.Posture:0}/{player.MaxPosture:0}");
+                var resources = player.GetComponent<Game.Player.PlayerResources>();
+                if (resources != null)
+                {
+                    Color mana = resources.ManaFlashing ? Color.white : resources.Tuning().manaColor;
+                    DrawBar(28, 96, width - 24, 16, resources.Mana / Mathf.Max(1f, resources.MaxMana), mana, $"MANA {resources.Mana:0}/{resources.MaxMana:0}");
+                    float staminaAlpha = resources.StaminaAlpha(motor != null && motor.IsGrounded);
+                    Color stamina = resources.Tuning().staminaColor;
+                    stamina.a = staminaAlpha;
+                    DrawBar(28, 114, width - 24, 16, resources.Stamina / Mathf.Max(1f, resources.MaxStamina), stamina, $"STA {resources.Stamina:0}/{resources.MaxStamina:0}");
+                }
                 var progress = Game.Flow.RunState.Ensure();
                 if (_walletBefore < 0)
                     _walletBefore = progress.ScrapWallet;
@@ -106,27 +116,27 @@ namespace Game.UI
                 string wallet = $"Lv {progress.Level}   XP {progress.Xp}   Scrap wallet {progress.ScrapWallet}";
                 if (_walletGain > 0 && Time.unscaledTime < _walletGainUntil)
                     wallet += "  +" + _walletGain;
-                GUI.Label(new Rect(28, 100, width - 24, 20), wallet);
+                GUI.Label(new Rect(28, 132, width - 24, 20), wallet);
                 if (!string.IsNullOrEmpty(_levelToast) && Time.unscaledTime < _levelToastUntil)
                     GUI.Label(new Rect(Screen.width * 0.5f - 220, 84, 440, 28), _levelToast);
                 if (combat != null && combat.RiposteWindowOpen)
                     GUI.Label(new Rect(Screen.width * 0.5f - 120, 168, 240, 24), "BACKCURRENT");
                 if (player.IsStaggered)
-                    GUI.Label(new Rect(28, 120, width - 24, 20), "STAGGERED");
+                    GUI.Label(new Rect(28, 152, width - 24, 20), "STAGGERED");
             }
 
             if (motor != null)
             {
                 string state = motor.IsWallRunning ? "Wall-run" : motor.IsDashing ? "Dash" : motor.IsGrounded ? "Ground" : "Air";
-                GUI.Label(new Rect(28, 140, width - 24, 20), $"{state}  air-dash {motor.AirDashChargesRemaining}");
+                GUI.Label(new Rect(28, 172, width - 24, 20), $"{state}  air-dash {motor.AirDashChargesRemaining}");
             }
 
             if (combat != null)
             {
-                GUI.Label(new Rect(28, 160, width - 24, 20), combat.LastCombatEvent);
+                GUI.Label(new Rect(28, 192, width - 24, 20), combat.LastCombatEvent);
                 var runAbility = Game.Flow.RunState.Instance;
                 if (runAbility != null && runAbility.SignatureAbility == "LanternExchange")
-                    GUI.Label(new Rect(28, 176, width - 24, 20), "Lantern Exchange");
+                    GUI.Label(new Rect(28, 208, width - 24, 20), "Lantern Exchange");
                 if (combat.DeathblowPromptVisible)
                 {
                     var style = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };

@@ -260,6 +260,8 @@ namespace Game.Player
 
             if (!_diving && unlocked && _diveArmed && _coyoteTimer <= 0f)
             {
+                if (!SpendStamina(ResourcesTuning().cliffDiveCost))
+                    return;
                 _diving = true;
                 _diveAge = 0f;
                 _diveWhoosh = false;
@@ -301,6 +303,8 @@ namespace Game.Player
             var acrobatics = Game.Flow.RunState.Instance;
             if (_diving && acrobatics != null && acrobatics.AcrobaticsUnlocked && _diveAge >= 0.10f)
             {
+                if (!SpendStamina(ResourcesTuning().selfCatchCost))
+                    return;
                 _diving = false;
                 _caught = true;
                 _velocity.y = 0f;
@@ -309,8 +313,10 @@ namespace Game.Player
                 return;
             }
 
-            if (IsWallRunning && acrobatics != null && acrobatics.AcrobaticsUnlocked)
+            if (IsWallRunning && acrobatics != null && (acrobatics.AcrobaticsUnlocked || Game.Player.PlayerResources.WallRunTrial))
             {
+                if (!SpendStamina(ResourcesTuning().wallJumpCost))
+                    return;
                 WallJump();
                 _jumpBufferTimer = 0f;
                 return;
@@ -329,6 +335,8 @@ namespace Game.Player
             var run = Game.Flow.RunState.Instance;
             if (!IsGrounded && run != null && run.DoubleJumpUnlocked && !_doubleJumpUsed)
             {
+                if (!SpendStamina(ResourcesTuning().doubleJumpCost))
+                    return;
                 _velocity.y = tuning.doubleJumpLaunch > 0f ? tuning.doubleJumpLaunch : 9.875f;
                 _doubleJumpUsed = true;
                 FindAnyObjectByType<ThirdPersonCameraRig>()?.NotifyDoubleJump();
@@ -376,6 +384,8 @@ namespace Game.Player
                 return;
             _dashBufferTimer = 0f;
             if (!IsGrounded && _airDashCharges <= 0)
+                return;
+            if (!IsGrounded && !SpendStamina(ResourcesTuning().airDashCost))
                 return;
 
             Vector3 dir = CameraRelative(_input.Move);
@@ -454,7 +464,7 @@ namespace Game.Player
         void TryStartWallRun()
         {
             var run = Game.Flow.RunState.Instance;
-            if (run == null || !run.AcrobaticsUnlocked)
+            if (run == null || (!run.AcrobaticsUnlocked && !Game.Player.PlayerResources.WallRunTrial))
                 return;
             if (IsGrounded || IsWallRunning)
                 return;
@@ -467,6 +477,8 @@ namespace Game.Player
             if (TryFindWall(origin, right, radius, out RaycastHit hit) || TryFindWall(origin, -right, radius, out hit))
             {
                 if (_wallReattachTimer > 0f && hit.collider == _wallReattachBlock)
+                    return;
+                if (!SpendStamina(ResourcesTuning().wallRunAttachCost))
                     return;
                 BeginWallRun(hit);
             }
@@ -518,6 +530,12 @@ namespace Game.Player
             {
                 _wallRunStepTimer = 0f;
                 Game.Combat.CombatEvents.RaiseWallRunStep();
+            }
+            GetComponent<Game.Player.PlayerResources>()?.DrainStamina(ResourcesTuning().wallRunPerSecond * dt);
+            if (GetComponent<Game.Player.PlayerResources>() != null && GetComponent<Game.Player.PlayerResources>().Stamina <= 0f && !Game.Player.PlayerResources.InJumpQuest)
+            {
+                EndWallRun();
+                return;
             }
             _velocity = _wallRunDirection * tuning.wallRunSpeed;
             _velocity.y = -tuning.wallRunDownDrift;
@@ -596,6 +614,7 @@ namespace Game.Player
             }
 
             MoveToCheckpoint();
+            GetComponent<Game.Player.PlayerResources>()?.RefillAll();
             var katana = GetComponentInChildren<KatanaVisibility>(true);
             if (katana != null) katana.ResetToSheathed();
             Game.Enemies.SquadTrigger.ResetActiveSquads();
@@ -613,6 +632,7 @@ namespace Game.Player
             Game.Enemies.SquadTrigger.ResetActiveSquads();
             Respawned?.Invoke();
             _vitals?.ResetVitals();
+            GetComponent<Game.Player.PlayerResources>()?.RefillAll();
             _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Respawn, true);
             _respawnIFrameTimer = 1.0f;
 
@@ -689,6 +709,18 @@ namespace Game.Player
             _respawnIFrameTimer -= dt;
             if (_respawnIFrameTimer <= 0f)
                 _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Respawn, false);
+        }
+
+        Game.Data.ResourceTuning ResourcesTuning()
+        {
+            var resources = GetComponent<Game.Player.PlayerResources>();
+            return resources != null ? resources.Tuning() : Game.Data.ResourceTuning.Load();
+        }
+
+        bool SpendStamina(float cost)
+        {
+            var resources = GetComponent<Game.Player.PlayerResources>();
+            return resources == null || resources.TrySpendStamina(cost);
         }
 
         void MoveToCheckpoint()

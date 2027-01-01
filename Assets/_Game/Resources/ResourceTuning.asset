@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7e2c4a1908d4f6b8a1c3d5e7f904261, type: 3}
+  m_Name: ResourceTuning
+  m_EditorClassIdentifier: 
+  manaBase: 100
+  manaPerLevel: 5
+  staminaMax: 100
+  reversedTideCost: 15
+  reversedTideCooldown: 2
+  reversedTideCooldownLevel7: 2
+  signatureLightCost: 15
+  signatureMediumCost: 25
+  signatureHeavyCost: 35
+  cancelRefundFraction: 0.5
+  perfectParryMana: 6
+  deathblowMana: 15
+  doubleJumpCost: 12
+  airDashCost: 15
+  wallRunAttachCost: 6
+  wallRunPerSecond: 8
+  wallJumpCost: 8
+  cliffDiveCost: 6
+  selfCatchCost: 6
+  dodgeCost: 0
+  singleJumpCost: 0
+  staminaRegenDelay: 0.25
+  staminaRegenPerSecond: 50
+  landingPadRefillDelay: 0.25
+  staminaFadeDelay: 2
+  staminaFadeAlpha: 0.4
+  manaColor: {r: 0.30980393, g: 0.4862745, b: 1, a: 1}
+  staminaColor: {r: 1, g: 0.62352943, b: 0.10980392, a: 1}

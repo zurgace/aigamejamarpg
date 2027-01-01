@@ -128,6 +128,7 @@ namespace Game.Greybox
             PlaceCheckpoint("FINAL_FA1", new Vector3(0f, 1f, -58f), new Vector3(0f, 0.9f, -60f));
             PlaceCheckpoint("FINAL_FA2", new Vector3(0f, 1f, -38f), new Vector3(0f, 0.9f, -40f));
             PrinterStation.Create("final_approach", new Vector3(-4f, 0f, -30f), new Vector3(-1f, 0.9f, -30f), 3);
+            RestCheckpoint.Create("final_approach", "FINAL-RC", new Vector3(0f, 0f, -30f), GameFlow.FinalScene);
         }
 
         void BuildVestibule()

@@ -548,6 +548,8 @@ namespace Game.Player
         {
             if (_quickDrawBuffer <= 0f || _lanternCooldown > 0f || _lanternStartup > 0f || _phase != AttackPhase.Idle)
                 return;
+            if (!SpendSignatureMana("LanternExchange"))
+                return;
             _quickDrawBuffer = 0f;
             _lanternStartup = 0.30f;
             _lanternHpAtStart = _vitals != null ? _vitals.Hp : 0f;
@@ -561,6 +563,7 @@ namespace Game.Player
                 if (_vitals != null && _vitals.Hp < _lanternHpAtStart)
                 {
                     _lanternStartup = 0f;
+                    RefundSignatureMana("LanternExchange", 1f);
                     return;
                 }
                 _lanternStartup -= dt;
@@ -622,6 +625,8 @@ namespace Game.Player
                 return;
             if (_motor != null && !_motor.IsGrounded)
                 return;
+            if (!SpendSignatureMana("FoundryPiston"))
+                return;
             _quickDrawBuffer = 0f;
             _pistonCooldown = 8f;
             _pistonPhase = 1;
@@ -650,6 +655,8 @@ namespace Game.Player
         void TryStartPocketAstrolabe()
         {
             if (_quickDrawBuffer <= 0f || _pistonCooldown > 0f || _phase != AttackPhase.Idle)
+                return;
+            if (!SpendSignatureMana("PocketAstrolabe"))
                 return;
             _quickDrawBuffer = 0f;
             _pistonCooldown = 7f;
@@ -684,6 +691,8 @@ namespace Game.Player
         void TryStartFieldPrism()
         {
             if (_quickDrawBuffer <= 0f || _pistonCooldown > 0f || _phase != AttackPhase.Idle)
+                return;
+            if (!SpendSignatureMana("FieldPrism"))
                 return;
             _quickDrawBuffer = 0f;
             _pistonCooldown = 10f;
@@ -753,9 +762,13 @@ namespace Game.Player
                 return;
             if (_motor != null && !_motor.IsGrounded)
                 return;
+            var resources = GetComponent<Game.Player.PlayerResources>();
+            var tuning = resources != null ? resources.Tuning() : Game.Data.ResourceTuning.Load();
+            if (resources != null && !resources.TrySpendMana(tuning.reversedTideCost))
+                return;
             _quickDrawBuffer = 0f;
             var run = Game.Flow.RunState.Instance;
-            _quickDrawCooldown = run != null && run.Level >= 7 ? 3f : 4f;
+            _quickDrawCooldown = run != null && run.Level >= 7 ? tuning.reversedTideCooldownLevel7 : tuning.reversedTideCooldown;
             _quickDrawPhase = 1;
             _quickDrawTimer = 0f;
             _quickDrawHit = false;
@@ -1103,6 +1116,8 @@ namespace Game.Player
             CurrentDeathblowTarget?.ReceiveDeathblow(gameObject);
             bool isFinal = (boss != null && boss.LastDeathblowWasFinal) || (conductor != null && conductor.LastDeathblowWasFinal) || (heptarch != null && heptarch.LastDeathblowWasFinal) || (sector2 != null && sector2.LastDeathblowWasFinal);
             DeathblowFeedback.Fire(segment, isFinal);
+            var deathResources = GetComponent<Game.Player.PlayerResources>();
+            deathResources?.GainMana((deathResources.Tuning()).deathblowMana);
             LastCombatEvent = "Deathblow impact";
         }
 
@@ -1209,6 +1224,8 @@ namespace Game.Player
         void HandlePerfectParry(ContactResult result, GameObject attacker, GameObject defender, int attackId)
         {
             var run = Game.Flow.RunState.Instance;
+            if (result == ContactResult.Perfect && defender == gameObject)
+                GetComponent<Game.Player.PlayerResources>()?.GainMana((GetComponent<Game.Player.PlayerResources>()?.Tuning() ?? Game.Data.ResourceTuning.Load()).perfectParryMana);
             if (run == null || !run.RiposteUnlocked || result != ContactResult.Perfect || defender != gameObject)
                 return;
             _riposteUntil = 0.60f;
@@ -1241,6 +1258,24 @@ namespace Game.Player
                 default:
                     return 1f;
             }
+        }
+
+        bool SpendSignatureMana(string abilityId)
+        {
+            if (string.IsNullOrEmpty(abilityId))
+                return true;
+            var resources = GetComponent<Game.Player.PlayerResources>();
+            if (resources == null)
+                return true;
+            return resources.TrySpendMana(resources.Tuning().SignatureCost(abilityId));
+        }
+
+        void RefundSignatureMana(string abilityId, float fraction)
+        {
+            var resources = GetComponent<Game.Player.PlayerResources>();
+            if (resources == null || string.IsNullOrEmpty(abilityId))
+                return;
+            resources.RefundMana(resources.Tuning().SignatureCost(abilityId) * fraction);
         }
 
         float AbilityScale()

@@ -50,6 +50,16 @@ namespace Game.Flow
         public float ReturnQuickDrawCooldown { get; private set; }
         public float ReturnPistonCooldown { get; private set; }
         public float ReturnLanternCooldown { get; private set; }
+        public bool HasStoredResources { get; private set; }
+        public float StoredMana { get; private set; }
+        public float StoredStamina { get; private set; }
+
+        public void StoreResources(float mana, float stamina)
+        {
+            HasStoredResources = true;
+            StoredMana = mana;
+            StoredStamina = stamina;
+        }
         public bool DoubleJumpUnlocked { get; private set; }
         public bool AcrobaticsUnlocked { get; private set; }
         public bool Light4Unlocked => InRun && Level >= 3;
@@ -299,23 +309,31 @@ namespace Game.Flow
             switch (id)
             {
                 case "CP0": return 0;
-                case "CP1": return 1;
-                case "CP2": return 2;
+                case "CP_S1_PRE": return 1;
+                case "S1-RC": return 2;
+                case "S1-JQ": return 3;
+                case "CP_S1_POST": return 4;
+                case "CP1": return 5;
+                case "CP2": return 6;
                 case "S2_CP0": return 0;
-                case "S2_G1": return 1;
-                case "S2_CP1": return 2;
-                case "S2_CP2": return 3;
-                case "S2_CP3": return 4;
-                case "S2_A1": return 5;
-                case "S2_A2": return 6;
-                case "S2_CP4": return 7;
+                case "S2-RC": return 1;
+                case "S2-JQ": return 2;
+                case "S2_G1": return 3;
+                case "S2_CP1": return 4;
+                case "S2_CP2": return 5;
+                case "S2_CP3": return 6;
+                case "S2_A1": return 7;
+                case "S2_A2": return 8;
+                case "S2_CP4": return 9;
                 case "S3_Start": return 0;
-                case "C1": return 1;
-                case "C2": return 2;
-                case "C3": return 3;
-                case "S3_CP1": return 4;
-                case "S3_GATE": return 5;
-                case "S3_ARENA": return 6;
+                case "S3-RC": return 1;
+                case "S3-JQ": return 2;
+                case "C1": return 3;
+                case "C2": return 4;
+                case "C3": return 5;
+                case "S3_CP1": return 6;
+                case "S3_GATE": return 7;
+                case "S3_ARENA": return 8;
                 case "S4_CP0": return 0;
                 case "S4_C1": return 1;
                 case "S4_C2": return 2;
@@ -416,6 +434,9 @@ namespace Game.Flow
                 vitals?.RestoreLevelGain((Level - before) * 10f);
                 for (int level = before + 1; level <= Level; level++)
                     OnLevelUp?.Invoke(level);
+                var resources = Object.FindAnyObjectByType<Game.Player.PlayerResources>();
+                for (int gained = 0; gained < Level - before; gained++)
+                    resources?.AddLevelMana();
             }
         }
 
@@ -556,6 +577,9 @@ namespace Game.Flow
             _abilityLevels.Clear();
             _defeatedSectors.Clear();
             ClearReturnAnchor();
+            HasStoredResources = false;
+            StoredMana = 0f;
+            StoredStamina = 0f;
             WalletChanged?.Invoke();
         }
 

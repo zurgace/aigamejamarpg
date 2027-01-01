@@ -3550,3 +3550,51 @@ Ten placeholder hero clips in Assets/_Game/Characters/Protagonist/Animations/: h
 - Quaternius Universal Animation Library, AnimationLibrary_Godot_Standard.glb, CC0 1.0. Used for hero_jump (Jump_Start_Rig), hero_fall (Jump_Loop_Rig) and hero_land (Jump_Land_Rig). Credit "Quaternius" is optional under CC0.
 - Ajian Motion was not used in this batch.
 - Blender 4.3.2 retimed and exported the clips. No Tripo or Meshy credits were used.
+
+# AI disclosure entry: Miyako Sector 4 placeholder, 2027-01-01
+
+**PLACEHOLDER.** Elf owns the final art. These images are placeholder concept art for Miyako, the optional Sector 4 boss (Unity URP). Nothing was committed or sent. No files from zurgace/placeholder-mmo were used. No jobs ran on Peter's PCs. No Tripo or Meshy tools were called.
+
+## Tools
+
+- Grok Bot built-in cloud image generation (GenerateImage): 3 cloud passes. The tool does not expose a seed or a more specific model name.
+- Grok Bot (Jam Character Artist): reviewed the images and wrote this entry.
+- Local processing on the box: Python with Pillow and NumPy, only for converting JPEG outputs to PNG, inspecting crops and checking dimensions. No repainting.
+
+## Reference images
+
+- concept-art/placeholders/2027-01-01/turnarounds/miyako_turnaround.png (earlier pick)
+- the Miyako plug suit pick (concept-art/placeholders/2027-01-01)
+- Saved attempts were reused as references for later passes, as recorded in each prompt file.
+- No external licensed assets were added.
+
+## Design sources
+
+- zurgace/aigamejamarpg, branch claude-mode, docs/design/sector4-miyako-stretch-spec.md (identical content).
+- Design doc docs/GDD.md on claude-mode.
+
+## Passes
+
+- Turnaround pass 1 (attempts/turnaround_p1.jpg, 16:9): used for the final turnaround. Added matte jade accents and warm ivory, a jade-and-gold lantern cage with a gold clasp, a visible plug-suit underlayer and violet curse sigils.
+- Turnaround pass 2 (attempts/turnaround_p2.jpg, 16:9): rejected. The lantern cage and the lower staff shafts disappeared.
+- 3D reference pass 1 (attempts/3dref_p1.jpg, 3:4): used. Single front view, staff omitted.
+
+## Final files
+
+- final/miyako_s4_turnaround.png: 1280x720 PNG.
+- final/miyako_s4_3dref.png: 864x1152 PNG.
+
+## Prompts
+
+prompts/turnaround_p1.txt, prompts/turnaround_p2.txt, prompts/3dref_p1.txt.
+
+## Alternate open-outfit turnaround
+
+**PLACEHOLDER.** Elf owns the final art.
+- Added one cloud GenerateImage pass: turnaround pass 3 (attempts/turnaround_p3_alt_open.jpg, 16:9), using final/miyako_s4_turnaround.png as the only reference. Accepted and saved as final/miyako_s4_turnaround_alt_open.png (1280x720 PNG). The original final/miyako_s4_turnaround.png was kept unchanged.
+- Changes: off-shoulder pink capelet with bare shoulders, cropped corset-bodice with exposed midriff, short skirt, thigh-high boots, a haughtier expression, and the same lantern staff held in her right hand.
+- Prompt: prompts/turnaround_p3_alt_open.txt.
+- Local processing: Python with Pillow, JPEG-to-PNG conversion and inspection crops only.
+- Total for this folder: 4 cloud GenerateImage passes (3 turnaround, 1 3D reference). No Tripo or Meshy tools were called. Nothing was sent or committed.
+
+Committed placeholder files: concept-art/placeholders/2027-01-01/turnarounds/miyako/miyako_s4_turnaround.png and miyako_s4_3dref.png. Peter's pick. Elf owns the final art.

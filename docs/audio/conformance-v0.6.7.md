@@ -2,6 +2,8 @@
 
 Checked sets 1–20, their READMEs and the local `unity-audio-integration.md` against `docs/GDD.md` v0.6.7 and `docs/design/` on `claude-mode` at `9e8d0c9`. No existing audio was regenerated and no audio file was renamed. Set 20 is new. Set READMEs remain as the delivery records for each set and still contain some earlier wording; the integration document is the current mapping. Trailer documents were not changed.
 
+**Update: set 22.** Built from claude-mode at `028e9db`: 60 sounds in `Assets/_Game/Audio/sfx/2027-01-01-set22/` for projectile reflections and the Heptarch Engine. Set 22 also updates the Noa deflection mapping while retaining the set 16 files as fallback.
+
 **Update: set 21.** Added 30 sounds in `sfx/2027-01-01-set21/`. Earlier audio files remain unchanged; replaced files are retained as legacy. The designer confirmed D1–D4 as final.
 
 ## Fixed in the integration document
@@ -33,7 +35,7 @@ Checked sets 1–20, their READMEs and the local `unity-audio-integration.md` ag
 | A3 | `noa_kick` | Noa's melee event names `noa_pistol_whip` or `noa_kick`. N2b, N6, N7b and N8 have no dedicated kick sound | **Resolved in set 21.** `noa_kick_01–02` replace the Striker swing fallback for N2b, N6, N7b and N8 |
 | A4 | `noa_gun_rig_tear` | Noa's `OnBossGearTear` names a specific clip that does not exist | **Resolved in set 21.** `noa_gun_rig_tear_01` replaces the shared fallback for Noa |
 | A5 | Cinematic spec cues marked **new** | `amb_lounge_air_loop`, `lounge_display_on_01`, `lounge_chosen_appear_01`, `lounge_rival_appear_01`, `lounge_sector_card_01`, `lounge_hatch_open_01`, `lounge_hatch_close_01`, `lounge_rack_release_01`, `lounge_katana_drop_01`, `ending_cradle_open_01` | **Resolved in set 21.** All ten cinematic cues were made and mapped to the cinematic timeline |
-| A6 | Other previously recorded gaps | Titan shrink, projectile reflection, most dedicated Heptarch attack sounds, and the 4-bar 140 BPM Heptarch transition requested by `boss-final-heptarch.md` | **Still open.** Titan shrink now uses the confirmed shutdown overlap. Projectile reflection, most dedicated Heptarch attack sounds, and the 4-bar 140 BPM Heptarch transition remain gaps; see section 6 of the integration document. The shared 2.667 s stinger fits only Lian, Kaede and Mireille |
+| A6 | Other previously recorded gaps | Titan shrink, projectile reflection, most dedicated Heptarch attack sounds, and the 4-bar 140 BPM Heptarch transition requested by `boss-final-heptarch.md` | **SFX resolved in set 22; music still open.** Titan shrink uses the confirmed shutdown overlap. Set 22 adds dedicated projectile reflections and the Heptarch MVP and Target attack, core, transition and defeat sounds. The Heptarch transitions are mechanical SFX; the musical 4-bar 140 BPM transition remains open because music is on hold |
 
 ## Designer decisions and remaining items
 

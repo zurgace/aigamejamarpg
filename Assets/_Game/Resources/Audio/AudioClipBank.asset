@@ -256,3 +256,41 @@ MonoBehaviour:
   loungeKatanaDrop: {fileID: 8300000, guid: 84eebf152ef6466b98433b1936775a54, type: 3}
   endingCradleOpen: {fileID: 8300000, guid: e0e486025e3847edad957d857f7973a2, type: 3}
   printerIntake: {fileID: 8300000, guid: 19305df72b9941659c7cb972c2bab5ca, type: 3}
+  gunnerShotReflect: {fileID: 8300000, guid: 621131a67b944355bd7f28ca1b9ff9c6, type: 3}
+  irisRingReflect: {fileID: 8300000, guid: 5b12d12db5454b0db0efc613c8cc0b6f, type: 3}
+  astraBoltReflect: {fileID: 8300000, guid: 58644ec8fc4d4b32b683f9a677ebae1d, type: 3}
+  astraLanceReflect: {fileID: 8300000, guid: cbc870d5beae4a1aa36f4b0eb340ffbe, type: 3}
+  velaPrismReflect: {fileID: 8300000, guid: cb2a117660ee43d8bf34d98e70f4e8cd, type: 3}
+  heptarchBladeWindup1: {fileID: 8300000, guid: 5f33e4ef95284c909f9c2084c9b5de43, type: 3}
+  heptarchBladeWindup2: {fileID: 8300000, guid: e448912f67fc4b4094e1a1917364eeaa, type: 3}
+  heptarchBladeWindup4: {fileID: 8300000, guid: 4c6179279b96473381bd94afb7b7576f, type: 3}
+  heptarchBladeActive1: {fileID: 8300000, guid: 8614bcdf7f1547cab5dcebcac9913955, type: 3}
+  heptarchBladeActive2: {fileID: 8300000, guid: ff2f222c9d784ed69ae3b51562272890, type: 3}
+  heptarchBladeActive4: {fileID: 8300000, guid: a31ba8d076e04955a00227eb6e8f56e6, type: 3}
+  heptarchBladeImpact: {fileID: 8300000, guid: c8747b82cae843ac8aaca473e204f6cd, type: 3}
+  heptarchBladeImpact4: {fileID: 8300000, guid: 8dd058e4294245eb868219c2dadf3c15, type: 3}
+  heptarchLaserWindup: {fileID: 8300000, guid: cfe2c6b2f8a7444db58dc5b20771f8e7, type: 3}
+  heptarchLaserActive: {fileID: 8300000, guid: 7a2d8753967c441581531277fab2eca9, type: 3}
+  heptarchLaserImpact: {fileID: 8300000, guid: 1a0b17652aa9439187f73d770ecdd1fb, type: 3}
+  heptarchChargeWindup: {fileID: 8300000, guid: 8153fb6f715745b08484c68365d3ef4f, type: 3}
+  heptarchChargeActive: {fileID: 8300000, guid: 6cbb7c203603467ab49affd9b57a62d1, type: 3}
+  heptarchChargeImpact: {fileID: 8300000, guid: ef30b32a159148e8871327a5298e334d, type: 3}
+  heptarchPunchWindup: {fileID: 8300000, guid: c7de2af46b644775bf46c1dd86ad7512, type: 3}
+  heptarchPunchActive: {fileID: 8300000, guid: cc15e251947e446e815b88a161496018, type: 3}
+  heptarchPunchImpact: {fileID: 8300000, guid: 07cc349fec21470d97151de49de38045, type: 3}
+  heptarchCoreKneel: {fileID: 8300000, guid: 3cc65347ec5547c6840b406f5ba98613, type: 3}
+  heptarchCoreLand: {fileID: 8300000, guid: f522549cbca944ddb4171e55e6266778, type: 3}
+  heptarchCoreExposedLoop: {fileID: 8300000, guid: 157bd54e3023472784a05461f94b0ad6, type: 3}
+  heptarchEngineCoreLoop: {fileID: 8300000, guid: dc6c96489f584d658137adf4a2bbb66e, type: 3}
+  heptarchRecover: {fileID: 8300000, guid: c754f16e6ce4458ea5dcb356cdb8c8a0, type: 3}
+  heptarchCoreDeathblow: {fileID: 8300000, guid: b0eae81b3fa443018fe958ed67b14c94, type: 3}
+  heptarchCoreFinal: {fileID: 8300000, guid: 264590eb3efc49e1bddd2d3901313f54, type: 3}
+  heptarchPhase2Transition: {fileID: 8300000, guid: 3a98a13c54ab4798af356ee4002e8bdf, type: 3}
+  heptarchPhase3Transition: {fileID: 8300000, guid: b6ef7c15ccec454796a673dbb7162bd5, type: 3}
+  heptarchPhaseReady: {fileID: 8300000, guid: 39178f82ef7d4ac08845d38bbb006ca3, type: 3}
+  heptarchShutdown: {fileID: 8300000, guid: e31095838de7496cb043abf8e145c454, type: 3}
+  heptarchDoorSeal: {fileID: 8300000, guid: 93b1530f4b7c4cd58867bc3daad3664c, type: 3}
+  heptarchStagger: {fileID: 8300000, guid: e1c3c6f1470e44908396ad2a2ff028f9, type: 3}
+  heptarchCoreHit:
+  - {fileID: 8300000, guid: 4efcbe3ec9ca490b81d8ba34c63db6f4, type: 3}
+  - {fileID: 8300000, guid: 116f70cf75c741ac9856cf5d2ce9df7a, type: 3}

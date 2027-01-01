@@ -35,7 +35,7 @@ namespace Game.Bosses
             get
             {
                 if (_move == Move.Boomerang)
-                    return _phase >= 2 && _firstRingParried ? "I1c" : "I1a";
+                    return _ringReturning ? "I1b" : _phase >= 2 && _firstRingParried ? "I1c" : "I1a";
                 if (_move == Move.Cartwheel)
                     return _cartwheelHit <= 0 ? "I2a" : _cartwheelHit == 1 ? "I2b" : "I2c";
                 if (_move == Move.Dive)

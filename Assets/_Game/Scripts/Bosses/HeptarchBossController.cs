@@ -39,6 +39,8 @@ namespace Game.Bosses
         public bool NameplateVisible { get; private set; }
         public int PerfectParryCount => _perfectCount;
         public string CurrentMoveId => _moveId;
+        public int BladeHit => _bladeHit;
+        public bool CoreExposed => _coreExposed;
         public bool EndingReady { get; private set; }
         public bool FightHeld { get; private set; } = true;
 

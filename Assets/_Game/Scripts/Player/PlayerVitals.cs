@@ -44,8 +44,16 @@ namespace Game.Player
         float _posture;
         float _timeSincePostureGain;
         float _staggerTimer;
+        float _superArmorTimer;
         int _invulnerabilityFlags;
         KatanaCombatController _combat;
+
+        public bool HasSuperArmor => _superArmorTimer > 0f;
+
+        public void BeginSuperArmor(float seconds)
+        {
+            _superArmorTimer = Mathf.Max(_superArmorTimer, seconds);
+        }
 
         public void SetInvulnerable(InvulnerabilitySource source, bool enabled)
         {
@@ -103,6 +111,9 @@ namespace Game.Player
             {
                 Focus = Mathf.Max(0f, Focus - tuning.guardFocusDrainPerSecond * Time.deltaTime);
             }
+
+            if (_superArmorTimer > 0f)
+                _superArmorTimer -= Time.deltaTime;
         }
 
         public void ResetVitals()
@@ -112,6 +123,7 @@ namespace Game.Player
             Focus = 0f;
             IsStaggered = false;
             _invulnerabilityFlags = 0;
+            _superArmorTimer = 0f;
             _timeSincePostureGain = 999f;
         }
 
@@ -149,7 +161,7 @@ namespace Game.Player
                     if (IsStaggered)
                         damage *= tuning.staggerDamageTakenMultiplier;
                     _hp = Mathf.Max(0f, _hp - damage);
-                    AddPosture(attack.PostureDamage);
+                    AddPosture(HasSuperArmor ? attack.PostureDamage * 0.5f : attack.PostureDamage);
                     result = ParryResult.Hit;
                     break;
             }
@@ -188,7 +200,7 @@ namespace Game.Player
 
             _posture = Mathf.Min(MaxPosture, _posture + amount);
             _timeSincePostureGain = 0f;
-            if (_posture >= MaxPosture)
+            if (_posture >= MaxPosture && !HasSuperArmor)
             {
                 IsStaggered = true;
                 _staggerTimer = tuning.playerStaggerTime;

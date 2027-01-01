@@ -55,6 +55,10 @@ namespace Game.Player
         float _quickDrawTimer;
         int _quickDrawPhase;
         bool _quickDrawHit;
+        float _pistonCooldown;
+        float _pistonTimer;
+        int _pistonPhase;
+        bool _pistonHit;
 
         public void Configure(CombatTuning combatTuning)
         {
@@ -116,6 +120,13 @@ namespace Game.Player
 
             if (_quickDrawCooldown > 0f)
                 _quickDrawCooldown -= dt;
+            if (_pistonCooldown > 0f)
+                _pistonCooldown -= dt;
+            if (_pistonPhase > 0)
+            {
+                TickFoundryPiston(dt);
+                return;
+            }
             if (_quickDrawPhase > 0)
             {
                 TickQuickDraw(dt);
@@ -128,8 +139,8 @@ namespace Game.Player
                 return;
             }
 
-            TryStartQuickDraw();
-            if (_quickDrawPhase > 0)
+            TryStartSignature();
+            if (_pistonPhase > 0 || _quickDrawPhase > 0)
                 return;
 
             UpdateParry(dt);
@@ -331,6 +342,73 @@ namespace Game.Player
             else if (_quickDrawPhase == 3 && _quickDrawTimer >= 0.35f)
             {
                 _quickDrawPhase = 0;
+            }
+        }
+
+        void TryStartSignature()
+        {
+            var run = Game.Flow.RunState.Instance;
+            if (run != null && run.SignatureAbility == "FoundryPiston")
+            {
+                TryStartFoundryPiston();
+                return;
+            }
+            TryStartQuickDraw();
+        }
+
+        void TryStartFoundryPiston()
+        {
+            if (_quickDrawBuffer <= 0f || _pistonCooldown > 0f || _phase != AttackPhase.Idle)
+                return;
+            if (_motor != null && !_motor.IsGrounded)
+                return;
+            _quickDrawBuffer = 0f;
+            _pistonCooldown = 8f;
+            _pistonPhase = 1;
+            _pistonTimer = 0f;
+            _pistonHit = false;
+            _vitals?.BeginSuperArmor(0.60f);
+            LastCombatEvent = "Foundry Piston";
+        }
+
+        void TickFoundryPiston(float dt)
+        {
+            _pistonTimer += dt;
+            if (_pistonPhase == 1 && _pistonTimer >= 0.25f)
+            {
+                _pistonPhase = 2;
+                _pistonTimer = 0f;
+                if (!_pistonHit)
+                    StrikeFoundryPiston();
+            }
+            else if (_pistonPhase == 2 && _pistonTimer >= 0.35f)
+            {
+                _pistonPhase = 0;
+            }
+        }
+
+        void StrikeFoundryPiston()
+        {
+            _pistonHit = true;
+            Vector3 center = transform.position + transform.forward * 1.0f + Vector3.up;
+            Collider[] hits = Physics.OverlapBox(center, new Vector3(0.7f, 1f, 1.0f), transform.rotation, hitMask, QueryTriggerInteraction.Ignore);
+            foreach (var hit in hits)
+            {
+                if (hit.transform == transform || hit.transform.IsChildOf(transform))
+                    continue;
+                var target = hit.GetComponentInParent<ICombatTarget>();
+                if (target == null || !target.IsAlive)
+                    continue;
+                target.ReceiveAttack(new AttackInfo
+                {
+                    Attacker = gameObject,
+                    Damage = 30f,
+                    PostureDamage = 40f,
+                    Telegraph = TelegraphKind.RedUnparryable,
+                    HitPoint = hit.ClosestPoint(center),
+                    HitDirection = transform.forward
+                });
+                Game.Combat.GameFeel.Impact(hit.ClosestPoint(center), true);
             }
         }
 
@@ -650,6 +728,10 @@ namespace Game.Player
             _quickDrawTimer = 0f;
             _quickDrawPhase = 0;
             _quickDrawHit = false;
+            _pistonCooldown = 0f;
+            _pistonTimer = 0f;
+            _pistonPhase = 0;
+            _pistonHit = false;
             _windowScale = 1f;
             CurrentDeathblowTarget = null;
             DeathblowPromptVisible = false;

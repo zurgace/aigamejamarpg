@@ -309,9 +309,18 @@ namespace Game.Greybox
             var torso = new GameObject("Torso");
             torso.transform.SetParent(boss.transform, false);
             torso.transform.localPosition = new Vector3(0f, 0.4f, 0f);
+            var rheaKit = Resources.Load<BossArchetypeData>("Boss/RheaArchetype");
+            if (UseRheaController && girl != null && girl.id == "G2" && rheaKit != null)
+            {
+                var rhea = boss.AddComponent<RheaBossController>();
+                rhea.Configure(rheaKit, sector, girl, player, new Vector3(0f, 0f, 148f));
+                return;
+            }
             var controller = boss.AddComponent<IrisBossController>();
             controller.Configure(sector, girl, player, new Vector3(0f, 0f, 148f));
         }
+
+        public static bool UseRheaController = true;
 
         static string Slot2Id(RunState run)
         {

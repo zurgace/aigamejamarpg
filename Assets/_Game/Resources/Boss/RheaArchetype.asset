@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3a10a1e18b336093ac18659e7e62d8f, type: 3}
+  m_Name: RheaArchetype
+  m_EditorClassIdentifier: 
+  style: 1
+  moves:
+  - id: jab_hook
+    displayName: Piston jab hook
+    minPhase: 1
+    proposedTimings: 1
+    hits:
+    - id: jab_1
+      startupFrames: 42
+      startupFramesPhase2: 42
+      activeFrames: 6
+      recoveryFrames: 0
+      parryable: 1
+      damage: 15
+      playerPosture: 25
+      bossPostureOnNormalParry: 25
+      bossPostureOnPerfectParry: 37.5
+      shape: 1
+      range: 2.8
+      arcDegrees: 0
+      width: 1.4
+      heightMin: 0
+      heightMax: 2.2
+      forwardStep: 0.8
+    - id: hook_2
+      startupFrames: 36
+      startupFramesPhase2: 33
+      activeFrames: 8
+      recoveryFrames: 60
+      parryable: 1
+      damage: 18
+      playerPosture: 30
+      bossPostureOnNormalParry: 30
+      bossPostureOnPerfectParry: 45
+      shape: 0
+      range: 2.8
+      arcDegrees: 140
+      width: 2.8
+      heightMin: 0
+      heightMax: 2.2
+      forwardStep: 0.6
+  - id: grab
+    displayName: Grab and toss
+    minPhase: 1
+    proposedTimings: 1
+    hits:
+    - id: grab
+      startupFrames: 48
+      startupFramesPhase2: 48
+      activeFrames: 8
+      recoveryFrames: 66
+      parryable: 0
+      damage: 30
+      playerPosture: 20
+      bossPostureOnNormalParry: 0
+      bossPostureOnPerfectParry: 0
+      shape: 0
+      range: 2.4
+      arcDegrees: 70
+      width: 2.4
+      heightMin: 0
+      heightMax: 2.2
+      forwardStep: 1.2
+  aiWeights: []
+  walkSpeed: 3
+  runSpeed: 6.5
+  turnRate: 540
+  phase1NeutralSeconds: 0.9
+  phase2NeutralSeconds: 0.6
+  perfectParryStaggerCount: 3
+  perfectParryStaggerSeconds: 1.5
+  postureBreakSeconds: 2.5
+  armorSeconds: 1
+  phaseTransitionSeconds: 1.2
+  postureMax: 120
+  postureRegenPerSecond: 6
+  postureRegenDelay: 3
+  lowHpRegenMultiplier: 0.5
+  lowHpThreshold: 0.3
+  aiWeightsAreProposed: 1

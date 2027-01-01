@@ -148,6 +148,9 @@ namespace Game.Player
                 var heptarch = _lockTarget.GetComponent<Game.Bosses.HeptarchBossController>();
                 if (heptarch != null)
                     return heptarch.LockOnReleaseDistance;
+                var sector2 = _lockTarget.GetComponent<Game.Combat.ISector2Boss>();
+                if (sector2 != null)
+                    return sector2.LockOnReleaseDistance;
             }
             return lockOnRange;
         }
@@ -223,17 +226,10 @@ namespace Game.Player
                     chosen = heptarch.transform;
                 }
             }
-            foreach (var iris in FindObjectsByType<Game.Bosses.IrisBossController>())
+            foreach (var behaviour in FindObjectsByType<MonoBehaviour>())
             {
-                if (iris == null || !iris.IsAlive)
-                    continue;
-                float dist = Vector3.Distance(followTarget.position, iris.transform.position);
-                if (dist < best)
-                {
-                    best = dist;
-                    var torso = iris.transform.Find("Torso");
-                    chosen = torso != null ? torso : iris.transform;
-                }
+                if (behaviour is Game.Combat.ISector2Boss sector2)
+                    ConsiderSector2(sector2, followTarget, ref best, ref chosen);
             }
             foreach (var conductor in FindObjectsByType<Game.Bosses.ConductorBossController>())
             {
@@ -247,6 +243,18 @@ namespace Game.Player
                 }
             }
             _lockTarget = chosen;
+        }
+
+        static void ConsiderSector2(Game.Combat.ISector2Boss boss, Transform followTarget, ref float best, ref Transform chosen)
+        {
+            if (boss == null || !boss.IsAlive || followTarget == null)
+                return;
+            float dist = Vector3.Distance(followTarget.position, boss.Transform.position);
+            if (dist >= best)
+                return;
+            best = dist;
+            var torso = boss.Transform.Find("Torso");
+            chosen = torso != null ? torso : boss.Transform;
         }
     }
 }

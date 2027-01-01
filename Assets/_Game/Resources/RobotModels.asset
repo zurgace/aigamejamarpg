@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f7faa60cfb14ac3a2aa4d06339feb28, type: 3}
+  m_Name: RobotModels
+  m_EditorClassIdentifier: 
+  striker: {fileID: 100100000, guid: 287f27087d9f4a55a66b60b5be6d3f74, type: 3}
+  lancer: {fileID: 100100000, guid: 5d074b5a2fde93e9dfb1450239d1e970, type: 3}
+  gunner: {fileID: 100100000, guid: 356f74a8db004725a8586dc555b2ba8d, type: 3}
+  strikerMaterial: {fileID: 2100000, guid: a29e0cc999f34aa7a7b54c1e24fe9e39, type: 2}
+  lancerMaterial: {fileID: 2100000, guid: bc886b216ce846e390866fc72f5cccb9, type: 2}
+  gunnerMaterial: {fileID: 2100000, guid: 4ac27800d64b4df3967e04aa89182ad9, type: 2}

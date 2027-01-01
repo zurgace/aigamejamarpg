@@ -1156,12 +1156,25 @@ namespace Game.Enemies
 
         void SetTint(Color color)
         {
-            if (_fodder != null || _material == null)
+            if (_fodder != null)
                 return;
-            if (_material.HasProperty("_BaseColor"))
-                _material.SetColor("_BaseColor", color);
-            else
-                _material.color = color;
+            if (_material != null)
+            {
+                if (_material.HasProperty("_BaseColor"))
+                    _material.SetColor("_BaseColor", color);
+                else
+                    _material.color = color;
+            }
+            foreach (var renderer in GetComponentsInChildren<Renderer>())
+            {
+                if (renderer == null || renderer == _renderer)
+                    continue;
+                var block = new MaterialPropertyBlock();
+                renderer.GetPropertyBlock(block);
+                block.SetColor("_BaseColor", color);
+                block.SetColor("_Color", color);
+                renderer.SetPropertyBlock(block);
+            }
         }
 
         static Color ColorFor(RobotKind kind)

@@ -1,22 +1,7 @@
-# Robot Infiltrator 3D placeholder
+# Robot Infiltrator 3D Placeholder (R-2 Lancer)
 
-Meshy image-to-3D placeholder for R-2 Lancer (infiltrator). About 20k tris, one 2K texture, Meshy auto-rig (Humanoid-compatible, 28 bones, no fingers), walk/run clips.
+Placeholder for **R-2 Lancer** (final art owned by Elf). Colour-matched to `infiltrator_final_r2v2.jpg` and spec gold `#E8C35A` with a 2K worn-chrome Unity URP PBR texture set.
 
-## Files
-
-- `infiltrator_rigged.fbx` — rigged character
-- `infiltrator_rigged.glb` — same rigged character
-- `infiltrator_walk.fbx` — walk clip
-- `infiltrator_run.fbx` — run clip
-- `infiltrator_walk_texture.png` — 2K base-color texture
-
-Preview renders: `concept-art/placeholders/2027-01-01/3d/infiltrator/`
-
-## Known issues
-
-- Trim is white, not gold.
-- Body is mid-grey (recolor pending).
-
-## Import notes
-
-Set Rig → Humanoid on all three FBX files. Use the `infiltrator_rigged.fbx` avatar for the walk and run clips. Unity will generate ModelImporter `.meta` files; do not hand-write them.
+- **Mesh & Rig:** 20,000 tris, 28-bone Meshy Humanoid rig (unchanged from original; compatible with existing `infiltrator_walk.fbx` / `infiltrator_run.fbx`).
+- **Textures (2048x2048):** `Textures/infiltrator_BaseMap.png`, `Textures/infiltrator_MetallicSmoothness.png` (R=Metallic, A=Smoothness, Linear), `Textures/infiltrator_Normal.png` (OpenGL), `Textures/infiltrator_Emission.png` (gold `#E8C35A`).
+- **GUID Preservation:** Overwrite `infiltrator_rigged.fbx`, `infiltrator_rigged.glb`, and `infiltrator_walk_texture.png` in place without replacing existing `.meta` files.

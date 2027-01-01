@@ -252,7 +252,6 @@ namespace Game.Enemies
                 return;
             }
 
-            // TODO: swap the R-2 Lancer capsule for the infiltrator prefab once the FBX import and Humanoid avatar are confirmed in the Editor. Keep the capsule collider.
             var capsule = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             capsule.name = slot.slotId;
             capsule.transform.position = slot.worldPosition;
@@ -261,6 +260,7 @@ namespace Game.Enemies
             robot.ForceRedOpener = slot.forceRedOpener;
             robot.CanCloakThisInstance = slot.canCloak;
             robot.Configure(this, data, slot.slotId, _player, _fightIndex, capsule.GetComponent<Renderer>());
+            RobotSquadVisual.Attach(capsule, kind);
             _robots.Add(robot);
         }
 

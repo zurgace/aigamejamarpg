@@ -4428,3 +4428,36 @@ Previews in `(local)`:
 
 - Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: v0.7.6 Boar and Hawk Unity addendum and roster docs copied into `docs/`.
 - Placeholder Boar and Hawk rigs were already disclosed at `8fd54a9`. This change wires those placeholders with procedural motion. No new generative assets.
+# AI_DISCLOSURE Entry — Robot Squad Colour-Match & Worn-Chrome Pass
+
+- **Date:** Jan 1, 2027 (America/New_York / EST)
+- **Scope:** R-2 Lancer (`RobotInfiltrator`) colour-match & worn-chrome PBR overhaul; R-1 Striker (`RobotStriker`) and R-3 Gunner (`RobotGunner`) placeholder 3D generation, rigging, colour-match & worn-chrome PBR; numeric colour audit (read-only) of Lian and Iris placeholders. All three robot models are placeholders (final robot art owned by Elf / TheNoseKnows).
+
+## Tools Used
+
+1. **Tripo Studio** (Peter Youn's paid plan, connected via `user-tripo` MCP — rights in Tripo-generated content belong to Peter Youn)
+   - **Date:** Jan 1, 2027 (America/New_York)
+   - **Operations (strictly 1 multiview + 1 rig per new robot):**
+     - **R-1 Striker:**
+       - `tripo_multiview_to_model` (HD `v3.0-20250812`, 3 views from `combat_turnaround.png`, `texture=true`, `pbr=true`, `delight=true`, `face_limit=20000`): task `01a2d34e-e577-7cd2-a976-41bab2d11cf0` → model `01a2d34f-a77d-78ed-bb2d-32cc125d819d`
+       - `tripo_rig_model` (`topology=biped`, `spec=unity`): task `01a2d34f-cf9f-7372-b0b7-fcbfaee71d59` → model `01a2d34f-fea6-7bcd-b52f-d9681d3e7773`
+       - `tripo_export_model` (GLB + FBX, 0 credits): exports `striker_tripo_rigged`
+     - **R-3 Gunner:**
+       - `tripo_multiview_to_model` (HD `v3.0-20250812`, 3 views from `assault_turnaround.png`, `texture=true`, `pbr=true`, `delight=true`, `face_limit=20000`): task `01a2d34e-ee34-7d08-bde7-f44e1341cd94` → model `01a2d34f-c5b2-78a5-bbd7-7f3b0ee026a0`
+       - `tripo_rig_model` (`topology=biped`, `spec=unity`): task `01a2d34f-d4ad-77dd-a125-bd41e04d1b5b` → model `01a2d350-1494-7378-8271-87206dfd8ed2`
+       - `tripo_export_model` (GLB + FBX, 0 credits): exports `gunner_tripo_rigged`
+   - **Credits:** 2× HD v3.0 multiview-to-model (with texture/PBR/delight) + 2× biped auto-rig on Peter Youn's paid Tripo Studio plan (exact account-deducted credit count is not exposed by the `user-tripo` MCP API; check Tripo Studio billing history if an exact ledger integer is required).
+
+2. **Custom colour-check script** (`color_metrics.py`, written on the box; no third-party code)
+   - **Date:** Jan 1, 2027 (America/New_York)
+   - **Usage:** Numeric base-colour CIELAB ΔE76 sampling comparing flat-albedo 3D renders against the existing 2D concept sheets. It follows the approach of Dream Loop (github.com/achimala/dream-loop, MIT), but Dream Loop's own code was not run. No generative AI and no downloads.
+   - **Credits:** 0 (local box compute only).
+
+3. **Blender 4.3.2** (GPL) + Python 3 (NumPy, Pillow)
+   - **Date:** Jan 1, 2027 (America/New_York)
+   - **Usage:** Baking 2K Ambient Occlusion, Pointiness/Curvature, and R-3 Gunner chevron visor UV masks; procedural worn-chrome PBR map synthesis (`BaseMap`, `MetallicSmoothness`, `Normal`, `Emission`); scale/orientation normalization; FBX/GLB export; Cycles CPU before/after studio renders.
+   - **Credits:** 0 (local box compute only; Peter's PCs were not used).
+
+## Tools NOT Used
+- Dream Loop (code), Material Maker, Blenderwright, Blender Agent Skills, PartCrafter, Image 2 Sculpt, and Blender Cinematic Loops were **not** used.
+

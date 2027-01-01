@@ -206,6 +206,7 @@ namespace Game.Greybox
             if (existing != null)
             {
                 WirePlayer(existing.gameObject);
+                Game.Player.HeroLook.Attach(existing.gameObject);
                 return existing.gameObject;
             }
 
@@ -227,6 +228,7 @@ namespace Game.Greybox
             player.AddComponent<ThirdPersonPlayerController>();
             player.AddComponent<KatanaCombatController>();
             WirePlayer(player);
+            Game.Player.HeroLook.Attach(player);
             return player;
         }
 

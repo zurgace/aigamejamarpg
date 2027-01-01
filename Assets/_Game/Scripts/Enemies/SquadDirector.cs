@@ -119,8 +119,8 @@ namespace Game.Enemies
             _killedSlots.Add(robot.SlotId);
             int scrap = SuppressScrap ? 0 : (robot.Data != null ? robot.Data.scrap : 0);
             ScrapAwarded += scrap;
-            if (scrap > 0)
-                Game.Flow.RunState.Ensure().CreditScrap(robot.SlotId, scrap);
+            if (scrap > 0 && Game.Flow.RunState.Ensure().CreditScrap(robot.SlotId, scrap))
+                Game.Greybox.ScrapIntake.Play(robot.SlotId, scrap, Game.Greybox.ScrapIntakeKind.Enemy, robot.transform.position);
             Hint = "Press Deathblow.";
         }
 

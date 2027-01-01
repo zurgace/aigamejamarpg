@@ -23,6 +23,8 @@ namespace Game.Flow
         GirlData _picked;
         bool _kidnapping;
         bool _kidnappingCard;
+        bool _hairSetup;
+        int _hairIndex;
         string _lastHoverId;
         int _focus;
         bool _confirmLatch;
@@ -50,16 +52,33 @@ namespace Game.Flow
             switch (screen)
             {
                 case FlowScreen.Title:
-                    _focus = MenuNav.Move(_focus, 2);
-                    if (confirm)
+                    if (_hairSetup)
                     {
-                        if (_focus == 0)
+                        if (MenuNav.Left())
+                            _hairIndex = (_hairIndex + HairPalette.Colors.Length - 1) % HairPalette.Colors.Length;
+                        if (MenuNav.Right())
+                            _hairIndex = (_hairIndex + 1) % HairPalette.Colors.Length;
+                        if (confirm)
                         {
+                            HairPalette.Save(_hairIndex);
                             RunState.Ensure().ClearRun();
                             GameFlow.Load(GameFlow.OpeningScene);
                         }
-                        else
-                            GameFlow.QuitGame();
+                    }
+                    else
+                    {
+                        _focus = MenuNav.Move(_focus, 2);
+                        if (confirm)
+                        {
+                            if (_focus == 0)
+                            {
+                                _hairSetup = true;
+                                _hairIndex = HairPalette.Load();
+                                _confirmLatch = true;
+                            }
+                            else
+                                GameFlow.QuitGame();
+                        }
                     }
                     break;
                 case FlowScreen.Opening:
@@ -148,7 +167,10 @@ namespace Game.Flow
             switch (screen)
             {
                 case FlowScreen.Title:
-                    DrawTitle();
+                    if (_hairSetup)
+                        DrawHairSetup();
+                    else
+                        DrawTitle();
                     break;
                 case FlowScreen.Opening:
                     if (_kidnappingCard)
@@ -182,9 +204,26 @@ namespace Game.Flow
         {
             DrawCard("Pairing Lounge", "Greybox flow skeleton. Start a run, or quit.", "Start", () =>
             {
+                _hairSetup = true;
+                _hairIndex = HairPalette.Load();
+                _confirmLatch = true;
+            }, "Quit", GameFlow.QuitGame, _focus);
+        }
+
+        void DrawHairSetup()
+        {
+            float w = 520f;
+            float h = 220f;
+            var area = new Rect(Screen.width * 0.5f - w * 0.5f, Screen.height * 0.5f - h * 0.5f, w, h);
+            int next = HairPicker.Draw(_hairIndex, area);
+            if (next != _hairIndex)
+                _hairIndex = next;
+            if (GUI.Button(new Rect(area.x + 24f, area.y + h - 48f, 180f, 32f), "Continue"))
+            {
+                HairPalette.Save(_hairIndex);
                 RunState.Ensure().ClearRun();
                 GameFlow.Load(GameFlow.OpeningScene);
-            }, "Quit", GameFlow.QuitGame, _focus);
+            }
         }
 
         void DrawPick()

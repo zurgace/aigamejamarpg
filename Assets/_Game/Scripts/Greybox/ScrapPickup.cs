@@ -39,7 +39,10 @@ namespace Game.Greybox
         void Collect()
         {
             if (RunState.Ensure().CollectCache(cacheId, amount))
+            {
+                ScrapIntake.Play(cacheId, amount, ScrapIntakeKind.Cache, transform.position);
                 gameObject.SetActive(false);
+            }
         }
     }
 }

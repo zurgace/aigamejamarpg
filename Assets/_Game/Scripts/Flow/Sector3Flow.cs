@@ -23,7 +23,13 @@ namespace Game.Flow
 
             if (_sawBoss && (boss == null || !boss.IsAlive) && _advanceLeft < 0f)
             {
-                run.CreditScrap("sector3_boss", 120);
+                if (run.CreditScrap("sector3_boss", 120))
+                {
+                    var bossNow = FindAnyObjectByType<ConductorBossController>();
+                    Vector3 source = bossNow != null ? bossNow.transform.position : Vector3.zero;
+                    Game.Greybox.ScrapIntake.Play("sector3_boss", 120, Game.Greybox.ScrapIntakeKind.Enemy, source);
+                    Game.Greybox.ScrapIntake.Play("sector3_gear", 1, Game.Greybox.ScrapIntakeKind.BossGear, source);
+                }
                 _advanceLeft = 2.5f;
             }
 

@@ -147,6 +147,7 @@ namespace Game.Greybox
             Game.Flow.UpgradeApplier.Apply(player, combat, movement);
             motor.SetCheckpoint(spawn);
             motor.SetFallRespawnY(FallY(spawn.z));
+            Game.Player.HeroLook.Attach(player);
             return player;
         }
 

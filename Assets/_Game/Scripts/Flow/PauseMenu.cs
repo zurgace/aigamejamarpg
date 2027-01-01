@@ -15,6 +15,8 @@ namespace Game.Flow
         float _savedScale = 1f;
         bool _savedCursorLocked;
         int _focus;
+        bool _settings;
+        int _hairIndex;
 
         public static void Ensure()
         {
@@ -51,9 +53,22 @@ namespace Game.Flow
             if (ConsumeResumeClick && MouseReleased())
                 ConsumeResumeClick = false;
 
-            if (IsPaused)
+            if (IsPaused && _settings)
             {
-                _focus = MenuNav.Move(_focus, 4);
+                if (MenuNav.Left())
+                    _hairIndex = (_hairIndex + HairPalette.Colors.Length - 1) % HairPalette.Colors.Length;
+                if (MenuNav.Right())
+                    _hairIndex = (_hairIndex + 1) % HairPalette.Colors.Length;
+                if (MenuNav.Confirm())
+                {
+                    HairPalette.Save(_hairIndex);
+                    _settings = false;
+                    _focus = 4;
+                }
+            }
+            else if (IsPaused)
+            {
+                _focus = MenuNav.Move(_focus, 5);
                 if (MenuNav.Confirm())
                     Activate(_focus);
             }
@@ -63,6 +78,12 @@ namespace Game.Flow
             if (PrinterStation.IsOpen && !IsPaused)
             {
                 FindAnyObjectByType<PrinterStation>()?.Close();
+                return;
+            }
+            if (IsPaused && _settings)
+            {
+                _settings = false;
+                _focus = 4;
                 return;
             }
             if (IsPaused)
@@ -76,10 +97,27 @@ namespace Game.Flow
             if (!IsPaused)
                 return;
 
+            if (_settings)
+            {
+                float w = 520f;
+                float h = 220f;
+                var area = new Rect(Screen.width * 0.5f - w * 0.5f, Screen.height * 0.5f - h * 0.5f, w, h);
+                int next = HairPicker.Draw(_hairIndex, area);
+                if (next != _hairIndex)
+                    _hairIndex = next;
+                if (GUI.Button(new Rect(area.x + 24f, area.y + h - 48f, 180f, 32f), "Apply"))
+                {
+                    HairPalette.Save(_hairIndex);
+                    _settings = false;
+                    _focus = 4;
+                }
+                return;
+            }
+
             const float width = 280f;
             float x = Screen.width * 0.5f - width * 0.5f;
-            float y = Screen.height * 0.5f - 130f;
-            GUI.Box(new Rect(x, y, width, 260f), "Paused");
+            float y = Screen.height * 0.5f - 150f;
+            GUI.Box(new Rect(x, y, width, 300f), "Paused");
 
             var run = RunState.Instance;
             if (run != null && run.Lineup != null)
@@ -89,6 +127,7 @@ namespace Game.Flow
             DrawPauseButton(x, y + 98f, 1, "Restart checkpoint");
             DrawPauseButton(x, y + 138f, 2, "Quit to title");
             DrawPauseButton(x, y + 178f, 3, "Quit game");
+            DrawPauseButton(x, y + 218f, 4, "Settings");
         }
 
         void DrawPauseButton(float x, float y, int index, string label)
@@ -109,12 +148,17 @@ namespace Game.Flow
                 case 1: RestartCheckpoint(); break;
                 case 2: QuitToTitle(); break;
                 case 3: GameFlow.QuitGame(); break;
+                case 4:
+                    _settings = true;
+                    _hairIndex = HairPalette.Load();
+                    break;
             }
         }
 
         void Pause()
         {
             IsPaused = true;
+            _settings = false;
             _focus = 0;
             _savedScale = Time.timeScale > 0f ? Time.timeScale : 1f;
             _savedCursorLocked = Cursor.lockState == CursorLockMode.Locked;

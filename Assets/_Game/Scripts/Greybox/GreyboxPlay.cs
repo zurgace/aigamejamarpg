@@ -17,6 +17,7 @@ namespace Game.Greybox
             {
                 existing.transform.position = spawn;
                 existing.SetCheckpoint(spawn);
+                Game.Player.HeroLook.Attach(existing.gameObject);
                 return existing.gameObject;
             }
 
@@ -38,6 +39,7 @@ namespace Game.Greybox
             var motor = player.AddComponent<ThirdPersonPlayerController>();
             Game.Flow.UpgradeApplier.Apply(player, combat, movement);
             motor.SetCheckpoint(spawn);
+            Game.Player.HeroLook.Attach(player);
             return player;
         }
 

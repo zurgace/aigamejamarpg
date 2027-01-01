@@ -31,6 +31,24 @@ namespace Game.Flow
             return keyboard || pad;
         }
 
+        public static bool Left()
+        {
+            bool keyboard = Keyboard.current != null &&
+                (Keyboard.current.leftArrowKey.wasPressedThisFrame || Keyboard.current.aKey.wasPressedThisFrame);
+            bool pad = Gamepad.current != null &&
+                (Gamepad.current.dpad.left.wasPressedThisFrame || Gamepad.current.leftStick.left.wasPressedThisFrame);
+            return keyboard || pad;
+        }
+
+        public static bool Right()
+        {
+            bool keyboard = Keyboard.current != null &&
+                (Keyboard.current.rightArrowKey.wasPressedThisFrame || Keyboard.current.dKey.wasPressedThisFrame);
+            bool pad = Gamepad.current != null &&
+                (Gamepad.current.dpad.right.wasPressedThisFrame || Gamepad.current.leftStick.right.wasPressedThisFrame);
+            return keyboard || pad;
+        }
+
         static bool Down()
         {
             bool keyboard = Keyboard.current != null &&

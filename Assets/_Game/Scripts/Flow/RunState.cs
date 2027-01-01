@@ -22,6 +22,7 @@ namespace Game.Flow
         public int PostureBreaker { get; private set; }
         public int ReinforcedPlating { get; private set; }
         public int TwinThrusters { get; private set; }
+        public int HairIndex { get; private set; }
         public bool Sector1Blueprint { get; private set; }
         public string PendingUpgradeId { get; private set; }
         readonly System.Collections.Generic.HashSet<string> _creditedSlots = new System.Collections.Generic.HashSet<string>();
@@ -57,6 +58,7 @@ namespace Game.Flow
             Instance = this;
             DontDestroyOnLoad(gameObject);
             _roster = Resources.Load<BossRoster>("Boss/BossRoster");
+            HairIndex = HairPalette.Load();
         }
 
         public GirlData[] Girls()
@@ -94,6 +96,7 @@ namespace Game.Flow
             ReinforcedPlating = 0;
             TwinThrusters = 0;
             Sector1Blueprint = true;
+            HairIndex = HairPalette.Load();
             PendingUpgradeId = null;
             _creditedSlots.Clear();
             _clearedSquads.Clear();
@@ -159,6 +162,11 @@ namespace Game.Flow
         public void UnlockSector1Blueprint()
         {
             Sector1Blueprint = true;
+        }
+
+        public void SetHairIndex(int index)
+        {
+            HairIndex = Mathf.Clamp(index, 0, HairPalette.Colors.Length - 1);
         }
 
         readonly System.Collections.Generic.Dictionary<string, Vector3> _sceneCheckpoints = new System.Collections.Generic.Dictionary<string, Vector3>();

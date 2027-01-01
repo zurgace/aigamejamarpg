@@ -25,7 +25,13 @@ namespace Game.Flow
             if (_sawBoss && (boss == null || !boss.IsAlive) && _advanceLeft < 0f)
             {
                 run.UnlockSector1Blueprint();
-                run.CreditScrap("sector1_boss", 80);
+                if (run.CreditScrap("sector1_boss", 80))
+                {
+                    var bossNow = FindAnyObjectByType<DuelistBossController>();
+                    Vector3 source = bossNow != null ? bossNow.transform.position : Vector3.zero;
+                    Game.Greybox.ScrapIntake.Play("sector1_boss", 80, Game.Greybox.ScrapIntakeKind.Enemy, source);
+                    Game.Greybox.ScrapIntake.Play("sector1_gear", 1, Game.Greybox.ScrapIntakeKind.BossGear, source);
+                }
                 _advanceLeft = 1.5f;
             }
 

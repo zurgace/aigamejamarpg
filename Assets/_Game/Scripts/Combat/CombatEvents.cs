@@ -38,6 +38,7 @@ namespace Game.Combat
         public static event System.Action<string> OnEnergyRingActivated;
         public static event System.Action<string> OnEnergyRingDeactivated;
         public static event System.Action<string> OnEnergyRingPassBy;
+        public static event System.Action<string, int, string> OnScrapIntake;
 
         public static int NextAttackId()
         {
@@ -86,5 +87,7 @@ namespace Game.Combat
         public static void RaiseEnergyRingActivated(string ringId) => OnEnergyRingActivated?.Invoke(ringId);
         public static void RaiseEnergyRingDeactivated(string ringId) => OnEnergyRingDeactivated?.Invoke(ringId);
         public static void RaiseEnergyRingPassBy(string ringId) => OnEnergyRingPassBy?.Invoke(ringId);
+        public static void RaiseScrapIntake(string sourceId, int amount, string kind) =>
+            OnScrapIntake?.Invoke(sourceId, amount, kind);
     }
 }

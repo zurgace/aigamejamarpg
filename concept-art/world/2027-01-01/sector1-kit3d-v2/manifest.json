@@ -1,0 +1,3050 @@
+{
+  "blender": "5.3.1",
+  "source": "sector1_skybridge_kit.blend",
+  "units": "meters",
+  "assets": [
+    {
+      "name": "s1_a1_lane_railed_4x8",
+      "source_type": "collection",
+      "pivot_blender": [
+        16.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_a1_lane_railed_4x8.glb",
+        "fbx": "fbx/s1_a1_lane_railed_4x8.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_a1_lane_railed_4x8_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 36,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -4.0,
+              -0.5
+            ],
+            "max": [
+              2.0,
+              4.0,
+              1.0
+            ],
+            "size": [
+              4.0,
+              8.0,
+              1.5
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_a1_lane_railed_4x8-colonly"
+            ],
+            "fbx": [
+              "s1_a1_lane_railed_4x8_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_a1_lane_railed_4x8_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 572,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -4.0,
+              -0.62
+            ],
+            "max": [
+              2.0,
+              4.0,
+              1.0
+            ],
+            "size": [
+              4.0,
+              8.0,
+              1.62
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_a1_lane_railed_4x8_LOD0"
+            ],
+            "fbx": [
+              "s1_a1_lane_railed_4x8_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_a1_lane_railed_4x8_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 180,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -4.0,
+              -0.5
+            ],
+            "max": [
+              2.0,
+              4.0,
+              1.0
+            ],
+            "size": [
+              4.0,
+              8.0,
+              1.5
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_a1_lane_railed_4x8_LOD1"
+            ],
+            "fbx": [
+              "s1_a1_lane_railed_4x8_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_a2_lane_turn90",
+      "source_type": "collection",
+      "pivot_blender": [
+        34.0,
+        4.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_a2_lane_turn90.glb",
+        "fbx": "fbx/s1_a2_lane_turn90.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_a2_lane_turn90_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 48,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -10.0,
+              -0.5
+            ],
+            "max": [
+              8.0,
+              0.0,
+              0.0
+            ],
+            "size": [
+              10.0,
+              10.0,
+              0.5
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_a2_lane_turn90-colonly"
+            ],
+            "fbx": [
+              "s1_a2_lane_turn90_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_a2_lane_turn90_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 496,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -10.0,
+              -0.5
+            ],
+            "max": [
+              8.0,
+              0.0,
+              0.92
+            ],
+            "size": [
+              10.0,
+              10.0,
+              1.42
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_a2_lane_turn90_LOD0"
+            ],
+            "fbx": [
+              "s1_a2_lane_turn90_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_a2_lane_turn90_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 252,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -10.0,
+              -0.5
+            ],
+            "max": [
+              8.0,
+              0.0,
+              0.012
+            ],
+            "size": [
+              10.0,
+              10.0,
+              0.512
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_a2_lane_turn90_LOD1"
+            ],
+            "fbx": [
+              "s1_a2_lane_turn90_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_a4_lane_broken_end_4x8",
+      "source_type": "collection",
+      "pivot_blender": [
+        0.0,
+        -12.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_a4_lane_broken_end_4x8.glb",
+        "fbx": "fbx/s1_a4_lane_broken_end_4x8.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_a4_lane_broken_end_4x8_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 12,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -4.0,
+              -0.5
+            ],
+            "max": [
+              2.0,
+              2.6,
+              0.0
+            ],
+            "size": [
+              4.0,
+              6.6,
+              0.5
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_a4_lane_broken_end_4x8-colonly"
+            ],
+            "fbx": [
+              "s1_a4_lane_broken_end_4x8_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_a4_lane_broken_end_4x8_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 528,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -4.0,
+              -0.52
+            ],
+            "max": [
+              2.0,
+              3.95,
+              1.0
+            ],
+            "size": [
+              4.0,
+              7.95,
+              1.52
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_a4_lane_broken_end_4x8_LOD0"
+            ],
+            "fbx": [
+              "s1_a4_lane_broken_end_4x8_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_a4_lane_broken_end_4x8_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 120,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -4.0,
+              -0.5
+            ],
+            "max": [
+              2.0,
+              3.6,
+              0.012
+            ],
+            "size": [
+              4.0,
+              7.6,
+              0.512
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_a4_lane_broken_end_4x8_LOD1"
+            ],
+            "fbx": [
+              "s1_a4_lane_broken_end_4x8_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_a5_lane_collapse_side_4x8",
+      "source_type": "collection",
+      "pivot_blender": [
+        8.0,
+        -12.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_a5_lane_collapse_side_4x8.glb",
+        "fbx": "fbx/s1_a5_lane_collapse_side_4x8.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_a5_lane_collapse_side_4x8_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 36,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -4.0,
+              -0.5
+            ],
+            "max": [
+              2.0,
+              4.0,
+              0.0
+            ],
+            "size": [
+              4.0,
+              8.0,
+              0.5
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_a5_lane_collapse_side_4x8-colonly"
+            ],
+            "fbx": [
+              "s1_a5_lane_collapse_side_4x8_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_a5_lane_collapse_side_4x8_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 584,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -4.0,
+              -0.55
+            ],
+            "max": [
+              2.0,
+              4.0,
+              1.0
+            ],
+            "size": [
+              4.0,
+              8.0,
+              1.55
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_a5_lane_collapse_side_4x8_LOD0"
+            ],
+            "fbx": [
+              "s1_a5_lane_collapse_side_4x8_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_a5_lane_collapse_side_4x8_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 108,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -4.0,
+              -0.55
+            ],
+            "max": [
+              2.0,
+              4.0,
+              0.012
+            ],
+            "size": [
+              4.0,
+              8.0,
+              0.562
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_a5_lane_collapse_side_4x8_LOD1"
+            ],
+            "fbx": [
+              "s1_a5_lane_collapse_side_4x8_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_a6_lane_short_4x4",
+      "source_type": "collection",
+      "pivot_blender": [
+        24.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_a6_lane_short_4x4.glb",
+        "fbx": "fbx/s1_a6_lane_short_4x4.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_a6_lane_short_4x4_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 36,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -2.0,
+              -0.5
+            ],
+            "max": [
+              2.0,
+              2.0,
+              1.0
+            ],
+            "size": [
+              4.0,
+              4.0,
+              1.5
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_a6_lane_short_4x4-colonly"
+            ],
+            "fbx": [
+              "s1_a6_lane_short_4x4_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_a6_lane_short_4x4_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 392,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -2.0,
+              -0.5
+            ],
+            "max": [
+              2.0,
+              2.0,
+              1.0
+            ],
+            "size": [
+              4.0,
+              4.0,
+              1.5
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_a6_lane_short_4x4_LOD0"
+            ],
+            "fbx": [
+              "s1_a6_lane_short_4x4_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_a6_lane_short_4x4_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 180,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -2.0,
+              -0.5
+            ],
+            "max": [
+              2.0,
+              2.0,
+              1.0
+            ],
+            "size": [
+              4.0,
+              4.0,
+              1.5
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_a6_lane_short_4x4_LOD1"
+            ],
+            "fbx": [
+              "s1_a6_lane_short_4x4_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_b2_wallrun_panel_8x6",
+      "source_type": "collection",
+      "pivot_blender": [
+        20.0,
+        -24.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_b2_wallrun_panel_8x6.glb",
+        "fbx": "fbx/s1_b2_wallrun_panel_8x6.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_b2_wallrun_panel_8x6_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 12,
+          "bounds_blender": {
+            "min": [
+              -0.25,
+              -4.0,
+              0.0
+            ],
+            "max": [
+              0.25,
+              4.0,
+              6.0
+            ],
+            "size": [
+              0.5,
+              8.0,
+              6.0
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_b2_wallrun_panel_8x6-colonly"
+            ],
+            "fbx": [
+              "s1_b2_wallrun_panel_8x6_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_b2_wallrun_panel_8x6_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 496,
+          "bounds_blender": {
+            "min": [
+              -0.3,
+              -4.0,
+              0.0
+            ],
+            "max": [
+              0.3,
+              4.0,
+              6.0
+            ],
+            "size": [
+              0.6,
+              8.0,
+              6.0
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_b2_wallrun_panel_8x6_LOD0"
+            ],
+            "fbx": [
+              "s1_b2_wallrun_panel_8x6_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_b2_wallrun_panel_8x6_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 120,
+          "bounds_blender": {
+            "min": [
+              -0.29,
+              -4.0,
+              0.0
+            ],
+            "max": [
+              0.29,
+              4.0,
+              6.0
+            ],
+            "size": [
+              0.58,
+              8.0,
+              6.0
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_b2_wallrun_panel_8x6_LOD1"
+            ],
+            "fbx": [
+              "s1_b2_wallrun_panel_8x6_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_b4_barrier_low_4x1",
+      "source_type": "collection",
+      "pivot_blender": [
+        28.0,
+        -22.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_b4_barrier_low_4x1.glb",
+        "fbx": "fbx/s1_b4_barrier_low_4x1.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_b4_barrier_low_4x1_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 12,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -0.5,
+              0.0
+            ],
+            "max": [
+              2.0,
+              0.5,
+              1.0
+            ],
+            "size": [
+              4.0,
+              1.0,
+              1.0
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_b4_barrier_low_4x1-colonly"
+            ],
+            "fbx": [
+              "s1_b4_barrier_low_4x1_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_b4_barrier_low_4x1_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 288,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -0.5,
+              0.0
+            ],
+            "max": [
+              2.0,
+              0.5,
+              1.02
+            ],
+            "size": [
+              4.0,
+              1.0,
+              1.02
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_b4_barrier_low_4x1_LOD0"
+            ],
+            "fbx": [
+              "s1_b4_barrier_low_4x1_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_b4_barrier_low_4x1_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 36,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -0.5,
+              0.0
+            ],
+            "max": [
+              2.0,
+              0.5,
+              1.0
+            ],
+            "size": [
+              4.0,
+              1.0,
+              1.0
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_b4_barrier_low_4x1_LOD1"
+            ],
+            "fbx": [
+              "s1_b4_barrier_low_4x1_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_b5_barrier_tall_4x2",
+      "source_type": "collection",
+      "pivot_blender": [
+        36.0,
+        -22.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_b5_barrier_tall_4x2.glb",
+        "fbx": "fbx/s1_b5_barrier_tall_4x2.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_b5_barrier_tall_4x2_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 12,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -0.5,
+              0.0
+            ],
+            "max": [
+              2.0,
+              0.5,
+              2.0
+            ],
+            "size": [
+              4.0,
+              1.0,
+              2.0
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_b5_barrier_tall_4x2-colonly"
+            ],
+            "fbx": [
+              "s1_b5_barrier_tall_4x2_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_b5_barrier_tall_4x2_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 316,
+          "bounds_blender": {
+            "min": [
+              -2.01,
+              -0.5,
+              0.0
+            ],
+            "max": [
+              2.01,
+              0.5,
+              2.04
+            ],
+            "size": [
+              4.02,
+              1.0,
+              2.04
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_b5_barrier_tall_4x2_LOD0"
+            ],
+            "fbx": [
+              "s1_b5_barrier_tall_4x2_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_b5_barrier_tall_4x2_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 48,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -0.5,
+              0.0
+            ],
+            "max": [
+              2.0,
+              0.5,
+              2.0
+            ],
+            "size": [
+              4.0,
+              1.0,
+              2.0
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_b5_barrier_tall_4x2_LOD1"
+            ],
+            "fbx": [
+              "s1_b5_barrier_tall_4x2_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_bg_floating_fragments",
+      "source_type": "collection",
+      "pivot_blender": [
+        0.0,
+        -72.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_bg_floating_fragments.glb",
+        "fbx": "fbx/s1_bg_floating_fragments.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_bg_floating_fragments_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 320,
+          "bounds_blender": {
+            "min": [
+              -55.0,
+              -10.0,
+              -37.0
+            ],
+            "max": [
+              70.0,
+              34.0,
+              40.0
+            ],
+            "size": [
+              125.0,
+              44.0,
+              77.0
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_bg_floating_fragments_LOD0"
+            ],
+            "fbx": [
+              "s1_bg_floating_fragments_LOD0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_bg_launch_tower",
+      "source_type": "collection",
+      "pivot_blender": [
+        48.0,
+        -72.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_bg_launch_tower.glb",
+        "fbx": "fbx/s1_bg_launch_tower.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_bg_launch_tower_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 256,
+          "bounds_blender": {
+            "min": [
+              -34.0,
+              -6.5,
+              -28.0
+            ],
+            "max": [
+              26.5,
+              6.5,
+              70.0
+            ],
+            "size": [
+              60.5,
+              13.0,
+              98.0
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_bg_launch_tower_LOD0"
+            ],
+            "fbx": [
+              "s1_bg_launch_tower_LOD0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_bg_orbital_ring_arc",
+      "source_type": "collection",
+      "pivot_blender": [
+        24.0,
+        -105.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_bg_orbital_ring_arc.glb",
+        "fbx": "fbx/s1_bg_orbital_ring_arc.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_bg_orbital_ring_arc_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 360,
+          "bounds_blender": {
+            "min": [
+              -92.443398,
+              -56.358406,
+              -4.2
+            ],
+            "max": [
+              91.676994,
+              6.0,
+              9.0
+            ],
+            "size": [
+              184.120392,
+              62.358406,
+              13.2
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_bg_orbital_ring_arc_LOD0"
+            ],
+            "fbx": [
+              "s1_bg_orbital_ring_arc_LOD0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_boss_banner_frame",
+      "source_type": "collection",
+      "pivot_blender": [
+        44.0,
+        -22.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_boss_banner_frame.glb",
+        "fbx": "fbx/s1_boss_banner_frame.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_boss_banner_frame_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 12,
+          "bounds_blender": {
+            "min": [
+              -1.2,
+              -0.18,
+              0.0
+            ],
+            "max": [
+              1.2,
+              0.18,
+              5.0
+            ],
+            "size": [
+              2.4,
+              0.36,
+              5.0
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_boss_banner_frame-colonly"
+            ],
+            "fbx": [
+              "s1_boss_banner_frame_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_boss_banner_frame_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 224,
+          "bounds_blender": {
+            "min": [
+              -1.25,
+              -0.18,
+              0.0
+            ],
+            "max": [
+              1.25,
+              0.18,
+              5.05
+            ],
+            "size": [
+              2.5,
+              0.36,
+              5.05
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_boss_banner_frame_LOD0"
+            ],
+            "fbx": [
+              "s1_boss_banner_frame_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_boss_banner_frame_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 72,
+          "bounds_blender": {
+            "min": [
+              -1.25,
+              -0.18,
+              0.0
+            ],
+            "max": [
+              1.25,
+              0.18,
+              5.05
+            ],
+            "size": [
+              2.5,
+              0.36,
+              5.05
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_boss_banner_frame_LOD1"
+            ],
+            "fbx": [
+              "s1_boss_banner_frame_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_c1_deck_tile_2x2",
+      "source_type": "collection",
+      "pivot_blender": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_c1_deck_tile_2x2.glb",
+        "fbx": "fbx/s1_c1_deck_tile_2x2.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_c1_deck_tile_2x2_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 12,
+          "bounds_blender": {
+            "min": [
+              -1.0,
+              -1.0,
+              -0.5
+            ],
+            "max": [
+              1.0,
+              1.0,
+              0.0
+            ],
+            "size": [
+              2.0,
+              2.0,
+              0.5
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_c1_deck_tile_2x2-colonly"
+            ],
+            "fbx": [
+              "s1_c1_deck_tile_2x2_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_c1_deck_tile_2x2_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 152,
+          "bounds_blender": {
+            "min": [
+              -1.0,
+              -1.0,
+              -0.5
+            ],
+            "max": [
+              1.0,
+              1.0,
+              0.008
+            ],
+            "size": [
+              2.0,
+              2.0,
+              0.508
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_c1_deck_tile_2x2_LOD0"
+            ],
+            "fbx": [
+              "s1_c1_deck_tile_2x2_LOD0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_c20_printer_4x4",
+      "source_type": "collection",
+      "pivot_blender": [
+        16.0,
+        -44.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_c20_printer_4x4.glb",
+        "fbx": "fbx/s1_c20_printer_4x4.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_c20_printer_4x4_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 12,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -2.0,
+              0.0
+            ],
+            "max": [
+              2.0,
+              2.0,
+              6.0
+            ],
+            "size": [
+              4.0,
+              4.0,
+              6.0
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_c20_printer_4x4-colonly"
+            ],
+            "fbx": [
+              "s1_c20_printer_4x4_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_c20_printer_4x4_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 1932,
+          "bounds_blender": {
+            "min": [
+              -2.05,
+              -2.05,
+              0.0
+            ],
+            "max": [
+              2.05,
+              2.05,
+              6.0
+            ],
+            "size": [
+              4.1,
+              4.1,
+              6.0
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_c20_printer_4x4_LOD0"
+            ],
+            "fbx": [
+              "s1_c20_printer_4x4_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_c20_printer_4x4_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 204,
+          "bounds_blender": {
+            "min": [
+              -2.05,
+              -2.05,
+              0.0
+            ],
+            "max": [
+              2.05,
+              2.05,
+              6.0
+            ],
+            "size": [
+              4.1,
+              4.1,
+              6.0
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_c20_printer_4x4_LOD1"
+            ],
+            "fbx": [
+              "s1_c20_printer_4x4_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_c21_checkpoint_pad_2x2",
+      "source_type": "collection",
+      "pivot_blender": [
+        24.0,
+        -44.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_c21_checkpoint_pad_2x2.glb",
+        "fbx": "fbx/s1_c21_checkpoint_pad_2x2.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_c21_checkpoint_pad_2x2_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 12,
+          "bounds_blender": {
+            "min": [
+              -1.0,
+              -1.0,
+              0.0
+            ],
+            "max": [
+              1.0,
+              1.0,
+              0.1
+            ],
+            "size": [
+              2.0,
+              2.0,
+              0.1
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_c21_checkpoint_pad_2x2-colonly"
+            ],
+            "fbx": [
+              "s1_c21_checkpoint_pad_2x2_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_c21_checkpoint_pad_2x2_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 160,
+          "bounds_blender": {
+            "min": [
+              -1.02,
+              -1.02,
+              0.0
+            ],
+            "max": [
+              1.02,
+              1.02,
+              0.12
+            ],
+            "size": [
+              2.04,
+              2.04,
+              0.12
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_c21_checkpoint_pad_2x2_LOD0"
+            ],
+            "fbx": [
+              "s1_c21_checkpoint_pad_2x2_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_c21_checkpoint_pad_2x2_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 36,
+          "bounds_blender": {
+            "min": [
+              -1.0,
+              -1.0,
+              0.0
+            ],
+            "max": [
+              1.0,
+              1.0,
+              0.1
+            ],
+            "size": [
+              2.0,
+              2.0,
+              0.1
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_c21_checkpoint_pad_2x2_LOD1"
+            ],
+            "fbx": [
+              "s1_c21_checkpoint_pad_2x2_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_c23_boss_gate_6x6",
+      "source_type": "collection",
+      "pivot_blender": [
+        48.0,
+        -44.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_c23_boss_gate_6x6.glb",
+        "fbx": "fbx/s1_c23_boss_gate_6x6.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_c23_boss_gate_6x6_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 36,
+          "bounds_blender": {
+            "min": [
+              -5.0,
+              -1.0,
+              0.0
+            ],
+            "max": [
+              5.0,
+              1.0,
+              8.0
+            ],
+            "size": [
+              10.0,
+              2.0,
+              8.0
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_c23_boss_gate_6x6-colonly"
+            ],
+            "fbx": [
+              "s1_c23_boss_gate_6x6_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_c23_boss_gate_6x6_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 900,
+          "bounds_blender": {
+            "min": [
+              -5.2,
+              -1.25,
+              -0.15
+            ],
+            "max": [
+              5.2,
+              1.25,
+              8.75
+            ],
+            "size": [
+              10.4,
+              2.5,
+              8.9
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_c23_boss_gate_6x6_LOD0"
+            ],
+            "fbx": [
+              "s1_c23_boss_gate_6x6_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_c23_boss_gate_6x6_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 120,
+          "bounds_blender": {
+            "min": [
+              -5.2,
+              -1.22,
+              -0.15
+            ],
+            "max": [
+              5.2,
+              1.22,
+              8.0
+            ],
+            "size": [
+              10.4,
+              2.44,
+              8.15
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_c23_boss_gate_6x6_LOD1"
+            ],
+            "fbx": [
+              "s1_c23_boss_gate_6x6_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_c24_k2_corridor_6x10",
+      "source_type": "collection",
+      "pivot_blender": [
+        34.0,
+        -40.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_c24_k2_corridor_6x10.glb",
+        "fbx": "fbx/s1_c24_k2_corridor_6x10.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_c24_k2_corridor_6x10_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 48,
+          "bounds_blender": {
+            "min": [
+              -3.5,
+              -10.0,
+              -0.5
+            ],
+            "max": [
+              3.5,
+              0.0,
+              6.5
+            ],
+            "size": [
+              7.0,
+              10.0,
+              7.0
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_c24_k2_corridor_6x10-colonly"
+            ],
+            "fbx": [
+              "s1_c24_k2_corridor_6x10_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_c24_k2_corridor_6x10_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 400,
+          "bounds_blender": {
+            "min": [
+              -3.5,
+              -10.0,
+              -0.5
+            ],
+            "max": [
+              3.5,
+              0.0,
+              6.5
+            ],
+            "size": [
+              7.0,
+              10.0,
+              7.0
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_c24_k2_corridor_6x10_LOD0"
+            ],
+            "fbx": [
+              "s1_c24_k2_corridor_6x10_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_c24_k2_corridor_6x10_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 108,
+          "bounds_blender": {
+            "min": [
+              -3.5,
+              -10.0,
+              -0.5
+            ],
+            "max": [
+              3.5,
+              0.0,
+              6.5
+            ],
+            "size": [
+              7.0,
+              10.0,
+              7.0
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_c24_k2_corridor_6x10_LOD1"
+            ],
+            "fbx": [
+              "s1_c24_k2_corridor_6x10_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_c2_lane_open_4x8",
+      "source_type": "collection",
+      "pivot_blender": [
+        8.0,
+        0.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_c2_lane_open_4x8.glb",
+        "fbx": "fbx/s1_c2_lane_open_4x8.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_c2_lane_open_4x8_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 12,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -4.0,
+              -0.5
+            ],
+            "max": [
+              2.0,
+              4.0,
+              0.0
+            ],
+            "size": [
+              4.0,
+              8.0,
+              0.5
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_c2_lane_open_4x8-colonly"
+            ],
+            "fbx": [
+              "s1_c2_lane_open_4x8_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_c2_lane_open_4x8_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 492,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -4.0,
+              -0.62
+            ],
+            "max": [
+              2.0,
+              4.0,
+              0.012
+            ],
+            "size": [
+              4.0,
+              8.0,
+              0.632
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_c2_lane_open_4x8_LOD0"
+            ],
+            "fbx": [
+              "s1_c2_lane_open_4x8_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_c2_lane_open_4x8_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 84,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -4.0,
+              -0.5
+            ],
+            "max": [
+              2.0,
+              4.0,
+              0.012
+            ],
+            "size": [
+              4.0,
+              8.0,
+              0.512
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_c2_lane_open_4x8_LOD1"
+            ],
+            "fbx": [
+              "s1_c2_lane_open_4x8_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_c3_ramp_gentle_4x8",
+      "source_type": "collection",
+      "pivot_blender": [
+        16.0,
+        -8.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_c3_ramp_gentle_4x8.glb",
+        "fbx": "fbx/s1_c3_ramp_gentle_4x8.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_c3_ramp_gentle_4x8_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 12,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -8.0,
+              -1.7
+            ],
+            "max": [
+              2.0,
+              0.0,
+              0.0
+            ],
+            "size": [
+              4.0,
+              8.0,
+              1.7
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_c3_ramp_gentle_4x8-colonly"
+            ],
+            "fbx": [
+              "s1_c3_ramp_gentle_4x8_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_c3_ramp_gentle_4x8_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 424,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -8.000012,
+              -1.6978
+            ],
+            "max": [
+              2.0,
+              1.2e-05,
+              0.015
+            ],
+            "size": [
+              4.0,
+              8.000025,
+              1.7128
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_c3_ramp_gentle_4x8_LOD0"
+            ],
+            "fbx": [
+              "s1_c3_ramp_gentle_4x8_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_c3_ramp_gentle_4x8_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 144,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -8.0,
+              -1.7
+            ],
+            "max": [
+              2.0,
+              0.0,
+              0.015
+            ],
+            "size": [
+              4.0,
+              8.0,
+              1.715
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_c3_ramp_gentle_4x8_LOD1"
+            ],
+            "fbx": [
+              "s1_c3_ramp_gentle_4x8_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_c4_ramp_pad_2x3",
+      "source_type": "collection",
+      "pivot_blender": [
+        24.0,
+        -10.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_c4_ramp_pad_2x3.glb",
+        "fbx": "fbx/s1_c4_ramp_pad_2x3.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_c4_ramp_pad_2x3_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 12,
+          "bounds_blender": {
+            "min": [
+              -1.0,
+              -3.0,
+              0.0
+            ],
+            "max": [
+              1.0,
+              0.0,
+              1.0
+            ],
+            "size": [
+              2.0,
+              3.0,
+              1.0
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_c4_ramp_pad_2x3-colonly"
+            ],
+            "fbx": [
+              "s1_c4_ramp_pad_2x3_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_c4_ramp_pad_2x3_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 112,
+          "bounds_blender": {
+            "min": [
+              -1.0,
+              -3.000131,
+              0.0
+            ],
+            "max": [
+              1.0,
+              0.0,
+              1.02
+            ],
+            "size": [
+              2.0,
+              3.000131,
+              1.02
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_c4_ramp_pad_2x3_LOD0"
+            ],
+            "fbx": [
+              "s1_c4_ramp_pad_2x3_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_c4_ramp_pad_2x3_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 12,
+          "bounds_blender": {
+            "min": [
+              -1.0,
+              -3.0,
+              0.0
+            ],
+            "max": [
+              1.0,
+              0.0,
+              1.0
+            ],
+            "size": [
+              2.0,
+              3.0,
+              1.0
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_c4_ramp_pad_2x3_LOD1"
+            ],
+            "fbx": [
+              "s1_c4_ramp_pad_2x3_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_k1_printer_room_14x16",
+      "source_type": "collection",
+      "pivot_blender": [
+        0.0,
+        -40.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_k1_printer_room_14x16.glb",
+        "fbx": "fbx/s1_k1_printer_room_14x16.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_k1_printer_room_14x16_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 120,
+          "bounds_blender": {
+            "min": [
+              -7.5,
+              -16.5,
+              -0.5
+            ],
+            "max": [
+              7.5,
+              0.5,
+              8.5
+            ],
+            "size": [
+              15.0,
+              17.0,
+              9.0
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_k1_printer_room_14x16-colonly"
+            ],
+            "fbx": [
+              "s1_k1_printer_room_14x16_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_k1_printer_room_14x16_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 1752,
+          "bounds_blender": {
+            "min": [
+              -7.5,
+              -16.549999,
+              -0.5
+            ],
+            "max": [
+              7.5,
+              0.55,
+              8.5
+            ],
+            "size": [
+              15.0,
+              17.099999,
+              9.0
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_k1_printer_room_14x16_LOD0"
+            ],
+            "fbx": [
+              "s1_k1_printer_room_14x16_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_k1_printer_room_14x16_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 180,
+          "bounds_blender": {
+            "min": [
+              -7.5,
+              -16.5,
+              -0.5
+            ],
+            "max": [
+              7.5,
+              0.5,
+              8.5
+            ],
+            "size": [
+              15.0,
+              17.0,
+              9.0
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_k1_printer_room_14x16_LOD1"
+            ],
+            "fbx": [
+              "s1_k1_printer_room_14x16_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_optional_ledge_4x4",
+      "source_type": "collection",
+      "pivot_blender": [
+        36.0,
+        -14.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_optional_ledge_4x4.glb",
+        "fbx": "fbx/s1_optional_ledge_4x4.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_optional_ledge_4x4_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 12,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -2.0,
+              -0.55
+            ],
+            "max": [
+              2.0,
+              2.0,
+              0.0
+            ],
+            "size": [
+              4.0,
+              4.0,
+              0.55
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_optional_ledge_4x4-colonly"
+            ],
+            "fbx": [
+              "s1_optional_ledge_4x4_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_optional_ledge_4x4_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 332,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -2.0,
+              -0.95
+            ],
+            "max": [
+              2.0,
+              2.0,
+              0.65
+            ],
+            "size": [
+              4.0,
+              4.0,
+              1.6
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_optional_ledge_4x4_LOD0"
+            ],
+            "fbx": [
+              "s1_optional_ledge_4x4_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_optional_ledge_4x4_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 60,
+          "bounds_blender": {
+            "min": [
+              -2.0,
+              -2.0,
+              -0.55
+            ],
+            "max": [
+              2.0,
+              2.0,
+              0.015
+            ],
+            "size": [
+              4.0,
+              4.0,
+              0.565
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_optional_ledge_4x4_LOD1"
+            ],
+            "fbx": [
+              "s1_optional_ledge_4x4_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_pillar_support_2x10",
+      "source_type": "collection",
+      "pivot_blender": [
+        6.0,
+        -24.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_pillar_support_2x10.glb",
+        "fbx": "fbx/s1_pillar_support_2x10.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_pillar_support_2x10_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 12,
+          "bounds_blender": {
+            "min": [
+              -1.0,
+              -1.0,
+              0.0
+            ],
+            "max": [
+              1.0,
+              1.0,
+              10.0
+            ],
+            "size": [
+              2.0,
+              2.0,
+              10.0
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_pillar_support_2x10-colonly"
+            ],
+            "fbx": [
+              "s1_pillar_support_2x10_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_pillar_support_2x10_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 424,
+          "bounds_blender": {
+            "min": [
+              -1.0,
+              -1.0,
+              0.0
+            ],
+            "max": [
+              1.0,
+              1.0,
+              10.0
+            ],
+            "size": [
+              2.0,
+              2.0,
+              10.0
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_pillar_support_2x10_LOD0"
+            ],
+            "fbx": [
+              "s1_pillar_support_2x10_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_pillar_support_2x10_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 48,
+          "bounds_blender": {
+            "min": [
+              -1.0,
+              -1.0,
+              0.0
+            ],
+            "max": [
+              1.0,
+              1.0,
+              10.0
+            ],
+            "size": [
+              2.0,
+              2.0,
+              10.0
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_pillar_support_2x10_LOD1"
+            ],
+            "fbx": [
+              "s1_pillar_support_2x10_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_pocket_widen_4to12",
+      "source_type": "collection",
+      "pivot_blender": [
+        36.0,
+        -8.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_pocket_widen_4to12.glb",
+        "fbx": "fbx/s1_pocket_widen_4to12.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_pocket_widen_4to12_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 12,
+          "bounds_blender": {
+            "min": [
+              -6.0,
+              -8.0,
+              -0.5
+            ],
+            "max": [
+              6.0,
+              0.0,
+              0.0
+            ],
+            "size": [
+              12.0,
+              8.0,
+              0.5
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_pocket_widen_4to12-colonly"
+            ],
+            "fbx": [
+              "s1_pocket_widen_4to12_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_pocket_widen_4to12_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 172,
+          "bounds_blender": {
+            "min": [
+              -6.0,
+              -8.0,
+              -0.5
+            ],
+            "max": [
+              6.0,
+              0.0,
+              1.0
+            ],
+            "size": [
+              12.0,
+              8.0,
+              1.5
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_pocket_widen_4to12_LOD0"
+            ],
+            "fbx": [
+              "s1_pocket_widen_4to12_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_pocket_widen_4to12_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 48,
+          "bounds_blender": {
+            "min": [
+              -6.0,
+              -8.0,
+              -0.5
+            ],
+            "max": [
+              6.0,
+              0.0,
+              0.014
+            ],
+            "size": [
+              12.0,
+              8.0,
+              0.514
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_pocket_widen_4to12_LOD1"
+            ],
+            "fbx": [
+              "s1_pocket_widen_4to12_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_railing_4m",
+      "source_type": "collection",
+      "pivot_blender": [
+        0.0,
+        -24.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_railing_4m.glb",
+        "fbx": "fbx/s1_railing_4m.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_railing_4m_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 12,
+          "bounds_blender": {
+            "min": [
+              -0.12,
+              -2.0,
+              0.0
+            ],
+            "max": [
+              0.12,
+              2.0,
+              1.0
+            ],
+            "size": [
+              0.24,
+              4.0,
+              1.0
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_railing_4m-colonly"
+            ],
+            "fbx": [
+              "s1_railing_4m_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_railing_4m_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 224,
+          "bounds_blender": {
+            "min": [
+              -0.12,
+              -2.0,
+              0.0
+            ],
+            "max": [
+              0.12,
+              2.0,
+              1.0
+            ],
+            "size": [
+              0.24,
+              4.0,
+              1.0
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_railing_4m_LOD0"
+            ],
+            "fbx": [
+              "s1_railing_4m_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_railing_4m_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 60,
+          "bounds_blender": {
+            "min": [
+              -0.12,
+              -2.0,
+              0.0
+            ],
+            "max": [
+              0.12,
+              2.0,
+              1.0
+            ],
+            "size": [
+              0.24,
+              4.0,
+              1.0
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_railing_4m_LOD1"
+            ],
+            "fbx": [
+              "s1_railing_4m_LOD1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s1_underside_strut_4x6",
+      "source_type": "collection",
+      "pivot_blender": [
+        12.0,
+        -24.0,
+        0.0
+      ],
+      "files": {
+        "glb": "glb/s1_underside_strut_4x6.glb",
+        "fbx": "fbx/s1_underside_strut_4x6.fbx"
+      },
+      "parts": [
+        {
+          "source": "s1_underside_strut_4x6_COL",
+          "collision": {
+            "kind": "trimesh",
+            "separate": true
+          },
+          "lod": null,
+          "triangles": 12,
+          "bounds_blender": {
+            "min": [
+              -0.35,
+              -2.0,
+              -6.0
+            ],
+            "max": [
+              0.35,
+              2.0,
+              0.0
+            ],
+            "size": [
+              0.7,
+              4.0,
+              6.0
+            ]
+          },
+          "uv_layers": [],
+          "generated_uv_indices": [],
+          "names": {
+            "glb": [
+              "s1_underside_strut_4x6-colonly"
+            ],
+            "fbx": [
+              "s1_underside_strut_4x6_COL"
+            ]
+          }
+        },
+        {
+          "source": "s1_underside_strut_4x6_LOD0",
+          "collision": null,
+          "lod": 0,
+          "triangles": 276,
+          "bounds_blender": {
+            "min": [
+              -0.38,
+              -2.0,
+              -6.0
+            ],
+            "max": [
+              0.38,
+              2.0,
+              0.0
+            ],
+            "size": [
+              0.76,
+              4.0,
+              6.0
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_underside_strut_4x6_LOD0"
+            ],
+            "fbx": [
+              "s1_underside_strut_4x6_LOD0"
+            ]
+          }
+        },
+        {
+          "source": "s1_underside_strut_4x6_LOD1",
+          "collision": null,
+          "lod": 1,
+          "triangles": 60,
+          "bounds_blender": {
+            "min": [
+              -0.35,
+              -2.0,
+              -6.0
+            ],
+            "max": [
+              0.35,
+              2.0,
+              0.0
+            ],
+            "size": [
+              0.7,
+              4.0,
+              6.0
+            ]
+          },
+          "uv_layers": [
+            "UVMap",
+            "UVLightmap"
+          ],
+          "generated_uv_indices": [
+            1
+          ],
+          "names": {
+            "glb": [
+              "s1_underside_strut_4x6_LOD1"
+            ],
+            "fbx": [
+              "s1_underside_strut_4x6_LOD1"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

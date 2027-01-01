@@ -3271,3 +3271,20 @@ Placeholder faceless protagonist for the Asmongold AI Game Jam 2027 entry (Unity
 - **Tools Used:** Blender, to split the existing hair into its own material slot and write the greyscale hair base colour from the existing Tripo textures.
 - **Generative 3D Tools Used:** **None.** No new Tripo or Meshy generation. The source model is the existing Tripo protagonist already disclosed above.
 - **What changed:** Hair faces were assigned to `Hair_Tint`. Skin, clothes, katana, and the astral hand keep their previous materials. The six hair swatches tint only `Hair_Tint`.
+
+# AI Disclosure Entry — Sector 1 Skybridge Modular 3D Kit v2
+
+- **Date:** 2027-01-01
+- **Deliverable:** Sector 1 Skybridge modular 3D kit v2 detail pass (drop-in, same names/pivots). Unity meshes: `Assets/_Game/Environment/Sector1/Skybridge/Meshes/` (26 FBX pieces, same filenames as v1). Atlas textures: `Assets/_Game/Environment/Sector1/Skybridge/Textures/` (4 procedural 1024×768 PBR atlas textures with a new gold filigree row, plus regenerated `s1_kit_atlas_metallic_smoothness.png`). Blender source, previews, and documentation: `concept-art/world/2027-01-01/sector1-kit3d-v2/` (`source/sector1_skybridge_kit.blend`, `source/build_sector1_kit.py`, `source/make_textures.py`, `source/preview_scripts/`, `previews/`, README, CONFLICTS, REFERENCE_TRICKS, tri_counts, manifest). v1 kit docs remain in `concept-art/world/2027-01-01/sector1-kit3d/`.
+- **Tools Used:**
+  - **Blender 5.3.1** (headless on Linux) for 3D mesh generation, UV/UV2 lightmap unwrapping, LOD/COL generation, FBX/GLB export, and preview rendering (Cycles for v1, Eevee with a Shader-to-RGB toon ramp for v2).
+  - **Python 3 + Pillow** for procedural 2D atlas texture generation (`concept-art/world/2027-01-01/sector1-kit3d-v2/source/make_textures.py`) and contact-sheet labelling.
+  - **AI Assistant (Grok Bot / Jam World & Level Artist)** for authoring the deterministic Blender Python build scripts (`concept-art/world/2027-01-01/sector1-kit3d-v2/source/build_sector1_kit.py`), procedural texture script (`concept-art/world/2027-01-01/sector1-kit3d-v2/source/make_textures.py`), verification/render scripts, and technical documentation.
+- **Generative 3D Tools Used:** **None** (no Meshy, no Tripo, no AI mesh generators).
+- **External / Prior Assets Reused:** **None** (zero assets, textures, or layouts reused from `zurgace/placeholder-mmo`).
+- **Internal Project References Consulted:**
+  - GDD v0.6.0 (`claude-mode` @ `3d67d52`); v2 labels checked against GDD v0.6.1 (`b386d39`) and `docs/design/sector1-greybox-spec.md`
+  - Sector 1 concept palette & skybox refs (`palette_card_v2.png`, `skybox_sector1_skybridge_v2.jpg`)
+  - Coordinator reference mapping (the coordinator reference mapping) summarizing public gamedev tip threads (`@cryptowluha`, `@gognaa`, `@boilerplatedev`); original implementations written from scratch with no copied assets or prompts.
+
+- **v2 note:** v2 was generated procedurally on the shared Linux box only, from the v1 scripts. No generative 3D tools, no external assets, no work on Peter's PCs. The Unity drop-in keeps the existing `.meta` GUIDs and URP material remaps.

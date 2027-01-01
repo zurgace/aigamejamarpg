@@ -1,0 +1,262 @@
+[
+  {
+    "name": "s1_c1_deck_tile_2x2",
+    "slot": [
+      0,
+      0
+    ],
+    "id": "C1",
+    "dims": "2 x 2 x 0.5 m",
+    "pivot": "Top-centre (walking surface Y=0)"
+  },
+  {
+    "name": "s1_c2_lane_open_4x8",
+    "slot": [
+      8,
+      0
+    ],
+    "id": "C2",
+    "dims": "4 x 8 x 0.5 m",
+    "pivot": "Top-centre"
+  },
+  {
+    "name": "s1_a1_lane_railed_4x8",
+    "slot": [
+      16,
+      0
+    ],
+    "id": "A1",
+    "dims": "4 x 8 x 0.5 m (+1.0 m rails)",
+    "pivot": "Top-centre"
+  },
+  {
+    "name": "s1_a6_lane_short_4x4",
+    "slot": [
+      24,
+      0
+    ],
+    "id": "A6",
+    "dims": "4 x 4 x 0.5 m (+1.0 m rails)",
+    "pivot": "Top-centre"
+  },
+  {
+    "name": "s1_a2_lane_turn90",
+    "slot": [
+      34,
+      4
+    ],
+    "id": "A2",
+    "dims": "4 m wide, 8 m centre radius, 90 deg turn",
+    "pivot": "Entry centre (0,0,0); exits at (+8, 0, +8) in Unity"
+  },
+  {
+    "name": "s1_a4_lane_broken_end_4x8",
+    "slot": [
+      0,
+      -12
+    ],
+    "id": "A4",
+    "dims": "4 x 8 x 0.5 m (fractured far end)",
+    "pivot": "Top-centre"
+  },
+  {
+    "name": "s1_a5_lane_collapse_side_4x8",
+    "slot": [
+      8,
+      -12
+    ],
+    "id": "A5",
+    "dims": "4 x 8 x 0.5 m (collapsed +X side)",
+    "pivot": "Top-centre"
+  },
+  {
+    "name": "s1_c3_ramp_gentle_4x8",
+    "slot": [
+      16,
+      -8
+    ],
+    "id": "C3",
+    "dims": "4 x 8 m, 8.53 deg (1.2 m drop; 5x = R1 40 m x -6 m)",
+    "pivot": "High-end top-centre"
+  },
+  {
+    "name": "s1_c4_ramp_pad_2x3",
+    "slot": [
+      24,
+      -10
+    ],
+    "id": "C4",
+    "dims": "2 x 3 m, 1.0 m rise (18.4 deg)",
+    "pivot": "Low-end bottom-centre"
+  },
+  {
+    "name": "s1_pocket_widen_4to12",
+    "slot": [
+      36,
+      -8
+    ],
+    "id": "POCKET",
+    "dims": "4 m -> 12 m widening x 8 m long (FF13 mob pocket transition)",
+    "pivot": "Narrow entry top-centre"
+  },
+  {
+    "name": "s1_railing_4m",
+    "slot": [
+      0,
+      -24
+    ],
+    "id": "RAIL",
+    "dims": "0.24 x 4.0 x 1.0 m",
+    "pivot": "Bottom-centre"
+  },
+  {
+    "name": "s1_pillar_support_2x10",
+    "slot": [
+      6,
+      -24
+    ],
+    "id": "PILLAR",
+    "dims": "2 x 2 x 10 m",
+    "pivot": "Bottom-centre"
+  },
+  {
+    "name": "s1_underside_strut_4x6",
+    "slot": [
+      12,
+      -24
+    ],
+    "id": "STRUT",
+    "dims": "0.7 x 4.0 x 6.0 m drop",
+    "pivot": "Top-centre (deck underside)"
+  },
+  {
+    "name": "s1_b2_wallrun_panel_8x6",
+    "slot": [
+      20,
+      -24
+    ],
+    "id": "B2",
+    "dims": "0.5 x 8.0 x 6.0 m",
+    "pivot": "Bottom-centre"
+  },
+  {
+    "name": "s1_b4_barrier_low_4x1",
+    "slot": [
+      28,
+      -22
+    ],
+    "id": "B4",
+    "dims": "4.0 x 1.0 x 1.0 m",
+    "pivot": "Bottom-centre"
+  },
+  {
+    "name": "s1_b5_barrier_tall_4x2",
+    "slot": [
+      36,
+      -22
+    ],
+    "id": "B5",
+    "dims": "4.0 x 1.0 x 2.0 m",
+    "pivot": "Bottom-centre"
+  },
+  {
+    "name": "s1_boss_banner_frame",
+    "slot": [
+      44,
+      -22
+    ],
+    "id": "BANNER",
+    "dims": "2.4 x 0.36 x 5.0 m (swappable per-girl accent material)",
+    "pivot": "Bottom-centre"
+  },
+  {
+    "name": "s1_k1_printer_room_14x16",
+    "slot": [
+      0,
+      -40
+    ],
+    "id": "K1",
+    "dims": "14 x 16 m interior (15 x 17 m shell), 8 m ceiling",
+    "pivot": "Entry floor centre (0,0,0)"
+  },
+  {
+    "name": "s1_c20_printer_4x4",
+    "slot": [
+      16,
+      -44
+    ],
+    "id": "C20",
+    "dims": "4.0 x 4.0 x 6.0 m (faces +X; purple console)",
+    "pivot": "Bottom-centre"
+  },
+  {
+    "name": "s1_c21_checkpoint_pad_2x2",
+    "slot": [
+      24,
+      -44
+    ],
+    "id": "C21",
+    "dims": "2.0 x 2.0 x 0.12 m (purple interactable pad)",
+    "pivot": "Bottom-centre"
+  },
+  {
+    "name": "s1_c24_k2_corridor_6x10",
+    "slot": [
+      34,
+      -40
+    ],
+    "id": "C24",
+    "dims": "6 x 10 m clear (7 x 10 x 6.5 m shell)",
+    "pivot": "Entry floor centre (0,0,0)"
+  },
+  {
+    "name": "s1_c23_boss_gate_6x6",
+    "slot": [
+      48,
+      -44
+    ],
+    "id": "C23",
+    "dims": "10.4 x 2.5 x 8.75 m frame; 6 x 6 m clear opening + purple seal",
+    "pivot": "Doorway bottom-centre"
+  },
+  {
+    "name": "s1_bg_floating_fragments",
+    "slot": [
+      0,
+      -72
+    ],
+    "id": "BG1",
+    "dims": "~80 x 16 x 56 m distant silhouette cluster",
+    "pivot": "Centre (non-colliding backdrop)"
+  },
+  {
+    "name": "s1_bg_launch_tower",
+    "slot": [
+      48,
+      -72
+    ],
+    "id": "BG2",
+    "dims": "61 x 13 x 94 m distant launch tower silhouette",
+    "pivot": "Horizon base centre (non-colliding backdrop)"
+  },
+  {
+    "name": "s1_bg_orbital_ring_arc",
+    "slot": [
+      24,
+      -105
+    ],
+    "id": "BG3",
+    "dims": "~185 m broken orbital ring arc",
+    "pivot": "Arc apex centre (non-colliding backdrop)"
+  },
+  {
+    "name": "s1_optional_ledge_4x4",
+    "slot": [
+      36,
+      -14
+    ],
+    "id": "OPT1",
+    "dims": "4 x 4 x 0.8 m (cantilever ledge)",
+    "pivot": "Top-centre (walking surface Y=0); place +5.0 m above lane; Sector 1 preview ledge (double jump unlocks after boss slot 1)"
+  }
+]

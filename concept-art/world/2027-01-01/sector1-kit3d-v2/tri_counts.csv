@@ -1,0 +1,27 @@
+piece_id,spec_id,category,dimensions_m,lod0_tris,lod1_tris,col_tris,has_lod1,budget_tris,status,uv2,vcol_ao,fbx_kb,glb_kb
+s1_a1_lane_railed_4x8,A1,tile,4 x 8 x 0.5 m (+1.0 m rails),572,180,36,yes,700,PASS,yes,yes,77.5,128.2
+s1_a2_lane_turn90,A2,tile,"4 m wide, 8 m centre radius, 90 deg turn",496,252,48,yes,700,PASS,yes,yes,83.2,128.8
+s1_a4_lane_broken_end_4x8,A4,tile,4 x 8 x 0.5 m (fractured far end),528,120,12,yes,700,PASS,yes,yes,75.8,116.0
+s1_a5_lane_collapse_side_4x8,A5,tile,4 x 8 x 0.5 m (collapsed +X side),584,108,36,yes,700,PASS,yes,yes,76.9,121.4
+s1_a6_lane_short_4x4,A6,tile,4 x 4 x 0.5 m (+1.0 m rails),392,180,36,yes,700,PASS,yes,yes,73.5,109.4
+s1_b2_wallrun_panel_8x6,B2,prop,0.5 x 8.0 x 6.0 m,496,120,12,yes,1500,PASS,yes,yes,74.6,112.8
+s1_b4_barrier_low_4x1,B4,prop,4.0 x 1.0 x 1.0 m,288,36,12,yes,1500,PASS,yes,yes,67.7,78.1
+s1_b5_barrier_tall_4x2,B5,prop,4.0 x 1.0 x 2.0 m,316,48,12,yes,1500,PASS,yes,yes,69.3,84.4
+s1_bg_floating_fragments,BG1,backdrop,~80 x 16 x 56 m distant silhouette cluster,320,0,0,n/a,800,PASS,yes,n/a,64.3,75.6
+s1_bg_launch_tower,BG2,backdrop,61 x 13 x 94 m distant launch tower silhouette,256,0,0,n/a,800,PASS,yes,n/a,59.8,65.4
+s1_bg_orbital_ring_arc,BG3,backdrop,~185 m broken orbital ring arc,360,0,0,n/a,800,PASS,yes,n/a,65.5,74.5
+s1_boss_banner_frame,BANNER,prop,2.4 x 0.36 x 5.0 m (swappable per-girl accent material),224,72,12,yes,1500,PASS,yes,yes,67.8,79.3
+s1_c1_deck_tile_2x2,C1,tile,2 x 2 x 0.5 m,152,0,12,n/a,700,PASS,yes,yes,59.4,61.1
+s1_c20_printer_4x4,C20,hero_printer,4.0 x 4.0 x 6.0 m (faces +X; purple console),1932,204,12,yes,3000,PASS,yes,yes,111.6,255.1
+s1_c21_checkpoint_pad_2x2,C21,prop,2.0 x 2.0 x 0.12 m (purple interactable pad),160,36,12,yes,1500,PASS,yes,yes,64.9,67.5
+s1_c23_boss_gate_6x6,C23,hero_gate,10.4 x 2.5 x 8.75 m frame; 6 x 6 m clear opening + purple seal,900,120,36,yes,4000,PASS,yes,yes,84.1,157.9
+s1_c24_k2_corridor_6x10,C24,tile,6 x 10 m clear (7 x 10 x 6.5 m shell),400,108,48,yes,700,PASS,yes,yes,72.1,102.6
+s1_c2_lane_open_4x8,C2,tile,4 x 8 x 0.5 m,492,84,12,yes,700,PASS,yes,yes,73.2,107.6
+s1_c3_ramp_gentle_4x8,C3,tile,"4 x 8 m, 8.53 deg (1.2 m drop; 5x = R1 40 m x -6 m)",424,144,12,yes,700,PASS,yes,yes,74.7,106.0
+s1_c4_ramp_pad_2x3,C4,tile,"2 x 3 m, 1.0 m rise (18.4 deg)",112,12,12,yes,700,PASS,yes,yes,63.2,58.8
+s1_k1_printer_room_14x16,K1,room,"14 x 16 m interior (15 x 17 m shell), 8 m ceiling",1752,180,120,yes,2500,PASS,yes,yes,105.7,265.9
+s1_optional_ledge_4x4,OPT1,prop,4 x 4 x 0.8 m (cantilever ledge),332,60,12,yes,1500,PASS,yes,yes,70.1,89.3
+s1_pillar_support_2x10,PILLAR,prop,2 x 2 x 10 m,424,48,12,yes,1500,PASS,yes,yes,72.0,95.2
+s1_pocket_widen_4to12,POCKET,tile,4 m -> 12 m widening x 8 m long (FF13 mob pocket transition),172,48,12,yes,700,PASS,yes,yes,65.8,69.4
+s1_railing_4m,RAIL,prop,0.24 x 4.0 x 1.0 m,224,60,12,yes,1500,PASS,yes,yes,66.1,74.2
+s1_underside_strut_4x6,STRUT,prop,0.7 x 4.0 x 6.0 m drop,276,60,12,yes,1500,PASS,yes,yes,69.3,85.1

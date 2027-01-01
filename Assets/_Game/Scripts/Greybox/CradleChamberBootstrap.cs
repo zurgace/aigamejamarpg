@@ -167,6 +167,9 @@ namespace Game.Greybox
         {
             var run = RunState.Ensure();
             var operators = run.Lineup != null ? run.Lineup.operatorIds : null;
+            if (run.Lineup != null)
+                LineupRoller.OrderOperators(run.Lineup);
+            bool miyakoPicked = run.Lineup != null && run.Lineup.pickedId == "G9";
             for (int i = 0; i < Plinths.Length; i++)
             {
                 var plinth = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
@@ -175,6 +178,8 @@ namespace Game.Greybox
                 plinth.transform.localScale = new Vector3(4f, 0.5f, 4f);
                 GreyboxPlay.Tint(plinth, new Color(0.55f, 0.58f, 0.62f));
 
+                if (i >= 4 && !miyakoPicked)
+                    continue;
                 GirlData girl = null;
                 if (operators != null && i < operators.Count)
                     girl = run.FindGirl(operators[i]);

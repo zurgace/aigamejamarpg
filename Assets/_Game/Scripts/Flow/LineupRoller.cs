@@ -62,7 +62,23 @@ namespace Game.Flow
                 .Where(g => g.id != pickedId && !result.bossIds.Contains(g.id))
                 .Select(g => g.id)
                 .ToList();
+            OrderOperators(result);
             return result;
+        }
+
+        public static readonly string[] RosterOrder = { "G1", "G5", "G8", "G6", "G2", "G4", "G3", "G7" };
+
+        public static void OrderOperators(RunLineup lineup)
+        {
+            if (lineup == null || lineup.operatorIds == null)
+                return;
+            lineup.operatorIds.Sort((a, b) => RosterIndex(a).CompareTo(RosterIndex(b)));
+        }
+
+        static int RosterIndex(string id)
+        {
+            int index = System.Array.IndexOf(RosterOrder, id);
+            return index < 0 ? RosterOrder.Length : index;
         }
 
         static string FixedSlot(string sectorId, string pickedId, string fallback)

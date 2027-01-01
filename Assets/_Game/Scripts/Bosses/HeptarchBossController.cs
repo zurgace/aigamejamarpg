@@ -137,7 +137,7 @@ namespace Game.Bosses
             EndingReady = false;
             CurrentTelegraph = TelegraphKind.None;
             NameplateVisible = _introSeen;
-            LastBanter = _introSeen ? "" : "All seven of us built this. Let's see you break it.";
+            LastBanter = _introSeen ? "" : OperatorLine(0, "All seven of us built this. Let's see you break it.");
             SpectacleActive = false;
             RestoreTime();
             transform.position = new Vector3(0f, 6f, 12f);
@@ -607,7 +607,9 @@ namespace Game.Bosses
                 _perfectCount = 0;
                 _state = State.Transition;
                 _transitionElapsed = 0f;
-                LastBanter = _phase == 2 ? "She's watching, you know." : "All seven of us built this. Let's see you break it.";
+                LastBanter = _phase == 2
+                    ? OperatorLine(1, "She's watching, you know.")
+                    : OperatorLine(2, "All seven of us built this. Let's see you break it.");
             }
         }
 
@@ -709,6 +711,15 @@ namespace Game.Bosses
                 return;
             var source = _state == State.Transition ? PlayerVitals.InvulnerabilitySource.PhaseTransition : PlayerVitals.InvulnerabilitySource.Intro;
             _playerVitals.SetInvulnerable(source, locked);
+        }
+
+        static string OperatorLine(int index, string line)
+        {
+            var run = Game.Flow.RunState.Instance;
+            if (run == null || run.Lineup == null || run.Lineup.operatorIds == null || index < 0 || index >= run.Lineup.operatorIds.Count)
+                return line;
+            var girl = run.FindGirl(run.Lineup.operatorIds[index]);
+            return girl != null ? girl.displayName + ": " + line : line;
         }
 
         void SetTint(Color color)

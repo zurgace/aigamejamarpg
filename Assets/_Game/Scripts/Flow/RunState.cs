@@ -363,9 +363,11 @@ namespace Game.Flow
 
         public void AddXp(int amount)
         {
-            if (amount <= 0 || Level >= 10)
+            if (amount <= 0)
                 return;
             Xp += amount;
+            if (Level >= 10)
+                return;
             int before = Level;
             while (Level < 10 && Xp >= LevelXp[Level + 1])
                 Level++;

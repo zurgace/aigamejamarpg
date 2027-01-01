@@ -38,6 +38,22 @@ namespace Game.Greybox
                 new GameObject("Sector3Flow").AddComponent<Sector3Flow>();
         }
 
+        void Update()
+        {
+            var run = RunState.Instance;
+            var player = FindAnyObjectByType<ThirdPersonPlayerController>();
+            if (run == null || !run.InRun || player == null || PauseMenu.IsPaused || GearTearSequence.IsPlaying)
+                return;
+            var boss = FindAnyObjectByType<ConductorBossController>();
+            if (boss != null && boss.IsAlive)
+                return;
+            if (player.transform.position.x < 36f)
+                return;
+            string next = Sector4Route.AfterSector3();
+            run.SetCheckpoint(next == GameFlow.Sector4Scene ? "S4_CP0" : "Final_Start", next, next == GameFlow.Sector4Scene ? new Vector3(0f, -47.1f, 4f) : new Vector3(0f, 0.9f, -76f));
+            GameFlow.Load(next);
+        }
+
         void BuildArenaKit()
         {
             var kit = Resources.Load<Sector3KitCatalog>("Boss/Sector3Kit");

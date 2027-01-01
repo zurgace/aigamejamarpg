@@ -148,7 +148,7 @@ namespace Game.Enemies
                 var run = Game.Flow.RunState.Ensure();
                 run.MarkSquadCleared(SquadId);
                 if (!SuppressScrap)
-                    run.AddXp(ClearBonusXp > 0 ? ClearBonusXp : 10);
+                    run.AddXp(ClearBonusXp);
                 Hint = $"{SquadId} cleared. Scrap {Game.Flow.RunState.Ensure().Scrap}.";
             }
         }

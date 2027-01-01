@@ -1241,6 +1241,11 @@ namespace Game.Player
             CurrentDeathblowTarget = null;
             DeathblowPromptVisible = false;
             SheatheKatanaVisibility();
+            _lanternHealed = 0f;
+            _lanternCooldown = 0f;
+            _lanternStartup = 0f;
+            _lanternMark = null;
+            _lanternMarkLeft = 0f;
         }
 
         void CancelCombat()

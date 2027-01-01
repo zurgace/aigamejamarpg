@@ -94,7 +94,7 @@ namespace Game.Bosses
                 return;
             }
             _introSeen = true;
-            transform.position = _arenaCenter + new Vector3(0f, 0.9f, 0f);
+            transform.position = _arenaCenter;
             ResetEncounter();
         }
 
@@ -216,11 +216,8 @@ namespace Game.Bosses
         Move ChooseMove()
         {
             float dist = _player != null ? Vector3.Distance(Flat(transform.position), Flat(_player.position)) : 8f;
-            bool cursed = _playerVitals != null && _playerVitals.CurseStacks > 0;
             float healLine = _phase >= 3 ? 0.40f : 0.60f;
             if (_healCooldown <= 0f && _hp < MaxHp * healLine && _hp > 0f)
-                return _phase >= 3 ? Move.DesperateHeal : Move.Heal;
-            if (cursed && _healCooldown <= 0f && _hp < MaxHp * 0.85f)
                 return _phase >= 3 ? Move.DesperateHeal : Move.Heal;
             if (_phase >= 3 && dist > 10f)
                 return Move.Fan;

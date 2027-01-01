@@ -42,6 +42,9 @@ namespace Game.Player
         Vector3 _dashDirection;
         int _airDashCharges;
         float _wallRunTimer;
+        float _wallReattachTimer;
+        Collider _wallReattachBlock;
+        Collider _wallCollider;
         Vector3 _wallNormal;
         Vector3 _wallRunDirection;
         bool _jumpCutApplied;
@@ -153,6 +156,8 @@ namespace Game.Player
             _coyoteTimer -= dt;
             _jumpBufferTimer -= dt;
             _dashCooldownTimer -= dt;
+            if (_wallReattachTimer > 0f)
+                _wallReattachTimer -= dt;
             if (_input.JumpPressed)
                 _jumpBufferTimer = tuning.jumpBuffer;
             if (_input.DashPressed)
@@ -397,6 +402,8 @@ namespace Game.Player
             Vector3 right = visualRoot.right;
             if (TryFindWall(origin, right, radius, out RaycastHit hit) || TryFindWall(origin, -right, radius, out hit))
             {
+                if (_wallReattachTimer > 0f && hit.collider == _wallReattachBlock)
+                    return;
                 BeginWallRun(hit);
             }
         }
@@ -426,6 +433,7 @@ namespace Game.Player
         void BeginWallRun(RaycastHit hit)
         {
             IsWallRunning = true;
+            _wallCollider = hit.collider;
             _wallRunTimer = 0f;
             _wallRunStepTimer = 0f;
             Game.Combat.CombatEvents.RaiseWallRunStep();
@@ -465,6 +473,8 @@ namespace Game.Player
             Vector3 tangent = _wallRunDirection * tuning.wallRunSpeed;
             _velocity = _wallNormal * tuning.wallJumpAwaySpeed + tangent + Vector3.up * tuning.JumpLaunchVelocity;
             _jumpBufferTimer = 0f;
+            _wallReattachBlock = _wallCollider;
+            _wallReattachTimer = 0.25f;
             EndWallRun();
         }
 

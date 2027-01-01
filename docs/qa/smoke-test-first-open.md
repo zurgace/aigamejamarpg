@@ -257,10 +257,12 @@ Do this before starting the main run, or afterward as a separate run.
 - [ ] After Lian's gear-tear, Sector2_Foundry loads. The player stands at (0, 0.9, 4). Double jump is already unlocked.
 - [ ] G1 is a 12 m gap, edges Z 46 and Z 58. Try single jump plus air dash: it should fall short (about 10.54 m). Cross with double jump plus air dash (about 13.92 m).
 - [ ] Fall into G1. The player respawns at S2_G1, (0, 0.9, 42), before the gap, and loses 10% max HP. Repeat falls until HP reaches 0. The Defeated card appears. Retry returns to the checkpoint with full HP.
-- [ ] Fight S2_S1 and S2_S2. Optional cache S2_O1 is at (−12, 5.5, 90), on a platform at Y +5. Record whether double jump reaches it.
-- [ ] Iris, or Rhea if Iris was picked, or Noa if Rhea was picked, has 2 × 280 HP. Die and Retry: the boss resets to segment 1. Record the name on the death card and compare it with the lineup.
+- [ ] Fight S2_S1 and S2_S2. Optional cache S2_O1 is at (−12, 5.5, 90). From `eb4072c`, a step block at (−12, 2, 90) sits between the staging platform and the cache platform. Jump onto the step, then double jump onto the cache platform and collect 30 scrap. Check that the step does not trap the player.
+- [ ] Slot 2 boss: Iris, unless Iris was picked, in which case Rhea. A Rhea pick or a Noa pick fights Iris. The boss has 2 × 280 HP. Die and Retry: the boss resets to segment 1. Record the name on the death card and compare it with the lineup.
+- [ ] If Lian was picked, the Sector 1 arena boss is Kaede. Defeat Kaede and confirm the gear-tear starts and Sector 2 loads.
 - [ ] After the Sector 2 gear-tear, acrobatics is unlocked. The beat does not load Sector 3.
-- [ ] G2 is a 20 m wall-run gap. Cross it with wall run and wall jump. If a wall jump drops forward speed and the landing cannot be reached, stop and log it. A fall returns to S2_A1 at Z 182.
+- [ ] G2 is a 20 m wall-run gap. Wall-run the left wall, wall-jump, and air-dash diagonally toward the right wall. Wall-run the right wall, wall-jump, and air-dash toward the landing. The static sim crosses this way and lands about 0.46 m from the left edge of the landing.
+- [ ] Repeat G2 while holding forward and without dashing. The wall jump is expected to reattach to the same wall, and the player falls before the landing. A fall returns to S2_A1 at Z 182. Log it if the dash sequence also fails.
 - [ ] At the dive edge, Z 216, drop to the hard floor at Y −8. Press Jump during the dive to self-catch. An uncaught dive of 6 m or more costs 25% max HP.
 - [ ] Walk to the exit portal at Z 230, Y −8. Sector3_Approach loads at S3_Start, (23.96, 0.9, 1.41). If acrobatics is not unlocked, the portal does not load Sector 3.
 - [ ] Die or reload after the grant, before the exit. Acrobatics stays unlocked, Iris does not respawn, and the exit still opens.
@@ -268,7 +270,7 @@ Do this before starting the main run, or afterward as a separate run.
 ### Crown Spire changes from 45da707
 
 - [ ] Lift L1 is gone. Drop from T1_Start to the hard floor at Y −8. Lift L2 is still there.
-- [ ] Lift L3 is gone. Cross the wall-run gate to T3_Land at Y −40. If the landing cannot be reached, stop and log it.
+- [ ] Lift L3 is gone. Jump to the left wall of the wall-run gate and ride it to the end. The static sim lands on R2_Deck at Y −40, about 1.07 m from the nearest edge, not on T3_Land. If the player falls past R2, stop and log it.
 - [ ] Squad S3_S4 is gone. S4_Deck is open passage.
 
 ### Windows workflow and installer, friend build only
@@ -545,3 +547,9 @@ These are ArchWiki notes, not confirmed on Peter's machines:
 
 - [ ] All failures are recorded with the commit, steps to reproduce, expected result, and actual result.
 - [ ] Add today's dated entry to the work record with the commit tested and the smoke-test result. Use the actual date. Do not backdate it.
+
+### Hero props, from 9490059
+
+- [ ] In Sector 1, the printer core replaces the cyan column of the K1 printer, and the gate seal is on the boss gate. Walk the route past both. The printer core is solid but beside the lane. The gate seal does not block the gate.
+- [ ] In Sector 2, the printer core is on both printers, the gate seal is on the boss gate, and the crucible gantry and stack chunk are off the lane to the right. None of them blocks G1, G2, the Iris arena, or the exit.
+- [ ] The Console shows no missing script or missing mesh for the hero props.

@@ -74,7 +74,7 @@ namespace Game.Greybox
             if (z > 30f && z < 46f)
                 hint = "Double jump, then air dash across the gap.";
             else if (run != null && run.AcrobaticsUnlocked && z > 178f && z < 190f)
-                hint = "Jump toward the cyan wall to wall-run. Hold forward and press Jump to wall-jump across.";
+                hint = "Wall jump, then dash to the far wall.";
             else if (run != null && run.AcrobaticsUnlocked && z > 208f && z < 218f)
                 hint = "Jump to self-catch.";
             if (hint != null)
@@ -121,7 +121,9 @@ namespace Game.Greybox
             Place("s2_g2_wall_right_14x10", new Vector3(2f, 0f, 194f), 0f, true, true);
             Place("s2_g2_divider_2m", new Vector3(1f, 0f, 190f));
             Place("s2_g2_divider_2m", new Vector3(-1f, 0f, 198f));
-            Place("s2_g2_landing_6x8", new Vector3(0f, 0f, 212f));
+            var g2Landing = Place("s2_g2_landing_6x8", new Vector3(0f, 0f, 212f));
+            if (_kit != null && _kit.Find("s2_g2_landing_6x8") != null)
+                g2Landing.transform.localScale = new Vector3(g2Landing.transform.localScale.x * (7.5f / 6f), g2Landing.transform.localScale.y, g2Landing.transform.localScale.z);
             Place("s2_g3_dive_edge_6x2", new Vector3(0f, 0f, 215f));
             Place("s2_g3_hard_floor_6x8", new Vector3(0f, -8f, 220f));
             Place("s2_exit_deck_6x6", new Vector3(0f, -8f, 227f));
@@ -270,6 +272,7 @@ namespace Game.Greybox
             if (piece.Contains("squad_deck_20")) return new Vector3(20f, 0.5f, 20f);
             if (piece.Contains("k1_printer")) return new Vector3(14f, 0.5f, 16f);
             if (piece.Contains("g1_takeoff")) return new Vector3(4f, 0.5f, 12f);
+            if (piece.Contains("g2_landing")) return new Vector3(7.5f, 0.5f, 8f);
             if (piece.Contains("arena_floor")) return new Vector3(28f, 0.5f, 14f);
             if (piece.Contains("wall")) return new Vector3(0.5f, 6f, 8f);
             return new Vector3(4f, 0.5f, 8f);

@@ -2,7 +2,7 @@
 
 Editor Play Mode from Title.unity on CachyOS. Headings refer to docs/qa/smoke-test-first-open.md.
 
-1. **Clone and check LFS / Install on CachyOS:** If needed, run `sudo pacman -S --needed git git-lfs base-devel` and `git lfs install`. In the repository root, run `git fetch origin`, `git checkout claude-mode`, `git pull --ff-only`, `git lfs pull`, and `git rev-parse --short HEAD`. Use the corrected local smoke test, which adds the hair picker, scrap checks, and post-boss gear-tear beat. Expect `45da707` only if the Sector 2 crossings have been proven. Until then the reviewed baseline is `51aaf25`. If the commit differs, record the actual commit. Confirm no working-tree file is still an LFS pointer.
+1. **Clone and check LFS / Install on CachyOS:** If needed, run `sudo pacman -S --needed git git-lfs base-devel` and `git lfs install`. In the repository root, run `git fetch origin`, `git checkout claude-mode`, `git pull --ff-only`, `git lfs pull`, and `git rev-parse --short HEAD`. Use the corrected local smoke test, which adds the hair picker, scrap checks, and post-boss gear-tear beat. Expect `9490059`. If the commit differs, record the actual commit. Confirm no working-tree file is still an LFS pointer.
 2. **Install on CachyOS:** Install Unity Hub with `yay -S unityhub` or the official AppImage. Sign in to Unity Hub and activate a license. In **Installs**, install **Unity 6000.7.1f1** with **Windows Build Support (Mono)**.
 3. **Clone and check LFS / Import and packages:** In Unity Hub, choose **Add** and select the repository root. Open the project with 6000.7.1f1 and wait until importing and compiling finish.
 4. **Import and packages:** Confirm the Console shows zero red errors and zero compiler errors; if it was cleared, check `$HOME/.config/unity3d/Editor.log`. If there are red or compiler errors, stop here and record them.
@@ -21,5 +21,7 @@ Editor Play Mode from Title.unity on CachyOS. Headings refer to docs/qa/smoke-te
 17. **Timed run (stopwatch, in the Editor) / Timed-run proof / Sign-off:** Fill in `docs/qa/smoke-test-first-open.md`: commit and build, start and end stamps, total time, splits, deaths, falls, pauses, skipped squads, video file name, and pass or fail against 15 minutes.
 18. **Sign-off:** Add today's entry to the daily work log used by the team (for example `docs/dev-log.md`, or the private records folder; see `docs/qa/dev-records-checklist.md`). Use the actual date and time in Eastern Time. Include the commit, the run result, and the video file name. Do not backdate it.
 
-19. **Sector 2 Foundry:** Follow "Sector 2 Foundry" in the smoke test. Cross G1 with double jump plus air dash. After Iris, cross G2 with wall run and wall jump, drop from the dive edge, and use the exit portal. If G2 or the Sector 3 wall-run gate cannot be crossed, stop the recorded run and log it.
+19. **Sector 2 Foundry:** Follow "Sector 2 Foundry" in the smoke test. Cross G1 with double jump plus air dash. After Iris, cross G2 by wall-jumping and then air-dashing toward the opposite wall, twice. Drop from the dive edge and use the exit portal. On Sector 3, ride the left wall of the old L3 gate to its end and land on R2_Deck. If G2 cannot be crossed even with the dash, stop the recorded run and log it.
 20. **Windows workflow and installer:** These checks are for the friend build, not the recorded Editor run. Do not put the installer in the jam itch.io ZIP.
+
+21. **Hero props:** Check the printer cores, gate seals, crucible gantry, and stack chunk as listed in the smoke test. They should not block the route.

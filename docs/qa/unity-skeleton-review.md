@@ -1328,3 +1328,86 @@ Both stay above the FAQ minimum of 15 minutes, if the route can be completed. No
 ### Recommendation
 
 Stay on `51aaf25` for the recorded run and the friend build. Move to `45da707` only after G2 and the Sector 3 wall-run gate are crossed in Play Mode, or after the wall jump keeps forward speed. Do not put the installer in the jam ZIP.
+
+
+## Re-review 22 (45da707..9490059), Jan 1, 2027 1:10 PM ET, static only
+
+Fetched `origin/claude-mode`. The tip is `9490059717760608ab585cbd343eb3884936ee9a`. Nothing is past it. No audio import commit for sets 9–12 is on top, and no audio files changed in 45da707..9490059.
+
+Commits after 45da707:
+- `132d539` (12:48 PM ET) GDD v0.6.4, docs only
+- `708c0b7` (12:52 PM ET) GDD v0.6.5, docs only
+- `eb4072c` (12:56 PM ET) Fix wall-jump crossings and slot bosses, and add Kaede plus design docs
+- `9674c12` (12:57 PM ET) Add the Mireille and Noa boss design docs, docs only
+- `9490059` (1:01 PM ET) Import the Tripo hero props and place them on the Sector 1 and Sector 2 kits
+
+Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs. `docs/team-plan.md` was not edited.
+
+**Verdict: READY** for the recorded run at `9490059`, and **READY** for the friend build at `9490059` on static review. Move off `51aaf25` to `9490059`. The two crossings that blocked re-review 21 are crossable in the simulation, with the caveats below. The friend build still has to be produced and launched. G2 needs an air dash after each wall jump, because holding the stick reattaches to the same wall.
+
+### Crossing math
+
+Simulation: `docs/qa/sim/crossing_sim.py` and `docs/qa/sim/run_crossings.py`. Results: `docs/qa/sim/results-rereview22.txt`. Step 1/240 s. Tuning from `MovementTuning.asset`: wall-run speed 8.5, max 1.6 s, down drift 1.2, wall-jump away 6 plus the new tangent carry of 8.5 (`ThirdPersonPlayerController.cs:445-446`), jump launch 11.579, rise gravity 30.471, fall gravity 45, air dash 5 m in 0.18 s, run speed 8, acceleration 40, deceleration 50, capsule radius 0.35. Double jump is available but was not required.
+
+Geometry from the FBX collision meshes and the placement code:
+- G2 left wall, lane face X −1.5, Z 186–198. Right wall, lane face X +2.0, Z 194–208. Landing X −3..3, Z 208–216.
+- Divider 2 at (−1, 0, 198) spans X −1..1, Z 197.75–198.25. It stops a left-wall run at about Z 197.4, before the wall end.
+- S3 left wall X −15.45..−14.95, Z 13.4–21.4. Right wall X −18.95..−18.45, Z 11.2–19.2. T3_Land and R2_Deck are at Y −40.
+
+**G2, intended input, with an air dash after each wall jump: crossed.** Landed at (−2.54, 0.90, 214.41). The landing starts at Z 208, so the player is 6.41 m past the near edge. The lateral margin to the left edge X −3 is 0.46 m, about 8% of the 6 m width. A later second jump, at Z 207.2, lands at Z 215.37, 0.63 m before the far edge, with 0.57 m to the left edge.
+
+**G2, sloppy input, holding forward and no dash: failed.** The wall jump is cancelled on the next frame by reattaching to the same wall, because there is no reattach cooldown and the player is still inside the 0.97 m detect range (`ThirdPersonPlayerController.cs:371-385`, `:127`). The player stays on the left wall until divider 2, then falls. The fall is at about Z 200.7, 7.3 m short of the landing at Z 208. Releasing the stick does not help: deceleration stops the away speed before the player leaves detect range, and the player drops at about Z 193.
+
+So G2 is achievable, but only if the player air-dashes toward the other wall right after each wall jump. The carry fix alone does not make the plain wall-jump sequence work.
+
+**S3: crossed by riding the left wall to its end.** The left wall ends at Z 13.4, and the player falls onto R2_Deck at (−17.39, −39.10, 9.14), not onto T3_Land. The margin to the nearest R2 edge is 1.07 m, about 18% of the 6 m half-width. A wall jump after 0.30 s reattaches to the same wall and still ends on R2, with a 1.60 m edge margin. The late jump, after 1.0 s, is past the wall end, so it behaves like riding to the end. The second wall is not required. This is a route completion, even though it skips the intended wall-jump transfer.
+
+Attach rules: wall run needs acrobatics, air, and move input. Detection is a side ray of 0.6 m past the capsule. There is no minimum speed, no angle limit beyond a vertical normal, and no same-wall cooldown. Reattach is what cancels a wall jump while the stick is held.
+
+### Soft-lock risks
+
+1. **G2 reattach.** Holding move after a wall jump reattaches to the same wall on the next frame. Without an air dash, G2 is not crossed. A fall returns to S2_A1, so it is a retry, not a permanent trap. Major, not a blocker, because the dash sequence crosses.
+2. **Divider 2** overlaps the left wall-run lane near Z 197.4. It stops the run but does not trap the player.
+3. **S3** is crossable by riding the left wall onto R2. No soft lock found.
+4. **Boss slots.** `BossSlotResolver` chains: slot 1 G1, G5, G8; slot 2 G6, G2, G4; slot 3 G3, G7 (`BossSlotResolver.cs:10-12`). The boss is the first girl who is not the pick.
+   - Pick Lian G1: slot 1 Kaede, slot 2 Iris, slot 3 Astra.
+   - Pick Kaede G5: slot 1 Lian, slot 2 Iris, slot 3 Astra.
+   - Pick Mireille G8: slot 1 Lian, slot 2 Iris, slot 3 Astra.
+   - Pick Iris G6: slot 1 Lian, slot 2 Rhea, slot 3 Astra.
+   - Pick Rhea G2: slot 1 Lian, slot 2 Iris, slot 3 Astra. The re-review 21 mismatch is fixed.
+   - Pick Noa G4: slot 1 Lian, slot 2 Iris, slot 3 Astra.
+   - Pick Astra G3: slot 3 Vela. Pick Vela G7: slot 3 Astra.
+   Sector 2 spawn uses the saved lineup, and ignores it if it equals the pick (`Sector2FoundryBootstrap.cs:321-333`).
+5. **Kaede** is spawned in the Sector 1 arena when slot 1 is G5 (`GreyboxArenaBootstrap.cs:285-297`), which is when Lian was picked. `Sector1Flow` treats Kaede as the boss and starts the sector 1 gear-tear (`Sector1Flow.cs:29-46`). Retry resets Kaede (`ThirdPersonPlayerController.cs:530`). Death card shows Kaede (`DeathScreen.cs:75-77`). No defeated-flag read was found that depends on Lian specifically. Kaede has 2 segments of 300 HP and posture 100. `KaedeArchetype.asset` is not loaded by the controller. Minor.
+6. **S2 cache.** A step block was added at (−12, 2, 90) (`Sector2FoundryBootstrap.cs:133`). Its top is Y 2. From the staging platform at Y 0, a 2.2 m jump reaches it. From Y 2, a double jump reaches about 3.8 m higher, above the cache platform top at Y 5. The step touches the staging platform at X −10, so there is no gap to fall through between them. Reachable, and no trap found.
+7. **New-run reset.** `SignatureAbility = null` in `BeginRun` and `ClearRun` (`RunState.cs:113`, `:147`). Fixed.
+8. **Retry and reload.** Acrobatics and double jump stay in the DontDestroyOnLoad run state. No new clear was added. Same as re-review 21.
+
+### Hero props (9490059)
+
+Collider bounds from the FBX `_COL` meshes, converted to Unity axes.
+
+| Prop | Placement | Collider | Route check |
+|---|---|---|---|
+| Printer core | S1 (−4, −26, 630) yaw −90; S2 (−4, 0, 114) and (−4, 0, 172) yaw −90 | solid, about 3.84 × 3.23 m, height 3.45 m | Sits on the left printer, about X −5.6..−2.4. The lane centre is clear. Solid, so it can be walked into from the side, but it does not close the route. |
+| Gate seal | S1 (0, −20, 647.5); S2 (0, 3, 131.5) | trigger, about 3.58 m wide, 0.77 m thick | Trigger, does not block the boss gate. |
+| Crucible gantry | S2 (10.5, 0, 100) yaw −90, trigger | about 3.96 × 2.18 m | Off the lane, trigger. Not near G1 or G2. |
+| Stack chunk | S2 (11, 0, 22) yaw 180, trigger | about 4.54 × 4.17 m, height 8 m | Off the lane, trigger. Not near G1. |
+
+None of the props is near the G2 or S3 crossings, so the sim was not changed for them. The gate seal, crucible and stack are triggers (`HeroPropVisual.Place(..., false)`). The printer core is solid. Camera collision does not raycast in `ThirdPersonCameraRig`, so a trigger in the camera path does not pull the camera in.
+
+LFS: the four FBX files are LFS pointers in git. Metas exist, GUIDs are unique, and the catalog references resolve. LOD0 triangles: printer 2,842, gate 2,352, crucible 2,842, stack 2,842. Embedded atlas textures are 512 px copies. No perf or build-size red flag.
+
+`AI_DISCLOSURE.md` has a Tripo entry for all four props, with task ids and prompts. It says "paid plan". The Tripo license or tier is still not recorded beyond that phrase.
+
+### Other checks
+
+- G1 hint now says "Double jump, then air dash across the gap." (`Sector2FoundryBootstrap.cs:75`). Fixed.
+- Wall jump now keeps the along-wall speed (`ThirdPersonPlayerController.cs:445-446`).
+- Assets metas: 536, no duplicate or invalid GUIDs.
+- No compile error found by reading. Unity was not run.
+- Run estimate unchanged from re-review 21: about 25.5 min skilled and about 41.5 min first clear, untimed. The props and Kaede do not change the route length materially.
+
+### Recommendation
+
+Move off `51aaf25` to `9490059`. In the recorded run, cross G2 by air-dashing toward the opposite wall after each wall jump. Log it if holding the stick reattaches and the dash is not used.

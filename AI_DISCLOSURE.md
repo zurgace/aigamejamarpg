@@ -2222,3 +2222,118 @@ The Sector 1 blockout plan was drawn by a Python script (`make_blockout.py`) wit
 
 Logs: `concept-art/world/2027-01-01/AI_LOG_v053_v2.md` and `concept-art/world/2027-01-01/sector1-skybridge/blockout/AI_LOG_blockout.md`.
 
+# AI disclosure entry: boss-girl placeholder turnarounds, first pair (Rhea, Astra), 2027-01-01
+
+Placeholder turnarounds for Rhea (G2, Brawler, Sector 2) and Astra (G3, Conductor, Sector 3). Elf owns the final looks. Nothing was committed to GitHub. No files from zurgace/placeholder-mmo were used. No jobs ran on Peter's PCs.
+
+## Tools
+
+- Grok Bot built-in cloud image generation (GenerateImage). Every generation was a cloud call. The tool does not expose a seed. 16:9 outputs are 1280x720 JPEG and 3:4 outputs are 864x1152 JPEG.
+- Assembly on the box used Python with Pillow only: background-keyed cut-outs, scaling, and placement on a widened canvas. These steps are not generation passes. Script: attempts/compose2.py.
+
+## Reference images
+
+- Style reference for both pass-1 sheets: concept-art/placeholders/2027-01-01/turnarounds/glaive_turnaround.png (Lian, G1).
+- Later passes used that character's own pass-1 sheet as the design reference. Pass 3 also used the glaive sheet as a side-view arm-pose reference. Astra pass 5 also used her pass-4 side view for hair length.
+- Design source: docs/GDD.md §6.1 (cast table), §8.2 (Sector 2 Brawler), §8.3 (Sector 3 Conductor), §14 (art direction).
+
+## Passes
+
+A pass is one GenerateImage call for that character.
+
+| Character | Passes | Cap | Final |
+|---|---|---|---|
+| Rhea | 4 | 7 | Pass 1 front, back and three-quarter, plus the pass 4 side view |
+| Astra | 5 | 7 | Pass 1 front and three-quarter, plus the pass 4 side view and the pass 5 back view |
+
+### Rhea
+
+- Pass 1, full sheet, attempts/rhea_pass1.jpg. Front, back and three-quarter are good. In the side view the arm hangs down beside the thigh.
+- Pass 2, side view, attempts/rhea_pass2_side.jpg. The arm still hangs down. Not used.
+- Pass 3, side view, attempts/rhea_pass3_side.jpg. The near arm is in A-pose, but the far arm hangs down beside the thigh. Not used.
+- Pass 4, side view, attempts/rhea_pass4_side.jpg. One arm, angled forward and down in A-pose, and no hanging arm. Used in the final.
+
+### Astra
+
+- Pass 1, full sheet, attempts/astra_pass1.jpg. Front and three-quarter are good. In the side view the arm hangs straight down. In the back view the hair is a short bob at the collar.
+- Pass 2, side view, attempts/astra_pass2_side.jpg. The arm still hangs down. Not used.
+- Pass 3, side view, attempts/astra_pass3_side.jpg. The near arm is in A-pose, but the far arm hangs down with the hand beside the coat. Not used.
+- Pass 4, side view, attempts/astra_pass4_side.jpg. One arm, angled forward and down in A-pose, and no hanging arm. Used in the final.
+- Pass 5, back view, attempts/astra_pass5_back.jpg. Long silver-blue hair to the waist. Used in the final.
+
+## Assembly
+
+- Each view was cut out from its source with a background key, scaled so all four figures have the same height (Rhea 643 px, Astra 648 px, hair top to sole), and placed on one sole baseline (row 676) on a light grey canvas (233,233,233).
+- The canvas was widened so the forward side-view arm does not overlap the neighbouring views: Rhea 1299x720, Astra 1411x720.
+- No painting or retouching was done on the figures.
+
+## Final sheets
+
+- concept-art/placeholders/2027-01-01/turnarounds/rhea_turnaround.png
+- concept-art/placeholders/2027-01-01/turnarounds/astra_turnaround.png
+
+## Prompts
+
+### Rhea pass 1 (references: glaive_turnaround.png; 16:9)
+
+Character turnaround model sheet of one original adult woman, a forge-brawler powerhouse boss, drawn in the same clean flat cel-shaded anime style as the reference image. One wide image with four full-body orthographic views side by side, evenly spaced, left to right: 1) front view facing the viewer, 2) left-facing side view in true profile, 3) back view, 4) three-quarter front view turned about 45 degrees. Same neutral A-pose in every view: standing upright, both arms straight and angled about 35 degrees down from horizontal, out and away from the body, elbows straight, hands open and empty, feet shoulder-width apart, head facing the same direction as the body. In the side view the near arm stays angled down and out in A-pose, not hanging straight down and not reaching forward. All four figures are the same height, standing on one shared sole baseline, with the tops of the heads, waists, knees and soles aligned. Orthographic, no perspective, no floor shadow.
+She is a clearly adult woman in her early thirties, tall and powerfully built, with broad shoulders and strong arms, and still a clear hourglass figure with a narrow waist and full hips, about six and a half heads tall, mature adult face, confident bold grin.
+Hair: short cropped copper-orange hair, tousled and spiky, in clear locks, with the ears visible.
+Outfit identical in every view: a heavy plated industrial exosuit, charcoal grey armour plates with strong saturated furnace-orange panels and glowing furnace-orange power lines; fully covered torso, arms and legs; a round glowing furnace-orange core set in the centre of her chest; heavy charcoal shoulder pauldrons with orange edges; a wide utility belt; charcoal plated trousers; heavy charcoal armoured boots with flat soles and orange trim, the same boot shape in every view.
+Weapons: oversized hydraulic pile-driver gauntlets covering both forearms and hands, bulky charcoal metal with furnace-orange piston cylinders and orange vents, clearly larger and blockier than normal hands. The gauntlets are worn on her arms, attached, never floating, and look the same in every view.
+Clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, no gradients, no painterly texture. Saturated colours. Plain light grey background. No text, no labels, no logos, no extra objects. Fully clothed, opaque armour, livestream-safe.
+
+### Rhea pass 2, side (references: rhea_pass1.jpg; 3:4)
+
+Single full-body character view: the same adult forge-brawler woman as in the first reference image, drawn in the same clean flat cel-shaded anime style, shown ONLY in left-facing side view, true profile, facing the left edge of the image. One figure only, centred, full body from hair to soles, plain light grey background.
+Pose: neutral rigging A-pose seen from the side. The arm is straight, not bent, and angled about 35 degrees down from horizontal, so the big gauntlet hangs out in front of her thigh with clear grey space between the gauntlet and her leg. The arm must NOT hang straight down along the body, and the gauntlet must NOT touch or overlap the thigh. Elbow straight. Feet flat, standing upright.
+Keep her design exactly as in the reference: clearly adult woman in her early thirties, powerfully built with broad shoulders and strong arms, hourglass figure; short cropped copper-orange spiky hair; heavy plated charcoal-grey exosuit with saturated furnace-orange panels and orange power lines; round glowing furnace-orange core on the chest, visible in profile on the front of the chest; heavy charcoal shoulder pauldron with orange edge; wide belt; charcoal plated trousers; heavy charcoal armoured boots with flat soles and orange heel trim, same boot as the reference side view. Oversized hydraulic pile-driver gauntlet on the forearm and hand, bulky charcoal metal with furnace-orange piston vents, attached to the arm, same design as the reference.
+Clean thin dark outlines, crisp two-tone cel shading, no gradients. No text, no labels, no extra objects. Fully clothed, livestream-safe.
+
+### Rhea pass 3, side (references: rhea_pass1.jpg, glaive_turnaround.png; 3:4)
+
+Full-body character turnaround drawing of the adult forge-brawler woman from the first reference image, in the same clean flat cel-shaded anime style as both reference images. Show her ONLY from the side, in true left-facing profile, facing the left edge. One figure only, centred on a plain light grey background, full body visible.
+Arm pose copied from the side view of the second reference image (the crimson armoured woman): in that side view her straight arm swings forward and down, away from her hip, with the open hand held out in front of her thigh and a clear gap of background between the arm and the body. Draw this woman's arm the same way: straight arm angled forward and downward about 35 degrees below horizontal, elbow straight, the oversized gauntlet held out in front of the thigh with visible grey background between the gauntlet and the leg. The arm is not vertical and does not hang along the body.
+Design exactly as the first reference: clearly adult woman in her early thirties, powerfully built, broad shoulders, strong arms, hourglass figure; short cropped copper-orange spiky hair; heavy plated charcoal-grey exosuit with saturated furnace-orange panels and orange power lines; round glowing furnace-orange core on the front of the chest; heavy charcoal shoulder pauldron with orange edge; wide belt; charcoal plated trousers; heavy charcoal armoured boots with flat soles and orange heel trim. Oversized hydraulic pile-driver gauntlet, bulky charcoal metal with furnace-orange piston vents, worn on the forearm and hand.
+Clean thin dark outlines, crisp two-tone cel shading, no gradients. No text, no labels, no extra objects. Fully clothed, livestream-safe.
+
+### Rhea pass 4, side (references: rhea_pass3_side.jpg, rhea_pass1.jpg; 3:4)
+
+Redraw the first reference image (a side-view forge-brawler woman) with one correction: both of her arms must be in the same A-pose. In the first reference, one arm reaches forward and down correctly, but the other arm hangs straight down beside her thigh with its gauntlet next to the leg. Remove that hanging arm completely. In a true side profile both arms overlap, so only ONE arm is visible: the straight arm angled forward and downward about 35 degrees below horizontal, with the oversized gauntlet held out in front of the thigh, and clear grey background between that arm and the body. Behind the body, at the hip and thigh, there is only the charcoal trouser and belt, no second arm and no second gauntlet.
+Keep everything else exactly as the first reference: true left-facing profile facing left, clearly adult woman in her early thirties, powerfully built, short cropped copper-orange spiky hair, heavy plated charcoal-grey exosuit with saturated furnace-orange panels and orange power lines, round glowing furnace-orange chest core, charcoal shoulder pauldron with orange edge, wide belt, charcoal plated trousers, heavy charcoal armoured boots with flat soles and orange heel trim, oversized hydraulic pile-driver gauntlet of bulky charcoal metal with furnace-orange piston vents. Same clean flat cel-shaded anime style, clean thin dark outlines, two-tone cel shading. One figure only, plain light grey background, no text.
+
+### Astra pass 1 (references: glaive_turnaround.png; 16:9)
+
+Character turnaround model sheet of one original adult woman, a cool star-navigator energy-caster boss, drawn in the same clean flat cel-shaded anime style as the reference image. One wide image with four full-body orthographic views side by side, evenly spaced, left to right: 1) front view facing the viewer, 2) left-facing side view in true profile, 3) back view, 4) three-quarter front view turned about 45 degrees. Same neutral A-pose in every view: standing upright, both arms straight and angled about 35 degrees down from horizontal, out and away from the body, elbows straight, hands open and empty, feet shoulder-width apart, head facing the same direction as the body. In the side view the near arm stays angled down and out in A-pose, not hanging straight down and not reaching forward. All four figures are the same height, standing on one shared sole baseline, with the tops of the heads, waists, knees and soles aligned. Orthographic, no perspective, no floor shadow.
+She is a clearly adult woman in her late twenties, tall and elegant, with a clear hourglass figure, narrow waist and full hips, about seven heads tall, mature adult face, calm cool composed expression.
+Hair: long straight silver-blue hair falling to her waist, in clear locks, flowing down her back in the side and back views.
+Outfit identical in every view: a sleek midnight-blue long coat-dress with a very tall stiff standing collar that rises beside her cheeks, gold piping and gold star-chart line patterns; fitted midnight-blue bodice and long sleeves fully covering torso and arms; a long midnight-blue coat skirt split at the front over fitted midnight-blue leggings; gold-trimmed midnight-blue forearm bracers; midnight-blue knee-high heeled boots with gold trim and a single slim heel, the same boot and heel in every view. Palette: deep saturated midnight blue and rich gold.
+Weapon: exactly one floating astrolabe disc, a flat circular gold-and-midnight-blue astronomical instrument with concentric rings and small star points, hovering upright beside her left shoulder at shoulder height, the same size and design in every view, not held in her hands. Her hands are empty. No other floating objects.
+Clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, no gradients, no painterly texture. Saturated colours. Plain light grey background. No text, no labels, no logos. Fully clothed, opaque fabric, livestream-safe.
+
+### Astra pass 2, side (references: astra_pass1.jpg; 3:4)
+
+Single full-body character view: the same adult star-navigator woman as in the first reference image, drawn in the same clean flat cel-shaded anime style, shown ONLY in left-facing side view, true profile, facing the left edge of the image. One figure only, centred, full body from hair to soles, plain light grey background.
+Pose: neutral rigging A-pose seen from the side. The arm is straight, not bent, and angled about 35 degrees down from horizontal, so the open hand is held out in front of her thigh with clear grey space between the hand and the coat. The arm must NOT hang straight down along the body, and the hand must NOT touch or overlap the coat or leg. Elbow straight. Standing upright.
+Keep her design exactly as in the reference: clearly adult woman in her late twenties, elegant hourglass figure; long straight silver-blue hair to the waist; sleek midnight-blue long coat-dress with a tall stiff standing collar, gold piping and gold star patterns; long coat skirt; midnight-blue leggings; gold-trimmed midnight-blue forearm bracer; midnight-blue knee-high heeled boots with gold trim and one slim heel, same boot as the reference side view. Exactly one floating astrolabe disc, a flat circular gold-and-midnight-blue astronomical instrument with concentric rings and a star motif, hovering upright near her shoulder, the same size as in the reference. Hands empty.
+Clean thin dark outlines, crisp two-tone cel shading, no gradients. No text, no labels, no extra objects. Fully clothed, livestream-safe.
+
+### Astra pass 3, side (references: astra_pass1.jpg, glaive_turnaround.png; 3:4)
+
+Full-body character turnaround drawing of the adult star-navigator woman from the first reference image, in the same clean flat cel-shaded anime style as both reference images. Show her ONLY from the side, in true left-facing profile, facing the left edge. One figure only, centred on a plain light grey background, full body visible.
+Arm pose copied from the side view of the second reference image (the crimson armoured woman): in that side view her straight arm swings forward and down, away from her hip, with the open hand held out in front of her thigh and a clear gap of background between the arm and the body. Draw this woman's arm the same way: straight arm angled forward and downward about 35 degrees below horizontal, elbow straight, the open hand held out in front of the coat skirt with visible grey background between the hand and the coat. The arm is not vertical and does not hang along the body.
+Design exactly as the first reference: clearly adult woman in her late twenties, elegant hourglass figure; long straight silver-blue hair to the waist; sleek midnight-blue long coat-dress with a tall stiff standing collar, gold piping and gold star patterns; long coat skirt; midnight-blue leggings; gold-trimmed midnight-blue forearm bracer; midnight-blue knee-high heeled boots with gold trim and one slim heel. Exactly one floating astrolabe disc, a flat circular gold-and-midnight-blue astronomical instrument with concentric rings and a star motif, hovering upright near her shoulder. Hands empty.
+Clean thin dark outlines, crisp two-tone cel shading, no gradients. No text, no labels, no extra objects. Fully clothed, livestream-safe.
+
+### Astra pass 4, side (references: astra_pass3_side.jpg, astra_pass1.jpg; 3:4)
+
+Redraw the first reference image (a side-view star-navigator woman) with one correction: both of her arms must be in the same A-pose. In the first reference, one arm reaches forward and down correctly, but the other arm hangs straight down with its hand beside the coat at hip level. Remove that hanging arm and hand completely. In a true side profile both arms overlap, so only ONE arm is visible: the straight arm angled forward and downward about 35 degrees below horizontal, with the open hand held out in front of the coat, and clear grey background between that arm and the body. At the hip and beside the coat there is only the midnight-blue coat, no second arm and no second hand.
+Keep everything else exactly as the first reference: true left-facing profile facing left, clearly adult woman in her late twenties, elegant hourglass figure, long straight silver-blue hair to the waist, sleek midnight-blue long coat-dress with a tall stiff standing collar, gold piping and gold star patterns, long coat skirt, midnight-blue leggings, gold-trimmed midnight-blue forearm bracer, midnight-blue knee-high heeled boots with gold trim and one slim heel, exactly one floating astrolabe disc, a flat circular gold-and-midnight-blue astronomical instrument with a star motif, hovering upright behind her shoulder. Same clean flat cel-shaded anime style, clean thin dark outlines, two-tone cel shading. One figure only, plain light grey background, no text.
+
+### Astra pass 5, back (references: astra_pass1.jpg, astra_pass4_side.jpg; 3:4)
+
+Single full-body character view: the same adult star-navigator woman as in the reference image, drawn in the same clean flat cel-shaded anime style, shown ONLY from behind, back view, facing away from the viewer. One figure only, centred, full body from hair to soles, plain light grey background.
+Correction: in the back view of the reference sheet her hair is wrongly drawn as a short bob ending at the collar. Her hair is LONG: long straight silver-blue hair falling from the crown all the way down her back to her waist, covering the back of the tall collar and spreading over her upper back, ending at waist level, in clear locks. Match the long hair length seen in the side view and three-quarter view of the reference sheet.
+Pose: neutral A-pose from behind, standing upright, both arms straight and angled about 35 degrees down from horizontal, out and away from the body, hands open and empty.
+Keep the rest of her design exactly as the reference back view: clearly adult woman, elegant hourglass figure; sleek midnight-blue long coat with gold piping and gold star-chart lines on the back, long coat skirt with a centre split at the hem and gold trim; midnight-blue leggings; gold-trimmed midnight-blue forearm bracers; midnight-blue knee-high heeled boots with gold trim and one slim heel each, same boots as the reference. Exactly one floating astrolabe disc, a flat circular gold-and-midnight-blue astronomical instrument with a star motif, hovering upright beside her shoulder on the viewer's right. 
+Clean thin dark outlines, crisp two-tone cel shading, no gradients. No text, no labels, no extra objects. Fully clothed, livestream-safe.

@@ -2,6 +2,17 @@
 
 This is the Unity project skeleton for the jam entry on `claude-mode`. It is new work started on Jan 1, 2027. Nothing here was copied from another game project.
 
+## Build profile
+
+MVP is the default. Sector 2 bosses use `mvpHpPerSegment` (280) unless Target is on, in which case they use `hpPerSegment` (360). The Heptarch missile volley also stays off until Target is on.
+
+Switch to Target in either of these ways:
+
+- In the Editor, select `Assets/_Game/Resources/BuildProfile.asset` and enable **Target**. Leave it off for MVP.
+- For a player build, add the scripting define `TARGET_BUILD` under Player Settings > Other Settings > Scripting Define Symbols, or enable **Target** on that same asset before building.
+
+The friend Windows workflow does not set `TARGET_BUILD` and leaves the asset on MVP. Do not enable both unless a Target playtest is intended. After changing the asset or the define, restart Play Mode so the cached tier is read again.
+
 ## Unity version
 
 **Unity 6.7 LTS, editor `6000.7.1f1`** (changeset `d6f3d73be958`).

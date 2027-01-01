@@ -4036,3 +4036,18 @@ The exact text of the pass 1 prompts and of the cyberpunk pass 2 and pass 3 prom
 The finals were only converted from the generator's JPG to PNG. No recolouring or painting was done. Labels on the grid and crop sheets were drawn with Pillow.
 
 Body-mechanics audit pass on 44 clips by the Jam 3D Character Modeler (Blender scripting: hinge IK, joint clamps, foot locks, local smoothing). Key poses, timing and events preserved.
+
+## Added 2027-01-01: robot arsenal SFX
+
+Initial version, 31 original procedural sounds in Assets/_Game/Audio/sfx/2027-01-01-arsenal/ 23 MVP sounds for the Shardline Edge energy blade, Longspur plasma rifle, Flickerpump P35 and Skipjack Pair plasma pistols, and Gristmill Saw, plus 8 Target sounds for the Returnwheel chakram and Tessera Loom. All sounds were synthesized in code. No third-party samples, recordings or licensed assets, no real or synthesized voices, and no Suno or other AI music tools were used. No music was made. Source: docs/design/robot-arsenal-spec.md (GDD v0.7.0) on claude-mode at e0fef87.
+
+Revision 2027-01-01: removed robot_plasma_reflect_01 (all default plasma reflections now reuse set 22 gunner_shot_reflect_01), trimmed robot_saw_rev_01 to 1.00 s, and added four MVP sounds: robot_eblade_on_01, robot_saw_grind_loop_01, robot_saw_armor_clang_01 and robot_saw_stall_01. The folder now contains **34 original procedural sounds: 26 MVP and 8 Target**. The added sounds and the trimmed rev were synthesized with the same tools listed above. No third-party samples, recordings or licensed assets, no voices and no music were used.
+
+| Tool | Version / model | What it produced | Date | License / terms link |
+| --- | --- | --- | --- | --- |
+| Grok Bot (AI) | Not shown | make_sfx_2027-01-01_arsenal.py, initially 31 and after revision 34 procedural robot arsenal SFX, the set README, and the robot arsenal mapping in unity-audio-integration.md | 2027-01-01 (ET) | [Verify official terms before submission](https://x.ai/legal/terms-of-service) |
+| Python | 3.13.5 | Ran synthesis and verification scripts | 2027-01-01 (ET) | [PSF License](https://docs.python.org/3/license.html) |
+| NumPy | 2.6.0 | Procedural synthesis | 2027-01-01 (ET) | [BSD-3-Clause](https://numpy.org/doc/stable/license.html) |
+| SciPy | 1.18.1 | Procedural synthesis and verification | 2027-01-01 (ET) | [BSD-3-Clause](https://scipy.org/scipylib/license.html) |
+| python-soundfile (libsndfile) | 0.14.0 | Wrote 48 kHz 24-bit WAV files | 2027-01-01 (ET) | [BSD-3-Clause](https://github.com/bastibe/python-soundfile/blob/master/LICENSE); libsndfile [LGPL-2.1](https://github.com/libsndfile/libsndfile/blob/master/COPYING) |
+| FFmpeg / ffprobe | 7.1.6-0+deb13u1 | Verified formats and durations | 2027-01-01 (ET) | [LGPL/GPL](https://ffmpeg.org/legal.html) |

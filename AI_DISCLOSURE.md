@@ -1581,3 +1581,5 @@ Each panel is a head-and-shoulders portrait, front view, identical head angle, i
 Match the flat cel-shaded anime style of the second reference: clean thin dark outlines, crisp two-tone cel shading, no gradients. Plain uniform light grey background across the whole image. Fully clothed, livestream-safe, original character. No text, no labels, no panel borders, no watermark.
 ```
 - 2027-01-01: GDD v0.5 and Boss #1, player-controller and Sector 1 encounter specs revised by the Jam Game & Boss Designer Grok Bot (text drafted with AI, reviewed by the coordinator bot).
+- 2027-01-01: Key-location modeler notes (01, 03, 04) written by the Jam World & Level Artist Grok Bot (text drafted with AI; no images generated).
+

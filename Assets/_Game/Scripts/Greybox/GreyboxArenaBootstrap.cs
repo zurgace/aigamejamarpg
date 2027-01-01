@@ -68,6 +68,16 @@ namespace Game.Greybox
                 platform.name = "BossPlatform";
                 platform.transform.position = new Vector3(0f, -0.5f, 0f);
                 platform.transform.localScale = new Vector3(24f, 0.5f, 24f);
+                // The cylinder primitive ships with a CapsuleCollider. At 24 m scale
+                // that capsule becomes a sphere the player spawns inside.
+                var capsule = platform.GetComponent<CapsuleCollider>();
+                if (capsule != null)
+                    Destroy(capsule);
+                var meshCollider = platform.GetComponent<MeshCollider>();
+                if (meshCollider == null)
+                    meshCollider = platform.AddComponent<MeshCollider>();
+                meshCollider.sharedMesh = platform.GetComponent<MeshFilter>().sharedMesh;
+                meshCollider.convex = false;
                 ApplyMaterial(platform, floorMaterial);
             }
 

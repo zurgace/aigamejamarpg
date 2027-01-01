@@ -2,7 +2,9 @@
 
 *Written with Grok Bot, Jan 1, 2027. Log Grok Bot in AI_DISCLOSURE.md.*
 
-**Build checked:** `claude-mode` at `1f6d8de` (`1f6d8dea927bc58dc90ba225f9740ad899697b32`, which lets the player finish Iris and Kaede). This is one commit newer than `ff1656e`; differences between the two are noted where they matter. A later commit, `1eaa523`, was fetched before writing and changes only audio, audio documentation and the AI disclosure. The gameplay files are therefore the same at that tip.
+**Squad and run-time update:** squad configurations and placements were rechecked read-only on `claude-mode` at **`ee93c44`**. The totals now include the squad locks and eight additional robots from **`e7719e4`** (§3). Other observations in this document remain from the original check unless stated otherwise.
+
+**Original build checked:** `claude-mode` at `1f6d8de` (`1f6d8dea927bc58dc90ba225f9740ad899697b32`, which lets the player finish Iris and Kaede). This is one commit newer than `ff1656e`; differences between the two are noted where they matter. A later commit, `1eaa523`, was fetched before writing and changes only audio, audio documentation and the AI disclosure. The gameplay files are therefore the same at that tip.
 
 This is a **static review**. Unity was not run and no run was timed. Scenes are mostly empty cameras; levels, squads and bosses are built at runtime by `Assets/_Game/Scripts/Flow/FlowBootstrap.cs`, enabled scenes listed in `ProjectSettings/EditorBuildSettings.asset`.
 
@@ -14,22 +16,27 @@ Official sources:
 
 **Our own targets, not jam rules:** an internal floor of **30+ minutes** and a target of **45–60 minutes**.
 
-**Yes, on estimates, for both player types, provided the player can finish the run.** The default route is estimated at **27.5 min for a skilled player with no deaths** and **44.3 min for a first-timer including deaths and retries**.
+**Yes, on estimates, for both player types and both routes, provided the player can finish the run.** With Sector 4 and Miyako fought, the run is estimated at **33.7 min for a skilled player with no deaths** and **53.9 min for a first-timer including deaths and retries**. When Miyako is picked, Sector 4 is skipped: **28.3 min skilled** and **45.6 min first-timer**. The segment tables below describe the route without Sector 4, which is the Miyako-picked route; Sector 4 adds **5.4 / 8.3 min** (`sector4-miyako-stretch-spec.md` §6).
 
-| Player | This check | Above 15 min | Against our own 30+ min floor | Against our own 45–60 min target |
+| Route and player | This check | Above 15 min | Against our own 30+ min floor | Against our own 45–60 min target |
 |---|---:|---:|---|---|
-| Skilled, no deaths | **27.5 min** | **+12.5 min** | 2.5 min short | 17.5 min below 45 |
-| First-timer | **44.3 min** | **+29.3 min** | Clears by 14.3 min | 0.7 min below 45 |
+| Miyako fought: skilled, no deaths | **33.7 min** | **+18.7 min** | Clears by 3.7 min | 11.3 min below 45 |
+| Miyako fought: first-timer | **53.9 min** | **+38.9 min** | Clears by 23.9 min | Inside the target |
+| Miyako picked: skilled, no deaths | **28.3 min** | **+13.3 min** | 1.7 min short | 16.7 min below 45 |
+| Miyako picked: first-timer | **45.6 min** | **+30.6 min** | Clears by 15.6 min | Inside the target |
 
-- The skilled estimate can be **45%** shorter before it reaches 15 minutes. The first-timer estimate can be **66%** shorter.
-- Even QA's latest published figures alone, **25.5 min skilled and 41.5 min first clear**, clear 15 minutes by 10.5 and 26.5 minutes. QA's older pre-Sector 2 figures, **20.5 and 33**, also clear it, by 5.5 and 18 minutes.
+- On the shorter Miyako-picked route, the skilled estimate can be **47%** shorter before it reaches 15 minutes. The first-timer estimate can be **67%** shorter.
+- Even QA's earlier published figures alone, **25.5 min skilled and 41.5 min first clear**, clear 15 minutes by 10.5 and 26.5 minutes. QA's older pre-Sector 2 figures, **20.5 and 33**, also clear it, by 5.5 and 18 minutes.
 - **This verdict is conditional.** At `ff1656e`, Iris could not receive the deathblow prompt, which stopped the default run in Sector 2. `1f6d8de` fixes that in code. A separate likely blocker remains at the entrance to the Cradle Chamber (§5). Neither a blocked run nor a run that cannot reach the ending gives a clear finish.
-- The FAQ does not say whether the intro pick, menus, cutscenes, death screens or retries count toward the 15 minutes, or whether a skilled speedrun is the measure. This is **unconfirmed; check Discord #submission-support**. As a conservative check, removing the entire intro and ending budgets and all boss intros, phase transitions, gear-tears and Astra's shrink still leaves about **25.5 min skilled** and **41.8 min first-timer**.
+- The FAQ does not say whether the intro pick, menus, cutscenes, death screens or retries count toward the 15 minutes, or whether a skilled speedrun is the measure. This is **unconfirmed; check Discord #submission-support**. As a conservative check, removing the entire intro and ending budgets and all boss intros, phase transitions, gear-tears and Astra's shrink still leaves about **26.3 min skilled** and **43.1 min first-timer** on the route without Sector 4.
 
 ## 2. What is actually on the route
 
 Default lineup: pick Rhea (G2), or any girl other than Lian, Iris or Astra. Fixed slots come from `Assets/_Game/Scripts/Flow/BossSlotResolver.cs` and `LineupRoller.cs`.
 
+With Sector 4 (approved Jan 1, 2027), a main-girl pick goes from the Sector 3 exit through **`Sector4_LanternWard`** and the drop shaft to the final approach. Picking Miyako skips Sector 4. At `ee93c44`, `RunState` enables Sector 4 for every pick except Miyako.
+
+Original route checked:
 `Title` → `Opening` → `Tutorial` → `HomeBase_Printer` → `Sector1_Skybridge` → `Greybox_Arena` (Lian) → `Sector2_Foundry` (Iris and the exit traversal) → `Sector3_Approach` → `Sector3_Arena` (Astra) → `Cradle_Chamber` (final approach, then Heptarch) → `Ending` → `Title`.
 
 The two placeholder scenes, `Sector3_Placeholder` and `Final_Placeholder`, are not in the build settings and are not on this route. Astra's gear-tear loads `Cradle_Chamber` directly (`Assets/_Game/Scripts/Flow/Sector3Flow.cs`). That chamber now contains the final approach, added in `154d610`, so the approach is **no longer skipped as a route segment**.
@@ -38,17 +45,18 @@ Run speed is 8 m/s and sprint speed 10.5 m/s (`Assets/_Game/Scripts/Data/Movemen
 
 ### Squads
 
-Source: `Assets/_Game/Scripts/Enemies/SquadTrigger.cs` and the bootstrap files named below. Each triggered squad waits 0.8 s before spawning. At most two robots attack at once (`Enemies/SquadDirector.cs`).
+Source at **`ee93c44`**: `Assets/_Game/Scripts/Enemies/SquadTrigger.cs` and the bootstrap files named below. Each triggered squad waits 0.8 s before spawning; each robot then spends 48 frames (0.8 s) spawning. At most two robots attack at once (`Enemies/SquadDirector.cs`).
 
 | Area and placement | Squads | Robots | Robot HP | Locked until cleared? |
 |---|---|---:|---:|---|
 | Tutorial, `Greybox/TutorialBootstrap.cs` | 1 training Striker, no scrap | 1 | 40 | Exit at Z 78 requires a parry, a dodge and defeating the trainer |
-| Sector 1, `Greybox/Sector1SkybridgeBootstrap.cs:115-129` | S1: 3 Strikers. S2: 2 Strikers + 1 Gunner. S3: 1 Striker + 2 Lancers | 9 | 370 | Yes, entry and exit barriers |
-| Sector 2, `Greybox/Sector2FoundryBootstrap.cs:284-295` | S2_S1: 3 Strikers + 2 Gunners. S2_S2: 4 Strikers + 2 Gunners | 11 | 400 | **No barriers** |
-| Sector 3, `Greybox/Sector3ApproachBootstrap.cs:144-164` | S3_S1: 3 Strikers + 1 Gunner. S3_S2: 3 Strikers + 3 Gunners. S3_S3: 4 Strikers + 1 Gunner | 15 | 550 | Yes, entry and exit barriers |
-| Final approach, `Greybox/CradleChamberBootstrap.cs:136-152` | FINAL_S1: 3 Strikers + 2 Gunners. FINAL_S2: 2 Strikers + 3 Gunners | 10 | 350 | **No barriers**; triggers are 14 m wide on a 16 m floor |
+| Sector 1, `Greybox/Sector1SkybridgeBootstrap.cs` | S1: 3 Strikers. S2: 2 Strikers + 1 Gunner. S3: 2 Strikers + 2 Lancers | 10 | 410 | Yes, entry and exit barriers |
+| Sector 2, `Greybox/Sector2FoundryBootstrap.cs:311-325` | S2_S1: 4 Strikers + 2 Gunners. S2_S2: 5 Strikers + 2 Gunners | 13 | 480 | Yes, since `e7719e4`; full-width triggers, 12 m tall |
+| Sector 3, `Greybox/Sector3ApproachBootstrap.cs` | S3_S1: 4 Strikers + 1 Gunner. S3_S2: 4 Strikers + 3 Gunners. S3_S3: 5 Strikers + 1 Gunner | 18 | 670 | Yes, entry and exit barriers |
+| Sector 4, `Greybox/Sector4LanternWardBootstrap.cs`; skipped when Miyako is picked | S4_S1: 4 Strikers + 2 Gunners. S4_S2: 3 Strikers + 2 Gunners. S4_S3: 5 Strikers + 2 Gunners | 15 | 580 | Yes, entry and exit barriers |
+| Final approach, `Greybox/CradleChamberBootstrap.cs:144-159` | FINAL_S1: 4 Strikers + 2 Gunners. FINAL_S2: 3 Strikers + 3 Gunners | 12 | 430 | Yes, since `e7719e4`; full-width triggers, 12 m tall |
 
-Main-route robots after the tutorial: **45**, totaling **1,670 HP**. The removed extra S3_S4 squad is still defined but is not placed.
+Main-route robots after the tutorial, excluding Sector 4: **53**, totaling **1,990 HP**. The original check had **45**, totaling **1,670 HP**. Sector 4 adds **15 robots / 580 HP**, for **68 robots / 2,570 HP**. The removed extra S3_S4 squad is still defined but is not placed.
 
 ### Bosses
 
@@ -71,14 +79,34 @@ All QA figures are untimed estimates from `docs/qa/unity-skeleton-review.md` in 
 - **Re-review 21, line 1315:** Sector 2 added **+5.5 skilled / +9.0 first clear**. Sector 3 changed by **−0.3 / −0.5** after removing S3_S4 and replacing lifts. QA reported **about 25.5 skilled / about 41.5 first clear**. The skilled arithmetic is 20.5 + 5.5 − 0.3 = **25.7**; QA does not explain this 0.2 min difference. I keep QA's reported total when quoting QA and use the segment sums below, with that difference shown.
 - **Re-review 22, line 1409:** unchanged at `9490059`.
 
-Since `9490059`, two changes affect length:
+Between `9490059` and the original check, two changes affected length:
 1. **Sector 3 squads grew** in `d5d180c`, from 10 robots / 370 HP to 15 robots / 550 HP.
 2. **The final approach was added** in `154d610`: two squads, 10 robots / 350 HP, and a printer.
 
 QA has no figures for either change. The additions below are **design estimates made for this check**, not QA numbers.
 
-- **Sector 3 addition: +0.5 skilled / +0.8 first-timer.** Five added robots are one third of the current 15. `sector3-encounters-spec.md` targets 180 s for the three Sector 3 fights; one third is 60 s. I used a slightly lower allowance of 48 s for a first-timer, because the existing squads already include their setup, and 30 s for a skilled player.
+- **Sector 3 addition: +0.5 skilled / +0.8 first-timer.** Five added robots were one third of the 15 at that time. `sector3-encounters-spec.md` targets 180 s for the three Sector 3 fights; one third is 60 s. I used a slightly lower allowance of 48 s for a first-timer, because the existing squads already include their setup, and 30 s for a skilled player.
 - **Final approach: +1.3 skilled / +2.0 first-timer.** GDD §11 plans 2.5 min for a first run and 1.5 min for a fast run. The built corridor is only 57.5 m from spawn to the fight trigger: about 7 s running or 5.5 s sprinting. The two five-robot fights are estimated at about 1.8 min for a first-timer and 1.1 min for a skilled player, plus walking and the printer.
+
+### Squad locks and additional robots at `ee93c44`
+
+Commit **`e7719e4`** added one **40 HP Striker** to each of eight squads and locked the four Sector 2 and final-approach squads. The same eight additions are present at **`ee93c44`** in `Assets/_Game/Scripts/Enemies/SquadTrigger.cs`. Strikers still have 40 HP and drop 8 scrap (`Enemies/EnemyContentFactory.cs`); reduced clear bonuses keep XP unchanged.
+
+| Area | Squads receiving one Striker | Added robots / HP | Wave behavior | Skilled seconds | First-timer seconds |
+|---|---|---|---|---:|---:|
+| Sector 1 | Third squad, `BuildS3` | 1 / 40 | Joins the later wave after the first death | 6 | 9.6 |
+| Sector 2 | S2_S1, S2_S2 | 2 / 80 | S2_S1: after the first death. S2_S2: after wave 1 is cleared | 12 | 19.2 |
+| Sector 3 | S3_S1, S3_S2, S3_S3 | 3 / 120 | S3_S1 and S3_S3: after the first death. S3_S2: after wave 1 is cleared | 18 | 28.8 |
+| Final approach | FINAL_S1, FINAL_S2 | 2 / 80 | Each is a new, separate second wave that starts after wave 1 is cleared | 12 | 19.2 |
+| **Total** | | **8 / 320** | | **48 = 0.8 min** | **76.8 = 1.3 min** |
+
+The rate comes from the earlier Sector 3 estimate above: five added robots took 30 s for a skilled player and 48 s for a first-timer, or **6.0 s and 9.6 s per robot**. That allowance includes moving between targets and defending; it also covers the 0.8 s spawn period of the two new final waves, so no separate spawn time is added. Six of the robots join an existing later wave; only the two final-approach robots create a new wave. No new initial squad trigger is added.
+
+**Result: +0.8 min skilled and +1.3 min first-timer**, replacing the earlier rough guess of +1.0 / +1.5. This is a design estimate, not a timed run. QA re-review 25 gave a lower untimed estimate of about **+0.5 / +1.0** (`docs/qa/unity-skeleton-review.md`, line 1699).
+
+**Barriers:** both the original estimates and QA's first estimate assume that the player fights every squad. The barriers therefore add **0 min** to the main totals. They enforce that assumption for players who previously bypassed those squads. A skilled player who bypassed all four squads would now also fight their original 21 robots / 750 HP, about **2.4 min**, in addition to the added robots.
+
+The same commit added two Sector 1 checkpoints, at Z 340 and Z 510. They can shorten a first-timer's walk back after a death or fall. No timed data supports a specific reduction, so nothing is subtracted.
 
 ## 4. Per-segment time, content, unlocks and story
 
@@ -90,23 +118,25 @@ QA gives Sector 2 only as one combined +5.5 / +9.0. The split here allocates tha
 
 | Segment | QA skilled | QA first clear | **Current skilled** | **Current first-timer** | Scripted scenes included in both (s) | Deaths and retries |
 |---|---:|---:|---:|---:|---:|---|
-| Title, hair colour, **pick 1 of 8**, sweet scene, kidnapping | 0.5 | 1.0 | **0.5** | **1.0** | 27.0 | None |
+| Title, hair colour, **pick 1 of 9**, sweet scene, kidnapping | 0.5 | 1.0 | **0.5** | **1.0** | 27.0 | None |
 | T0 tutorial | 1.0 | 2.5 | **1.0** | **2.5** | 0 | Retry at tutorial checkpoint; included in QA totals |
 | Home-base printer | 0.5 | 1.0 | **0.5** | **1.0** | 0 | None expected |
-| Sector 1 Skybridge, 3 squads, printer | 3.5 | 5.5 | **3.5** | **5.5** | 0 | Falls cost 10% max HP; deaths return to the last checkpoint |
+| Sector 1 Skybridge, 3 squads, printer | 3.5 | 5.5 | **3.6** | **5.7** | 0 | Falls cost 10% max HP; deaths return to the last checkpoint |
 | Lian, including gear-tear | 3.0 | 4.5 | **3.0** | **4.5** | 11.0 | QA: one or two first-clear deaths; boss restarts at phase 1 |
-| Sector 2 traversal, 2 squads, printers, post-boss exit | 2.9 * | 4.8 * | **2.9** | **4.8** | 0 | Learning double jump, wall jumps and self-catch; included in QA totals |
+| Sector 2 traversal, 2 squads, printers, post-boss exit | 2.9 * | 4.8 * | **3.1** | **5.1** | 0 | Learning double jump, wall jumps and self-catch; included in QA totals |
 | Iris, including gear-tear | 2.6 * | 4.2 * | **2.6** | **4.2** | 6.9 | Restarts at phase 1; count not given by QA |
-| Sector 3 Crown Spire, 3 squads, printer | 3.2 | 5.5 | **3.7** | **6.3** | 0 | QA includes deaths in the descent; count not given |
+| Sector 3 Crown Spire, 3 squads, printer | 3.2 | 5.5 | **4.0** | **6.8** | 0 | QA includes deaths in the descent; count not given |
 | Astra, including gear-tear | 4.0 | 6.0 | **4.0** | **6.0** | 23.4 | QA mentions retries; restarts at phase 1 |
-| Final approach, 2 squads, printer | Not estimated | Not estimated | **1.3** | **2.0** | 0 | Checkpoints between squads; no separate death time added |
+| Final approach, 2 squads, printer | Not estimated | Not estimated | **1.5** | **2.3** | 0 | Checkpoints between squads; no separate death time added |
 | Heptarch Engine | 4.0 | 6.0 | **4.0** | **6.0** | 20.5 | Retry walks in from the vestibule; boss restarts at phase 1 |
 | Ending beat and credits card | 0.5 | 0.5 | **0.5** | **0.5** | 18.0 | None |
-| **Sum** | **25.7** (QA reported **25.5**) | **41.5** | **27.5** | **44.3** | **106.8 s (1.78 min)** | |
+| **Sum** | **25.7** (QA reported **25.5**) | **41.5** | **28.3** | **45.6** | **106.8 s (1.78 min)** | |
 
 * My allocation of QA's combined Sector 2 estimate. Sector 3 QA values are the original 3.5 / 6.0 plus QA's −0.3 / −0.5.
 
-A **first-timer who happens to die zero times** would be somewhat shorter than 44.3 min; the amount cannot be calculated from QA's data. A skilled player with extra deaths would take longer than 27.5 min.
+The segment changes above round the added first-timer time to 0.2, 0.3, 0.5 and 0.3 min, totaling 1.3 min. This table is the route without Sector 4. Add **Sector 4: +5.4 skilled / +8.3 first-timer** when a main girl is picked, for **33.7 / 53.9 min**.
+
+A **first-timer who happens to die zero times** would be somewhat shorter than 45.6 min without Sector 4; the amount cannot be calculated from QA's data. A skilled player with extra deaths would take longer than 28.3 min.
 
 ### Cinematics and the intro pick
 
@@ -123,14 +153,14 @@ A **first-timer who happens to die zero times** would be somewhat shorter than 4
 
 The main estimates follow QA's assumption that the cutscene is watched. QA's 30 s skilled intro leaves only about 3 s outside the 27 s cutscene for the pick and cards, so that row is probably too short; any extra time would only increase the margin.
 
-**Skipping case:** the opening can be skipped immediately, even on a first view. If a skilled player skips the whole 27 s opening and takes an assumed 10 s for hair colour, the pick and the card, the intro is about 10 s, saving about **0.33 min**. Removing the entire 0.5 min intro budget and the entire 0.5 min ending budget would leave **26.5 min**, still well above 15.
+**Skipping case:** the opening can be skipped immediately, even on a first view. If a skilled player skips the whole 27 s opening and takes an assumed 10 s for hair colour, the pick and the card, the intro is about 10 s, saving about **0.33 min**. Removing the entire 0.5 min intro budget and the entire 0.5 min ending budget would leave **27.3 min**, still well above 15.
 
 ### Death and retry behavior
 
 - The death card appears and accepts Retry after **0.5 s**; the rest depends on the player (`Flow/DeathScreen.cs`). Retry returns the player to the checkpoint with full vitals and 1.0 s of protection (`Player/ThirdPersonPlayerController.cs:538-591`).
 - A boss death resets that boss to phase 1. Retry intros: Lian 2.67 s, Iris 2.67 s, Astra 3.2 s, Heptarch 3.43 s. Time spent in the failed attempt is the main cost of a death.
 - Cleared squads stay cleared. An uncleared squad restarts, but robots already killed in that director stay dead and do not pay scrap again (`Enemies/SquadTrigger.cs`, `SquadDirector.cs`, `Flow/RunState.cs:298-305`).
-- **Sector 1 has checkpoints only at Z 2 and Z 626** (`Greybox/Sector1SkybridgeBootstrap.cs:99-100`). A fall or death between them sends the player back to the start. Cleared squads remain cleared, but the player must cross that ground again. This can add time for a first-timer without adding new content.
+- At the original check, **Sector 1 had checkpoints only at Z 2 and Z 626**. Since `e7719e4`, it also has checkpoints at **Z 340 and Z 510**. A fall or death still returns the player to the last checkpoint. Cleared squads remain cleared, but the player must cross that ground again. This can add time for a first-timer without adding new content.
 
 ### What each player sees
 
@@ -146,7 +176,7 @@ Both players follow the same linear route and see the same required story beats.
 | Iris | Uses the longer recovery windows; can finish either phase by posture break | May miss warnings because the HUD does not show Iris's telegraphs or health | Iris gear-tear. **Wall run, wall jump and cliff dive with self-catch**; `WheelstepRhythm` is recorded. 100 XP → **445 XP, level 6** |
 | Sector 3 | Takes the direct descent and uses acrobatics immediately | Learns the dive entry, energy rings and wall-run gate; may fall | Second squad reaches **554 XP, level 7**: quick-draw cooldown drops from 4 s to 3 s. Ends at **607 XP, level 7** |
 | Astra | Reads Titan attacks and parries the giant punch | Sees the two growth transformations; may miss the giant-punch parry | Astra says the Titan Core answers to whoever guards the spire. Shrink and gear-tear, 120 XP → **727 XP, level 8**: quick draw rises to 28 damage / 30 posture |
-| Final approach | Clears or bypasses the two squads and walks to the chamber | Follows the corridor, fights both squads and uses the final printer | Both squads give 115 XP → **842 XP, level 10** |
+| Final approach | Clears the two locked squads and walks to the chamber | Follows the corridor, fights both squads and uses the final printer | Both squads give 115 XP → **842 XP, level 10** |
 | Heptarch | Uses parries on the blades; three deathblows | Faces a fourth boss after three sectors; retries are likely to add time | Four operators appear as cylinder holograms around the engine. No gear-tear after this fight. |
 | Ending | May leave the credits card immediately | Watches the reunion and reads the card | Reunion with the chosen girl, red light, mask slip: "Now nobody else gets to choose. Not them. Not you." Credits card returns to title |
 
@@ -167,29 +197,29 @@ The comparison is first-timer against the GDD §11 **MVP first-run** plan. GDD g
 | Group | GDD MVP first-run plan | Current first-timer | Difference | Current skilled |
 |---|---:|---:|---:|---:|
 | Intro, tutorial and home base | 7.0 | 4.5 | **−2.5** | 2.0 |
-| Sector 1 + Lian | 11.5 | 10.0 | **−1.5** | 6.5 |
-| Sector 2 + Iris | 8.5 | 9.0 | +0.5 | 5.5 |
-| Sector 3 + Astra | 13.0 | 12.3 | **−0.7** | 7.7 |
-| Final approach | 2.5 | 2.0 | **−0.5** | 1.3 |
+| Sector 1 + Lian | 11.5 | 10.2 | **−1.3** | 6.6 |
+| Sector 2 + Iris | 8.5 | 9.3 | +0.8 | 5.7 |
+| Sector 3 + Astra | 13.0 | 12.8 | **−0.2** | 8.0 |
+| Final approach | 2.5 | 2.3 | **−0.2** | 1.5 |
 | Heptarch Engine | 6.0 | 6.0 | 0.0 | 4.0 |
 | Ending | 2.5 | 0.5 | **−2.0** | 0.5 |
-| **Total** | **51.0** | **44.3** | **−6.7** | **27.5** |
+| **Total without Sector 4** | **51.0** | **45.6** | **−5.4** | **28.3** |
 
 QA's Sector 2 estimate is slightly above its design budget, so Sector 2 is not short by this measure, although it still has only two squads. Individual bosses are shorter than their GDD budgets: Lian 4.5 vs 5.5 and Astra 6.0 vs 6.5. Iris at about 4.2 meets her MVP budget of 4.0 but is below her Target budget of 5.5.
 
-GDD §11 plans a fast MVP run of 32 min; the current skilled estimate of 27.5 min is 4.5 min shorter.
+GDD §11 plans a fast MVP run of 32 min; the current skilled estimate without Sector 4, 28.3 min, is 3.7 min shorter.
 
 ### Problems in priority order
 
 1. **Likely blocker: the Cradle Chamber entrance still has a collider.** `Greybox/GreyboxPlay.cs:129-141` builds a complete ring of 8 m walls. `Greybox/CradleChamberBootstrap.cs:102-113` only disables the renderer of wall 12, at Z −20. I found no code that disables that wall's collider. The approach stops before it, and the Heptarch fight starts only when the player reaches Z ≥ −18.5. Boss retries respawn at Z −22, outside the same wall. Verify in Play Mode first; if confirmed, disable the collider on wall 12.
 2. **Iris and Kaede have no HUD health bar or visual telegraph.** `UI/CombatHud.cs` draws only the dummy, Lian, Astra and Heptarch. Iris sets telegraph states and raises the attack-start event used by audio, but I found no visual display of her white/red warnings. Kaede has some ground and rear cues. This is painful for first-timers and affects the default route at Iris.
 3. **Level-ups give fewer moves than designed.** The build applies level-based HP and posture, plus the level 7 and 8 quick-draw upgrades (`Player/KatanaCombatController.cs:345-357`). I found no implementation of dash strike, Light 4, charged heavy, aerial attacks, riposte, or the level 9 and 10 basic damage and posture bonuses. Stolen signature abilities, including Iris's capoeira kicks, are only stored in `RunState.SignatureAbility`; the traversal unlocks themselves do work. The combat therefore stays similar across the later sectors.
-4. **Sector 2 and final-approach squads can be bypassed.** Neither bootstrap calls `SetBarriers`. The final approach triggers are narrower than the corridor. Bypassing both areas removes 21 robots' worth of combat and can put the player into Heptarch below level 10.
+4. **Sector 2 and final-approach squads — bypass fixed in code.** Since `e7719e4`, both bootstraps call `SetBarriers`, and the triggers span the corridor. At `ee93c44`, all four squads require every wave to be cleared before the exit opens.
 5. **Short, repetitive corridors.** Sector 1 starts with **350 m before the first squad**, about 44 s of running before jumps and waits. Sector 2 is the shortened MVP route without its third squad. Sector 3's former S4 deck is an empty walk, as designed. The final approach is a flat grey corridor with ordinary Strikers and Gunners rather than elite squads. Sector 1 robots have low HP; `sector1-encounters-spec.md` §4 warns that squad fights may end well under their 45–55 s targets.
 6. **Story between the opening and ending is thin.** The kidnapped girl's foreshadowing comm messages and between-sector operator messages were not found. The kidnapping presents only two bosses. Astra and Heptarch are capsule greyboxes; Heptarch operators are cylinders. The ending uses shared lines and a capsule for the chosen girl, followed by a credits card reading "Greybox flow skeleton".
 7. **Incorrect text at the start.** The pick screen says the other rivals are "drawn from the seed" (`Flow/FlowScene.cs:233`). The kidnapping card always says "Sector 1 fight: Lian" and omits Sector 2. If the player picked Lian, it incorrectly says the Sector 1 fight is still Lian (`Flow/FlowScene.cs:282-292`). The Heptarch HUD also appears during the final approach because `CombatHud.cs` only checks whether the engine is alive.
 8. **Substitute content.** Rhea and Noa reuse Iris; Vela uses Astra's controller. These affect only alternate picks or debug lineups.
-9. **Animation coverage.** `docs/design/animation-clip-list.md` counts 271 clips, with only the hero idle already in Unity at its check. This affects presentation more directly than run length.
+9. **Animation coverage.** `docs/design/animation-clip-list.md` counts 278 clips: 214 new, 58 adapted and 6 marked as already in Unity. The later P0 animation batch in `16113e7` is noted there but not yet reflected in those status counts. This affects presentation more directly than run length.
 
 ### Earlier issues now fixed in code
 
@@ -206,10 +236,10 @@ Then rank optional time additions by estimated skilled minutes per hour. **All g
 
 | Rank | Fix | Skilled gain (min) | First-timer gain (min) | Effort (h) | Skilled min/h |
 |---:|---|---:|---:|---:|---:|
-| 1 | Add one existing Striker or Gunner to a later wave in each of several squads: one to S1 third squad, both Sector 2 squads, all three Sector 3 squads and both final squads (8 robots). Rebalance drops so total XP stays the same | +1.0 | +1.5 | 0.5 | 2.0 |
+| 1 | **Done in `e7719e4`; included above.** Add one existing Striker or Gunner to a later wave in each of several squads: one to S1 third squad, both Sector 2 squads, all three Sector 3 squads and both final squads (8 robots). Rebalanced drops kept total XP the same. Revised gain | +0.8 | +1.3 | — | — |
 | 2 | Raise squad robot HP and posture by **25%**, keeping the first Sector 1 squad unchanged for learning. The Sector 1 spec proposes a larger 1.5× HP / 1.25× posture test if fights are under 30 s | +0.8 | +1.3 | 0.5 | 1.6 |
 | 3 | Raise boss HP **and posture** by 15% through sector data, with Heptarch values in `CradleChamberBootstrap.cs`. Raising both matters because skilled players can finish through posture breaks | +1.2 | +1.8 | 0.75 | 1.6 |
-| 4 | Add barriers and full-width triggers to the four Sector 2 and final-approach squads, copying `Sector1SkybridgeBootstrap.PlaceSquads`. Make triggers tall enough for airborne players | Up to about +2.4 protected only if the player would have bypassed them; +0 for players who already fight | Same, smaller share likely | 0.5 | Depends on bypass |
+| 4 | **Done in `e7719e4`.** Add barriers and full-width triggers to the four Sector 2 and final-approach squads, copying `Sector1SkybridgeBootstrap.PlaceSquads`. Make triggers tall enough for airborne players | Up to about +2.4 protected only if the player would have bypassed them; +0 for players who already fight | Same, smaller share likely | 0.5 | Depends on bypass |
 | 5 | Add the planned Target Sector 2 third squad on an existing or extended deck, using Strikers and Gunners in MVP, and redistribute Sector 2 XP | +0.6 | +0.9 | 1.5 | 0.4 |
 | 6 | Turn the flat final approach into a short acrobatics section by reusing Sector 3 wall-run walls and a dive gap | +0.3 | +0.6 | 1.5 | 0.2 |
 
@@ -220,7 +250,7 @@ Lower time priorities that improve the run:
 - Add the third boss to the kidnapping and correct the lineup card by reading the saved lineup.
 - Implement the missing level-up moves in sequence, starting with Light 4 and dash strike. This improves variety more than length.
 
-Fixes 1–3 together would add roughly **3.0 min skilled and 4.6 min first-timer**, for about **30.5 and 48.9 min**, if their effects are treated as additive. Combining extra robots with higher health increases the effect further, so apply one change at a time and measure. GDD §11 says that if playtests fall under our internal 30 minutes, the preferred larger addition is the stretch Sector 4 (about 8 min) rather than padding.
+Fixes 2 and 3 remain. Together they would add roughly **2.0 min skilled and 3.1 min first-timer**, for about **30.3 and 48.7 min** on the Miyako-picked route, if their effects are treated as additive. Fix 1 is already included and must not be added again. Combining extra robots with higher health increases the effect further, so apply one change at a time and measure. GDD §11 says that if playtests fall under our internal 30 minutes, the preferred larger addition is the stretch Sector 4 (about 8 min) rather than padding.
 
 ## 7. How to confirm
 
@@ -235,6 +265,8 @@ Unity and repo QA files at `1f6d8de`, compared with `ff1656e` and `9490059`:
 - `Assets/_Game/Scripts/Enemies/`: `SquadTrigger.cs`, `SquadDirector.cs`, `EnemyContentFactory.cs`, `SquadRobot.cs`
 - `Assets/_Game/Scripts/Bosses/`; `Assets/_Game/Resources/Boss/`; `Assets/_Game/Scripts/Player/KatanaCombatController.cs`, `ThirdPersonPlayerController.cs`, `PlayerVitals.cs`; `Assets/_Game/Scripts/UI/CombatHud.cs`
 - `docs/qa/unity-skeleton-review.md`; `docs/qa/faq-sources-2027-01-01/faq-2027-01-01.md` and `rules-2027-01-01.md`
+
+Squad update: `Assets/_Game/Scripts/Enemies/SquadTrigger.cs`, `SquadDirector.cs`, `SquadRobot.cs`, `EnemyContentFactory.cs` and the Sector 1–4 and Cradle Chamber bootstraps at **`ee93c44`**.
 
 Design documents in `docs/design/`:
 - `GDD.md` v0.6.7, §6.2, §10.5, §11

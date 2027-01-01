@@ -39,7 +39,7 @@
 | Lethal-curse warning | **BUILD-READY** | New. Projected-damage overlay on the HP bar, lethal pulse, and `miyako_curse_lethal_warning_01`, shown at least 1.0 s before the heal resolves (§4.10) |
 | Ward lantern cleanse | **BUILD-READY** | New. Two arena ward lanterns; dodging through a lit one removes 1 stack (§4.10) |
 | Curse death-screen tip | **BUILD-READY** | New. Shown only when the curse damage from a heal killed the player (§4.10) |
-| Animation | **NEEDS ART** | `animation-clip-list.md` lists 5 Miyako clips and 1 hero ability clip, all P4 (§7.1) |
+| Animation | **NEEDS ART** | `animation-clip-list.md` lists 7 Miyako clips and 1 hero ability clip, all P4 (§7.1) |
 | Audio | **BUILD-READY** | No Miyako sounds exist. Most cues can reuse existing sounds (§7.2) |
 | Music | **OPEN** | Peter and Elf still need to decide who owns music. Use fixed-second timers meanwhile |
 
@@ -370,7 +370,7 @@ The Cradle Chamber has five plinths, so five is the limit without a new plinth (
 
 ## 6. Added play time
 
-Baseline from `fifteen-minute-check.md`: **27.5 min skilled** and **44.3 min first-timer**, a static estimate, not a timed run. The later commit `e7719e4` added eight later-wave robots and locked the Sector 2 and final-approach squads, which that check ranked as about +1.0 skilled / +1.5 first-timer. The baseline below is not adjusted for that.
+Baseline from `fifteen-minute-check.md` §3: **28.3 min skilled** and **45.6 min first-timer**, a static estimate, not a timed run. Previous baseline: 27.5 / 44.3. The current baseline includes **+0.8 skilled / +1.3 first-timer** for the eight 40 HP Strikers and four squad locks from `e7719e4`, checked against the encounter configs at **`ee93c44`**. This replaces the earlier rough guess of +1.0 / +1.5. The added robots are on the route shared by both picks, so both routes receive this increase. Sector 4's own time is unchanged.
 
 | Sector 4 part | Skilled (min) | First-timer (min) | Basis |
 |---|---:|---:|---|
@@ -382,13 +382,13 @@ Baseline from `fifteen-minute-check.md`: **27.5 min skilled** and **44.3 min fir
 
 | Route | Skilled | First-timer |
 |---|---:|---:|
-| Current route, without Sector 4 | 27.5 | 44.3 |
-| **Main girl picked: Miyako fought** | **32.9** | **52.6** |
-| **Miyako picked** (Sector 4 skipped) | **27.5** | **44.3** |
+| Current route, without Sector 4 | 28.3 | 45.6 |
+| **Main girl picked: Miyako fought** | **33.7** | **53.9** |
+| **Miyako picked** (Sector 4 skipped) | **28.3** | **45.6** |
 
 - Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** Every route above clears it on these estimates.
-- **Our own 30+ minute floor:** the skilled estimate rises from 2.5 min short to **2.9 min above** the floor when Miyako is fought. A Miyako pick stays 2.5 min short.
-- **Our own 45–60 minute target:** the first-timer estimate rises from 44.3 to **52.6**, inside the target. The skilled estimate stays below 45.
+- **Our own 30+ minute floor:** the skilled estimate is **3.7 min above** the floor when Miyako is fought. A Miyako pick stays **1.7 min short**.
+- **Our own 45–60 minute target:** the first-timer estimate is **53.9** when Miyako is fought and **45.6** when she is picked, both inside the target. The skilled estimates stay below 45.
 - GDD §11's "~8 min" for stretch Sector 4 sits between these two estimates.
 - Whether menus, cutscenes and retries count toward the 15 minutes is **unconfirmed (check Discord #submission-support)**.
 
@@ -406,10 +406,10 @@ Baseline from `fifteen-minute-check.md`: **27.5 min skilled** and **44.3 min fir
 | `miyako_heal` | Unique, 2.50 s; M3 and M9 | New (in clip list) |
 | `hero_ability_lantern_exchange` | Adapted from `hero_scrap_intake` | Adapt (in clip list) |
 | `miyako_sweet`, `miyako_reunion` | Unique; needed because she is pickable | New (in clip list) |
-| `miyako_lantern_burst` (**PROPOSED** addition) | Staff plant; can reuse `miyako_heal` start pose | Adapt, or placeholder |
-| `miyako_intro` (**PROPOSED** addition) | Staff tap; can reuse `girl_shared_idle_combat` | Placeholder OK |
+| `miyako_lantern_burst` (**PROPOSED** addition) | Staff plant; can reuse `miyako_heal` start pose | Adapt, or placeholder (in clip list, flagged) |
+| `miyako_intro` (**PROPOSED** addition) | Staff tap; can reuse `girl_shared_idle_combat` | Placeholder OK (in clip list, flagged) |
 
-The clip list already counts **5** Miyako clips (3 new, 2 adapted) plus the hero ability. Because she is pickable, `miyako_sweet` and `miyako_reunion` are needed. M5, M6 and M8 add no required new clips if retiming is accepted.
+The clip list now counts **7** Miyako clips (4 new, 3 adapted) plus the hero ability, within its **278**-clip total. Because she is pickable, `miyako_sweet` and `miyako_reunion` are needed. M5, M6 and M8 add no required new clips if retiming is accepted.
 
 ### 7.2 Audio IDs (PROPOSED)
 
@@ -539,7 +539,7 @@ Still open for Peter: confirm the curse-death fairness cue in §4.10, including 
 - **Placement:** GDD v0.6.8 §7.2 and §8.5 place Sector 4 between Sector 2 and the Crown Spire. Peter chose after Sector 3; GDD v0.6.9 updates those sections.
 - **GDD §6.5** also allowed "a Sector 3 alternate only if Peter and Elf want one". Not used.
 - **Plinth 5:** the code already lights it for `pickedId == "G9"`, but G9 cannot be picked yet.
-- **Baseline:** `fifteen-minute-check.md` predates the `e7719e4` squad changes.
+- **Baseline — resolved:** `fifteen-minute-check.md` now includes the `e7719e4` squad changes, checked at `ee93c44`.
 - **Spec file formatting:** the proposed version had stray backslashes before backticks; they were removed in this revision.
 
 *Written with Grok Bot, Jan 1, 2027.*

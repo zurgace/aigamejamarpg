@@ -11,10 +11,11 @@
 - **Placement — Peter's decision follows the recommendation:** Sector 3 post-boss printer → **Sector 4 Lantern Ward** → drop shaft to the Bottom. This replaces the earlier placement between Sector 2 and the Crown Spire (§7.2, §8.5, §11).
 - **Curse-death fairness cue (PROPOSED):** curse chartreuse **#B6FF3B** stack pips and count, a projected-damage overlay on the HP bar with a lethal warning at least **1.0 s** before the heal resolves, heal interrupt, perfect-parry strip, ward-lantern cleanse and a curse death-screen tip (§6.5).
 - **Story, comms and banter:** updated the opening, kidnapping, comm and ending lines for the ninth pick, and added Miyako's boss banter (§6.2, §6.3, §6.6).
-- **Progression and pacing:** with Sector 4 the main path ends at **1,129 XP/scrap**; a Miyako pick ends at **842**. Level 9 arrives at the second Sector 4 squad and level 10 at the third. Static run estimates: **32.9 min skilled / 52.6 min first-timer** when she is fought, **27.5 / 44.3** when she is picked (§10.5, §11).
+- **Progression and pacing:** with Sector 4 the main path ends at **1,129 XP/scrap**; a Miyako pick ends at **842**. Level 9 arrives at the second Sector 4 squad and level 10 at the third. Static run estimates: **32.9 min skilled / 52.6 min first-timer** when she is fought, **27.5 / 44.3** when she is picked (§10.5, §11). These estimates were superseded by the in-place update below.
 - **Cost:** Sector 4 and Miyako add about **6.0 person-days** for the pickable version, on top of the 21, plus about 0.3 for the fairness cue (§7.3).
 - **Unity, animation and AI log:** rechecked Unity read-only at **71f01fe** (§13.1); recorded clip totals, including two proposed Miyako additions (§14); closed the Miyako decisions in §15; added the AI log entry (§16).
 - Spec: [sector4-miyako-stretch-spec.md](sector4-miyako-stretch-spec.md) is now **APPROVED**; build handoff: [sector4-handoff.md](sector4-handoff.md).
+- **In-place update at `ee93c44`:** folded in the `e7719e4` squad locks and eight added Strikers, estimated at **+0.8 min skilled / +1.3 min first-timer**. Run estimates are now **33.7 / 53.9 min** when Miyako is fought and **28.3 / 45.6 min** when she is picked (§11). Added five existing hero parkour clips and two flagged Miyako clips to the animation list, now **278 clips** (§14). The Miyako cinematic spec now follows the approved decision.
 - AI tools: **Grok Bot**.
 
 ## Changelog v0.6.8 (Jan 1, 2027)
@@ -1961,13 +1962,13 @@ These fast-run estimates are design estimates for the completed planned routes, 
 
 | Route | Skilled (min) | First-timer (min) |
 |---|---:|---:|
-| Without Sector 4 | 27.5 | 44.3 |
-| **Main girl picked: Miyako fought** | **32.9** | **52.6** |
-| **Miyako picked** (Sector 4 skipped) | **27.5** | **44.3** |
+| Without Sector 4 | 28.3 | 45.6 |
+| **Main girl picked: Miyako fought** | **33.7** | **53.9** |
+| **Miyako picked** (Sector 4 skipped) | **28.3** | **45.6** |
 
 - Official [FAQ](https://joinaigamejam.com/#/faq): "Provide at least 15 minutes of gameplay with a clear start and finish." Every route above clears it on these estimates.
-- The **30+ minute** floor and **45–60 minute** target are our own, not jam rules. When Miyako is fought, the skilled estimate is 2.9 min above the floor and the first-timer estimate is inside the target. A Miyako pick stays 2.5 min short of the floor on the skilled estimate.
-- The `e7719e4` squad locks and later-wave robots may add time, about +1.0 skilled / +1.5 first-timer; these numbers are not adjusted for that.
+- The **30+ minute** floor and **45–60 minute** target are our own, not jam rules. When Miyako is fought, the skilled estimate is 3.7 min above the floor and the first-timer estimate is inside the target. A Miyako pick stays 1.7 min short of the floor on the skilled estimate; its first-timer estimate is 0.6 min inside the target.
+- These estimates include **+0.8 min skilled / +1.3 min first-timer** on both routes for `e7719e4`, checked at **`ee93c44`**: eight added 40 HP Strikers (320 HP) at the previous rate of 6.0 / 9.6 s each. The four newly locked squads add no time to the main estimates, which already assumed every squad is fought. This replaces the earlier rough guess of +1.0 / +1.5. See [fifteen-minute-check.md](fifteen-minute-check.md) §3. XP is unchanged: **1,129** with Sector 4 and **842** when Miyako is picked.
 
 ### 11.1 Path to 15 minutes (v0.5.7)
 
@@ -2202,7 +2203,7 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 ---
 ## 14. Art direction notes (for Elf and art bots)
 
-- **Animation clip list (v0.6.8):** [animation-clip-list.md](animation-clip-list.md) lists **271 clips** for the hero and bosses: **213 new** clips to author, **57** that can be adapted (36 derived from other clips and 21 from the existing hero mockup), and **1** already in Unity. **v0.6.9:** Miyako owns **5** of these (3 new, 2 adapted), plus the hero ability `hero_ability_lantern_exchange`. Because she is pickable, `miyako_sweet` and `miyako_reunion` are needed. The approved spec proposes two more Miyako clips, `miyako_lantern_burst` (adapted or placeholder) and `miyako_intro` (placeholder OK); if both are added, the list becomes **273**. The hero parkour clips added to Unity in `71f01fe` are not yet reflected in the list. Deliver in priority order from P0 to P4; the fifteen starting P0 clips support the first friends playtest. The eight level 3–6 hero clips are also listed in §10.5.
+- **Animation clip list (v0.6.9):** [animation-clip-list.md](animation-clip-list.md) lists **278 clips** for the hero and bosses: **214 new** clips to author, **58** that can be adapted (37 derived from other clips and 21 from the existing hero mockup), and **6** already in Unity. By tier: **P0 69, P1 38, P2 74, P3 33, P4 64**. The six Unity clips are the hero idle (P4) and five **P1** parkour clips from **`71f01fe`**: `Hero_WallRun`, `Hero_WallJump`, `Hero_CliffDive`, `Hero_CliffDive_Loop` and `Hero_SelfCatch`. The parkour clips are not yet wired to an Animator Controller and overlap five of the earlier P1 traversal entries; folding them into those entries would leave 273 clips. The later P0 batch in `16113e7` is noted in the list but not reflected in these status counts. Miyako owns **7** clips (4 new, 3 adapted), plus the hero ability `hero_ability_lantern_exchange`; all are P4. The two added Miyako clips, `miyako_lantern_burst` (adapted) and `miyako_intro` (new), are **flagged as proposed** and can use placeholders. Because she is pickable, `miyako_sweet` and `miyako_reunion` are needed. Deliver in priority order from P0 to P4; the fifteen starting P0 clips support the first friends playtest. The eight level 3–6 hero clips are also listed in §10.5.
 
 - Style: stylized 3D anime, clean silhouettes, not chibi, not photoreal. Unity URP toon materials.
 - Palette: cool cyan/steel city, magenta **`#E83BD0`** (**PROPOSED**) / crimson accents for the chosen girl (magenta is reserved for her), white-gold parry sparks, red for danger telegraphs and the ending.
@@ -2297,3 +2298,4 @@ Add these entries to `AI_DISCLOSURE.md` when the doc is committed.
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.7 revision: Rhea unique-kit refresh, Lian sweep timing fix, Heptarch operator order and level 9/10 clarification, based on a read-only check of commit 9490059 | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.8 revision and player-controller tuning corrections: Heavy input, level 3–6 unlocks, boss and audio updates, trailer ending and capture option, based on a read-only check of commit 4774a77 | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | Approved revision of the Sector 4 Miyako stretch spec, curse-death fairness cue, GDD v0.6.9 revision folding in Peter's Miyako decisions, and Sector 4 handoff, based on a read-only check of commit 71f01fe | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | In-place v0.6.9 update: approved Miyako cinematics, animation clip additions, and squad-lock run-time estimates, based on a read-only check of commit ee93c44 | Jan 1, 2027 (America/Detroit) |

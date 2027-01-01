@@ -1,6 +1,6 @@
 # Cinematic Spec — Opening, Kidnapping, Boss Intros and Ending
 
-> **Status:** Build spec for Unity URP, based on GDD **v0.6.4**, `boss-final-heptarch.md` §7 and §11, the sector boss specs and `parallel-work-breakdown.md`. Checked against `claude-mode` at `132d539`. This spec keeps all existing timings.
+> **Status:** Build spec for Unity URP, based on GDD **v0.6.4**, `boss-final-heptarch.md` §7 and §11, the sector boss specs and `parallel-work-breakdown.md`. Originally checked against `claude-mode` at `132d539`. Updated for Peter's approved Miyako decision (Jan 1, 2027, 1:37 PM ET) from GDD **v0.6.9** and the approved `sector4-miyako-stretch-spec.md`; that update was checked against `claude-mode` at `ee93c44`. This spec keeps all existing timings.
 > **Conventions:** Seconds, 60 FPS reference. Intervals include their start and exclude their end. **Every new timing, camera, line, value and event below is PROPOSED.** Existing event names are kept. Axes: +X right, +Y up, +Z forward.
 > **Music is on hold.** Music entries are placeholders only. Every scene plays completely with SFX, ambience and subtitles, and no timing depends on music.
 
@@ -21,10 +21,10 @@
 |---|---:|---|
 | Title and hair colour | Player-paced | 40 s budget for both |
 | Arrival | 4.0 s | `TL_Arrival`, from 0 |
-| Pick 1 of 8 | Player-paced, 100 s budget | No Timeline; input-driven |
+| Pick 1 of 9 | Player-paced, 100 s budget | No Timeline; input-driven |
 | Sweet scene | 5.0 s | `TL_Sweet`, from confirmation |
 | Kidnapping | 26.0 s | `TL_Kidnapping`, restarts at 0 |
-| Boss intros | See §5 | Existing per-boss Timelines |
+| Boss intros | See §5 and §11.3 | Existing per-boss Timelines |
 | Ending | 18.5 s to title card; 150 s budget for the whole ending segment | `TL_Ending`, from start of final deathblow |
 
 Scripted opening: 4 + 5 + 26 = **35 s**, as in GDD §6.2.1.
@@ -55,34 +55,34 @@ Use GDD §6.2.1. The lounge is a cutscene set; the player does not walk here.
 | **C4 (new)** | (2.2, 1.65, −5.6) | (0, 1.5, −8) | 32° | Target hero reaction; fixed eye-level front three-quarter shot |
 
 - Hero starts at **H (0, 0, −8)**, facing +Z.
-- Portrait frames P1–P8 stand on a circle of radius 5 m at 0°, 45°, 90°, 135°, 180°, 225°, 270° and 315°. P1 = G1 Lian through P8 = G8 Mireille. The overlay uses the same stable G1–G8 order. Operator order is different (§3.1).
+- Portrait frames P1–P8 stand on a circle of radius 5 m at 0°, 45°, 90°, 135°, 180°, 225°, 270° and 315°. P1 = G1 Lian through P8 = G8 Mireille. **P9 = G9 Miyako** stands on the same circle at **22.5°**, between P1 and P2 (§11.1). The overlay uses the same stable G1–G9 order. Operator order is different (§3.1).
 
 ### 2.3 Arrival — 4.0 s
 
 | Time | Camera | Blocking and UI | Audio and events |
 |---|---|---|---|
-| 0.0–1.0 | C1, fade from black | Hero at H. Eight portrait frames visible | `OnCinematicStarted("arrival")`; `amb_lounge_air_loop`. Music: `MUS_LOUNGE` (placeholder) |
+| 0.0–1.0 | C1, fade from black | Hero at H. Nine portrait frames visible | `OnCinematicStarted("arrival")`; `amb_lounge_air_loop`. Music: `MUS_LOUNGE` (placeholder) |
 | 1.0–2.5 | C1 | Location card, upper left: **"Pairing Lounge"**, with **"The top of the tower."** beneath. Hero lifts his head toward the display | `lounge_display_on_01` **new**: soft display chime |
 | 2.5–4.0 | C1 | Location card fades out; hero stays at H | — |
 | 4.0 | C1 | Enable the pick overlay | `OnCinematicEnded("arrival", false)`; `OnLoungePickOpened` |
 
 Target: C1 may begin 0.6 m behind its listed position and settle onto it by 3.0 s. MVP: hold C1 fixed, or show a still portrait collage with the same location card.
 
-### 2.4 Pick 1 of 8 — player-paced
+### 2.4 Pick 1 of 9 — player-paced
 
-**MVP layout:** eight portrait buttons along the bottom, in one row of eight or two rows of four. Each shows her portrait and name. A detail panel on the right shows a larger portrait, name, fighting style and one-line intro. Do not preview the resulting boss lineup.
+**MVP layout:** nine portrait buttons along the bottom, in one row of nine or two rows of five and four. The ninth button is **Miyako**. Each shows her portrait and name. A detail panel on the right shows a larger portrait, name, fighting style and one-line intro. Do not preview the resulting boss lineup.
 
 **Target:** the same overlay. The focused 3D portrait frame brightens, and a girl with a finished model may appear as a portrait projection inside her frame.
 
 Keep the existing two-step confirmation from `FlowScene`, because confirming locks the run.
 
-1. **Focus:** arrows, WASD, D-pad, left stick or mouse hover moves focus. Start on Lian. Focus wraps. Show the one-line intro immediately and scale the focused button to 1.05 over 0.10 s. Fire existing `OnSelectionHover(girlId)` once per change and play `select_hover_01`–`08`, mapped to G1–G8. The focus cue is purple `#8E5BD8`.
+1. **Focus:** arrows, WASD, D-pad, left stick or mouse hover moves focus. Start on Lian. Focus wraps. Show the one-line intro immediately and scale the focused button to 1.05 over 0.10 s. Fire existing `OnSelectionHover(girlId)` once per change and play `select_hover_01`–`09`, mapped to G1–G9. `select_hover_09` is **new**; until it exists, Miyako uses `select_hover_01`. The focus cue is purple `#8E5BD8`.
 2. **Select:** Confirm (Enter, Space, gamepad A / Cross) or a click marks a provisional selection with a purple border and a check mark. The player can still select another girl.
 3. **Confirm:** the confirm button is disabled until a girl is selected and reads **"Choose {name}"**.
 4. **On confirmation:** resolve the fixed slots **once**, including the interim substitute fallback if needed (GDD §7.2), save `RunLineup`, and fire existing `OnGirlSelected(girlId)`. Play `select_confirm_01` and disable the overlay. Further input cannot reroll the lineup.
 5. **Magenta accent:** over the first 0.5 s of the sweet scene, apply magenta **`#E83BD0`** (proposed hex; GDD §14 reserves magenta for the chosen girl but gives no hex). Use a thin rim light on her, a magenta line under her subtitle name and a magenta ring on her portrait. Do not tint her whole outfit or edit shared base materials. Only the confirmed girl receives it. Reset it when a new run starts.
 
-Prompt: **"Choose one of eight."** This replaces the current text saying rivals are drawn from the seed.
+Prompt: **"Choose one of nine."** This replaces the current text saying rivals are drawn from the seed.
 
 | Girl | Style label | One-line intro (UI) | Sweet scene line | Sweet gesture (Target) |
 |---|---|---|---|---|
@@ -94,7 +94,7 @@ Prompt: **"Choose one of eight."** This replaces the current text saying rivals 
 | G6 Iris | Sky acrobat | A sky acrobat who thinks standing still wastes a perfectly good floor. | "You picked me! I'll show you the best view in the tower." | Quick bounce in place and a wave |
 | G7 Vela | Conductor | An inventor with a gadget for everything, and a few things nobody asked about. | "Oh, wonderful! There's so much I want to show you." | Pushes up her glasses and smiles |
 | G8 Mireille | Duelist | A charming fencer who turns an ordinary hello into a ceremony. | "What a lovely choice. Shall we share the first dance?" | Small ballet step and a curtsy |
-| G9 Miyako (optional) | Staff healer | A capable healer who complains while she patches you up. | "You picked me? ...Well. Stay close, then." | Looks away, then nods reluctantly |
+| G9 Miyako | Staff healer | A capable healer who complains while she patches you up. | "You picked me? ...Well. Stay close, then." | Looks away, then nods reluctantly |
 
 These lines follow the working personalities in GDD §6.1, which are still unconfirmed.
 
@@ -105,7 +105,7 @@ These lines follow the working personalities in GDD §6.1, which are still uncon
 | 0.0–0.5 | C1 | For C1 only, fade out **P5** and the hero, which block the centre line. Chosen girl appears at **(0, 0, 0)**, facing −Z, in her normal outfit. Apply her magenta accent | `OnCinematicStarted("sweet")`; `OnChosenAccentChanged(girlId, true)`; `lounge_chosen_appear_01` **new** |
 | 0.5–1.0 | C1 | She smiles toward the hero | `OnCinematicExpression(girlId, sweet)` |
 | 1.0–4.5 | C1 | She performs her gesture and speaks | Her sweet line; `OnCinematicSubtitle(girlId, lineKey)` |
-| 4.5–5.0 | C1 | Hold her smile. The other seven portraits dim slightly | — |
+| 4.5–5.0 | C1 | Hold her smile. The other eight portraits dim slightly | — |
 | 5.0 | Hard cut to C2 | Restore hero visibility and start the kidnapping | `OnCinematicEnded("sweet", false)` |
 
 MVP: her portrait at the centre mark in C1, or a full-screen card with her portrait, magenta border and the same line. Target: C1 may also show a non-interactive portrait inset at the right edge so her smile reads at C1's distance; remove it at 5.0 s.
@@ -113,6 +113,8 @@ MVP: her portrait at the centre mark in C1, or a full-screen card with her portr
 ## 3. Kidnapping — 26.0 s
 
 ### 3.1 Bindings
+
+This table applies when a main girl is picked. When Miyako is picked, use the eight rival marks in §11.2.
 
 Read only the saved `RunLineup`. Operators follow the ordered list **Lian, Kaede, Mireille, Iris, Rhea, Noa, Astra, Vela** (GDD §7.2). Rival angles are **180° + (i + 0.5) × 360° / 7**, with X = r sin(angle) and Z = r cos(angle). All face inward.
 
@@ -126,7 +128,7 @@ Read only the saved `RunLineup`. Operators follow the ordered list **Lian, Kaede
 | R6 | `operatorIds[2]` | 102.9° | (3.51, 0, −0.80) | — |
 | R7 | `operatorIds[3]` | 154.3° | (1.56, 0, −3.24) | — |
 
-Chosen girl G stays at **(0, 0, 0)**, facing −Z, with her magenta accent. She never appears in R1–R7. A pick that changes no default boss gives **Lian, Iris, Astra**, then the **Heptarch Engine**. If the player picks Iris, the bosses are **Lian, Rhea, Astra** and the operator speaker is **Kaede**, unless a saved interim fallback changed that lineup.
+Chosen girl G stays at **(0, 0, 0)**, facing −Z, with her magenta accent. She never appears in R1–R8. A pick that changes no default boss gives **Lian, Iris, Astra**, then **Miyako in Sector 4**, then the **Heptarch Engine**. Picking Miyako gives **Lian, Iris, Astra**, skips Sector 4 and goes to the **Heptarch Engine**. If the player picks Iris, the bosses are **Lian, Rhea, Astra, Miyako** and the operator speaker is **Kaede**, unless a saved interim fallback changed that lineup.
 
 ### 3.2 Shot list
 
@@ -148,6 +150,7 @@ Chosen girl G stays at **(0, 0, 0)**, facing −Z, with her magenta accent. She 
 - The hatch never opens while any boss is inside radius 3.6 m. If a long frame crosses several beats, place every boss at 3.6 m before opening it.
 - Do not use `capture_impact_01`; the drone does not strike her.
 - Speaker names and sector cards keep each rival identifiable if C2 partially crops her.
+- When Miyako is picked, all eight main girls surround her. Use the marks in §11.2 and the MVP text card **"The other eight surround {chosen}."** The timing stays the same.
 
 | Girl | Existing kidnapping line if she is a boss (GDD §6.3) | New line if she is the chosen girl, 20.6–22.4 s |
 |---|---|---|
@@ -159,7 +162,7 @@ Chosen girl G stays at **(0, 0, 0)**, facing −Z, with her magenta accent. She 
 | Iris | "Come on, {chosen}, we're taking you downstairs!" | "I'll be downstairs!" |
 | Vela | "Capture prototype, mark seven. Activate!" | "This wasn't my design!" |
 | Mireille | "Darling {chosen}, you're coming with us." | "Save me a dance!" |
-| Miyako (optional) | No boss kidnapping line needed; see §11 | "Well? Are you coming?" |
+| Miyako | No boss kidnapping line; when she is not picked, she is first met in Sector 4 (§11.3) | "Well? Are you coming?" |
 
 **Text-card MVP:** if the 3D lounge is unavailable, show one card per interval with the relevant portraits and the same timing: surround (3 s), three boss cards (4 s each), operator (5 s), hatch exit (3 s), katana (3 s). Generate every name from `RunLineup`.
 
@@ -189,7 +192,7 @@ Normal completion and skipping call the same function, which runs once: stop lou
 |---|---|---|
 | `TL_Arrival` | `Opening` | Cinemachine, location card, audio, signals |
 | `TL_Sweet` | `Opening` | C1, chosen girl animation, expression, accent, signals |
-| `TL_Kidnapping` | `Opening` | C2/C3/C4; `Hero`, `Chosen`, `Boss1`–`Boss3`, `Operator1`–`Operator4`; drone, hatch leaves, katana, portrait display; audio, signals |
+| `TL_Kidnapping` | `Opening` | C2/C3/C4; `Hero`, `Chosen`, `Boss1`–`Boss3`, `Operator1`–`Operator4`, and `Operator5` when Miyako is picked; drone, hatch leaves, katana, portrait display; audio, signals |
 | Existing boss intro Timelines | Sector arenas | Unchanged; see §5 |
 | `TL_Ending` | `Cradle_Chamber` | Deathblow hand-off, engine, cradle, hero, chosen girl, lighting, audio, signals |
 | Credits | `Ending` | UI timer or a simple credits Timeline |
@@ -221,7 +224,7 @@ Normal completion and skipping call the same function, which runs once: stop lou
 | Rhea; Noa until her own intro is specified | 6.00 s | 3.00 s | 3.00 s | `boss-sector2-rhea.md` §7.1 |
 | Astra; Vela unless her future doc says otherwise | 6.40 s | 3.20 s | 3.20 s | `boss-sector3-astra.md` §7.1 |
 | Heptarch Engine | 6.86 s (48/7 s) | 3.43 s (24/7 s) | 3.43 s (24/7 s) | `boss-final-heptarch.md` §7.1 |
-| Miyako (optional) | Not yet specified | — | — | Define in her Sector 4 boss spec |
+| Miyako, Sector 4 | 6.00 s | 3.00 s | 3.00 s | `sector4-miyako-stretch-spec.md` §4.6; §11.3 below |
 
 | Time | Camera | Blocking | UI and events |
 |---|---|---|---|
@@ -231,9 +234,9 @@ Normal completion and skipping call the same function, which runs once: stop lou
 | Last 0.4 s | Blend to lock-on | Both face each other | At the end: `OnBossCombatStarted`. Intro subtitles may continue over gameplay |
 
 - Audio: per-boss signature cue, `nameplate_slam_01` on the nameplate, and arena ambience. Music remains the existing per-boss intro placeholder.
-- The final intro lights operator holograms in plinth order. Operator 1 says **"All seven of us built this. Let's see you break it."** at 3.43 s.
+- The final intro lights operator holograms in plinth order. Operator 1 says **"All seven of us built this. Let's see you break it."** at 3.43 s. Four plinths light when a main girl is picked; plinth 5 stays dark. When Miyako is picked, five plinths light, and Operator 1 says **"We built this together. Let's see you break it."** at the same time (§11.2).
 - The picked girl never appears as a boss.
-- **Defeat continuity:** after a sector boss's final deathblow, play the existing 2.5 s gear-tear beat unchanged (GDD §2.2), framed on the hero's astral hand and her armor or weapon gear. She remains fully clothed in her plug suit. The **Heptarch Engine has no gear-tear** and goes directly to §6.
+- **Defeat continuity:** after a sector boss's final deathblow, including Miyako's (§11.4), play the existing 2.5 s gear-tear beat unchanged (GDD §2.2), framed on the hero's astral hand and her armor or weapon gear. She remains fully clothed in her plug suit. The **Heptarch Engine has no gear-tear** and goes directly to §6.
 
 ## 6. Ending
 
@@ -289,7 +292,7 @@ After the reunion, she does not touch, restrain or hurt the hero. The comedy com
 | Iris | "You came all the way down for me! Best entrance ever!" | A small happy bounce in place | "I checked every window. No flying off without me!" |
 | Vela | "You came all the way down for me! Just as I calculated." | Adjusts her glasses, smiling | "I built you a room with no exits. Very efficient!" |
 | Mireille | "You came all the way down for me. Right on time for our dance." | Repeats her small opening curtsy | "The others have left. We'll keep dancing forever." |
-| Miyako (optional) | "You came all the way down for me. Now hold still; let me look." | Taps her staff once and checks him from arm's length | "Doctor's orders. You're under my care indefinitely." |
+| Miyako | "You came all the way down for me. Now hold still; let me look." | Taps her staff once and checks him from arm's length | "Doctor's orders. You're under my care indefinitely." |
 
 If a personal line is missing, use the shared lines from GDD §6.2: **"You came all the way down for me."** and **"Now nobody else gets to choose. Not them. Not you."** All variants use the same timing.
 
@@ -332,13 +335,14 @@ Store seen flags in **profile settings**, across runs. Set a flag only when that
 - On a skip, stop that segment's loops and subtitles and apply its final state. Fire any required **state** events that have not fired, in order, exactly once. Do not replay skipped audio, VFX or dialogue. These story cinematics grant no combat rewards.
 - If the player quits after the final deathblow and before results, save the final victory. Resume at 4.5 s if that girl's ending was not completed, or at the end title card if it was.
 - Retrying a boss never replays the opening or the ending.
+- Miyako's intro, gear-tear, sweet scene and ending follow the same skip rules. Her Sector 4 comm lines play over gameplay and do not lock input. Skipping the kidnapping keeps the saved Sector 4 route.
 
 ## 8. Changes needed from the current Unity build
 
 Checked at `132d539`.
 
 1. `PairingLoungeBootstrap.TickKidnapping()` still runs the old **22 s, two-boss** kidnapping: bosses at 3–11 s, operator at 11 s, hatch at 16 s, katana at 19 s. Replace it with the **26 s, three-boss** timing in §3.
-2. `PairingLoungeBootstrap.PlaceKidnapping()` places rivals in general roster order. Bind R1–R3 from `bossIds` and R4–R7 from `operatorIds`. `StepBossesBack()` moves only two bosses.
+2. `PairingLoungeBootstrap.PlaceKidnapping()` places rivals in general roster order. Bind R1–R3 from `bossIds` and R4 onward from `operatorIds`, including R8 when Miyako is picked. `StepBossesBack()` moves only two bosses.
 3. `PairingLoungeBootstrap.Finish()` shows another kidnapping card. Go directly to `Tutorial`. That card also hardcodes Lian for Sector 1.
 4. The current opening can be skipped immediately. Apply §7.
 5. The sweet scene uses one shared line, "Come back to me." Replace it with the per-girl lines.
@@ -346,12 +350,14 @@ Checked at `132d539`.
 7. `EndingBeat` starts when `HeptarchBossController.EndingReady` becomes true, at the end of the deathblow lock (about 0.90 s). Its beats are therefore late. Start the ending clock with the final deathblow.
 8. `EndingBeat.ShiftRed()` has no defined 1.0 s curve, and `OnGUI()` fades toward black from 17.6 s. Use a red shift from 12.0 to 13.0 s and a hard cut at 18.0 s. Split the current combined ending card into title card, credits and results.
 
+9. At `ee93c44`, `Sector4LanternWardBootstrap` shows some Sector 4 comm lines by corridor position. Apply the remaining comm changes in §11.6.
+
 ## 9. Owners
 
 | Owner | Work |
 |---|---|
 | Designer | This spec and dialogue |
-| Character Artist | Eight sweet portraits and eight possessive portraits; Miyako only if added |
+| Character Artist | Nine sweet portraits and nine possessive portraits, including Miyako; her ninth pick portrait and mark. Elf owns final art; earlier assets are placeholders |
 | 3D Modeler | Shared idle, walk and run clips, sweet and possessive expressions, simple gestures |
 | World | Pairing Lounge, hatch, capture drone, katana rack, Cradle Chamber ending lighting |
 | Audio | New SFX and ambience listed above; music remains on hold |
@@ -359,7 +365,8 @@ Checked at `132d539`.
 
 ## 10. Acceptance checks
 
-- [ ] For all eight picks: hair colour persists, only the chosen girl has the magenta accent, and all seven rivals appear without her.
+- [ ] For all nine picks: hair colour persists, only the chosen girl has the magenta accent, and only unpicked main girls appear as rivals: seven rivals when a main girl is picked, eight when Miyako is picked.
+- [ ] Picking a main girl plays the Sector 4 intro, banter and Miyako's gear-tear. Picking Miyako skips Sector 4, lights plinths 1–5 in the finale and plays her reunion and mask-slip ending.
 - [ ] Picking Lian, Iris and Astra shows the saved replacement boss and its sector card.
 - [ ] Kidnapping lasts 26.0 s: bosses step back at 15.0–16.0 s, hatch opens at 20.0 s, drone descends at 20.6–22.4 s, hatch closes at 23.0 s, smash cut to T0 at 26.0 s.
 - [ ] The hero never speaks and never enters the hatch.
@@ -368,11 +375,100 @@ Checked at `132d539`.
 - [ ] First and repeat views follow §7; pause works; no duplicate scene loads or events.
 - [ ] Everything works with music disabled.
 
-## 11. Miyako — optional stretch
+## 11. Miyako — approved, pickable ninth girl
 
-Not in MVP. Whether she is added and whether she can be picked remain open (GDD §6.5). The Heptarch Engine remains the final boss.
+**APPROVED — Peter, relayed by coordinator, Jan 1, 2027, 1:37 PM ET.** Miyako is added and pickable. The pick screen is **1 of 9**. Sector 4, the **Lantern Ward**, sits between the **Sector 3 post-boss printer** and the **drop shaft**. Picking Miyako skips Sector 4 and lights **plinth 5** in the finale. Her curse damage **can kill**. The **Heptarch Engine remains the final boss**. Sector 4 is still built as the stretch sector after Target, but the lounge shows all nine girls. If Sector 4 is not ready when a run starts, the saved run skips it and keeps the normal Sector 3 end comm and final-approach comms.
 
-- **Added, not pickable:** the lounge stays pick 1 of 8. Miyako may stand silently at **(0, 0, 6.5)**, behind R4, during the kidnapping, in her normal outfit. She adds no dialogue and does not change the timing.
-- **Pickable and picked:** add a ninth portrait button and portrait frame for this optional mode only. All eight main girls kidnap her. Use default bosses **Lian, Iris, Astra** and five operators, with eight rival marks at **180° + (i + 0.5) × 360° / 8**. Keep the same 26.0 s timeline and three boss speaking slots. The first operator speaks the operator line. Use her lines from §2.4, §3.2 and §6.3. For this case only, change the final intro line to **"We built this together. Let's see you break it."**, because eight rivals took her.
+Source: `sector4-miyako-stretch-spec.md` §1.2–§1.5 and §4.6–§4.7, and GDD v0.6.9 §2.2. The routing and casting decisions are approved. Individual new lines and camera choices remain PROPOSED under the convention at the top of this doc. **The hero is completely silent throughout**, including Sector 4. All dialogue below is subtitled and spoken by the women. Miyako is clearly adult; her gear-stripped state is her opaque, full-coverage plug suit.
 
-Written with Grok Bot, Jan 1, 2027.
+### 11.1 Lounge and pick screen
+
+- Show nine portraits in G1–G9 order. **Miyako is the ninth portrait**, G9. Her frame **P9** is at **(1.91, 0, 4.62)** on the existing 5 m circle, at 22.5°. P1–P8 keep their positions, including P5, which still fades out during the sweet scene.
+- If the MVP layout uses two rows, put G1–G5 on the first row and G6–G9 on the second. Focus order still runs G1 → G9 and wraps to G1. Keep the 100 s player-paced budget.
+- Use Miyako's rows in §2.4. During the sweet scene, 1.0–4.5 s, she says **"You picked me? ...Well. Stay close, then."**, looks away and nods reluctantly (`miyako_sweet`). Her magenta accent applies only if she is the chosen girl.
+
+### 11.2 Kidnapping variants
+
+Both variants use the same **26.0 s** `TL_Kidnapping`, the same three boss speaking slots and the same events in §3.3. There is no fourth kidnapping card; the Sector 4 card appears when the player enters Sector 4.
+
+**Main girl picked:** keep the seven rivals, R1–R7, from §3.1 unchanged. Miyako does not appear as a rival in the kidnapping. She holds the Lantern Ward, which the player encounters after Sector 3. Use **"The other seven surround {chosen}."**
+
+**Miyako picked:** all eight main girls kidnap her. **Lian, Iris, Astra** are the default bosses, and **Kaede, Mireille, Rhea, Noa, Vela** are the default operators. If a saved interim fallback changed the lineup, use the saved lineup. Angles are **180° + (i + 0.5) × 360° / 8**, with the axes of §3.1.
+
+| Mark | Binding | Angle | Outer position, r = 3.6 m |
+|---|---|---:|---|
+| R1 | Sector 1 boss, default Lian | 202.5° | (−1.38, 0, −3.33) |
+| R2 | Sector 2 boss, default Iris | 247.5° | (−3.33, 0, −1.38) |
+| R3 | Sector 3 boss, default Astra | 292.5° | (−3.33, 0, 1.38) |
+| R4 | `operatorIds[0]`, default Kaede, operator speaker | 337.5° | (−1.38, 0, 3.33) |
+| R5 | `operatorIds[1]`, default Mireille | 22.5° | (1.38, 0, 3.33) |
+| R6 | `operatorIds[2]`, default Rhea | 67.5° | (3.33, 0, 1.38) |
+| R7 | `operatorIds[3]`, default Noa | 112.5° | (3.33, 0, −1.38) |
+| R8 | `operatorIds[4]`, default Vela | 157.5° | (1.38, 0, −3.33) |
+
+- **0.0–3.0 s:** eight rivals close in. MVP text card, 0.3–2.8 s: **"The other eight surround {chosen}."**
+- **3.0–15.0 s:** R1–R3 claim their sectors as in §3.2.
+- **15.0–19.8 s:** R4, the first operator, says **"We'll take {chosen} down to the cradle. The rest of you, hold your sectors."**
+- **20.6–22.4 s:** Miyako says **"Well? Are you coming?"** as the drone carries her down. The hero reaches toward her with his astral left hand and says nothing.
+- **Confirmation saves the skipped route.** Kidnapping completion or skip loads T0 as usual. After the Sector 3 post-boss printer, the route goes **directly to the drop shaft**. Load none of the Lantern Ward content: no Sector 4 card, corridor, squads, Miyako fight or Miyako gear-tear. Keep the current Sector 3 end comm and final-approach comms.
+
+**Finale when Miyako is picked:** light all five plinths in order: **P1 Kaede, P2 Mireille, P3 Rhea, P4 Noa, P5 Vela**. **Plinth 5, Vela, lights** in the Heptarch intro. At **3.43 s**, Kaede says **"We built this together. Let's see you break it."** The ending remains the shared fight against the Heptarch Engine.
+
+### 11.3 Sector 4 entry, intro and banter — main girl picked
+
+Comms play over gameplay without locking input. Show only one subtitle at a time; queue lines that overlap.
+
+| Beat | Clock and timing | Blocking and UI | Audio and animation |
+|---|---|---|---|
+| Sector 3 post-boss printer | 0.0 s when the player reaches the printer, or when Astra's or Vela's gear-tear ends if the printer is absent. Play the two lines in sequence, up to 4.0 s each | The next operator in the saved roster order: **"She patches up everyone we break. Turn back while you still can."** Then the chosen girl's portrait: **"Don't let her touch you. Please."** | Gameplay; no control lock |
+| Sector 4 entry | 0.0–2.5 s from first control in Sector 4 | Upper-left card: **"Sector 4 — Lantern Ward"**. Objective stays **"Find {chosen}."** | Sector 4 ambience: `ambience_lantern_ward_loop` **new**; fallback `ambience_foundry_loop` or `ambience_crown_spire_loop` |
+| Sector 4 entry comm | 0.5–4.5 s, over the card and after it | Chosen girl, with her portrait: **"She's only helping them. That's what she says."** Clear the card at 2.5 s | Gameplay continues through the corridor |
+| First intro | 0.0–3.0 s | Fixed eye-level medium-wide shot of Miyako among the lantern posts. She taps her staff once at **1.0 s**. Hero waits silently at the entrance marker, 8 m inside the arena entry | `OnBossIntroStarted(bossId, false)` at 0.0; `miyako_intro`, or `girl_shared_idle_combat`; `miyako_staff_knock_01` at 1.0 s |
+| First intro | 3.0–5.6 s | **3.0–6.0 s** nameplate: **"Miyako — Sector 4"**, smaller line **"Lantern Ward"**, in pale jade. **3.2–7.2 s:** **"You look terrible. Let me fix that. Permanently."** The subtitle continues over the start of combat | `OnBossNameplate` and `nameplate_slam_01` at 3.0 s |
+| First intro end | 5.6–6.0 s | Blend to lock-on | `OnBossCombatStarted` at **6.0 s** |
+| Retry intro | 0.0–3.0 s | Short staff tap; nameplate from **0.0 s**; no repeated intro line. Skippable after 0.5 s | Match `MiyakoBossController`, which shows the retry nameplate from the start |
+| Phase 1 → Phase 2 | **3.00 s** from the start of the non-final deathblow. Line at 0.9–3.0 s; it may continue for up to 1.0 s after combat resumes | One lantern post dims. Miyako: **"Stop squirming. This is for your own good."** | `girl_shared_phase_transition`, retimed; no gear-tear |
+| Phase 2 → Phase 3 | **3.00 s** from the start of the non-final deathblow; same line timing | A second lantern post dims. Optional line: **"You're still standing? How annoying. Hold still."** | Same transition clip; no gear-tear |
+
+Curse warnings during the fight use the §4.10 cue of `sector4-miyako-stretch-spec.md`, which remains proposed. No cinematic interrupts a heal or delays that warning. The chosen girl's comm lines never name a rival.
+
+### 11.4 Final deathblow and gear-tear
+
+Miyako has **3 × 340 HP** and dies only by her third deathblow. | Time from start of final deathblow | Time in gear-tear | Content |
+|---|---|---|
+| **0.00 s** | — | Hero starts the final deathblow |
+| **0.40 s** | — | `OnDeathblowImpact`; 0.12 s hit-stop pauses the cinematic clock |
+| **0.90 s** | **0.00 s** | Deathblow lock ends. Third lantern post dims. Start the shared gear-tear, `OnBossGearTearStarted`. Cut to the fixed close-up of the cyan astral left hand and the **armored staff housing** |
+| **1.40 s** | **0.50 s** | Astral hand closes around the housing |
+| **1.80 s** | **0.90 s** | Hand tears the armored housing free. Swap Miyako to her full-coverage plug suit. `OnBossGearTear`, then `OnBossStrippedState` |
+| **1.90 s** | **1.00 s** | Miyako: **"Hey, that's mine! It's also medical equipment."** |
+| **2.20 s** | **1.30 s** | Grant **Lantern Exchange**, then **120 XP/scrap**, then `OnBossGearAcquired` and `OnBossRewardsGranted`, once |
+| **2.70 s** | **1.80 s** | Miyako: **"Fine. Go get {chosen}. Don't come crying to me when it hurts."** This replaces the previous subtitle and may continue over gameplay |
+| **2.90–3.40 s** | **2.00–2.50 s** | Blend back to the gameplay camera |
+| **3.40 s** | **2.50 s** | `OnBossGearTearEnded`; release control and open the arena exit |
+
+Keep the camera on the hand and the mechanical housing. Only the armored housing and outer gear come away; her plug suit remains fully worn. Her 2.5 s shutdown sound starts with the gear-tear and is ducked under it.
+
+After the gear-tear ends, play the operator comm: **"That's the last one before us. You'll find us at the bottom."** This line moves here from after the Sector 3 boss. At the drop shaft, the chosen girl says **"Almost here. I've kept your seat warm."** as foreshadowing. In the finale, the four operators from the saved lineup light **P1–P4**; **P5 stays dark**. The final intro line remains **"All seven of us built this. Let's see you break it."**
+
+### 11.5 Ending — Miyako picked
+
+Use the shared `TL_Ending` in §6 without changing any time or camera. Miyako is freed unharmed, in her **normal outfit** with her magenta accent; because she was picked, she was never a boss and is never shown gear-stripped.
+
+| Time | Content |
+|---|---|
+| **0.90–2.40 s** | All five operator holograms flicker out in plinth order. Her portrait: **"You did it..."** |
+| **4.50–7.00 s** | She steps onto the dais and runs to the hero, stopping 1.2 m from him |
+| **7.00–11.00 s** | She taps her staff once and checks him from arm's length (`miyako_reunion`): **"You came all the way down for me. Now hold still; let me look."** Subtitle clears at 11.80 s. Hero gives one small nod at 10.00 s |
+| **12.00–13.00 s** | Chamber lights shift to red |
+| **13.00–16.80 s** | From 13.00 to 13.60 s her smile becomes calm and possessive (`girl_shared_mask_slip`). **13.20–16.80 s:** **"Doctor's orders. You're under my care indefinitely."** |
+| **16.60–18.50 s** | Neat head tilt and hold; crack at **17.00 s**; hard cut to black at **18.00 s**; title card at **18.50 s**, then credits and results with her portrait |
+
+She does not touch, restrain or hurt the hero. Her sweet scene and ending save their own seen flags, as for every other girl. The capture option in GDD §3 hides her subtitle only when enabled for capture. If any of Miyako's lines is missing, use the shared ending fallback lines in §6.3. When another girl is picked, that girl's ending is unchanged.
+
+### 11.6 Unity notes at `ee93c44`
+
+- The pick screen already shows nine girls (`6ed59e6`). Picking Miyako already skips Sector 4 and lights plinth 5 (`b47671f`), and her final deathblow plays the shared gear-tear (`f5df3a4`).
+- `Sector4LanternWardBootstrap` shows placeholder comm lines by position: the chosen girl's **"Don't let her touch you. Please."** before Z 8, and the post-boss operator line from Z 200 after the gear-tear. Move the first to the Sector 3 post-boss printer. Add the operator line at that printer and the chosen girl's line at the drop shaft.
+
+Written with Grok Bot, Jan 1, 2027; Miyako revision the same day with Grok Bot. Log Grok Bot in AI_DISCLOSURE.md.

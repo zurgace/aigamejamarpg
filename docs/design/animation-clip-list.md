@@ -1,6 +1,6 @@
 # Combined animation clip list — hero and bosses
 
-For the 3D character modeler. Based on GDD v0.6.7, the boss fight docs, the player-controller tuning, the cinematic spec and `parallel-work-breakdown.md`. Existing assets were checked read-only on `claude-mode` at **`ff1656e`**. Deliver tiers from P0 to P4, and work down each tier in the order listed.
+For the 3D character modeler. Based on GDD v0.6.7, the boss fight docs, the player-controller tuning, the cinematic spec and `parallel-work-breakdown.md`. Existing assets were checked read-only on `claude-mode` at **`ff1656e`**. The hero parkour clips and Miyako entries were added after checking **`ee93c44`**. Deliver tiers from P0 to P4, and work down each tier in the order listed.
 
 ## How to read the list
 
@@ -10,7 +10,7 @@ For the 3D character modeler. Based on GDD v0.6.7, the boss fight docs, the play
 - **UNIQUE:** authored for one character.
 - **Length:** seconds of animation at 60 FPS. Attack lengths are startup + active + recovery from the source docs. Locomotion loops, intros and some reactions have approximate lengths because their docs do not specify a clip length. Gameplay timers remain authoritative.
 - **Root motion:** **n** for every clip. The controller, NavMeshAgent, Timeline proxies or code move the characters and scale the Titans (`player-controller-tuning.md` §10.2).
-- **Status:** **EXISTS — Unity** means integrated under `Assets/`. **EXISTS — mockup** means the clip exists in `hero-animation-mockup/fbx/HeroRobot.fbx`, outside the Unity project, and still needs importing, retargeting to the current hero and retiming. **placeholder OK** means the MVP can use a held pose, an existing clip, a portrait card or VFX. **needed** means no matching clip was found.
+- **Status:** **EXISTS — Unity** means the asset is present under `Assets/`; a note says if it is not yet wired to an Animator Controller. **EXISTS — mockup** means the clip exists in `hero-animation-mockup/fbx/HeroRobot.fbx`, outside the Unity project, and still needs importing, retargeting to the current hero and retiming. **placeholder OK** means the MVP can use a held pose, an existing clip, a portrait card or VFX. **needed** means no matching clip was found.
 - **Sources:** GDD = `GDD.md`. All characters are clearly adult, and every animation must be livestream-safe. The stripped state only removes mechanical armor and gear; the girls remain in opaque, full-coverage plug suits.
 
 ## Priority order
@@ -147,13 +147,18 @@ Hero abilities stolen from a girl are hero clips. Interim fallbacks mentioned in
 | `iris_wall_plant` | shared girl rig | Iris, Noa | traversal | SHARED: Iris, Noa. I4 wall plant and coil | one-shot | 0.60 | n | `boss-sector2-iris.md` §4, §9 | needed |
 | `iris_hover` | shared girl rig | Iris | locomotion | UNIQUE | loop | 1.50 | n | `boss-sector2-iris.md` §4, §9 | needed |
 | `conductor_overhead_cast` | shared girl rig | Astra, Iris, Vela | cinematic | SHARED: Astra, Iris, Vela. Conductor disc raise. Iris I5 ring trap reuses it, retimed to 1.20 / 0.10 / 1.10 s. Deliver in P1 so Iris does not wait for P2 | one-shot | 3.20 | n | `boss-sector3-astra.md` §7.1, §9; `boss-sector2-iris.md` §9 | needed |
-| `hero_wallrun_l` | hero | Hero | traversal | UNIQUE. Wall on the hero's left; up to 1.60 s in game | loop | 0.60 | n | GDD §5.1; `player-controller-tuning.md` §5 | needed |
-| `hero_wallrun_r` | hero | Hero | traversal | UNIQUE. Wall on the hero's right; author separately | loop | 0.60 | n | GDD §5.1; `player-controller-tuning.md` §5 | needed |
-| `hero_walljump_l` | hero | Hero | traversal | UNIQUE. Push off a left-hand wall | one-shot | 0.38 | n | GDD §5.1 | needed |
-| `hero_walljump_r` | hero | Hero | traversal | UNIQUE. Push off a right-hand wall; author separately | one-shot | 0.38 | n | GDD §5.1 | needed |
-| `hero_cliffdive_start` | hero | Hero | traversal | UNIQUE. Tuck into the dive | one-shot | 0.10 | n | GDD §5.1 | needed |
-| `hero_cliffdive` | hero | Hero | traversal | UNIQUE | loop | 1.00 | n | GDD §5.1 | needed |
-| `hero_self_catch` | hero | Hero | traversal | UNIQUE. Open the body, 3 m forward; then blend to hero_fall | one-shot | 0.30 | n | GDD §5.1 | needed |
+| `hero_wallrun_l` | hero | Hero | traversal | UNIQUE. Wall on the hero's left; up to 1.60 s in game. **Overlap:** `Hero_WallRun` (Unity, `71f01fe`) can stand in; current clip is for a wall on the right; author this left-side clip separately and do not mirror | loop | 0.60 | n | GDD §5.1; `player-controller-tuning.md` §5 | needed |
+| `hero_wallrun_r` | hero | Hero | traversal | UNIQUE. Wall on the hero's right; author separately. **Overlap:** `Hero_WallRun` (Unity, `71f01fe`) can stand in; current clip is 0.67 s; planned length 0.60 s | loop | 0.60 | n | GDD §5.1; `player-controller-tuning.md` §5 | needed |
+| `hero_walljump_l` | hero | Hero | traversal | UNIQUE. Push off a left-hand wall. **Overlap:** `Hero_WallJump` (Unity, `71f01fe`) can stand in; current clip is for a wall on the right; author this left-side clip separately and do not mirror | one-shot | 0.38 | n | GDD §5.1 | needed |
+| `hero_walljump_r` | hero | Hero | traversal | UNIQUE. Push off a right-hand wall; author separately. **Overlap:** `Hero_WallJump` (Unity, `71f01fe`) can stand in; current clip is 0.80 s; planned length 0.38 s | one-shot | 0.38 | n | GDD §5.1 | needed |
+| `hero_cliffdive_start` | hero | Hero | traversal | UNIQUE. Tuck into the dive. **Overlap:** `Hero_CliffDive` (Unity, `71f01fe`) can stand in; current clip is 0.40 s; planned length 0.10 s | one-shot | 0.10 | n | GDD §5.1 | needed |
+| `hero_cliffdive` | hero | Hero | traversal | UNIQUE. **Overlap:** `Hero_CliffDive_Loop` (Unity, `71f01fe`) can stand in; current clip is 0.53 s; planned length 1.00 s | loop | 1.00 | n | GDD §5.1 | needed |
+| `hero_self_catch` | hero | Hero | traversal | UNIQUE. Open the body, 3 m forward; then blend to hero_fall. **Overlap:** `Hero_SelfCatch` (Unity, `71f01fe`) can stand in; current clip is 1.00 s and includes a landing; planned length 0.30 s | one-shot | 0.30 | n | GDD §5.1 | needed |
+| `Hero_WallRun` | hero | Hero | traversal | UNIQUE. **P1.** Wall run, wall on the hero's right. Temporary stand-in for `hero_wallrun_r`; unlocked by the Sector 2 boss | loop | 0.67 | n | `docs/anim-refs/hero_wall_run.md` | EXISTS — Unity `Assets/_Game/Characters/Protagonist/Animations/Hero_WallRun.fbx`; added in `71f01fe` |
+| `Hero_WallJump` | hero | Hero | traversal | UNIQUE. **P1.** Push off a wall on the hero's right. Temporary stand-in for `hero_walljump_r` | one-shot | 0.80 | n | `docs/anim-refs/hero_wall_jump.md` | EXISTS — Unity `Assets/_Game/Characters/Protagonist/Animations/Hero_WallJump.fbx`; added in `71f01fe` |
+| `Hero_CliffDive` | hero | Hero | traversal | UNIQUE. **P1.** Tuck into the cliff dive. Temporary stand-in for `hero_cliffdive_start` | one-shot | 0.40 | n | `docs/anim-refs/hero_cliff_dive.md` | EXISTS — Unity `Assets/_Game/Characters/Protagonist/Animations/Hero_CliffDive.fbx`; added in `71f01fe` |
+| `Hero_CliffDive_Loop` | hero | Hero | traversal | UNIQUE. **P1.** Follows `Hero_CliffDive`. Temporary stand-in for `hero_cliffdive` | loop | 0.53 | n | `docs/anim-refs/hero_cliff_dive.md` | EXISTS — Unity `Assets/_Game/Characters/Protagonist/Animations/Hero_CliffDive_Loop.fbx`; added in `71f01fe` |
+| `Hero_SelfCatch` | hero | Hero | traversal | UNIQUE. **P1.** Airborne catch, then landing; split or blend for a variable-length descent. Temporary stand-in for `hero_self_catch` | one-shot | 1.00 | n | `docs/anim-refs/hero_self_catch.md` | EXISTS — Unity `Assets/_Game/Characters/Protagonist/Animations/Hero_SelfCatch.fbx`; added in `71f01fe` |
 | `hero_hard_land` | hero | Hero | react | UNIQUE. Missed self-catch on a marked hard floor | one-shot | 0.50 | n | GDD §5.1 | needed |
 | `hero_ability_wheelstep_1` | hero | Hero | attack | REUSED-WITH-RETARGET: iris_cartwheel_palm_spin; retarget to hero, retain right-hand katana. Startup 0.15 s | one-shot | 0.30 | n | GDD §10.2; `boss-sector2-iris.md` §9 | needed |
 | `hero_ability_wheelstep_2` | hero | Hero | attack | REUSED-WITH-RETARGET: iris_cartwheel_rising_heel; retarget to hero. Second kick 0.30 s after the first | one-shot | 0.45 | n | GDD §10.2; `boss-sector2-iris.md` §9 | needed |
@@ -338,12 +343,14 @@ The hero clips `hero_deathblow_titan`, `hero_spectacle_parry` and `hero_spectacl
 | `noa_slide_heel` | shared girl rig | Noa | attack | UNIQUE | one-shot | 1.90 | n | `boss-slot2-noa.md` §4, §12.1 | needed |
 | `noa_taunt_revolver` | shared girl rig | Noa | cinematic | UNIQUE | one-shot | 1.50 | n | `boss-slot2-noa.md` §12.1 | placeholder OK |
 | `noa_taunt_hat` | shared girl rig | Noa | cinematic | UNIQUE | one-shot | 1.50 | n | `boss-slot2-noa.md` §12.1 | placeholder OK |
-| `miyako_curse_bolt` | shared girl rig | Miyako | attack | REUSED-WITH-RETARGET: conductor_bolt_charge + conductor_bolt_launch; staff prop. Stretch | one-shot | 1.20 | n | GDD §6.5 | placeholder OK |
-| `miyako_staff_strike` | shared girl rig | Miyako | attack | REUSED-WITH-RETARGET: lian_glaive_combo_1; staff prop. Stretch | one-shot | 1.20 | n | GDD §6.5 | placeholder OK |
-| `miyako_heal` | shared girl rig | Miyako | attack | UNIQUE. Stretch | one-shot | 2.50 | n | GDD §6.5 | placeholder OK |
-| `miyako_sweet` | shared girl rig | Miyako | cinematic | UNIQUE. Stretch; looks away, then nods | one-shot | 3.50 | n | `cinematic-spec.md` §2.4 | placeholder OK |
-| `miyako_reunion` | shared girl rig | Miyako | cinematic | UNIQUE. Stretch; taps staff and checks the hero from a distance | one-shot | 4.00 | n | `cinematic-spec.md` §6.3 | placeholder OK |
+| `miyako_curse_bolt` | shared girl rig | Miyako | attack | REUSED-WITH-RETARGET: conductor_bolt_charge + conductor_bolt_launch; staff prop. Approved stretch Sector 4; M2, M4, M7 | one-shot | 1.20 | n | GDD §6.5 | placeholder OK |
+| `miyako_staff_strike` | shared girl rig | Miyako | attack | REUSED-WITH-RETARGET: lian_glaive_combo_1; staff prop. Approved stretch Sector 4; M1; M5 and M8 with retiming | one-shot | 1.20 | n | GDD §6.5 | placeholder OK |
+| `miyako_heal` | shared girl rig | Miyako | attack | UNIQUE. Approved stretch Sector 4; M3; M9 retimed to 2.00 s | one-shot | 2.50 | n | GDD §6.5 | placeholder OK |
+| `miyako_sweet` | shared girl rig | Miyako | cinematic | UNIQUE. Approved stretch Sector 4; required for her chosen-girl scenes because she is pickable; looks away, then nods | one-shot | 3.50 | n | `cinematic-spec.md` §2.4 | placeholder OK |
+| `miyako_reunion` | shared girl rig | Miyako | cinematic | UNIQUE. Approved stretch Sector 4; required for her chosen-girl scenes because she is pickable; taps staff and checks the hero from a distance | one-shot | 4.00 | n | `cinematic-spec.md` §6.3 | placeholder OK |
 | `hero_ability_lantern_exchange` | hero | Hero | attack | REUSED-WITH-RETARGET: hero_scrap_intake. Miyako; stretch | one-shot | 0.60 | n | GDD §10.2 | placeholder OK |
+| `miyako_lantern_burst` | shared girl rig | Miyako | attack | REUSED-WITH-RETARGET: `miyako_heal` start pose; plant the staff. **P4. FLAG — PROPOSED addition** from the approved Miyako spec §7.1; M6 lantern burst. Adapt, or use a placeholder | one-shot | 2.20 | n | `sector4-miyako-stretch-spec.md` §4.4, §7.1 | placeholder OK |
+| `miyako_intro` | shared girl rig | Miyako | cinematic | UNIQUE. **P4. FLAG — PROPOSED addition** from the approved Miyako spec §7.1; taps staff at 1.00 s, holds ready pose. Retry uses the first part, retimed. Fallback: `girl_shared_idle_combat` | one-shot | 6.00 | n | `sector4-miyako-stretch-spec.md` §4.6, §7.1; `cinematic-spec.md` §11.3 | placeholder OK |
 | `lian_horse_ride` | shared girl rig | Lian | cinematic | UNIQUE. Stretch horse entrance | loop | 2.00 | n | `boss1-duelist-spec.md` §9 | placeholder OK |
 | `lian_horse_dismount` | shared girl rig | Lian | cinematic | UNIQUE. Stretch horse entrance | one-shot | 1.50 | n | `boss1-duelist-spec.md` §9 | placeholder OK |
 | `horse_run` | mechanical horse | Mechanical horse | locomotion | UNIQUE. Stretch horse entrance; separate horse rig | loop | 0.60 | n | `boss1-duelist-spec.md` §9 | placeholder OK |
@@ -365,18 +372,18 @@ Each clip id is counted once. The usage columns and the work columns are two dif
 
 - **Author new:** a new clip, whether UNIQUE or SHARED.
 - **Adapt:** a REUSED-WITH-RETARGET clip, or an existing mockup clip that must be imported, retargeted and retimed.
-- **Reuse as-is:** only the Unity idle needs no new animation work. Playing a shared clip on another character adds no delivery and is not counted again.
+- **Reuse as-is:** the Unity idle and the five hero parkour clips from `71f01fe` need no new animation work. The parkour clips still need Animator wiring and validation in Unity. Playing a shared clip on another character adds no delivery and is not counted again.
 
 ### Per priority tier
 
 | Tier | Total | UNIQUE | SHARED | REUSED-WITH-RETARGET | Author new | Adapt derived clip | Adapt existing mockup | EXISTS in Unity | Status: needed | Status: placeholder OK |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | P0 | 69 | 38 | 28 | 3 | 45 | 3 | 21 | 0 | 45 | 3 |
-| P1 | 33 | 18 | 5 | 10 | 23 | 10 | 0 | 0 | 30 | 3 |
+| P1 | 38 | 23 | 5 | 10 | 23 | 10 | 0 | 5 | 30 | 3 |
 | P2 | 74 | 39 | 31 | 4 | 70 | 4 | 0 | 0 | 72 | 2 |
 | P3 | 33 | 25 | 0 | 8 | 25 | 8 | 0 | 0 | 31 | 2 |
-| P4 | 62 | 46 | 5 | 11 | 50 | 11 | 0 | 1 | 23 | 38 |
-| **All** | 271 | 166 | 69 | 36 | 213 | 36 | 21 | 1 | 201 | 48 |
+| P4 | 64 | 47 | 5 | 12 | 51 | 12 | 0 | 1 | 23 | 40 |
+| **All** | 278 | 172 | 69 | 37 | 214 | 37 | 21 | 6 | 201 | 50 |
 
 ### Per character
 
@@ -384,7 +391,7 @@ The first columns count each clip under one owner, so they add up to the overall
 
 | Character | Owned clips | UNIQUE | SHARED | REUSED-WITH-RETARGET | Author new | Adapt (derived + mockup) | EXISTS in Unity | Uses in total |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Hero | 78 | 58 | 0 | 20 | 36 | 41 | 1 | 78 |
+| Hero | 83 | 63 | 0 | 20 | 36 | 41 | 6 | 83 |
 | Shared girl base | 60 | 0 | 55 | 5 | 55 | 5 | 0 | — |
 | Lian | 19 | 9 | 10 | 0 | 19 | 0 | 0 | 46 |
 | Iris | 13 | 9 | 3 | 1 | 12 | 1 | 0 | 44 |
@@ -395,16 +402,16 @@ The first columns count each clip under one owner, so they add up to the overall
 | Vela | 5 | 3 | 0 | 2 | 3 | 2 | 0 | 62 |
 | Mireille | 9 | 8 | 0 | 1 | 8 | 1 | 0 | 41 |
 | Noa | 16 | 13 | 0 | 3 | 13 | 3 | 0 | 50 |
-| Miyako | 5 | 3 | 0 | 2 | 3 | 2 | 0 | 5 |
+| Miyako | 7 | 4 | 0 | 3 | 4 | 3 | 0 | 7 |
 | Mechanical horse | 3 | 3 | 0 | 0 | 3 | 0 | 0 | 3 |
-| **All** | 271 | 166 | 69 | 36 | 213 | 57 | 1 | — |
+| **All** | 278 | 172 | 69 | 37 | 214 | 58 | 6 | — |
 
 ### Estimated production workload
 
-- **Whole list:** 271 clips. About **213** need new authoring and **57** can be adapted (36 derived from other clips, 21 from the existing mockup); **1** is already in Unity.
-- **Default path, P0–P2:** 176 clips: **138** new, **38** adapted, **0** already in Unity. The one integrated Unity idle is counted under P4 with the lounge clips, but it is available now as a temporary hero idle.
+- **Whole list:** 278 clips. About **214** need new authoring and **58** can be adapted (37 derived from other clips, 21 from the existing mockup); **6** are already in Unity.
+- **Default path, P0–P2:** 181 clips: **138** new, **38** adapted, **5** already in Unity. The integrated Unity idle is counted under P4 with the lounge clips, but it is available now as a temporary hero idle.
 - If Mixamo or another animation library is used, about **35** of the new clips could start from library motion, mainly locomotion, basic jumps, unarmed hits and simple gestures. Cleanup and hand placement are still required.
-- **32** of the new clips are marked placeholder OK and can be deferred. Peter chose full scope with no cuts, so they remain in the list.
+- **33** of the new clips are marked placeholder OK and can be deferred. Peter chose full scope with no cuts, so they remain in the list.
 
 ## Existing assets checked
 
@@ -416,6 +423,9 @@ The first columns count each clip under one owner, so they add up to the overall
 | `hero-animation-mockup/fbx/HeroRobot.fbx` | 23 hero clips at 60 FPS, in place | Listed above as EXISTS — mockup. The extra `Attack_Light1_Whiff` is not required by the current moveset |
 | `hero-animation-mockup/fbx/MobRobot.fbx` | 12 mob robot clips | Squad robots; not boss clips |
 | `Assets/_Game/Art/Characters/Placeholders/RobotInfiltrator/` | Meshy `Walking` (1.03 s) and `Running` (0.63 s); the base FBX only has a one-frame rest pose | Robot infiltrator only; not counted as hero or boss clips |
+| `Assets/_Game/Characters/Protagonist/Animations/` | Five P1 parkour clips added in **`71f01fe`**, unchanged at **`ee93c44`**: `Hero_WallRun.fbx`, `Hero_WallJump.fbx`, `Hero_CliffDive.fbx`, `Hero_CliffDive_Loop.fbx` and `Hero_SelfCatch.fbx`, with `.events.json` sidecars. At `ee93c44`, nothing references their GUIDs | Hero; five separate rows in P1 |
+
+Later commit **`16113e7`** added ten more P0 hero clips under their existing list ids: `hero_dash_b`, `hero_dash_f`, `hero_dash_l`, `hero_dash_r`, `hero_fall`, `hero_idle_combat`, `hero_jump`, `hero_land`, `hero_run` and `hero_walk`. Their rows and the totals above have not been resynchronized to that batch.
 
 No standalone `.anim` files and no boss Animator Controllers were found. The EXISTS entries in GDD §4.7 refer to gameplay mechanics in the player controller, not to animation clips.
 
@@ -456,6 +466,7 @@ The Build readiness lists count only the new clips each boss adds beyond earlier
 | Mireille | `boss-slot1-mireille.md` | 2, plus 4 Target and 1 optional | 3, plus 5 Target | **Mismatch +1.** Pirouette and En Garde match. The right-arm guard layer is counted here as an adapted clip. The five Target clips include the optional dance walk. |
 | Noa | `boss-slot2-noa.md` | 11, including Target | 13, including the same Target clips | **Mismatch +2.** This list follows her newer Build readiness list: intro and phase-transition clips were added, the lasso was split in two, and the pistol-whip and roundhouse now reuse other clips. The extras are two mirrored clips, `noa_twin_shot_left` and `noa_pistol_whip_left`, which can be Unity mirror states. Of the 11 source clips, 8 are in P3 and 3 Target clips are in P4 (front kick, sliding heel and hero pulled reaction). P4 also keeps Noa's two taunts from §12.1, which the Build readiness list omits. |
 | Lian | `boss1-duelist-spec.md` §9 | 32 shared + 2 Lian body + 2 facial poses + 1 hero deathblow | 32 shared + 2 Lian body + 1 hero deathblow | **Match** for body clips. No separate Build readiness clip list; compared with §9. Facial poses are blend shapes and are not counted. The horse entrance remains stretch. |
+| Miyako | `sector4-miyako-stretch-spec.md` §7.1 | 7, plus 1 hero ability | 7, plus 1 hero ability | **Match.** Five clips were already listed. Added **`miyako_lantern_burst`** and **`miyako_intro`**, both **FLAG — PROPOSED**, P4. No other Miyako clip named in that spec was missing. Her locomotion, reactions, phase transitions and gear-tear reuse shared clips, which add no new deliveries |
 | Heptarch Engine | `boss-final-heptarch.md` §9 | 32 MVP engine clips + 4 Target engine clips | 33 P2 engine clips + 4 Target engine clips | **Mismatch +1.** No separate Build readiness clip list; compared with §9. Added `heptarch_phase_transition` for the rise and re-arm described in §6.3. |
 
 ## Gaps and conflicts found in the source docs
@@ -478,9 +489,11 @@ The moves below have no named clip in a source animation section. This document 
 | Conductor reuse | Astra §9 says Vela reuses everything; the later Vela fight doc gives Vela her own attacks | Titan module remains shared; Vela's Phase 1 follows her own doc |
 | Noa | Her earlier §12.1 animation list and her newer Build readiness list specify different clips for several attacks | Noa uses the shared break clips for knockdown and getting up; N7 shots reuse her other shot clips |
 | Cinematics | MVP uses text cards, portraits and position lerps; character animation is Target | All dedicated story clips are P4. Rival steps reuse shared walks and backsteps |
-| Miyako and Lian's horse entrance | Stretch content has no detailed animation timing | P4 estimates. Miyako remains the optional Sector 4 boss, not the final boss |
+| Miyako and Lian's horse entrance | Lian's horse entrance has no detailed animation timing | P4 clips. Peter approved Miyako on Jan 1, 2027 as the pickable ninth girl and the Sector 4 boss; her clips follow §7.1 of her approved spec. The horse entrance remains stretch |
 | Squad robots, turrets and drones | Outside the hero-and-boss scope of this list | Not counted; schedule with the modeler's robot queue |
+
+**Parkour overlap:** the five clips from `71f01fe` are counted as separate rows because their Unity names differ from the seven earlier P1 traversal entries. The earlier entries remain for the separate left-side clips and the original planned lengths. This makes the inventory **278** entries. If the five Unity clips were instead folded into the five corresponding right-side, cliff-dive and self-catch entries, the inventory would contain **273** entries. Resolve this overlap before the modeler authors duplicate parkour clips.
 
 Levels 7–10 change cooldowns, damage and posture only and need no new clips. Ability refinements, Mireille's echoes, projectiles, operator flicker and Titan scaling are VFX, UI or code changes.
 
-Written with Grok Bot, Jan 1, 2027.
+Written with Grok Bot, Jan 1, 2027; revised the same day for the hero parkour and Miyako clips.

@@ -4292,3 +4292,8 @@ Previews in (local)
 - Source rig: Iris Glaive_Salute Iris_Outfit.fbx.
 - No external motion capture or animation library.
 - Credits: no Tripo or Meshy credits used for these clips.
+
+## Home base growth modules
+
+- Hand-built. No generative tools.
+- Jam World & Level Artist, Jan 1, 2027: 17 home-base module meshes and the HomeBase atlas textures, made procedurally in Blender and Pillow. No generative image or 3D models.

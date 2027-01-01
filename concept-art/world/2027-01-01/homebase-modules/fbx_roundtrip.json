@@ -1,0 +1,98 @@
+[
+  {
+    "file": "hb_caster_tier0_base.fbx",
+    "ok": true,
+    "lod0_tris": 124,
+    "uv_layers": 2
+  },
+  {
+    "file": "hb_caster_tier1_addon.fbx",
+    "ok": true,
+    "lod0_tris": 144,
+    "uv_layers": 2
+  },
+  {
+    "file": "hb_caster_tier2_addon.fbx",
+    "ok": true,
+    "lod0_tris": 232,
+    "uv_layers": 2
+  },
+  {
+    "file": "hb_caster_tier3_addon.fbx",
+    "ok": true,
+    "lod0_tris": 200,
+    "uv_layers": 2
+  },
+  {
+    "file": "hb_e1_trophy_gallery_6x8.fbx",
+    "ok": true,
+    "lod0_tris": 676,
+    "uv_layers": 2
+  },
+  {
+    "file": "hb_e2_caster_bay_6x8.fbx",
+    "ok": true,
+    "lod0_tris": 752,
+    "uv_layers": 2
+  },
+  {
+    "file": "hb_e3_portrait_lounge_14x8.fbx",
+    "ok": true,
+    "lod0_tris": 880,
+    "uv_layers": 2
+  },
+  {
+    "file": "hb_e4_lantern_annex_6x8.fbx",
+    "ok": true,
+    "lod0_tris": 724,
+    "uv_layers": 2
+  },
+  {
+    "file": "hb_portrait_wall_9slots.fbx",
+    "ok": true,
+    "lod0_tris": 504,
+    "uv_layers": 2
+  },
+  {
+    "file": "hb_printer_tier0_base.fbx",
+    "ok": true,
+    "lod0_tris": 408,
+    "uv_layers": 2
+  },
+  {
+    "file": "hb_printer_tier1_addon.fbx",
+    "ok": true,
+    "lod0_tris": 276,
+    "uv_layers": 2
+  },
+  {
+    "file": "hb_printer_tier2_addon.fbx",
+    "ok": true,
+    "lod0_tris": 204,
+    "uv_layers": 2
+  },
+  {
+    "file": "hb_printer_tier3_addon.fbx",
+    "ok": true,
+    "lod0_tris": 388,
+    "uv_layers": 2
+  },
+  {
+    "file": "hb_return_pad_2x2.fbx",
+    "ok": true,
+    "lod0_tris": 116,
+    "uv_layers": 2
+  },
+  {
+    "file": "hb_sliding_wall_panel_4x4.fbx",
+    "ok": true,
+    "lod0_tris": 104,
+    "uv_layers": 2
+  },
+  {
+    "file": "hb_trophy_plinth_1x1.fbx",
+    "ok": true,
+    "lod0_tris": 168,
+    "uv_layers": 2
+  }
+]

@@ -20,4 +20,4 @@ Five original procedural ambience loops in 48 kHz, 24-bit stereo PCM WAV. Stereo
 Each entire file is a seamless loop. The last sample flows directly into the first; there is no extra silent padding and no fade at the boundaries. Enable Loop on the AudioSource. In Unity, use Compressed In Memory or Streaming with Vorbis at high quality. Crossfade between locations over about 1–2 seconds. Fade out the boss pre-fight drone when the fight starts.
 
 ## Regeneration
-Run /workspace/jam-audio/sfx/.venv/bin/python make_ambience_2027-01-01.py (Python 3 with numpy, scipy and soundfile, plus ffmpeg). It writes into its own folder or the folder given as the first argument.
+Run python3 make_ambience_2027-01-01.py (Python 3 with numpy, scipy and soundfile, plus ffmpeg). It writes into its own folder or the folder given as the first argument.

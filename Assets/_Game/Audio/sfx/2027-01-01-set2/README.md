@@ -39,6 +39,6 @@
 Each whole file is one loop. The noise, modulation and tones are periodic, and individual footsteps and sparks wrap around the end. Loops are not faded at their edges, because a fade would create a dip every cycle. In Unity, enable Loop on the AudioSource. For rail grinding, play rail_grind_start, crossfade into rail_grind_loop after about 0.1–0.15 s, and on release fade out the loop over about 0.05–0.08 s while playing rail_grind_stop.
 
 ## Regeneration and use
-Run /workspace/jam-audio/sfx/.venv/bin/python make_sfx_2027-01-01_set2.py (Python 3 with numpy, scipy and soundfile). This standalone script writes into its own folder, or into the folder passed as its first argument.
+Run python3 make_sfx_2027-01-01_set2.py (Python 3 with numpy, scipy and soundfile). This standalone script writes into its own folder, or into the folder passed as its first argument.
 
 Relative levels are baked into the files. Play hits on hit confirmation at the start of hit-stop. Use the hit-stop values in the GDD on claude-mode: 40 ms for light hits, 70 ms for heavy hits and 100 ms for parries. Use the 70 ms heavy value for robot heavy hits, posture breaks and deathblows unless the GDD defines separate values for them. Bass and ringing tails continue naturally after hit-stop ends. These are placeholder sounds awaiting a listening pass in game.

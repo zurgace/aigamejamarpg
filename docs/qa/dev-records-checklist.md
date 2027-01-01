@@ -154,7 +154,7 @@ For every generated image, 3D model, animation, or other generated asset:
 
 The following location is proposed. The team should confirm it in the first work-log entry.
 
-- **Main location:** a private folder, `jam-dev-records/`, in a storage location Peter chooses. While development runs only on cloud compute, collect files in `/workspace/jam-dev-records/` on the cloud box and copy them to the main location regularly.
+- **Main location:** a private folder, `jam-dev-records/`, in a storage location Peter chooses. While development runs only on cloud compute, collect files in `jam-dev-records/` and copy them to the main location regularly.
 - **Backup:** a second copy on a different device or in a private cloud storage account. A second folder on the same disk doesn't count as a backup.
 
 ```text

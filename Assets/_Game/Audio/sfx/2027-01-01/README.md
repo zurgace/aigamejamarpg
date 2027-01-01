@@ -27,7 +27,7 @@
 
 ## Regeneration
 Use Python 3 with numpy, scipy and soundfile:
-`/workspace/jam-audio/sfx/.venv/bin/python make_sfx_2027-01-01.py`
+`python3 make_sfx_2027-01-01.py`
 The script is standalone and writes into its own folder unless another output folder is passed as the first argument. Seeded noise makes regeneration repeatable.
 
 ## Suggested use
@@ -39,4 +39,4 @@ The script is standalone and writes into its own folder unless another output fo
 - Levels are baked in per category: footsteps peak at -14 to -15.5 dBFS, whiffs at -10 to -10.5 dBFS, sprint whooshes at -7 to -8.5 dBFS, parries at -2.5 dBFS and hits at -1.5 dBFS. Do not normalize footsteps up to the level of the hits.
 - Unity import: Force To Mono, Decompress On Load, Preload Audio Data.
 
-The Unity mixer and music-ducking details remain as described in `/workspace/jam-audio/sfx/proto/README.md`. These are placeholder sounds awaiting a listening pass in game.
+The Unity mixer and music-ducking details remain as described in `docs/audio/unity-audio-integration.md`. These are placeholder sounds awaiting a listening pass in game.

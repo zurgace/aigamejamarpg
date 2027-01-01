@@ -3101,3 +3101,72 @@ Total for this revision: 5 of 5 passes.
 - In the side view, the leather holder covers the junction between the hilt and scabbard, making the upper katana slightly unclear.
 - The back-view leather straps are visible, but the katana attachment differs somewhat in shape between views.
 - The gap between the hands of the back and three-quarter views is small, although they no longer touch.
+
+## AI disclosure entry: boss-girl plug-suit underlayer turnarounds, 2027-01-01
+
+Plug-suit underlayer turnarounds for the nine boss girls (Rhea, Astra, Kaede, Noa, Iris, Vela, Mireille, Miyako, Lian). The suit is the full-body pilot-style layer shown after the protagonist's astral hand tears off a girl's gear. Peter referenced the Evangelion plug suit as the idea; every suit here is an original design, with no head clips, no Evangelion chest or wrist shapes and no Evangelion colour blocking. Elf owns the final boss designs, so these are placeholders. Nothing was committed to GitHub. No files from zurgace/placeholder-mmo were used. No jobs ran on Peter's PCs.
+
+## Tools
+
+- Grok Bot built-in cloud image generation (GenerateImage). Every generation was a cloud call. The tool does not expose a seed. 16:9 outputs are 1280x720 JPEG.
+- Local processing on the box used Python with Pillow and NumPy only: JPEG-to-PNG conversion and one selective colour adjustment on Vela (below). These steps are not generation passes.
+
+## Reference images
+
+Each pass-1 sheet used that girl's final turnaround as the reference for face, hair and palette:
+
+- Rhea: rhea_turnaround_v3_pigtails.png
+- Astra: astra_turnaround_v3.png
+- Kaede: kaede_turnaround_v2.png
+- Noa: noa_turnaround_v2.png
+- Iris: iris_turnaround.png
+- Vela: vela_turnaround_v2.png
+- Mireille: mireille_turnaround_v2.png
+- Miyako: miyako_turnaround.png
+- Lian: glaive_turnaround.png
+
+Later passes edited that girl's own previous pass. Rhea pass 2 also used her final turnaround, Kaede pass 2 also used her final turnaround, and Miyako pass 3 also used Kaede pass 2 as a glove guide.
+
+## Passes
+
+A pass is one GenerateImage call for that girl. The cap is 4 per girl. 15 calls in total.
+
+| Girl | Passes | Cap | Final |
+|---|---|---|---|
+| Rhea | 2 | 4 | Pass 2 |
+| Astra | 1 | 4 | Pass 1 |
+| Kaede | 3 | 4 | Pass 3 |
+| Noa | 1 | 4 | Pass 1 |
+| Iris | 1 | 4 | Pass 1 |
+| Vela | 1 | 4 | Pass 1, with a local indigo brightening |
+| Mireille | 2 | 4 | Pass 2 |
+| Miyako | 3 | 4 | Pass 3 |
+| Lian | 1 | 4 | Pass 1 |
+
+- Rhea pass 1 (attempts/rhea_p1.jpg) kept her heavy gauntlets, shin armor and a backpack unit, so it read as outer armor rather than an underlayer. Pass 2 (attempts/rhea_p2.jpg) made it a slim suit with modest forearm guards and no backpack. Used.
+- Mireille pass 1 (attempts/mireille_p1.jpg) had bare hands. Pass 2 (attempts/mireille_p2.jpg) added plum gloves. Used.
+- Miyako pass 1 (attempts/miyako_p1.jpg) and pass 2 (attempts/miyako_p2.jpg) both had bare hands. Pass 3 (attempts/miyako_p3.jpg) added soft pink gloves. Used.
+- Kaede pass 1 (attempts/kaede_p1.jpg) was mostly white with stacked light-blue shoulder plates, which leaned toward an Evangelion-like look. Pass 2 (attempts/kaede_p2.jpg) added deep indigo side panels, but the stacked shoulder plates stayed. Pass 3 (attempts/kaede_p3.jpg) replaced them with single smooth deep indigo shoulder caps. Used.
+- Astra, Noa, Iris, Vela and Lian were accepted from pass 1.
+
+## Local colour adjustment (Vela)
+
+Vela's pass-1 suit indigo measured about #213085 on the thigh, darker than her reference suit (about #2D49DB) and the locked #2F55D4. A selective HSV adjustment brightened only mid-value, saturated blue pixels (hue 215-250, saturation above 0.45, value above 0.36), using value gamma 0.36 and saturation x1.08. The thigh now measures about #2A5AB1 and the torso about #3550D0. Her dark hair, the lime lines, skin and background were left alone. Output saved as attempts/vela_p1_recolor.png. No painting was done.
+
+## Final sheets
+
+All are 1280x720 PNG, front, left-facing side, back and three-quarter views in A-pose, plain light grey background, no text.
+
+- final/rhea_plugsuit.png
+- final/astra_plugsuit.png
+- final/kaede_plugsuit.png
+- final/noa_plugsuit.png
+- final/iris_plugsuit.png
+- final/vela_plugsuit.png
+- final/mireille_plugsuit.png
+- final/miyako_plugsuit.png
+- final/lian_plugsuit.png
+
+## Prompts
+
+The prompt text for every pass is in prompts/: <name>_p1.txt for all nine, rhea_p2.txt, mireille_p2.txt, miyako_p2.txt, kaede_p2.txt, miyako_p3.txt and kaede_p3.txt.

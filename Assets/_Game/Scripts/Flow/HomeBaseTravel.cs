@@ -90,8 +90,14 @@ namespace Game.Flow
             var vitals = motor != null ? motor.GetComponent<PlayerVitals>() : null;
             if (!run.InRun || motor == null || vitals == null || !vitals.IsAlive)
                 return;
-            if (GearTearSequence.IsPlaying || DeathScreen.IsOpen || PauseMenu.IsPaused || BossFightNearby(motor.transform) || Game.Enemies.SquadTrigger.AnyEncounterActive())
+            if (GearTearSequence.IsPlaying || DeathScreen.IsOpen || PauseMenu.IsPaused)
                 return;
+            if (BossFightNearby(motor.transform) || Game.Enemies.SquadTrigger.AnyEncounterActive())
+            {
+                Game.UI.CombatHud.ShowPrompt("Can't link to base during combat");
+                Show("Can't link to base during combat");
+                return;
+            }
             if (!Application.CanStreamedLevelBeLoaded(GameFlow.HomeBaseScene))
             {
                 Show("Home base scene is missing.");
@@ -263,17 +269,30 @@ namespace Game.Flow
 
         static void RestoreAtSavedPrinter(RunState run)
         {
-            var motor = FindAnyObjectByType<ThirdPersonPlayerController>();
-            if (motor == null || run == null || !run.HasReturnAnchor)
+            if (run == null || !run.HasReturnAnchor)
                 return;
-            var controller = motor.GetComponent<CharacterController>();
-            if (controller != null)
-                controller.enabled = false;
-            motor.transform.SetPositionAndRotation(run.ReturnPosition, run.ReturnRotation);
-            if (controller != null)
-                controller.enabled = true;
-            motor.ClearVelocity();
-            motor.SetCheckpoint(run.ReturnSpawnPosition);
+            string loaded = SceneManager.GetActiveScene().name;
+            bool atPrinterScene = loaded == run.ReturnScene;
+            bool atCheckpointScene = loaded == run.ReturnCheckpointScene || loaded == run.CheckpointScene;
+            var motor = FindAnyObjectByType<ThirdPersonPlayerController>();
+            if (motor != null && (atPrinterScene || atCheckpointScene))
+            {
+                Vector3 pos = atPrinterScene ? run.ReturnPosition : run.ReturnCheckpointPosition;
+                Quaternion rot = atPrinterScene ? run.ReturnRotation : motor.transform.rotation;
+                var controller = motor.GetComponent<CharacterController>();
+                if (controller != null)
+                    controller.enabled = false;
+                motor.transform.SetPositionAndRotation(pos, rot);
+                if (controller != null)
+                    controller.enabled = true;
+                motor.ClearVelocity();
+                run.RestoreCheckpoint(run.ReturnCheckpointId, run.ReturnCheckpointScene, run.ReturnCheckpointPosition);
+                motor.SetCheckpoint(run.ReturnSpawnPosition);
+                var vitals = motor.GetComponent<PlayerVitals>();
+                vitals?.RestoreTravelState(run.ReturnHp, run.ReturnPosture, run.ReturnFocus, run.ReturnCurse);
+                motor.GetComponent<KatanaCombatController>()?.RestoreCooldowns(run.ReturnQuickDrawCooldown, run.ReturnPistonCooldown, run.ReturnLanternCooldown);
+            }
+            run.ClearReturnAnchor();
         }
 
         void TickReturnPad()

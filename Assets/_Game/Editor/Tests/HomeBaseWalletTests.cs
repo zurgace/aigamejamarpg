@@ -126,14 +126,28 @@ namespace Game.Tests
         }
 
         [Test]
+        public void SquadClearBonusCreditsOnce()
+        {
+            Assert.IsTrue(_run.TryCreditSquadClear("S1", 7));
+            Assert.IsFalse(_run.TryCreditSquadClear("S1", 7));
+            Assert.AreEqual(7, _run.ScrapWallet);
+            Assert.AreEqual(7, _run.Xp);
+            Assert.IsTrue(_run.SquadCleared("S1"));
+        }
+
+        [Test]
         public void RetryKeepsWalletAndSpentBalance()
         {
             _run.AddXp(218);
             Assert.IsTrue(_run.TrySpendWallet(100));
+            var player = new GameObject("RetryWalletPlayer");
+            player.AddComponent<CharacterController>();
+            player.AddComponent<Game.Input.GameInputReader>();
+            var motor = player.AddComponent<Game.Player.ThirdPersonPlayerController>();
+            motor.RetryNow();
             Assert.AreEqual(118, _run.ScrapWallet);
             Assert.AreEqual(218, _run.Xp);
-            Assert.AreEqual(118, _run.ScrapWallet);
-            Assert.AreEqual(218, _run.Xp);
+            Object.DestroyImmediate(player);
         }
 
         [Test]

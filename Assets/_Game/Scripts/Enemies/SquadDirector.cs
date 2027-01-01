@@ -183,9 +183,10 @@ namespace Game.Enemies
                 Cleared = true;
                 Active = false;
                 var run = Game.Flow.RunState.Ensure();
-                run.MarkSquadCleared(SquadId);
                 if (!SuppressScrap)
-                    run.AddXp(ClearBonusXp);
+                    run.TryCreditSquadClear(SquadId, ClearBonusXp);
+                else
+                    run.MarkSquadCleared(SquadId);
                 Hint = $"{SquadId} cleared. Scrap {Game.Flow.RunState.Ensure().Scrap}.";
             }
         }

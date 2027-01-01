@@ -611,6 +611,15 @@ namespace Game.Flow
                 _clearedSquads.Add(squadId);
         }
 
+        public bool TryCreditSquadClear(string squadId, int bonus)
+        {
+            if (string.IsNullOrEmpty(squadId) || !_clearedSquads.Add(squadId))
+                return false;
+            if (bonus > 0)
+                AddXp(bonus);
+            return true;
+        }
+
         public bool SquadCleared(string squadId) => _clearedSquads.Contains(squadId);
 
         public void BeginGearTear(string sectorId, string bossId, string gearId, int scrap, string scrapSlot, string nextScene)

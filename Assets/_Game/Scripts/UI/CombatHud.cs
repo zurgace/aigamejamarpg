@@ -49,6 +49,12 @@ namespace Game.UI
             _levelToastUntil = Time.unscaledTime + 3.2f;
         }
 
+        public static void ShowPrompt(string toast)
+        {
+            var hud = FindAnyObjectByType<CombatHud>();
+            hud?.ShowToast(toast);
+        }
+
         void Update()
         {
             if (_queuedToasts.Count > 0 && !Game.Flow.GearTearSequence.IsPlaying && Time.unscaledTime >= _levelToastUntil)

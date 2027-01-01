@@ -103,7 +103,7 @@ MonoBehaviour:
   pauseOut: {fileID: 8300000, guid: b1d3aba61f4e4b729dc00a301dfc28d8, type: 3}
   captureDroneHoverLoop: {fileID: 8300000, guid: bab09002b6364849a80591a3e0d38764, type: 3}
   captureDroneTractor: {fileID: 8300000, guid: 67b504ebeb91465e8983929913aafa17, type: 3}
-  captureImpact: {fileID: 8300000, guid: 4be12076c9a04f58a73fd952b53e81ea, type: 3}
+  captureImpact: {fileID: 0}
   captureDroneFlyoff: {fileID: 8300000, guid: 4431a92231de4ba6b862ff460b1ad706, type: 3}
   printerUiOpen: {fileID: 8300000, guid: c43ba37aa38c406e80000de13431877a, type: 3}
   printerUiClose: {fileID: 8300000, guid: efc5c2f196024e28bfb59541e7d1bb2d, type: 3}

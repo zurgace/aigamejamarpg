@@ -3263,3 +3263,11 @@ Placeholder faceless protagonist for the Asmongold AI Game Jam 2027 entry (Unity
   - GDD v0.6.0 (`claude-mode` @ `3d67d52`) and `docs/design/sector1-greybox-spec.md`
   - Sector 1 concept palette & skybox refs (`palette_card_v2.png`, `skybox_sector1_skybridge_v2.jpg`)
   - Coordinator reference mapping (the coordinator reference mapping) summarizing public gamedev tip threads (`@cryptowluha`, `@gognaa`, `@boilerplatedev`); original implementations written from scratch with no copied assets or prompts.
+
+# AI disclosure entry: Protagonist hair material split (2027-01-01)
+
+- **Date:** 2027-01-01
+- **Deliverable:** `Assets/_Game/Characters/Protagonist/protagonist_rigged_hairslot.fbx`, `protagonist_rigged_idle_hairslot.fbx`, and `textures/protagonist_hair_tintbase_basecolor.png`. The hair is a separate `Hair_Tint` material with a light greyscale base. The rig stays 67 bones and the mesh stays 18,615 triangles.
+- **Tools Used:** Blender, to split the existing hair into its own material slot and write the greyscale hair base colour from the existing Tripo textures.
+- **Generative 3D Tools Used:** **None.** No new Tripo or Meshy generation. The source model is the existing Tripo protagonist already disclosed above.
+- **What changed:** Hair faces were assigned to `Hair_Tint`. Skin, clothes, katana, and the astral hand keep their previous materials. The six hair swatches tint only `Hair_Tint`.

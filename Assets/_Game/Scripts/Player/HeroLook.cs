@@ -40,7 +40,7 @@ namespace Game.Player
                 handAnchor.transform.SetParent(visual.LeftHand, false);
                 handAnchor.transform.localPosition = new Vector3(0f, 0f, 0.08f);
                 LeftPalm = handAnchor.transform;
-                // TODO: hair is not a separate mesh or material on protagonist_rigged.fbx, so the hair picker cannot tint it yet.
+                ApplyHair();
                 return;
             }
 
@@ -89,6 +89,26 @@ namespace Game.Player
             if (_hair != null)
             {
                 Game.Greybox.GreyboxPlay.Tint(_hair.gameObject, HairPalette.Current);
+            }
+            TintHairSlot();
+        }
+
+        void TintHairSlot()
+        {
+            var block = new MaterialPropertyBlock();
+            foreach (var renderer in GetComponentsInChildren<Renderer>(true))
+            {
+                var materials = renderer.sharedMaterials;
+                for (int i = 0; i < materials.Length; i++)
+                {
+                    var material = materials[i];
+                    if (material == null || material.name.IndexOf("Hair_Tint", System.StringComparison.Ordinal) < 0)
+                        continue;
+                    renderer.GetPropertyBlock(block, i);
+                    block.SetColor("_BaseColor", HairPalette.Current);
+                    block.SetColor("_Color", HairPalette.Current);
+                    renderer.SetPropertyBlock(block, i);
+                }
             }
         }
     }

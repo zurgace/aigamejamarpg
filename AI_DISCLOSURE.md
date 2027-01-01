@@ -3798,3 +3798,11 @@ Four placeholder hero clips committed in `cc34398`: hero_mantle, hero_strafe_l, 
 - hero_respawn: hero_land from batch 1, retimed from 0.200 s to 0.300 s. Quaternius Universal Animation Library Jump_Land_Rig, CC0 1.0.
 
 Ajian Motion BVH files are MIT, Copyright (c) 2026 Ajian Motion contributors. The Ajian demo character was not used. Tripo credits spent: 0. Meshy credits spent: 0. Sources are also listed in docs/animation/SOURCES_AND_LICENSES.md.
+
+# AI disclosure entry: P0 girl animation batch 1
+
+- Date: Jan 1, 2027 (ET)
+- Assets: girl_shared_idle_combat, girl_shared_walk, girl_shared_strafe_l, girl_shared_strafe_r, girl_shared_run, lian_leap_rise, lian_leap_air, plus anim-refs and key-pose sheet for 25 custom girl clips (not built).
+- Tools: Blender 4.3.2 (headless, box), retarget.py, retime_loop.py, motion_paths.py. Key poses were posed on the real Lian rig in Blender.
+- Sources: Quaternius Universal Animation Library (CC0 1.0); Ajian Motion move/side.bvh (MIT, notice in docs/animation/licenses/AJIAN_MIT_LICENSE.txt).
+- Credits used: none. No Tripo or Meshy generation.

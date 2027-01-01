@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "clip": "girl_shared_strafe_l",
+  "fbx": "girl_shared_strafe_l.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 25,
+  "duration": 0.8,
+  "events": [],
+  "metadata": {
+    "source": "Ajian move/side.bvh (MIT)",
+    "source_start": 1,
+    "source_end": 73,
+    "root": "inplace",
+    "postprocess": "rev_fwd",
+    "postprocess_input": "anim/p0/girls/work/side_step_src.fbx",
+    "mirrored": false,
+    "loop": true,
+    "placeholder": false,
+    "target_rig": "Lian_Outfit.fbx (67-bone shared girl rig)"
+  }
+}

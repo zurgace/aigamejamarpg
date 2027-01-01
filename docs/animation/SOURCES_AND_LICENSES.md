@@ -13,3 +13,10 @@ P0 batch 1 source credits (Jan 1, 2027)
   - hero_strafe_l: same side step, played backward then forward in time. Authored separately; not mirrored.
 - Quaternius Universal Animation Library, Jump_Land_Rig: CC0 1.0. hero_respawn is hero_land (batch 1) retimed from 0.200 s to 0.300 s.
 - Tripo credits spent: 0. Meshy credits spent: 0.
+
+# P0 girls batch 1 source credits (Jan 1, 2027)
+
+- Quaternius Universal Animation Library: CC0 1.0. Idle_Loop_Rig, Walk_Loop_Rig, Jog_Fwd_Loop_Rig, Jump_Start_Rig, Jump_Loop_Rig. Used for girl_shared_idle_combat, girl_shared_walk, girl_shared_run, lian_leap_rise, and lian_leap_air.
+- Ajian Motion, Motions/BVH/move/side.bvh: MIT License, Copyright (c) 2026 Ajian Motion contributors. See docs/animation/licenses/AJIAN_MIT_LICENSE.txt. Only the BVH motion was retargeted onto Lian. Used for girl_shared_strafe_l; girl_shared_strafe_r is mirrored from that clip.
+- Mixamo: not used.
+- Tripo credits spent: 0. Meshy credits spent: 0.

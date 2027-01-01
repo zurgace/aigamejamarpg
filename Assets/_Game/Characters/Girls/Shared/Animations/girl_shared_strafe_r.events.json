@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "clip": "girl_shared_strafe_r",
+  "fbx": "girl_shared_strafe_r.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 25,
+  "duration": 0.8,
+  "events": [],
+  "metadata": {
+    "source": "Ajian move/side.bvh (MIT), mirrored from girl_shared_strafe_l under the girl mirroring rule",
+    "source_start": 1,
+    "source_end": 73,
+    "root": "inplace",
+    "postprocess": "rev_fwd",
+    "postprocess_input": "anim/p0/girls/work/side_step_mirror.fbx",
+    "mirrored": true,
+    "loop": true,
+    "placeholder": false,
+    "mirror_note": "Mirrored from girl_shared_strafe_l under the girl mirroring rule (locomotion strafe). Glaive is a Unity RightHand socket attachment, so the grip follows the right hand.",
+    "target_rig": "Lian_Outfit.fbx (67-bone shared girl rig)"
+  }
+}

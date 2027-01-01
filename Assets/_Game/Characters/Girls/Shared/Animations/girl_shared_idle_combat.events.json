@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "clip": "girl_shared_idle_combat",
+  "fbx": "girl_shared_idle_combat.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 61,
+  "duration": 2.0,
+  "events": [],
+  "metadata": {
+    "source": "Quaternius Universal Animation Library (CC0)",
+    "source_action": "Idle_Loop_Rig",
+    "root": "inplace",
+    "postprocess": "retime",
+    "postprocess_input": "anim/p0/girls/work/girl_shared_idle_combat_raw.fbx",
+    "mirrored": false,
+    "loop": true,
+    "placeholder": false,
+    "target_rig": "Lian_Outfit.fbx (67-bone shared girl rig)"
+  }
+}

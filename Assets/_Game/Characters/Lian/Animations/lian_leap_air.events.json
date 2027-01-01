@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "clip": "lian_leap_air",
+  "fbx": "lian_leap_air.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 16,
+  "duration": 0.5,
+  "events": [],
+  "metadata": {
+    "source": "Quaternius Universal Animation Library (CC0)",
+    "source_action": "Jump_Loop_Rig",
+    "root": "inplace",
+    "postprocess": "retime",
+    "postprocess_input": "anim/p0/girls/work/lian_leap_air_raw.fbx",
+    "mirrored": false,
+    "loop": true,
+    "placeholder": false,
+    "target_rig": "Lian_Outfit.fbx (67-bone shared girl rig)"
+  }
+}

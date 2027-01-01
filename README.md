@@ -26,6 +26,7 @@ The Unity project lives at the repository root. Open it with **Unity 6000.7.1f1*
 
 - [`concept-art/placeholders/2027-01-01/`](concept-art/placeholders/2027-01-01/) — placeholder style tests from 2027-01-01. Elf owns the final boss designs.
 - [`concept-art/placeholders/2027-01-01/robot-girls/`](concept-art/placeholders/2027-01-01/robot-girls/) — robot-girl placeholders (final designs by Elf).
+- [`concept-art/placeholders/2027-01-01/robot-girls/weapons/`](concept-art/placeholders/2027-01-01/robot-girls/weapons/) — R-1 Striker, R-2 Lancer and R-3 Gunner weapon concept sheets.
 - [`concept-art/placeholders/2027-01-01/turnarounds/`](concept-art/placeholders/2027-01-01/turnarounds/) — placeholder hero, glaive and robot turnaround sheets.
 - [`concept-art/placeholders/2027-01-01/expressions/`](concept-art/placeholders/2027-01-01/expressions/) — placeholder hero and glaive expression sheets.
 - [`concept-art/world/2027-01-01/`](concept-art/world/2027-01-01/) — placeholder world concepts.

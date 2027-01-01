@@ -1584,3 +1584,183 @@ Match the flat cel-shaded anime style of the second reference: clean thin dark o
 - 2027-01-01: Key-location modeler notes (01, 03, 04) written by the Jam World & Level Artist Grok Bot (text drafted with AI; no images generated).
 - 2027-01-01: Proton/CachyOS Windows-build test recipe written by the Jam Build, QA & Submission Lead Grok Bot (text drafted with AI; not yet run on hardware).
 
+# 2027-01-01: Robot enemy weapon concept sheets
+
+## Tools
+
+- Grok Bot built-in cloud image generation (GenerateImage, Grok Imagine): all generated artwork.
+- Python with Pillow and NumPy: cropping, background normalization, mirroring, scaling, compositing, drawing the Gunner's final VFX panel, and adding labels. Script: `assemble_finals.py`. ImageMagick: inspecting images.
+- No jobs were run on Peter's PCs. Nothing was committed to git. No third-party licensed assets were added.
+
+Spec source: zurgace/aigamejamarpg, branch `claude-mode`, commit 816b3d9, `docs/design/sector1-encounters-spec.md`.
+
+## Passes and finals
+
+- R-1 Striker: 3 of 7 passes. Final: `concept-art/placeholders/2027-01-01/robot-girls/weapons/striker_weapon.png`.
+- R-2 Lancer: 3 of 7 passes. Final: `concept-art/placeholders/2027-01-01/robot-girls/weapons/lancer_weapon.png`.
+- R-3 Gunner: 4 of 7 passes. Final: `concept-art/placeholders/2027-01-01/robot-girls/weapons/gunner_weapon.png`.
+
+## Assembly
+
+All finals are 1920×1080 PNG sheets on light grey (239,239,239).
+
+- Striker: pass 2 side, top, VFX and scale views. The scale view was mirrored horizontally so the arm-blade sits on her right forearm.
+- Lancer: pass 2 side, top, cloaked and VFX views, plus pass 3 scale view. The top view's spearhead was narrowed to make an edge-on projection. The held spear was lengthened by inserting a plain shaft section, making it about 2.6 m for an assumed robot height of 1.75 m (the spec does not state the robot's height).
+- Gunner: pass 4 side, top, front and scale views. The attack-color panel was redrawn with the same white effects for readability.
+
+## Generation log
+
+### R-1 Striker — pass 1
+
+- File: striker_pass1.jpg (not committed)
+- Aspect ratio: 16:9
+- References:
+  - `concept-art/placeholders/2027-01-01/robot-girls/combat-android_r3_pick.jpg`
+  - `concept-art/placeholders/2027-01-01/robot-girls/turnarounds/combat_turnaround.png`
+- Notes: Clean sheet, but the robot holds the blade by hand like a sword instead of wearing an arm-blade; robot hips and thighs slimmer than the character pick.
+
+Prompt:
+
+> Weapon concept sheet for one short, wide arm-blade for the white-and-black combat android in the references. The arm-blade is about 1 meter long overall: a black and white forearm cuff that fits over the outer side of her right forearm, attached firmly to one broad, short, slightly tapered angular cleaver-like blade. The blade core is white with a black central ridge; the entire lower cutting edge is a bright glowing white strip; a second upper edge is a thicker black spine with two thin parallel bright red accent lines running along the blade. A few thin red lines also run around the cuff. Four elements arranged in a clean layout: (1) top-left, large horizontal orthographic SIDE view of the weapon alone, cuff on the left and blade tip pointing right, showing the broad face of the blade; (2) below it, horizontal orthographic TOP view of the same weapon alone at the same length and aligned, showing the thin flattened blade and the oval opening of the cuff; (3) on the right third of the image, full-height front-facing robot wearing and holding the same arm-blade on her right forearm, standing upright and squared, holding it low beside her thigh pointing down and slightly outward, other arm relaxed; (4) bottom-left, small VFX swatches on a dark charcoal rounded rectangle: a white crescent slash trail with the white blade edge glowing, and separately a low horizontal red circular ring and red glowing blade lines. Original game weapon concept sheet, same flat cel-shaded anime style as the two reference images: clean thin dark outlines, flat colors, crisp two-tone cel shading. Plain uniform light grey (#EFEFEF) background everywhere, no floor shadows. The weapon is original, made of a few large, simple, solid connected shapes suitable for a low-poly realtime game model; no floating parts, no tiny greebles. Every view shows exactly the same weapon design. The robot is the same clearly adult character from the references, fully covered in opaque armor, no skin, no nudity, non-sexual neutral standing pose, full body from head to feet visible, weapon and robot at a consistent realistic scale relative to each other. A single intact shoe heel under each foot. No text, no letters, no numbers, no labels, no logos, no branding. Generous spacing between elements; nothing cropped or overlapping.
+
+### R-1 Striker — pass 2
+
+- File: striker_pass2.jpg (not committed)
+- Aspect ratio: 16:9
+- References:
+  - `concept-art/placeholders/2027-01-01/robot-girls/combat-android_r3_pick.jpg`
+  - `concept-art/placeholders/2027-01-01/robot-girls/turnarounds/combat_turnaround.png`
+  - striker_pass1.jpg (not committed)
+- Notes: Arm-blade now mounted on the forearm, but on her left arm; cuff differs slightly from isolated views. Selected for the final; the scale view was mirrored to put the blade on her right arm.
+
+Prompt:
+
+> Corrected weapon concept sheet based on the third reference image, keeping the same clean layout and the same white, black and red blade design. The first two reference images define the character. Make these changes:
+> 1) The robot must WEAR the weapon as a forearm arm-blade, not hold a sword handle. Remove any sword handle from the scale view. The black-and-white cuff is strapped snugly around the outside of her right forearm, between elbow and wrist, and the broad blade is rigidly fixed to that cuff and extends straight past the back of her right hand. Her open right hand remains visible underneath the blade with relaxed fingers. Her left arm has no weapon.
+> 2) Make both isolated weapon views match that design: the rear of the weapon is a hollow open forearm cuff, a large oval tube in which the forearm fits, rigidly connected to the same broad short blade. Show a small hollow cuff opening.
+> 3) Match the first reference's body proportions: full rounded wide hips, thick thighs, narrow shoulders. The robot stands upright, neutral, arm held low.
+> 4) Shorten and widen the blade slightly so it reads as a short wide arm-blade, about the length from her elbow to a little beyond her hand; overall length roughly half her height.
+> Keep: large horizontal orthographic side view at upper left; equally long aligned orthographic top view directly beneath it; full-body robot on the right; dark VFX panel at lower left with a white crescent slash and a separate red circular sweep ring. Bright white glowing cutting edge along the lower edge, thin red accent lines on the black upper spine. Original game weapon concept sheet, same flat cel-shaded anime style as the two reference images: clean thin dark outlines, flat colors, crisp two-tone cel shading. Plain uniform light grey (#EFEFEF) background everywhere, no floor shadows. The weapon is original, made of a few large, simple, solid connected shapes suitable for a low-poly realtime game model; no floating parts, no tiny greebles. Every view shows exactly the same weapon design. The robot is the same clearly adult character from the references, fully covered in opaque armor, no skin, no nudity, non-sexual neutral standing pose, full body from head to feet visible, weapon and robot at a consistent realistic scale relative to each other. A single intact shoe heel under each foot. No text, no letters, no numbers, no labels, no logos, no branding. Generous spacing between elements; nothing cropped or overlapping.
+
+### R-1 Striker — pass 3
+
+- File: striker_pass3.jpg (not committed)
+- Aspect ratio: 3:4
+- References:
+  - `concept-art/placeholders/2027-01-01/robot-girls/combat-android_r3_pick.jpg`
+  - `concept-art/placeholders/2027-01-01/robot-girls/turnarounds/combat_turnaround.png`
+  - striker_pass1.jpg (not committed)
+  - striker_pass2.jpg (not committed)
+- Notes: Blade is on the correct right arm, but the connection from cuff to blade is unclear and appears partly hand-held.
+
+Prompt:
+
+> Single full-body scale illustration of the original adult white-and-black combat android from the first two references, viewed straight from the front, standing upright in a neutral squared pose. Preserve her design exactly: white bob-shaped helmet, black face with thin cyan visor, white armor, black joints, narrow shoulders, full wide hips and thick thighs as in the first reference, white heeled mechanical feet with one heel each. She wears ONE short wide arm-blade on HER RIGHT forearm, which appears on the LEFT side of the image. Copy the attached-blade construction from the fourth image but put it on the image-left arm. Copy the blade shape and colors exactly from the weapons in the third image: black cuff strapped around the forearm, white cuff plate, broad white blade with black upper spine, two thin red lines along the spine, white glowing lower cutting edge, angled tip. The cuff wraps snugly around her right forearm and the blade is fixed to the outside of the forearm, extending past her relaxed open hand. No hand grip. Her right arm hangs low, blade pointing down and outward. The entire arm-blade from the rear of the cuff to the tip is about half her body height. Her other arm, on the image-right, hangs relaxed and empty. Whole body and weapon visible with margins. Same flat cel-shaded anime style, clean thin dark outlines, two-tone shading. Plain uniform light grey background, no shadows. Fully covered opaque armor, no skin, livestream-safe. No text, no logos.
+
+### R-2 Lancer — pass 1
+
+- File: lancer_pass1.jpg (not committed)
+- Aspect ratio: 16:9
+- References:
+  - `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_final_r2v2.jpg`
+  - `concept-art/placeholders/2027-01-01/robot-girls/turnarounds/infiltrator_turnaround.png`
+- Notes: Side and top views are nearly identical; held spear is shorter than the requested 1.5 body heights; VFX lane is only a thin line.
+
+Prompt:
+
+> Weapon concept sheet for one long spear for the matte black-and-gold infiltrator android in the references. The spear is 2.6 meters long, about 1.5 times the robot's height: a straight slender matte black shaft with simple gold rings, a black wrapped central grip, a single elongated diamond-shaped black spearhead with gold collar and a bright white tip, and a short blunt gold butt cap. Thin red accent lines run along the base of the spearhead and partway down the upper shaft. Two sweeping side edges make the spearhead able to cut as well as thrust. Layout: the left two-thirds contain (1) at the top, a large horizontal orthographic SIDE view of the whole spear alone, spearhead pointing right; (2) below it, the same spear alone in orthographic TOP view, same length and aligned, showing the flat upper face; (3) below that, a CLOAKED state of the exact same spear, same side view and length, rendered as a faint translucent distorted shimmer with a dotted cyan outline, still recognizable, with no white or red glow. Right third: (4) full-height front-facing robot standing in a neutral upright pose, holding the same spear diagonally across the front of her body with one hand, spearhead up, entire spear visible. Bottom-left/center beneath the cloaked spear: (5) a small dark charcoal swatch area with three simple effects: a white straight thrust streak from a white spear point, a red straight floor lane with a small red triangle, and a red circular sweep ring. Original game weapon concept sheet, same flat cel-shaded anime style as the two reference images: clean thin dark outlines, flat colors, crisp two-tone cel shading. Plain uniform light grey (#EFEFEF) background everywhere, no floor shadows. The weapon is original, made of a few large, simple, solid connected shapes suitable for a low-poly realtime game model; no floating parts, no tiny greebles. Every view shows exactly the same weapon design. The robot is the same clearly adult character from the references, fully covered in opaque armor, no skin, no nudity, non-sexual neutral standing pose, full body from head to feet visible, weapon and robot at a consistent realistic scale relative to each other. A single intact shoe heel under each foot. No text, no letters, no numbers, no labels, no logos, no branding. Generous spacing between elements; nothing cropped or overlapping.
+
+### R-2 Lancer — pass 2
+
+- File: lancer_pass2.jpg (not committed)
+- Aspect ratio: 16:9
+- References:
+  - `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_final_r2v2.jpg`
+  - `concept-art/placeholders/2027-01-01/robot-girls/turnarounds/infiltrator_turnaround.png`
+  - lancer_pass1.jpg (not committed)
+- Notes: Improved VFX; held spear still close to the robot's own height; top view still similar to side view. Selected for isolated views, cloaked state and VFX.
+
+Prompt:
+
+> Corrected weapon concept sheet based on the third reference image, keeping the same black-and-gold spear design. The first two reference images define the character. Make these changes:
+> 1) On the right, the robot holds a much longer spear: 2.6 meters, clearly one and a half times her own height. Place this standing scale view on the right half. Make the robot smaller if necessary so the entire spear fits: her head-to-feet height should be only about 60 percent of the image height. The spear runs diagonally from lower left near her feet to upper right, and its diagonal length is 1.5 times the robot's height. She stands neutrally, holding the wrapped central grip with one hand. The spearhead is large enough to read from far away.
+> 2) Left half: three horizontal views of the spear alone, all the same length and aligned. Top: orthographic SIDE view with the broad diamond spearhead, white tip, thin red accent lines and gold collar. Middle: orthographic TOP view rotated 90 degrees about the spear's long axis, showing the spearhead edge-on as a very narrow flat diamond, with the central grip and gold rings. Bottom: CLOAKED state, repeat of the broad side view drawn as a translucent pale grey distorted shimmer with a dotted cyan outline, no red or white glow.
+> 3) Bottom left: dark charcoal VFX panel containing three clearly separated effects: a white spear-point thrust streak; a wide solid red rectangular floor lane in perspective beside a red outlined triangle; and a complete red elliptical sweep ring.
+> 4) Match the first reference's character: matte black and gold armor, faceless helmet with swept fins, narrow shoulders, full wide hips and thick thighs. Original game weapon concept sheet, same flat cel-shaded anime style as the two reference images: clean thin dark outlines, flat colors, crisp two-tone cel shading. Plain uniform light grey (#EFEFEF) background everywhere, no floor shadows. The weapon is original, made of a few large, simple, solid connected shapes suitable for a low-poly realtime game model; no floating parts, no tiny greebles. Every view shows exactly the same weapon design. The robot is the same clearly adult character from the references, fully covered in opaque armor, no skin, no nudity, non-sexual neutral standing pose, full body from head to feet visible, weapon and robot at a consistent realistic scale relative to each other. A single intact shoe heel under each foot. No text, no letters, no numbers, no labels, no logos, no branding. Generous spacing between elements; nothing cropped or overlapping.
+
+### R-2 Lancer — pass 3
+
+- File: lancer_pass3.jpg (not committed)
+- Aspect ratio: 1:1
+- References:
+  - `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_final_r2v2.jpg`
+  - `concept-art/placeholders/2027-01-01/robot-girls/turnarounds/infiltrator_turnaround.png`
+  - lancer_pass1.jpg (not committed)
+- Notes: Useful upright scale view with spear separated from body; spear is still only about 1.2 times the robot's height. Selected for the scale view; shaft lengthened during compositing.
+
+Prompt:
+
+> Single full-body scale illustration showing an unusually long spear beside its wielder. The wielder is the original adult matte black-and-gold infiltrator android from the first two references: faceless black helmet with swept fins, gold trim lines, narrow shoulders, full wide hips, thick thighs, single-stiletto mechanical heels. She stands facing the viewer in a neutral upright pose on the left-center of the image, occupying only the lower two-thirds of the image height. The spear is from the third reference: straight slender matte black shaft, gold rings, black wrapped grip, single large elongated black diamond spearhead with a white tip and thin red accent lines, gold butt cap. The spear is VERY LONG: 2.6 m, one and a half times the height of the 1.75 m robot. It stands vertically on the right side of the image, immediately beside her, butt resting just above the ground line and spearhead reaching far above her head, by an extra half of her body height. Her left hand (image right), arm slightly away from her body, grasps the spear shaft naturally. The entire spear is visible and does not cross or overlap her body. Keep a small margin around everything. Same flat cel-shaded anime style, thin dark outlines, crisp two-tone shading. Plain uniform light grey background, no shadows. Clearly adult, fully covered opaque armor, no skin, livestream-safe. No text, no logos.
+
+### R-3 Gunner — pass 1
+
+- File: gunner_pass1.jpg (not committed)
+- Aspect ratio: 16:9
+- References:
+  - `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_r3_pick.jpg`
+  - `concept-art/placeholders/2027-01-01/robot-girls/turnarounds/assault_turnaround.png`
+- Notes: Second weapon view duplicates the side view; carbine is predominantly crimson; small white artifact at the muzzle.
+
+Prompt:
+
+> Weapon concept sheet for one long sci-fi energy carbine for the crimson-and-gunmetal assault android in the references. The carbine is about 1.1 meters long, a conventional two-handed shoulder weapon with straight long silhouette: a simple angular gunmetal body, matte muted crimson armor panels, a short shoulder stock at the back, pistol grip and trigger guard underneath, a forward vertical support grip, one compact rectangular energy cell inserted under the middle, and a long straight barrel in a chunky angular shroud ending in a single round muzzle. A small white laser emitter sits just below the muzzle. A simple sliding charging block on top cycles between shots. The wide angular rear stock and solid fore-end are reinforced for a close-range shove. All crimson plating is matte and does not glow. Layout: left two-thirds contain (1) at the top, large horizontal orthographic SIDE view of the carbine alone, stock on the left and muzzle pointing right; (2) below it, orthographic FRONT view of the same carbine alone, looking straight into the muzzle, showing its symmetrical width, muzzle, handguards and grips stacked vertically; (3) in the middle-right next to the front view or below, a small dark charcoal VFX swatch with a thin dashed white laser line, one white diamond-shaped projectile, two identical white projectiles side by side, and a white impact arc. Only white light effects; no red glowing effects. Right third: (4) full-height slightly three-quarter front-facing robot, with her long crimson and gunmetal mechanical cable ponytail, standing neutral and upright, holding the same carbine with both hands horizontally and slightly downward across her waist, true scale. Original game weapon concept sheet, same flat cel-shaded anime style as the two reference images: clean thin dark outlines, flat colors, crisp two-tone cel shading. Plain uniform light grey (#EFEFEF) background everywhere, no floor shadows. The weapon is original, made of a few large, simple, solid connected shapes suitable for a low-poly realtime game model; no floating parts, no tiny greebles. Every view shows exactly the same weapon design. The robot is the same clearly adult character from the references, fully covered in opaque armor, no skin, no nudity, non-sexual neutral standing pose, full body from head to feet visible, weapon and robot at a consistent realistic scale relative to each other. A single intact shoe heel under each foot. No text, no letters, no numbers, no labels, no logos, no branding. Generous spacing between elements; nothing cropped or overlapping.
+
+### R-3 Gunner — pass 2
+
+- File: gunner_pass2.jpg (not committed)
+- Aspect ratio: 16:9
+- References:
+  - `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_r3_pick.jpg`
+  - `concept-art/placeholders/2027-01-01/robot-girls/turnarounds/assault_turnaround.png`
+  - gunner_pass1.jpg (not committed)
+- Notes: Good side, top and front views; colors still predominantly crimson; VFX projectiles look like generic arrows.
+
+Prompt:
+
+> Corrected weapon concept sheet based on the third reference image, keeping the same carbine silhouette but changing its color balance. The first two reference images define the character. Make these changes:
+> 1) The carbine should be mostly dark gunmetal grey with smaller matte muted crimson panels, matching the gunmetal portions of the robot. About 70 percent gunmetal and 30 percent crimson. No crimson glow.
+> 2) Upper left: large horizontal orthographic SIDE view of the carbine alone, stock left, muzzle right.
+> 3) Directly below the left part: a true orthographic TOP view of the exact same carbine, same length and aligned with the side view. This is looking straight down from above: a narrow symmetrical elongated shape, with the square end of the stock on the left, wider receiver in the middle, narrow barrel on the right, round muzzle visible only as the front edge. Do NOT draw another side view. Add beside it or below it a small orthographic FRONT view looking straight at the muzzle, tall and narrow.
+> 4) Remove the stray white streak from the muzzle.
+> 5) Dark charcoal VFX panel at the bottom with a thin dashed white laser, a single white projectile, a pair of white projectiles, and a white impact arc. White effects only.
+> 6) On the right, full-body robot in a neutral upright stance holding the same mostly-gunmetal carbine with both hands at low ready. Preserve her crimson mask, long mechanical cable ponytail, shoulder armor, wide hips and thick thighs from the first reference. Original game weapon concept sheet, same flat cel-shaded anime style as the two reference images: clean thin dark outlines, flat colors, crisp two-tone cel shading. Plain uniform light grey (#EFEFEF) background everywhere, no floor shadows. The weapon is original, made of a few large, simple, solid connected shapes suitable for a low-poly realtime game model; no floating parts, no tiny greebles. Every view shows exactly the same weapon design. The robot is the same clearly adult character from the references, fully covered in opaque armor, no skin, no nudity, non-sexual neutral standing pose, full body from head to feet visible, weapon and robot at a consistent realistic scale relative to each other. A single intact shoe heel under each foot. No text, no letters, no numbers, no labels, no logos, no branding. Generous spacing between elements; nothing cropped or overlapping.
+
+### R-3 Gunner — pass 3
+
+- File: gunner_pass3.jpg (not committed)
+- Aspect ratio: 16:9
+- References:
+  - `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_r3_pick.jpg`
+  - `concept-art/placeholders/2027-01-01/robot-girls/turnarounds/assault_turnaround.png`
+  - gunner_pass2.jpg (not committed)
+- Notes: Recolored the entire carbine grey, losing all crimson.
+
+Prompt:
+
+> Edit the third reference image, preserving its exact layout, carbine shapes, character and views. Change the carbine colors consistently in all four depictions (side view, top view, front view, and the carbine held by the robot): make the main body, long barrel shroud, stock and grips dark gunmetal grey, the same grey as the robot's gunmetal limbs. Keep matte muted crimson only on a few small accent panels, about one quarter of the surface. Do not change the robot herself. Also replace the graphics inside the dark charcoal VFX panel: draw a thin dashed white laser line, and below it three glowing white spherical energy projectiles with short white trails (one single projectile, then a pair of two projectiles), and a white semicircular impact arc. All VFX pure white. Don't use arrows. Same flat cel-shaded anime style as the references, light grey background. Clearly adult robot in fully opaque armor, no skin, livestream-safe. No text, no logos.
+
+### R-3 Gunner — pass 4
+
+- File: gunner_pass4.jpg (not committed)
+- Aspect ratio: 16:9
+- References:
+  - `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_r3_pick.jpg`
+  - `concept-art/placeholders/2027-01-01/robot-girls/turnarounds/assault_turnaround.png`
+  - gunner_pass3.jpg (not committed)
+  - gunner_pass2.jpg (not committed)
+- Notes: Selected: two-tone crimson and gunmetal carbine with side, top, front and scale views.
+
+Prompt:
+
+> Edit the third reference image. Preserve its exact composition, all four views, the carbine geometry and the robot. The carbine in every view is currently entirely grey; give it two-tone coloring. Keep the main barrel shroud, lower receiver and grips gunmetal grey. Change these specific carbine parts to the same muted matte crimson as the carbine in the fourth reference image: the rear shoulder stock, the energy magazine under the middle, and a crimson stripe along the upper edge of the receiver. Apply the same two-tone color scheme to the side view, top view, front view and the carbine in the robot's hands. The result must clearly show both gunmetal grey and crimson. Crimson is matte and never glows. Replace the four projectiles in the dark VFX panel with three glowing white round projectiles: one single projectile above, and two projectiles beside each other below it. Keep the dashed white laser and white impact arc. Same flat cel-shaded anime style, clean outlines, light grey background. Adult robot, fully opaque armor, livestream-safe. No text, no logos.
+

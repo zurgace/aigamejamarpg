@@ -1,7 +1,7 @@
 # Iris animation batch 1
 
 Date: Jan 1, 2027 (America/New_York)
-Status: staged for review. Not committed.
+Status: committed at de870d8.
 Rig: Iris Glaive_Salute `Iris_Outfit.fbx`, 68 bones. No bones added. Ring meshes stay skinned to the hands.
 Conventions: 30 fps, event sidecars, repo paths `Assets/_Game/Characters/Iris/Animations/`.
 

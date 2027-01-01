@@ -728,23 +728,7 @@ namespace Game.Enemies
 
         static GameObject LoadModel(RobotKind kind)
         {
-            string path = kind switch
-            {
-                RobotKind.Dog => "Assets/_Game/Art/Characters/Placeholders/Fodder/Dog/dog_fodder_placeholder.fbx",
-                RobotKind.Bear => "Assets/_Game/Art/Characters/Placeholders/Fodder/Bear/bear_fodder_placeholder.fbx",
-                RobotKind.Spider => "Assets/_Game/Art/Characters/Placeholders/Fodder/Spider/spider_fodder_placeholder.fbx",
-                RobotKind.Knight => "Assets/_Game/Art/Characters/Placeholders/Fodder/Knight/knight_fodder_placeholder.fbx",
-                _ => null
-            };
-            if (path == null)
-                return null;
-            var assetDatabase = System.Type.GetType("UnityEditor.AssetDatabase, UnityEditor");
-            if (assetDatabase == null)
-                return null;
-            var method = assetDatabase.GetMethod("LoadAssetAtPath", new[] { typeof(string), typeof(System.Type) });
-            if (method == null)
-                return null;
-            return method.Invoke(null, new object[] { path, typeof(GameObject) }) as GameObject;
+            return FodderModels.Load(kind);
         }
 
         static void FitHeight(Transform model, float target)

@@ -287,6 +287,8 @@ namespace Game.Greybox
         {
             GreyboxPlay.Box("S3_HallLink", new Vector3(20f, -0.25f, -8f), new Vector3(40f, 0.5f, 4f), new Color(0.35f, 0.38f, 0.42f));
             GreyboxPlay.Box("S3_HallLinkTurn", new Vector3(40f, -0.25f, -4f), new Vector3(6f, 0.5f, 8f), new Color(0.35f, 0.38f, 0.42f));
+            SealHallLink();
+            PlaceDiveBarrier();
             GreyboxPlay.Box("S3_HallA", new Vector3(40f, -0.25f, 40f), new Vector3(18f, 0.5f, 80f), new Color(0.35f, 0.38f, 0.42f));
             StructureKit.Place("Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_hall_widen_4to18.fbx", new Vector3(40f, 0f, 8f));
             StructureKit.Place("Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_hall_turn90_6x6.fbx", new Vector3(40f, 0f, 80f), 90f);
@@ -307,6 +309,31 @@ namespace Game.Greybox
             RequiredTraversal.Place("S3_Required_Dive", spiral + Vector3.up, new Vector3(6f, 4f, 6f), "cliff_dive");
             LandingPad.Place("S3_Land_C1", At(94f) + Vector3.up, new Vector3(6f, 3f, 6f));
             StructureKit.Place("Assets/_Game/Environment/Sector3/CrownSpire/Meshes/s3_landing_deck_stamina_6x8.fbx", At(94f));
+        }
+
+        void SealHallLink()
+        {
+            // Spiral-facing edge of HallLink. The kit wall is 10 m tall, above a double jump.
+            // Cover the jump span toward the dive, and leave HallLinkTurn open into Hall A.
+            PlaceEntry("s3_s3f_wall_16m", new Vector3(8f, 0f, -5.7f), 90f, true, false);
+            PlaceEntry("s3_s3f_wall_16m", new Vector3(24f, 0f, -5.7f), 90f, true, false);
+        }
+
+        void PlaceDiveBarrier()
+        {
+            Vector3 takeoff = At(0f);
+            var barrier = GreyboxPlay.Box("S3_DiveBarrier", takeoff + Vector3.up * 4f, new Vector3(8f, 8f, 1.2f), new Color(0.2f, 0.2f, 0.22f));
+            barrier.transform.rotation = Quaternion.Euler(0f, Heading(0f), 0f);
+            var renderer = barrier.GetComponent<Renderer>();
+            if (renderer != null)
+                renderer.enabled = false;
+            barrier.AddComponent<Sector3DiveBarrier>();
+            if (Sector3DiveBarrier.ShouldOpen(RunState.Instance))
+            {
+                var collider = barrier.GetComponent<Collider>();
+                if (collider != null)
+                    collider.enabled = false;
+            }
         }
 
         void Barricades(Vector3 centre, float heading, float width)

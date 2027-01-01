@@ -26,7 +26,7 @@ ModelImporter:
     clipAnimations:
     - serializedVersion: 16
       name: iris_hover
-      takeName: Armature|Scene
+      takeName: Scene
       firstFrame: 1
       lastFrame: 46
       wrapMode: 0

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28d5355ae0034acc910310d9c10c0e07, type: 3}
+  m_Name: FodderModels
+  m_EditorClassIdentifier: 
+  dog: {fileID: 100100000, guid: 563f9532ce774f31827a1979435f5588, type: 3}
+  bear: {fileID: 100100000, guid: 1ebec70d81684bfda31c6ed9cca238e6, type: 3}
+  spider: {fileID: 100100000, guid: 1d039c2e3aac4b4680cb1c4a9114fa9e, type: 3}
+  knight: {fileID: 100100000, guid: 2fccf9d72c944264a2a37c06b8fd34c8, type: 3}
+  boar: {fileID: 100100000, guid: 77712eedbc7d4e4eae65bc65fddc2d68, type: 3}
+  hawk: {fileID: 100100000, guid: a26998d1f388418cb305307cd0a3fb9e, type: 3}

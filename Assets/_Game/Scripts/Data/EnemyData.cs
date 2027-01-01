@@ -10,7 +10,9 @@ namespace Game.Data
         Dog = 3,
         Bear = 4,
         Spider = 5,
-        Knight = 6
+        Knight = 6,
+        Boar = 7,
+        Hawk = 8
     }
 
     public enum EnemyHitShape

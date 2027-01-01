@@ -115,3 +115,100 @@ Box: `/workspace/jam-style-tests/robot-standin-2027-01-01/`
 - Contact sheet: `robot_contact_sheet.png`
 
 The pick copy and contact sheet were created on the box only.
+
+# AI log: world environment concepts, 2027-01-01
+
+For AI_DISCLOSURE.md. Asmongold AI Game Jam 2027 entry, world/environment concept mockups. All prompts were written fresh on 2027-01-01 and name no company, product, brand, franchise or real person.
+
+## Tool
+
+- **Cloud image tool**: the built-in GenerateImage tool (Grok Bot media generation). Generation ran in the cloud, not on Peter's PCs.
+- Settings exposed by the tool: `aspect_ratio: "16:9"`, `reference_image_paths` (two style references), output filename. The tool does **not** expose or return the model name/version, seed, step count, CFG or sampler, so those cannot be recorded. Output size: 1280x720 JPEG.
+- Style references (used for rendering style only):
+  - `concept-art/placeholders/2027-01-01/picks/hero_pick_seed1102.png` (placeholder hero pick)
+  - `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png` (placeholder glaive boss pick)
+- Date: 2027-01-01, generated about 08:23-08:24 AM Eastern (07:23-07:24 AM Central).
+- Contact sheet: made on the box with Python/Pillow (not an AI tool).
+
+## Framework Desktop
+
+No images were generated on the Framework for this work. A Character Artist turnaround job (sd-cli, Klein) was running there when I checked; I did not touch it and queued nothing. No files were created under `~/Pictures/jam-concepts/world/`. Draft prompts and a runner script were staged only on the box, in `staging/`, and never copied to or run on the Framework.
+
+## Images
+
+### concept-art/world/2027-01-01/01_establishing_wide.jpg (PICK 1; raw: raw/establishing_a.jpg)
+
+- Tool: built-in cloud GenerateImage, aspect 16:9, 1280x720, with the two style references above
+- Model / seed / steps / CFG: not exposed by the tool
+- Date: 2027-01-01
+- Prompt:
+
+> A wide establishing shot of a shattered future-tech megacity floating in a hazy rust-red sky. Huge broken buildings and towers, built from brushed stainless steel panels and matte black hexagonal heat tiles, drift apart as separate floating fragments, linked by long glowing cyan high-speed traversal lanes and thin bridges. A tall launch tower with two long horizontal mechanical catcher arms rises in the middle distance. Angular faceted wedge-shaped towers, clean white rectangular solar panels, ornate gold-and-white filigree seams tracing the steel modules, and grimy dark industrial plating on the broken undersides of the fragments. Small sleek driverless self-driving cars glide along the city lanes between the fragments. A pale broken orbital ring arcs across the sky, and derelict building fragments drift far away. Empty and quiet. Wide cinematic composition, the route through the city readable as one bright glowing line. Match the rendering style of the reference character sheets exactly: stylized 3D anime game art, clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, flat colours, simple clean shapes, no painterly texture. Use the references for art style only; do not draw any characters or people. Strong readable silhouettes, clear lighting with a bright path against darker surroundings, desolate future-tech mood. No text, no letters, no logos, no user interface.
+
+### concept-art/world/2027-01-01/02_traversal_lane_pov.jpg (PICK 2; raw: raw/lane_pov_c.jpg)
+
+- Tool: built-in cloud GenerateImage, aspect 16:9, 1280x720, with the two style references above
+- Model / seed / steps / CFG: not exposed by the tool
+- Date: 2027-01-01
+- Prompt:
+
+> First-person player's view racing along a glowing traversal lane in a shattered future-tech city. In the middle of the image, close ahead, the bright cyan lane ends abruptly at a broken, jagged edge with a glowing launch lip, and beyond a wide open gap the lane continues on the next floating fragment, clearly visible as the landing. The gap shows deep rust-red haze far below. Broken floating towers of brushed stainless steel and matte black hexagonal heat tiles with ornate gold-and-white filigree seams flank the route. Sleek driverless self-driving cars travel on separate parallel lanes to the left and right, not on the player's lane. Rust-red dusty sky, speed streaks at the edges, strong forward motion. Match the rendering style of the reference character sheets exactly: stylized 3D anime game art, clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, flat colours, simple clean shapes, no painterly texture. Use the references for art style only; do not draw any characters or people. Strong readable silhouettes, clear lighting with a bright path against darker surroundings, desolate future-tech mood. No text, no letters, no logos, no user interface.
+
+### concept-art/world/2027-01-01/03_tunnel_hop.jpg (PICK 3; raw: raw/tunnel_hop_a.jpg)
+
+- Tool: built-in cloud GenerateImage, aspect 16:9, 1280x720, with the two style references above
+- Model / seed / steps / CFG: not exposed by the tool
+- Date: 2027-01-01
+- Prompt:
+
+> An underground bored transit tunnel, a huge circular tube lined with glowing rings spaced along its length. The tunnel is broken open in several places, and the player's route hops across gaps between separated tunnel segments, from one broken platform edge to the next, with glowing cyan guide strips marking each landing. Stainless steel tunnel walls, black hexagonal tiles, gold filigree seams, glowing energy conduits. Through the breaches, rust-red dust and floating city fragments are visible outside. The path ahead reads clearly as a sequence of platforms and gaps. Dim underground light lit by the glowing rings. Match the rendering style of the reference character sheets exactly: stylized 3D anime game art, clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, flat colours, simple clean shapes, no painterly texture. Use the references for art style only; do not draw any characters or people. Strong readable silhouettes, clear lighting with a bright path against darker surroundings, desolate future-tech mood. No text, no letters, no logos, no user interface.
+
+### concept-art/world/2027-01-01/04_boss_arena.jpg (PICK 4; raw: raw/boss_arena_a.jpg)
+
+- Tool: built-in cloud GenerateImage, aspect 16:9, 1280x720, with the two style references above
+- Model / seed / steps / CFG: not exposed by the tool
+- Date: 2027-01-01
+- Prompt:
+
+> A boss arena inside a shattered future-tech megastructure: a large circular flat fighting platform of brushed stainless steel with a ring of matte black hexagonal heat tiles, floating in open space. Around its rim stand tall broken pillars and ornate gold-and-white filigree arches, with grimy dark industrial plating on the outer walls. Glowing cyan energy conduits trace the floor edge so the arena boundary reads clearly. Behind the arena, a huge launch tower with two long horizontal mechanical catcher arms, broken floating building fragments, and a pale broken orbital ring in a rust-red dusty sky. The centre of the arena is open and empty, clearly lit, ready for a boss fight. Wide shot from a slightly raised camera. Match the rendering style of the reference character sheets exactly: stylized 3D anime game art, clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, flat colours, simple clean shapes, no painterly texture. Use the references for art style only; do not draw any characters or people. Strong readable silhouettes, clear lighting with a bright path against darker surroundings, desolate future-tech mood. No text, no letters, no logos, no user interface.
+
+### concept-art/world/2027-01-01/05_printer_hub.jpg (PICK 5; raw: raw/printer_hub_a.jpg)
+
+- Tool: built-in cloud GenerateImage, aspect 16:9, 1280x720, with the two style references above
+- Model / seed / steps / CFG: not exposed by the tool
+- Date: 2027-01-01
+- Prompt:
+
+> Interior of a 3D-printer hub, the player's safe base inside a shattered future-tech megastructure. A large central fabrication printer: a tall gantry frame with mechanical arms over a round printing platform, glowing cyan print light. Around it, clean white rectangular power and solar storage cabinets, brushed stainless steel walls with ornate gold-and-white filigree seams, matte black hexagonal panels, and grimy industrial floor plating. Weapon and gear racks along the walls, a glowing cyan route line on the floor leading to a large exit doorway that opens onto the rust-red sky and floating city fragments outside. Warm, readable interior lighting with the printer as the bright focal point. Wide interior shot. Match the rendering style of the reference character sheets exactly: stylized 3D anime game art, clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, flat colours, simple clean shapes, no painterly texture. Use the references for art style only; do not draw any characters or people. Strong readable silhouettes, clear lighting with a bright path against darker surroundings, desolate future-tech mood. No text, no letters, no logos, no user interface.
+
+### alternates/alt_traversal_lane_a_road.jpg (ALTERNATE; raw: raw/lane_pov_a.jpg)
+
+- Tool: built-in cloud GenerateImage, aspect 16:9, 1280x720, with the two style references above
+- Model / seed / steps / CFG: not exposed by the tool
+- Date: 2027-01-01
+- Prompt:
+
+> Player's-eye view racing at high speed along a glowing traversal lane through a shattered future-tech city. The lane is a long straight strip of bright cyan light rushing toward a clear vanishing point, bordered by low steel rails. On both sides, broken floating buildings of brushed stainless steel and matte black hexagonal heat tiles, with ornate gold-and-white filigree seams and angular faceted walls. Sleek driverless self-driving cars travel in parallel lanes beside the route. Ahead, the lane leaps across a gap between two floating building fragments. Subtle speed streaks, rust-red dusty sky above, strong sense of forward motion. Match the rendering style of the reference character sheets exactly: stylized 3D anime game art, clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, flat colours, simple clean shapes, no painterly texture. Use the references for art style only; do not draw any characters or people. Strong readable silhouettes, clear lighting with a bright path against darker surroundings, desolate future-tech mood. No text, no letters, no logos, no user interface.
+
+### alternates/alt_traversal_lane_b_elevated.jpg (ALTERNATE; raw: raw/lane_pov_b.jpg)
+
+- Tool: built-in cloud GenerateImage, aspect 16:9, 1280x720, with the two style references above
+- Model / seed / steps / CFG: not exposed by the tool
+- Date: 2027-01-01
+- Prompt:
+
+> Third-person player's view from behind and slightly above, racing at high speed along an elevated glowing traversal lane high above a shattered future-tech city. A small sleek driverless hover-car shape is not needed; the lane itself is the subject. The lane is a narrow bright cyan ribbon of light on brushed stainless steel, with glowing edge rails, rushing toward a clear vanishing point. It runs between floating broken towers of brushed stainless steel and matte black hexagonal heat tiles with ornate gold-and-white filigree seams. Ahead, the lane ends at a broken edge and jumps across a wide open gap to the next floating fragment, where the glowing lane continues. Below the gap, deep haze and drifting debris. Sleek driverless self-driving cars travel on parallel lanes to the sides. Rust-red dusty sky, subtle speed streaks, strong sense of forward motion and height. Match the rendering style of the reference character sheets exactly: stylized 3D anime game art, clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, flat colours, simple clean shapes, no painterly texture. Use the references for art style only; do not draw any characters or people. Strong readable silhouettes, clear lighting with a bright path against darker surroundings, desolate future-tech mood. No text, no letters, no logos, no user interface.
+
+### alternates/alt_skybox_horizon.jpg (ALTERNATE; raw: raw/skybox_a.jpg)
+
+- Tool: built-in cloud GenerateImage, aspect 16:9, 1280x720, with the two style references above
+- Model / seed / steps / CFG: not exposed by the tool
+- Date: 2027-01-01
+- Prompt:
+
+> A skybox and horizon study for a shattered future-tech world. A vast hazy rust-red sky with a pale dusty sun low on the horizon. Across the upper sky, a huge broken orbital ring, partly shattered into drifting segments. On the horizon, the dark silhouette of an enormous shattered megastructure: broken towers, a tall launch tower with two long horizontal mechanical catcher arms, and floating fragments of brushed stainless steel and black hexagonal tiles with faint gold filigree glints. Far below, a flat dusty rust-red plain. Simple, clean, low-detail distant shapes suitable as a painted skybox backdrop, with clear depth layers: foreground haze, mid silhouette, sky. Match the rendering style of the reference character sheets exactly: stylized 3D anime game art, clean thin dark outlines, crisp two-tone cel shading with one darker tone per colour, flat colours, simple clean shapes, no painterly texture. Use the references for art style only; do not draw any characters or people. Strong readable silhouettes, clear lighting with a bright path against darker surroundings, desolate future-tech mood. No text, no letters, no logos, no user interface.
+
+## Notes
+
+- Modular kit sheet: not generated (brief update prioritised 3-5 strong picks; the three required shots plus boss arena and hub make five).
+- Nothing was committed to the repository.

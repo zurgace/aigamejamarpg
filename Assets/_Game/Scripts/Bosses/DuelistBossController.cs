@@ -628,7 +628,10 @@ namespace Game.Bosses
                 float along = Vector3.Dot(flat, lane);
                 float lateral = Vector3.Cross(lane, flat).magnitude;
                 float halfWidth = (hit.width > 0.01f ? hit.width : 1.8f) * 0.5f;
-                if (along < -0.4f || along > hit.range || lateral > halfWidth)
+                // The charge travels up to hit.range, but the hitbox stays on Lian.
+                // A player farther ahead is not hit until she reaches them.
+                const float chargeReach = 1.6f;
+                if (along < -0.4f || along > chargeReach || lateral > halfWidth)
                     return;
             }
             else

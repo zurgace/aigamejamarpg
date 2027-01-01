@@ -164,7 +164,7 @@ namespace Game.Bosses
             switch (_state)
             {
                 case State.Intro:
-                    if (_timer >= 2.67f)
+                    if (_timer >= 6f)
                         EnterIdle();
                     break;
                 case State.Idle:

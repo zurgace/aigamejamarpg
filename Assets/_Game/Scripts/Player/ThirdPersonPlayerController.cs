@@ -15,6 +15,8 @@ namespace Game.Player
         public bool IsGrounded { get; private set; }
         public bool IsDashing { get; private set; }
         public bool IsWallRunning { get; private set; }
+        public bool IsSprinting { get; private set; }
+        public bool IsDiving => _diving;
         public bool AirAttackHover { get; set; }
         public bool Plunging { get; private set; }
         float _plungeHover;
@@ -205,7 +207,8 @@ namespace Game.Player
         {
             Vector2 stick = _input.Move;
             Vector3 wish = CameraRelative(stick);
-            float targetSpeed = (_input.SprintHeld && stick.sqrMagnitude > 0.01f) ? tuning.sprintSpeed : tuning.runSpeed;
+            IsSprinting = _input.SprintHeld && stick.sqrMagnitude > 0.01f;
+            float targetSpeed = IsSprinting ? tuning.sprintSpeed : tuning.runSpeed;
             Vector3 target = wish * targetSpeed;
             Vector3 planar = new Vector3(_velocity.x, 0f, _velocity.z);
             float rate = target.sqrMagnitude > planar.sqrMagnitude ? tuning.acceleration : tuning.deceleration;
@@ -321,6 +324,7 @@ namespace Game.Player
             {
                 _velocity.y = tuning.doubleJumpLaunch > 0f ? tuning.doubleJumpLaunch : 9.875f;
                 _doubleJumpUsed = true;
+                FindAnyObjectByType<ThirdPersonCameraRig>()?.NotifyDoubleJump();
                 _jumpBufferTimer = 0f;
                 _jumpCutApplied = false;
             }
@@ -529,6 +533,7 @@ namespace Game.Player
             _wallReattachBlock = _wallCollider;
             _wallReattachTimer = 0.25f;
             EndWallRun();
+            FindAnyObjectByType<ThirdPersonCameraRig>()?.NotifyWallJump();
         }
 
         void EndWallRun()

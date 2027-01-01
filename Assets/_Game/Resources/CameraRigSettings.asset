@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1c4e8b2097d4f6a8b3c5d7e9f102938, type: 3}
+  m_Name: CameraRigSettings
+  m_EditorClassIdentifier: 
+  legacyDistance: 4.5
+  legacyPivotHeight: 1.4
+  legacyPitch: 12
+  legacyMinPitch: -25
+  legacyMaxPitch: 55
+  legacyShoulder: {x: 0.4, y: 0.2, z: 0}
+  legacyVerticalArm: 0.4
+  legacyDamping: {x: 0.1, y: 0.15, z: 0.2}
+  legacyFov: 60
+  distance: 3.3
+  pivotHeight: 1.35
+  fov: 60
+  shoulder: 0.45
+  pitch: 8
+  verticalArm: 0.2
+  minPitch: -15
+  maxPitch: 55
+  dampLateral: 0.08
+  dampForward: 0.12
+  dampVertical: 0.18
+  snapDistance: 6
+  idleDelay: 3
+  idleDistance: 2.8
+  idlePivotHeight: 1.3
+  idleFov: 55
+  idleShoulder: 0.5
+  idleBlendIn: 1.5
+  idleBlendOut: 0.3
+  idleSpeed: 0.2
+  sprintDistance: 4.1
+  sprintPivotHeight: 1.4
+  sprintFov: 67
+  sprintShoulder: 0.4
+  sprintSpeed: 8.5
+  sprintBlendIn: 0.4
+  sprintBlendOut: 0.5
+  wallRunDistance: 4
+  wallRunFov: 68
+  wallRunShoulder: 0.6
+  wallJumpDistance: 4.3
+  wallJumpFov: 70
+  doubleJumpDistance: 3.9
+  doubleJumpFov: 65
+  diveDistance: 5
+  divePivotHeight: 1.2
+  diveFov: 72
+  diveShoulder: 0.25
+  divePitch: 25
+  dashDistanceAdd: 0.4
+  dashFovAdd: 4
+  dashFovMax: 74
+  corridorDelay: 1.5
+  corridorRamp: 0.75
+  corridorYawCap: 30
+  corridorDeadzone: 5
+  corridorPitchRate: 10
+  corridorMinSpeed: 2
+  lookMouseDeadzone: 0.01
+  lookStickDeadzone: 0.15
+  collisionRadius: 0.25
+  collisionSkin: 0.1
+  collisionReturnDelay: 0.1
+  collisionReturnTime: 0.35
+  minDistance: 1

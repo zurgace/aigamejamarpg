@@ -192,7 +192,7 @@ namespace Game.Enemies
             if (!IsAlive || State == RobotState.Spawning)
                 return;
 
-            if (State == RobotState.Cloaked)
+            if (State == RobotState.Cloaked || State == RobotState.Reveal)
                 RevealFromHit();
 
             _hp = Mathf.Max(0f, _hp - attack.Damage);
@@ -213,6 +213,8 @@ namespace Game.Enemies
         {
             if (!IsAlive)
                 return;
+            if (State == RobotState.Cloaked || State == RobotState.Reveal)
+                RevealFromHit();
             _hp = Mathf.Max(0f, _hp - damage);
             if (_hp <= 0f)
                 Shutdown();
@@ -622,10 +624,13 @@ namespace Game.Enemies
 
         void RevealFromHit()
         {
-            _cloakCooldown = Mathf.RoundToInt(Data.cloakCooldown * 60f);
-            _visibleFrames = 0;
-            SetTint(_baseColor);
-            CombatEvents.RaiseEnemyCloakChanged(gameObject, CloakChange.ForcedReveal);
+            // A hit always starts the reveal. Flinch immunity must not leave the Lancer cloaked.
+            // Once Reveal has started, later hits must not raise the cloak-out event again.
+            if (State == RobotState.Reveal)
+                return;
+            if (State != RobotState.Cloaked)
+                return;
+            BeginReveal();
         }
 
         void TryFlinch()

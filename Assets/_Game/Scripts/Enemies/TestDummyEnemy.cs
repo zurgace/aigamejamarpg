@@ -18,7 +18,7 @@ namespace Game.Enemies
         public Transform Transform => transform;
         public bool IsAlive => !_shutdown;
         public bool IsBroken => _broken;
-        public bool IsInvulnerable => _broken || _shutdown || _recoilTimer > 0f;
+        public bool IsInvulnerable => _broken || _shutdown;
         public bool CanReceiveDeathblow => _broken && !_shutdown;
         public TelegraphKind CurrentTelegraph { get; private set; }
         int _attackId;
@@ -119,10 +119,9 @@ namespace Game.Enemies
         {
             if (!IsAlive || _shutdown)
                 return;
-            if (_recoilTimer > 0f && !_broken)
-                return;
 
             // Hits can empty HP, but only a deathblow finishes this target.
+            // Post-parry recoil stops the next swing; it does not ignore damage.
             _hp = Mathf.Max(0f, _hp - attack.Damage);
             if (_broken)
             {

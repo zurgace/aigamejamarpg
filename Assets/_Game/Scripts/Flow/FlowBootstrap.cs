@@ -99,6 +99,13 @@ namespace Game.Flow
                 return;
             }
 
+            if (name == GameFlow.Sector4Scene)
+            {
+                if (FindAnyObjectByType<Game.Greybox.Sector4LanternWardBootstrap>() == null)
+                    new GameObject("Sector4LanternWardBootstrap").AddComponent<Game.Greybox.Sector4LanternWardBootstrap>();
+                return;
+            }
+
             if (name == GameFlow.FinalScene)
             {
                 if (FindAnyObjectByType<Game.Greybox.CradleChamberBootstrap>() == null)

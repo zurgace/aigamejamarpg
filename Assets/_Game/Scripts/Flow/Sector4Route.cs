@@ -5,7 +5,7 @@ namespace Game.Flow
     /// </summary>
     public static class Sector4Route
     {
-        public const bool Ready = false;
+        public const bool Ready = true;
 
         public static string AfterSector3()
         {

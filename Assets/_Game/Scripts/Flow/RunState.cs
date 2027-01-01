@@ -278,6 +278,10 @@ namespace Game.Flow
                 case "S3_CP1": return 4;
                 case "S3_GATE": return 5;
                 case "S3_ARENA": return 6;
+                case "S4_CP0": return 0;
+                case "S4_C1": return 1;
+                case "S4_C2": return 2;
+                case "S4_CP1": return 3;
                 case "FINAL_APPROACH": return 0;
                 case "FINAL_FA1": return 1;
                 case "FINAL_FA2": return 2;
@@ -319,6 +323,8 @@ namespace Game.Flow
                 CheckpointPosition = new Vector3(23.96f, 0.9f, 1.41f);
             else if (scene == GameFlow.Sector3ArenaScene)
                 CheckpointPosition = new Vector3(0f, 0.9f, -18f);
+            else if (scene == GameFlow.Sector4Scene)
+                CheckpointPosition = new Vector3(0f, -47.1f, 4f);
             else if (scene == GameFlow.FinalScene)
                 CheckpointPosition = new Vector3(0f, 0.9f, -76f);
             else if (scene == GameFlow.TutorialScene)

@@ -2,6 +2,8 @@
 
 Checked sets 1–20, their READMEs and the local `unity-audio-integration.md` against `docs/GDD.md` v0.6.7 and `docs/design/` on `claude-mode` at `9e8d0c9`. No existing audio was regenerated and no audio file was renamed. Set 20 is new. Set READMEs remain as the delivery records for each set and still contain some earlier wording; the integration document is the current mapping. Trailer documents were not changed.
 
+**Update: set 21.** Added 30 sounds in `sfx/2027-01-01-set21/`. Earlier audio files remain unchanged; replaced files are retained as legacy. The designer confirmed D1–D4 as final.
+
 ## Fixed in the integration document
 
 | # | Item | Previous mapping | Current mapping |
@@ -24,24 +26,24 @@ Checked sets 1–20, their READMEs and the local `unity-audio-integration.md` ag
 
 ## Needs new or re-rendered audio
 
-| # | Files or spec ID | Mismatch | Recommendation |
+| # | Files or spec ID | Mismatch | Status after set 21 |
 | --- | --- | --- | --- |
-| A1 | Set 4 `low_sweep_scrape_01–02` | Both build over 0.70 s. Lian's red Low spinning sweep is now 0.80 s (48f) | Render 0.80 s versions. Set 13 `sfx_telegraph_red_sweep_01` (0.50 s) is a short starting cue and still fits |
-| A2 | Set 8 `sfx_boss_brawler_ram_windup_01`, `sfx_boss_brawler_vent_pressure_01` | Built for base startups of 0.90 s (lock clack at 0.60 s) and 0.80 s. In Phase 2, Delayed swing makes the ram 1.10–1.40 s and Vent burst 1.00–1.30 s | Base clips remain valid for straight startups. Designer to decide whether delayed variants need separate clips, or whether the windup starts later so it still ends at the active frame. Other Rhea hydraulic hisses are short layers |
-| A3 | `noa_kick` | Noa's melee event names `noa_pistol_whip` or `noa_kick`. N2b, N6, N7b and N8 have no dedicated kick sound | Create a kick sound; temporary fallback is set 4 Striker swing |
-| A4 | `noa_gun_rig_tear` | Noa's `OnBossGearTear` names a specific clip that does not exist | Create it or approve the shared set 13 `sfx_boss_gear_tear_01` as the permanent reuse |
-| A5 | Cinematic spec cues marked **new** | `amb_lounge_air_loop`, `lounge_display_on_01`, `lounge_chosen_appear_01`, `lounge_rival_appear_01`, `lounge_sector_card_01`, `lounge_hatch_open_01`, `lounge_hatch_close_01`, `lounge_rack_release_01`, `lounge_katana_drop_01`, `ending_cradle_open_01` | These are new cinematic cues, mostly without an existing equivalent. Locations are listed in `docs/design/cinematic-spec.md` |
-| A6 | Other previously recorded gaps | Titan shrink, projectile reflection, most dedicated Heptarch attack sounds, and the 4-bar 140 BPM Heptarch transition requested by `boss-final-heptarch.md` | Still open; see section 6 of the integration document. The shared 2.667 s stinger fits only Lian, Kaede and Mireille |
+| A1 | Set 4 `low_sweep_scrape_01–02` | Both build over 0.70 s. Lian's red Low spinning sweep is now 0.80 s (48f) | **Resolved in set 21.** `low_sweep_scrape_v2_01–02` are 0.80 s and replace the old mapping. Set 4 0.70 s files are retained as legacy |
+| A2 | Set 8 `sfx_boss_brawler_ram_windup_01`, `sfx_boss_brawler_vent_pressure_01` | Built for base startups of 0.90 s (lock clack at 0.60 s) and 0.80 s. In Phase 2, Delayed swing makes the ram 1.10–1.40 s and Vent burst 1.00–1.30 s | **Resolved in set 21.** Seven delayed ram windups (1.10–1.40 s) and seven delayed vent windups (1.00–1.30 s), in 0.05 s steps. Base clips remain for straight startups |
+| A3 | `noa_kick` | Noa's melee event names `noa_pistol_whip` or `noa_kick`. N2b, N6, N7b and N8 have no dedicated kick sound | **Resolved in set 21.** `noa_kick_01–02` replace the Striker swing fallback for N2b, N6, N7b and N8 |
+| A4 | `noa_gun_rig_tear` | Noa's `OnBossGearTear` names a specific clip that does not exist | **Resolved in set 21.** `noa_gun_rig_tear_01` replaces the shared fallback for Noa |
+| A5 | Cinematic spec cues marked **new** | `amb_lounge_air_loop`, `lounge_display_on_01`, `lounge_chosen_appear_01`, `lounge_rival_appear_01`, `lounge_sector_card_01`, `lounge_hatch_open_01`, `lounge_hatch_close_01`, `lounge_rack_release_01`, `lounge_katana_drop_01`, `ending_cradle_open_01` | **Resolved in set 21.** All ten cinematic cues were made and mapped to the cinematic timeline |
+| A6 | Other previously recorded gaps | Titan shrink, projectile reflection, most dedicated Heptarch attack sounds, and the 4-bar 140 BPM Heptarch transition requested by `boss-final-heptarch.md` | **Still open.** Titan shrink now uses the confirmed shutdown overlap. Projectile reflection, most dedicated Heptarch attack sounds, and the 4-bar 140 BPM Heptarch transition remain gaps; see section 6 of the integration document. The shared 2.667 s stinger fits only Lian, Kaede and Mireille |
 
-## Needs a designer call
+## Designer decisions and remaining items
 
-| # | Item | Question |
+| # | Item | Question and status |
 | --- | --- | --- |
-| D1 | Set 3 `boss_shutdown_01` (2.5 s) | For Astra and Vela it starts at the beginning of the 1.2 s shrink and continues 1.3 s into the gear-tear. Its description also includes a glaive being set down. Keep the quieter overlap, or make a Titan-specific shrink sound |
-| D2 | Rhea `sfx_boss_brawler_phase_core_vent_02` and `overdrive_loop` | V2 fixed the straight 160 BPM accents in the phase vent. The set 8 overdrive loop still contains rhythmic pressure pulses. Decide whether that loop should also lose its regular rhythm |
-| D3 | Mireille shimmer timing | Mireille spec §10.3 plays `mireille_echo_shimmer` when a white echo is created, and keeps a shared flash tick 0.20 s before impact. §4.1 says the phantom flashes and plays "a short shimmer" 0.20 s before impact. GDD §6.6 says "echo shimmer 0.40 s later". Set 20 follows §10.3 |
-| D4 | Set 17 `noa_fan_burst_01` | The spec event `OnNoaSpray(bossId, burstIndex)` describes six bursts. Our single clip contains all six and plays once. Confirm which playback model to use |
-| D5 | Legacy proposed events | `OnBossRamStopped`, `OnVelaGadgetReady` and the proposed animation events are still not defined by the specs. Capture Timeline events can use the cinematic spec's direct Timeline placements instead |
+| D1 | Set 3 `boss_shutdown_01` (2.5 s) | **Resolved; designer-confirmed (final).** `OnBossShutdown` fires at 0.90 s after the deathblow starts, when the 1.2 s shrink starts. The existing 2.5 s shutdown continues into the gear-tear and is ducked under it, leaving the gear-tear hits on top. See mixer notes in the integration document |
+| D2 | Rhea `sfx_boss_brawler_phase_core_vent_02` and `overdrive_loop` | **Resolved; designer-confirmed (final).** Set 21 `sfx_boss_brawler_overdrive_v02_loop` is irregular hydraulic hiss and throb with no regular pulse and supersedes the old loop. Its spectrum avoids the main telegraph range, and the mixer ducks it under white and red telegraphs |
+| D3 | Mireille shimmer timing | **Resolved; designer-confirmed (final).** The main Mireille audio section is canonical. The shimmer plays when a white echo is created, and the shared flash tick fires 0.20 s before impact. No audio change. The designer is fixing the conflicting spec passage (designer reference §261) |
+| D4 | Set 17 `noa_fan_burst_01` | **Resolved; designer-confirmed (final).** `noa_fan_burst` remains one combined clip below the opening red alarm: one red hit with six cosmetic shots and no per-shot clicks. No audio change |
+| D5 | Legacy proposed events | **Still open.** `OnBossRamStopped`, `OnVelaGadgetReady` and the proposed animation events are still not defined by the specs. Capture Timeline events can use the cinematic spec's direct Timeline placements instead |
 
 ## Checked and still consistent
 

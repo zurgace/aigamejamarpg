@@ -65,8 +65,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 095d4fce1a0a785b4e7719bf220b66ef, type: 3}
   - {fileID: 8300000, guid: 1fefd7818228170f3cd9552295ad088f, type: 3}
   lowSweepScrape:
-  - {fileID: 8300000, guid: 60e6a755477c4d0a9dae86849ab382ce, type: 3}
-  - {fileID: 8300000, guid: 97837aa5ba4a4f7da0299b5b49f86aad, type: 3}
+  - {fileID: 8300000, guid: 69b5234f88de4df89d9e8dcbf1f60921, type: 3}
+  - {fileID: 8300000, guid: 04c07283b93345359179dea349dcc102, type: 3}
   playerPostureBreak: {fileID: 8300000, guid: 52ad390808a84740adf6bafbb3696e2f, type: 3}
   glaiveSwing:
   - {fileID: 8300000, guid: c1150ecccd674167987ef3b8a83d93f7, type: 3}
@@ -241,4 +241,18 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 1695cab71c784e6fb8a5e79135bed1aa, type: 3}
   scrapIntakeCache: {fileID: 8300000, guid: 2d333ace3f57413186584b5ce243ee17, type: 3}
   gearIntake: {fileID: 8300000, guid: 834f2b157aef4b749e1da6d453721151, type: 3}
+  noaKick:
+  - {fileID: 8300000, guid: fa1bfdbf0c48474dbbfe88687140ae33, type: 3}
+  - {fileID: 8300000, guid: f5adc70062e24bcdb9ef39027dcdb138, type: 3}
+  noaGunRigTear: {fileID: 8300000, guid: 67ec84b5783848e79963ed624e4a0c5e, type: 3}
+  loungeAirLoop: {fileID: 8300000, guid: b0fa8804f6bf473895232a5f2d3ba2a4, type: 3}
+  loungeDisplayOn: {fileID: 8300000, guid: 7e01d128748f4d65b271d24dc3e41c88, type: 3}
+  loungeChosenAppear: {fileID: 8300000, guid: 348e35de31814ccb8eaa184780f06a43, type: 3}
+  loungeRivalAppear: {fileID: 8300000, guid: 96cb078d5031429fb466a697f302ca56, type: 3}
+  loungeSectorCard: {fileID: 8300000, guid: 311ae96262654589bada66a7ba131ced, type: 3}
+  loungeHatchOpen: {fileID: 8300000, guid: 8dbadf675045413bbd9a73439b4cfa8c, type: 3}
+  loungeHatchClose: {fileID: 8300000, guid: f0f446bc7a644d819fc305b19cd02ed8, type: 3}
+  loungeRackRelease: {fileID: 8300000, guid: b26e767c86bf4b2ea434c2eb82a205ed, type: 3}
+  loungeKatanaDrop: {fileID: 8300000, guid: 84eebf152ef6466b98433b1936775a54, type: 3}
+  endingCradleOpen: {fileID: 8300000, guid: e0e486025e3847edad957d857f7973a2, type: 3}
   printerIntake: {fileID: 8300000, guid: 19305df72b9941659c7cb972c2bab5ca, type: 3}

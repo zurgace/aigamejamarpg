@@ -140,5 +140,17 @@ namespace Game.Audio
         public AudioClip scrapIntakeCache;
         public AudioClip gearIntake;
         public AudioClip printerIntake;
+        public AudioClip[] noaKick;
+        public AudioClip noaGunRigTear;
+        public AudioClip loungeAirLoop;
+        public AudioClip loungeDisplayOn;
+        public AudioClip loungeChosenAppear;
+        public AudioClip loungeRivalAppear;
+        public AudioClip loungeSectorCard;
+        public AudioClip loungeHatchOpen;
+        public AudioClip loungeHatchClose;
+        public AudioClip loungeRackRelease;
+        public AudioClip loungeKatanaDrop;
+        public AudioClip endingCradleOpen;
     }
 }

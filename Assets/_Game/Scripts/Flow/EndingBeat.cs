@@ -51,6 +51,8 @@ namespace Game.Flow
             var cradle = GameObject.Find("Cradle");
             if (cradle != null)
                 cradle.transform.localScale = new Vector3(8f, 3f, 1.2f);
+            var audio = Game.Audio.CinematicAudio.Ensure();
+            audio.Play(audio.Bank != null ? audio.Bank.endingCradleOpen : null, 0.9f);
         }
 
         void ShowChosen()

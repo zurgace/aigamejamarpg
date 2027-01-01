@@ -61,7 +61,55 @@ namespace Game.Greybox
                 return;
             }
 
+            if (_sweet == false && _time <= Time.unscaledDeltaTime + 0.001f)
+            {
+                var audio = Game.Audio.CinematicAudio.Ensure();
+                audio.Play(audio.Bank != null ? audio.Bank.loungeRivalAppear : null, 0.85f);
+            }
             TickKidnapping();
+            TickCinematicCues();
+        }
+
+        int _lastBossCue = -1;
+        bool _hatchOpenPlayed;
+        bool _hatchClosePlayed;
+        bool _rackPlayed;
+        bool _dropPlayed;
+
+        void TickCinematicCues()
+        {
+            if (_sweet)
+                return;
+            var audio = Game.Audio.CinematicAudio.Ensure();
+            var bank = audio.Bank;
+            if (bank == null)
+                return;
+            int boss = _time < 3f ? -1 : _time < 6f ? 0 : _time < 9f ? 1 : _time < 12f ? 2 : -1;
+            if (boss >= 0 && boss != _lastBossCue)
+            {
+                _lastBossCue = boss;
+                audio.Play(bank.loungeSectorCard, 0.65f);
+            }
+            if (!_hatchOpenPlayed && _time >= 16f)
+            {
+                _hatchOpenPlayed = true;
+                audio.Play(bank.loungeHatchOpen, 0.9f);
+            }
+            if (!_hatchClosePlayed && _time >= 18.4f)
+            {
+                _hatchClosePlayed = true;
+                audio.Play(bank.loungeHatchClose, 0.9f);
+            }
+            if (!_rackPlayed && _time >= 19f)
+            {
+                _rackPlayed = true;
+                audio.Play(bank.loungeRackRelease, 0.85f);
+            }
+            if (!_dropPlayed && _time >= 21f)
+            {
+                _dropPlayed = true;
+                audio.Play(bank.loungeKatanaDrop, 0.9f);
+            }
         }
 
         public void BeginAfterPick()
@@ -69,6 +117,9 @@ namespace Game.Greybox
             _playing = true;
             _sweet = true;
             _time = 0f;
+            var audio = Game.Audio.CinematicAudio.Ensure();
+            audio.StartLoungeAir();
+            audio.Play(audio.Bank != null ? audio.Bank.loungeChosenAppear : null, 0.8f);
         }
 
         void TickKidnapping()
@@ -130,6 +181,7 @@ namespace Game.Greybox
         void Finish()
         {
             _playing = false;
+            Game.Audio.CinematicAudio.Ensure().StopLoungeAir();
             var run = RunState.Ensure();
             run.SetCheckpoint("T0", GameFlow.TutorialScene, new Vector3(0f, 0.9f, 2f));
             var flow = FindAnyObjectByType<FlowScene>();

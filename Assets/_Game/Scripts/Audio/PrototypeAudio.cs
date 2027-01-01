@@ -56,6 +56,10 @@ namespace Game.Audio
         AudioSource _stingerSource;
         AudioMixerGroup _stingers;
         bool _nameplateWasVisible;
+        AudioSource _shutdownSource;
+        float _stingerDelay = -1f;
+        float _stingerOffset;
+        AudioClip _pendingStinger;
 
         public static void Ensure()
         {
@@ -82,12 +86,28 @@ namespace Game.Audio
             for (int i = 0; i < _pool.Length; i++)
                 _pool[i] = CreateSource(false);
             _stingerSource = CreateSource(false);
+            _shutdownSource = CreateSource(false);
             var mixer = Resources.Load<AudioMixer>("Audio/GameAudio");
             if (mixer != null)
             {
-                var groups = mixer.FindMatchingGroups("Stingers");
-                if (groups != null && groups.Length > 0)
-                    _stingers = groups[0];
+                var groups = mixer.FindMatchingGroups(string.Empty);
+                AudioMixerGroup sfx = null;
+                if (groups != null)
+                {
+                    foreach (var group in groups)
+                    {
+                        if (group != null && group.name == "SFX")
+                            sfx = group;
+                        if (group != null && group.name == "Stingers")
+                            _stingers = group;
+                    }
+                }
+                if (sfx != null)
+                {
+                    for (int i = 0; i < _pool.Length; i++)
+                        _pool[i].outputAudioMixerGroup = sfx;
+                    _shutdownSource.outputAudioMixerGroup = sfx;
+                }
             }
             if (_stingers != null)
                 _stingerSource.outputAudioMixerGroup = _stingers;
@@ -206,6 +226,16 @@ namespace Game.Audio
             }
             if (_katanaCombo > 0 && Time.unscaledTime > _katanaComboUntil)
                 ResetKatanaCombo();
+            if (_stingerDelay >= 0f)
+            {
+                _stingerDelay -= Time.unscaledDeltaTime;
+                if (_stingerDelay <= 0f)
+                {
+                    PlayStingerFrom(_pendingStinger, 1f, _stingerOffset);
+                    _stingerDelay = -1f;
+                    _pendingStinger = null;
+                }
+            }
 
             bool visible = false;
             var bosses = Game.Combat.CombatRegistry.BossHuds;
@@ -360,7 +390,7 @@ namespace Game.Audio
             }
 
             if (hitId == "sweep")
-                Play(Next(_bank.lowSweepScrape, ref _scrapeIndex), 1f, 0.95f);
+                Play(Next(_bank.lowSweepScrape, ref _scrapeIndex), 1f, 0.72f);
 
             if (robot != null && robot.Data != null && robot.Data.kind == RobotKind.Gunner)
                 PlayCharge(robot.CurrentHitId);
@@ -414,7 +444,7 @@ namespace Game.Audio
             if (_bank == null)
                 return;
             if (isFinal && _bank.bossShutdown != null)
-                Play(_bank.bossShutdown, 1f, 1f);
+                PlayShutdown();
             else
                 PlayStinger(isFinal ? _bank.deathblowFinal : _bank.deathblowStandard, 1f);
         }
@@ -424,7 +454,10 @@ namespace Game.Audio
             var boss = target as DuelistBossController;
             if (boss == null || boss.Segment >= 2 || _bank == null)
                 return;
-            PlayStinger(_bank.phaseTransitionStinger, 1f);
+            // The file is authored from the deathblow press. The 2.667 s transition timer starts after the 0.90 s lock, so start the clip 0.90 s in when that timer starts.
+            _pendingStinger = _bank.phaseTransitionStinger;
+            _stingerDelay = 0.90f;
+            _stingerOffset = 0.90f;
         }
 
         void HandleRespawned()
@@ -673,7 +706,7 @@ namespace Game.Audio
                 return;
 
             if (hitId == "sweep")
-                Play(Next(_bank.lowSweepScrape, ref _scrapeIndex), 1f, 0.95f);
+                Play(Next(_bank.lowSweepScrape, ref _scrapeIndex), 1f, 0.72f);
 
             var robot = id.GetComponent<SquadRobot>();
             if (robot != null && robot.Data != null && robot.Data.kind == RobotKind.Gunner)
@@ -751,11 +784,27 @@ namespace Game.Audio
 
         void PlayStinger(AudioClip clip, float volume)
         {
+            PlayStingerFrom(clip, volume, 0f);
+        }
+
+        void PlayStingerFrom(AudioClip clip, float volume, float offset)
+        {
             if (clip == null || _stingerSource == null)
                 return;
             _stingerSource.pitch = 1f;
             _stingerSource.volume = volume;
-            _stingerSource.PlayOneShot(clip, volume);
+            _stingerSource.clip = clip;
+            _stingerSource.time = Mathf.Clamp(offset, 0f, Mathf.Max(0f, clip.length - 0.01f));
+            _stingerSource.Play();
+        }
+
+        void PlayShutdown()
+        {
+            if (_shutdownSource == null || _bank == null || _bank.bossShutdown == null)
+                return;
+            _shutdownSource.volume = 1f;
+            _shutdownSource.clip = _bank.bossShutdown;
+            _shutdownSource.Play();
         }
 
         void Play(AudioClip clip, float pitch, float volume)
@@ -952,12 +1001,19 @@ namespace Game.Audio
         {
             _gearTearSkipped = false;
             Play(_bank != null ? _bank.gearTearTension : null, 1f, 1f);
+            if ((bossId == "G3" || bossId == "G7") && _shutdownSource != null && _shutdownSource.isPlaying)
+                _shutdownSource.volume = 0.316f;
         }
 
         void HandleGearTear(string bossId, string gearId)
         {
             if (_gearTearSkipped || _bank == null)
                 return;
+            if ((bossId == "G4" || gearId == "gun_rig") && _bank.noaGunRigTear != null)
+            {
+                Play(_bank.noaGunRigTear, 1f, 1f);
+                return;
+            }
             bool heavy = bossId == "G2" || bossId == "G3" || bossId == "G7";
             Play(heavy && _bank.gearTearHeavy != null ? _bank.gearTearHeavy : _bank.gearTear, 1f, 1f);
         }
@@ -972,6 +1028,8 @@ namespace Game.Audio
         void HandleGearTearEnded(string bossId, bool skipped)
         {
             _gearTearSkipped = skipped;
+            if (_shutdownSource != null)
+                _shutdownSource.volume = 1f;
         }
 
         void HandleScrapIntake(string sourceId, int amount, string kind)

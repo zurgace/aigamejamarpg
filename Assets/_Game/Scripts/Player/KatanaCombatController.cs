@@ -75,6 +75,9 @@ namespace Game.Player
                 _heavyPressedLatched = true;
 
             CombatClock.Ensure();
+            if (CombatClock.StepsThisFrame <= 0)
+                return;
+
             for (int step = 0; step < CombatClock.StepsThisFrame; step++)
                 TickCombat(CombatClock.StepSeconds);
 

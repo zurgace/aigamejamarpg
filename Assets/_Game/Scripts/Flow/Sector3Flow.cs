@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Game.Flow
 {
     /// <summary>
-    /// After the Titan's final deathblow, award scrap and advance to the Final card.
+    /// After the Titan's final deathblow, award scrap and advance to the Cradle Chamber.
     /// </summary>
     public class Sector3Flow : MonoBehaviour
     {

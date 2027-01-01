@@ -141,6 +141,9 @@ namespace Game.Player
                 var conductor = _lockTarget.GetComponent<Game.Bosses.ConductorBossController>();
                 if (conductor != null)
                     return conductor.LockOnReleaseDistance;
+                var heptarch = _lockTarget.GetComponent<Game.Bosses.HeptarchBossController>();
+                if (heptarch != null)
+                    return heptarch.LockOnReleaseDistance;
             }
             return lockOnRange;
         }
@@ -157,6 +160,9 @@ namespace Game.Player
             var titan = FindAnyObjectByType<Game.Bosses.ConductorBossController>();
             if (titan != null && titan.IsAlive)
                 best = titan.LockOnReleaseDistance;
+            var engine = FindAnyObjectByType<Game.Bosses.HeptarchBossController>();
+            if (engine != null && engine.IsAlive)
+                best = engine.LockOnReleaseDistance;
             Transform chosen = null;
             foreach (var dummy in FindObjectsByType<Game.Enemies.TestDummyEnemy>())
             {
@@ -189,6 +195,17 @@ namespace Game.Player
                 {
                     best = dist;
                     chosen = robot.transform;
+                }
+            }
+            foreach (var heptarch in FindObjectsByType<Game.Bosses.HeptarchBossController>())
+            {
+                if (heptarch == null || !heptarch.IsAlive)
+                    continue;
+                float dist = Vector3.Distance(followTarget.position, heptarch.transform.position);
+                if (dist < best)
+                {
+                    best = dist;
+                    chosen = heptarch.transform;
                 }
             }
             foreach (var conductor in FindObjectsByType<Game.Bosses.ConductorBossController>())

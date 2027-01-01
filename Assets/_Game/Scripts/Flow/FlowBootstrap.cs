@@ -92,11 +92,17 @@ namespace Game.Flow
                 return;
             }
 
+            if (name == GameFlow.FinalScene)
+            {
+                if (FindAnyObjectByType<Game.Greybox.CradleChamberBootstrap>() == null)
+                    new GameObject("CradleChamberBootstrap").AddComponent<Game.Greybox.CradleChamberBootstrap>();
+                return;
+            }
+
             FlowScreen? screen = name switch
             {
                 GameFlow.TitleScene => FlowScreen.Title,
                 GameFlow.OpeningScene => FlowScreen.Opening,
-                GameFlow.FinalScene => FlowScreen.Final,
                 GameFlow.EndingScene => FlowScreen.Ending,
                 _ => null
             };

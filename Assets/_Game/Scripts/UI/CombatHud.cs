@@ -112,6 +112,26 @@ namespace Game.UI
                     GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "RED  —  DODGE / JUMP");
             }
 
+            var heptarch = FindAnyObjectByType<Game.Bosses.HeptarchBossController>();
+            if (heptarch != null && heptarch.IsAlive)
+            {
+                float x = Screen.width - 296;
+                GUI.Box(new Rect(x, 116, 280, 118), $"{heptarch.DisplayName}  P{heptarch.Phase}  seg {heptarch.Segment}");
+                DrawBar(x + 12, 144, 256, 16, heptarch.Hp / Mathf.Max(1f, heptarch.MaxHp), new Color(0.75f, 0.2f, 0.22f), $"HP {heptarch.Hp:0}/{heptarch.MaxHp:0}");
+                DrawBar(x + 12, 168, 256, 16, heptarch.Posture / Mathf.Max(1f, heptarch.MaxPosture), new Color(0.85f, 0.7f, 0.2f), $"Posture {heptarch.Posture:0}/{heptarch.MaxPosture:0}");
+                GUI.Label(new Rect(x + 12, 190, 256, 20), $"Perfect streak {heptarch.PerfectParryCount}/3");
+                if (!string.IsNullOrEmpty(heptarch.LastBanter))
+                    GUI.Label(new Rect(x + 12, 208, 256, 20), Game.Flow.Banter.Format(heptarch.LastBanter));
+                if (heptarch.NameplateVisible)
+                    GUI.Label(new Rect(Screen.width * 0.5f - 160, 48, 320, 28), "Heptarch Engine");
+                if (heptarch.SpectacleActive)
+                    GUI.Label(new Rect(Screen.width * 0.5f - 160, 140, 320, 36), "PARRY  —  OVERDRIVE PUNCH");
+                else if (heptarch.CurrentTelegraph == TelegraphKind.WhiteParryable)
+                    GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "WHITE  —  PARRY");
+                else if (heptarch.CurrentTelegraph == TelegraphKind.RedUnparryable)
+                    GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "RED  —  DODGE / JUMP");
+            }
+
             var squads = FindObjectsByType<SquadTrigger>();
             float squadY = 250f;
             foreach (var squad in squads)

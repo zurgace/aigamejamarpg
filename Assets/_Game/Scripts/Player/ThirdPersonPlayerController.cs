@@ -439,8 +439,13 @@ namespace Game.Player
             }
             if (run != null && run.InRun && scene == Game.Flow.GameFlow.Sector3ArenaScene)
             {
-                run.SetCheckpoint("S3_GATE", Game.Flow.GameFlow.Sector3Scene, new Vector3(0f, 0.9f, 68f));
+                run.SetCheckpoint("S3_GATE", Game.Flow.GameFlow.Sector3Scene, new Vector3(23.81f, -47.1f, 50f));
                 Game.Flow.GameFlow.Load(Game.Flow.GameFlow.Sector3Scene);
+                return;
+            }
+            if (run != null && run.InRun && scene == Game.Flow.GameFlow.FinalScene)
+            {
+                FindAnyObjectByType<Game.Bosses.HeptarchBossController>()?.RetryEncounter();
                 return;
             }
 

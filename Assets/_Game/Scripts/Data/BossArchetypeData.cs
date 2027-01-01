@@ -6,7 +6,8 @@ namespace Game.Data
     {
         Duelist = 0,
         Brawler = 1,
-        Conductor = 2
+        Conductor = 2,
+        Heptarch = 3
     }
 
     public enum BossHitShape

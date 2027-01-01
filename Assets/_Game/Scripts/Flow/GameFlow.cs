@@ -13,7 +13,7 @@ namespace Game.Flow
         public const string BossScene = "Greybox_Arena";
         public const string Sector3Scene = "Sector3_Approach";
         public const string Sector3ArenaScene = "Sector3_Arena";
-        public const string FinalScene = "Final_Placeholder";
+        public const string FinalScene = "Cradle_Chamber";
         public const string EndingScene = "Ending";
 
         public static void Load(string sceneName)

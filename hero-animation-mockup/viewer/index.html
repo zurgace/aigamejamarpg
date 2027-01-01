@@ -32,6 +32,7 @@
   canvas { display: block; }
   #stage { position: absolute; inset: 0; transition: opacity .12s; }
   #status { position: absolute; left: 18px; top: 14px; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .dark #status { color: #fff; text-shadow: 0 1px 3px #000a; }
   #status b { display: block; font-size: 22px; }
   #cameras { position: absolute; right: 14px; top: 14px; }
   #bars { position: absolute; left: 18px; right: 18px; bottom: 12px; display: flex; justify-content: space-between; font-size: 13px; pointer-events: none; }
@@ -53,6 +54,8 @@
   @media (max-width: 760px) {
     body { grid-template: 55vh auto auto / 1fr; height: auto; }
     main { grid-row: 1; } #meter { grid-row: 2; } aside { grid-row: 3; border-right: 0; }
+    #cameras { left: 12px; right: 12px; top: 10px; flex-wrap: nowrap; overflow-x: auto; } #cameras button { flex: 0 0 auto; }
+    #status { left: 14px; top: 60px; }
   }
 </style>
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
@@ -66,7 +69,7 @@
   <div class="list" id="fights"></div>
   <h2>Practice</h2>
   <div class="list" id="practice"></div>
-  <p class="hint">Move with WASD, hold C to jog. Left click or J cuts, right click or K is the heavy. Q parries, or guards when held. Shift dashes. E is the deathblow.</p>
+  <p class="hint">Move with WASD, hold C to jog. Left click or J cuts, and holding it adds a heavy. Right click or K is the heavy. Q parries, or guards when held. Shift dashes. E is the deathblow.</p>
   <h2>One clip</h2>
   <select id="clip" aria-label="Clip"></select>
   <label>Frame <output id="scrubOut">0</output><input type="range" id="scrub" min="0" value="0"></label>

@@ -27,10 +27,12 @@ SPRINT = dict(
 
 # --- Event frames and code-side feel values ----------------------------------
 # build.py writes these to timing.json for the viewer and for Unity animation events.
-# Combat numbers follow docs/GDD.md v0.3, sections 4 and 9. At 60 FPS, 0.10 s is 6 frames.
+# Combat numbers follow docs/GDD.md v0.4, section 4, and docs/design/player-controller-tuning.md. At 60 FPS, 0.10 s is 6 frames.
 #   active       first and last frame that can hit; the first one is also the contact frame
 #   cancel_from  first frame that can be cancelled into a dash or a parry
 #   free_from    first frame that can be cancelled into anything, such as the next attack
+#   chain_from   first frame that can become the next hit of the light string
+#   parry_from   first frame of a dash that can be cancelled into a parry
 #   armed        the katana is already in the hand at frame 0
 # Damage for the mob is borrowed from the Duelist's blade combo and dash charge, because the
 # GDD gives its robots no attack numbers yet.
@@ -46,25 +48,25 @@ def rush(frames, left, forward):
     return {"frames": frames, "left": left, "forward": forward}
 
 
-_dash = {"invulnerable": [3, 13], "cancel_from": 14, "free_from": 14}
+_dash = {"invulnerable": [3, 13], "parry_from": 6, "cancel_from": 14, "free_from": 14}
 _hook = dict(damage=12, posture=20, parryable=True, reach=1.35, move=rush([25, 32], 0.0, 0.40))
 EVENTS = {
     "Stand": {}, "Jog": {"speed": JOG["speed"]}, "Sprint": {"speed": SPRINT["speed"]},
     "Sheathe": {"armed": True, "sheathe": 30, "cancel_from": 0, "free_from": 0},
-    "Attack_Light1": strike(6, 5, 13, 10, 8, draw=2, reach=1.8),
+    "Attack_Light1": strike(6, 5, 13, 10, 8, draw=2, reach=1.8, chain_from=14),
     "Attack_Light1_Whiff": strike(6, 5, 23, 10, 8, draw=2, reach=1.8),
-    "Attack_Light2": strike(5, 5, 13, 10, 8, armed=True, reach=1.8),
+    "Attack_Light2": strike(5, 5, 13, 10, 8, armed=True, reach=1.8, chain_from=13),
     "Attack_Light3": strike(6, 6, 21, 14, 12, armed=True, reach=2.0),
     "Attack_Heavy": strike(21, 7, 27, 25, 30, draw=6, reach=1.8, heavy=True),
     "Attack_Dash": strike(4, 6, 15, 12, 10, draw=1, reach=1.9, move=rush([0, 7], 0.0, 4.0)),
     "Deathblow": {"draw": 3, "contact": 14, "cancel_from": 54, "free_from": 54, "invulnerable": [0, 54], "slash": [30, 33], "distance": 1.35},
-    "Parry": {"draw": 1, "cancel_from": 12, "free_from": 18},
+    "Parry": {"draw": 1, "cancel_from": 6, "free_from": 6},
     "Guard": {"armed": True},
-    "Parry_Perfect": {"armed": True, "cancel_from": 4, "free_from": 8},
-    "Parry_Normal": {"armed": True, "cancel_from": 6, "free_from": 12},
+    "Parry_Perfect": {"armed": True, "cancel_from": 0, "free_from": 0},
+    "Parry_Normal": {"armed": True, "cancel_from": 0, "free_from": 0},
     "Guard_Hit": {"armed": True, "cancel_from": 12, "free_from": 16},
     "Stagger": {"armed": True, "cancel_from": 72, "free_from": 72},
-    "Hit_Light": {"cancel_from": 18, "free_from": 18}, "Hit_Heavy": {"cancel_from": 42, "free_from": 42},
+    "Hit_Light": {"cancel_from": 12, "free_from": 12}, "Hit_Heavy": {"cancel_from": 42, "free_from": 42},
     "Dash_F": {**_dash, "move": rush([0, 11], 0.0, 5.0)},
     "Dash_B": {**_dash, "move": rush([0, 11], 0.0, -5.0)},
     "Dash_L": {**_dash, "move": rush([0, 11], 5.0, 0.0)},
@@ -87,7 +89,7 @@ RULES = {
     "perfect_posture_multiplier": 1.5, "normal_parry_posture_fraction": 0.25, "guard_posture_fraction": 0.60,
     "hero_health": 100, "hero_posture": 100, "hero_posture_recovery": 15, "hero_posture_delay": 1.5,
     "mob_health": 40, "mob_posture": 40, "mob_posture_recovery": 8, "mob_posture_delay": 2.0,
-    "stagger_damage_multiplier": 1.25, "deathblow_range": 2.2, "combo_buffer_frames": 12, "dash_cooldown_frames": 27,
+    "stagger_damage_multiplier": 1.25, "stagger_vulnerable_frames": 120, "deathblow_range": 2.2, "combo_buffer_frames": 12, "action_buffer_frames": 7, "heavy_hold_frames": 15, "dash_cooldown_frames": 27,
     "run_acceleration": 40, "run_deceleration": 50,
 }
 FEEL = {
@@ -95,7 +97,11 @@ FEEL = {
     "hitstop_light_frames": 2,
     "hitstop_heavy_frames": 4,
     "hitstop_parry_frames": 6,
-    "hitstop_deathblow_frames": 4,
+    "hitstop_normal_parry_frames": 4,
+    "hitstop_guard_frames": 2,
+    "hitstop_hurt_frames": 3,
+    "hitstop_break_frames": 7,
+    "hitstop_deathblow_frames": 7,
     "counter_hitstop_frames": 5,
     "counter_slowdown_frames": 16,
     "counter_slowdown_scale": 0.5,

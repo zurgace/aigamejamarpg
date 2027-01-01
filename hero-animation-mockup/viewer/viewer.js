@@ -92,6 +92,7 @@ function setBackdrop(name) {
   backdrop = name;
   scene.background.set(SKIES[name]);
   scene.fog.color.set(SKIES[name]);
+  stage.parentElement.classList.toggle('dark', name !== 'Plain');
 }
 
 const ramp = new THREE.DataTexture(new Uint8Array([105, 105, 190, 255]), 4, 1, THREE.RedFormat);
@@ -154,7 +155,7 @@ class Fighter {
     this.knock = null; this.armed = false; this.travel = 1;
     this.maxHealth = rules[this.idle === 'Stand' ? 'hero_health' : 'mob_health'];
     this.maxPosture = rules[this.idle === 'Stand' ? 'hero_posture' : 'mob_posture'];
-    this.health = this.maxHealth; this.posture = 0; this.postureDelay = 0; this.exposed = false; this.string = false;
+    this.health = this.maxHealth; this.posture = 0; this.postureDelay = 0; this.exposed = 0; this.cracked = false; this.string = false;
   }
 
   get now() { return this.layers[this.layers.length - 1]; }
@@ -162,7 +163,7 @@ class Fighter {
   /** Done acting: standing, or lying where it fell. */
   get settled() { return this.info.loop || (this.info.hold && this.now.frame >= this.info.frames); }
   get stunned() { return /Hit_|Parried|Broken|Stagger|Mob_Deathblow|Shutdown/.test(this.now.name); }
-  get broken() { return this.now.name === 'Mob_Broken' && this.now.frame < this.info.free_from; }
+  get broken() { return /Mob_Broken|Stagger/.test(this.now.name) && this.now.frame < this.info.free_from; }
   /** Attacks wait for the recovery to end. Dashes and parries can cut in right after the active frames. */
   can(early) { return this.info.loop || this.now.frame >= this.info[early ? 'cancel_from' : 'free_from']; }
 
@@ -248,6 +249,8 @@ class Fighter {
   /** What the frame meter shows. */
   phaseName() {
     const f = this.now.frame, name = this.now.name, { active, invulnerable, telegraph, free_from: free, loop } = this.info;
+    // A dash keeps its protection after it is cancelled into a parry.
+    if (this === hero && sim.sinceDash + 1 >= clips.Dash_B.invulnerable[0] && sim.sinceDash + 1 <= clips.Dash_B.invulnerable[1]) return 'safe';
     if (name === 'Parry') return sim.parry ?? 'recovery';
     if (name === 'Guard') return 'guard';
     if (loop || name === 'Sheathe') return 'free';
@@ -327,9 +330,32 @@ const glows = ['RightHand', 'LeftHand', 'Head'].map((bone) => {
   return { bone, glow };
 });
 
+// The warning also has a shape, so it does not rely on colour alone.
+function mark(points, colour) {
+  const c = document.createElement('canvas'), g = c.getContext('2d');
+  c.width = c.height = 64;
+  points.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x, y));
+  g.closePath();
+  g.lineJoin = 'round';
+  g.lineWidth = 12; g.strokeStyle = '#15181d'; g.stroke();
+  g.lineWidth = 5; g.strokeStyle = '#ffffff'; g.stroke();
+  g.fillStyle = colour; g.fill();
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, depthWrite: false }));
+  sprite.material.map.colorSpace = THREE.SRGBColorSpace;
+  sprite.scale.setScalar(0.3);
+  sprite.renderOrder = 6;
+  scene.add(sprite);
+  return sprite;
+}
+const whiteMark = mark([[32, 10], [54, 32], [32, 54], [10, 32]], '#ffffff');
+const redMark = mark([[32, 10], [56, 52], [8, 52]], '#ff1020');
+
 function updateGlow() {
   const { telegraph, parryable } = mob.info, f = mob.now.frame;
   const on = mob.root.visible && telegraph && f >= telegraph[0] && f <= telegraph[1];
+  whiteMark.visible = !!on && parryable;
+  redMark.visible = !!on && !parryable;
+  for (const m of [whiteMark, redMark]) { mob.bones.Hips.getWorldPosition(m.position); m.position.y = 2.15; }
   const hand = mob.now.name === 'Mob_Attack2' ? 'LeftHand' : 'RightHand';
   for (const { bone, glow } of glows) {
     glow.visible = !!on && (!parryable || bone === hand);
@@ -396,7 +422,7 @@ const EAST = Math.PI / 2;
 const MOVES = { Stand: 0, Jog: clips.Jog.speed, Sprint: clips.Sprint.speed };
 // Each entry is a script of [tick, command]. The hero's commands go through the same rules as the practice controls.
 const FIGHTS = {
-  'Three-hit string': { gap: 1.45, hero: [[20, 'light'], [40, 'light'], [62, 'light']] },
+  'Three-hit string': { gap: 1.45, hero: [[20, 'light'], [32, 'light'], [48, 'light']] },
   'Heavy: Rising Cut': { gap: 1.45, hero: [[20, 'heavy']] },
   'Whiff, out of range': { gap: 2.9, hero: [[20, 'light']] },
   'Whiff, mob hops back': { gap: 1.45, hero: [[20, 'light']], mob: [[22, 'Mob_Dodge']] },
@@ -411,13 +437,13 @@ const FIGHTS = {
   'Last hit shuts it down': { gap: 1.45, hero: [[20, 'light'], [40, 'light']], start: { mobHealth: 18 } },
 };
 const sim = { mode: null, move: 'Stand', fight: null, clip: null, t: 0, stop: 0, speed: 0, kick: 0, nearMiss: 0, note: '', rest: 0,
-  parry: null, parryHeld: false, parryScale: 1, sinceParry: 999, sinceDash: 999, buffer: null, next: 60, down: 0, heading: EAST };
+  parry: null, parryHeld: false, parryScale: 1, sinceParry: 999, sinceDash: 999, buffer: null, lightHeld: null, next: 60, down: 0, heading: EAST };
 const held = new Set();
 let history = [];
 
 function beginBout(mode, gap) {
   Object.assign(sim, { mode, t: 0, stop: 0, speed: 0, kick: 0, nearMiss: 0, note: '', rest: 0, parry: null, parryHeld: false,
-    parryScale: 1, sinceParry: 999, sinceDash: 999, buffer: null, next: 90, down: 0 });
+    parryScale: 1, sinceParry: 999, sinceDash: 999, buffer: null, lightHeld: null, next: 90, down: 0 });
   hero.reset(-gap / 2, 0, EAST);
   mob.reset(gap / 2, 0, -EAST);
   hero.phase = 0;
@@ -485,12 +511,16 @@ const turn = (from, to) => Math.atan2(Math.sin(to - from), Math.cos(to - from));
 function press(name, arg) {
   if (name === 'release') { sim.parryHeld = false; return; }
   if (name === 'parry') sim.parryHeld = true;
-  sim.buffer = { name, arg, left: rules.combo_buffer_frames };
+  // The deathblow needs a fresh press, so it is never kept.
+  const kept = { deathblow: 1, parry: rules.action_buffer_frames, dash: rules.action_buffer_frames }[name] ?? rules.combo_buffer_frames;
+  sim.buffer = { name, arg, left: kept };
 }
 
 function runBuffer() {
   sim.sinceParry++;
   sim.sinceDash++;
+  // Holding light adds one heavy after the cut that the press started.
+  if (sim.lightHeld !== null && ++sim.lightHeld === rules.heavy_hold_frames) sim.buffer = { name: 'heavy', left: 60 };
   if (!sim.buffer) return;
   if (act(sim.buffer.name, sim.buffer.arg) || --sim.buffer.left <= 0) sim.buffer = null;
 }
@@ -498,9 +528,9 @@ function runBuffer() {
 function act(name, arg) {
   const at = hero.now.name, gap = between(), alive = mob.health > 0;
   if (name === 'parry') {
-    if (!hero.can(true)) return false;
+    if (!hero.can(true) && !(hero.now.frame >= hero.info.parry_from)) return false;
     // Mashing shrinks the window.
-    sim.parryScale = sim.sinceParry <= rules.parry_spam_frames ? Math.max(rules.parry_min_frames / rules.parry_perfect_frames, sim.parryScale * (1 - rules.parry_spam_shrink))
+    sim.parryScale = sim.sinceParry <= rules.parry_spam_frames ? Math.max(rules.parry_min_frames / rules.parry_normal_frames, sim.parryScale * (1 - rules.parry_spam_shrink))
       : sim.sinceParry >= rules.parry_spam_reset_frames ? 1 : sim.parryScale;
     sim.sinceParry = 0;
     hero.play('Parry', { blend: 0.03 });
@@ -514,9 +544,8 @@ function act(name, arg) {
     sound('dash');
     return true;
   }
-  if (!hero.can(false)) return false;
   if (name === 'deathblow') {
-    if (!mob.broken || gap > rules.deathblow_range) return false;
+    if (!hero.can(true) || !mob.broken || gap > rules.deathblow_range) return false;
     hero.facing = toward(hero, mob);
     mob.facing = toward(mob, hero);
     hero.play('Deathblow', { blend: 0.04 });
@@ -524,9 +553,10 @@ function act(name, arg) {
     hero.knock = { x: (mob.x - hero.x) / gap, z: (mob.z - hero.z) / gap, metres: gap - clips.Deathblow.distance, frames: 10, at: 0 };
     return true;
   }
+  if (!hero.can(false) && !(name === 'light' && hero.now.frame >= hero.info.chain_from)) return false;
   const chain = { Attack_Light1: 'Attack_Light2', Attack_Light2: 'Attack_Light3' }[at];
   const clip = name === 'heavy' ? 'Attack_Heavy' : at.startsWith('Dash_') ? 'Attack_Dash' : chain ?? 'Attack_Light1';
-  hero.play(clip, { blend: chain && name === 'light' ? 0.02 : 0.05 });
+  hero.play(clip, { blend: 0.05 });
   if (alive && gap < 7) hero.turnTo = toward(hero, mob);
   // The gap closer stops at sword range and never runs through the target.
   if (clip === 'Attack_Dash' && alive && gap < 7) {
@@ -566,6 +596,7 @@ function burst(from, to, { size, height = 1.3, colour = '#fff6d8', kick = 1 }) {
 
 /** Returns true when the meter is full. The caller plays the break. */
 function addPosture(fighter, amount) {
+  if (fighter.broken) return false;
   fighter.posture = Math.min(fighter.maxPosture, fighter.posture + amount);
   fighter.postureDelay = rules[fighter === hero ? 'hero_posture_delay' : 'mob_posture_delay'] * timing.fps;
   return fighter.posture >= fighter.maxPosture;
@@ -573,8 +604,9 @@ function addPosture(fighter, amount) {
 
 function breakPosture(fighter) {
   fighter.play(fighter === hero ? 'Stagger' : 'Mob_Broken', { blend: 0 });
-  fighter.posture = 0;
-  fighter.exposed = true;
+  fighter.posture = fighter.maxPosture;
+  fighter.cracked = true;
+  if (fighter === hero) fighter.exposed = Infinity;
   sound('shatter');
 }
 
@@ -584,7 +616,7 @@ function connect(attacker, victim) {
   const ender = name === 'Attack_Light3', big = heavy || counter || ender;
   const wasBroken = victim.broken;
   victim.health = Math.max(0, victim.health - damage * (victim.exposed ? rules.stagger_damage_multiplier : 1));
-  victim.exposed = false;
+  victim.exposed = 0;
   const full = !wasBroken && addPosture(victim, posture);
   const push = burst(attacker, victim, { size: counter ? 1.5 : heavy ? 1.25 : ender ? 1 : 0.8, height: name === 'Mob_Attack_Red' ? 1.2 : 1.35, kick: big ? 1.6 : 1 });
   victim.facing = toward(victim, attacker);
@@ -607,7 +639,9 @@ function connect(attacker, victim) {
   victim.flash = 3;
   victim.slow = counter ? feel.counter_slowdown_frames : 0;
   victim.slowScale = feel.counter_slowdown_scale;
-  freeze(counter ? Math.max(feel.counter_hitstop_frames, heavy ? feel.hitstop_heavy_frames : 0) : heavy ? feel.hitstop_heavy_frames : feel.hitstop_light_frames, victim);
+  // When several apply, the longest one wins.
+  freeze(Math.max(victim === hero ? feel.hitstop_hurt_frames : heavy ? feel.hitstop_heavy_frames : feel.hitstop_light_frames,
+    counter ? feel.counter_hitstop_frames : 0, full ? feel.hitstop_break_frames : 0), victim);
 }
 
 /** What the hero's blade does to an incoming attack. Null when it does nothing. */
@@ -629,7 +663,7 @@ function defend(kind) {
     mob.pending = { x: -push.x, z: -push.z, metres: feel.knockback_parry_metres, frames: 14, at: 0 };
     sim.note = mob.broken ? 'Perfect parry, posture broken' : 'Perfect parry';
     sound('parry');
-    freeze(feel.hitstop_parry_frames, mob);
+    freeze(Math.max(feel.hitstop_parry_frames, mob.broken ? feel.hitstop_break_frames : 0), mob);
     return;
   }
   const guard = kind === 'guard';
@@ -639,7 +673,7 @@ function defend(kind) {
   hero.pending = { ...push, metres: feel.knockback_light_metres * (guard ? 1.6 : 1), frames: 12, at: 0 };
   if (!guard && addPosture(mob, posture)) { breakPosture(mob); mob.string = false; sim.note = 'Parry, posture broken'; }
   sound('parry', guard ? 0.45 : 0.7);
-  freeze(broke ? feel.hitstop_heavy_frames : feel.hitstop_light_frames, hero);
+  freeze(Math.max(guard ? feel.hitstop_guard_frames : feel.hitstop_normal_parry_frames, broke || mob.broken ? feel.hitstop_break_frames : 0), hero);
 }
 
 function resolve(attacker, victim) {
@@ -659,7 +693,6 @@ function resolve(attacker, victim) {
   if (layer.frame > active[1] + 0.999) {
     layer.done = true;
     sim.note = layer.dodged ? 'Dodged' : 'Whiff';
-    if (attacker === hero) sound('whiff');
     return;
   }
   const inFront = Math.abs(turn(attacker.facing, toward(attacker, victim))) < 1;
@@ -675,6 +708,7 @@ function resolve(attacker, victim) {
     layer.dodged = true;
     sim.nearMiss = feel.near_miss_slowdown_frames;
   }
+  if (attacker === hero && !layer.swung) { layer.swung = true; sound('whiff'); }
   if (clips[`${layer.name}_Whiff`]) attacker.branch(`${layer.name}_Whiff`);
 }
 
@@ -686,9 +720,9 @@ function heroRules() {
     sim.parry = f <= rules.parry_perfect_frames * sim.parryScale ? 'perfect' : f <= rules.parry_normal_frames * sim.parryScale ? 'normal' : null;
     if (sim.parryHeld && hero.now.frame >= rules.parry_normal_frames) hero.play('Guard', { blend: 0.02 });
   } else sim.parry = null;
-  if (sim.parryHeld && /Guard_Hit|Parry_Normal/.test(hero.now.name) && hero.can(false)) hero.play('Guard', { blend: 0.05 });
+  if (sim.parryHeld && /Guard_Hit|Parry_Normal/.test(hero.now.name) && hero.now.frame >= 12) hero.play('Guard', { blend: 0.05 });
   if (hero.now.name === 'Guard' && !sim.parryHeld) hero.play('Sheathe');
-  if (hero.now.name === 'Stagger' && hero.can(false)) hero.exposed = false;
+  if (hero.exposed > 0) hero.exposed--;
   if (hero.health <= 0 && hero.settled) { hero.health = hero.maxHealth; sim.note = 'Health refilled'; }
 }
 
@@ -715,7 +749,14 @@ function mobRules() {
   }
 }
 
+/** The meter stays full during a break and empties when it ends. */
 function recoverPosture(fighter, rate) {
+  if (fighter.broken) return;
+  if (fighter.cracked) {
+    fighter.cracked = false;
+    fighter.posture = 0;
+    if (fighter.exposed) fighter.exposed = rules.stagger_vulnerable_frames;
+  }
   if (fighter.postureDelay > 0) fighter.postureDelay--;
   else fighter.posture = Math.max(0, fighter.posture - rate * TICK);
 }
@@ -741,7 +782,7 @@ function practiceMove() {
   const x = held.has('KeyD') - held.has('KeyA'), y = held.has('KeyW') - held.has('KeyS');
   const moving = x !== 0 || y !== 0;
   if (moving) sim.heading = lookYaw() - Math.atan2(x, y);
-  const free = /Stand|Jog|Sprint|Sheathe/.test(hero.now.name) || (moving && hero.can(false) && !hero.info.loop);
+  const free = /Stand|Jog|Sprint|Sheathe/.test(hero.now.name) || (moving && hero.can(false) && !hero.info.loop && !(hero.now.name.startsWith('Parry') && hero.now.frame < 10));
   if (!free) { sim.speed = 0; return; }
   if (moving) { hero.turnTo = null; hero.facing += THREE.MathUtils.clamp(turn(hero.facing, sim.heading), -0.3, 0.3); }
   locomote(moving ? (held.has('KeyC') ? MOVES.Jog : MOVES.Sprint) : 0);
@@ -825,9 +866,9 @@ function tick() {
 
 // --- Cameras, drawing and controls --------------------------------------------------------
 
-const CAMERAS = { Side: [0.3, 0.17, 4.9], 'Three-quarter': [0.85, 0.16, 4.9], Front: [1.3, 0.12, 4.9], Behind: [-1.4, 0.30, 4.9], 'Left side': [2.9, 0.17, 4.9], Game: [0, 0.24, 4.5] };
+const CAMERAS = { Side: [0.3, 0.17, 4.9], 'Three-quarter': [0.85, 0.16, 4.9], Front: [1.3, 0.12, 4.9], Behind: [-1.4, 0.30, 4.9], 'Left side': [2.9, 0.17, 4.9], Game: [0, 0.262, 4.5] };
 const focus = new THREE.Vector3(0, 0.95, 0), goal = new THREE.Vector3(), shift = new THREE.Vector3();
-let cameraName = 'Side', gameYaw = EAST, stretch = 1;
+let cameraName = 'Side', gameYaw = EAST, gameSwing = 0, gameFar = 4.5, stretch = 1;
 const inBout = () => sim.mode === 'fight' || sim.mode === 'practice';
 /** The way the game camera looks: along the run, or at the mob. */
 const lookYaw = () => gameYaw;
@@ -848,18 +889,20 @@ function aim(name) {
 
 const gameTarget = () => (inBout() && mob.health > 0 && between() > 0.4 ? toward(hero, mob) : inBout() ? gameYaw : hero.facing);
 
-/** docs/GDD.md: 4.5 m behind, with the view widening from 70 to 78 degrees at full speed. */
+/** docs/design/player-controller-tuning.md, section 8. Near the mob it also swings to one side, or the hero would hide every wind-up. */
 function placeGameCamera(ease) {
+  const swing = inBout() && mob.health > 0 && between() < 4 ? 0.42 : 0;
+  gameSwing += (swing - gameSwing) * (ease ? 0.06 * ease : 1);
   gameYaw += turn(gameYaw, gameTarget()) * 0.1 * ease;
-  goal.set(hero.x, 1.25, hero.z);
+  goal.set(hero.x, 1.5, hero.z);
   focus.lerp(goal, ease ? 0.3 : focus.distanceTo(goal) > 3 ? 1 : 0);
-  const [, pitch, far] = CAMERAS.Game, side = 0.45;
-  camera.position.set(
-    focus.x - Math.sin(gameYaw) * Math.cos(pitch) * far - Math.cos(gameYaw) * side, focus.y + Math.sin(pitch) * far,
-    focus.z - Math.cos(gameYaw) * Math.cos(pitch) * far + Math.sin(gameYaw) * side);
-  camera.lookAt(focus.x + Math.sin(gameYaw) * 2 - Math.cos(gameYaw) * side, focus.y - 0.15, focus.z + Math.cos(gameYaw) * 2 + Math.sin(gameYaw) * side);
+  const [, pitch, far] = CAMERAS.Game, side = 0.35, yaw = gameYaw + gameSwing;
   const dashing = hero.now.name.startsWith('Dash_') && hero.now.frame < 12;
-  camera.fov += (70 + 8 * Math.min(1, dashing ? 1 : sim.speed / MOVES.Sprint) - camera.fov) * 0.12 * ease;
+  gameFar += (far + (dashing ? 0.5 : 0) - gameFar) * (dashing ? 0.4 : 0.1) * ease;
+  const ahead = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+  camera.position.copy(focus).addScaledVector(ahead, -gameFar).add(new THREE.Vector3(-Math.cos(yaw) * side, 0, Math.sin(yaw) * side));
+  camera.lookAt(ahead.add(camera.position));
+  camera.fov += ((dashing ? 82 : 70 + 8 * Math.min(1, sim.speed / MOVES.Sprint)) - camera.fov) * (dashing ? 0.4 : 0.12) * ease;
   camera.updateProjectionMatrix();
 }
 
@@ -987,7 +1030,9 @@ speedLabel();
 
 const SLIDERS = [
   ['hitstop_light_frames', 'Hit-stop, light', 0, 20, 1], ['hitstop_heavy_frames', 'Hit-stop, heavy', 0, 24, 1],
-  ['hitstop_parry_frames', 'Hit-stop, perfect parry', 0, 24, 1],
+  ['hitstop_parry_frames', 'Hit-stop, perfect parry', 0, 24, 1], ['hitstop_normal_parry_frames', 'Hit-stop, parry', 0, 24, 1],
+  ['hitstop_guard_frames', 'Hit-stop, guard', 0, 24, 1], ['hitstop_hurt_frames', 'Hit-stop, hero is hit', 0, 24, 1],
+  ['hitstop_break_frames', 'Hit-stop, posture break', 0, 31, 1], ['hitstop_deathblow_frames', 'Hit-stop, deathblow', 0, 31, 1],
   ['counter_hitstop_frames', 'Hit-stop, punish', 0, 31, 1], ['counter_slowdown_frames', 'Punish slow motion', 0, 40, 1],
   ['near_miss_slowdown_frames', 'Dodge slow motion', 0, 40, 1], ['victim_shake_metres', 'Victim shake', 0, 0.1, 0.005],
   ['knockback_light_metres', 'Knockback, light', 0, 1.5, 0.05], ['knockback_ender_metres', 'Knockback, third hit', 0, 2, 0.05], ['knockback_heavy_metres', 'Knockback, heavy', 0, 2.5, 0.05],
@@ -1022,26 +1067,28 @@ addEventListener('keydown', (e) => {
 
 // Practice controls. Keys follow docs/GDD.md, with J and K doubling for the mouse buttons.
 const CONTROLS = {
-  KeyJ: () => press('light'), KeyK: () => press('heavy'), KeyQ: () => press('parry'), KeyE: () => press('deathblow'),
+  KeyJ: startLight, KeyK: () => press('heavy'), KeyQ: () => press('parry'), KeyE: () => press('deathblow'),
   ShiftLeft: practiceDash, ShiftRight: practiceDash,
 };
+function startLight() { press('light'); sim.lightHeld = 0; }
 function control(code, repeat) {
   if (/^Key[WASDC]$/.test(code)) { held.add(code); return true; }
   if (!CONTROLS[code]) return false;
   if (!repeat) CONTROLS[code]();
   return true;
 }
-addEventListener('keyup', (e) => { held.delete(e.code); if (e.code === 'KeyQ') press('release'); });
-addEventListener('blur', () => { held.clear(); press('release'); });
+addEventListener('keyup', (e) => { held.delete(e.code); if (e.code === 'KeyQ') press('release'); if (e.code === 'KeyJ') sim.lightHeld = null; });
+addEventListener('pointerup', () => { sim.lightHeld = null; });
+addEventListener('blur', () => { held.clear(); sim.lightHeld = null; press('release'); });
 renderer.domElement.addEventListener('pointerdown', (e) => {
-  if (sim.mode === 'practice' && cameraName === 'Game') press(e.button === 2 ? 'heavy' : 'light');
+  if (sim.mode === 'practice' && cameraName === 'Game') e.button === 2 ? press('heavy') : startLight();
 });
 renderer.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
 for (const b of document.querySelectorAll('#pad button')) {
   b.addEventListener('pointerdown', (e) => { e.preventDefault(); CONTROLS[b.dataset.key](); });
   for (const end of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(end, () => { if (b.dataset.key === 'KeyQ') press('release'); });
   // Keyboard users reach these with Enter or Space, which send a click without a pointer.
-  b.addEventListener('click', (e) => { if (e.detail === 0) { CONTROLS[b.dataset.key](); if (b.dataset.key === 'KeyQ') setTimeout(() => press('release'), 100); } });
+  b.addEventListener('click', (e) => { if (e.detail === 0) { CONTROLS[b.dataset.key](); sim.lightHeld = null; if (b.dataset.key === 'KeyQ') setTimeout(() => press('release'), 100); } });
 }
 for (const type of ['pointerdown', 'keydown']) addEventListener(type, startSound);
 

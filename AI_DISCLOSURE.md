@@ -93,7 +93,7 @@ Repo: `concept-art/placeholders/2027-01-01/`
 
 # 2027-01-01: Hero animation mock-up
 
-**PLACEHOLDERS.** Two faceless robot stand-ins and 14 clips in `hero-animation-mockup/`, used to tune movement and hits before Elf's art arrives.
+**PLACEHOLDERS.** Two faceless robot stand-ins and 35 clips in `hero-animation-mockup/`, used to tune movement, hits and combat before Elf's art arrives.
 
 - **AI tool:** Claude Opus 5.6, running as a Cursor cloud agent. It wrote the Python code that defines the meshes, skeleton and every pose, and the browser viewer.
 - **Other tools (not AI):** Blender 5.2.6 for building and export, three.js 0.170.0 (MIT) for the viewer.

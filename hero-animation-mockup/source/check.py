@@ -86,7 +86,7 @@ expect(EVENTS["Mob_Broken"]["free_from"] == round(3.0 * FPS), "Mob_Broken lasts 
 expect(EVENTS["Mob_Parried"]["free_from"] == round(0.4 * FPS), "Mob_Parried lasts 0.4 s")
 red = EVENTS["Mob_Attack_Red"]
 expect(red["contact"] - red["telegraph"][0] >= 0.5 * FPS, "Red glow shows at least 0.5 s before impact")
-loudest = max(v for k, v in FEEL.items() if k.startswith("hitstop") and "deathblow" not in k)
+loudest = max(v for k, v in FEEL.items() if k.startswith("hitstop") and "deathblow" not in k and "break" not in k)
 expect(FEEL["hitstop_parry_frames"] == loudest, "A perfect parry freezes longer than any ordinary hit")
 
 print(f"\n{len(failures)} failure(s)")

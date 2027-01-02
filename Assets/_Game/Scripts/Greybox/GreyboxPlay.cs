@@ -73,13 +73,15 @@ namespace Game.Greybox
 
         public static void EnsureLight()
         {
-            if (Object.FindAnyObjectByType<Light>() != null)
-                return;
-            var go = new GameObject("Directional Light");
-            var light = go.AddComponent<Light>();
-            light.type = LightType.Directional;
-            light.intensity = 1.3f;
-            go.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+            if (Object.FindAnyObjectByType<Light>() == null)
+            {
+                var go = new GameObject("Directional Light");
+                var light = go.AddComponent<Light>();
+                light.type = LightType.Directional;
+                light.intensity = 1.3f;
+                go.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+            }
+            Game.Flow.GraphicsLook.Apply();
         }
 
         public static GameObject Box(string name, Vector3 position, Vector3 scale, Color color)

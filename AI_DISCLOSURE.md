@@ -4474,3 +4474,7 @@ Jan 1, 2027 (America/New_York): retopologized deforming zones of the existing Li
 - AI use: Claude Code suggested the 2167 date, the ending twist, the links to existing game systems, the jam and full-game split and the Miyako change, and wrote the text.
 - No images, audio or 3D models were generated.
 
+
+## AI disclosure — robot, environment, and look options
+
+Jan 1, 2027 (America/Detroit): added Floor, Balanced, and Heavy look options, a night panoramic sky, contact-shadow and volumetric-ray passes, and bevels on three Skybridge kit pieces. Human character files were left unchanged. Blender 5.2.6 was used for the kit bevels. No new AI generation service was used.

@@ -128,7 +128,7 @@ namespace Game.Flow
 
             const float width = 280f;
             float x = Screen.width * 0.5f - width * 0.5f;
-            float y = Screen.height * 0.5f - 150f;
+            float y = Screen.height * 0.5f - 230f;
             GUI.Box(new Rect(x, y, width, 40f + PauseButtonCount * 40f), "Paused");
 
             var run = RunState.Instance;
@@ -143,11 +143,12 @@ namespace Game.Flow
             DrawPauseButton(x, y + 258f, 5, Game.Combat.GameFeel.ShakeEnabled ? "Shake: On" : "Shake: Off");
             DrawPauseButton(x, y + 298f, 6, Game.Player.ThirdPersonCameraRig.LegacyCamera ? "Camera: Legacy" : "Camera: New");
             DrawPauseButton(x, y + 338f, 7, Game.Player.ThirdPersonCameraRig.CorridorAutoCamera ? "Corridor camera: On" : "Corridor camera: Off");
+            DrawPauseButton(x, y + 378f, 8, GraphicsLook.Label());
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-            DrawPauseButton(x, y + 378f, 8, "Spawn Noa (debug)");
-            DrawPauseButton(x, y + 418f, 9, CaptureSettings.HideEndingSubtitles ? "Hide ending subtitles: On" : "Hide ending subtitles: Off");
+            DrawPauseButton(x, y + 418f, 9, "Spawn Noa (debug)");
+            DrawPauseButton(x, y + 458f, 10, CaptureSettings.HideEndingSubtitles ? "Hide ending subtitles: On" : "Hide ending subtitles: Off");
 #else
-            DrawPauseButton(x, y + 378f, 8, CaptureSettings.HideEndingSubtitles ? "Hide ending subtitles: On" : "Hide ending subtitles: Off");
+            DrawPauseButton(x, y + 418f, 9, CaptureSettings.HideEndingSubtitles ? "Hide ending subtitles: On" : "Hide ending subtitles: Off");
 #endif
         }
 
@@ -156,9 +157,9 @@ namespace Game.Flow
             get
             {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-                return 10;
+                return 11;
 #else
-                return 9;
+                return 10;
 #endif
             }
         }
@@ -194,8 +195,11 @@ namespace Game.Flow
                 case 7:
                     Game.Player.ThirdPersonCameraRig.CorridorAutoCamera = !Game.Player.ThirdPersonCameraRig.CorridorAutoCamera;
                     break;
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
                 case 8:
+                    GraphicsLook.Cycle();
+                    break;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                case 9:
                     var run = RunState.Instance;
                     if (run != null && run.ChosenId != "G4")
                     {
@@ -204,11 +208,11 @@ namespace Game.Flow
                         GameFlow.Load(GameFlow.Sector2Scene);
                     }
                     break;
-                case 9:
+                case 10:
                     CaptureSettings.ToggleEndingSubtitles();
                     break;
 #else
-                case 8:
+                case 9:
                     CaptureSettings.ToggleEndingSubtitles();
                     break;
 #endif

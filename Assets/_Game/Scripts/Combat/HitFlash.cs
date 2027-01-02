@@ -42,7 +42,14 @@ namespace Game.Combat
 
         public static bool IsTelegraphPart(string objectName)
         {
-            return objectName == "TelegraphMarker" || objectName == "ShardlineEdge";
+            return objectName == "ShardlineEdge"
+                || objectName.IndexOf("Telegraph", System.StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        /// <summary>Only solid surfaces flash. Transparent glow and effect meshes keep their look.</summary>
+        public static bool CanFlash(int renderQueue)
+        {
+            return renderQueue <= (int)UnityEngine.Rendering.RenderQueue.GeometryLast;
         }
 
         static Material WhiteMaterial()
@@ -72,18 +79,22 @@ namespace Game.Combat
         {
             if (!(target is MeshRenderer) && !(target is SkinnedMeshRenderer))
                 return;
-            if (!target.enabled || IsTelegraphPart(target.name))
+            if (IsTelegraphPart(target.name))
                 return;
 
+            // Disabled renderers are swapped too, so a blade drawn mid-flash matches the body.
             var original = target.sharedMaterials;
             var white = new Material[original.Length];
+            bool any = false;
             for (int i = 0; i < original.Length; i++)
             {
                 var material = original[i];
-                // Transparent glow shells would turn into solid white blocks.
-                bool keep = material == null || material.renderQueue >= (int)UnityEngine.Rendering.RenderQueue.Transparent;
-                white[i] = keep ? material : _white;
+                bool swap = material != null && CanFlash(material.renderQueue);
+                white[i] = swap ? _white : material;
+                any |= swap;
             }
+            if (!any)
+                return;
             target.sharedMaterials = white;
             _swapped.Add(new Swapped { Renderer = target, Original = original });
         }

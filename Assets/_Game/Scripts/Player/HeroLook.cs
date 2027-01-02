@@ -84,6 +84,8 @@ namespace Game.Player
 
         public void ApplyHair()
         {
+            // Hair slots are found by material name, which a hit flash hides.
+            Game.Combat.HitFlash.Clear(gameObject);
             if (_hair == null && LeftPalm == null)
                 Build();
             if (_hair != null)

@@ -43,6 +43,22 @@ Shader "Hidden/Game/HitFlash"
             ENDHLSL
         }
 
+        // Keeps the body's shadow on the floor during the flash.
+        Pass
+        {
+            Name "ShadowCaster"
+            Tags { "LightMode" = "ShadowCaster" }
+            ZWrite On
+            ZTest LEqual
+            ColorMask 0
+            Cull Off
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment Frag
+            half4 Frag(Varyings input) : SV_Target { return 0; }
+            ENDHLSL
+        }
+
         Pass
         {
             Name "DepthOnly"

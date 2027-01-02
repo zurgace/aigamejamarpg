@@ -11,6 +11,8 @@ namespace Game.Combat
         public GameObject Victim;
         public bool VictimIsPlayer;
         public bool Heavy;
+        /// <summary>A projectile, beam, turret or other hit delivered from a distance.</summary>
+        public bool Remote;
         /// <summary>Seconds the attacker holds still. 0 means no hit lag.</summary>
         public float HitLagSeconds;
         public bool BodyFlash;
@@ -25,11 +27,17 @@ namespace Game.Combat
     /// </summary>
     public static class HitFeedback
     {
-        public const float LightLag = 0.06f;
-        public const float SpecialLag = 0.08f;
+        // A little above the GDD's global hit-stop values. Only the attacker stops here,
+        // so the extra weight does not stall the rest of a squad fight.
+        public const float LightLag = 0.05f;
+        public const float SpecialLag = 0.07f;
         public const float HeavyLag = 0.10f;
-        public const float PlayerHurtLag = 0.07f;
-        public const float BodyFlashSeconds = 0.10f;
+        public const float PlayerHurtLag = 0.05f;
+        public const float PlayerHeavyHurtLag = 0.08f;
+        /// <summary>Damage from which a hit on the player counts as heavy.</summary>
+        public const float PlayerHeavyHurtDamage = 14f;
+        public const float BodyFlashSeconds = 0.08f;
+        public const float HeavyBodyFlashSeconds = 0.10f;
 
         /// <summary>Raised once per confirmed hit, in Play Mode and in EditMode tests.</summary>
         public static event System.Action<HitFeedbackCue> OnHit;
@@ -80,7 +88,8 @@ namespace Game.Combat
             return LandedCount != before;
         }
 
-        public static void EnemyHit(in AttackInfo attack, GameObject victim, float damage, bool isMob)
+        /// <param name="flashBody">False for bosses and for a body that is showing a telegraph.</param>
+        public static void EnemyHit(in AttackInfo attack, GameObject victim, float damage, bool flashBody)
         {
             if (damage <= 0f || victim == null)
                 return;
@@ -90,8 +99,9 @@ namespace Game.Combat
                 Attacker = attack.Attacker,
                 Victim = victim,
                 Heavy = lag > LightLag,
+                Remote = attack.Remote || attack.Attacker == victim,
                 HitLagSeconds = CanLag(attack, victim) ? lag : 0f,
-                BodyFlash = isMob
+                BodyFlash = flashBody
             });
         }
 
@@ -100,12 +110,15 @@ namespace Game.Combat
             // The hero's own plunge can overlap the hero. That is not an enemy hit.
             if (damage <= 0f || victim == null || attack.Attacker == victim)
                 return;
+            bool heavy = damage >= PlayerHeavyHurtDamage;
             Play(new HitFeedbackCue
             {
                 Attacker = attack.Attacker,
                 Victim = victim,
                 VictimIsPlayer = true,
-                HitLagSeconds = CanLag(attack, victim) ? PlayerHurtLag : 0f,
+                Heavy = heavy,
+                Remote = attack.Remote,
+                HitLagSeconds = CanLag(attack, victim) ? (heavy ? PlayerHeavyHurtLag : PlayerHurtLag) : 0f,
                 BodyFlash = true,
                 ScreenFlash = true
             });
@@ -127,9 +140,9 @@ namespace Game.Combat
                 if (cue.HitLagSeconds > 0f)
                     HitLag.Begin(cue.Attacker, cue.HitLagSeconds);
                 if (cue.BodyFlash)
-                    HitFlash.Begin(cue.Victim, BodyFlashSeconds);
+                    HitFlash.Begin(cue.Victim, cue.Heavy ? HeavyBodyFlashSeconds : BodyFlashSeconds);
                 if (cue.ScreenFlash && ScreenFlashEnabled)
-                    PlayerHitScreenFlash.Begin();
+                    PlayerHitScreenFlash.Begin(cue.Heavy);
             }
             OnHit?.Invoke(cue);
         }

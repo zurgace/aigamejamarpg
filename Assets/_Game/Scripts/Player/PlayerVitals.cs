@@ -174,8 +174,12 @@ namespace Game.Player
             if (!IsAlive || IsInvulnerable)
                 return false;
 
+            // Spawners add the combat controller after this component has woken.
+            if (_combat == null)
+                _combat = GetComponent<KatanaCombatController>();
+
             ParryResult result = ParryResult.Hit;
-            if (_combat != null)
+            if (_combat != null && tuning != null)
                 result = _combat.EvaluateIncomingAttack(attack);
 
             bool landed = false;

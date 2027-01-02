@@ -4510,6 +4510,6 @@ Jan 2, 2027 (America/Detroit).
 
 Jan 2, 2027 (America/New_York).
 
-- Files: `HitFeedback.cs`, `HitLag.cs`, `HitFlash.cs` and `PlayerHitScreenFlash.cs` in `Assets/_Game/Scripts/Combat/`, the shader `Assets/_Game/Resources/HitFeel/HitFlash.shader`, the EditMode tests in `HitFeedbackTests.cs`, hooks in existing combat, audio and pause-menu scripts, and related notes in `docs/`.
+- Files: `HitFeedback.cs`, `HitLag.cs`, `HitFlash.cs`, `PlayerHitScreenFlash.cs` and `PlaceholderSwing.cs` in `Assets/_Game/Scripts/Combat/`, `Assets/_Game/Scripts/Audio/HitRumble.cs`, the shader `Assets/_Game/Resources/HitFeel/HitFlash.shader`, the EditMode tests in `HitFeedbackTests.cs`, hooks in existing combat, audio and pause-menu scripts, and related notes in `docs/`.
 - Tools: Grok Build cloud agent (Grok 5) wrote the code, shader, tests and notes.
-- No new images, audio, or models were generated. The hit rumble reuses the existing `sfx_combat_katana_layer_sub_01.wav`.
+- The hit rumble sound and the screen flash mask are generated procedurally in code at runtime. No image, audio, or model files were added.

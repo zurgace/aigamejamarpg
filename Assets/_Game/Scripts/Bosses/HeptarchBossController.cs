@@ -527,7 +527,7 @@ namespace Game.Bosses
             if (to.magnitude > 18f || Mathf.Abs(delta) > 8f || PlayerFeet() >= 1.2f)
                 return;
             _hitThisSwing = true;
-            HitPlayer(20f, 25f, TelegraphKind.RedUnparryable);
+            HitPlayer(20f, 25f, TelegraphKind.RedUnparryable, true);
         }
 
         void TryChargeHit()
@@ -543,7 +543,7 @@ namespace Game.Bosses
             HitPlayer(26f, 35f, TelegraphKind.RedUnparryable);
         }
 
-        void HitPlayer(float damage, float posture, TelegraphKind telegraph)
+        void HitPlayer(float damage, float posture, TelegraphKind telegraph, bool remote = false)
         {
             player.GetComponent<ICombatTarget>()?.ReceiveAttack(new AttackInfo
             {
@@ -553,7 +553,8 @@ namespace Game.Bosses
                 Telegraph = telegraph,
                 HitPoint = player.position,
                 HitDirection = (player.position - transform.position).normalized,
-                AttackId = _attackId
+                AttackId = _attackId,
+                Remote = remote
             });
         }
 

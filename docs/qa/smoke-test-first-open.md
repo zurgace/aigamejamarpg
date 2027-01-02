@@ -666,10 +666,12 @@ Standing check, do this first: for every boss the lineup can reach, break the bo
 
 ## Hit feedback checks, Jan 2, 2027
 
-1. Hit a robot with a light attack. The hero should hold still for an instant, a low bass thump should play, and the robot should flash white and return to its normal colours.
+1. Hit a robot with a light attack. The hero should hold still for an instant mid-swing, a low bass rumble should play under the hit sound, and the robot should flash white and return to its normal colours.
 2. Repeat with a heavy attack. The hold should feel a little longer. A press made during the hold should still register.
-3. Swing at empty air. There should be no hold, thump, flash or sparks.
-4. Take a hit from a robot. The robot should hold still for an instant, the hero should flash white, and one quick bright pulse should cover the view. The hero's hair colour should come back.
-5. Dodge through an attack. None of those effects should play.
-6. Turn **Hit flash** off in the pause menu and take another hit. The bright pulse should be gone.
-7. Kill a robot with normal hits. It should still die at 0 HP. Empty a boss's HP and confirm it still needs a deathblow.
+3. Swing at empty air. There should be no hold, rumble, flash or sparks.
+4. Take a hit from a robot. The robot should hold still for an instant, the hero should flash white, and one quick burst of light should cross the view, brighter at the edges. The hero's hair colour should come back.
+5. Dodge through an attack, then parry one and guard another. None of those effects should play, and the tutorial's parry lesson should complete.
+6. Hit a Lancer or Gunner while it keeps a red telegraph. The red body colour should stay visible.
+7. Hit a Knight's raised shield with a light attack. The block sound should play without the hit effects.
+8. Turn **Hit flash** off in the pause menu and take another hit. The burst of light should be gone.
+9. Kill a robot with normal hits. It should still die at 0 HP. Empty a boss's HP and confirm it still needs a deathblow.

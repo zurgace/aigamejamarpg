@@ -150,7 +150,7 @@ namespace Game.Flow
 #else
             DrawPauseButton(x, y + 418f, 9, CaptureSettings.HideEndingSubtitles ? "Hide ending subtitles: On" : "Hide ending subtitles: Off");
 #endif
-            DrawPauseButton(x, y + 18f + (PauseButtonCount - 1) * 40f, PauseButtonCount - 1, Game.Combat.HitFeedback.ScreenFlashEnabled ? "Hit flash: On" : "Hit flash: Off");
+            DrawPauseButton(x, y + 58f + (PauseButtonCount - 1) * 40f, PauseButtonCount - 1, Game.Combat.HitFeedback.ScreenFlashEnabled ? "Hit flash: On" : "Hit flash: Off");
         }
 
         static int PauseButtonCount

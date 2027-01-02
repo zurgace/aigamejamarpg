@@ -1213,4 +1213,6 @@ Intended location: `Assets/_Game/Audio/sfx/2027-01-01-arsenal/`. 34 original pro
 
 ## Hit rumble (Jan 2, 2027)
 
-`PrototypeAudio` plays `sfx_combat_katana_layer_sub_01.wav` on its own 2D source, routed to SFX, whenever `HitFeedback.OnHit` fires. Pitch is 0.88 for light hits and 0.82 for heavier hits and hits on the player, each ±3%. Volume is 0.55, or 0.70 for heavier hits. Hits within 60 ms share one rumble. When the layered katana hit plays on the same frame, the extra rumble stops because that hit already has the same layer.
+`PrototypeAudio` plays a short bass rumble whenever `HitFeedback.OnHit` fires. The only isolated bass layer in the repo, `sfx_combat_katana_layer_sub_01.wav`, is a punchy 52 Hz thump that the layered katana hit already plays, and `robot_enemy_hit` bakes in a similar one. So `HitRumble.cs` generates three 0.55 s variants at startup: filtered noise with a soft low tone, a 25 ms swell and a slower tail. Over 90% of the energy is below 165 Hz, and the samples peak at −6 dBFS.
+
+The rumble layers under the existing hit sound on two alternating 2D sources routed to SFX. Volume is 0.40 for light hits, 0.60 for heavier hits, 0.50 or 0.65 for hits on the player and 0.25 for ranged hits on enemies. Pitch is 1.00, or 0.94 for heavier hits, ±3%. Hits within 80 ms share one rumble unless the later one is stronger. A katana hit blocked by a Knight shield or the tutorial guard now raises `OnPlayerAttackResolved` with `Blocked` and plays `enemy_block`.

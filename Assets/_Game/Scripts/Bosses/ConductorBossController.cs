@@ -804,7 +804,8 @@ namespace Game.Bosses
                 Telegraph = TelegraphKind.RedUnparryable,
                 HitPoint = player.position,
                 HitDirection = (player.position - transform.position).normalized,
-                AttackId = _attackId
+                AttackId = _attackId,
+                Remote = move == "flick" || move == "pull"
             });
         }
 

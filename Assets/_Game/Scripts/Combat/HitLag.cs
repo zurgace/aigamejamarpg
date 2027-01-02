@@ -29,6 +29,15 @@ namespace Game.Combat
             return Active.Count > 0 && actor != null && Active.ContainsKey(actor);
         }
 
+        /// <summary>
+        /// Frame time for motion that an actor drives itself, such as procedural poses
+        /// or swing trails. Returns 0 while that actor holds still.
+        /// </summary>
+        public static float DeltaTime(GameObject actor)
+        {
+            return IsFrozen(actor) ? 0f : Time.deltaTime;
+        }
+
         /// <summary>Overlapping requests keep the longest remaining time.</summary>
         public static void Begin(GameObject actor, float seconds)
         {
@@ -67,7 +76,8 @@ namespace Game.Combat
             if (_remaining <= 0f || Time.frameCount == _startFrame)
                 return;
             _remaining -= HitFeedback.DeltaTime;
-            if (_remaining <= 0f)
+            // Rounding must not add a frame to a hold that is a whole number of frames.
+            if (_remaining <= 0.001f)
                 End();
         }
 

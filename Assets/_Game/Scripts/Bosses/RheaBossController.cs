@@ -718,7 +718,8 @@ namespace Game.Bosses
                 Telegraph = TelegraphKind.RedUnparryable,
                 HitPoint = _player.position,
                 HitDirection = to.sqrMagnitude > 0.01f ? to.normalized : transform.forward,
-                AttackId = _attackId
+                AttackId = _attackId,
+                Remote = !inner
             });
         }
 

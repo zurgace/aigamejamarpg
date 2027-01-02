@@ -255,6 +255,8 @@ namespace Game.Player
 
         public ParryResult EvaluateIncomingAttack(in AttackInfo attack)
         {
+            if (tuning == null)
+                return ParryResult.Hit;
             if ((_vitals != null && _vitals.IsInvulnerable) || (_motor != null && _motor.IsInvulnerable))
                 return ParryResult.Dodged;
 
@@ -896,6 +898,7 @@ namespace Game.Player
                 return;
 
             _phaseTimer += dt;
+            AdvanceSwingPose();
             GetCurrentTimings(out float startup, out float active, out float recovery, out float damage, out float posture, out float range);
 
             if (_phase == AttackPhase.Startup && _phaseTimer >= startup)
@@ -1093,6 +1096,8 @@ namespace Game.Player
                 var result = armored ? PlayerAttackResult.Armored : PlayerAttackResult.Hit;
                 if (landed)
                     CombatEvents.RaisePlayerAttack(result, hit.gameObject, CombatEvents.NextAttackId());
+                else if (target is SquadRobot robot && robot.LastHitBlocked)
+                    CombatEvents.RaisePlayerAttack(PlayerAttackResult.Blocked, hit.gameObject, CombatEvents.NextAttackId());
                 _vitals?.AddFocus(tuning.hitFocusGain);
                 LastCombatEvent = _currentIsHeavy ? "Heavy hit" : $"Light {_comboIndex + 1}";
                 if (landed)
@@ -1296,17 +1301,92 @@ namespace Game.Player
             }
         }
 
+        Transform _poseVisual;
+        Animator _poseAnimator;
+        Vector3 _pose;
+        Vector3 _poseFrom;
+
         void PoseVisual(HeroMove move)
         {
-            var visual = transform.Find("Protagonist");
-            if (visual == null)
+            if (_poseVisual == null)
+            {
+                _poseVisual = transform.Find("Protagonist");
+                if (_poseVisual == null)
+                    return;
+                _poseAnimator = _poseVisual.GetComponentInChildren<Animator>();
+            }
+            _poseFrom = _pose;
+            if (move == HeroMove.Plunge)
+                SetPose(new Vector3(18f, 0f, 10f));
+        }
+
+        /// <summary>Moves the stand-in swing with the combat timer, so hit lag holds it.</summary>
+        void AdvanceSwingPose()
+        {
+            if (_poseVisual == null)
                 return;
-            float pitch = move == HeroMove.Plunge || move == HeroMove.ChargedHeavy ? 18f : move == HeroMove.Light4 ? -12f : 8f;
-            visual.localRotation = Quaternion.Euler(pitch, 0f, move == HeroMove.AirLight2 ? -16f : 10f);
+            if (SwingClipPlaying())
+            {
+                SetPose(Vector3.zero);
+                return;
+            }
+
+            GetCurrentTimings(out float startup, out float active, out float recovery, out _, out _, out _);
+            float time = _phaseTimer;
+            if (_phase != AttackPhase.Startup)
+                time += startup;
+            if (_phase == AttackPhase.Recovery)
+                time += active;
+
+            Vector3 windUp, finish;
+            switch (_move)
+            {
+                case HeroMove.Heavy:
+                case HeroMove.ChargedHeavy:
+                    windUp = new Vector3(-10f, -18f, 0f);
+                    finish = new Vector3(16f, 14f, 6f);
+                    break;
+                case HeroMove.Light4:
+                    windUp = new Vector3(10f, 24f, -6f);
+                    finish = new Vector3(-12f, -24f, 10f);
+                    break;
+                case HeroMove.Riposte:
+                    windUp = new Vector3(-8f, 0f, 0f);
+                    finish = new Vector3(14f, 0f, 0f);
+                    break;
+                case HeroMove.Light2:
+                case HeroMove.Light3:
+                case HeroMove.AirLight2:
+                    windUp = new Vector3(0f, 22f, 6f);
+                    finish = new Vector3(8f, -22f, -10f);
+                    break;
+                default:
+                    // The first cut draws from the left hip.
+                    windUp = new Vector3(0f, -22f, -6f);
+                    finish = new Vector3(8f, 22f, 10f);
+                    break;
+            }
+            SetPose(PlaceholderSwing.Pose(_poseFrom, windUp, finish, time, startup, active, recovery));
+        }
+
+        bool SwingClipPlaying()
+        {
+            if (_poseAnimator == null || !_poseAnimator.isActiveAndEnabled || _poseAnimator.runtimeAnimatorController == null)
+                return false;
+            return _poseAnimator.IsInTransition(0) || !_poseAnimator.GetCurrentAnimatorStateInfo(0).IsName("Idle");
+        }
+
+        void SetPose(Vector3 pose)
+        {
+            _pose = pose;
+            if (_poseVisual != null)
+                _poseVisual.localRotation = Quaternion.Euler(pose);
         }
 
         void ResetVisual()
         {
+            _pose = Vector3.zero;
+            _poseFrom = Vector3.zero;
             var visual = transform.Find("Protagonist");
             if (visual != null)
                 visual.localRotation = Quaternion.identity;
@@ -1640,7 +1720,7 @@ namespace Game.Player
                     if (_secondTimer >= 0f)
                     {
                         if (_secondTarget != null && _secondTarget.IsAlive && Vector3.Distance(transform.position, _secondTarget.Transform.position) <= 4f)
-                            HitOne(_secondTarget, 15f, 15f);
+                            HitOne(_secondTarget, 15f, 15f, true);
                         _secondEcho = false;
                         _secondTarget = null;
                     }
@@ -1659,7 +1739,7 @@ namespace Game.Player
                         HitOne(_catchTarget, 16f, 16f);
                     }
                     else
-                        HitOne(_catchTarget, 24f, 24f);
+                        HitOne(_catchTarget, 24f, 24f, true);
                     _catchTarget = null;
                 }
             }
@@ -1698,7 +1778,7 @@ namespace Game.Player
             }
         }
 
-        void HitOne(ICombatTarget target, float damage, float posture)
+        void HitOne(ICombatTarget target, float damage, float posture, bool remote = false)
         {
             target.ReceiveAttack(new AttackInfo
             {
@@ -1709,7 +1789,8 @@ namespace Game.Player
                 HitPoint = target.Transform.position,
                 HitDirection = transform.forward,
                 StolenAbility = true,
-                Category = AttackCategory.Signature
+                Category = AttackCategory.Signature,
+                Remote = remote
             });
         }
 
@@ -1743,7 +1824,7 @@ namespace Game.Player
                 var target = hit.collider.GetComponentInParent<ICombatTarget>();
                 if (target == null || !target.IsAlive || target.Transform == transform || !seen.Add(target))
                     continue;
-                HitOne(target, 26f, 24f);
+                HitOne(target, 26f, 24f, true);
                 _abilityHitLanded = true;
                 struck++;
                 if (struck >= 3)

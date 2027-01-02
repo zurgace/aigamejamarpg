@@ -125,13 +125,14 @@ namespace Game.Enemies
             // Hits can empty HP, but only a deathblow finishes this target.
             // Post-parry recoil stops the next swing; it does not ignore damage.
             _hp = Mathf.Max(0f, _hp - attack.Damage);
-            HitFeedback.EnemyHit(attack, gameObject, attack.Damage, true);
-            if (_broken)
-                return;
-
-            ApplyPostureDamage(attack.PostureDamage, attack.Attacker);
-            if (_hp <= 0f && !_broken)
-                EnterBreak();
+            if (!_broken)
+            {
+                ApplyPostureDamage(attack.PostureDamage, attack.Attacker);
+                if (_hp <= 0f && !_broken)
+                    EnterBreak();
+            }
+            // The body carries the telegraph, so a live red one is not covered.
+            HitFeedback.EnemyHit(attack, gameObject, attack.Damage, CurrentTelegraph != TelegraphKind.RedUnparryable);
         }
 
         public void ApplyPostureDamage(float amount, GameObject source)
@@ -180,6 +181,8 @@ namespace Game.Enemies
             {
                 _telegraphTimer -= dt;
                 CurrentTelegraph = _nextSwingUnparryable ? TelegraphKind.RedUnparryable : TelegraphKind.WhiteParryable;
+                if (_nextSwingUnparryable)
+                    HitFlash.Clear(gameObject);
                 SetTint(_nextSwingUnparryable ? Color.red : Color.white);
                 if (_telegraphTimer <= 0f)
                 {

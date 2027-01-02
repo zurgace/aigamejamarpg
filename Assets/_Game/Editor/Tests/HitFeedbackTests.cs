@@ -14,16 +14,17 @@ namespace Game.Tests
         readonly List<HitFeedbackCue> _cues = new List<HitFeedbackCue>();
         readonly List<Object> _made = new List<Object>();
         PlayerVitals _player;
+        CombatTuning _tuning;
 
         [SetUp]
         public void SetUp()
         {
             _cues.Clear();
             HitFeedback.OnHit += Record;
-            var tuning = ScriptableObject.CreateInstance<CombatTuning>();
-            _made.Add(tuning);
+            _tuning = ScriptableObject.CreateInstance<CombatTuning>();
+            _made.Add(_tuning);
             _player = Make("HitTestPlayer").AddComponent<PlayerVitals>();
-            _player.Configure(tuning);
+            _player.Configure(_tuning);
         }
 
         [TearDown]
@@ -86,13 +87,75 @@ namespace Game.Tests
         }
 
         [Test]
+        public void BigHitOnPlayerLagsLonger()
+        {
+            var robot = MakeRobot();
+            _player.TryReceiveHit(Attack(robot.gameObject, HitFeedback.PlayerHeavyHurtDamage));
+            Assert.IsTrue(_cues[0].Heavy);
+            Assert.AreEqual(HitFeedback.PlayerHeavyHurtLag, _cues[0].HitLagSeconds);
+        }
+
+        [TestCase(0.05f, "Perfect parry")]
+        [TestCase(0.15f, "Parry")]
+        public void ParriedHitGivesNoFeedback(float elapsed, string expected)
+        {
+            var combat = AddCombatAfterVitals();
+            var robot = MakeRobotInFront();
+            SetField(combat, "_parryWindowActive", true);
+            SetField(combat, "_parryElapsed", elapsed);
+
+            Assert.IsFalse(_player.TryReceiveHit(Parryable(robot.gameObject)));
+            Assert.AreEqual(expected, combat.LastCombatEvent);
+            Assert.AreEqual(_player.MaxHp, _player.Hp);
+            Assert.AreEqual(0, _cues.Count);
+        }
+
+        [Test]
+        public void GuardedHitGivesNoFeedback()
+        {
+            var combat = AddCombatAfterVitals();
+            var robot = MakeRobotInFront();
+            typeof(KatanaCombatController).GetProperty("IsGuarding").SetValue(combat, true);
+
+            Assert.IsFalse(_player.TryReceiveHit(Parryable(robot.gameObject)));
+            Assert.AreEqual("Guard", combat.LastCombatEvent);
+            Assert.AreEqual(_player.MaxHp, _player.Hp);
+            Assert.AreEqual(0, _cues.Count);
+
+            // Red attacks go through a guard and still play the hit package.
+            Assert.IsTrue(_player.TryReceiveHit(Attack(robot.gameObject, 5f)));
+            Assert.AreEqual(1, _cues.Count);
+        }
+
+        [Test]
         public void IgnoredAndEmptyHitsGiveNoFeedback()
         {
             var robot = MakeRobot();
             Assert.IsFalse(HitFeedback.Deliver(robot, Attack(_player.gameObject, 0f)));
+            Assert.IsFalse(robot.LastHitBlocked);
             robot.LessonInvulnerable = true;
             Assert.IsFalse(HitFeedback.Deliver(robot, Attack(_player.gameObject, 5f)));
+            Assert.IsTrue(robot.LastHitBlocked);
             Assert.AreEqual(0, _cues.Count);
+        }
+
+        [Test]
+        public void LiveRedTelegraphIsNotFlashedOver()
+        {
+            var robot = MakeRobotInFront();
+            robot.ForcedMoveId = "lunging_stab";
+            var director = Make("HitTestDirector").AddComponent<SquadDirector>();
+            robot.Configure(director, robot.Data, "HitTest", _player.transform, 3, null);
+            for (int i = 0; i < 200 && robot.State != RobotState.Attack; i++)
+                robot.TickCombat();
+            Assert.AreEqual(RobotState.Attack, robot.State);
+            Assert.AreEqual(TelegraphKind.RedUnparryable, robot.CurrentTelegraph);
+
+            _cues.Clear();
+            Assert.IsTrue(HitFeedback.Deliver(robot, Attack(_player.gameObject, 1f)));
+            Assert.AreEqual(1, _cues.Count);
+            Assert.IsFalse(_cues[0].BodyFlash);
+            Assert.Greater(_cues[0].HitLagSeconds, 0f);
         }
 
         [Test]
@@ -137,16 +200,39 @@ namespace Game.Tests
             Assert.AreEqual(PlayerHitScreenFlash.PeakAlpha, PlayerHitScreenFlash.AlphaAt(0f));
             Assert.AreEqual(0f, PlayerHitScreenFlash.AlphaAt(PlayerHitScreenFlash.Duration));
             Assert.Greater(PlayerHitScreenFlash.MinInterval, 1f / 3f);
+            Assert.Less(PlayerHitScreenFlash.ShapeAt(0f, 0f), PlayerHitScreenFlash.ShapeAt(1f, 1f));
         }
 
         [Test]
         public void FeedbackAssetsLoad()
         {
             Assert.IsNotNull(Resources.Load<Shader>(HitFlash.ShaderResource));
-            var bank = Resources.Load<Game.Audio.AudioClipBank>("Audio/AudioClipBank");
-            Assert.IsNotNull(bank);
-            Assert.IsNotNull(bank.katanaLayerSub);
             Assert.IsTrue(HitFlash.IsTelegraphPart("TelegraphMarker"));
+            Assert.IsTrue(HitFlash.CanFlash(2000));
+            Assert.IsFalse(HitFlash.CanFlash(2980));
+        }
+
+        [Test]
+        public void RumbleIsBoundedAndEndsSilent()
+        {
+            float[] samples = Game.Audio.HitRumble.Generate(11);
+            float peak = 0f;
+            foreach (float sample in samples)
+                peak = Mathf.Max(peak, Mathf.Abs(sample));
+            Assert.AreEqual(Game.Audio.HitRumble.Peak, peak, 0.001f);
+            Assert.AreEqual(0f, samples[samples.Length - 1], 0.0001f);
+        }
+
+        [Test]
+        public void StandInSwingIsMovingAtContact()
+        {
+            var windUp = new Vector3(0f, -20f, 0f);
+            var finish = new Vector3(0f, 20f, 0f);
+            float contact = PlaceholderSwing.Pose(Vector3.zero, windUp, finish, 0.12f, 0.10f, 0.08f, 0.22f).y;
+            float later = PlaceholderSwing.Pose(Vector3.zero, windUp, finish, 0.15f, 0.10f, 0.08f, 0.22f).y;
+            Assert.That(contact, Is.InRange(-19f, 19f));
+            Assert.Greater(later, contact);
+            Assert.AreEqual(0f, PlaceholderSwing.Pose(Vector3.zero, windUp, finish, 0.40f, 0.10f, 0.08f, 0.22f).y, 0.01f);
         }
 
         void Record(HitFeedbackCue cue)
@@ -171,6 +257,34 @@ namespace Game.Tests
                 robot.TickCombat();
             Assert.IsFalse(robot.IsInvulnerable);
             return robot;
+        }
+
+        SquadRobot MakeRobotInFront()
+        {
+            var robot = MakeRobot();
+            robot.transform.position = new Vector3(0f, 0f, 1.5f);
+            robot.transform.rotation = Quaternion.LookRotation(Vector3.back);
+            return robot;
+        }
+
+        /// <summary>Same order as the spawners: vitals wake before combat exists.</summary>
+        KatanaCombatController AddCombatAfterVitals()
+        {
+            var combat = _player.gameObject.AddComponent<KatanaCombatController>();
+            combat.Configure(_tuning);
+            return combat;
+        }
+
+        static void SetField(object target, string field, object value)
+        {
+            target.GetType().GetField(field, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(target, value);
+        }
+
+        static AttackInfo Parryable(GameObject attacker)
+        {
+            var attack = Attack(attacker, 5f);
+            attack.Telegraph = TelegraphKind.WhiteParryable;
+            return attack;
         }
 
         static AttackInfo Attack(GameObject attacker, float damage)

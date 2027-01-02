@@ -4,12 +4,14 @@ Project files for the AI game jam ARPG.
 
 ## Project docs
 
+- [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md) — **start here.** Single source of truth: vision, design pillars, cast, decisions log, workflow, ownership, current state, open questions and quoted jam rules.
+- [`AGENTS.md`](AGENTS.md) — instructions for every AI agent and tool (also loaded through `CLAUDE.md`, `GEMINI.md` and `.cursor/rules/`).
 - [`docs/branch-guideline.md`](docs/branch-guideline.md) — guideline for `main`, the mode branches, and Elf's `the-nose-branch`.
 - [`docs/team-plan.md`](docs/team-plan.md) — team and AI alignment plan (written as a pre-kickoff brainstorm; the full game design doc comes next).
 - [`docs/overview.md`](docs/overview.md) — game overview (one page, current design).
 - [`docs/lore.md`](docs/lore.md) — story and lore: premise, timeline, Great Houses, ending and the eight-world plan.
 - [`docs/boss-art-answers.md`](docs/boss-art-answers.md) — Elf's answers on boss looks, the Heptarch Engine and what is still open.
-- [`docs/GDD.md`](docs/GDD.md) — game design doc v0.3.
+- [`docs/GDD.md`](docs/GDD.md) — game design doc (current version in its header).
 - [`docs/design/boss1-duelist-spec.md`](docs/design/boss1-duelist-spec.md) — Boss #1 Sector 1 Duelist build spec.
 - [`docs/design/player-controller-tuning.md`](docs/design/player-controller-tuning.md) — player controller tuning targets.
 - [`docs/design/sector1-greybox-spec.md`](docs/design/sector1-greybox-spec.md) — Sector 1 greybox layout spec.

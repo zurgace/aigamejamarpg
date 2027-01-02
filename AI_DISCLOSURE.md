@@ -4505,3 +4505,11 @@ Jan 2, 2027 (America/Detroit).
 - Look notes from REX MODE: no cyan floor grid, dull blue and pink lights, some dead or broken lights, extra rust, and rustic unrepaired wear.
 - Human character files were left unchanged. Boss #1, Optimus, and hero 3D were not started.
 - Unity was not opened or played on this machine.
+
+# AI disclosure entry: combat hit feedback (2027-01-02)
+
+Jan 2, 2027 (America/New_York).
+
+- Files: `HitFeedback.cs`, `HitLag.cs`, `HitFlash.cs` and `PlayerHitScreenFlash.cs` in `Assets/_Game/Scripts/Combat/`, the shader `Assets/_Game/Resources/HitFeel/HitFlash.shader`, the EditMode tests in `HitFeedbackTests.cs`, hooks in existing combat, audio and pause-menu scripts, and related notes in `docs/`.
+- Tools: Grok Build cloud agent (Grok 5) wrote the code, shader, tests and notes.
+- No new images, audio, or models were generated. The hit rumble reuses the existing `sfx_combat_katana_layer_sub_01.wav`.

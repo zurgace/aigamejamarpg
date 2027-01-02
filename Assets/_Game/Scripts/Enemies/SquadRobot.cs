@@ -205,6 +205,8 @@ namespace Game.Enemies
         {
             if (Data == null || State == RobotState.Shutdown || State == RobotState.Dormant)
                 return;
+            if (HitLag.IsFrozen(gameObject))
+                return;
             _fodder?.Tick();
 
             if (_cooldown > 0) _cooldown--;
@@ -280,6 +282,7 @@ namespace Game.Enemies
             float posture = attack.PostureDamage;
             _fodder?.FilterIncoming(ref damage, ref posture, attack);
             _hp = Mathf.Max(0f, _hp - damage);
+            HitFeedback.EnemyHit(attack, gameObject, damage, true);
             if (_hp <= 0f)
             {
                 Shutdown();
@@ -304,6 +307,7 @@ namespace Game.Enemies
             var reflected = new AttackInfo { Attacker = gameObject, Damage = damage, PostureDamage = 0f, Category = AttackCategory.Reflected, HitPoint = transform.position };
             _fodder?.FilterIncoming(ref damage, ref posture, reflected);
             _hp = Mathf.Max(0f, _hp - damage);
+            HitFeedback.EnemyHit(reflected, gameObject, damage, true);
             if (_hp <= 0f)
                 Shutdown();
         }

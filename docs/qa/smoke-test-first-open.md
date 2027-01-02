@@ -663,3 +663,13 @@ Standing check, do this first: for every boss the lineup can reach, break the bo
 
 1. At each linked printer, open Home base and return. Confirm position, HP, wallet and checkpoints, and that a defeated Conductor stays defeated.
 2. Equip and refine a stolen ability. Confirm the wallet matches XP before spending and does not double after Retry.
+
+## Hit feedback checks, Jan 2, 2027
+
+1. Hit a robot with a light attack. The hero should hold still for an instant, a low bass thump should play, and the robot should flash white and return to its normal colours.
+2. Repeat with a heavy attack. The hold should feel a little longer. A press made during the hold should still register.
+3. Swing at empty air. There should be no hold, thump, flash or sparks.
+4. Take a hit from a robot. The robot should hold still for an instant, the hero should flash white, and one quick bright pulse should cover the view. The hero's hair colour should come back.
+5. Dodge through an attack. None of those effects should play.
+6. Turn **Hit flash** off in the pause menu and take another hit. The bright pulse should be gone.
+7. Kill a robot with normal hits. It should still die at 0 HP. Empty a boss's HP and confirm it still needs a deathblow.

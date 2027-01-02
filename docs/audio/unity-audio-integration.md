@@ -1210,3 +1210,7 @@ Intended location: `Assets/_Game/Audio/sfx/2027-01-01-arsenal/`. 34 original pro
 | `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_orb_loop_01.wav` | Each orb from launch until contact, reflection, expiry or OnEnemyAttackEnded; attached to the orb | `SFX/SFX_Enemy/SFX_Enemy_Robot` | Fixed | Pitch 1.00; vol 0.60 | 3D, 0.8 |
 | `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_orb_reflect_01.wav` | Optional alternative, Target only. OnParryResolved(result = Perfect), orb_1 or orb_2; default is set 22 gunner_shot_reflect_01; play one or the other, never both | `SFX/SFX_Combat/SFX_Parry` | robot_orb_reflect (proposed) | Pitch 0.98-1.02; vol 0.95 | Partial 3D, 0.3 |
 <!-- arsenal:end -->
+
+## Hit rumble (Jan 2, 2027)
+
+`PrototypeAudio` plays `sfx_combat_katana_layer_sub_01.wav` on its own 2D source, routed to SFX, whenever `HitFeedback.OnHit` fires. Pitch is 0.88 for light hits and 0.82 for heavier hits and hits on the player, each ±3%. Volume is 0.55, or 0.70 for heavier hits. Hits within 60 ms share one rumble. When the layered katana hit plays on the same frame, the extra rumble stops because that hit already has the same layer.

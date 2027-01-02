@@ -42,6 +42,9 @@ namespace Game.Audio
         int _kaedeDrawIndex;
         int _kaedeSheathIndex;
         readonly AudioSource[] _katanaLayers = new AudioSource[4];
+        AudioSource _rumbleSource;
+        float _rumbleAt = -1f;
+        int _rumbleFrame = -1;
         int _katanaCombo;
         float _katanaComboUntil;
         int _lastTransient = -1;
@@ -91,6 +94,7 @@ namespace Game.Audio
                 _katanaLayers[i] = CreateSource(false);
             for (int i = 0; i < _pool.Length; i++)
                 _pool[i] = CreateSource(false);
+            _rumbleSource = CreateSource(false);
             _stingerSource = CreateSource(false);
             _shutdownSource = CreateSource(false);
             _heptarchCoreLoop = CreateSource(true);
@@ -115,6 +119,7 @@ namespace Game.Audio
                     for (int i = 0; i < _pool.Length; i++)
                         _pool[i].outputAudioMixerGroup = sfx;
                     _shutdownSource.outputAudioMixerGroup = sfx;
+                    _rumbleSource.outputAudioMixerGroup = sfx;
                 }
             }
             if (_stingers != null)
@@ -137,6 +142,7 @@ namespace Game.Audio
             CombatEvents.OnEnemyAttackStarted += HandleEnemyAttackStarted;
             CombatEvents.OnEnemyAttackActive += HandleEnemyAttackActive;
             CombatEvents.OnPlayerAttackResolved += HandlePlayerAttack;
+            HitFeedback.OnHit += HandleHitRumble;
             CombatEvents.OnEnemyCloakChanged += HandleCloakChanged;
             DeathblowFeedback.OnDeathblowImpact += HandleDeathblowImpact;
             KatanaCombatController.DeathblowStarted += HandleDeathblowStarted;
@@ -179,6 +185,7 @@ namespace Game.Audio
             CombatEvents.OnEnemyAttackStarted -= HandleEnemyAttackStarted;
             CombatEvents.OnEnemyAttackActive -= HandleEnemyAttackActive;
             CombatEvents.OnPlayerAttackResolved -= HandlePlayerAttack;
+            HitFeedback.OnHit -= HandleHitRumble;
             CombatEvents.OnEnemyCloakChanged -= HandleCloakChanged;
             DeathblowFeedback.OnDeathblowImpact -= HandleDeathblowImpact;
             KatanaCombatController.DeathblowStarted -= HandleDeathblowStarted;
@@ -332,6 +339,22 @@ namespace Game.Audio
                     return Pick(_bank.strikerHit);
             }
             return Pick(_bank.playerDamage);
+        }
+
+        /// <summary>Slight bass rumble under every confirmed hit, from the existing sub-bass layer.</summary>
+        void HandleHitRumble(HitFeedbackCue cue)
+        {
+            if (_bank == null || _bank.katanaLayerSub == null || _rumbleSource == null)
+                return;
+            // One rumble for a swing that hits several targets.
+            if (_rumbleAt >= 0f && Time.unscaledTime - _rumbleAt < 0.06f)
+                return;
+            _rumbleAt = Time.unscaledTime;
+            _rumbleFrame = Time.frameCount;
+            _rumbleSource.clip = _bank.katanaLayerSub;
+            _rumbleSource.pitch = (cue.Heavy || cue.VictimIsPlayer ? 0.82f : 0.88f) * Random.Range(0.97f, 1.03f);
+            _rumbleSource.volume = cue.Heavy ? 0.7f : 0.55f;
+            _rumbleSource.Play();
         }
 
         void HandlePlayerAttack(PlayerAttackResult result, GameObject target, int attackId)
@@ -885,6 +908,10 @@ namespace Game.Audio
 
         void PlayKatanaHit()
         {
+            // The layered katana hit already carries this sub-bass layer.
+            if (_rumbleSource != null && _rumbleFrame == Time.frameCount)
+                _rumbleSource.Stop();
+
             var katana = FindAnyObjectByType<KatanaCombatController>();
             bool heavy = katana != null && katana.CurrentIsHeavy;
             int combo = katana != null ? Mathf.Clamp(katana.ComboIndex, 0, 2) : 0;

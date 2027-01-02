@@ -90,7 +90,8 @@ namespace Game.Bosses
                 Telegraph = TelegraphKind.WhiteParryable,
                 HitPoint = transform.position,
                 HitDirection = _velocity.normalized,
-                AttackId = _attackId
+                AttackId = _attackId,
+                Remote = true
             };
             ParryResult result = combat != null ? combat.EvaluateIncomingAttack(info) : ParryResult.Hit;
             if (result == ParryResult.Dodged)

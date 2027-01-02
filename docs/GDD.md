@@ -778,6 +778,14 @@ No synergy is required, and none bypasses the Heptarch ability cap.
 
 #### Combat and reward feedback
 
+**Built hit feedback (Jan 2, 2027).** `Assets/_Game/Scripts/Combat/HitFeedback.cs` runs one hit package whenever a target accepts damage. Where it differs from rows 1, 3 and 5 below and from the hit-stop values in §4.1, this paragraph describes the build. The timings are first-pass values and have not been tuned in play.
+
+- **Hit lag:** only the attacker holds still. `Time.timeScale` is untouched, so the rest of the fight and giant-punch slow motion keep running. Light 60 ms, Reversed Tide and signature moves 80 ms, heavy and plunge 100 ms, an enemy that hits the player 70 ms. Overlaps keep the longest time. Presses made during the hold are kept. Projectile and turret hits do not hold their owner.
+- **Bass rumble:** the existing `sfx_combat_katana_layer_sub_01.wav` plays quietly under each hit, pitched down a little. The layered boss katana hit already contains it, so it is not doubled there.
+- **Body flash:** mobs and the player turn flat white for 100 ms. Bosses do not flash. Telegraph markers keep their colour.
+- **Player hit flash:** when the player takes a hit, one white pulse covers the view behind the HUD for 140 ms at up to 55% opacity. Pulses are at least 350 ms apart. The pause menu has a **Hit flash: On/Off** switch.
+- Misses, dodges, parries, guards and fully blocked hits get none of this. Deathblows keep their own 0.12 s global hit-stop. Death rules are unchanged.
+
 | # | Item | Implementation | Source |
 |---:|---|---|---|
 | 1 | **Hit-stop by hit type** | Light **40 ms**, heavy **70 ms**, Reversed Tide **60 ms**, normal parry **60 ms**, perfect parry **100 ms (existing)**, deathblow **120 ms**. Light, heavy, normal parry, perfect parry and deathblow reuse existing values; keep buffering input during the freeze. Overlapping freezes use the longest remaining time | D4, F1 |

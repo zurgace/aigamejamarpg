@@ -261,7 +261,7 @@ namespace Game.Bosses
                 TickSpectacle();
 
             CombatClock.Ensure();
-            for (int i = 0; i < CombatClock.StepsThisFrame; i++)
+            for (int i = 0; i < CombatClock.StepsThisFrame && !HitLag.IsFrozen(gameObject); i++)
                 TickCombat(CombatClock.StepSeconds);
         }
 
@@ -1076,6 +1076,7 @@ namespace Game.Bosses
                 return;
 
             _hp = Mathf.Max(0f, _hp - attack.Damage);
+            HitFeedback.EnemyHit(attack, gameObject, attack.Damage, false);
             if (_state != State.Broken && _armorTimer <= 0f)
                 AddPosture(attack.PostureDamage);
 

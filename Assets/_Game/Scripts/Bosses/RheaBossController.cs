@@ -159,7 +159,7 @@ namespace Game.Bosses
 
         void Update()
         {
-            if (_player == null || !IsAlive)
+            if (_player == null || !IsAlive || HitLag.IsFrozen(gameObject))
                 return;
             float dt = Time.deltaTime;
             if (_armorTimer > 0f)
@@ -536,6 +536,7 @@ namespace Game.Bosses
             if (!IsAlive || IsInvulnerable || _state == State.ForcedBroken)
                 return;
             _hp = Mathf.Max(0f, _hp - attack.Damage);
+            HitFeedback.EnemyHit(attack, gameObject, attack.Damage, false);
             if (_state != State.Broken && _armorTimer <= 0f)
             {
                 float posture = SuperArmored ? attack.PostureDamage * 0.5f : attack.PostureDamage;

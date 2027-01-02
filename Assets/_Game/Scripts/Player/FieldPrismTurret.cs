@@ -53,7 +53,8 @@ namespace Game.Player
                 Telegraph = TelegraphKind.None,
                 HitPoint = best.Transform.position,
                 HitDirection = (best.Transform.position - transform.position).normalized,
-                StolenAbility = true
+                StolenAbility = true,
+                Remote = true
             });
         }
     }

@@ -124,6 +124,8 @@ namespace Game.Player
 
         public void ResetVitals()
         {
+            HitLag.Release(gameObject);
+            HitFlash.Clear(gameObject);
             _hp = MaxHp;
             _posture = 0f;
             Focus = 0f;
@@ -158,6 +160,7 @@ namespace Game.Player
                 return;
             _hp = Mathf.Max(0f, _hp - damage);
             AddPosture(posture);
+            HitFeedback.PlayerHit(default, gameObject, damage);
         }
 
         public void ReceiveAttack(in AttackInfo attack)
@@ -203,6 +206,8 @@ namespace Game.Player
 
             int attackId = attack.AttackId != 0 ? attack.AttackId : (_resolver != null ? _resolver.NextAttackId() : 0);
             _resolver?.Emit(ParryResolver.FromParry(result), attack.Attacker, gameObject, attackId);
+            if (landed)
+                HitFeedback.PlayerHit(attack, gameObject, attack.Damage);
             return landed;
         }
 

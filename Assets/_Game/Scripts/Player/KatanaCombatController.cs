@@ -143,6 +143,9 @@ namespace Game.Player
                 _abilityBuffers[1] = 0.20f;
             if (_input.Ability3Pressed)
                 _abilityBuffers[2] = 0.20f;
+            // Presses latched above wait until the hit lag ends.
+            if (HitLag.IsFrozen(gameObject))
+                return;
             if (!(Time.timeScale <= 0f && !Game.Flow.PauseMenu.IsPaused))
                 _quickDrawBuffer -= Time.unscaledDeltaTime;
             for (int slot = 0; slot < _abilityBuffers.Length; slot++)
@@ -152,7 +155,7 @@ namespace Game.Player
             if (CombatClock.StepsThisFrame <= 0)
                 return;
 
-            for (int step = 0; step < CombatClock.StepsThisFrame; step++)
+            for (int step = 0; step < CombatClock.StepsThisFrame && !HitLag.IsFrozen(gameObject); step++)
             {
                 TickCombat(CombatClock.StepSeconds);
                 // One click must not queue a second attack on a later step of the same render frame.
@@ -799,7 +802,7 @@ namespace Game.Player
                 var target = hit.GetComponentInParent<ICombatTarget>();
                 if (target == null || !target.IsAlive)
                     continue;
-                target.ReceiveAttack(new AttackInfo
+                bool landed = HitFeedback.Deliver(target, new AttackInfo
                 {
                     Attacker = gameObject,
                     Damage = 30f * AbilityScale(),
@@ -810,7 +813,8 @@ namespace Game.Player
                     StolenAbility = true,
                     Category = AttackCategory.Signature
                 });
-                Game.Combat.GameFeel.Impact(hit.ClosestPoint(center), true);
+                if (landed)
+                    Game.Combat.GameFeel.Impact(hit.ClosestPoint(center), true);
             }
         }
 
@@ -866,7 +870,7 @@ namespace Game.Player
                 var target = hit.GetComponentInParent<ICombatTarget>();
                 if (target == null || !target.IsAlive)
                     continue;
-                target.ReceiveAttack(new AttackInfo
+                bool landed = HitFeedback.Deliver(target, new AttackInfo
                 {
                     Attacker = gameObject,
                     Damage = damage,
@@ -876,7 +880,8 @@ namespace Game.Player
                     HitDirection = transform.forward,
                     Category = AttackCategory.ReversedTide
                 });
-                Game.Combat.GameFeel.Impact(hit.ClosestPoint(center), true);
+                if (landed)
+                    Game.Combat.GameFeel.Impact(hit.ClosestPoint(center), true);
                 count++;
                 if (count >= 3)
                     break;
@@ -1076,7 +1081,7 @@ namespace Game.Player
                 if (sector2 != null && sector2.ForcedBreak)
                     ignored = true;
 
-                target.ReceiveAttack(info);
+                bool landed = HitFeedback.Deliver(target, info);
                 _hitThisSwing = true;
                 if (ignored)
                 {
@@ -1086,10 +1091,12 @@ namespace Game.Player
 
                 bool armored = (boss != null && boss.IsArmored) || (conductor != null && conductor.IsArmored) || (heptarch != null && heptarch.IsArmored) || (sector2 != null && sector2.IsArmored);
                 var result = armored ? PlayerAttackResult.Armored : PlayerAttackResult.Hit;
-                CombatEvents.RaisePlayerAttack(result, hit.gameObject, CombatEvents.NextAttackId());
+                if (landed)
+                    CombatEvents.RaisePlayerAttack(result, hit.gameObject, CombatEvents.NextAttackId());
                 _vitals?.AddFocus(tuning.hitFocusGain);
                 LastCombatEvent = _currentIsHeavy ? "Heavy hit" : $"Light {_comboIndex + 1}";
-                Game.Combat.GameFeel.Impact(hit.ClosestPoint(origin), _currentIsHeavy || _comboIndex >= 2);
+                if (landed)
+                    Game.Combat.GameFeel.Impact(hit.ClosestPoint(origin), _currentIsHeavy || _comboIndex >= 2);
                 break;
             }
         }
@@ -1387,6 +1394,7 @@ namespace Game.Player
 
         public void ResetForRetry()
         {
+            HitLag.Release(gameObject);
             CancelCombat();
             IsGuarding = false;
             if (_vitals != null)

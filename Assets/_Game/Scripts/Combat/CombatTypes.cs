@@ -43,6 +43,8 @@ namespace Game.Combat
         public int AttackId;
         public bool StolenAbility;
         public AttackCategory Category;
+        /// <summary>Delivered by a projectile or turret, so the owner gets no hit lag.</summary>
+        public bool Remote;
         public bool CanBeParried => Telegraph != TelegraphKind.RedUnparryable;
     }
 

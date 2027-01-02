@@ -10,6 +10,11 @@ namespace Game.Flow
     {
         public static RunState Instance { get; private set; }
 
+        public void ClaimInstance()
+        {
+            Instance = this;
+        }
+
         public bool InRun { get; private set; }
         public string ChosenId { get; private set; }
         public string ChosenName { get; private set; }
@@ -102,7 +107,8 @@ namespace Game.Flow
             }
 
             var go = new GameObject("RunState");
-            DontDestroyOnLoad(go);
+            if (Application.isPlaying)
+                DontDestroyOnLoad(go);
             return go.AddComponent<RunState>();
         }
 
@@ -115,9 +121,16 @@ namespace Game.Flow
             }
 
             Instance = this;
-            DontDestroyOnLoad(gameObject);
+            if (Application.isPlaying)
+                DontDestroyOnLoad(gameObject);
             _roster = Resources.Load<BossRoster>("Boss/BossRoster");
             HairIndex = HairPalette.Load();
+        }
+
+        void OnDestroy()
+        {
+            if (Instance == this)
+                Instance = null;
         }
 
         public GirlData[] Girls()

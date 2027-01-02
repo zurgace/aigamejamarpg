@@ -47,7 +47,8 @@ namespace Game.Tests
         {
             if (RunState.Instance != null)
                 Object.DestroyImmediate(RunState.Instance.gameObject);
-            return RunState.Ensure();
+            var host = new GameObject("Rr36Run");
+            return host.AddComponent<RunState>();
         }
     }
 }

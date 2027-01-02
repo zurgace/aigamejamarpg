@@ -723,9 +723,13 @@ namespace Game.Player
 
         void MoveToCheckpoint()
         {
-            _controller.enabled = false;
+            if (_controller == null)
+                _controller = GetComponent<CharacterController>();
+            if (_controller != null)
+                _controller.enabled = false;
             transform.position = _spawnPosition;
-            _controller.enabled = true;
+            if (_controller != null)
+                _controller.enabled = true;
             _velocity = Vector3.zero;
             _dashIFrameTimer = -1f;
             IsDashing = false;

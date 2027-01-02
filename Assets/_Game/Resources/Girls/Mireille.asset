@@ -18,10 +18,10 @@ MonoBehaviour:
   style: 0
   palettePrimary: {r: 0.42, g: 0.18, b: 0.36, a: 1}
   paletteAccent: {r: 0.78, g: 0.42, b: 0.52, a: 1}
-  kidnapping: Darling {chosen}, you're coming with us.
-  bossIntro: For {chosen}, you climb down the whole tower? How devoted.
-  phaseChange: Mm. You're better than you look.
-  defeat: Run along. She's been counting the minutes.
+  kidnapping: "Darling {chosen}, you're coming with us."
+  bossIntro: "For {chosen}, you climb down the whole tower? How devoted."
+  phaseChange: "Mm. You're better than you look."
+  defeat: "Run along. She's been counting the minutes."
   gearId: fencing_bracer
   gearSocket: SignatureGear
   gearTearReaction: Careful with that. It cost more than your jacket.

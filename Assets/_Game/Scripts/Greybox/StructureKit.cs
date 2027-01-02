@@ -44,7 +44,7 @@ namespace Game.Greybox
             }
             else
             {
-                Debug.LogError("Structure kit piece missing: " + pieceName);
+                Debug.LogWarning("Structure kit piece missing: " + pieceName);
                 go = GreyboxPlay.Box(pieceName, position + Vector3.down * 0.25f, new Vector3(6f, 0.5f, 6f), new Color(0.4f, 0.42f, 0.46f));
                 go.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
                 var fallback = go.GetComponent<Collider>();

@@ -18,12 +18,12 @@ MonoBehaviour:
   style: 1
   palettePrimary: {r: 0.25, g: 0.22, b: 0.2, a: 1}
   paletteAccent: {r: 0.85, g: 0.4, b: 0.12, a: 1}
-  kidnapping: Seize her. I'll warm up the foundry.
-  bossIntro: Built anything for {chosen}? Let's test it.
-  phaseChange: Still standing? Good. I hate short fights.
+  kidnapping: "Seize her. I'll warm up the foundry."
+  bossIntro: "Built anything for {chosen}? Let's test it."
+  phaseChange: "Still standing? Good. I hate short fights."
   defeat: Fine. Take the scrap. Ask her what she promised us.
   gearId: pile_driver_gauntlets
   gearSocket: SignatureGear
-  gearTearReaction: Hey! Those were finally calibrated!
+  gearTearReaction: "Hey! Those were finally calibrated!"
   plugSuitColor: {r: 0.18, g: 0.2, b: 0.24, a: 1}
   overridesGameplayTimings: 0

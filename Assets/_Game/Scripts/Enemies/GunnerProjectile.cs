@@ -49,7 +49,8 @@ namespace Game.Enemies
                 return;
             }
 
-            if (Physics.Raycast(transform.position - _velocity.normalized * 0.2f, _velocity.normalized, out RaycastHit hit, _velocity.magnitude * dt + 0.25f, ~0, QueryTriggerInteraction.Collide))
+            // Checkpoint and arena triggers are not cover. The player and robots use solid colliders.
+            if (Physics.Raycast(transform.position - _velocity.normalized * 0.2f, _velocity.normalized, out RaycastHit hit, _velocity.magnitude * dt + 0.25f, ~0, QueryTriggerInteraction.Ignore))
             {
                 if (_reflected)
                 {

@@ -4514,3 +4514,12 @@ Jan 2, 2027 (America/New_York).
 - Tools: Grok Build cloud agent (Grok 5) wrote the Blender scripts that cleaned up the rigs and the Unity code and tests. Blender 5.2.6 ran the rig scripts.
 - The existing AI-generated meshes and textures were reused. Only skeletons, skin weights, facing and scale changed.
 - No new images, audio or models were generated. Unity was not opened on this machine.
+
+# AI disclosure entry: enemy weapons, telegraphs and fodder behaviour fixes (2027-01-02)
+
+Jan 2, 2027 (America/New_York).
+
+- Assets: `M_Fodder*.mat` and `Textures/` under `Assets/_Game/Art/Characters/Placeholders/Fodder/`, the materials in `Assets/_Game/Art/Characters/Placeholders/RobotProps/`, and `RobotLoadout.cs`, `RobotWeaponLayout.cs`, `EnemyProps.cs` and `EnemyFloorTelegraph.cs`, with edits to the existing enemy scripts.
+- Tools: Grok Build cloud agent (Grok 5) wrote the Unity code, tests and material files, and the scripts that extracted and packed the textures.
+- The fodder textures are the existing AI-generated textures embedded in the FBX files. Base colour and normal maps are unchanged; metallic and roughness were repacked for URP.
+- The placeholder rifle, ring and telegraph shapes are built from simple geometry in code. No new images, audio or models were generated. Unity was not opened on this machine.

@@ -20,6 +20,7 @@ namespace Game.Enemies
         RigSkeleton _skeleton;
         RobotRigPoser _poser;
         Transform _blade;
+        Transform _weapon;
         Vector3 _lastPosition;
         Vector3 _velocity;
         float _deadTime;
@@ -88,6 +89,18 @@ namespace Game.Enemies
             return driver;
         }
 
+        public void HoldWeapon(Transform weapon)
+        {
+            _weapon = weapon;
+            PlaceWeapon();
+        }
+
+        void PlaceWeapon()
+        {
+            if (_weapon != null && _poser.RightHand >= 0)
+                _weapon.SetPositionAndRotation(_bones[_poser.RightHand].position, _frame.rotation * _poser.WeaponRotation);
+        }
+
         static void Collect(Transform t, int parent, List<Transform> list, List<int> parents)
         {
             if (t.GetComponent<Renderer>() != null)
@@ -142,9 +155,10 @@ namespace Game.Enemies
                 MoveId = _robot.CurrentMoveId,
                 HitId = _robot.CurrentHitId,
                 Phase = _robot.PhaseProgress,
-                Velocity = _robot.transform.InverseTransformDirection(_velocity),
+                Velocity = _frame.InverseTransformDirection(_velocity),
                 Airborne = _fodder != null && _fodder.Airborne,
-                Staggered = _fodder != null && _fodder.Staggered
+                Staggered = _robot.Recoiling || (_fodder != null && _fodder.Staggered),
+                GuardOpen = _fodder != null && _fodder.GuardOpen
             };
             _poser.Step(input, dt);
 
@@ -163,6 +177,7 @@ namespace Game.Enemies
                 Vector3 hand = _bones[_poser.RightHand].position;
                 _blade.SetPositionAndRotation(hand + dir * (_blade.lossyScale.z * 0.45f), Quaternion.LookRotation(dir, frameRot * Vector3.up));
             }
+            PlaceWeapon();
         }
     }
 }

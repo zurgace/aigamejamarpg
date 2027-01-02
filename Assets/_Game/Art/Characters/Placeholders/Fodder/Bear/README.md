@@ -11,3 +11,5 @@ Rebuilt 18-bone quadruped rig: `Root` > `Hips` > `Spine` > `Chest` > `Neck` > `H
 - Turnaround: `concept-art/placeholders/2027-01-01/fodder-robots/bear_turnaround.png`
 
 Wired into hallway squads as a placeholder visual. There are no animation clips: `RobotRigDriver` poses the bones from the enemy's combat state. Keep Optimize Game Objects and Strip Bones off in the importer.
+
+In game the model uses `M_FodderBear.mat`, a URP Lit material assigned through `Resources/FodderModels.asset`. `Textures/bear_BaseMap.jpg` and `Textures/bear_Normal.jpg` are copied unchanged from the textures embedded in the FBX. `Textures/bear_MetallicSmoothness.png` packs the embedded metallic and roughness maps at 1024x1024 (R = metallic, A = smoothness).

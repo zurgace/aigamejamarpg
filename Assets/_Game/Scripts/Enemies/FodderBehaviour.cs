@@ -18,12 +18,24 @@ namespace Game.Enemies
         public bool IntroPending { get; private set; }
         public bool Airborne => _robot != null && _robot.Data.kind == RobotKind.Hawk && !_hawkLanded && _robot.IsAlive;
         public bool Staggered => _stagger > 0 && _robot != null && _robot.IsAlive;
+        public bool GuardOpen => _guardOpen > 0 && _robot != null && _robot.IsAlive;
+
+        /// <summary>
+        /// The player's basic swing is a sphere centred 1.9 m above the floor with a 0.7 m radius,
+        /// because the player root sits at the capsule centre. Low hurtboxes reach up into it.
+        /// </summary>
+        public const float ReachableHurtboxTop = 1.9f;
+        const int DiveFrames = 18;
+        const int FlightShiftFrames = 30;
+        const float HawkCruise = 2.6f;
+        const float HawkStoopHeight = 3.0f;
 
         SquadRobot _robot;
         Transform _visual;
         bool _rigged;
         Transform _marker;
         Renderer _markerRenderer;
+        MeshFilter _markerMesh;
         readonly Dictionary<string, int> _cooldowns = new Dictionary<string, int>();
         int _guardOpen;
         int _stagger;
@@ -49,6 +61,34 @@ namespace Game.Enemies
         int _hawkAirFrames;
         int _hawkGroundFrames;
         int _boarOpeners;
+        int _travelSpan = 1;
+        bool _dropping;
+        int _introFrames;
+        bool _introDone;
+        Vector3 _wallNormal;
+        float _wallBlend;
+        Collider _hurtCollider;
+        CharacterController _playerBody;
+        Vector3 _diveFrom;
+        Vector3 _diveTo;
+        bool _diveLocked;
+        int _shiftFrames;
+        int _extraRecovery;
+        bool _landing;
+        bool _boltedThisPerch;
+        int _dropWait;
+        bool _travelLocked;
+        bool _hitCover;
+        float _travelStep;
+        Vector3 _travelFromLane;
+        Vector3 _laneForward;
+        float _laneReach;
+        string _lastDive;
+
+        /// <summary>Distance the current travelling attack covers.</summary>
+        public float TravelLength { get; private set; }
+        /// <summary>After its bolt the Spider waits briefly for a token to drop, then comes down harmlessly.</summary>
+        public bool WantsDescent => _perched && _boltedThisPerch && (!WantsDrop() || ++_dropWait > 45);
 
         public void Bind(SquadRobot robot, float floorY)
         {
@@ -56,8 +96,16 @@ namespace Game.Enemies
             FloorY = floorY;
             IntroPending = FodderRoster.ConsumeIntro(robot.Data.kind);
             BuildBody();
+            if (robot.Player != null)
+            {
+                Vector3 toPlayer = robot.Player.position - transform.position;
+                toPlayer.y = 0f;
+                if (toPlayer.sqrMagnitude > 0.01f)
+                    transform.rotation = Quaternion.LookRotation(toPlayer);
+            }
             if (robot.Data.kind == RobotKind.Spider)
                 EnsureAnchors();
+            EnemyFloorTelegraph.Attach(robot, this);
             if (robot.Data.kind == RobotKind.Hawk)
             {
                 _hawkLanded = false;
@@ -73,11 +121,25 @@ namespace Game.Enemies
             TickCooldowns();
             if (_guardOpen > 0) _guardOpen--;
             if (_stagger > 0) _stagger--;
+            // An opening attack that never becomes possible must not hold the whole squad back.
+            if (IntroPending && _robot.CurrentMoveId == null && (_robot.Director == null || !_robot.Director.IntroductionHolding(_robot)) && ++_introFrames > 480)
+                IntroPending = false;
+            // Toggling the player's CharacterController, as teleports do, drops this setting.
+            PassThroughHurtbox();
+            TrackTravel();
+            if (_extraRecovery > 0)
+            {
+                _robot.AddRecoveryFrames(_extraRecovery);
+                _extraRecovery = 0;
+            }
             TickSpiderTravel();
             Pose();
             UpdateMarker();
             if (_robot.Data.kind == RobotKind.Spider)
+            {
                 TickSpiderIdle();
+                AlignToWall();
+            }
             if (_robot.Data.kind == RobotKind.Hawk)
                 TickHawkState();
         }
@@ -136,10 +198,25 @@ namespace Game.Enemies
         {
             if (_robot == null || _robot.Data == null || _robot.Data.moves == null)
                 return null;
-            if (_stagger > 0 || _climbing || _descending)
+            if (_stagger > 0 || _climbing || _descending || _dropping || _shiftFrames > 0)
                 return null;
+            // Slow turners finish facing the player before they commit to an attack.
+            if (!_perched && _robot.Player != null && distance > 0.5f)
+            {
+                Vector3 toPlayer = _robot.Player.position - transform.position;
+                toPlayer.y = 0f;
+                if (Vector3.Angle(transform.forward, toPlayer) > 45f)
+                    return null;
+            }
 
             var kind = _robot.Data.kind;
+            if (IntroPending && !_robot.HasOpened)
+            {
+                if (kind == RobotKind.Bear)
+                    return distance <= 3f ? Find("bear_paw") : null;
+                if (kind == RobotKind.Knight)
+                    return distance <= 2.4f ? Find("knight_cuts") : null;
+            }
             if (kind == RobotKind.Spider)
                 return ChooseSpider(distance);
             if (kind == RobotKind.Dog)
@@ -157,7 +234,7 @@ namespace Game.Enemies
         {
             if (_robot == null || _robot.Player == null)
                 return;
-            if (_climbing || _descending || _stagger > 0)
+            if (_climbing || _descending || _stagger > 0 || _shiftFrames > 0)
                 return;
 
             if (_robot.Data.kind == RobotKind.Spider && _perched)
@@ -168,26 +245,139 @@ namespace Game.Enemies
                 return;
             }
 
-            Vector3 goal = _robot.Player.position;
-            if (_robot.Data.kind == RobotKind.Dog)
+            var kind = _robot.Data.kind;
+            Vector3 hero = OnFloor(_robot.Player.position);
+            Vector3 goal = hero;
+            if (kind == RobotKind.Dog)
+            {
                 goal = FlankPoint();
+            }
+            else if (kind == RobotKind.Boar)
+            {
+                // Hold charging distance. A Boar caught close after its introduction fights there once, then backs off.
+                if (IntroPending || distance > 2.5f || _lastMove == "boar_toss" || _lastMove == "boar_stamp")
+                {
+                    Vector3 away = OnFloor(transform.position) - hero;
+                    if (away.sqrMagnitude < 0.01f)
+                        away = -transform.forward;
+                    goal = hero + away.normalized * Mathf.Clamp(distance, 3.6f, 4.5f);
+                }
+                else
+                {
+                    goal = hero + (OnFloor(transform.position) - hero).normalized * Mathf.Min(distance, 1.8f);
+                }
+            }
+            else if (distance <= _robot.Data.preferredMinDistance)
+            {
+                goal = transform.position;
+            }
 
             Vector3 to = goal - transform.position;
             to.y = 0f;
-            float speed = to.magnitude > 0.4f && distance > _robot.Data.preferredMaxDistance
+            float speed = to.magnitude > 0.4f && (distance > _robot.Data.preferredMaxDistance || kind == RobotKind.Dog)
                 ? _robot.Data.approachSpeed
                 : _robot.Data.circleSpeed;
             if (to.sqrMagnitude > 0.01f)
-                Sweep(to.normalized, speed * CombatClock.StepSeconds);
-            Face(goal);
+                Sweep(to.normalized, Mathf.Min(to.magnitude, speed * CombatClock.StepSeconds));
+            Face(hero);
+        }
+
+        /// <summary>Moves that share the single travelling-attack slot.</summary>
+        public static bool IsTravelling(string moveId)
+        {
+            return moveId == "boar_pass" || moveId == "hawk_talon" || moveId == "hawk_stoop"
+                || moveId == "dog_pounce" || moveId == "dog_low_rush" || moveId == "bear_charge";
+        }
+
+        bool TravelFree()
+        {
+            return _robot.Director == null || !_robot.Director.TravelAttackActive;
+        }
+
+        /// <summary>How far a travelling attack runs when the player stands this far ahead.</summary>
+        public static float PlanTravel(string moveId, string hitId, float ahead)
+        {
+            switch (hitId)
+            {
+                case "dog_pounce": return Mathf.Clamp(ahead - 0.8f, 0f, 5f);
+                case "boar_pass_1": return Mathf.Clamp(ahead + 2f, 0f, 8f);
+                case "boar_pass_2": return Mathf.Clamp(ahead, 0f, 6f);
+                default: return SquadRobot.FodderTravelDistance(moveId);
+            }
+        }
+
+        /// <summary>How far in front of its centre a travelling attacker makes contact.</summary>
+        static float ContactReach(string hitId)
+        {
+            switch (hitId)
+            {
+                case "dog_pounce": return 1.2f;
+                case "dog_low_rush": return 0.9f;
+                case "boar_pass_2": return 1.2f;
+                case "knight_thrust": return 1.4f;
+                default: return 1.3f;
+            }
+        }
+
+        /// <summary>Length of the floor lane for the current attack.</summary>
+        public float LaneLength(float fallback)
+        {
+            string move = _robot.CurrentMoveId;
+            if (move == "hawk_talon")
+                return _diveLocked ? Mathf.Min(fallback, _laneReach + 0.6f) : Mathf.Min(fallback, Ahead() + 0.6f);
+            if (SquadRobot.FodderTravelDistance(move) <= 0f || _robot.Data.kind == RobotKind.Hawk)
+                return fallback;
+            return Mathf.Min(Mathf.Max(fallback, TravelLength), TravelLength + ContactReach(_robot.CurrentHitId));
+        }
+
+        float Ahead()
+        {
+            if (_robot.Player == null)
+                return 0f;
+            Vector3 forward = transform.forward;
+            forward.y = 0f;
+            return Mathf.Max(0f, Vector3.Dot(OnFloor(_robot.Player.position) - OnFloor(transform.position), forward.normalized));
+        }
+
+        void TrackTravel()
+        {
+            if (_travelLocked || _robot.CurrentMoveId == null)
+                return;
+            TravelLength = PlanTravel(_robot.CurrentMoveId, _robot.CurrentHitId, Ahead());
+            if (_robot.State != RobotState.Telegraph || _robot.FramesLeft <= _robot.LockFrames)
+                _travelLocked = true;
         }
 
         public void SweepAttack(Vector3 direction, float distance)
         {
+            _travelStep = distance;
+            // Hawk dives are flown in TickHawkState.
+            if (_robot != null && _robot.Data.kind == RobotKind.Hawk)
+            {
+                if (_hawkDiving && _robot.CurrentMoveId == "hawk_stoop")
+                    TickHawkDive("hawk_stoop");
+                return;
+            }
+            if (_chargeBlocked)
+                return;
             _chargeBlocked = !Sweep(direction, distance);
         }
 
         public bool ChargeWasBlocked => _chargeBlocked;
+
+        /// <summary>Reacts to a charge that ran into something, after this step's hit check.</summary>
+        public void AfterAttackStep()
+        {
+            if (!_chargeBlocked)
+                return;
+            var hit = _robot.ActiveHit;
+            if (hit == null)
+                return;
+            if (_robot.CurrentMoveId == "bear_charge")
+                _robot.EndMoveEarly(hit.recoveryFrames + 30);
+            else if (_robot.CurrentMoveId == "boar_pass" && _hitCover)
+                _robot.EndMoveEarly(90);
+        }
 
         public bool TryHit(EnemyHitData hit)
         {
@@ -195,11 +385,11 @@ namespace Game.Enemies
                 return false;
 
             Vector3 player = _robot.Player.position;
-            float feet = player.y - FloorY;
+            float feet = player.y - FeetOffset(_robot.Player) - FloorY;
             if (feet > hit.heightMax + 0.15f)
                 return false;
 
-            if (hit.id == "spider_drop")
+            if (hit.id == "spider_drop" || hit.id == "hawk_stoop")
             {
                 Vector3 flat = player - _dropCenter;
                 flat.y = 0f;
@@ -211,6 +401,22 @@ namespace Game.Enemies
             flatTo.y = 0f;
             float dist = flatTo.magnitude;
             Vector3 forward = _robot.LockedForward;
+
+            if (hit.id == "hawk_talon" && _diveLocked)
+            {
+                // Contact happens as the Hawk reaches the hero along the locked lane.
+                Vector3 rel = OnFloor(player) - _travelFromLane;
+                float along = Vector3.Dot(rel, _laneForward);
+                float across = Mathf.Abs(Vector3.Dot(rel, Vector3.Cross(Vector3.up, _laneForward)));
+                float reached = Vector3.Dot(OnFloor(transform.position) - _travelFromLane, _laneForward);
+                return along >= 0f && along <= Mathf.Min(hit.range, _laneReach + 0.6f) && along <= reached + 1f && across <= hit.width * 0.5f;
+            }
+            if (_travelLocked && hit.shape == EnemyHitShape.Line && SquadRobot.FodderTravelDistance(_robot.CurrentMoveId) > 0f && forward.sqrMagnitude > 0.01f)
+            {
+                float along = Vector3.Dot(flatTo, forward);
+                float across = Mathf.Abs(Vector3.Dot(flatTo, Vector3.Cross(Vector3.up, forward)));
+                return along >= -_travelStep - 0.3f && along <= ContactReach(hit.id) && across <= hit.width * 0.5f;
+            }
             if (hit.shape == EnemyHitShape.Line)
             {
                 Vector3 local = Quaternion.Inverse(Quaternion.LookRotation(forward.sqrMagnitude > 0.01f ? forward : transform.forward)) * flatTo;
@@ -222,23 +428,47 @@ namespace Game.Enemies
             return dist <= hit.range && Vector3.Angle(forward.sqrMagnitude > 0.01f ? forward : transform.forward, flatTo) <= hit.arcDegrees * 0.5f;
         }
 
+        /// <summary>Height of the player's root above the player's feet.</summary>
+        public static float FeetOffset(Transform player)
+        {
+            var body = player != null ? player.GetComponent<CharacterController>() : null;
+            return body != null ? body.height * 0.5f - body.center.y : 0f;
+        }
+
+        /// <summary>Fixed floor point a Spider drop or Hawk stoop will land on.</summary>
+        public bool TryGetImpactPoint(out Vector3 point)
+        {
+            point = _dropCenter;
+            string move = _robot != null ? _robot.CurrentMoveId : null;
+            return move == "spider_drop" || move == "hawk_stoop";
+        }
+
         public void OnTelegraph(EnemyHitData hit)
         {
+            _travelLocked = false;
+            _chargeBlocked = false;
+            _travelStep = 0f;
+            TrackTravel();
             if (hit != null && (hit.id == "hawk_talon" || hit.id == "hawk_stoop"))
             {
                 _hawkDiving = true;
                 _hawkVulnerable = false;
+                _diveLocked = false;
+                _diveFrom = transform.position;
+                _lastDive = hit.id;
+                if (hit.id == "hawk_stoop" && _robot.Player != null)
+                    _dropCenter = OnFloor(_robot.Player.position);
             }
             if (hit != null && hit.id == "spider_drop" && _robot.Player != null)
-                _dropCenter = _robot.Player.position;
-            if (hit != null && hit.id == "spider_drop")
             {
-                _perched = false;
-                _descending = true;
-                _travelFrames = 18;
-                _travelFrom = transform.position;
-                _travelTo = new Vector3(_dropCenter.x, FloorY, _dropCenter.z);
+                _dropCenter = OnFloor(_robot.Player.position);
+                _dropping = true;
             }
+        }
+
+        Vector3 OnFloor(Vector3 point)
+        {
+            return new Vector3(point.x, FloorY, point.z);
         }
 
         public void FireBolt(EnemyHitData hit)
@@ -248,19 +478,31 @@ namespace Game.Enemies
             var shot = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             shot.name = "FilamentBolt";
             Vector3 origin = transform.position + Vector3.up * (_perched ? 0.2f : 0.7f) + transform.forward * 0.4f;
+            if (_perched && _wallNormal != Vector3.zero)
+                origin = transform.position + _wallNormal * 0.6f;
             shot.transform.position = origin;
             shot.transform.localScale = Vector3.one * 0.3f;
             var renderer = shot.GetComponent<Renderer>();
             if (renderer != null)
-                renderer.material.color = Color.white;
+                renderer.sharedMaterial = EnemyProps.WhiteGlow();
             var collider = shot.GetComponent<Collider>();
             if (collider != null)
                 collider.isTrigger = true;
             var projectile = shot.AddComponent<GunnerProjectile>();
-            Vector3 dir = (_robot.Player.position + Vector3.up * 1.0f) - origin;
+            Vector3 dir = (_robot.Player.position + Vector3.up * (1.3f - FeetOffset(_robot.Player))) - origin;
             projectile.Launch(_robot, dir, hit.projectileSpeed, hit.projectileLifetime, hit.damage, hit.postureDamage, true, 16f);
             _robot.RegisterShot(projectile);
             _firstBoltDone = true;
+            _boltedThisPerch = true;
+        }
+
+        public void OnInterrupted(string moveId)
+        {
+            var move = Find(moveId);
+            if (move != null)
+                _cooldowns[moveId] = move.cooldownFrames;
+            _travelLocked = false;
+            _chargeBlocked = false;
         }
 
         public void OnMoveFinished(string moveId)
@@ -279,16 +521,21 @@ namespace Game.Enemies
             if (moveId == "boar_pass")
                 _boarOpeners++;
             if (IntroPending && !(_robot != null && _robot.Data.kind == RobotKind.Boar && _boarOpeners < 2))
+            {
                 IntroPending = false;
+                _introDone = true;
+            }
             if (moveId == "spider_stab")
                 _didFloorStab = true;
-            if (moveId == "hawk_talon" || moveId == "hawk_stoop")
+            if ((moveId == "hawk_talon" || moveId == "hawk_stoop") && !_hawkLanded)
                 LandHawk();
-            if (moveId == "boar_pass" || moveId == "hawk_talon" || moveId == "hawk_stoop")
+            if (moveId == "hawk_talon" || moveId == "hawk_stoop")
+            {
                 _hawkVulnerable = false;
-            if (_chargeBlocked && _robot != null && _robot.Data.kind == RobotKind.Bear)
-                _robot.AddRecoveryFrames(30);
+                _hawkGroundFrames = 0;
+            }
             _chargeBlocked = false;
+            _travelLocked = false;
         }
 
         public void OnParried(ParryResult result)
@@ -297,15 +544,18 @@ namespace Game.Enemies
                 return;
             string moveId = _robot.CurrentMoveId;
             if (_robot.Data.kind == RobotKind.Boar && (moveId == "boar_pass"))
-                _stagger = result == ParryResult.Perfect ? 60 : 36;
+                Stagger(result == ParryResult.Perfect ? 60 : 36);
             if (_robot.Data.kind == RobotKind.Hawk && moveId == "hawk_talon")
             {
+                // The player parries as the Hawk arrives: finish the dive beside the hero.
+                if (!_hawkLanded && _diveLocked && _robot.State != RobotState.Broken)
+                    transform.position = _diveTo;
                 LandHawk();
-                if (result == ParryResult.Perfect)
-                    _hawkGroundFrames = 120;
+                // Parrying cuts recovery to 24f. The Hawk keeps its full 90f, or 120f after a perfect parry.
+                _extraRecovery = result == ParryResult.Perfect ? 96 : 66;
             }
             if (_robot.Data.kind == RobotKind.Bear && moveId == "bear_slam")
-                _stagger = result == ParryResult.Perfect ? 60 : 36;
+                Stagger(result == ParryResult.Perfect ? 60 : 36);
             if (_robot.Data.kind == RobotKind.Knight && (moveId == "knight_cuts" || moveId == "knight_bash"))
             {
                 bool last = moveId == "knight_bash" || _robot.CurrentHitId == "knight_cut_2";
@@ -314,9 +564,18 @@ namespace Game.Enemies
             }
         }
 
+        /// <summary>A stagger replaces the 24f recoil that follows a parry.</summary>
+        void Stagger(int frames)
+        {
+            _stagger = frames;
+            _extraRecovery = frames - 24;
+        }
+
         public void OnBroken()
         {
-            if (_perched || _climbing)
+            _dropping = false;
+            _extraRecovery = 0;
+            if (_perched || _climbing || _descending)
                 DropToFloor();
             if (_marker != null)
                 _marker.gameObject.SetActive(false);
@@ -324,12 +583,20 @@ namespace Game.Enemies
 
         public void OnShutdown()
         {
+            if (_wallBlend > 0f && _visual != null)
+            {
+                _wallBlend = 0f;
+                _visual.localPosition = Vector3.zero;
+                _visual.localRotation = Quaternion.identity;
+            }
             if (_marker != null)
                 _marker.gameObject.SetActive(false);
         }
 
         public Vector3 ProjectileOrigin()
         {
+            if (_perched && _wallNormal != Vector3.zero)
+                return transform.position + _wallNormal * 0.6f;
             return transform.position + Vector3.up * (_perched ? 0.15f : 0.65f);
         }
 
@@ -337,6 +604,25 @@ namespace Game.Enemies
         {
             if (_robot.State == RobotState.Broken || _robot.State == RobotState.Shutdown)
                 return;
+            if (_dropping)
+            {
+                if (_robot.CurrentMoveId != "spider_drop")
+                {
+                    _dropping = false;
+                    if (_perched)
+                        BeginDescent(false);
+                    return;
+                }
+                // Descend during the final 18f of the warning.
+                if (_perched && (_robot.State != RobotState.Telegraph || _robot.FramesLeft <= DiveFrames))
+                {
+                    _perched = false;
+                    _descending = true;
+                    Travel(Mathf.Max(1, _robot.State == RobotState.Telegraph ? _robot.FramesLeft : 1), _dropCenter);
+                    SetMovementBlocking(false);
+                }
+                return;
+            }
             if (_climbing || _descending)
                 return;
             if (_perched)
@@ -363,15 +649,14 @@ namespace Game.Enemies
             if (!_climbing && !_descending)
                 return;
             _travelFrames--;
-            float span = _climbing ? 45f : (_dropCenter.sqrMagnitude > 0f && _robot.CurrentMoveId == "spider_drop" ? 18f : 36f);
-            float t = 1f - Mathf.Clamp01(_travelFrames / Mathf.Max(1f, span));
+            float t = 1f - Mathf.Clamp01(_travelFrames / (float)Mathf.Max(1, _travelSpan));
             transform.position = Vector3.Lerp(_travelFrom, _travelTo, t);
             if (_travelFrames > 0)
                 return;
             transform.position = _travelTo;
             _climbing = false;
-            bool wasDrop = _descending && _robot.CurrentMoveId == "spider_drop";
             _descending = false;
+            _dropping = false;
             _perched = _travelTo.y > FloorY + 0.4f;
             if (!_perched)
             {
@@ -379,8 +664,13 @@ namespace Game.Enemies
                 _didFloorStab = false;
                 SetMovementBlocking(true);
             }
-            if (wasDrop)
-                _dropCenter = Vector3.zero;
+        }
+
+        void Travel(int frames, Vector3 to)
+        {
+            _travelFrames = _travelSpan = frames;
+            _travelFrom = transform.position;
+            _travelTo = to;
         }
 
         void BeginClimb()
@@ -389,9 +679,10 @@ namespace Game.Enemies
                 return;
             _climbing = true;
             _perched = false;
-            _travelFrames = 45;
-            _travelFrom = transform.position;
-            _travelTo = _anchor.transform.position;
+            _introDone = false;
+            _boltedThisPerch = false;
+            _dropWait = 0;
+            Travel(45, _anchor.transform.position);
             _perchFrames = 0;
             SetMovementBlocking(false);
         }
@@ -400,10 +691,7 @@ namespace Game.Enemies
         {
             _descending = true;
             _perched = false;
-            _travelFrames = drop ? 18 : 36;
-            _travelFrom = transform.position;
-            Vector3 land = SafeLanding();
-            _travelTo = land;
+            Travel(drop ? 18 : 36, SafeLanding());
             SetMovementBlocking(false);
         }
 
@@ -419,38 +707,68 @@ namespace Game.Enemies
 
         Vector3 SafeLanding()
         {
-            Vector3 land = _anchor != null ? _anchor.floorLanding : new Vector3(transform.position.x, FloorY, transform.position.z);
-            land.y = FloorY;
-            if (_robot.Player != null)
+            Vector3 land = OnFloor(_anchor != null ? _anchor.floorLanding : transform.position);
+            if (_robot.Player == null)
+                return land;
+            // Land 2.5 to 4 m from the player, on the side facing the perch.
+            Vector3 hero = OnFloor(_robot.Player.position);
+            Vector3 away = land - hero;
+            if (away.magnitude >= 2.5f && away.magnitude <= 4f)
+                return land;
+            Vector3 dir = away.sqrMagnitude > 0.01f ? away.normalized : _wallNormal != Vector3.zero ? _wallNormal : Vector3.right;
+            float reach = Mathf.Clamp(away.magnitude, 2.5f, 4f);
+            foreach (float turn in new[] { 0f, 60f, -60f, 120f, -120f, 180f })
             {
-                Vector3 away = land - _robot.Player.position;
-                away.y = 0f;
-                if (away.magnitude < 2.5f)
-                    land += (away.sqrMagnitude > 0.01f ? away.normalized : Vector3.right) * 2.5f;
-                land.y = FloorY;
+                Vector3 spot = hero + Quaternion.Euler(0f, turn, 0f) * dir * reach;
+                if (ClearPath(land, spot) && ClearPath(hero, spot + (spot - hero).normalized * 0.6f)
+                    && Physics.Raycast(spot + Vector3.up * 1.2f, Vector3.down, 2.4f, ~0, QueryTriggerInteraction.Ignore))
+                    return spot;
             }
             return land;
         }
 
         void EnsureAnchors()
         {
+            // With no authored anchor the Spider fights on the floor.
             _anchor = FindAnchor();
             if (_anchor != null)
             {
                 FloorY = _anchor.floorY;
                 transform.position = _anchor.transform.position;
+                _wallNormal = _anchor.WallNormal();
+                _wallBlend = 1f;
                 _perched = true;
                 SetMovementBlocking(false);
+                AlignToWall();
+            }
+        }
+
+        /// <summary>Turns the model so its feet rest on the wall while the root keeps facing the player.</summary>
+        void AlignToWall()
+        {
+            if (_visual == null || _wallNormal == Vector3.zero)
+                return;
+            float target = _perched ? 1f : 0f;
+            if (_climbing || _descending)
+            {
+                float t = 1f - Mathf.Clamp01(_travelFrames / (float)Mathf.Max(1, _travelSpan));
+                _wallBlend = _climbing ? Mathf.Clamp01((t - 0.5f) * 2f) : 1f - Mathf.Clamp01(t * 2f);
+            }
+            else
+            {
+                _wallBlend = Mathf.MoveTowards(_wallBlend, target, 0.1f);
+            }
+            if (_wallBlend <= 0f)
+            {
+                _visual.localPosition = Vector3.zero;
+                _visual.localRotation = Quaternion.identity;
                 return;
             }
-
-            Vector3 origin = new Vector3(transform.position.x, FloorY, transform.position.z);
-            var a = SpiderPerchAnchor.Create(name + "_PerchA", origin + new Vector3(-4f, 2.8f, 2f), origin + new Vector3(-2f, 0f, 0f), FloorY);
-            SpiderPerchAnchor.Create(name + "_PerchB", origin + new Vector3(4f, 3.2f, -2f), origin + new Vector3(2f, 0f, 1f), FloorY);
-            _anchor = a;
-            transform.position = a.transform.position;
-            _perched = true;
-            SetMovementBlocking(false);
+            Vector3 heading = Vector3.ProjectOnPlane(transform.forward, _wallNormal) + Vector3.down * 0.8f;
+            Quaternion onWall = Quaternion.LookRotation(heading.normalized, _wallNormal);
+            _visual.rotation = Quaternion.Slerp(transform.rotation, onWall, _wallBlend);
+            // Anchors sit 0.2 m off the wall.
+            _visual.position = transform.position - _wallNormal * (SpiderPerchAnchor.WallGap * _wallBlend);
         }
 
         SpiderPerchAnchor FindAnchor()
@@ -461,6 +779,8 @@ namespace Game.Enemies
             {
                 if (anchor == null)
                     continue;
+                if (Mathf.Abs(anchor.floorY - FloorY) > 1f || !SameArena(OnFloor(anchor.floorLanding), OnFloor(transform.position)))
+                    continue;
                 float dist = Vector3.Distance(anchor.transform.position, transform.position);
                 if (dist < bestDist)
                 {
@@ -469,6 +789,29 @@ namespace Game.Enemies
                 }
             }
             return best;
+        }
+
+        /// <summary>Like ClearPath, but accepts a spawn point that touches a barrier.</summary>
+        static bool SameArena(Vector3 from, Vector3 spawn)
+        {
+            Vector3 d = spawn - from;
+            return ClearPath(from, from + d.normalized * Mathf.Max(0f, d.magnitude - 0.5f));
+        }
+
+        /// <summary>True when no wall or barrier stands between two floor points.</summary>
+        static bool ClearPath(Vector3 from, Vector3 to)
+        {
+            Vector3 a = from + Vector3.up * 0.6f;
+            Vector3 d = to + Vector3.up * 0.6f - a;
+            float length = d.magnitude;
+            if (length < 0.01f)
+                return true;
+            foreach (var hit in Physics.RaycastAll(a, d / length, length, ~0, QueryTriggerInteraction.Ignore))
+            {
+                if (hit.collider.GetComponentInParent<SquadRobot>() == null && hit.collider.GetComponentInParent<Game.Player.PlayerVitals>() == null)
+                    return false;
+            }
+            return true;
         }
 
         public bool CancelChainOnParry()
@@ -483,13 +826,15 @@ namespace Game.Enemies
 
         EnemyMoveData ChooseBoar(float distance)
         {
-            if (IntroPending && _boarOpeners < 2 && Ready("boar_pass") && distance >= 3f && distance <= 6f)
-                return Find("boar_pass");
+            bool canPass = Ready("boar_pass") && TravelFree();
+            if (IntroPending && _boarOpeners < 2)
+                return canPass && distance >= 3f && distance <= 6f ? Find("boar_pass") : null;
             if (distance <= 2.2f && Ready("boar_toss") && _lastMove != "boar_pass")
                 return Find("boar_toss");
-            if (FodderRoster.LowRushAllowed() && distance <= 2.5f && Ready("boar_stamp") && !RedBusy() && HasDropExits())
+            if (FodderRoster.LowRushAllowed() && distance <= 2.5f && Ready("boar_stamp") && !_robot.LastAttackWasRed && !RedBusy() && HasDropExits())
                 return Find("boar_stamp");
-            if (distance >= 3f && distance <= 7f && Ready("boar_pass") && _lastMove != "boar_pass")
+            // The 240f cooldown already covers the 120f wait the spec asks for between two passes.
+            if (distance >= 3f && distance <= 7f && canPass)
                 return Find("boar_pass");
             if (distance <= 2.2f && Ready("boar_toss"))
                 return Find("boar_toss");
@@ -504,11 +849,13 @@ namespace Game.Enemies
                     return Find("hawk_wing");
                 return null;
             }
-            if (!HawkPathSafe())
+            if (!TravelFree() || !HawkPathSafe())
                 return null;
-            if (!_robot.HasOpened && Ready("hawk_talon") && distance >= 3f && distance <= 7f)
+            if (_lastDive == null && Ready("hawk_talon") && distance >= 3f && distance <= 7f)
                 return Find("hawk_talon");
-            if (_lastMove != "hawk_stoop" && Ready("hawk_stoop") && distance <= 8f && !RedBusy() && HasDropExits())
+            if (IntroPending)
+                return null;
+            if (_lastDive != "hawk_stoop" && Ready("hawk_stoop") && distance <= 8f && !RedBusy() && HasDropExits())
                 return Find("hawk_stoop");
             if (Ready("hawk_talon") && distance >= 3f && distance <= 7f)
                 return Find("hawk_talon");
@@ -519,18 +866,42 @@ namespace Game.Enemies
         {
             if (_robot.State == RobotState.Broken || _robot.State == RobotState.Shutdown)
             {
-                LandHawk();
+                if (!_hawkLanded)
+                    LandHawk();
                 return;
             }
 
             bool last = _robot.Director != null && _robot.Director.LivingCount() <= 1;
-            if (!_hawkLanded)
+            string move = _robot.CurrentMoveId;
+            if (_hawkDiving && move != "hawk_talon" && move != "hawk_stoop")
+            {
+                // Interrupted dive.
+                _hawkDiving = false;
+                _hawkVulnerable = false;
+                if (transform.position.y < FloorY + HawkCruise - 0.2f)
+                    BeginLanding(OnFloor(transform.position));
+            }
+
+            if (_shiftFrames > 0)
+            {
+                _shiftFrames--;
+                float t = 1f - _shiftFrames / (float)FlightShiftFrames;
+                transform.position = Vector3.Lerp(_diveFrom, _diveTo, Mathf.SmoothStep(0f, 1f, t));
+                if (_shiftFrames == 0 && _landing)
+                    LandHawk();
+                SetHurtbox(HawkHittable());
+                return;
+            }
+
+            if (_hawkDiving)
+            {
+                TickHawkDive(move);
+            }
+            else if (!_hawkLanded)
             {
                 _hawkAirFrames++;
-                if (_hawkDiving && (_robot.State == RobotState.Attack || _robot.State == RobotState.Recovery))
-                    _hawkVulnerable = true;
-                if (last || (!_hawkDiving && _hawkAirFrames >= 180 && _robot.State != RobotState.Telegraph && _robot.State != RobotState.Attack))
-                    LandHawk();
+                if (last || (_hawkAirFrames >= 180 && _robot.State != RobotState.Telegraph && _robot.State != RobotState.Attack))
+                    BeginLanding(LandingNearPlayer());
             }
             else
             {
@@ -540,9 +911,102 @@ namespace Game.Enemies
                     TakeOffHawk();
             }
 
-            SetHurtbox(HawkHittable() || _robot.State == RobotState.Broken);
+            SetHurtbox(HawkHittable());
             if (_hawkLanded)
                 transform.position = new Vector3(transform.position.x, FloorY, transform.position.z);
+        }
+
+        void TickHawkDive(string move)
+        {
+            bool stoop = move == "hawk_stoop";
+            float hover = FloorY + (stoop ? HawkStoopHeight : HawkCruise);
+            if (_robot.State == RobotState.Telegraph && _robot.FramesLeft > DiveFrames)
+            {
+                Vector3 p = transform.position;
+                p.y = Mathf.MoveTowards(p.y, hover, 2f * CombatClock.StepSeconds);
+                transform.position = p;
+                return;
+            }
+
+            if (!_diveLocked)
+            {
+                _diveLocked = true;
+                _diveFrom = transform.position;
+                _travelFromLane = OnFloor(transform.position);
+                _laneForward = transform.forward;
+                _laneForward.y = 0f;
+                _laneForward.Normalize();
+                _laneReach = Mathf.Min(7f, Ahead());
+                _diveTo = stoop ? _dropCenter : TalonEnd();
+                _hawkVulnerable = true;
+            }
+
+            float u = _robot.State == RobotState.Telegraph ? 1f - _robot.FramesLeft / (float)DiveFrames : 1f;
+            if (stoop)
+            {
+                // Arrive on the marked circle as the warning ends.
+                transform.position = Vector3.Lerp(_diveFrom, _diveTo, u * u);
+                if (_robot.State != RobotState.Telegraph || _robot.FramesLeft <= 1)
+                {
+                    transform.position = _diveTo;
+                    LandHawk();
+                }
+                return;
+            }
+
+            // Talon dive: come down toward the hero, then cover the rest during the active frames.
+            const float split = 0.75f;
+            float along = _robot.State == RobotState.Telegraph ? split * u
+                : _robot.State == RobotState.Attack ? Mathf.Lerp(split, 1f, Mathf.Clamp01(_robot.PhaseProgress + 1f / 12f)) : 1f;
+            Vector3 next = Vector3.Lerp(_diveFrom, _diveTo, along);
+            next.y = Mathf.Lerp(_diveFrom.y, FloorY + 0.5f, u);
+            if (_robot.State != RobotState.Telegraph)
+                next.y = Mathf.Lerp(FloorY + 0.5f, FloorY, (along - split) / (1f - split));
+            transform.position = next;
+            if (_robot.State == RobotState.Recovery)
+                LandHawk();
+        }
+
+        /// <summary>End of a talon dive: beside the hero, on the side away from the camera.</summary>
+        Vector3 TalonEnd()
+        {
+            Vector3 from = OnFloor(transform.position);
+            Vector3 forward = transform.forward;
+            forward.y = 0f;
+            forward.Normalize();
+            float reach = Mathf.Clamp(Vector3.Dot(OnFloor(_robot.Player.position) - from, forward), 0f, 7f);
+            Vector3 contact = from + forward * reach;
+            Vector3 side = Vector3.Cross(Vector3.up, forward);
+            if (Camera.main != null && Vector3.Dot(side, Camera.main.transform.forward) < 0f)
+                side = -side;
+            foreach (var candidate in new[] { contact + side * 1.2f, contact - side * 1.2f, contact - forward * 1f })
+            {
+                if (DeckPointSafe(candidate) && ClearPath(from, candidate))
+                    return candidate;
+            }
+            return ClearPath(from, contact) ? contact : from;
+        }
+
+        Vector3 LandingNearPlayer()
+        {
+            Vector3 here = OnFloor(transform.position);
+            if (_robot.Player == null)
+                return here;
+            Vector3 hero = OnFloor(_robot.Player.position);
+            Vector3 away = here - hero;
+            if (away.sqrMagnitude < 0.01f)
+                away = _robot.Player.forward;
+            away.y = 0f;
+            Vector3 spot = hero + away.normalized * 2f;
+            return DeckPointSafe(spot) && ClearPath(here, spot) ? spot : here;
+        }
+
+        void BeginLanding(Vector3 spot)
+        {
+            _landing = true;
+            _shiftFrames = FlightShiftFrames;
+            _diveFrom = transform.position;
+            _diveTo = spot;
         }
 
         void TickHawkFlight()
@@ -555,9 +1019,9 @@ namespace Game.Enemies
             if (away.sqrMagnitude < 0.01f)
                 away = -_robot.Player.forward;
             Vector3 hold = goal + away.normalized * 5f;
-            hold.y = FloorY + 2.6f;
+            hold.y = FloorY + HawkCruise;
             Vector3 next = Vector3.MoveTowards(transform.position, hold, 4.5f * CombatClock.StepSeconds);
-            if (DeckPointSafe(next))
+            if (DeckPointSafe(next) && ClearPath(OnFloor(transform.position), OnFloor(next)))
                 transform.position = next;
             Face(goal);
         }
@@ -569,6 +1033,8 @@ namespace Game.Enemies
             _hawkVulnerable = true;
             _hawkAirFrames = 0;
             _hawkGroundFrames = 0;
+            _shiftFrames = 0;
+            _landing = false;
             Vector3 land = transform.position;
             land.y = FloorY;
             if (!DeckPointSafe(land) && _robot.Player != null)
@@ -585,7 +1051,10 @@ namespace Game.Enemies
             _hawkLanded = false;
             _hawkVulnerable = false;
             _hawkGroundFrames = 0;
-            transform.position = new Vector3(transform.position.x, FloorY + 2.6f, transform.position.z);
+            _landing = false;
+            _shiftFrames = FlightShiftFrames;
+            _diveFrom = transform.position;
+            _diveTo = new Vector3(_diveFrom.x, FloorY + HawkCruise, _diveFrom.z);
             SetHurtbox(false);
         }
 
@@ -619,18 +1088,17 @@ namespace Game.Enemies
 
         void SetHurtbox(bool enabled)
         {
-            var hurt = transform.Find("Hurtbox");
-            if (hurt == null)
+            if (_hurtCollider == null || _hurtCollider.enabled == enabled)
                 return;
-            foreach (var col in hurt.GetComponents<Collider>())
-                col.enabled = enabled;
+            _hurtCollider.enabled = enabled;
+            PassThroughHurtbox();
         }
 
         EnemyMoveData ChooseSpider(float distance)
         {
             if (_perched)
             {
-                if (Ready("spider_bolt") && distance >= 3f && distance <= 12f && HasLineOfSight())
+                if (!_boltedThisPerch && Ready("spider_bolt") && distance >= 3f && distance <= 12f && HasLineOfSight())
                     return Find("spider_bolt");
                 return null;
             }
@@ -644,7 +1112,16 @@ namespace Game.Enemies
 
         public bool WantsDrop()
         {
-            if (_robot == null || _robot.Data.kind != RobotKind.Spider || !_perched || !_firstBoltDone)
+            if (_robot == null || _robot.Data.kind != RobotKind.Spider || !_perched || !_boltedThisPerch || _dropping)
+                return false;
+            // The first bolt of the introduction is followed by a harmless descent.
+            if (IntroPending || _introDone || _robot.LastAttackWasRed || _robot.Player == null)
+                return false;
+            Vector3 target = OnFloor(_robot.Player.position);
+            var drop = Find("spider_drop");
+            if (drop == null || Vector3.Distance(target, OnFloor(transform.position)) > drop.maxRange)
+                return false;
+            if (!ClearPath(OnFloor(_anchor != null ? _anchor.floorLanding : transform.position), target))
                 return false;
             if (_robot.Director != null && _robot.Director.LivingCount() <= 1)
                 return false;
@@ -657,32 +1134,33 @@ namespace Game.Enemies
 
         public void StartHarmlessDescent()
         {
-            if (_perched && !_descending && !_climbing)
+            if (_perched && !_descending && !_climbing && !_dropping)
                 BeginDescent(false);
         }
 
         EnemyMoveData ChooseDog(float distance)
         {
-            if (!_robot.HasOpened && distance > 1.8f)
-                return null;
-            if (!_robot.HasOpened)
-                return Ready("dog_snap") ? Find("dog_snap") : null;
             if (distance <= 1.8f && Ready("dog_snap"))
                 return Find("dog_snap");
-            if (FodderRoster.LowRushAllowed() && distance >= 2f && distance <= 6f && Ready("dog_low_rush") && !_robot.LastAttackWasRed && !RedBusy())
+            if (IntroPending || !TravelFree())
+                return null;
+            if (_robot.HasOpened && DogRushReady() && distance >= 2f && distance <= 6f)
                 return Find("dog_low_rush");
             if (distance >= 2.5f && distance <= 5f && Ready("dog_pounce") && _pounceStreak < 2)
                 return Find("dog_pounce");
-            if (distance <= 1.8f && Ready("dog_snap"))
-                return Find("dog_snap");
             return null;
+        }
+
+        bool DogRushReady()
+        {
+            return FodderRoster.LowRushAllowed() && Ready("dog_low_rush") && !_robot.LastAttackWasRed && !RedBusy();
         }
 
         EnemyMoveData ChooseBear(float distance)
         {
             if (!_robot.HasOpened && Ready("bear_paw") && distance <= 3f)
                 return Find("bear_paw");
-            if (distance >= 3.5f && distance <= 8f && Ready("bear_charge") && _lastMove != "bear_charge" && !_robot.LastAttackWasRed && !RedBusy())
+            if (distance >= 3.5f && distance <= 8f && Ready("bear_charge") && _lastMove != "bear_charge" && !_robot.LastAttackWasRed && !RedBusy() && TravelFree())
                 return Find("bear_charge");
             if (distance <= 3f && Ready("bear_paw") && _lastMove != "bear_paw")
                 return Find("bear_paw");
@@ -723,7 +1201,7 @@ namespace Game.Enemies
             if (_robot.Player == null)
                 return false;
             Vector3 from = ProjectileOrigin();
-            Vector3 to = _robot.Player.position + Vector3.up;
+            Vector3 to = _robot.Player.position + Vector3.up * (1.3f - FeetOffset(_robot.Player));
             if (!Physics.Linecast(from, to, out RaycastHit hit, ~0, QueryTriggerInteraction.Ignore))
                 return true;
             return hit.collider.GetComponentInParent<Game.Player.PlayerVitals>() != null;
@@ -770,9 +1248,12 @@ namespace Game.Enemies
             if (cam.sqrMagnitude < 0.01f)
                 cam = Vector3.forward;
             cam.Normalize();
-            Vector3 side = Vector3.Cross(Vector3.up, cam);
-            Vector3 left = hero + Quaternion.Euler(0f, -68f, 0f) * cam * 1.8f;
-            Vector3 right = hero + Quaternion.Euler(0f, 68f, 0f) * cam * 1.8f;
+            // Close in for a bite; back off to pouncing distance while the bite recovers.
+            bool backOff = !IntroPending && _robot.HasOpened && !Ready("dog_snap")
+                && ((Ready("dog_pounce") && _pounceStreak < 2) || DogRushReady());
+            float radius = backOff ? 3.5f : 1.5f;
+            Vector3 left = hero + Quaternion.Euler(0f, -68f, 0f) * cam * radius;
+            Vector3 right = hero + Quaternion.Euler(0f, 68f, 0f) * cam * radius;
             Vector3 pick = Vector3.Distance(transform.position, left) <= Vector3.Distance(transform.position, right) ? left : right;
             pick.y = FloorY;
             return pick;
@@ -780,13 +1261,17 @@ namespace Game.Enemies
 
         bool Sweep(Vector3 direction, float distance)
         {
+            _hitCover = false;
             if (direction.sqrMagnitude < 0.0001f || distance <= 0f)
                 return true;
             Vector3 origin = transform.position + Vector3.up * 0.4f;
             if (Physics.SphereCast(origin, 0.3f, direction, out RaycastHit hit, distance + 0.2f, ~0, QueryTriggerInteraction.Ignore))
             {
                 if (hit.collider.GetComponentInParent<SquadRobot>() == null && hit.collider.GetComponentInParent<Game.Player.PlayerVitals>() == null)
+                {
+                    _hitCover = true;
                     return false;
+                }
             }
 
             Vector3 next = transform.position + direction * distance;
@@ -842,10 +1327,11 @@ namespace Game.Enemies
             _marker.gameObject.SetActive(show);
             if (!show)
                 return;
-            _markerRenderer.material.color = telegraph == TelegraphKind.RedUnparryable
-                ? new Color(0.878f, 0.251f, 0.184f)
-                : Color.white;
-            _marker.position = transform.position + Vector3.up * (_visualHeight + 0.35f);
+            bool red = telegraph == TelegraphKind.RedUnparryable;
+            _markerMesh.sharedMesh = red ? EnemyProps.Triangle : EnemyProps.Diamond;
+            _markerRenderer.sharedMaterial = red ? EnemyProps.RedGlow() : EnemyProps.WhiteGlow();
+            _marker.position = transform.position + Vector3.up * (_visualHeight + 0.45f);
+            _marker.rotation = Quaternion.Euler(0f, Time.time * 180f, 0f);
         }
 
         void BuildBody()
@@ -872,13 +1358,9 @@ namespace Game.Enemies
             _visual = LoadVisual(kind);
             LockAnchor = Child("LockAnchor", new Vector3(0f, LockHeight(kind), 0f));
             DeathblowAnchor = Child("DeathblowAnchor", new Vector3(0f, 0.15f, 0f));
-            var marker = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            marker.name = "TelegraphMarker";
-            marker.transform.SetParent(transform, false);
-            marker.transform.localScale = Vector3.one * 0.22f;
-            var markerCollider = marker.GetComponent<Collider>();
-            if (markerCollider != null)
-                Destroy(markerCollider);
+            var marker = EnemyProps.Shape("TelegraphMarker", transform, EnemyProps.Diamond, EnemyProps.WhiteGlow());
+            marker.transform.localScale = Vector3.one * 0.4f;
+            _markerMesh = marker.GetComponent<MeshFilter>();
             _marker = marker.transform;
             _markerRenderer = marker.GetComponent<Renderer>();
             marker.SetActive(false);
@@ -891,27 +1373,27 @@ namespace Game.Enemies
             if (kind == RobotKind.Dog)
             {
                 AddBox(move, new Vector3(0f, 0.38f, 0f), new Vector3(0.6f, 0.75f, 1.2f));
-                AddBox(hurt, new Vector3(0f, 0.55f, 0f), new Vector3(0.8f, 0.95f, 1.3f));
+                AddReachableBox(hurt, 0.8f, 1.3f);
             }
             else if (kind == RobotKind.Bear)
             {
                 AddBox(move, new Vector3(0f, 0.75f, 0f), new Vector3(1.3f, 1.5f, 1.8f));
-                AddBox(hurt, new Vector3(0f, 0.8f, 0f), new Vector3(1.4f, 1.5f, 1.9f));
+                AddReachableBox(hurt, 1.4f, 1.9f);
             }
             else if (kind == RobotKind.Spider)
             {
                 AddCapsule(move, 0.45f, 0.65f);
-                AddBox(hurt, new Vector3(0f, 0.55f, 0f), new Vector3(1.3f, 0.95f, 1.3f));
+                AddReachableBox(hurt, 1.3f, 1.3f);
             }
             else if (kind == RobotKind.Boar)
             {
                 AddCapsule(move, 0.45f, 1f);
-                AddBox(hurt, new Vector3(0f, 0.5f, 0f), new Vector3(0.9f, 1f, 1.86f));
+                AddReachableBox(hurt, 0.9f, 1.86f);
             }
             else if (kind == RobotKind.Hawk)
             {
                 AddCapsule(move, 0.35f, 0.7f);
-                AddCapsule(hurt, 0.45f, 0.9f);
+                AddReachableBox(hurt, 0.9f, 0.9f);
                 SetMovementBlocking(false);
             }
             else
@@ -919,6 +1401,43 @@ namespace Game.Enemies
                 AddCapsule(move, 0.4f, 2f);
                 AddCapsule(hurt, 0.42f, 2f);
             }
+            PassThroughHurtbox();
+        }
+
+        void AddReachableBox(Transform hurt, float width, float length)
+        {
+            const float bottom = 0.05f;
+            _hurtCollider = hurt.gameObject.AddComponent<BoxCollider>();
+            var box = (BoxCollider)_hurtCollider;
+            box.center = new Vector3(0f, (bottom + ReachableHurtboxTop) * 0.5f, 0f);
+            box.size = new Vector3(width, ReachableHurtboxTop - bottom, length);
+        }
+
+        /// <summary>Only the movement collider blocks the player. Unity forgets this when a collider is toggled.</summary>
+        void PassThroughHurtbox()
+        {
+            if (_hurtCollider == null || !_hurtCollider.enabled || _robot == null || _robot.Player == null)
+                return;
+            if (_playerBody == null)
+                _playerBody = _robot.Player.GetComponent<CharacterController>();
+            var body = _playerBody;
+            if (body != null && body.enabled && _hurtCollider.gameObject.activeInHierarchy && body.gameObject.activeInHierarchy)
+                Physics.IgnoreCollision(_hurtCollider, body, true);
+        }
+
+        /// <summary>Restores the intended colliders after the spawn delay enables all of them.</summary>
+        public void OnSpawned()
+        {
+            if (_robot.Data.kind == RobotKind.Hawk)
+            {
+                SetMovementBlocking(false);
+                SetHurtbox(HawkHittable());
+            }
+            else if (_perched || _climbing || _descending)
+            {
+                SetMovementBlocking(false);
+            }
+            PassThroughHurtbox();
         }
 
         Transform LoadVisual(RobotKind kind)
@@ -937,6 +1456,12 @@ namespace Game.Enemies
                 {
                     animator.applyRootMotion = false;
                     animator.enabled = false;
+                }
+                Material material = FodderModels.LoadMaterial(kind);
+                if (material != null)
+                {
+                    foreach (var renderer in instance.GetComponentsInChildren<Renderer>())
+                        renderer.sharedMaterial = material;
                 }
                 if (kind == RobotKind.Hawk)
                     _visualHeight = FitSpan(instance.transform, 1.6f, _visualHeight);
@@ -1030,7 +1555,7 @@ namespace Game.Enemies
             go.transform.localScale = scale;
             var col = go.GetComponent<Collider>();
             if (col != null)
-                Destroy(col);
+                RemoveCollider(col);
             var renderer = go.GetComponent<Renderer>();
             if (renderer != null)
                 renderer.material.color = color;
@@ -1043,6 +1568,14 @@ namespace Game.Enemies
             go.transform.localPosition = local;
             go.layer = 7;
             return go.transform;
+        }
+
+        static void RemoveCollider(Collider col)
+        {
+            if (Application.isPlaying)
+                Destroy(col);
+            else
+                DestroyImmediate(col);
         }
 
         void AddBox(Transform parent, Vector3 local, Vector3 size)

@@ -11,3 +11,5 @@ Rebuilt 30-bone octopod rig: `Root` > `Body`, with `Head`, `Fang_L`, `Fang_R`, `
 - Turnaround: `concept-art/placeholders/2027-01-01/fodder-robots/spider_turnaround.png`
 
 Wired into hallway squads as a placeholder visual. There are no animation clips: `RobotRigDriver` poses the bones from the enemy's combat state. Keep Optimize Game Objects and Strip Bones off in the importer.
+
+In game the model uses `M_FodderSpider.mat`, a URP Lit material assigned through `Resources/FodderModels.asset`. `Textures/spider_BaseMap.jpg` and `Textures/spider_Normal.jpg` are copied unchanged from the textures embedded in the FBX. `Textures/spider_MetallicSmoothness.png` packs the embedded metallic and roughness maps at 1024x1024 (R = metallic, A = smoothness).

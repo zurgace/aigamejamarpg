@@ -21,5 +21,12 @@ namespace Game.Enemies
                 _catalog = Resources.Load<FodderModelCatalog>("FodderModels");
             return _catalog != null ? _catalog.Find(kind) : null;
         }
+
+        public static Material LoadMaterial(RobotKind kind)
+        {
+            if (_catalog == null)
+                _catalog = Resources.Load<FodderModelCatalog>("FodderModels");
+            return _catalog != null ? _catalog.FindMaterial(kind) : null;
+        }
     }
 }

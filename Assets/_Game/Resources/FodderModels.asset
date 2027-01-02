@@ -18,3 +18,9 @@ MonoBehaviour:
   knight: {fileID: 100100000, guid: 2fccf9d72c944264a2a37c06b8fd34c8, type: 3}
   boar: {fileID: 100100000, guid: 77712eedbc7d4e4eae65bc65fddc2d68, type: 3}
   hawk: {fileID: 100100000, guid: a26998d1f388418cb305307cd0a3fb9e, type: 3}
+  dogMaterial: {fileID: 2100000, guid: e9fc875bf8fd13328fd6bd8bad6719a4, type: 2}
+  bearMaterial: {fileID: 2100000, guid: 4f192bcdf875a036dfa46f6329e312a9, type: 2}
+  spiderMaterial: {fileID: 2100000, guid: ad50eda6c2fd31b7bb0838698728f359, type: 2}
+  knightMaterial: {fileID: 2100000, guid: 9783baa6628117bc9a774ce6198365fb, type: 2}
+  boarMaterial: {fileID: 2100000, guid: ee9b095025e5bc43b43fc097c199d327, type: 2}
+  hawkMaterial: {fileID: 2100000, guid: cdf0cf7c54df07274d6be4faef3038c2, type: 2}

@@ -43,6 +43,25 @@ namespace Game.Enemies
             }
         }
 
+        /// <summary>Only one travelling fodder attack runs at a time, so crossing lanes stay readable.</summary>
+        public bool TravelAttackActive
+        {
+            get
+            {
+                foreach (var director in FindObjectsByType<SquadDirector>())
+                {
+                    if (director == null)
+                        continue;
+                    foreach (var robot in director._robots)
+                    {
+                        if (robot != null && robot.HoldsToken && FodderBehaviour.IsTravelling(robot.CurrentMoveId))
+                            return true;
+                    }
+                }
+                return false;
+            }
+        }
+
         bool OwnsRedToken()
         {
             foreach (var robot in _robots)
@@ -241,10 +260,11 @@ namespace Game.Enemies
 
         public bool IntroductionHolding(SquadRobot robot)
         {
+            // The earliest unseen robot goes first, so two of them never wait on each other.
             foreach (var other in _robots)
             {
-                if (other != null && other.IsAlive && other.IntroPending && other != robot)
-                    return true;
+                if (other != null && other.IsAlive && other.IntroPending)
+                    return other != robot;
             }
             return false;
         }

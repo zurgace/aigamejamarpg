@@ -6,4 +6,4 @@ Tripo HD v3.0 multiview-to-3D placeholder for **R-1 Striker** (final art owned b
 - **Textures (2048x2048):** `Textures/striker_BaseMap.png`, `Textures/striker_MetallicSmoothness.png` (R=Metallic, A=Smoothness, Linear), `Textures/striker_Normal.png` (OpenGL), `Textures/striker_Emission.png` (teal `#1FC79A` visor).
 - **Import:** Set Rig → Humanoid on `striker_rigged.fbx`. Let Unity generate `.meta` files.
 
-In game, `RobotRigDriver` poses the bones procedurally from the enemy's combat state.
+In game, `RobotRigDriver` poses the bones procedurally from the enemy's combat state. `RobotLoadout` keeps the body's own colours and shows telegraphs on the blade and an overhead marker.

@@ -62,6 +62,21 @@ namespace Game.Enemies
                 return total > 0 ? Mathf.Clamp01(1f - (float)_frame / total) : 1f;
             }
         }
+        public int FramesLeft => _frame;
+        public EnemyHitData ActiveHit => CurrentHit();
+        public int LockFrames
+        {
+            get
+            {
+                if (_move == null)
+                    return 0;
+                return CurrentHitId == "boar_pass_2" ? 18 : _move.lockBeforeActiveFrames;
+            }
+        }
+        /// <summary>True for the short recovery that follows a parried melee attack.</summary>
+        public bool Recoiling => _recoil > 0 && State == RobotState.Recovery;
+        int _recoil;
+        RobotLoadout _loadout;
         public bool HoldsToken { get; private set; }
         public bool CurrentMoveIsRed => _move != null && _move.red;
         public bool HoldsRangedToken => HoldsToken && (CurrentMoveIsRanged || HasLiveShot());
@@ -204,6 +219,12 @@ namespace Game.Enemies
                 _floorY = _fodder.FloorY;
         }
 
+        /// <summary>Hands telegraphs and weapon colours to the loadout of a textured model.</summary>
+        public void BindLoadout(RobotLoadout loadout)
+        {
+            _loadout = loadout;
+        }
+
         public void RegisterShot(GunnerProjectile projectile)
         {
             if (projectile == null)
@@ -217,6 +238,17 @@ namespace Game.Enemies
         {
             if (State == RobotState.Recovery)
                 _frame += frames;
+        }
+
+        /// <summary>Ends the current move's attacks and recovers for the given frames.</summary>
+        public void EndMoveEarly(int recoveryFrames)
+        {
+            if (_move == null || _move.hits == null)
+                return;
+            _hitIndex = _move.hits.Length - 1;
+            State = RobotState.Recovery;
+            _frame = Mathf.Max(1, recoveryFrames);
+            CurrentTelegraph = TelegraphKind.None;
         }
 
         public void TickCombat()
@@ -237,6 +269,7 @@ namespace Game.Enemies
                     if (_frame <= 0)
                     {
                         SetColliders(true);
+                        _fodder?.OnSpawned();
                         State = RobotState.Chase;
                     }
                     break;
@@ -355,6 +388,7 @@ namespace Game.Enemies
                 last = true;
             if (last)
             {
+                _recoil = hit.shape != EnemyHitShape.Projectile ? 24 : 0;
                 State = RobotState.Recovery;
                 _frame = 24;
                 CurrentTelegraph = TelegraphKind.None;
@@ -402,7 +436,7 @@ namespace Game.Enemies
                 || moveId == "boar_pass" || moveId == "hawk_talon" || moveId == "hawk_stoop";
         }
 
-        static float FodderTravelDistance(string moveId)
+        public static float FodderTravelDistance(string moveId)
         {
             return moveId switch
             {
@@ -474,7 +508,7 @@ namespace Game.Enemies
 
             if (State == RobotState.Telegraph)
             {
-                int lockFrames = _move.lockBeforeActiveFrames;
+                int lockFrames = LockFrames;
                 if (_move != null && _move.id == "rifle_beam")
                     TickBeamSight();
                 else if (_frame > lockFrames)
@@ -504,7 +538,7 @@ namespace Game.Enemies
                 {
                     float step = _move.id == "lunging_stab" ? 6f / Mathf.Max(1, hit.activeFrames) : hit.forwardStep / Mathf.Max(1, hit.activeFrames);
                     if (FodderTravel(_move.id))
-                        step = FodderTravelDistance(_move.id) / Mathf.Max(1, hit.activeFrames);
+                        step = (_fodder != null ? _fodder.TravelLength : FodderTravelDistance(_move.id)) / Mathf.Max(1, hit.activeFrames);
                     if (_fodder != null)
                         _fodder.SweepAttack(_lockedForward, step);
                     else
@@ -518,6 +552,11 @@ namespace Game.Enemies
                     TryBeamHit(hit);
                 else if (hit.shape != EnemyHitShape.Projectile)
                     TryHitPlayer(hit);
+
+                if (State == RobotState.Attack && _fodder != null)
+                    _fodder.AfterAttackStep();
+                if (State != RobotState.Attack)
+                    return;
 
                 _frame--;
                 if (_frame <= 0)
@@ -540,6 +579,8 @@ namespace Game.Enemies
                 return;
             }
 
+            if (_recoil > 0)
+                _recoil--;
             _frame--;
             if (_frame <= 0)
                 FinishMove();
@@ -556,6 +597,7 @@ namespace Game.Enemies
         void BeginHitStartup()
         {
             var hit = CurrentHit();
+            _recoil = 0;
             State = RobotState.Telegraph;
             _frame = hit != null ? hit.startupFrames : 1;
             CurrentTelegraph = hit != null && hit.parryable ? TelegraphKind.WhiteParryable : TelegraphKind.RedUnparryable;
@@ -620,7 +662,7 @@ namespace Game.Enemies
                 return;
             }
 
-            if (_fodder.Perched && Data.kind == RobotKind.Spider && chosen == null && _fodder.ChooseMove(dist) == null)
+            if (_fodder.Perched && Data.kind == RobotKind.Spider && _fodder.WantsDescent)
                 _fodder.StartHarmlessDescent();
 
             State = RobotState.WaitingForToken;
@@ -763,7 +805,8 @@ namespace Game.Enemies
             {
                 if (dist > hit.range)
                     return;
-                if (_player.position.y > hit.heightMax + 0.4f)
+                // _floorY is the capsule centre, 0.9 m above the deck. Keeps the margin tuned at Y = 0.
+                if (_player.position.y - (_floorY - 0.9f) > hit.heightMax + 0.4f)
                     return;
             }
             else if (hit.shape == EnemyHitShape.Line)
@@ -808,12 +851,19 @@ namespace Game.Enemies
             var shot = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             shot.name = "GunnerShot";
             shot.transform.position = transform.position + Vector3.up * 1.2f + transform.forward * 0.6f;
+            Vector3 aim = _player.position + Vector3.up * 1.1f;
+            if (_loadout != null && _loadout.TryGetMuzzle(out Vector3 muzzle))
+            {
+                shot.transform.position = muzzle;
+                aim = _player.position + Vector3.up * (1.3f - FodderBehaviour.FeetOffset(_player));
+                _loadout.PaintShot(shot);
+            }
             shot.transform.localScale = Vector3.one * 0.25f;
             var collider = shot.GetComponent<Collider>();
             if (collider != null)
                 collider.isTrigger = true;
             var projectile = shot.AddComponent<GunnerProjectile>();
-            Vector3 dir = (_player.position + Vector3.up * 1.1f) - shot.transform.position;
+            Vector3 dir = aim - shot.transform.position;
             projectile.Launch(this, dir, hit.projectileSpeed, hit.projectileLifetime, hit.damage, hit.postureDamage);
             _liveShot = projectile;
             _liveShots.Add(projectile);
@@ -874,7 +924,11 @@ namespace Game.Enemies
             to.y = 0f;
             if (to.sqrMagnitude < 0.001f)
                 return;
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(to), Data.turnSpeed * CombatClock.StepSeconds);
+            float turn = Data.turnSpeed;
+            // The Boar pivots for its return pass within the 24 tracking frames.
+            if (State == RobotState.Telegraph && CurrentHitId == "boar_pass_2")
+                turn = Mathf.Max(turn, 720f);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(to), turn * CombatClock.StepSeconds);
         }
 
         void BeginCloak()
@@ -918,6 +972,8 @@ namespace Game.Enemies
                 return;
 
             _flinchImmune = Data.flinchImmunityFrames;
+            if (_move != null)
+                _fodder?.OnInterrupted(_move.id);
             CurrentTelegraph = TelegraphKind.None;
             ReleaseToken();
             _move = null;
@@ -932,6 +988,8 @@ namespace Game.Enemies
             ReleaseToken();
             ExpireShots();
             HideSight();
+            if (_move != null)
+                _fodder?.OnInterrupted(_move.id);
             _move = null;
             CurrentTelegraph = TelegraphKind.None;
             State = RobotState.Broken;
@@ -1052,6 +1110,12 @@ namespace Game.Enemies
             _sight.enabled = true;
             _sight.SetPosition(0, origin);
             _sight.SetPosition(1, end);
+            if (_loadout != null && _loadout.TryGetMuzzle(out Vector3 muzzle))
+            {
+                // Draw from the muzzle; the hit test keeps its own origin.
+                _sight.SetPosition(0, muzzle);
+                _sight.SetPosition(1, new Vector3(end.x, muzzle.y, end.z));
+            }
             _sight.startColor = RedTelegraph;
             _sight.endColor = RedTelegraph;
             _sight.startWidth = _beamLocked ? 0.12f : 0.04f;
@@ -1159,7 +1223,7 @@ namespace Game.Enemies
 
         void SetBladeColor(Color color)
         {
-            if (_bladeMaterial == null)
+            if (_bladeMaterial == null || _loadout != null)
                 return;
             if (_bladeMaterial.HasProperty("_BaseColor"))
                 _bladeMaterial.SetColor("_BaseColor", color);
@@ -1174,7 +1238,7 @@ namespace Game.Enemies
 
         void SetTint(Color color)
         {
-            if (_fodder != null)
+            if (_fodder != null || _loadout != null)
                 return;
             if (_material != null)
             {

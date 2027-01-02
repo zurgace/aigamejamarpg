@@ -15,6 +15,8 @@ namespace Game.Enemies
         public Vector3 Velocity;
         public bool Airborne;
         public bool Staggered;
+        /// <summary>The Knight's shield is knocked aside.</summary>
+        public bool GuardOpen;
     }
 
     /// <summary>
@@ -44,7 +46,7 @@ namespace Game.Enemies
         readonly Limb[] _arms = { new Limb { A = -1, B = -1, C = -1 }, new Limb { A = -1, B = -1, C = -1 } };
         float _size;
 
-        float _dt, _time, _gait, _move, _wind, _strike, _down, _dead, _flinch, _air;
+        float _dt, _time, _gait, _move, _wind, _strike, _down, _dead, _flinch, _air, _open;
         Vector3 _dir = Vector3.forward;
         string _moveId = "", _hitId = "";
 
@@ -52,6 +54,8 @@ namespace Game.Enemies
         public int RightHand => _arms[1].C;
         /// <summary>Direction a held blade points, in root space.</summary>
         public Vector3 BladeDirection { get; private set; } = Vector3.forward;
+        /// <summary>Orientation of a held rifle or ring, in root space. Its origin sits in the right hand.</summary>
+        public Quaternion WeaponRotation { get; private set; } = Quaternion.identity;
 
         // Bind-pose direction of the sword modelled into the Knight mesh.
         static readonly Vector3 KnightSwordRest = new Vector3(-0.55f, -0.9f, 0.62f).normalized;
@@ -231,6 +235,7 @@ namespace Game.Enemies
             _dead = Ease(_dead, input.State == RobotState.Shutdown ? 1f : 0f, 9f, dt);
             _flinch = Ease(_flinch, input.State == RobotState.Flinch || (input.Staggered && input.State != RobotState.Broken) ? 1f : 0f, 18f, dt);
             _air = Ease(_air, input.Airborne ? 1f : 0f, _primed ? 8f : 1000f, dt);
+            _open = Ease(_open, input.GuardOpen ? 1f : 0f, 14f, dt);
 
             _s.Reset();
             switch (_kind)
@@ -565,27 +570,30 @@ namespace Game.Enemies
             // Guard pose, written for the right arm.
             Vector3 ru = new Vector3(0.3f, -0.9f, 0.25f), rl = new Vector3(-0.1f, -0.1f, 1f);
             Vector3 lu = new Vector3(0.3f, -0.9f, 0.2f), ll = new Vector3(-0.2f, 0.2f, 1f);
+            bool lancer = _kind == RobotKind.Lancer;
             if (gunner)
             {
-                ru = new Vector3(0.35f, -0.8f, 0.4f); rl = new Vector3(-0.4f, 0.1f, 1f);
-                lu = new Vector3(0.1f, -0.6f, 0.8f); ll = new Vector3(-0.5f, 0.2f, 1f);
+                twist += 20f;
             }
             else if (knight)
             {
-                ru = new Vector3(0.35f, -0.9f, 0.1f); rl = new Vector3(0.1f, -0.6f, 0.8f);
-                lu = new Vector3(0.35f, -0.8f, 0.5f); ll = new Vector3(-0.6f, 0.1f, 0.8f);
+                ru = Vector3.Lerp(new Vector3(0.35f, -0.9f, 0.1f), new Vector3(0.7f, -0.7f, 0f), _open);
+                rl = Vector3.Lerp(new Vector3(0.1f, -0.6f, 0.8f), new Vector3(0.5f, -0.8f, 0.4f), _open);
+                lu = Vector3.Lerp(new Vector3(0.35f, -0.8f, 0.5f), new Vector3(1f, -0.25f, -0.25f), _open);
+                ll = Vector3.Lerp(new Vector3(-0.6f, 0.1f, 0.8f), new Vector3(0.9f, -0.4f, 0.2f), _open);
+                lean -= 14f * _open; twist -= 15f * _open; drop += 0.05f * h * _open;
             }
-            else if (_kind == RobotKind.Lancer)
+            else if (lancer)
             {
-                ru = new Vector3(0.4f, -0.85f, -0.3f); rl = new Vector3(-0.2f, 0f, 1f);
-                lu = new Vector3(0.1f, -0.6f, 0.8f); ll = new Vector3(-0.3f, 0.1f, 1f);
+                ru = new Vector3(0.6f, -0.8f, 0.1f); rl = new Vector3(0.35f, -0.35f, 0.9f);
+                lu = new Vector3(0.25f, -0.85f, 0.4f); ll = new Vector3(-0.3f, 0.3f, 1f);
             }
             else
             {
                 lu += new Vector3(0f, 0f, swing * 0.3f);
             }
 
-            Vector3 b0 = new Vector3(0.1f, 0.35f, 1f), b1 = b0, b2 = b0;
+            Vector3 b0 = lancer ? new Vector3(0.75f, -0.3f, 0.65f) : Vector3.Lerp(new Vector3(0.1f, 0.35f, 1f), new Vector3(0.7f, -0.3f, 0.7f), _open), b1 = b0, b2 = b0;
             Vector3 ru1 = ru, rl1 = rl, ru2 = ru, rl2 = rl, lu1 = lu, ll1 = ll, lu2 = lu, ll2 = ll;
             switch (_moveId)
             {
@@ -620,6 +628,10 @@ namespace Game.Enemies
                     ru1 = new Vector3(0.8f, -0.5f, -0.4f); rl1 = new Vector3(0.8f, -0.4f, -0.3f);
                     ru2 = new Vector3(-0.3f, -0.6f, 0.8f); rl2 = new Vector3(-0.9f, -0.3f, 0.4f);
                     b1 = new Vector3(0.8f, -0.3f, -0.5f); b2 = new Vector3(-0.8f, -0.3f, 0.5f);
+                    if (lancer)
+                    {
+                        b1 = new Vector3(0.9f, -0.15f, -0.4f); b2 = new Vector3(-0.8f, -0.15f, 0.6f);
+                    }
                     twist += Mix(45f, -50f); lean += Mix(22f, 25f); drop += Mix(0.25f, 0.25f) * h;
                     break;
                 case "long_thrust":
@@ -633,6 +645,11 @@ namespace Game.Enemies
                         ru2 = new Vector3(0f, -0.3f, 1f); rl2 = new Vector3(0f, -0.55f, 0.85f);
                     }
                     b1 = Vector3.forward; b2 = Vector3.forward;
+                    if (lancer)
+                    {
+                        ru1 = new Vector3(0.7f, -0.5f, -0.5f); rl1 = new Vector3(0.2f, 0.1f, 1f);
+                        b1 = new Vector3(0.7f, 0.1f, 0.7f);
+                    }
                     twist += Mix(35f, -25f); lean += Mix(4f, 20f);
                     drop += Mix(0.12f, 0.14f) * h; lunge += Mix(0.1f, 0.3f) * h; push = Mix(-0.08f, 0.12f) * h;
                     break;
@@ -645,15 +662,10 @@ namespace Game.Enemies
                 case "aimed_shot":
                 case "twin_shot":
                 case "rifle_beam":
-                    ru1 = new Vector3(0.3f, -0.3f, 0.9f); rl1 = new Vector3(-0.35f, 0.05f, 1f);
-                    lu1 = new Vector3(-0.1f, -0.25f, 1f); ll1 = new Vector3(-0.4f, 0.05f, 1f);
-                    ru2 = ru1 + Vector3.up * 0.15f; rl2 = rl1 + Vector3.up * 0.3f;
-                    lu2 = lu1 + Vector3.up * 0.15f; ll2 = ll1 + Vector3.up * 0.3f;
                     twist += Mix(15f, 15f); lean += Mix(4f, -6f); drop += Mix(0.05f, 0.05f) * h;
                     break;
                 case "carbine_shove":
-                    ru1 = lu1 = new Vector3(0.4f, -0.8f, 0f); rl1 = ll1 = new Vector3(-0.6f, 0.4f, 0.7f);
-                    ru2 = lu2 = new Vector3(0.1f, -0.1f, 1f); rl2 = ll2 = new Vector3(-0.4f, 0.1f, 1f);
+                    twist -= Mix(20f, 20f);
                     lean += Mix(-6f, 18f); lunge += Mix(0.05f, 0.22f) * h;
                     break;
             }
@@ -672,9 +684,16 @@ namespace Game.Enemies
             _s.Turn(_neck, Yaw(-twist * 0.4f));
             _s.Turn(_head, Yaw(-twist * 0.4f) * Pitch(-lean * 0.5f * (1f - slump) + 20f * slump));
 
-            ArmBlend(1, ru, rl, ru1, rl1, ru2, rl2);
-            ArmBlend(0, lu, ll, lu1, ll1, lu2, ll2);
-            if (slump > 0.01f)
+            if (gunner)
+            {
+                HoldRifle(slump);
+            }
+            else
+            {
+                ArmBlend(1, ru, rl, ru1, rl1, ru2, rl2);
+                ArmBlend(0, lu, ll, lu1, ll1, lu2, ll2);
+            }
+            if (slump > 0.01f && !gunner)
             {
                 for (int i = 0; i < 2; i++)
                 {
@@ -688,10 +707,17 @@ namespace Game.Enemies
             if (total > 0.001f)
                 blade = Vector3.Slerp(blade, Vector3.Slerp(b1.normalized, b2.normalized, _strike / total), Mathf.Clamp01(total));
             blade = Yaw(twist * 0.5f) * blade;
-            blade = Vector3.Slerp(blade, new Vector3(0.3f, -0.1f, 1f).normalized, slump);
+            blade = Vector3.Slerp(blade, (lancer ? new Vector3(1f, -0.1f, 0.3f) : new Vector3(0.3f, -0.1f, 1f)).normalized, slump);
             BladeDirection = _primed ? Vector3.Slerp(BladeDirection, blade, 1f - Mathf.Exp(-30f * _dt)) : blade;
             if (knight)
                 _s.SetDelta(_arms[1].C, Quaternion.FromToRotation(KnightSwordRest, blade));
+            if (lancer)
+            {
+                // The ring hangs upright at rest and lies flat for the sweep.
+                float flat = _moveId == "spear_sweep" ? Mathf.Clamp01(total) : 0f;
+                Vector3 up = Vector3.Slerp(new Vector3(-0.6f, 0.6f, 0.6f).normalized, Vector3.up, Mathf.Max(flat, slump));
+                SetWeapon(Quaternion.LookRotation(BladeDirection, up));
+            }
 
             for (int i = 0; i < 2; i++)
             {
@@ -701,6 +727,57 @@ namespace Game.Enemies
                 offset.z += (i == 0 ? 0.25f : -0.4f) * h * _down + (i == 0 ? 0.1f : -0.3f) * h * _dead;
                 Plant(_legs[i], offset);
             }
+        }
+
+        void SetWeapon(Quaternion target)
+        {
+            WeaponRotation = _primed ? Quaternion.Slerp(WeaponRotation, target, 1f - Mathf.Exp(-30f * _dt)) : target;
+        }
+
+        Vector3 WeaponMix(Vector3 rest, Vector3 wind, Vector3 strike)
+        {
+            float total = _wind + _strike;
+            if (total <= 0.001f)
+                return rest;
+            return Vector3.Lerp(rest, Vector3.Lerp(wind, strike, _strike / total), Mathf.Clamp01(total));
+        }
+
+        /// <summary>Places the rifle in front of the chest and reaches both hands onto it.</summary>
+        void HoldRifle(float slump)
+        {
+            // Grip offsets from the point between the shoulders, in arm lengths.
+            var right = _arms[1];
+            var left = _arms[0];
+            float reach = (_s.RestPos[right.B] - _s.RestPos[right.A]).magnitude + (_s.RestPos[right.C] - _s.RestPos[right.B]).magnitude;
+            Vector3 shoulders = (_s.At(right.A) + _s.At(left.A)) * 0.5f;
+
+            Vector3 grip = new Vector3(0.18f, -0.55f, 0.36f);
+            Vector3 aim = new Vector3(-0.75f, -0.3f, 1f);
+            switch (_moveId)
+            {
+                case "aimed_shot":
+                case "twin_shot":
+                case "rifle_beam":
+                {
+                    float kick = _moveId == "rifle_beam" ? 0.2f : 1f;
+                    grip = WeaponMix(grip, new Vector3(0.12f, -0.3f, 0.42f), new Vector3(0.12f, -0.3f + 0.04f * kick, 0.42f - 0.1f * kick));
+                    aim = WeaponMix(aim, Vector3.forward, new Vector3(0f, 0.18f * kick, 1f));
+                    break;
+                }
+                case "carbine_shove":
+                    grip = WeaponMix(grip, new Vector3(0.25f, -0.4f, 0.35f), new Vector3(0.25f, -0.25f, 0.8f));
+                    aim = WeaponMix(aim, new Vector3(-1f, 0.15f, 0.1f), new Vector3(-1f, 0.05f, 0.15f));
+                    break;
+            }
+            grip = Vector3.Lerp(grip, new Vector3(0.2f, -0.65f, 0.35f), slump);
+            aim = Vector3.Slerp(aim.normalized, new Vector3(-0.7f, -0.15f, 1f).normalized, slump);
+
+            SetWeapon(Quaternion.LookRotation(aim.normalized, Vector3.up));
+            BladeDirection = WeaponRotation * Vector3.forward;
+            Vector3 hand = shoulders + grip * reach;
+            _s.Reach(right.A, right.B, right.C, hand, new Vector3(0.6f, -1f, -0.2f));
+            Vector3 fore = _s.At(right.C) + BladeDirection * RobotWeaponLayout.RifleForegrip;
+            _s.Reach(left.A, left.B, left.C, fore, new Vector3(-0.6f, -1f, -0.2f));
         }
     }
 }

@@ -37,7 +37,9 @@ namespace Game.Enemies
                 if (material != null)
                     renderer.sharedMaterial = material;
             }
-            RobotRigDriver.Attach(visual, root.transform, root.GetComponent<SquadRobot>(), kind);
+            var robot = root.GetComponent<SquadRobot>();
+            var driver = RobotRigDriver.Attach(visual, root.transform, robot, kind);
+            RobotLoadout.Attach(robot, visual, driver, kind);
             var capsuleRenderer = root.GetComponent<Renderer>();
             if (capsuleRenderer != null)
                 capsuleRenderer.enabled = false;

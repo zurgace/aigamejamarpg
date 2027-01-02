@@ -4474,3 +4474,7 @@ Jan 1, 2027 (America/New_York): retopologized deforming zones of the existing Li
 - AI use: Claude Code suggested the 2167 date, the ending twist, the links to existing game systems, the jam and full-game split and the Miyako change, and wrote the text.
 - No images, audio or 3D models were generated.
 
+
+## AI disclosure — Lian outfit repair and look options
+
+Jan 1, 2027 (America/Detroit): deleted the 414-vertex extra-arm island from the existing Lian_Outfit mesh in Lian_Outfit.fbx, Lian_Outfit_idle.fbx, and Lian_Both.fbx. Packed existing Lian, Iris, and Miyako roughness and metallic maps into Unity metallic-smoothness maps. Added a Floor, Balanced, and Heavy look option. No new character body was built. Blender 5.2.6 was used for the mesh repair. No new AI generation service was used.

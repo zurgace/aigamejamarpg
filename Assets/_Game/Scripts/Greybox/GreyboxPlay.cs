@@ -100,15 +100,18 @@ namespace Game.Greybox
             if (renderer == null)
                 return;
             var source = GameAssets.Floor();
+            Material tinted;
             if (source != null)
-                renderer.sharedMaterial = source;
+                tinted = new Material(source);
             else
             {
                 var shader = Shader.Find("Universal Render Pipeline/Lit");
-                if (shader != null)
-                    renderer.sharedMaterial = new Material(shader);
+                if (shader == null)
+                    return;
+                tinted = new Material(shader);
             }
-            renderer.material.color = color;
+            tinted.color = color;
+            renderer.sharedMaterial = tinted;
         }
 
         public static GameObject CylinderFloor(string name, float diameter, Color color)

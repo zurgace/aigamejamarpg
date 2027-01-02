@@ -56,6 +56,7 @@ namespace Game.Player
         bool _lightPressedLatched;
         bool _heavyPressedLatched;
         float _quickDrawBuffer;
+        bool _directAbilityStart;
         float _quickDrawCooldown;
         float _quickDrawTimer;
         int _quickDrawPhase;
@@ -567,7 +568,7 @@ namespace Game.Player
                 RefuseAbility();
                 return;
             }
-            _quickDrawBuffer = 0.20f;
+            _directAbilityStart = true;
             bool started = id switch
             {
                 "FoundryPiston" => TryStartFoundryPiston(),
@@ -580,6 +581,7 @@ namespace Game.Player
                 "CatchlineDraw" => TryStartCatchline(),
                 _ => false
             };
+            _directAbilityStart = false;
             if (!started)
             {
                 _quickDrawBuffer = 0f;
@@ -594,9 +596,13 @@ namespace Game.Player
 
         void RefuseAbility()
         {
-            if (LastCombatEvent != "No target")
-                LastCombatEvent = "Ability refused";
+            LastCombatEvent = "Ability refused";
             PlayRefusalClick();
+        }
+
+        bool AbilityBufferReady()
+        {
+            return _directAbilityStart || _quickDrawBuffer > 0f;
         }
 
         void PlayRefusalClick()
@@ -656,7 +662,7 @@ namespace Game.Player
 
         bool TryStartFoundryPiston()
         {
-            if (_quickDrawBuffer <= 0f || Cooling("FoundryPiston") || _phase != AttackPhase.Idle)
+            if (!AbilityBufferReady() || Cooling("FoundryPiston") || _phase != AttackPhase.Idle)
                 return false;
             if (_motor != null && !_motor.IsGrounded)
                 return false;
@@ -691,7 +697,7 @@ namespace Game.Player
 
         bool TryStartPocketAstrolabe()
         {
-            if (_quickDrawBuffer <= 0f || Cooling("PocketAstrolabe") || _phase != AttackPhase.Idle)
+            if (!AbilityBufferReady() || Cooling("PocketAstrolabe") || _phase != AttackPhase.Idle)
                 return false;
             if (!SpendSignatureMana("PocketAstrolabe"))
                 return false;
@@ -730,7 +736,7 @@ namespace Game.Player
 
         bool TryStartFieldPrism()
         {
-            if (_quickDrawBuffer <= 0f || Cooling("FieldPrism") || _phase != AttackPhase.Idle)
+            if (!AbilityBufferReady() || Cooling("FieldPrism") || _phase != AttackPhase.Idle)
                 return false;
             if (!SpendSignatureMana("FieldPrism"))
                 return false;
@@ -1435,7 +1441,10 @@ namespace Game.Player
             _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Dash, false);
             if (_turret != null)
             {
-                Destroy(_turret);
+                if (Application.isPlaying)
+                    Destroy(_turret);
+                else
+                    DestroyImmediate(_turret);
                 _turret = null;
             }
         }
@@ -1480,7 +1489,7 @@ namespace Game.Player
 
         bool TryStartCommandSweep()
         {
-            if (_quickDrawBuffer <= 0f || Cooling("CommandSweep") || _phase != AttackPhase.Idle)
+            if (!AbilityBufferReady() || Cooling("CommandSweep") || _phase != AttackPhase.Idle)
                 return false;
             if (!SpendSignatureMana("CommandSweep"))
                 return false;
@@ -1494,7 +1503,7 @@ namespace Game.Player
 
         bool TryStartWheelstep()
         {
-            if (_quickDrawBuffer <= 0f || Cooling("WheelstepRhythm") || _phase != AttackPhase.Idle)
+            if (!AbilityBufferReady() || Cooling("WheelstepRhythm") || _phase != AttackPhase.Idle)
                 return false;
             if (!SpendSignatureMana("WheelstepRhythm"))
                 return false;
@@ -1508,14 +1517,11 @@ namespace Game.Player
 
         bool TryStartFoldstep()
         {
-            if (_quickDrawBuffer <= 0f || Cooling("FoldstepDraw") || _phase != AttackPhase.Idle)
+            if (!AbilityBufferReady() || Cooling("FoldstepDraw") || _phase != AttackPhase.Idle)
                 return false;
             var target = NearestVisible(5f);
             if (target == null)
-            {
-                LastCombatEvent = "No target";
                 return false;
-            }
             if (!SpendSignatureMana("FoldstepDraw"))
                 return false;
             _quickDrawBuffer = 0f;
@@ -1539,7 +1545,7 @@ namespace Game.Player
 
         bool TryStartSecondStep()
         {
-            if (_quickDrawBuffer <= 0f || Cooling("SecondStep") || _phase != AttackPhase.Idle)
+            if (!AbilityBufferReady() || Cooling("SecondStep") || _phase != AttackPhase.Idle)
                 return false;
             if (!SpendSignatureMana("SecondStep"))
                 return false;
@@ -1554,7 +1560,7 @@ namespace Game.Player
 
         bool TryStartCatchline()
         {
-            if (_quickDrawBuffer <= 0f || Cooling("CatchlineDraw") || _phase != AttackPhase.Idle)
+            if (!AbilityBufferReady() || Cooling("CatchlineDraw") || _phase != AttackPhase.Idle)
                 return false;
             _catchTarget = NearestVisible(10f);
             if (_catchTarget == null)

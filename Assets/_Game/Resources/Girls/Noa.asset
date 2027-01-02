@@ -18,12 +18,12 @@ MonoBehaviour:
   style: 1
   palettePrimary: {r: 0.18, g: 0.38, b: 0.22, a: 1}
   paletteAccent: {r: 0.9, g: 0.88, b: 0.78, a: 1}
-  kidnapping: Oh, come on. You picked {chosen}? Really?
-  bossIntro: You picked {chosen}? You didn't even spar with me first!
+  kidnapping: "Oh, come on. You picked {chosen}? Really?"
+  bossIntro: "You picked {chosen}? You didn't even spar with me first!"
   phaseChange: Okay, that one stung. Do it again.
-  defeat: Ha! Fair win. Weird that {chosen} wasn't even scared, though.
+  defeat: "Ha! Fair win. Weird that {chosen} wasn't even scared, though."
   gearId: gun_rig
   gearSocket: SignatureGear
-  gearTearReaction: Hey, that's mine!
+  gearTearReaction: "Hey, that's mine!"
   plugSuitColor: {r: 0.18, g: 0.2, b: 0.24, a: 1}
   overridesGameplayTimings: 0

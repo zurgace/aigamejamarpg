@@ -18,10 +18,10 @@ MonoBehaviour:
   style: 2
   palettePrimary: {r: 0.35, g: 0.62, b: 0.82, a: 1}
   paletteAccent: {r: 0.78, g: 0.8, b: 0.84, a: 1}
-  kidnapping: Come on, {chosen}, we're taking you downstairs!
-  bossIntro: {chosen} sends her love. Just kidding. I do!
-  phaseChange: New trick! Watch closely.
-  defeat: Okay, okay! {chosen} said you'd be fun.
+  kidnapping: "Come on, {chosen}, we're taking you downstairs!"
+  bossIntro: "{chosen} sends her love. Just kidding. I do!"
+  phaseChange: "New trick! Watch closely."
+  defeat: "Okay, okay! {chosen} said you'd be fun."
   gearId: thruster_fins
   gearSocket: SignatureGear
   gearTearReaction: Wow, you really took my thrusters.

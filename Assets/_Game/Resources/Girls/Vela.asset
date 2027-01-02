@@ -18,12 +18,12 @@ MonoBehaviour:
   style: 2
   palettePrimary: {r: 0.18, g: 0.33, b: 0.83, a: 1}
   paletteAccent: {r: 0.55, g: 0.78, b: 0.22, a: 1}
-  kidnapping: Capture prototype, mark seven. Activate!
-  bossIntro: Does {chosen} know you're testing my equipment without a permit?
-  phaseChange: Fascinating. Adding that to my notes.
-  defeat: {chosen} designed half these locks herself. Odd, isn't it?
+  kidnapping: "Capture prototype, mark seven. Activate!"
+  bossIntro: "Does {chosen} know you're testing my equipment without a permit?"
+  phaseChange: "Fascinating. Adding that to my notes."
+  defeat: "{chosen} designed half these locks herself. Odd, isn't it?"
   gearId: prism_lantern
   gearSocket: SignatureGear
-  gearTearReaction: Hey, that's mine! Do you know how many hours that took?
+  gearTearReaction: "Hey, that's mine! Do you know how many hours that took?"
   plugSuitColor: {r: 0.18, g: 0.2, b: 0.24, a: 1}
   overridesGameplayTimings: 0

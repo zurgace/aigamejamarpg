@@ -44,6 +44,7 @@ namespace Game.Tests
             var iris = go.AddComponent<IrisBossController>();
             iris.Configure(null, null, null, Vector3.zero);
             iris.ApplyPostureDamage(999f, null);
+            CombatRegistry.Register(iris);
             return iris;
         }
 
@@ -54,6 +55,7 @@ namespace Game.Tests
             var kaede = go.AddComponent<KaedeBossController>();
             kaede.Configure(null, null);
             kaede.ApplyPostureDamage(999f, null);
+            CombatRegistry.Register(kaede);
             return kaede;
         }
     }

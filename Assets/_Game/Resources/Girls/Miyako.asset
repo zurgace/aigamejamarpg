@@ -18,12 +18,12 @@ MonoBehaviour:
   style: 4
   palettePrimary: {r: 0.72, g: 0.86, b: 0.78, a: 1}
   paletteAccent: {r: 0.93, g: 0.94, b: 0.92, a: 1}
-  kidnapping: Well? Are you coming?
+  kidnapping: "Well? Are you coming?"
   bossIntro: You look terrible. Let me fix that. Permanently.
   phaseChange: Stop squirming. This is for your own good.
-  defeat: Fine. Go get {chosen}. Don't come crying to me when it hurts.
+  defeat: "Fine. Go get {chosen}. Don't come crying to me when it hurts."
   gearId: staff_housing
   gearSocket: SignatureGear
-  gearTearReaction: Hey, that's mine! It's also medical equipment.
+  gearTearReaction: "Hey, that's mine! It's also medical equipment."
   plugSuitColor: {r: 0.18, g: 0.2, b: 0.24, a: 1}
   overridesGameplayTimings: 0

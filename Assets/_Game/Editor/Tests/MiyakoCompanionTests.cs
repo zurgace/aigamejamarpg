@@ -14,8 +14,11 @@ namespace Game.Tests
         [SetUp]
         public void SetUp()
         {
+            if (RunState.Instance != null)
+                Object.DestroyImmediate(RunState.Instance.gameObject);
             _host = new GameObject("MiyakoCompanionTest");
             _run = _host.AddComponent<RunState>();
+            _run.ClaimInstance();
             _run.ClearRun();
         }
 
@@ -96,6 +99,7 @@ namespace Game.Tests
             Assert.AreEqual("K1", _run.CheckpointId);
             Assert.AreEqual(GameFlow.HomeBaseScene, _run.CheckpointScene);
 
+            _run.ClaimInstance();
             _run.MarkSectorDefeated("sector3");
             _run.RestoreCheckpoint("S4_CP0", "Sector4_LanternWard", new Vector3(0f, -47.1f, 4f));
             Assert.AreEqual("FINAL_START", _run.CheckpointId);

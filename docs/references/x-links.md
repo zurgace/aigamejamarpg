@@ -158,6 +158,39 @@ Both are listed in the "Tools NOT Used" section of [`AI_DISCLOSURE.md`](../../AI
 - **Takeaways:** Post about a Rust Blender MCP server for agent control of modelling, materials, UVs, animation, rendering, and export. The repository is https://github.com/EL4CTEO/rust-blender-mcp. Not installed yet.
 - **Status:** Recorded for REX MODE. Not installed.
 
+## @Kong_Hank visual cheat sheets
+
+- **Link:** https://x.com/Kong_Hank/status/2139218124473823558
+- **Shared:** 2027-01-02
+- **What it shows:** Visual Cheat Sheets Vol. 6, 10 stylized fire, magic, and spell VFX tricks, with before and after animated.
+- **Takeaways:** Use it as a VFX timing and shader reference for fire, magic, and spell effects. Keep the effects readable in the stylized look. Do not copy the sheep art.
+- **Status:** Recorded for REX MODE. Not yet applied.
+
+## @0xMovez prompt cards
+
+- **Link:** https://x.com/0xMovez/status/2139092005615517998
+- **Shared:** 2027-01-01
+- **What it shows:** Seven prompt cards labeled unofficial by @0xMovez: Realism, Render, Open City, Critics, Swarm, Bot Team, Factory.
+- **Takeaways:** Check a screenshot against a reference and fix the biggest gap. Start world work from data, one sun and sky, and test the roads. Score looks, feel, sound, and speed, and keep a change only if one score rises and none fall. The swarm, bot-team, and factory cards are agent process, not game art. Do not switch this jam to photoreal.
+- **Status:** Recorded for REX MODE. Not yet applied.
+
+## @RYFTCORP 3D render cards
+
+- **Link:** https://x.com/RYFTCORP/status/2139123218892177558
+- **Shared:** 2027-01-01
+- **What it shows:** Nine before-and-after 3D render cards: Explosions, Skin, Tornado, Bullet, Lava, Weapons, Ocean, Ground, Light. The prompts name RYFT MCP. Do not add that tool.
+- **Takeaways:** Explosion timing is a short flash, a ground dust ring, a fireball that cools from white to black, debris, then smoke, with sound delayed by distance. A katana or rifle needs separate wood and metal, beveled edges, and wear only where hands rub. Light is one key, bounce, and contact shadows, checked at thumbnail size. Ground needs height variation, clumps, and fog. Skip the photoreal skin card for the stylized hero. Tornado, lava, and ocean are reference only unless the current wasteland already needs them.
+- **Status:** Recorded for REX MODE. Not yet applied.
+
+## @tetumemo Neko Animation
+
+- **Link:** https://x.com/tetumemo/status/2139179894441677114
+- **Shared:** 2027-01-02
+- **What it shows:** A Japanese share of Neko Animation, an open-source 3D animation app made for AI. Original post: https://x.com/softpoo/status/2137408848491344170
+- **Repo:** https://github.com/neko-legends/neko-animation redirects to https://github.com/neko-legends/neko-animator
+- **Takeaways:** Pin the feet, then move the body, so a block or strike does not slide. Set key poses and fill the frames between. Pose fingers one by one. Match a pose from a picture. Export FBX, GLB, or VRM. The app and demo assets are MIT. `public/body/person.bin` is Apache 2.0 and needs its notice. Do not install it yet.
+- **Status:** Recorded for REX MODE. Not installed.
+
 ## @RealMarvelX web game tools
 
 - **Link:** https://x.com/realmarvelx/status/2138997778479001999
@@ -178,6 +211,8 @@ Both are listed in the "Tools NOT Used" section of [`AI_DISCLOSURE.md`](../../AI
 - https://github.com/achimala/dream-loop — MIT render-to-reference comparison tool from the @Bondy_888 post. The code was not run.
 - https://github.com/RodZill4/material-maker — MIT procedural texture tool from the @Bondy_888 post. It was not used.
 - https://github.com/EL4CTEO/rust-blender-mcp — Apache-2.0 Blender MCP server. Needs Blender 4.2 or newer. Not installed yet.
+- https://github.com/neko-legends/neko-animation — redirects to https://github.com/neko-legends/neko-animator. App and demo assets are MIT. `public/body/person.bin` is Apache 2.0 and needs its notice. Not installed yet.
+- https://github.com/neko-legends/neko-animator — current Neko Animator repo. App and demo assets are MIT. `public/body/person.bin` is Apache 2.0 and needs its notice. Not installed yet.
 
 ## Web and Three.js game tools
 
@@ -226,6 +261,11 @@ These 20 repositories come from the @RealMarvelX post. They are web or Three.js 
 - https://x.com/gznnk_/status/2139266349931315213 — shoulder weights solved from a raised-arm pose so the arm does not collapse.
 - https://x.com/watasida_yoo/status/2139190403027095700 — fixed-camera reference clip for hops, jog, and a turn, to check cloth and hair follow-through.
 - https://x.com/howtoprompt__/status/2138941956910956679 — post about a Rust Blender MCP server for agent control of modelling, materials, UVs, animation, rendering, and export.
+- https://x.com/Kong_Hank/status/2139218124473823558 — Visual Cheat Sheets Vol. 6, 10 stylized fire, magic, and spell VFX tricks, with before and after animated.
+- https://x.com/0xMovez/status/2139092005615517998 — seven unofficial prompt cards for reference checks, world setup, scoring, and agent process. Do not switch this jam to photoreal.
+- https://x.com/RYFTCORP/status/2139123218892177558 — nine before-and-after 3D render cards for explosions, weapons, light, and ground. Do not add RYFT MCP.
+- https://x.com/tetumemo/status/2139179894441677114 — Japanese share of Neko Animation, an open-source 3D animation app made for AI.
+- https://x.com/softpoo/status/2137408848491344170 — original post for Neko Animation.
 - https://github.com/zurgace/aigamejamarpg — public game repository for this jam.
 - https://github.com/zurgace/aigamejamarpg/releases — Windows playtest builds, when a release is published.
 - https://github.com/zurgace/aigamejamarpg/pull/5 — recorded pull request from `claude-mode` toward `main`.
@@ -236,6 +276,8 @@ These 20 repositories come from the @RealMarvelX post. They are web or Three.js 
 - https://github.com/achimala/dream-loop — MIT render-to-reference comparison tool. The code was not run.
 - https://github.com/RodZill4/material-maker — MIT procedural texture tool. It was not used.
 - https://github.com/EL4CTEO/rust-blender-mcp — Apache-2.0 Blender MCP server. Needs Blender 4.2 or newer. Not installed yet.
+- https://github.com/neko-legends/neko-animation — redirects to https://github.com/neko-legends/neko-animator. App and demo assets are MIT. `public/body/person.bin` is Apache 2.0 and needs its notice. Not installed yet.
+- https://github.com/neko-legends/neko-animator — current Neko Animator repo. App and demo assets are MIT. `public/body/person.bin` is Apache 2.0 and needs its notice. Not installed yet.
 - https://github.com/pmndrs/postprocessing — web / Three.js tool, not a Unity tool: bloom, blur, and other post effects.
 - https://github.com/patriciogonzalezvivo/lygia — web / Three.js tool, not a Unity tool: reusable shaders for water, lighting, and materials.
 - https://github.com/open-era/OpenVFX — web / Three.js tool, not a Unity tool: ready-made explosions, portals, lightning, and magic effects.

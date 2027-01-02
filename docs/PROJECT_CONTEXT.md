@@ -60,7 +60,7 @@ All characters are clearly adult. The girls' names are working names. Fighting s
 | Character | Role | Fighting style / notes |
 |---|---|---|
 | **Hero** | Player | Faceless, silent, katana at the left hip, astral left hand. Hair colour is the only customization. |
-| **Lian** | Slot 1 default boss | Crescent glaive on foot. Guan Yu as the main inspiration, with hints of Lu Bu. The horse is a back-burner stretch entrance only. **Hair is canonically BLACK** (concept near-black). |
+| **Lian** | Slot 1 default boss | Crescent glaive on foot. Guan Yu as the main inspiration, with hints of Lu Bu. The horse is a back-burner stretch entrance only. **Hair is canonically BLACK** (concept near-black). **New look: dragon girl**, decided Jan 2. |
 | **Kaede** | Slot 1 reserve | Stoic iaido swordswoman. Vergil-like quick draws and teleport dashes. **No spectral blades.** |
 | **Mireille** | Slot 1 reserve | Ballet fencer: dance merged with fencing, with spectral rapier echoes. |
 | **Iris** | Slot 2 default boss | Playful sky acrobat. Capoeira-style acrobatics and boomerang rings. No Titan phase. |
@@ -130,6 +130,7 @@ Newest decisions override older ones. Times are ET. "Coordinator" means a call m
 | Jan 2, ~6:47 AM | X reference links and takeaways collected in [references/x-links.md](references/x-links.md). | REX MODE asked for one shared reference. |
 | Jan 2, ~7:35–8:17 AM | Rustic synthwave wasteland dressing (PR #12), 12 EditMode test fixes (PR #13, 37 passed / 0 failed on a licensed Unity VM) and more X links (PR #14) merged to `claude-mode`. Use the existing developed hero 3D, not the placeholder rig (PR #15 closed). | Repo history and PR notes. |
 | Jan 2, ~8:52 AM | Put everything decided in the chats into the repo so every tool and Elf share one picture. This doc is the result. | REX MODE. |
+| Jan 2, ~12 PM | **Lian is redesigned as a dragon girl:** scale-gold horns that part her hair, scaled arms with clawed hands, a scaled tail with crimson hair, gold scale armour over a teal coat, and a placeholder guan dao. She keeps her name, boss slot and glaive clips, and the old model stays in the repo. Replaces her look in [GDD.md](GDD.md) §6.1 and "no change to their current look" in [boss-art-answers.md](boss-art-answers.md). | Elf, from a new character sheet. See [lian-dragon](../concept-art/characters/2027-01-02/lian-dragon/README.md). |
 
 **Conflicts resolved (newer wins):**
 - Godot 4 → **Unity URP**.

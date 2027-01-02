@@ -281,6 +281,7 @@ These tools were used on the repository. Add a dated row whenever one of them ne
 | Grok Build cloud agents | Committing assets and docs on this repository | From 2027-01-01 | needs check |
 | Cursor | Cloud agents and repository work, including the hero animation mock-up | 2027-01-01 | [Cursor Terms of Service](https://cursor.com/terms-of-service), last updated September 3, 2026. Suggestions assigned to the user, if Anysphere has any rights. Which agreement applied is needs check. |
 | Claude Code | Repository work. The hero animation mock-up records Claude Opus 5.6 running as a Cursor cloud agent. | 2027-01-01 | Anthropic output ownership is recorded in the animation mock-up section. Which Anthropic agreement applied is needs check. |
+| Claude Code | Lian dragon redesign: 3D model, textures, Unity files and docs. | 2027-01-02 | Same terms as the row above. |
 
 Add a dated row for each later use of Grok Build, Cursor, Claude Code, or any other coding or writing agent.
 
@@ -4505,3 +4506,14 @@ Jan 2, 2027 (America/Detroit).
 - Look notes from REX MODE: no cyan floor grid, dull blue and pink lights, some dead or broken lights, extra rust, and rustic unrepaired wear.
 - Human character files were left unchanged. Boss #1, Optimus, and hero 3D were not started.
 - Unity was not opened or played on this machine.
+
+# AI disclosure entry: Lian dragon redesign 3D model (2027-01-02)
+
+Jan 2, 2027 (America/Detroit).
+
+- Assets: `concept-art/characters/2027-01-02/lian-dragon/` (Blender source and previews), plus the `Lian_Dragon` model, textures and materials in `Assets/_Game/Characters/Lian/`.
+- Tool: Claude Code. It set up the base body in VRoid Studio, then wrote and ran the Blender Python scripts that built the clothes, armour, hair, horns, tail, boots and guan dao, painted the textures, fitted Lian's existing skeleton and made the Unity files. It also wrote the docs for this change.
+- Other tools (not AI): VRoid Studio 2.14 for the base body and face, and Blender 5.3.1 for the rest. VRoid's guidelines allow commercial use of its built-in items: [https://vroid.com/en/studio/guidelines](https://vroid.com/en/studio/guidelines).
+- Human input: Elf (The Nose Knows) supplied an AI-generated character sheet and four more reference images, and decided the tail hair, arm scales, horns, crimson and weapon.
+- Reference images: the AI tool that made the character sheet is not recorded yet, so it is needs check. The reference images are not in the repo.
+- No Tripo, Meshy or other AI 3D service was used. Credits used: 0.

@@ -44,6 +44,24 @@ namespace Game.Enemies
                 return hit != null ? hit.id : null;
             }
         }
+        /// <summary>Progress through the current telegraph, attack or recovery phase, 0 to 1.</summary>
+        public float PhaseProgress
+        {
+            get
+            {
+                var hit = CurrentHit();
+                if (hit == null)
+                    return 1f;
+                int total = State switch
+                {
+                    RobotState.Telegraph => hit.startupFrames,
+                    RobotState.Attack => hit.activeFrames,
+                    RobotState.Recovery => hit.recoveryFrames,
+                    _ => 0
+                };
+                return total > 0 ? Mathf.Clamp01(1f - (float)_frame / total) : 1f;
+            }
+        }
         public bool HoldsToken { get; private set; }
         public bool CurrentMoveIsRed => _move != null && _move.red;
         public bool HoldsRangedToken => HoldsToken && (CurrentMoveIsRanged || HasLiveShot());

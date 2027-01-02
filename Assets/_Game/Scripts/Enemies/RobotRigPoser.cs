@@ -1,0 +1,706 @@
+using Game.Data;
+using UnityEngine;
+using static Game.Enemies.RigSkeleton;
+
+namespace Game.Enemies
+{
+    public struct RigInput
+    {
+        public RobotState State;
+        public string MoveId;
+        public string HitId;
+        /// <summary>Progress through the current telegraph, attack or recovery phase, 0 to 1.</summary>
+        public float Phase;
+        /// <summary>Velocity in root space, metres per second.</summary>
+        public Vector3 Velocity;
+        public bool Airborne;
+        public bool Staggered;
+    }
+
+    /// <summary>
+    /// Procedural skeletal poses for squad robots and fodder. Gameplay timers drive the poses;
+    /// nothing here moves the gameplay root or decides hit timing.
+    /// </summary>
+    public class RobotRigPoser
+    {
+        struct Limb
+        {
+            public int A, B, C;
+            public Vector3 Pole;
+            public bool Has(int bone) => A == bone || B == bone || C == bone;
+            public bool Valid => A >= 0 && B >= 0 && C >= 0;
+        }
+
+        readonly RigSkeleton _s;
+        readonly RobotKind _kind;
+        readonly Quaternion[] _shown;
+        Vector3 _shownOffset;
+        bool _primed;
+
+        int _body, _spine, _chest, _neck, _head, _abdomen = -1;
+        readonly int[] _tail = { -1, -1, -1 };
+        readonly int[] _fangs = { -1, -1 };
+        Limb[] _legs = new Limb[0];
+        readonly Limb[] _arms = { new Limb { A = -1, B = -1, C = -1 }, new Limb { A = -1, B = -1, C = -1 } };
+        float _size;
+
+        float _dt, _time, _gait, _move, _wind, _strike, _down, _dead, _flinch, _air;
+        Vector3 _dir = Vector3.forward;
+        string _moveId = "", _hitId = "";
+
+        public bool Bound { get; }
+        public int RightHand => _arms[1].C;
+        /// <summary>Direction a held blade points, in root space.</summary>
+        public Vector3 BladeDirection { get; private set; } = Vector3.forward;
+
+        // Bind-pose direction of the sword modelled into the Knight mesh.
+        static readonly Vector3 KnightSwordRest = new Vector3(-0.55f, -0.9f, 0.62f).normalized;
+
+        public RobotRigPoser(RigSkeleton skeleton, RobotKind kind, float seed = 0f)
+        {
+            _s = skeleton;
+            _kind = kind;
+            _shown = new Quaternion[skeleton.Count];
+            _time = seed;
+            _gait = seed;
+            Bound = Bind();
+            _s.Body = _body;
+        }
+
+        /// <summary>True for bones this poser rotates. Other bones follow their parents.</summary>
+        public bool Drives(int bone)
+        {
+            if (bone < 0)
+                return false;
+            if (bone == _body || bone == _spine || bone == _chest || bone == _neck || bone == _head || bone == _abdomen)
+                return true;
+            if (System.Array.IndexOf(_tail, bone) >= 0 || System.Array.IndexOf(_fangs, bone) >= 0)
+                return true;
+            foreach (var limb in _legs)
+            {
+                if (limb.Has(bone))
+                    return true;
+            }
+            return _arms[0].Has(bone) || _arms[1].Has(bone);
+        }
+
+        Limb MakeLimb(int a, int b, int c, Vector3 fallback)
+        {
+            var limb = new Limb { A = a, B = b, C = c };
+            if (limb.Valid)
+                limb.Pole = _s.RestBend(a, b, c, fallback);
+            return limb;
+        }
+
+        Limb Chain(string prefix, Vector3 fallback, string end = "Foot")
+        {
+            return MakeLimb(_s.Find(prefix + "_Upper"), _s.Find(prefix + "_Lower"), _s.Find(prefix + "_" + end), fallback);
+        }
+
+        bool Bind()
+        {
+            switch (_kind)
+            {
+                case RobotKind.Dog:
+                case RobotKind.Bear:
+                case RobotKind.Boar:
+                    _body = _s.Find("Hips");
+                    _spine = _s.Find("Spine");
+                    _chest = _s.Find("Chest");
+                    _neck = _s.Find("Neck");
+                    _head = _s.Find("Head");
+                    for (int i = 0; i < 3; i++)
+                        _tail[i] = _s.Find("Tail_" + (i + 1));
+                    _legs = new[]
+                    {
+                        Chain("FrontLeg_L", Vector3.back), Chain("FrontLeg_R", Vector3.back),
+                        Chain("RearLeg_L", Vector3.forward), Chain("RearLeg_R", Vector3.forward)
+                    };
+                    break;
+                case RobotKind.Spider:
+                    _body = _s.Find("Body");
+                    _spine = _chest = _neck = -1;
+                    _head = _s.Find("Head");
+                    _abdomen = _s.Find("Abdomen");
+                    _fangs[0] = _s.Find("Fang_L");
+                    _fangs[1] = _s.Find("Fang_R");
+                    _legs = new Limb[8];
+                    for (int i = 0; i < 8; i++)
+                        _legs[i] = Chain("Leg" + (i / 2 + 1) + (i % 2 == 0 ? "_L" : "_R"), Vector3.up);
+                    break;
+                case RobotKind.Hawk:
+                    _body = _s.Find("Body");
+                    _spine = -1;
+                    _chest = _s.Find("Chest");
+                    _neck = _s.Find("Neck");
+                    _head = _s.Find("Head");
+                    _tail[0] = _s.Find("Tail_1");
+                    _tail[1] = _s.Find("Tail_2");
+                    _arms[0] = Chain("Wing_L", Vector3.up, "Tip");
+                    _arms[1] = Chain("Wing_R", Vector3.up, "Tip");
+                    _legs = new[] { Chain("Leg_L", Vector3.back), Chain("Leg_R", Vector3.back) };
+                    if (!_arms[0].Valid || !_arms[1].Valid)
+                        return false;
+                    break;
+                default:
+                    _body = _s.Find("Hips");
+                    _spine = _s.Find("Spine");
+                    _chest = _s.Find("Chest");
+                    _neck = _s.Find("Neck");
+                    _head = _s.Find("Head");
+                    _legs = new Limb[2];
+                    for (int i = 0; i < 2; i++)
+                    {
+                        string side = i == 0 ? "Left" : "Right";
+                        _legs[i] = MakeLimb(_s.Find(side + "UpperLeg"), _s.Find(side + "LowerLeg"), _s.Find(side + "Foot"), Vector3.forward * 3f);
+                        _arms[i] = MakeLimb(_s.Find(side + "UpperArm"), _s.Find(side + "LowerArm"), _s.Find(side + "Hand"), Vector3.back);
+                        if (!_arms[i].Valid)
+                            return false;
+                    }
+                    break;
+            }
+            if (_body < 0 || _head < 0)
+                return false;
+            foreach (var leg in _legs)
+            {
+                if (!leg.Valid)
+                    return false;
+            }
+            _size = _s.RestPos[_legs[0].A].y;
+            return _size > 0.01f;
+        }
+
+        public void Step(in RigInput input, float dt)
+        {
+            if (!Bound)
+                return;
+            _dt = dt;
+            _time += dt;
+
+            Vector3 flat = input.Velocity;
+            if (_kind != RobotKind.Spider)
+                flat.y = 0f;
+            float speed = flat.magnitude;
+            bool neutral = input.State == RobotState.Chase || input.State == RobotState.WaitingForToken || input.State == RobotState.Cloaked;
+            bool gallop = input.State == RobotState.Attack && (input.MoveId == "bear_charge" || input.MoveId == "boar_pass" || input.MoveId == "dog_low_rush");
+            float moveTarget = neutral ? Mathf.Clamp01(speed / 1.2f) : gallop ? 1f : 0f;
+            _move = Ease(_move, moveTarget, 10f, dt);
+            if (speed > 0.2f && neutral)
+                _dir = Vector3.Lerp(_dir, flat / speed, 1f - Mathf.Exp(-10f * dt));
+            else if (gallop)
+                _dir = Vector3.forward;
+
+            float stride = StrideLength();
+            float cadence = Mathf.Min(speed / stride, _kind == RobotKind.Spider ? 4f : 3.2f);
+            if (gallop)
+                cadence = 3.5f;
+            _gait = Mathf.Repeat(_gait + cadence * dt * Mathf.PI * 2f, Mathf.PI * 2f);
+
+            if (!string.IsNullOrEmpty(input.MoveId) && (input.State == RobotState.Telegraph || input.State == RobotState.Attack))
+            {
+                _moveId = input.MoveId;
+                _hitId = input.HitId ?? "";
+            }
+
+            float wind = 0f, strike = 0f, rate = 14f;
+            switch (input.State)
+            {
+                case RobotState.Telegraph:
+                    wind = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(input.Phase * 1.6f + 0.15f));
+                    rate = 16f;
+                    break;
+                case RobotState.Attack:
+                    strike = 1f;
+                    rate = 40f;
+                    break;
+                case RobotState.Recovery:
+                    if (!string.IsNullOrEmpty(input.MoveId) && !input.Staggered)
+                        strike = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((input.Phase - 0.25f) / 0.6f));
+                    rate = 18f;
+                    break;
+            }
+            // Single-frame active phases (shots) can fall between rendered frames.
+            if (input.State == RobotState.Recovery && _wind > 0.5f && _strike < 0.5f && input.Phase < 0.2f && !input.Staggered)
+            {
+                _strike = 1f;
+                _wind = 0f;
+            }
+            _wind = Ease(_wind, wind, rate, dt);
+            _strike = Ease(_strike, strike, rate, dt);
+            _down = Ease(_down, input.State == RobotState.Broken ? 1f : 0f, 8f, dt);
+            _dead = Ease(_dead, input.State == RobotState.Shutdown ? 1f : 0f, 9f, dt);
+            _flinch = Ease(_flinch, input.State == RobotState.Flinch || (input.Staggered && input.State != RobotState.Broken) ? 1f : 0f, 18f, dt);
+            _air = Ease(_air, input.Airborne ? 1f : 0f, _primed ? 8f : 1000f, dt);
+
+            _s.Reset();
+            switch (_kind)
+            {
+                case RobotKind.Dog:
+                case RobotKind.Bear:
+                case RobotKind.Boar:
+                    PoseQuadruped();
+                    break;
+                case RobotKind.Spider:
+                    PoseSpider();
+                    break;
+                case RobotKind.Hawk:
+                    PoseHawk();
+                    break;
+                default:
+                    PoseBiped();
+                    break;
+            }
+
+            float k = _primed ? 1f - Mathf.Exp(-(input.State == RobotState.Attack ? 45f : 24f) * dt) : 1f;
+            for (int i = 0; i < _s.Count; i++)
+            {
+                _shown[i] = _primed ? Quaternion.Slerp(_shown[i], _s.Local[i], k) : _s.Local[i];
+                _s.Local[i] = _shown[i];
+            }
+            _shownOffset = Vector3.Lerp(_shownOffset, _s.BodyOffset, k);
+            _primed = true;
+            _s.BodyOffset = _shownOffset;
+            _s.Invalidate();
+            _s.Solve();
+        }
+
+        float StrideLength()
+        {
+            switch (_kind)
+            {
+                case RobotKind.Spider: return 0.7f;
+                case RobotKind.Dog: return 1.6f;
+                case RobotKind.Boar: return 1.3f;
+                case RobotKind.Bear: return 1.5f;
+                default: return 1.8f;
+            }
+        }
+
+        static float Ease(float from, float to, float rate, float dt)
+        {
+            return Mathf.Lerp(from, to, 1f - Mathf.Exp(-rate * dt));
+        }
+
+        float Mix(float wind, float strike) => wind * _wind + strike * _strike;
+
+        Vector3 StepOffset(float phase, float reach, float lift)
+        {
+            float a = _gait + phase;
+            float swing = Mathf.Sin(a);
+            float up = Mathf.Max(0f, Mathf.Cos(a));
+            return (_dir * (swing * reach) + Vector3.up * (up * lift)) * _move;
+        }
+
+        void Plant(in Limb leg, Vector3 offset, float weight = 1f)
+        {
+            Vector3 target = _s.RestPos[leg.C] + offset;
+            if (weight < 1f)
+                target = Vector3.Lerp(_s.At(leg.C), target, weight);
+            _s.Reach(leg.A, leg.B, leg.C, target, leg.Pole);
+            _s.SetDelta(leg.C, Quaternion.identity);
+        }
+
+        // ---------------------------------------------------------------- quadrupeds
+
+        void PoseQuadruped()
+        {
+            float h = _size;
+            bool dog = _kind == RobotKind.Dog, bear = _kind == RobotKind.Bear;
+            float breathe = Mathf.Sin(_time * (dog ? 4f : 2.2f));
+            float bob = Mathf.Sin(_gait * 2f) * 0.03f * h * _move;
+
+            float drop = 0.06f * h + 0.04f * h * _move;
+            float push = 0f, pitch = 0f, yaw = 0f, head = breathe * 2f, headYaw = 0f;
+            float free = 0f; // front legs leave the floor
+            float frontSwing = 0f, rearSwing = 0f, pawR = 0f, pawAcross = 0f;
+
+            switch (_moveId)
+            {
+                case "dog_snap":
+                    drop += Mix(0.18f, 0.08f) * h; push = Mix(-0.15f, 0.3f) * h;
+                    pitch = Mix(6f, 4f); head = Mix(14f, -6f);
+                    headYaw = Mix(0f, _hitId == "dog_snap_2" ? -14f : 14f);
+                    break;
+                case "dog_pounce":
+                    drop += Mix(0.25f, -0.45f) * h; push = Mix(-0.15f, 0.2f) * h;
+                    pitch = Mix(-10f, -6f); head = Mix(-8f, 4f);
+                    free = _strike; frontSwing = 45f; rearSwing = -35f;
+                    break;
+                case "dog_low_rush":
+                    drop += Mix(0.28f, 0.18f) * h; push = Mix(-0.1f, 0.1f) * h;
+                    pitch = Mix(5f, 6f); head = Mix(18f, 22f);
+                    break;
+                case "bear_paw":
+                    drop += Mix(0.02f, 0.1f) * h; push = Mix(-0.06f, 0.14f) * h;
+                    pitch = Mix(-12f, 4f); yaw = Mix(12f, -14f); head = Mix(-6f, 8f);
+                    pawR = Mathf.Max(_wind, _strike); pawAcross = _strike;
+                    break;
+                case "bear_slam":
+                    drop += Mix(-0.02f, 0.16f) * h; push = Mix(-0.05f, 0.12f) * h;
+                    pitch = Mix(-40f, 6f); head = Mix(22f, 10f);
+                    free = _wind; frontSwing = 20f;
+                    break;
+                case "bear_charge":
+                    drop += Mix(0.1f, 0.06f) * h; push = Mix(-0.1f, 0.05f) * h;
+                    pitch = Mix(6f, 5f); head = Mix(22f, 18f);
+                    break;
+                case "boar_pass":
+                    drop += Mix(0.06f, 0.02f) * h; push = Mix(-0.12f, 0.08f) * h;
+                    pitch = Mix(2f, 2f); head = Mix(10f, 8f);
+                    break;
+                case "boar_toss":
+                    drop += Mix(0.06f, 0.02f) * h; push = Mix(-0.1f, 0.2f) * h;
+                    pitch = Mix(2f, -10f); head = Mix(10f, -24f);
+                    break;
+                case "boar_stamp":
+                    drop += Mix(-0.1f, 0.1f) * h; pitch = Mix(-12f, 2f); head = Mix(-10f, 6f);
+                    free = _wind; frontSwing = 25f;
+                    break;
+            }
+
+            float slump = Mathf.Max(_down, _dead);
+            float give = _kind == RobotKind.Boar ? 0.5f : 1f;
+            drop += (0.3f * _down + 0.42f * _dead) * h * give;
+            pitch += (8f * _down + 4f * _dead) * give - 8f * _flinch;
+            head += (18f * _down + 20f * _dead) * give - 18f * _flinch;
+            push -= 0.12f * h * _flinch;
+            float roll = (bear ? 10f : 18f) * _dead;
+
+            _s.BodyOffset = new Vector3(0f, -drop + bob + breathe * 0.008f * h, push);
+            _s.Turn(_body, Yaw(yaw) * Pitch(pitch) * Roll(roll));
+            _s.Turn(_spine, Pitch(breathe * 1f));
+            _s.Turn(_chest, Yaw(Mathf.Sin(_gait) * 3f * _move));
+            _s.Turn(_neck, Yaw(headYaw * 0.5f) * Pitch(head * 0.6f));
+            _s.Turn(_head, Yaw(headYaw * 0.5f) * Pitch(head * 0.4f));
+            for (int i = 0; i < 3; i++)
+                _s.Turn(_tail[i], Yaw(Mathf.Sin(_time * 6f - i * 0.8f) * 10f * (1f - slump)) * Pitch(6f * slump));
+
+            float reach = (dog ? 0.38f : bear ? 0.24f : 0.26f) * h;
+            float lift = (dog ? 0.2f : 0.14f) * h;
+            for (int i = 0; i < 4; i++)
+            {
+                var leg = _legs[i];
+                bool front = i < 2;
+                float phase = i == 0 || i == 3 ? 0f : Mathf.PI;
+                Vector3 offset = StepOffset(phase, reach, lift);
+                offset.z += (front ? 0.12f : -0.08f) * h * slump;
+                float loose = front ? free : (rearSwing != 0f ? free : 0f);
+                if (i == 1 && pawR > 0.01f)
+                {
+                    // Right forepaw: raised out to the side, then swept across.
+                    Vector3 raised = new Vector3(0.55f, 0.1f, 0.8f);
+                    Vector3 swept = new Vector3(-0.35f, -0.6f, 0.75f);
+                    Vector3 aim = Vector3.Lerp(raised, swept, pawAcross);
+                    Plant(leg, offset);
+                    _s.Aim(leg.A, leg.B, aim, pawR);
+                    _s.Aim(leg.B, leg.C, aim + new Vector3(-0.3f, -0.3f, 0.2f), pawR);
+                    continue;
+                }
+                if (loose > 0.01f)
+                {
+                    float swing = front ? frontSwing : rearSwing;
+                    Plant(leg, offset, 1f - loose);
+                    _s.Turn(leg.A, Pitch(-swing * loose));
+                    _s.Turn(leg.B, Pitch((front ? -15f : 15f) * loose));
+                    continue;
+                }
+                Plant(leg, offset);
+            }
+        }
+
+        // ---------------------------------------------------------------- spider
+
+        void PoseSpider()
+        {
+            float h = _size;
+            float breathe = Mathf.Sin(_time * 3f);
+            float drop = 0.08f * h, push = 0f, pitch = 0f, head = 0f, fang = breathe * 5f, belly = breathe * 3f;
+            float raise = 0f, stab = 0f, spread = 0f, tuck = 0f;
+            switch (_moveId)
+            {
+                case "spider_bolt":
+                    drop += Mix(0.1f, 0.05f) * h; push = Mix(-0.15f, -0.2f) * h;
+                    pitch = Mix(-14f, -8f); head = Mix(-8f, 6f); fang += Mix(25f, 10f); belly += Mix(-12f, 6f);
+                    break;
+                case "spider_stab":
+                    drop += Mix(0f, 0.15f) * h; push = Mix(-0.2f, 0.4f) * h;
+                    pitch = Mix(-16f, 8f); raise = _wind; stab = _strike; fang += Mix(20f, 0f);
+                    break;
+                case "spider_drop":
+                    drop += Mix(0.2f, 0.35f) * h; spread = _strike; tuck = _wind; pitch = Mix(10f, 4f);
+                    break;
+            }
+            float slump = Mathf.Max(_down, _dead);
+            drop += (0.3f * _down + 0.42f * _dead) * h - 0.1f * h * _flinch;
+            pitch += 8f * slump - 12f * _flinch;
+            push -= 0.2f * h * _flinch;
+            spread = Mathf.Max(spread, slump);
+            _s.BodyOffset = new Vector3(0f, -drop + breathe * 0.02f * h, push);
+            _s.Turn(_body, Pitch(pitch));
+            _s.Turn(_head, Pitch(head));
+            _s.Turn(_abdomen, Pitch(-belly));
+            _s.Turn(_fangs[0], Yaw(-fang));
+            _s.Turn(_fangs[1], Yaw(fang));
+
+            for (int i = 0; i < 8; i++)
+            {
+                var leg = _legs[i];
+                int pair = i / 2, side = i % 2;
+                float phase = (pair + side) % 2 == 0 ? 0f : Mathf.PI;
+                Vector3 offset = StepOffset(phase, 0.35f * h, 0.3f * h);
+                Vector3 outward = _s.RestPos[leg.C] - _s.RestPos[_body];
+                outward.y = 0f;
+                outward.Normalize();
+                offset += outward * ((0.12f * spread - 0.25f * tuck) * h);
+                if (pair == 0)
+                {
+                    offset += new Vector3(0f, 0.9f, 0.1f) * (h * raise) + new Vector3(side == 0 ? 0.2f : -0.2f, 0.35f, 0.8f) * (h * stab);
+                }
+                Vector3 target = _s.RestPos[leg.C] + offset;
+                _s.Reach(leg.A, leg.B, leg.C, target, leg.Pole);
+            }
+        }
+
+        // ---------------------------------------------------------------- hawk
+
+        void PoseHawk()
+        {
+            float h = _size;
+            float beat = _time * 11f;
+            float flap = Mathf.Sin(beat);
+            float ground = 1f - _air;
+
+            // lift raises both wings; sweep folds them back.
+            float lift = _air * (flap * 32f - 8f) + ground * -22f;
+            float sweep = ground * 40f;
+            float pitch = _air * (12f + 12f * _move) + ground * -6f;
+            float yaw = 0f, head = -pitch * 0.6f, drop = 0f, talons = 0f;
+            float rightLift = 0f, rightSweep = 0f;
+
+            switch (_moveId)
+            {
+                case "hawk_talon":
+                    lift = Mathf.Lerp(lift, 10f, _wind); sweep += Mix(25f, 55f);
+                    lift = Mathf.Lerp(lift, -10f, _strike);
+                    pitch += Mix(-15f, 30f); talons = Mathf.Max(_wind, _strike); head += Mix(10f, -15f);
+                    break;
+                case "hawk_stoop":
+                    lift = Mathf.Lerp(lift, 25f, _wind); lift = Mathf.Lerp(lift, 15f, _strike);
+                    sweep -= 40f * _strike * ground;
+                    pitch += Mix(-12f, 20f); drop += Mix(0f, 0.25f) * h; talons = _strike;
+                    break;
+                case "hawk_wing":
+                    yaw = Mix(25f, -30f); rightLift = Mix(35f, 20f); rightSweep = Mix(-10f, -70f);
+                    pitch += Mix(-5f, 12f);
+                    break;
+            }
+            float slump = Mathf.Max(_down, _dead);
+            lift = Mathf.Lerp(lift, -25f, slump) + 15f * _flinch;
+            sweep = Mathf.Lerp(sweep, 20f, slump);
+            pitch += 18f * _down + 30f * _dead - 12f * _flinch;
+            drop += (0.1f * _down + 0.2f * _dead) * h;
+            head += 20f * slump;
+
+            _s.BodyOffset = new Vector3(0f, -drop - flap * 0.12f * h * _air * (1f - _strike), 0f);
+            _s.Turn(_body, Yaw(yaw) * Pitch(pitch));
+            _s.Turn(_neck, Pitch(head * 0.5f));
+            _s.Turn(_head, Pitch(head * 0.5f));
+            _s.Turn(_tail[0], Pitch(25f * ground + pitch * ground + 6f * flap * _air));
+            _s.Turn(_tail[1], Pitch(10f * ground));
+
+            for (int i = 0; i < 2; i++)
+            {
+                float side = i == 0 ? -1f : 1f;
+                var wing = _arms[i];
+                float up = lift + (i == 1 ? rightLift : 0f);
+                float back = sweep + (i == 1 ? rightSweep : 0f);
+                float lag = Mathf.Sin(beat - 0.9f) * 18f * _air * (1f - Mathf.Max(_wind, _strike));
+                _s.Turn(wing.A, Yaw(side * back) * Roll(side * up));
+                _s.Turn(wing.B, Yaw(side * back * 0.3f) * Roll(side * (lag - 10f * ground)));
+                _s.Turn(wing.C, Yaw(side * back * 0.2f) * Roll(side * lag));
+
+                var leg = _legs[i];
+                _s.Turn(leg.A, Pitch(-pitch * ground + 25f * _air * (1f - talons) - 55f * talons));
+                _s.Turn(leg.B, Pitch(15f * _air * (1f - talons)));
+            }
+        }
+
+        // ---------------------------------------------------------------- bipeds
+
+        static Vector3 Mirror(Vector3 v, int side) => side == 0 ? new Vector3(-v.x, v.y, v.z) : v;
+
+        void Arm(int side, Vector3 upper, Vector3 lower, float weight = 1f)
+        {
+            var arm = _arms[side];
+            Quaternion frame = _s.DeltaOf(_chest >= 0 ? _chest : _body);
+            _s.Aim(arm.A, arm.B, frame * Mirror(upper, side), weight);
+            _s.Aim(arm.B, arm.C, frame * Mirror(lower, side), weight);
+        }
+
+        void ArmBlend(int side, Vector3 u0, Vector3 l0, Vector3 u1, Vector3 l1, Vector3 u2, Vector3 l2)
+        {
+            float total = _wind + _strike;
+            Vector3 u = u0, l = l0;
+            if (total > 0.001f)
+            {
+                float t = _strike / total;
+                float w = Mathf.Clamp01(total);
+                u = Vector3.Slerp(u0.normalized, Vector3.Slerp(u1.normalized, u2.normalized, t), w);
+                l = Vector3.Slerp(l0.normalized, Vector3.Slerp(l1.normalized, l2.normalized, t), w);
+            }
+            Arm(side, u, l);
+        }
+
+        void PoseBiped()
+        {
+            float h = _size;
+            bool knight = _kind == RobotKind.Knight, gunner = _kind == RobotKind.Gunner;
+            float breathe = Mathf.Sin(_time * 2.4f);
+            float swing = Mathf.Sin(_gait) * _move;
+
+            float drop = (knight ? 0.06f : 0.07f) * h + 0.03f * h * _move;
+            float lean = 6f + 8f * _move * Mathf.Max(0f, _dir.z) + breathe;
+            float twist = swing * 8f, push = 0f, lunge = 0.08f * h;
+
+            // Guard pose, written for the right arm.
+            Vector3 ru = new Vector3(0.3f, -0.9f, 0.25f), rl = new Vector3(-0.1f, -0.1f, 1f);
+            Vector3 lu = new Vector3(0.3f, -0.9f, 0.2f), ll = new Vector3(-0.2f, 0.2f, 1f);
+            if (gunner)
+            {
+                ru = new Vector3(0.35f, -0.8f, 0.4f); rl = new Vector3(-0.4f, 0.1f, 1f);
+                lu = new Vector3(0.1f, -0.6f, 0.8f); ll = new Vector3(-0.5f, 0.2f, 1f);
+            }
+            else if (knight)
+            {
+                ru = new Vector3(0.35f, -0.9f, 0.1f); rl = new Vector3(0.1f, -0.6f, 0.8f);
+                lu = new Vector3(0.35f, -0.8f, 0.5f); ll = new Vector3(-0.6f, 0.1f, 0.8f);
+            }
+            else if (_kind == RobotKind.Lancer)
+            {
+                ru = new Vector3(0.4f, -0.85f, -0.3f); rl = new Vector3(-0.2f, 0f, 1f);
+                lu = new Vector3(0.1f, -0.6f, 0.8f); ll = new Vector3(-0.3f, 0.1f, 1f);
+            }
+            else
+            {
+                lu += new Vector3(0f, 0f, swing * 0.3f);
+            }
+
+            Vector3 b0 = new Vector3(0.1f, 0.35f, 1f), b1 = b0, b2 = b0;
+            Vector3 ru1 = ru, rl1 = rl, ru2 = ru, rl2 = rl, lu1 = lu, ll1 = ll, lu2 = lu, ll2 = ll;
+            switch (_moveId)
+            {
+                case "slash_string":
+                case "knight_cuts":
+                {
+                    bool back = _hitId == "slash_2" || _hitId == "knight_cut_2";
+                    Vector3 outU = new Vector3(0.9f, 0.2f, -0.3f), outL = new Vector3(0.5f, 0.7f, 0.3f);
+                    Vector3 inU = new Vector3(-0.5f, 0f, 0.85f), inL = new Vector3(-0.9f, -0.1f, 0.4f);
+                    if (knight)
+                    {
+                        outU = new Vector3(0.8f, 0.3f, 0.2f); outL = new Vector3(0.6f, 0.5f, 0.6f);
+                        inU = new Vector3(-0.1f, -0.2f, 1f); inL = new Vector3(-0.5f, -0.2f, 0.85f);
+                    }
+                    ru1 = back ? inU : outU; rl1 = back ? inL : outL;
+                    ru2 = back ? outU : inU; rl2 = back ? outL : inL;
+                    Vector3 bOut = new Vector3(0.6f, 0.75f, -0.2f), bIn = new Vector3(-0.8f, -0.15f, 0.6f);
+                    b1 = back ? bIn : bOut; b2 = back ? new Vector3(0.8f, 0.1f, 0.6f) : bIn;
+                    float sign = back ? -1f : 1f;
+                    twist += Mix(30f, -30f) * sign; lean += Mix(-4f, 12f);
+                    drop += Mix(0.04f, 0.08f) * h; lunge += Mix(0.05f, 0.2f) * h;
+                    break;
+                }
+                case "delayed_cut":
+                    ru1 = new Vector3(0.3f, 0.95f, 0f); rl1 = new Vector3(0f, 0.6f, -0.8f);
+                    ru2 = new Vector3(0f, -0.3f, 1f); rl2 = new Vector3(-0.1f, -0.6f, 0.8f);
+                    b1 = new Vector3(0f, 0.5f, -0.85f); b2 = new Vector3(0f, -0.45f, 0.9f);
+                    lean += Mix(-10f, 22f); drop += Mix(0.03f, 0.14f) * h; lunge += Mix(0.05f, 0.25f) * h;
+                    break;
+                case "low_sweep":
+                case "spear_sweep":
+                    ru1 = new Vector3(0.8f, -0.5f, -0.4f); rl1 = new Vector3(0.8f, -0.4f, -0.3f);
+                    ru2 = new Vector3(-0.3f, -0.6f, 0.8f); rl2 = new Vector3(-0.9f, -0.3f, 0.4f);
+                    b1 = new Vector3(0.8f, -0.3f, -0.5f); b2 = new Vector3(-0.8f, -0.3f, 0.5f);
+                    twist += Mix(45f, -50f); lean += Mix(22f, 25f); drop += Mix(0.25f, 0.25f) * h;
+                    break;
+                case "long_thrust":
+                case "lunging_stab":
+                case "knight_thrust":
+                    ru1 = new Vector3(0.4f, -0.5f, -0.8f); rl1 = new Vector3(-0.1f, 0.1f, 1f);
+                    ru2 = new Vector3(-0.1f, 0f, 1f); rl2 = new Vector3(-0.1f, 0f, 1f);
+                    if (knight)
+                    {
+                        rl1 = new Vector3(0f, -0.5f, 0.85f);
+                        ru2 = new Vector3(0f, -0.3f, 1f); rl2 = new Vector3(0f, -0.55f, 0.85f);
+                    }
+                    b1 = Vector3.forward; b2 = Vector3.forward;
+                    twist += Mix(35f, -25f); lean += Mix(4f, 20f);
+                    drop += Mix(0.12f, 0.14f) * h; lunge += Mix(0.1f, 0.3f) * h; push = Mix(-0.08f, 0.12f) * h;
+                    break;
+                case "knight_bash":
+                    lu1 = new Vector3(0.5f, -0.7f, 0.2f); ll1 = new Vector3(-0.7f, 0.1f, 0.7f);
+                    lu2 = new Vector3(0f, -0.1f, 1f); ll2 = new Vector3(-0.6f, 0.1f, 0.8f);
+                    twist += Mix(-30f, 25f); lean += Mix(0f, 16f);
+                    drop += Mix(0.1f, 0.1f) * h; lunge += Mix(0.05f, 0.25f) * h;
+                    break;
+                case "aimed_shot":
+                case "twin_shot":
+                case "rifle_beam":
+                    ru1 = new Vector3(0.3f, -0.3f, 0.9f); rl1 = new Vector3(-0.35f, 0.05f, 1f);
+                    lu1 = new Vector3(-0.1f, -0.25f, 1f); ll1 = new Vector3(-0.4f, 0.05f, 1f);
+                    ru2 = ru1 + Vector3.up * 0.15f; rl2 = rl1 + Vector3.up * 0.3f;
+                    lu2 = lu1 + Vector3.up * 0.15f; ll2 = ll1 + Vector3.up * 0.3f;
+                    twist += Mix(15f, 15f); lean += Mix(4f, -6f); drop += Mix(0.05f, 0.05f) * h;
+                    break;
+                case "carbine_shove":
+                    ru1 = lu1 = new Vector3(0.4f, -0.8f, 0f); rl1 = ll1 = new Vector3(-0.6f, 0.4f, 0.7f);
+                    ru2 = lu2 = new Vector3(0.1f, -0.1f, 1f); rl2 = ll2 = new Vector3(-0.4f, 0.1f, 1f);
+                    lean += Mix(-6f, 18f); lunge += Mix(0.05f, 0.22f) * h;
+                    break;
+            }
+
+            float slump = Mathf.Max(_down, _dead);
+            drop += (0.34f * _down + 0.5f * _dead) * h;
+            lean += 28f * _down + 45f * _dead - 16f * _flinch;
+            push -= 0.08f * h * _flinch;
+            twist *= 1f - slump;
+
+            float bob = Mathf.Cos(_gait * 2f) * 0.02f * h * _move;
+            _s.BodyOffset = new Vector3(0f, -drop + bob, push);
+            _s.Turn(_body, Pitch(lean * 0.3f));
+            _s.Turn(_spine, Yaw(twist * 0.5f) * Pitch(lean * 0.35f));
+            _s.Turn(_chest, Yaw(twist * 0.5f) * Pitch(lean * 0.35f));
+            _s.Turn(_neck, Yaw(-twist * 0.4f));
+            _s.Turn(_head, Yaw(-twist * 0.4f) * Pitch(-lean * 0.5f * (1f - slump) + 20f * slump));
+
+            ArmBlend(1, ru, rl, ru1, rl1, ru2, rl2);
+            ArmBlend(0, lu, ll, lu1, ll1, lu2, ll2);
+            if (slump > 0.01f)
+            {
+                for (int i = 0; i < 2; i++)
+                {
+                    _s.Aim(_arms[i].A, _arms[i].B, Mirror(new Vector3(0.3f, -1f, 0.1f), i), slump);
+                    _s.Aim(_arms[i].B, _arms[i].C, Mirror(new Vector3(0.1f, -1f, 0.4f), i), slump);
+                }
+            }
+
+            float total = _wind + _strike;
+            Vector3 blade = b0.normalized;
+            if (total > 0.001f)
+                blade = Vector3.Slerp(blade, Vector3.Slerp(b1.normalized, b2.normalized, _strike / total), Mathf.Clamp01(total));
+            blade = Yaw(twist * 0.5f) * blade;
+            blade = Vector3.Slerp(blade, new Vector3(0.3f, -0.1f, 1f).normalized, slump);
+            BladeDirection = _primed ? Vector3.Slerp(BladeDirection, blade, 1f - Mathf.Exp(-30f * _dt)) : blade;
+            if (knight)
+                _s.SetDelta(_arms[1].C, Quaternion.FromToRotation(KnightSwordRest, blade));
+
+            for (int i = 0; i < 2; i++)
+            {
+                Vector3 offset = StepOffset(i == 0 ? 0f : Mathf.PI, 0.32f * h, 0.16f * h);
+                offset.z += (i == 0 ? lunge : -lunge) * (1f - _move) * (1f - slump);
+                // Kneel: left foot forward, right knee toward the floor.
+                offset.z += (i == 0 ? 0.25f : -0.4f) * h * _down + (i == 0 ? 0.1f : -0.3f) * h * _dead;
+                Plant(_legs[i], offset);
+            }
+        }
+    }
+}

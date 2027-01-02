@@ -4505,3 +4505,12 @@ Jan 2, 2027 (America/Detroit).
 - Look notes from REX MODE: no cyan floor grid, dull blue and pink lights, some dead or broken lights, extra rust, and rustic unrepaired wear.
 - Human character files were left unchanged. Boss #1, Optimus, and hero 3D were not started.
 - Unity was not opened or played on this machine.
+
+# AI disclosure entry: fodder rig cleanup and procedural enemy animation (2027-01-02)
+
+Jan 2, 2027 (America/New_York).
+
+- Assets: the six `*_fodder_placeholder.fbx` files in `Assets/_Game/Art/Characters/Placeholders/Fodder/`, plus `RigSkeleton.cs`, `RobotRigPoser.cs`, `RobotRigDriver.cs` and `RobotRigTests.cs`.
+- Tools: Grok Build cloud agent (Grok 5) wrote the Blender scripts that cleaned up the rigs and the Unity code and tests. Blender 5.2.6 ran the rig scripts.
+- The existing AI-generated meshes and textures were reused. Only skeletons, skin weights, facing and scale changed.
+- No new images, audio or models were generated. Unity was not opened on this machine.

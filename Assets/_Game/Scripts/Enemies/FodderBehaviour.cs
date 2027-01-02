@@ -6,8 +6,8 @@ using UnityEngine;
 namespace Game.Enemies
 {
     /// <summary>
-    /// Dog, Bear, Spider and Knight behaviour layered on SquadRobot.
-    /// Missing animation clips use a whole-body procedural lean. Fodder dies at 0 HP.
+    /// Fodder behaviour layered on SquadRobot. Rigged models are posed by RobotRigDriver;
+    /// other visuals use a whole-body procedural lean. Fodder dies at 0 HP.
     /// </summary>
     public class FodderBehaviour : MonoBehaviour
     {
@@ -16,9 +16,12 @@ namespace Game.Enemies
         public float FloorY { get; private set; }
         public bool Perched => _perched;
         public bool IntroPending { get; private set; }
+        public bool Airborne => _robot != null && _robot.Data.kind == RobotKind.Hawk && !_hawkLanded && _robot.IsAlive;
+        public bool Staggered => _stagger > 0 && _robot != null && _robot.IsAlive;
 
         SquadRobot _robot;
         Transform _visual;
+        bool _rigged;
         Transform _marker;
         Renderer _markerRenderer;
         readonly Dictionary<string, int> _cooldowns = new Dictionary<string, int>();
@@ -819,7 +822,7 @@ namespace Game.Enemies
 
         void Pose()
         {
-            if (_visual == null || _robot == null)
+            if (_visual == null || _robot == null || _rigged)
                 return;
             float lean = 0f;
             if (_robot.State == RobotState.Telegraph) lean = -12f;
@@ -935,7 +938,11 @@ namespace Game.Enemies
                     animator.applyRootMotion = false;
                     animator.enabled = false;
                 }
-                FitHeight(instance.transform, _visualHeight);
+                if (kind == RobotKind.Hawk)
+                    _visualHeight = FitSpan(instance.transform, 1.6f, _visualHeight);
+                else
+                    FitHeight(instance.transform, _visualHeight);
+                _rigged = RobotRigDriver.Attach(instance, visual, _robot, kind, this) != null;
                 return visual;
             }
 
@@ -960,6 +967,23 @@ namespace Game.Enemies
                 return;
             float scale = target / bounds.size.y;
             model.localScale = Vector3.one * scale;
+        }
+
+        /// <summary>Scales a model to a wingspan and returns the resulting height.</summary>
+        static float FitSpan(Transform model, float span, float fallbackHeight)
+        {
+            var renderers = model.GetComponentsInChildren<Renderer>();
+            if (renderers.Length == 0)
+                return fallbackHeight;
+            Bounds bounds = renderers[0].bounds;
+            for (int i = 1; i < renderers.Length; i++)
+                bounds.Encapsulate(renderers[i].bounds);
+            float width = Mathf.Max(bounds.size.x, bounds.size.z);
+            if (width < 0.05f)
+                return fallbackHeight;
+            float scale = span / width;
+            model.localScale = Vector3.one * scale;
+            return bounds.size.y * scale;
         }
 
         void BuildPrimitive(Transform visual, RobotKind kind)

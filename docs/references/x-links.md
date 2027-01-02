@@ -150,6 +150,14 @@ Both are listed in the "Tools NOT Used" section of [`AI_DISCLOSURE.md`](../../AI
 - **Takeaways:** Fixed-camera reference clip for hops, jog, and a turn, to check cloth and hair follow-through.
 - **Status:** Recorded for REX MODE. Not yet applied.
 
+## @howtoprompt__ Rust Blender MCP
+
+- **Link:** https://x.com/howtoprompt__/status/2138941956910956679
+- **Shared:** 2027-01-02
+- **What it shows:** A post about a Rust Blender MCP server for agent control of modelling, materials, UVs, animation, rendering, and export.
+- **Takeaways:** Post about a Rust Blender MCP server for agent control of modelling, materials, UVs, animation, rendering, and export. The repository is https://github.com/EL4CTEO/rust-blender-mcp. Not installed yet.
+- **Status:** Recorded for REX MODE. Not installed.
+
 ## @RealMarvelX web game tools
 
 - **Link:** https://x.com/realmarvelx/status/2138997778479001999
@@ -169,6 +177,7 @@ Both are listed in the "Tools NOT Used" section of [`AI_DISCLOSURE.md`](../../AI
 - https://github.com/theNoseKnows — GitHub profile for Elf (The Nose Knows).
 - https://github.com/achimala/dream-loop — MIT render-to-reference comparison tool from the @Bondy_888 post. The code was not run.
 - https://github.com/RodZill4/material-maker — MIT procedural texture tool from the @Bondy_888 post. It was not used.
+- https://github.com/EL4CTEO/rust-blender-mcp — Apache-2.0 Blender MCP server. Needs Blender 4.2 or newer. Not installed yet.
 
 ## Web and Three.js game tools
 
@@ -216,6 +225,7 @@ These 20 repositories come from the @RealMarvelX post. They are web or Three.js 
 - https://x.com/lidamidorin/status/2139256825778446778 — modeling reference turntables. Skip any swimsuit reference for this jam.
 - https://x.com/gznnk_/status/2139266349931315213 — shoulder weights solved from a raised-arm pose so the arm does not collapse.
 - https://x.com/watasida_yoo/status/2139190403027095700 — fixed-camera reference clip for hops, jog, and a turn, to check cloth and hair follow-through.
+- https://x.com/howtoprompt__/status/2138941956910956679 — post about a Rust Blender MCP server for agent control of modelling, materials, UVs, animation, rendering, and export.
 - https://github.com/zurgace/aigamejamarpg — public game repository for this jam.
 - https://github.com/zurgace/aigamejamarpg/releases — Windows playtest builds, when a release is published.
 - https://github.com/zurgace/aigamejamarpg/pull/5 — recorded pull request from `claude-mode` toward `main`.
@@ -225,6 +235,7 @@ These 20 repositories come from the @RealMarvelX post. They are web or Three.js 
 - https://github.com/theNoseKnows — GitHub profile for Elf (The Nose Knows).
 - https://github.com/achimala/dream-loop — MIT render-to-reference comparison tool. The code was not run.
 - https://github.com/RodZill4/material-maker — MIT procedural texture tool. It was not used.
+- https://github.com/EL4CTEO/rust-blender-mcp — Apache-2.0 Blender MCP server. Needs Blender 4.2 or newer. Not installed yet.
 - https://github.com/pmndrs/postprocessing — web / Three.js tool, not a Unity tool: bloom, blur, and other post effects.
 - https://github.com/patriciogonzalezvivo/lygia — web / Three.js tool, not a Unity tool: reusable shaders for water, lighting, and materials.
 - https://github.com/open-era/OpenVFX — web / Three.js tool, not a Unity tool: ready-made explosions, portals, lightning, and magic effects.

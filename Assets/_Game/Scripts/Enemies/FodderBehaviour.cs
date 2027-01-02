@@ -839,9 +839,12 @@ namespace Game.Enemies
             _marker.gameObject.SetActive(show);
             if (!show)
                 return;
-            _markerRenderer.material.color = telegraph == TelegraphKind.RedUnparryable
+            var telegraphColor = telegraph == TelegraphKind.RedUnparryable
                 ? new Color(0.878f, 0.251f, 0.184f)
                 : Color.white;
+            _markerRenderer.material.color = telegraphColor;
+            if (_markerRenderer.material.HasProperty("_BaseColor"))
+                _markerRenderer.material.SetColor("_BaseColor", telegraphColor);
             _marker.position = transform.position + Vector3.up * (_visualHeight + 0.35f);
         }
 
@@ -878,6 +881,9 @@ namespace Game.Enemies
                 Destroy(markerCollider);
             _marker = marker.transform;
             _markerRenderer = marker.GetComponent<Renderer>();
+            var markerShader = Shader.Find("Universal Render Pipeline/Unlit");
+            if (markerShader != null)
+                _markerRenderer.sharedMaterial = new Material(markerShader);
             marker.SetActive(false);
         }
 

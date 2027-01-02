@@ -67,13 +67,41 @@ namespace Game.Flow
 
         static void ApplyLight()
         {
-            var light = Object.FindAnyObjectByType<Light>();
-            if (light == null)
+            var key = FindKeyLight();
+            if (key == null)
                 return;
-            light.shadows = Current == Level.Floor ? LightShadows.Hard : LightShadows.Soft;
-            light.shadowStrength = Current == Level.Heavy ? 0.9f : 0.72f;
-            light.intensity = 1.2f;
-            light.color = new Color(0.78f, 0.86f, 1f);
+
+            // One directional key. Extra suns flatten the wasteland and fight the sky.
+            var lights = Object.FindObjectsByType<Light>(FindObjectsSortMode.None);
+            foreach (var light in lights)
+            {
+                if (light != null && light.type == LightType.Directional && light != key)
+                    light.enabled = false;
+            }
+
+            key.enabled = true;
+            key.shadows = Current == Level.Floor ? LightShadows.Hard : LightShadows.Soft;
+            key.shadowStrength = Current == Level.Heavy ? 0.9f : 0.72f;
+            // Warm key, same exposure as the placeholder. Cool shade comes from the night sky.
+            key.intensity = 1.25f;
+            key.color = new Color(0.96f, 0.90f, 0.82f);
+            key.transform.rotation = Quaternion.Euler(28f, -35f, 0f);
+        }
+
+        static Light FindKeyLight()
+        {
+            Light fallback = null;
+            var lights = Object.FindObjectsByType<Light>(FindObjectsSortMode.None);
+            foreach (var light in lights)
+            {
+                if (light == null || light.type != LightType.Directional)
+                    continue;
+                if (light.enabled)
+                    return light;
+                if (fallback == null)
+                    fallback = light;
+            }
+            return fallback;
         }
 
         static void ApplySky()
@@ -95,7 +123,8 @@ namespace Game.Flow
             }
             if (_sky != null)
             {
-                _sky.SetFloat("_Exposure", Current == Level.Heavy ? 0.95f : 0.75f);
+                // Floor stays readable. The night sky is the only sky, and it should still read behind combat.
+                _sky.SetFloat("_Exposure", Current == Level.Heavy ? 1.05f : Current == Level.Balanced ? 1f : 0.95f);
                 _sky.SetFloat("_Rotation", 140f);
                 RenderSettings.skybox = _sky;
             }
@@ -111,7 +140,8 @@ namespace Game.Flow
             // Atmospheric perspective only. Volumetric rays are a separate pass.
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogColor = new Color(0.12f, 0.11f, 0.12f);
+            // Sky-tinted distance fade. Darker than this crushed the far floor and the telegraphs.
+            RenderSettings.fogColor = WastelandLook.DistanceFog;
             RenderSettings.fogDensity = Current == Level.Floor ? 0.0035f : Current == Level.Balanced ? 0.006f : 0.0085f;
         }
 
@@ -162,6 +192,7 @@ namespace Game.Flow
             EnsureMaterials();
             var contact = FindFeature<ContactShadowFeature>();
             var rays = FindFeature<VolumetricRayFeature>();
+            var key = FindKeyLight();
             if (contact != null)
             {
                 contact.SetActive(Current != Level.Floor);
@@ -169,8 +200,7 @@ namespace Game.Flow
                 if (_contact != null)
                 {
                     _contact.SetVector("_ContactParams", new Vector4(Current == Level.Heavy ? 0.45f : 0.28f, Current == Level.Heavy ? 12f : 6f, 0.12f, Current == Level.Heavy ? 0.55f : 0.35f));
-                    var light = Object.FindAnyObjectByType<Light>();
-                    Vector3 dir = light != null ? -light.transform.forward : Vector3.up;
+                    Vector3 dir = key != null ? -key.transform.forward : Vector3.up;
                     _contact.SetVector("_ContactLightDir", dir);
                 }
             }
@@ -181,10 +211,9 @@ namespace Game.Flow
                 if (_rays != null)
                 {
                     _rays.SetVector("_RayParams", new Vector4(Current == Level.Heavy ? 24f : 10f, Current == Level.Heavy ? 0.045f : 0.025f, Current == Level.Heavy ? 0.55f : 0.3f, 48f));
-                    var light = Object.FindAnyObjectByType<Light>();
-                    Vector3 dir = light != null ? -light.transform.forward : Vector3.up;
+                    Vector3 dir = key != null ? -key.transform.forward : Vector3.up;
                     _rays.SetVector("_RayLightDir", dir);
-                    _rays.SetVector("_RayLightColor", light != null ? (Vector4)light.color : Vector4.one);
+                    _rays.SetVector("_RayLightColor", key != null ? (Vector4)key.color : Vector4.one);
                 }
             }
 

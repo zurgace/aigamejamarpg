@@ -15,7 +15,7 @@ namespace Game.Greybox
             bool e1 = run != null && (run.Sector1BossDefeated || run.SectorDefeated("sector1"));
             bool e2 = run != null && (run.Sector2BossDefeated || run.SectorDefeated("sector2"));
             bool e3 = run != null && run.SectorDefeated("sector3");
-            bool e4 = run != null && run.MiyakoDefeated;
+            bool e4 = true;
 
             PlaceModule("E1", "hb_e1_trophy_gallery_6x8", new Vector3(10f, 0f, 12f), 0f, e1);
             PlaceModule("E2", "hb_e2_caster_bay_6x8", new Vector3(-10f, 0f, 12f), 0f, e2);
@@ -26,18 +26,29 @@ namespace Game.Greybox
                 StructureKit.Place(Root + "hb_trophy_plinth_1x1.fbx", new Vector3(0f, 0f, 26.5f));
                 GreyboxPlay.Box("E3_Hall", new Vector3(0f, -0.25f, 19f), new Vector3(6f, 0.5f, 6f), new Color(0.12f, 0.14f, 0.18f));
             }
-            PlaceModule("E4", "hb_e4_lantern_annex_6x8", new Vector3(-10f, 0f, 26f), 0f, e4 && e3);
+            PlaceModule("E4", "hb_e4_lantern_annex_6x8", new Vector3(-10f, 0f, 26f), 0f, e4);
+            GreyboxPlay.Box("E4_Hall", new Vector3(-10f, -0.25f, 19f), new Vector3(6f, 0.5f, 14f), new Color(0.12f, 0.14f, 0.18f));
+            GreyboxPlay.Box("E4_Door", new Vector3(-8.4f, -0.25f, 12f), new Vector3(3.2f, 0.5f, 4f), new Color(0.12f, 0.14f, 0.18f));
+            MiyakoHealer.Place(new Vector3(-10f, 0f, 26f), "infirmary");
+            var infirmary = GameObject.Find("MiyakoHealer_infirmary");
+            if (infirmary != null)
+            {
+                var trigger = infirmary.AddComponent<BoxCollider>();
+                trigger.isTrigger = true;
+                trigger.size = new Vector3(4f, 3f, 4f);
+                trigger.center = new Vector3(0f, 1.2f, 0f);
+            }
 
             if (e1)
                 StructureKit.Place(Root + "hb_trophy_plinth_1x1.fbx", new Vector3(11.55f, 0.16f, 12f), -90f);
             if (e2)
                 StructureKit.Place(Root + "hb_trophy_plinth_1x1.fbx", new Vector3(-11.55f, 0f, 10.5f), 90f);
-            if (e4 && e3)
+            if (e4)
                 StructureKit.Place(Root + "hb_trophy_plinth_1x1.fbx", new Vector3(-11.55f, 0.16f, 26f), 90f);
 
             PlacePanel("E1_Panel", new Vector3(7f, 0f, 12f), e1);
             PlacePanel("E2_Panel", new Vector3(-7f, 0f, 12f), e2);
-            PlacePanel("E4_Panel", new Vector3(-7f, 0f, 26f), e4 && e3);
+            PlacePanel("E4_Panel", new Vector3(-7f, 0f, 26f), e4);
 
             int printerTier = run != null ? run.PrinterTier : 0;
             int casterTier = run != null ? run.CasterTier : 0;

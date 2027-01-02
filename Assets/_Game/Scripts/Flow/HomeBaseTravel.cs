@@ -77,8 +77,6 @@ namespace Game.Flow
                 return run.SectorDefeated("sector1");
             if (printerId == "sector2_postboss")
                 return run.SectorDefeated("sector2");
-            if (printerId == "sector4_postboss")
-                return run.Sector4Enabled && run.SectorDefeated("sector4");
             if (printerId == "sector3_postboss")
                 return run.SectorDefeated("sector3");
             return true;

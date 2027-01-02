@@ -86,11 +86,7 @@ namespace Game.UI
             if (player != null)
             {
                 Color hpColor = new Color(0.75f, 0.2f, 0.22f);
-                var miyako = FindMiyako();
-                if (Game.Flow.CurseCueSettings.TemporaryLethalFlash && miyako != null && miyako.LethalHealWarning && Mathf.PingPong(Time.unscaledTime * 4f, 1f) > 0.45f)
-                    hpColor = new Color(0.714f, 1f, 0.231f);
                 DrawBar(28, 44, width - 24, 16, player.Hp / Mathf.Max(1f, player.MaxHp), hpColor, $"HP {player.Hp:0}/{player.MaxHp:0}");
-                DrawCursePips(28, 62, player.CurseStacks);
                 DrawBar(28, 78, width - 24, 16, player.Posture / Mathf.Max(1f, player.MaxPosture), new Color(0.85f, 0.7f, 0.2f), $"Posture {player.Posture:0}/{player.MaxPosture:0}");
                 var resources = player.GetComponent<Game.Player.PlayerResources>();
                 if (resources != null)
@@ -134,9 +130,6 @@ namespace Game.UI
             if (combat != null)
             {
                 GUI.Label(new Rect(28, 192, width - 24, 20), combat.LastCombatEvent);
-                var runAbility = Game.Flow.RunState.Instance;
-                if (runAbility != null && runAbility.SignatureAbility == "LanternExchange")
-                    GUI.Label(new Rect(28, 208, width - 24, 20), "Lantern Exchange");
                 if (combat.DeathblowPromptVisible)
                 {
                     var style = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };

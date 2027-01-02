@@ -241,7 +241,7 @@ namespace Game.Greybox
             var ceiling = GreyboxPlay.Box("LoungeCeiling", new Vector3(0f, 10f, 0f), new Vector3(24f, 0.4f, 24f), new Color(0.78f, 0.80f, 0.82f));
             ceiling.GetComponent<Renderer>().enabled = false;
 
-            var girls = RunState.Ensure().Girls();
+            var girls = RunState.Ensure().PickableGirls();
             System.Array.Sort(girls, (a, b) => a.order.CompareTo(b.order));
             int portraitCount = girls != null ? Mathf.Min(8, girls.Length) : 0;
             for (int i = 0; i < portraitCount; i++)
@@ -283,9 +283,9 @@ namespace Game.Greybox
             int rival = 0;
             foreach (var girl in run.Girls())
             {
-                if (girl == null || girl.id == run.ChosenId || rival >= 8)
+                if (girl == null || girl.id == run.ChosenId || girl.id == "G9" || rival >= 7)
                     continue;
-                float angle = (180f + (rival + 0.5f) * 360f / 8f) * Mathf.Deg2Rad;
+                float angle = (180f + (rival + 0.5f) * 360f / 7f) * Mathf.Deg2Rad;
                 var body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
                 body.name = "Rival_" + girl.displayName;
                 body.transform.position = new Vector3(Mathf.Sin(angle) * 3.6f, 0.9f, Mathf.Cos(angle) * 3.6f);

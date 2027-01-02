@@ -188,5 +188,6 @@ namespace Game.Audio
         public AudioClip heptarchShutdown;
         public AudioClip heptarchDoorSeal;
         public AudioClip heptarchStagger;
+        public AudioClip miyakoHealComplete;
     }
 }

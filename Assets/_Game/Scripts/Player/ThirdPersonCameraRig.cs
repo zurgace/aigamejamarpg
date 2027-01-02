@@ -492,9 +492,6 @@ namespace Game.Player
                 var heptarch = root.GetComponent<Game.Bosses.HeptarchBossController>();
                 if (heptarch != null)
                     return heptarch.LockOnReleaseDistance;
-                var miyako = root.GetComponent<Game.Bosses.MiyakoBossController>();
-                if (miyako != null)
-                    return miyako.LockOnReleaseDistance;
                 var sector2 = root.GetComponent<Game.Combat.ISector2Boss>();
                 if (sector2 != null)
                     return sector2.LockOnReleaseDistance;
@@ -518,9 +515,6 @@ namespace Game.Player
             var engine = FindAnyObjectByType<Game.Bosses.HeptarchBossController>();
             if (engine != null && engine.IsAlive)
                 best = engine.LockOnReleaseDistance;
-            var miyakoBoss = FindAnyObjectByType<Game.Bosses.MiyakoBossController>();
-            if (miyakoBoss != null && miyakoBoss.IsAlive)
-                best = Mathf.Max(best, miyakoBoss.LockOnReleaseDistance);
             Transform chosenAim = null;
             Transform chosenRoot = null;
             foreach (var dummy in FindObjectsByType<Game.Enemies.TestDummyEnemy>())
@@ -552,12 +546,6 @@ namespace Game.Player
                 if (heptarch == null || !heptarch.IsAlive)
                     continue;
                 Consider(heptarch.transform, heptarch.transform, followTarget, ref best, ref chosenAim, ref chosenRoot);
-            }
-            foreach (var miyako in FindObjectsByType<Game.Bosses.MiyakoBossController>())
-            {
-                if (miyako == null || !miyako.IsAlive)
-                    continue;
-                Consider(miyako.transform, miyako.transform, followTarget, ref best, ref chosenAim, ref chosenRoot);
             }
             var sector2Bosses = Game.Combat.CombatRegistry.Sector2Bosses;
             for (int i = 0; i < sector2Bosses.Count; i++)

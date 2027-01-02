@@ -14,11 +14,12 @@ namespace Game.Tests
             string[] ids =
             {
                 "CommandSweep", "WheelstepRhythm", "PocketAstrolabe", "FoldstepDraw", "SecondStep",
-                "FoundryPiston", "CatchlineDraw", "FieldPrism", "LanternExchange"
+                "FoundryPiston", "CatchlineDraw", "FieldPrism"
             };
             foreach (string id in ids)
                 Assert.AreEqual(id, combat.HandlerFor(id));
             Assert.IsNull(combat.HandlerFor("ReversedTide"));
+            Assert.IsNull(combat.HandlerFor("LanternExchange"));
             Object.DestroyImmediate(go);
         }
     }

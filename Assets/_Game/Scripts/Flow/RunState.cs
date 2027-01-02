@@ -129,6 +129,20 @@ namespace Game.Flow
             return Resources.LoadAll<GirlData>("Girls");
         }
 
+        public GirlData[] PickableGirls()
+        {
+            var girls = Girls();
+            if (girls == null)
+                return new GirlData[0];
+            var pickable = new System.Collections.Generic.List<GirlData>();
+            foreach (var girl in girls)
+            {
+                if (girl != null && girl.id != "G9")
+                    pickable.Add(girl);
+            }
+            return pickable.ToArray();
+        }
+
         public GirlData FindGirl(string id)
         {
             foreach (var girl in Girls())
@@ -173,12 +187,13 @@ namespace Game.Flow
 
             uint seed = LineupRoller.NewSeed();
             Lineup = LineupRoller.Roll(_roster, chosen.id, seed);
-            Sector4Enabled = Sector4Route.Ready && chosen.id != "G9";
+            Sector4Enabled = false;
             ChosenId = chosen.id;
             ChosenName = chosen.displayName;
             InRun = true;
             Game.Player.PlayerResources.ClearTraversalFlags();
             Game.Enemies.FodderRoster.ResetRun();
+            Game.Greybox.MiyakoHealer.ResetRun();
             Scrap = 0;
             Level = 1;
             Xp = 0;
@@ -638,15 +653,21 @@ namespace Game.Flow
             SignatureAbility = snap.signature;
             _ownedAbilities.Clear();
             _abilityLevels.Clear();
+            if (snap.signature == "LanternExchange")
+                SignatureAbility = null;
             if (snap.abilities != null)
             {
                 for (int i = 0; i < snap.abilities.Length; i++)
                 {
+                    if (snap.abilities[i] == "LanternExchange")
+                        continue;
                     _ownedAbilities.Add(snap.abilities[i]);
                     int level = snap.levels != null && i < snap.levels.Length ? snap.levels[i] : 1;
                     _abilityLevels[snap.abilities[i]] = level;
                 }
             }
+            if (string.IsNullOrEmpty(SignatureAbility) && _ownedAbilities.Count > 0)
+                SignatureAbility = _ownedAbilities[_ownedAbilities.Count - 1];
             WalletChanged?.Invoke();
         }
 

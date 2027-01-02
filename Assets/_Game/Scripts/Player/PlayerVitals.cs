@@ -70,7 +70,7 @@ namespace Game.Player
             _hp = Mathf.Clamp(hp, 0f, MaxHp);
             _posture = Mathf.Max(0f, posture);
             Focus = Mathf.Max(0f, focus);
-            CurseStacks = Mathf.Max(0, curse);
+            CurseStacks = 0;
         }
 
         public void Configure(CombatTuning combatTuning)
@@ -147,8 +147,7 @@ namespace Game.Player
 
         public void AddCurseStack()
         {
-            CurseStacks = Mathf.Min(3, CurseStacks + 1);
-            _curseLeft = 10f;
+            CurseStacks = 0;
         }
 
         public void StripCurseStack()
@@ -176,9 +175,6 @@ namespace Game.Player
 
         public void ApplyCurseDamage(float damage)
         {
-            if (!IsAlive || damage <= 0f)
-                return;
-            _hp = Mathf.Max(0f, _hp - damage);
         }
 
         public void AddFocus(float amount)

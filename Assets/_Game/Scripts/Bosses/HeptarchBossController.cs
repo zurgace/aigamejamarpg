@@ -876,9 +876,6 @@ namespace Game.Bosses
 
         static string FinalIntroLine()
         {
-            var run = Game.Flow.RunState.Instance;
-            if (run != null && run.Lineup != null && run.Lineup.pickedId == "G9")
-                return "We built this together. Let's see you break it.";
             return "All seven of us built this. Let's see you break it.";
         }
 

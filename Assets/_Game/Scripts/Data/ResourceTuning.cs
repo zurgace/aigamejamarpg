@@ -55,7 +55,6 @@ namespace Game.Data
                     return signatureLightCost;
                 case "FoundryPiston":
                 case "FieldPrism":
-                case "LanternExchange":
                     return signatureHeavyCost;
                 case "CommandSweep":
                 case "WheelstepRhythm":

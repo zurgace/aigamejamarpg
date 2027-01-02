@@ -186,7 +186,6 @@ namespace Game.Player
             TickSignatureMoves(dt);
             if (_lanternCooldown > 0f)
                 _lanternCooldown -= dt;
-            TickLanternExchange(dt);
             if (_light4Window > 0f)
                 _light4Window -= dt;
             if (_riposteUntil > 0f)
@@ -576,7 +575,6 @@ namespace Game.Player
                 "FoundryPiston" => TryStartFoundryPiston(),
                 "PocketAstrolabe" => TryStartPocketAstrolabe(),
                 "FieldPrism" => TryStartFieldPrism(),
-                "LanternExchange" => TryStartLanternExchange(),
                 "CommandSweep" => TryStartCommandSweep(),
                 "WheelstepRhythm" => TryStartWheelstep(),
                 "FoldstepDraw" => TryStartFoldstep(),
@@ -654,7 +652,6 @@ namespace Game.Player
                 case "FoundryPiston": return "FoundryPiston";
                 case "CatchlineDraw": return "CatchlineDraw";
                 case "FieldPrism": return "FieldPrism";
-                case "LanternExchange": return "LanternExchange";
                 default: return null;
             }
         }

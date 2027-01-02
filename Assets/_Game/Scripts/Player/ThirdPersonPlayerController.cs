@@ -680,15 +680,6 @@ namespace Game.Player
                     conductor?.RetryEncounter();
                 return;
             }
-            if (run != null && run.InRun && scene == Game.Flow.GameFlow.Sector4Scene)
-            {
-                var miyako = FindAnyObjectByType<Game.Bosses.MiyakoBossController>();
-                if (run.MiyakoDefeated)
-                    miyako?.RestoreDefeat();
-                else
-                    miyako?.RetryEncounter();
-                return;
-            }
             if (run != null && run.InRun && scene == Game.Flow.GameFlow.FinalScene)
             {
                 FindAnyObjectByType<Game.Bosses.HeptarchBossController>()?.RetryEncounter();

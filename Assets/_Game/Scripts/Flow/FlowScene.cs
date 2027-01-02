@@ -95,7 +95,7 @@ namespace Game.Flow
                     }
                     else
                     {
-                        var girls = RunState.Ensure().Girls();
+                        var girls = RunState.Ensure().PickableGirls();
                         System.Array.Sort(girls, (a, b) => a.order.CompareTo(b.order));
                         _focus = MenuNav.Move(_focus, girls.Length + 1);
                         if (_focus < girls.Length && girls[_focus] != null)
@@ -231,10 +231,10 @@ namespace Game.Flow
         void DrawPick()
         {
             var run = RunState.Ensure();
-            GUI.Box(new Rect(40, 30, Screen.width - 80, Screen.height - 60), "Pick 1 of 9");
+            GUI.Box(new Rect(40, 30, Screen.width - 80, Screen.height - 60), "Pick 1 of 8");
             GUI.Label(new Rect(60, 60, Screen.width - 120, 24), "Choose the girl for this run. The three bosses follow the fixed slot order.");
 
-            var girls = run.Girls();
+            var girls = run.PickableGirls();
             System.Array.Sort(girls, (a, b) => a.order.CompareTo(b.order));
 
             GirlData hovered = null;

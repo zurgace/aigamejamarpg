@@ -73,15 +73,11 @@ namespace Game.Tests
         [Test]
         public void BoarAndHawkIntroduceInS3S3AndKeepScrapTotals()
         {
-            Assert.AreEqual(1129, RouteTotal(false, true, true, false));
-            Assert.AreEqual(842, RouteTotal(false, false, true, false));
-            Assert.AreEqual(1254, RouteTotal(false, true, true, true));
-            Assert.AreEqual(937, RouteTotal(false, false, true, true));
-            Assert.AreEqual(1129, RouteTotal(true, true, true, false));
-            Assert.AreEqual(842, RouteTotal(true, false, true, false));
-            Assert.AreEqual(1254, RouteTotal(true, true, true, true));
-            Assert.AreEqual(937, RouteTotal(true, false, true, true));
-            Assert.AreEqual(RouteTotal(false, true, false, false), RouteTotal(true, true, false, false));
+            Assert.AreEqual(842, RouteTotal(false, true, false));
+            Assert.AreEqual(937, RouteTotal(false, true, true));
+            Assert.AreEqual(842, RouteTotal(true, true, false));
+            Assert.AreEqual(937, RouteTotal(true, true, true));
+            Assert.AreEqual(RouteTotal(false, false, false), RouteTotal(true, false, false));
             AssertSwapKeepsDrops(false);
             AssertSwapKeepsDrops(true);
 
@@ -97,9 +93,6 @@ namespace Game.Tests
             Assert.AreEqual(RobotKind.Boar, target[0].slots[0].kind);
             Assert.AreEqual(RobotKind.Hawk, target[1].slots[1].kind);
             Assert.AreEqual(RobotKind.Dog, target[0].slots[1].kind);
-            var targetS4 = SquadTrigger.BuildS4MvpS1("S4_S1", UnityEngine.Vector3.zero);
-            FodderRoster.Apply("S4_S1", targetS4);
-            Assert.AreEqual(RobotKind.Striker, targetS4[0].slots[0].kind);
             Game.Flow.BuildProfile.SetTargetForTests(false);
         }
 
@@ -115,7 +108,7 @@ namespace Game.Tests
             FodderRoster.BoarEnabled = previous;
         }
 
-        static int RouteTotal(bool target, bool miyakoFought, bool designSector1Bonuses, bool caches)
+        static int RouteTotal(bool target, bool designSector1Bonuses, bool caches)
         {
             Game.Flow.BuildProfile.SetTargetForTests(target);
             int total = 30;
@@ -132,15 +125,6 @@ namespace Game.Tests
             total += SquadScrap("S3_S2", SquadTrigger.BuildS3MvpS2("S3_S2", UnityEngine.Vector3.zero), 2);
             total += SquadScrap("S3_S3", SquadTrigger.BuildS3MvpS3("S3_S3", UnityEngine.Vector3.zero), 3);
             total += 120;
-            if (miyakoFought)
-            {
-                total += SquadScrap("S4_S1", SquadTrigger.BuildS4MvpS1("S4_S1", UnityEngine.Vector3.zero), 0);
-                total += SquadScrap("S4_S2", SquadTrigger.BuildS4MvpS2("S4_S2", UnityEngine.Vector3.zero), 5);
-                total += SquadScrap("S4_S3", SquadTrigger.BuildS4MvpS3("S4_S3", UnityEngine.Vector3.zero), 6);
-                total += 120;
-                if (caches)
-                    total += 30;
-            }
             total += SquadScrap("FINAL_S1", SquadTrigger.BuildFinalMvpS1("FINAL_S1", UnityEngine.Vector3.zero), 2);
             total += SquadScrap("FINAL_S2", SquadTrigger.BuildFinalMvpS2("FINAL_S2", UnityEngine.Vector3.zero), 7);
             Game.Flow.BuildProfile.SetTargetForTests(false);

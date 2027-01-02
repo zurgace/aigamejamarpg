@@ -291,6 +291,7 @@ MonoBehaviour:
   heptarchShutdown: {fileID: 8300000, guid: e31095838de7496cb043abf8e145c454, type: 3}
   heptarchDoorSeal: {fileID: 8300000, guid: 93b1530f4b7c4cd58867bc3daad3664c, type: 3}
   heptarchStagger: {fileID: 8300000, guid: e1c3c6f1470e44908396ad2a2ff028f9, type: 3}
+  miyakoHealComplete: {fileID: 8300000, guid: a0cd327255d243d7b7444525d3bc576d, type: 3}
   heptarchCoreHit:
   - {fileID: 8300000, guid: 4efcbe3ec9ca490b81d8ba34c63db6f4, type: 3}
   - {fileID: 8300000, guid: 116f70cf75c741ac9856cf5d2ce9df7a, type: 3}

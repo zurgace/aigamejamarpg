@@ -40,6 +40,7 @@ namespace Game.Greybox
 
             var trigger = room.AddComponent<RestRoomTrigger>();
             trigger.rest = rest;
+            MiyakoHealer.Place(center + new Vector3(-2.2f, 0f, 1.4f), checkpointId);
             return rest;
         }
 
@@ -57,7 +58,11 @@ namespace Game.Greybox
                 vitals.ResetPosture();
             }
             motor?.GetComponent<PlayerResources>()?.RefillAll();
-            Game.UI.CombatHud.ShowPrompt("Rested");
+            var healer = FindMiyako();
+            if (healer != null)
+                healer.SpeakRest();
+            else
+                Game.UI.CombatHud.ShowPrompt("Rested");
         }
 
         void Update()
@@ -90,6 +95,16 @@ namespace Game.Greybox
             }
             if (GUI.Button(new Rect(210, 110, 100, 32), "Close"))
                 _open = false;
+        }
+
+        MiyakoHealer FindMiyako()
+        {
+            foreach (var healer in FindObjectsByType<MiyakoHealer>())
+            {
+                if (healer != null && Vector3.Distance(healer.transform.position, transform.position) < 6f)
+                    return healer;
+            }
+            return null;
         }
 
         static bool InteractPressed()

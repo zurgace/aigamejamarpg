@@ -1,6 +1,6 @@
 # Final Boss — Heptarch Engine Build Spec (Cradle Chamber)
 
-> **Final approach (decided by Peter, Jan 1, v0.6.4):** the former extra MVP squads are removed now that Sector 2 ships; the final approach has two squads in both builds (GDD §9.2).
+> **Final approach (decided by REX MODE, Jan 1, v0.6.4):** the former extra MVP squads are removed now that Sector 2 ships; the final approach has two squads in both builds (GDD §9.2).
 
 > **Updated for GDD v0.6.2 (Grok Bot, Jan 1, 2027):** scrap is XP, printer refinements are free, and both MVP and Target include Sector 2 and the acrobatics pack.
 
@@ -442,7 +442,7 @@ One shared ending Timeline (GDD §7.4), binding the chosen girl's existing prefa
 
 ## 13. Open questions
 
-### For Peter (REX MODE)
+### For REX MODE (REX MODE)
 1. MVP scope: is cutting missiles, adds and operator assists acceptable for the simplified Heptarch?
 2. Target operator assists: should operators attack at all, or stay banter-only?
 3. Final-boss tempo: 140 BPM proposed; Audio to confirm.

@@ -28,7 +28,7 @@ Checked against corrected movement constants (`single_jump = 5.542 m`, `jump_dou
 3. Place `s2_trial_pylon_2x4` at **S2-JQ** entrance (triggers `WallRunTrial = true` inside course volume; cyan energy core keeps it distinct from `#8E5BD8` checkpoints).
 4. Place `s2_w1_wall_14x10` at `X = -3.6 m` spanning W1's 18 m gap, followed by `s2_w1_landing_deck_6x8` tagged as a **Stamina Landing Pad** (cyan perimeter edge readable with Bloom OFF on Low).
 5. Place `s2_trial_exit_gate_6x6` before pre-boss K1 (clears `WallRunTrial` on crossing).
-6. **Fallback A note**: If Peter declines temporary WallRunTrial, swap W1/W2 for double-jump gaps using `s2_w1_landing_deck_6x8` and leave `s2_w1_wall_14x10` as unreachable side scenery.
+6. **Fallback A note**: If REX MODE declines temporary WallRunTrial, swap W1/W2 for double-jump gaps using `s2_w1_landing_deck_6x8` and leave `s2_w1_wall_14x10` as unreachable side scenery.
 
 ## Previews
 - `concept-art/world/2027-01-01/sector-structure/s2/previews/01_s2_new_pieces_lineup.png`

@@ -1,9 +1,9 @@
 # Sector 1 Skybridge — Design & Spec Conflicts Check (Part C)
 
-Checked against **GDD v0.6.0** (`claude-mode` @ `3d67d52`), `docs/design/sector1-greybox-spec.md`, the coordinator reference mapping, and Peter's January 1, 2027 steering decisions.
+Checked against **GDD v0.6.0** (`claude-mode` @ `3d67d52`), `docs/design/sector1-greybox-spec.md`, the coordinator reference mapping, and REX MODE's January 1, 2027 steering decisions.
 
 ## 1. FF13 Hallway-Style Linear Runs vs. Earlier Open/Branching S1 Plans
-- **Conflict:** Earlier Sector 1 greybox notes and city-plaza drafts assumed optional branching side detours (`O1`/`O2`) and wide multi-lane traffic plazas (`C1`–`C4`). Peter's Jan 1 steering decision locks the structure to **FF13-style linear hallway runs** with discrete mob encounter pockets leading into the Printer Hub (`K1`) and Boss Gate (`K2`/`C23`).
+- **Conflict:** Earlier Sector 1 greybox notes and city-plaza drafts assumed optional branching side detours (`O1`/`O2`) and wide multi-lane traffic plazas (`C1`–`C4`). REX MODE's Jan 1 steering decision locks the structure to **FF13-style linear hallway runs** with discrete mob encounter pockets leading into the Printer Hub (`K1`) and Boss Gate (`K2`/`C23`).
 - **Resolution in Kit:** Built strictly for linear hallway assembly (`s1_a1_lane_railed_4x8`, `s1_a6_lane_short_4x4`, `s1_a2_lane_turn90`, `s1_pocket_widen_4to12` 4→12 m combat pocket, `s1_c24_k2_corridor_6x10`). Optional exploration is converted from wide branching detours into compact, ability-gated vertical/side ledges (`s1_optional_ledge_4x4` + elevated `s1_b2_wallrun_panel_8x6`).
 
 ## 2. Character-Neutral Boss Arenas & Swappable Per-Girl Dressing
@@ -17,7 +17,7 @@ Checked against **GDD v0.6.0** (`claude-mode` @ `3d67d52`), `docs/design/sector1
 - **Clarification:** Per GDD v0.6.0 §2.1 and Jan 1 steering, protagonist customization in the Pairing Lounge is **hair colour swap only (6 swatches, no hairstyle step)**. No hairstyle-station geometry is required in the environment kit.
 
 ## 5. Wall-Run & Double-Jump Unlock Timing vs. GDD v0.6.0 Traversal Text
-- **Conflict:** GDD v0.6.0 still lists basic wall-run as available from the tutorial and double jump as a target-tier move, while Peter's Jan 1 minimal-starter-kit progression (and `mapping.md`) gates Double Jump and Iris's Wall Run behind early boss unlocks, and asks to show unreachable ledges/wall-run spots in Sector 1 that pay off later.
+- **Conflict:** GDD v0.6.0 still lists basic wall-run as available from the tutorial and double jump as a target-tier move, while REX MODE's Jan 1 minimal-starter-kit progression (and `mapping.md`) gates Double Jump and Iris's Wall Run behind early boss unlocks, and asks to show unreachable ledges/wall-run spots in Sector 1 that pay off later.
 - **Resolution in Kit:** Main-path gaps on `s1_a4`/`s1_a5` are sized for basic jump/dash traversal so the core hallway never soft-locks, while `s1_optional_ledge_4x4` (`[OPT-A]` at +4.5 m) and high `s1_b2_wallrun_panel_8x6` (`[OPT-B]` at +4.5 m) are clearly marked optional payoff spots for post-unlock return or replay.
 
 ## 6. Reserved Color Palette (Telegraph & Interactable Safety)

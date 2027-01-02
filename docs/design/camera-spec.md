@@ -1,7 +1,7 @@
 # Gameplay camera spec — PROPOSED tuning
 
 > **Status:** Proposal, Jan 1, 2027, for GDD v0.7.0. Checked read-only against `zurgace/aigamejamarpg` `claude-mode` at **`556f613`**; the later commit **`d78093a`** only adds the world-style choice and does not change the scripts cited here.
-> **Coordinator calls — DECIDED (coordinator), open to change if Peter objects:** exploration stays 3.3 m back with the right shoulder; Camera motion intensity defaults to 100%; Skybridge lock-on release stays 25 m; the mask reveal uses the fixed E4 face-and-shoulders shot; the Titan grows from 8 m to 15 m. See §7.
+> **Coordinator calls — DECIDED (coordinator), open to change if REX MODE objects:** exploration stays 3.3 m back with the right shoulder; Camera motion intensity defaults to 100%; Skybridge lock-on release stays 25 m; the mask reveal uses the fixed E4 face-and-shoulders shot; the Titan grows from 8 m to 15 m. See §7.
 >
 > **Every other tuned number in this document is PROPOSED**, including every other value in every table. Values quoted from the current build are identified as current values. Existing gameplay timings (deathblow, intro lengths, slow-mo windows, gear-tear) stay as they are.
 > **Conventions:** All FOVs are Unity vertical FOV. Distances are metres behind the follow pivot. `f` = elapsed frames at 60 fps, counting the start as 0. Code paths are relative to `Assets/_Game/Scripts/` unless they start with another top-level folder. Events marked **new** do not exist yet.
@@ -31,7 +31,7 @@ Proposed rule: keep the existing **25 / 30 / 52 / 40 / 44 m** values. The brief 
 
 | Arena | Existing release | Code and data | Finding |
 |---|---|---|---|
-| Skybridge, Sector 1 | 25 m | `Assets/_Game/Resources/Boss/Sector1.asset:24`; `Bosses/DuelistContentFactory.cs:24`; `Bosses/DuelistBossController.cs:33`; `Bosses/KaedeBossController.cs:24` | **Keep 25 m**, just over the 24 m arena diameter. **DECIDED (coordinator), open to change if Peter objects** |
+| Skybridge, Sector 1 | 25 m | `Assets/_Game/Resources/Boss/Sector1.asset:24`; `Bosses/DuelistContentFactory.cs:24`; `Bosses/DuelistBossController.cs:33`; `Bosses/KaedeBossController.cs:24` | **Keep 25 m**, just over the 24 m arena diameter. **DECIDED (coordinator), open to change if REX MODE objects** |
 | Foundry, Sector 2 | 30 m | `Assets/_Game/Resources/Boss/Sector2.asset:25`; `Bosses/IrisBossController.cs:25`; `Bosses/RheaBossController.cs:24` | **Likely bug:** lock stores the child `Torso` (`Player/ThirdPersonCameraRig.cs:252-255`; `Greybox/Sector2FoundryBootstrap.cs:357-359`), but release uses `GetComponent` on that child (`Player/ThirdPersonCameraRig.cs:152-155`), so it falls back to 25 m. Store the boss root separately from the aim anchor |
 | Sector 3, Titan | 52 m | `Assets/_Game/Resources/Boss/Sector3.asset:25`; `Bosses/ConductorContentFactory.cs:23`; `Bosses/ConductorBossController.cs:35` | Also used for acquisition (`Player/ThirdPersonCameraRig.cs:168-170`) |
 | Sector 4, Miyako | 40 m | `Assets/_Game/Resources/Boss/Sector4.asset:26`; `Bosses/MiyakoBossController.cs:24` | **Likely bug:** `MiyakoBossController` is not an `ISector2Boss` (`Bosses/MiyakoBossController.cs:11`), is spawned alone (`Greybox/Sector4LanternWardBootstrap.cs:336`), and `ThirdPersonCameraRig` never lists it. From the code, she cannot be locked onto |
@@ -60,7 +60,7 @@ Priority, highest first: death/retry reset and ending → gear-tear → deathblo
 
 ### 1.1 Rig values — PROPOSED
 
-Base exploration stays **3.3 m** behind the hero with the **right shoulder (0.45 m)**, as specced: **DECIDED (coordinator), open to change if Peter objects**.
+Base exploration stays **3.3 m** behind the hero with the **right shoulder (0.45 m)**, as specced: **DECIDED (coordinator), open to change if REX MODE objects**.
 
 | State | Distance | Pivot height | Vertical FOV | Shoulder offset (right) | Default pitch | Blend in / out | Hook |
 |---|---:|---:|---:|---:|---:|---|---|
@@ -195,7 +195,7 @@ Current code has only text labels for the test dummy and one boss (`UI/CombatHud
 
 ### 2.6 Large bosses — PROPOSED
 
-**DECIDED (coordinator), open to change if Peter objects:** Astra or Vela grows to **about 8 m in P2 and 15 m in P3** (`docs/design/boss-sector3-astra.md` §6.4; scales 4 and 7.5 in `Data/TitanModuleData.cs:9-10`). The Heptarch is a separate boss and remains about **12 m** (`Greybox/CradleChamberBootstrap.cs:213-214`). Drive framing from the boss's actual bounds.
+**DECIDED (coordinator), open to change if REX MODE objects:** Astra or Vela grows to **about 8 m in P2 and 15 m in P3** (`docs/design/boss-sector3-astra.md` §6.4; scales 4 and 7.5 in `Data/TitanModuleData.cs:9-10`). The Heptarch is a separate boss and remains about **12 m** (`Greybox/CradleChamberBootstrap.cs:213-214`). Drive framing from the boss's actual bounds.
 
 | Boss | Distance | Pivot height | Vertical FOV | Shoulder offset |
 |---|---:|---:|---:|---:|
@@ -329,13 +329,13 @@ Follow `cinematic-spec.md` §6 for E0–E3 and all ending times.
 | **13.00–18.00 s (780–1080f)** | **Hard cut to fixed E4** at **(0.65, 1.60, 11.8)**, looking at **(0, 1.58, 13.2)**. Frame only her face and shoulders. No push-in, pan, tilt or roll | **32°** | 0 | add a branch at 13.0 s in `Flow/EndingBeat.cs`, or the cinematic spec's `OnCinematicExpression(chosenId, possessive)` |
 | 18.00 s (1080f) | Hard cut to black | — | 0 | existing ending clock |
 
-The mask reveal uses **one fixed E4 face-and-shoulders shot**, not the former slow push-in: **DECIDED (coordinator), open to change if Peter objects**. `cinematic-spec.md` §6.1–6.2 now matches. E4 is beside the hero, so his head does not cover her face and his own face is not in frame. Set a fixed height offset per character to match her face; do not track her.
+The mask reveal uses **one fixed E4 face-and-shoulders shot**, not the former slow push-in: **DECIDED (coordinator), open to change if REX MODE objects**. `cinematic-spec.md` §6.1–6.2 now matches. E4 is beside the hero, so his head does not cover her face and his own face is not in frame. Set a fixed height offset per character to match her face; do not track her.
 
 Current `EndingBeat` uses unscaled time and does not pause its clock during the deathblow hit-stop (`Flow/EndingBeat.cs:29-31`). Use the existing ending as the fallback until the ending cameras are built.
 
 ## 4. Lighting and readability — Synthwave
 
-Peter picked **Synthwave** on Jan 1, 2027 at 3:50 PM ET (`concept-art/world/2027-01-01/style-directions/PICK.md` at `d78093a`). It is a cyan-dominant grid that dims near combat, with a sunset skybox, chrome and low bloom. Telegraph colours remain **white `#FFFFFF`** and **red `#E0402F`**. The earlier concept image used a magenta grid; Peter's chosen direction replaces that with the cyan-dominant grid. All numeric values in this section are **PROPOSED**.
+REX MODE picked **Synthwave** on Jan 1, 2027 at 3:50 PM ET (`concept-art/world/2027-01-01/style-directions/PICK.md` at `d78093a`). It is a cyan-dominant grid that dims near combat, with a sunset skybox, chrome and low bloom. Telegraph colours remain **white `#FFFFFF`** and **red `#E0402F`**. The earlier concept image used a magenta grid; REX MODE's chosen direction replaces that with the cyan-dominant grid. All numeric values in this section are **PROPOSED**.
 
 1. **Dim backgrounds behind telegraphs.** Start dimming the grid when a squad or boss fight starts, over **0.30 s (18f)**, to **30%** of its exploration emission. Restore over **0.80 s (48f)** after combat ends. Keep combat floors dark navy. Dim grid lines on walls and distant scenery behind the arena too.
 2. **Camera bias.** The camera should not leave a bright grid or the sunset directly behind a telegraphing enemy. Among otherwise equivalent positions, prefer a view where the enemy is backed by a dark wall, shadow or dimmed structure. World provides a preferred dark-background direction per arena. Before the fight and when acquiring a new lock, test the base yaw and yaws **±15°** and **±30°**; choose the smallest change whose background samples behind the enemy are dark.
@@ -362,7 +362,7 @@ Place these controls in the pause menu **directly after Hide ending subtitles** 
 
 | Control | Range | Default |
 |---|---|---|
-| **Camera motion intensity** | slider **0–100%**, in steps of 10%; scales camera shake, FOV and distance push-ins, parry and posture kicks, and traversal FOV changes | **100%** — **DECIDED (coordinator), open to change if Peter objects** |
+| **Camera motion intensity** | slider **0–100%**, in steps of 10%; scales camera shake, FOV and distance push-ins, parry and posture kicks, and traversal FOV changes | **100%** — **DECIDED (coordinator), open to change if REX MODE objects** |
 | **Hit-stop zoom** | On / Off | **On** |
 
 - At 50%, a −4° parry push becomes −2° and a 0.12 m shake becomes 0.06 m. At **0%**, there is no shake and no decorative push-in.
@@ -416,12 +416,12 @@ If time is short, ship steps 1–4 and use the fallbacks for steps 5–7. The co
 
 ## 7. Open questions
 
-### Peter
-1. **Closed — DECIDED (coordinator), open to change if Peter objects:** exploration keeps **3.3 m** back with the **right shoulder**, as specced in §1.1.
-2. **Closed — DECIDED (coordinator), open to change if Peter objects:** Camera motion intensity defaults to **100%**.
-3. **Closed — DECIDED (coordinator), open to change if Peter objects:** Skybridge lock-on release stays **25 m**.
-4. **Closed — DECIDED (coordinator), open to change if Peter objects:** the mask reveal uses the **fixed E4 face-and-shoulders shot**, not the slow push-in.
-5. **Closed — DECIDED (coordinator), open to change if Peter objects:** the Titan grows from **8 m to 15 m**, per the design. Framing is rechecked in §2.6 and §3.4.
+### REX MODE
+1. **Closed — DECIDED (coordinator), open to change if REX MODE objects:** exploration keeps **3.3 m** back with the **right shoulder**, as specced in §1.1.
+2. **Closed — DECIDED (coordinator), open to change if REX MODE objects:** Camera motion intensity defaults to **100%**.
+3. **Closed — DECIDED (coordinator), open to change if REX MODE objects:** Skybridge lock-on release stays **25 m**.
+4. **Closed — DECIDED (coordinator), open to change if REX MODE objects:** the mask reveal uses the **fixed E4 face-and-shoulders shot**, not the slow push-in.
+5. **Closed — DECIDED (coordinator), open to change if REX MODE objects:** the Titan grows from **8 m to 15 m**, per the design. Framing is rechecked in §2.6 and §3.4.
 
 ### Elf
 1. Where should the chest, core and telegraph anchors sit on each final character model, especially the Titan and the Heptarch?

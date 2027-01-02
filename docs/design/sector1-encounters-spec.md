@@ -278,7 +278,7 @@ MVP has only Strikers and Gunners (GDD §12). Keep S1 and S2 as above, including
 | S2 | Same as target | Same as target | 50 s | 26 |
 | S3 | Wave 1: Striker A + Gunner A, on arena trigger. Wave 2: Gunner B, when the first wave-1 enemy is down | Striker A (0, 16) → (0, 492); Gunner A (−4, 12) → (−4, 488); Gunner B (4, 12) → (4, 488) | 55 s | 8 + 10 + 10 = **28** |
 
-- **Decided by Peter, Jan 1 (v0.6.4):** the former extra MVP squad **S4** is removed now that Sector 2 ships. Both builds keep the original printer and boss-gate coordinates.
+- **Decided by REX MODE, Jan 1 (v0.6.4):** the former extra MVP squad **S4** is removed now that Sector 2 ships. Both builds keep the original printer and boss-gate coordinates.
 - **(proposed)** In MVP S3, Gunners may move up to the raised pads at local (−6, 18) and (6, 18) after spawning.
 - MVP combat target: 45 + 50 + 55 = **150 s**, the same as the Target build.
 

@@ -9,11 +9,11 @@ Written and revised Jan 1, 2027 (Eastern) for Unity URP. Source: GDD v0.5 on `zu
 
 **Trailer rules:** verified Jan 1, 2027 against the official FAQ at [joinaigamejam.com](https://joinaigamejam.com/). The entire trailer, including titles and credits, must be **60 seconds or less** and include **at least 30 seconds of unedited gameplay** across one or more clips. Splitting is now allowed, but this plan keeps one continuous take.
 
-**Placeholder title and names:** Peter deferred the final game title and character names. **[TITLE]**, **Astra** (the rescued woman) and **Lian** (the Sector 1 Duelist) are placeholders. The character artist may rename Astra and Lian; other character names mentioned here are also working names from GDD v0.5.
+**Placeholder title and names:** REX MODE deferred the final game title and character names. **[TITLE]**, **Astra** (the rescued woman) and **Lian** (the Sector 1 Duelist) are placeholders. The character artist may rename Astra and Lian; other character names mentioned here are also working names from GDD v0.5.
 
-**Music production:** on hold while Peter and Elf decide who handles it. Generate nothing. Sector 1 exploration and combat and the Lian/Duelist fight all use 180 BPM, per Peter's decision. Sector 2 (Rhea, 160 BPM) and Sector 3 (Titan, 150 BPM half-time) are proposed but undecided.
+**Music production:** on hold while REX MODE and Elf decide who handles it. Generate nothing. Sector 1 exploration and combat and the Lian/Duelist fight all use 180 BPM, per REX MODE's decision. Sector 2 (Rhea, 160 BPM) and Sector 3 (Titan, 150 BPM half-time) are proposed but undecided.
 
-**Version B — alternative pending Peter:** use two unedited clips, about 25.7 s of Sector 1 beginning with the Striker fight and about 6 s of the Titan punch, for about 31.7 s of unedited gameplay. The continuous take remains the current plan.
+**Version B — alternative pending REX MODE:** use two unedited clips, about 25.7 s of Sector 1 beginning with the Striker fight and about 6 s of the Titan punch, for about 31.7 s of unedited gameplay. The continuous take remains the current plan.
 
 ## Overview
 
@@ -40,7 +40,7 @@ Use the final stretch of the real Skybridge Causeway leading into the Sector 1 b
 
 The route needs only MVP movement: run, jump, ground dash and one air dash. Wall-runs, double jumps and rails are target features. If a wall-run is already polished, it can replace the second jump in A7, but do not delay the capture for it.
 
-**Deathblow staging:** Sector 1 bosses have two health segments of 300 HP. The take starts with Lian at 300 HP and 0 posture. The hero makes no katana attacks against her before the deathblow. Four perfect parries against her blade combos take her posture through 30 → 60 → 90 → 100; the third causes a 1.5 s stagger and the fourth causes the posture break. The hero then performs the **first deathblow**, which removes segment 1 and triggers phase 2. The separate montage shows a **final deathblow** on her second segment. Peter approved this staging. This avoids changing the boss's health or posture before recording. No card should claim that the first deathblow killed her.
+**Deathblow staging:** Sector 1 bosses have two health segments of 300 HP. The take starts with Lian at 300 HP and 0 posture. The hero makes no katana attacks against her before the deathblow. Four perfect parries against her blade combos take her posture through 30 → 60 → 90 → 100; the third causes a 1.5 s stagger and the fourth causes the posture break. The hero then performs the **first deathblow**, which removes segment 1 and triggers phase 2. The separate montage shows a **final deathblow** on her second segment. REX MODE approved this staging. This avoids changing the boss's health or posture before recording. No card should claim that the first deathblow killed her.
 
 If a full two-phase fight proves too hard to fit, still do not alter the boss's real stats for the trailer. A later separate recording can show the final deathblow.
 
@@ -88,7 +88,7 @@ Use Unity Recorder (`com.unity.recorder`, installed through Package Manager) in 
 - [ ] Frame rate: **Constant, 60 fps**, with **Cap FPS** enabled. This gives the editor exact frames for the bar grid.
 - [ ] If Constant capture makes parry timing unreliable, record with **Variable, Max FPS 60** instead. Unity's documentation describes Variable as the usual choice for gameplay. For the edit, convert the whole recording to constant 60 fps without changing its duration, and verify audio sync.
 - [ ] Include Audio: **on**. Unity sends captured audio to the Recorder rather than the system output during recording, so practice visually as well as by ear.
-- [ ] Format on Windows: Unity Media Encoder, **H.264 MP4**, Custom bitrate **40–50 Mbps**, or High quality. On Peter's CachyOS machines, Unity's built-in H.264 MP4 and ProRes encoders are not supported on Linux; use **VP8 WebM** at High quality, or a configured FFmpeg encoder, or the OBS fallback.
+- [ ] Format on Windows: Unity Media Encoder, **H.264 MP4**, Custom bitrate **40–50 Mbps**, or High quality. On REX MODE's CachyOS machines, Unity's built-in H.264 MP4 and ProRes encoders are not supported on Linux; use **VP8 WebM** at High quality, or a configured FFmpeg encoder, or the OBS fallback.
 - [ ] File name: `sector1_continuous_<build>_<date>_take<NN>`. Never overwrite a successful take.
 - [ ] Starting the Recorder starts Play mode. Start recording, load or jump to the preconfigured start point, reset, and only then begin the selected segment. Keep those setup seconds in the source file and trim them away later.
 
@@ -177,9 +177,9 @@ At **0:38.867 (C1.3)**, make a visible hard cut to a closer, cropped view (about
 > You choose one of eight. The other seven take her.
 > Cross a shattered megastructure, defeat the rivals guarding each sector, and bring her back. Every run draws a new set of rivals.
 
-## Peter's decisions
+## REX MODE's decisions
 
 1. **Title and names:** deferred. Keep **[TITLE]**, Astra and Lian as placeholders pending the character artist's final names.
 2. **Deathblow:** approved. The unedited take ends with the first, phase-changing deathblow; the final deathblow is shown in the montage.
 3. **Twist:** approved as the mask reveal only, with at most a short line such as "The masquerade ends." The full GDD twist line is excluded from the trailer.
-4. **Suno:** deferred. All Suno prompts remain pending Peter's confirmation of the plan and commercial rights.
+4. **Suno:** deferred. All Suno prompts remain pending REX MODE's confirmation of the plan and commercial rights.

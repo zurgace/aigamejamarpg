@@ -1,6 +1,6 @@
 # Hero home base spec: growth, scrap wallet, printer and resin caster tiers
 
-> **Status:** mixed. The structure Peter approved at **3:55 PM ET on Jan 1, 2027** ("go with your default", relayed by the coordinator) is marked **DECIDED**. Six follow-up calls are marked **DECIDED (coordinator), open to change if Peter objects** (see §0). Remaining tuning (minutes, scope cuts, layout numbers, colours beyond the existing rules) is **PROPOSED** for Peter's review.
+> **Status:** mixed. The structure REX MODE approved at **3:55 PM ET on Jan 1, 2027** ("go with your default", relayed by the coordinator) is marked **DECIDED**. Six follow-up calls are marked **DECIDED (coordinator), open to change if REX MODE objects** (see §0). Remaining tuning (minutes, scope cuts, layout numbers, colours beyond the existing rules) is **PROPOSED** for REX MODE's review.
 > **Written by:** Jam Game & Boss Designer (Grok Bot), Jan 1, 2027, America/Detroit.
 > **Checked against:** `(local)` v0.7.0, `levelup-unlocks-lv3-6.md`, the sector encounter and greybox specs, `sector4-miyako-stretch-spec.md`, `robot-arsenal-spec.md`, `fifteen-minute-check.md`, and `zurgace/aigamejamarpg` `claude-mode` at **`71fb5d9`** (read-only).
 > **GDD:** folded into GDD v0.7.1 through [home-base-gdd-patch.md](home-base-gdd-patch.md). Later coordinator decisions are recorded in both this spec and the GDD.
@@ -10,27 +10,27 @@
 
 | Item | Status |
 |---|---|
-| Each collected scrap gives 1 XP **and** adds the same amount to a spendable **scrap wallet** | **DECIDED** (Peter, 3:55 PM) |
-| Spending from the wallet never removes XP or levels | **DECIDED** (Peter, 3:55 PM) |
-| Every post-boss printer has an instant link to the home base, plus a one-button return to the spot the player left | **DECIDED** (Peter, 3:55 PM) |
-| Each defeated girl adds one base expansion and a trophy of her stolen gear (gear only, no girl present) | **DECIDED** (Peter, 3:55 PM) |
-| The 3D printer and the resin caster each get 3–4 visual tiers, tied to scrap upgrades | **DECIDED** (Peter, 3:55 PM) |
+| Each collected scrap gives 1 XP **and** adds the same amount to a spendable **scrap wallet** | **DECIDED** (REX MODE, 3:55 PM) |
+| Spending from the wallet never removes XP or levels | **DECIDED** (REX MODE, 3:55 PM) |
+| Every post-boss printer has an instant link to the home base, plus a one-button return to the spot the player left | **DECIDED** (REX MODE, 3:55 PM) |
+| Each defeated girl adds one base expansion and a trophy of her stolen gear (gear only, no girl present) | **DECIDED** (REX MODE, 3:55 PM) |
+| The 3D printer and the resin caster each get 3–4 visual tiers, tied to scrap upgrades | **DECIDED** (REX MODE, 3:55 PM) |
 | The new tiers cost wallet scrap. This supersedes the 11:37 AM "printer doesn't charge" rule **for the new tiers only**; existing free refinements stay free | **DECIDED** change, flagged in §1.1 |
-| Tier costs: printer 100 / 160 / 310, caster 90 / 150 / 330; perks P1–P3 and C1–C3 as in §4 | **DECIDED (coordinator), open to change if Peter objects**. **Update 4:36 PM:** printers now refill HP too (**DECIDED (coordinator), open to change if Peter objects**), so P1 and P3 HP perks are redundant; replacement perks are **DECIDED (coordinator), open to change if Peter objects** in §4.2, costs unchanged |
-| The final-approach printer also links to the base | **DECIDED (coordinator), open to change if Peter objects** |
-| The resin caster works only in the base | **DECIDED (coordinator), open to change if Peter objects** |
-| No refunds on tier purchases | **DECIDED (coordinator), open to change if Peter objects** |
-| The resin caster is a separate machine from the printer | **DECIDED (coordinator), open to change if Peter objects** |
-| No extra picked-Miyako squads are un-held; the route estimates 30.133 min skilled (§5.2) | **DECIDED (coordinator), open to change if Peter objects** (rule to un-hold the minimum needed) |
+| Tier costs: printer 100 / 160 / 310, caster 90 / 150 / 330; perks P1–P3 and C1–C3 as in §4 | **DECIDED (coordinator), open to change if REX MODE objects**. **Update 4:36 PM:** printers now refill HP too (**DECIDED (coordinator), open to change if REX MODE objects**), so P1 and P3 HP perks are redundant; replacement perks are **DECIDED (coordinator), open to change if REX MODE objects** in §4.2, costs unchanged |
+| The final-approach printer also links to the base | **DECIDED (coordinator), open to change if REX MODE objects** |
+| The resin caster works only in the base | **DECIDED (coordinator), open to change if REX MODE objects** |
+| No refunds on tier purchases | **DECIDED (coordinator), open to change if REX MODE objects** |
+| The resin caster is a separate machine from the printer | **DECIDED (coordinator), open to change if REX MODE objects** |
+| No extra picked-Miyako squads are un-held; the route estimates 30.133 min skilled (§5.2) | **DECIDED (coordinator), open to change if REX MODE objects** (rule to un-hold the minimum needed) |
 | Other wallet income rules, travel timings, layout, growth-state details, UI, minutes, MVP/Target cuts | **PROPOSED** |
 
 ## 1. Scrap economy
 
-### 1.1 Flag: change to Peter's 11:37 AM decision
+### 1.1 Flag: change to REX MODE's 11:37 AM decision
 
-At **11:37 AM ET**, Peter decided: **"scrap counts as XP, and the printer doesn't charge."** The GDD records it in the v0.6.2 changelog: "Every collected scrap unit gives 1 XP; printer refinements are free."
+At **11:37 AM ET**, REX MODE decided: **"scrap counts as XP, and the printer doesn't charge."** The GDD records it in the v0.6.2 changelog: "Every collected scrap unit gives 1 XP; printer refinements are free."
 
-**Decided change (Peter, 3:55 PM):** scrap still gives 1 XP, and it now also fills a spendable wallet. The **new printer and resin caster tiers cost wallet scrap**. This supersedes "the printer doesn't charge" **only for those new tiers**. Everything else from 11:37 stays:
+**Decided change (REX MODE, 3:55 PM):** scrap still gives 1 XP, and it now also fills a spendable wallet. The **new printer and resin caster tiers cost wallet scrap**. This supersedes "the printer doesn't charge" **only for those new tiers**. Everything else from 11:37 stays:
 - 1 scrap = 1 XP, levels 1–10, same thresholds (`Flow/RunState.cs:362`).
 - The free refinement charges from defeated sector bosses stay free (§1.6).
 - Ability switching at any printer stays free.
@@ -40,7 +40,7 @@ At **11:37 AM ET**, Peter decided: **"scrap counts as XP, and the printer doesn'
 
 1. **One wallet, `scrapWallet`.** Add it to `RunState`. It is separate from `Xp` and from the legacy `Scrap` field.
 2. **Income equals XP income, 1:1.** Every reward that adds XP adds the same amount to the wallet at the same moment: robot drops, squad-clear bonuses, caches, boss rewards and progression bonuses. `BossGear` intake adds nothing, as today.
-3. **Spending** subtracts from `scrapWallet` only. **No refunds on tier purchases** in MVP or Target: **DECIDED (coordinator), open to change if Peter objects**.
+3. **Spending** subtracts from `scrapWallet` only. **No refunds on tier purchases** in MVP or Target: **DECIDED (coordinator), open to change if REX MODE objects**.
 4. **Death and Retry** keep the wallet, the same way XP is kept (GDD §10.1).
 5. **New run** (`RunState.BeginRun`, `:128`) resets the wallet, both tier levels and the return anchor.
 6. **Level 10:** XP past level 10 still adds to the wallet, so late scrap still matters.
@@ -92,9 +92,9 @@ Sources: GDD §10.1 and §10.5; `sector4-miyako-stretch-spec.md` §3.4 and §5. 
 
 Collectible optional income today: **125** on the main route, **95** on the Miyako-picked route. If the Sector 3 pickups are added, **220** and **190**.
 
-### 1.5 Tier costs (DECIDED (coordinator), open to change if Peter objects)
+### 1.5 Tier costs (DECIDED (coordinator), open to change if REX MODE objects)
 
-Each machine has its base look (tier 0) and **3 purchasable tiers**, so 4 visual tiers each, inside Peter's "3–4". Tiers are bought in order on each machine.
+Each machine has its base look (tier 0) and **3 purchasable tiers**, so 4 visual tiers each, inside REX MODE's "3–4". Tiers are bought in order on each machine.
 
 | Machine | Tier | Cost | Cumulative on that machine |
 |---|---|---:|---:|
@@ -154,7 +154,7 @@ Each defeated sector girl boss grants one free refinement charge (`GearTearSeque
 | After Miyako | `sector4_postboss` (`Sector4LanternWardBootstrap.cs:105`) | **Yes** |
 | Final approach, before the Heptarch | `final_approach` (`CradleChamberBootstrap.cs:128`) | **Yes** |
 
-The final-approach printer is not a post-boss printer, but it is the last printer before the Heptarch, and on the picked route it is the first chance to spend the final 115. It also links to the base: **DECIDED (coordinator), open to change if Peter objects**.
+The final-approach printer is not a post-boss printer, but it is the last printer before the Heptarch, and on the picked route it is the first chance to spend the final 115. It also links to the base: **DECIDED (coordinator), open to change if REX MODE objects**.
 
 ### 2.2 Link and return (PROPOSED behaviour)
 
@@ -211,7 +211,7 @@ Trophies are gear on plinths, 1 × 1 m base, 1.2 m tall, with a small plaque sho
 
 On the Miyako-picked route the base ends at state 3. The first time the hero enters the base after a girl is defeated, that module's wall panel slides open, with a short 1.5 s reveal from a fixed camera (PROPOSED). Expansions follow the defeated count, saved per run from the gear-tear (`RunState.GearClaimed`, `:469`).
 
-### 3.4 Synthwave style (Peter picked Synthwave at 3:50 PM)
+### 3.4 Synthwave style (REX MODE picked Synthwave at 3:50 PM)
 
 - Cyan-dominant grid on the base floor, deep navy floor, sunset skybox outside the windows, chrome trim, low bloom.
 - The base is not a combat floor, but it still uses **no magenta**. Magenta **#E83BD0** appears only on the chosen girl's portrait (thin ring), as in GDD §14.
@@ -241,26 +241,26 @@ Reuse the gear meshes from each girl's gear-tear where they exist; otherwise use
 
 ## 4. 3D printer and resin caster tiers
 
-**DECIDED:** 3–4 visual tiers each, tied to scrap upgrades. 4 visual tiers each (base + 3), the perks below and the caster as a separate machine: **DECIDED (coordinator), open to change if Peter objects**. Visual descriptions remain placeholders.
+**DECIDED:** 3–4 visual tiers each, tied to scrap upgrades. 4 visual tiers each (base + 3), the perks below and the caster as a separate machine: **DECIDED (coordinator), open to change if REX MODE objects**. Visual descriptions remain placeholders.
 
 ### 4.1 What the resin caster is (original concept)
 
-The **resin caster** is a bench-sized machine beside the printer. It melts spare scrap and robot plating into tinted **katana resin**, then pours and cures a thin resin coat over the hero's **katana fittings**: the hilt wrap, guard and scabbard. Each tier gives a new finish and a small perk. It does not make abilities, and it is not the printer: the printer refines stolen gear, while the caster finishes the hero's own katana. The name "3D/resin printer" in GDD §2 and §10.3 refers to the one printer; this spec treats the caster as a separate machine, as Peter's request describes two machines. **Separate machine: DECIDED (coordinator), open to change if Peter objects.**
+The **resin caster** is a bench-sized machine beside the printer. It melts spare scrap and robot plating into tinted **katana resin**, then pours and cures a thin resin coat over the hero's **katana fittings**: the hilt wrap, guard and scabbard. Each tier gives a new finish and a small perk. It does not make abilities, and it is not the printer: the printer refines stolen gear, while the caster finishes the hero's own katana. The name "3D/resin printer" in GDD §2 and §10.3 refers to the one printer; this spec treats the caster as a separate machine, as REX MODE's request describes two machines. **Separate machine: DECIDED (coordinator), open to change if REX MODE objects.**
 
-### 4.2 Printer tiers (costs and benefits: DECIDED (coordinator), open to change if Peter objects; visuals: placeholder)
+### 4.2 Printer tiers (costs and benefits: DECIDED (coordinator), open to change if REX MODE objects; visuals: placeholder)
 
 | Tier | Cost | Visual (placeholder, for World and Elf) | Benefit |
 |---|---:|---|---|
 | 0 Base | — | Plain grey 4 × 4 × 6 m printer with a cyan glow strip (today's `PrinterStation.BuildVisual`, `Flow/PrinterStation.cs:68-84`) | Free refinements and ability switching, as today |
-| P1 | 100 | Adds a chrome frame and a second cyan light ring; small scrap hopper on the side | ~~Field repair: 15 HP per visit~~ (redundant: every printer now refills HP, **DECIDED (coordinator), open to change if Peter objects**, 4:36 PM). **Replacement — Mana cell (**DECIDED (coordinator), open to change if Peter objects**):** **+10 max mana** |
+| P1 | 100 | Adds a chrome frame and a second cyan light ring; small scrap hopper on the side | ~~Field repair: 15 HP per visit~~ (redundant: every printer now refills HP, **DECIDED (coordinator), open to change if REX MODE objects**, 4:36 PM). **Replacement — Mana cell (**DECIDED (coordinator), open to change if REX MODE objects**):** **+10 max mana** |
 | P2 | 160 | Adds twin filament arms and a glass front panel; hopper fills with visible scrap | **Bonus refinement:** **+1 free refinement charge**, once per run |
-| P3 | 310 | Adds a chrome crown gantry, lit cyan conduits and a slow-turning top ring | ~~Full service: full HP and posture per visit~~ (HP part redundant, 4:36 PM). **Replacement — Posture service (**DECIDED (coordinator), open to change if Peter objects**):** each printer visit resets **posture to 0**, and **+5% posture damage** from stolen signature moves |
+| P3 | 310 | Adds a chrome crown gantry, lit cyan conduits and a slow-turning top ring | ~~Full service: full HP and posture per visit~~ (HP part redundant, 4:36 PM). **Replacement — Posture service (**DECIDED (coordinator), open to change if REX MODE objects**):** each printer visit resets **posture to 0**, and **+5% posture damage** from stolen signature moves |
 
-"Printer visit" means opening any printer UI, in the base or on the route. Since the 4:36 PM coordinator call (**DECIDED (coordinator), open to change if Peter objects**), every printer visit refills HP, mana and stamina to full, with no tier needed (resources-spec.md §4).
+"Printer visit" means opening any printer UI, in the base or on the route. Since the 4:36 PM coordinator call (**DECIDED (coordinator), open to change if REX MODE objects**), every printer visit refills HP, mana and stamina to full, with no tier needed (resources-spec.md §4).
 
-**Replacement perks (**DECIDED (coordinator), open to change if Peter objects**):** P1 Mana cell gives +10 max mana, which is about half of one medium signature move. P3 Posture service resets posture at printers, which rest stops already do, and adds +5% posture damage to signature moves only, so basic katana and parry posture stay unchanged. Neither changes parry windows, telegraph timing or dodge i-frames. Costs stay **100 / 160 / 310**.
+**Replacement perks (**DECIDED (coordinator), open to change if REX MODE objects**):** P1 Mana cell gives +10 max mana, which is about half of one medium signature move. P3 Posture service resets posture at printers, which rest stops already do, and adds +5% posture damage to signature moves only, so basic katana and parry posture stay unchanged. Neither changes parry windows, telegraph timing or dodge i-frames. Costs stay **100 / 160 / 310**.
 
-### 4.3 Resin caster tiers (costs and benefits: DECIDED (coordinator), open to change if Peter objects; visuals: placeholder)
+### 4.3 Resin caster tiers (costs and benefits: DECIDED (coordinator), open to change if REX MODE objects; visuals: placeholder)
 
 | Tier | Cost | Visual (placeholder) | Finish | Benefit |
 |---|---:|---|---|---|
@@ -269,7 +269,7 @@ The **resin caster** is a bench-sized machine beside the printer. It melts spare
 | C2 | 150 | Adds a chrome hood and a second vat (amber) | **Sunset Amber** coat, plus a resin band on the scabbard | **+10 max posture** |
 | C3 | 330 | Adds a chrome pour arm, three vats and a lit curing chamber | **Deep Chrome** coat with a cyan edge line | **+5% posture damage from parries** (perfect and normal) |
 
-The caster is used only in the base (**DECIDED (coordinator), open to change if Peter objects**). Finishes apply at once and are kept on death.
+The caster is used only in the base (**DECIDED (coordinator), open to change if REX MODE objects**). Finishes apply at once and are kept on death.
 
 ### 4.4 Fairness checks (PROPOSED)
 
@@ -325,7 +325,7 @@ Assumed visits: one base round trip after each defeated girl, plus one from the 
 - Every route stays far above the 15-minute FAQ floor.
 - The picked route clears our own 30-minute floor with the final-approach visit: **30.133 min**. Without that visit it is **29.833 min**.
 
-**Coordinator decision — DECIDED (coordinator), open to change if Peter objects:** no extra squad is un-held. Both Option A squads (9 + 9 robots), and Options B and C, stay on hold.
+**Coordinator decision — DECIDED (coordinator), open to change if REX MODE objects:** no extra squad is un-held. Both Option A squads (9 + 9 robots), and Options B and C, stay on hold.
 
 | Picked-Miyako route, skilled | Calculation | Minutes |
 |---|---|---:|
@@ -391,14 +391,14 @@ Base visits are optional, so the 0.133 min (8 s) margin depends on the player ma
 ## 6. Pushback on the defaults
 
 1. **Wallet source:** agreed, but the wallet must include squad-clear bonuses, which the current `Scrap` counter misses (§1.2).
-2. **Final-approach printer:** adds the base link there too, so the last income can be spent before the Heptarch (§2.1). **DECIDED (coordinator), open to change if Peter objects**.
+2. **Final-approach printer:** adds the base link there too, so the last income can be spent before the Heptarch (§2.1). **DECIDED (coordinator), open to change if REX MODE objects**.
 3. **Caster benefit "longer parry window":** not used; it would make parries easier. Caster perks change posture only (§4.4).
 4. **Trophy "per defeated girl":** agreed, implemented per slot so any lineup works (§3.1).
 5. **Lounge portraits:** read as a portrait wall in the base's E3 lounge; the Pairing Lounge stays a cutscene set.
 
-## 7. Open questions for Peter
+## 7. Open questions for REX MODE
 
-The previous six questions were closed by the coordinator. Each answer is **DECIDED (coordinator), open to change if Peter objects**:
+The previous six questions were closed by the coordinator. Each answer is **DECIDED (coordinator), open to change if REX MODE objects**:
 
 1. **Closed:** tier costs (§1.5) and benefits (§4.2–4.3) accepted as proposed.
 2. **Closed:** the final-approach printer also links to the base.
@@ -407,9 +407,9 @@ The previous six questions were closed by the coordinator. Each answer is **DECI
 5. **Closed:** the resin caster is a separate machine from the printer.
 6. **Closed:** no extra picked-Miyako squads are un-held; the estimated skilled run is 30.133 min (§5.2).
 
-No home-base questions for Peter remain open here. Scope cuts and the remaining layout and UI details are still proposals.
+No home-base questions for REX MODE remain open here. Scope cuts and the remaining layout and UI details are still proposals.
 
-**Closed in v0.7.4 (**DECIDED (coordinator), open to change if Peter objects**):** printers refill HP too, along with mana and stamina. P1 Mana cell gives +10 max mana; P3 Posture service resets posture to 0 per printer visit and gives +5% posture damage from stolen signature moves. Costs stay 100 / 160 / 310 (§4.2).
+**Closed in v0.7.4 (**DECIDED (coordinator), open to change if REX MODE objects**):** printers refill HP too, along with mana and stamina. P1 Mana cell gives +10 max mana; P3 Posture service resets posture to 0 per printer visit and gives +5% posture damage from stolen signature moves. Costs stay 100 / 160 / 310 (§4.2).
 
 ## AI tools used
 

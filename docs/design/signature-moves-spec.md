@@ -1,6 +1,6 @@
 # Stolen signature moves — spec
 
-> **Status:** PROPOSED tuning for review by REX MODE (Peter) and the coordinator. The build itself is **DECIDED by Peter, 4:25 PM ET, Jan 1, 2027**: "yes" to building the stolen signature moves as real moves.
+> **Status:** PROPOSED tuning for review by REX MODE (REX MODE) and the coordinator. The build itself is **DECIDED by REX MODE, 4:25 PM ET, Jan 1, 2027**: "yes" to building the stolen signature moves as real moves.
 > **Written by:** Jam Game & Boss Designer (Grok Bot), Jan 1, 2027, about 4:30 PM ET.
 > **Code checked:** `claude-mode` at **`96dd68d`** (Jan 1, 4:25 PM ET) and re-checked at **`58a5f9b`** (4:28 PM ET) and **`f716ecc`** (4:33 PM ET); the ability routing, grants and input bindings are identical in all three, read from read-only exports. Paths below are under `Assets/_Game/Scripts/` unless noted.
 > **Docs checked:** `(local)` GDD v0.7.2 (§3, §4.4, §4.7, §4.8, §6.4, §8, §10.2, §13.1), all nine boss specs, `animation-clip-list.md`, `levelup-unlocks-lv3-6.md`, `player-controller-tuning.md`, `camera-spec.md`, `robot-arsenal-spec.md`, `home-base-spec.md`.
@@ -57,7 +57,7 @@ These extend the GDD §10.2 shared ability rules. They do not change them.
 12. **Heptarch.** 60% HP and 50% posture damage, inside the 90 HP per segment cap (`Bosses/HeptarchBossController.cs:691-697`). Every ability hit sets `StolenAbility = true`.
 13. **Bulwark.** Abilities not listed as breaking or bypassing its frontal shield are blocked and fire `OnPlayerAttackResolved(Blocked)` (GDD §10.2).
 14. **Safe and livestream-friendly.** Robots spark, vent and shed plating. No gore, no dismemberment.
-15. **Mana.** Signature and special moves cost mana (Peter, 4:24 PM). Costs use the bands in `resources-spec.md` §1.2 (§4). Mana is spent when the ability starts. A use refused because there is no target never starts and spends nothing. A use that is refused for lack of mana plays a short "not enough mana" HUD flash and sound and spends nothing.
+15. **Mana.** Signature and special moves cost mana (REX MODE, 4:24 PM). Costs use the bands in `resources-spec.md` §1.2 (§4). Mana is spent when the ability starts. A use refused because there is no target never starts and spends nothing. A use that is refused for lack of mana plays a short "not enough mana" HUD flash and sound and spends nothing.
 
 ## 3. The moves
 
@@ -238,7 +238,7 @@ Uses from a full level-1 bar (100): 4 medium, 2 heavy plus 1 medium, or 6 light.
 
 **Differences and notes against resources-spec:**
 1. **No numeric disagreement.** Every cost above is one of its three band values.
-2. **Reversed Tide costs 15 mana** in resources-spec §1.2, on top of its cooldown. This spec does not change that, but it matters here: once signatures move to F / R / C, V becomes Reversed Tide again, so players will use both. The coordinator decided at 4:36 PM (DECIDED (coordinator), open to change if Peter objects) that Reversed Tide's cooldown drops to 2.0 s, so mana is the main gate, and removed the level-7 reduction.
+2. **Reversed Tide costs 15 mana** in resources-spec §1.2, on top of its cooldown. This spec does not change that, but it matters here: once signatures move to F / R / C, V becomes Reversed Tide again, so players will use both. The coordinator decided at 4:36 PM (DECIDED (coordinator), open to change if REX MODE objects) that Reversed Tide's cooldown drops to 2.0 s, so mana is the main gate, and removed the level-7 reduction.
 3. resources-spec says the per-move costs "live in signature-moves-spec.md". This table is now also in resources-spec §1.2, and in GDD §4.4.1 and §10.2, so they stay in sync.
 
 ## 5. Refine levels (printer)
@@ -284,8 +284,8 @@ Refinements stay free (home-base-spec §1.6). No refinement reduces cooldowns or
 
 ## 8. Open questions
 
-1. Mana band assignment per move (light 15, medium 25, heavy 35) is PROPOSED for Peter.
+1. Mana band assignment per move (light 15, medium 25, heavy 35) is PROPOSED for REX MODE.
 2. Should the level 3 extras (Command Sweep 180° arc, Wheelstep third spin, Pocket Astrolabe 4 pierces) be kept, or should refinement stay a pure ×1.2 / ×1.4?
 3. Lantern Exchange mark colour: pale jade, or another non-reserved colour? Elf to confirm.
 4. When Miyako is fought, should Lantern Exchange go to storage (GDD §10.2) instead of replacing the equipped ability?
-5. MVP scope in GDD §10.2 lists the three Duelist abilities plus Iris and Rhea. This brief builds in Peter's priority order: Lian, Iris, Astra, then swaps.
+5. MVP scope in GDD §10.2 lists the three Duelist abilities plus Iris and Rhea. This brief builds in REX MODE's priority order: Lian, Iris, Astra, then swaps.

@@ -1,69 +1,69 @@
 # [TITLE] — Game Design Document v0.7.6 (revised draft)
 
-> **Status:** Revised draft for review by REX MODE (Peter) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
+> **Status:** Revised draft for review by REX MODE (REX MODE) and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
-> **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), Peter's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
+> **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), REX MODE's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
 
 ## Changelog v0.7.6 (Jan 1, 2027)
 
-- **More fodder robots (requested by Peter; tuning PROPOSED):** added R-11 Boar and R-12 Hawk in [fodder-roster-spec.md](fodder-roster-spec.md) §12 and [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md) §7, folded into §4.3, §9.1, §11 and [robot-arsenal-spec.md](robot-arsenal-spec.md). Both are in MVP and Target, and both are introduced in `S3-S3`. **DECIDED (Peter, 5:20 PM, via designer chat).** They follow the v0.7.5 death rules (§4.3).
+- **More fodder robots (requested by REX MODE; tuning PROPOSED):** added R-11 Boar and R-12 Hawk in [fodder-roster-spec.md](fodder-roster-spec.md) §12 and [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md) §7, folded into §4.3, §9.1, §11 and [robot-arsenal-spec.md](robot-arsenal-spec.md). Both are in MVP and Target, and both are introduced in `S3-S3`. **DECIDED (REX MODE, 5:20 PM, via designer chat).** They follow the v0.7.5 death rules (§4.3).
 - **Placement:** six slot swaps in each build replace existing fodder robots. XP/scrap remains **1,129 / 842**.
 - **Run time:** revised estimates, skilled / first-timer: MVP **37.5 / 60.9** min with Miyako fought and **31.3 / 51.2** with Miyako picked; Target **37.4 / 60.7** and **31.3 / 51.1** (§11). The previous version is backed up in `backup-v075/GDD.md`.
 - AI tools: **Grok Bot**.
 
 ## Changelog v0.7.5 (Jan 1, 2027)
 
-- **Fodder deaths — DECIDED (Peter, 4:48 PM ET, and the coordinator):** every fodder robot, R-1–R-10 and all arsenal variants, dies at **0 HP** and breaks apart mechanically, with no gore. Peter: they are mobs, and requiring a deathblow on each one would be annoying. A deathblow on a broken robot is an optional bonus, with the cut unchanged at **0.40 s**; it gives the same scrap and **+15 mana**. Only bosses remain deathblow-only (§0, §2, §4.3, §6.2, §9.1; [fodder-roster-spec.md](fodder-roster-spec.md) §5).
-- **Coordinator calls, v0.7.5:** each of the following is **DECIDED (coordinator), open to change if Peter objects**. The Spider stays hallway-only and the jump-quest Spider is kept as a documented but disabled option; all four new robots are in MVP; the added run time is fine; the dimmer accent colours go to Elf as proposals (§9.1, §11). Related questions are closed in §15.
+- **Fodder deaths — DECIDED (REX MODE, 4:48 PM ET, and the coordinator):** every fodder robot, R-1–R-10 and all arsenal variants, dies at **0 HP** and breaks apart mechanically, with no gore. REX MODE: they are mobs, and requiring a deathblow on each one would be annoying. A deathblow on a broken robot is an optional bonus, with the cut unchanged at **0.40 s**; it gives the same scrap and **+15 mana**. Only bosses remain deathblow-only (§0, §2, §4.3, §6.2, §9.1; [fodder-roster-spec.md](fodder-roster-spec.md) §5).
+- **Coordinator calls, v0.7.5:** each of the following is **DECIDED (coordinator), open to change if REX MODE objects**. The Spider stays hallway-only and the jump-quest Spider is kept as a documented but disabled option; all four new robots are in MVP; the added run time is fine; the dimmer accent colours go to Elf as proposals (§9.1, §11). Related questions are closed in §15.
 - **Run time:** revised estimates, skilled / first-timer: MVP **37.4 / 60.7** min with Miyako fought and **31.2 / 51.0** with Miyako picked; Target **37.5 / 60.7** and **31.3 / 51.0** (§11). XP/scrap remains **1,129 / 842**. The previous version is backed up in `backup-v074/GDD.md`.
 - AI tools: **Grok Bot**.
 
 ## Changelog v0.7.4 (Jan 1, 2027)
 
-- **Fodder robots (requested by Peter; tuning PROPOSED):** added R-7 Dog, R-8 Bear, R-9 Spider and R-10 Knight in [fodder-roster-spec.md](fodder-roster-spec.md) and [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md), folded into §9.1, §9.2, §10.1 and [robot-arsenal-spec.md](robot-arsenal-spec.md). They replace existing hallway robots. These four die only to a deathblow (§4.3; superseded by v0.7.5). XP/scrap remains **1,129 / 842**. Estimated run times increase slightly (§11).
-- **Coordinator calls, v0.7.4, each **DECIDED (coordinator), open to change if Peter objects**:** printer P1 gives **+10 max mana**; printer P3 resets **posture to 0 per visit** and gives **+5% posture damage from signature moves** (§10.6); from level 7, a Reversed Tide that hits at least one enemy refunds **5 mana**, replacing the level-7 cooldown reduction (§4.4.1, §10.5); HUD colours are mana **#4F7CFF** and stamina **#FF9F1C** (§4.9). Their questions are closed in §15.
+- **Fodder robots (requested by REX MODE; tuning PROPOSED):** added R-7 Dog, R-8 Bear, R-9 Spider and R-10 Knight in [fodder-roster-spec.md](fodder-roster-spec.md) and [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md), folded into §9.1, §9.2, §10.1 and [robot-arsenal-spec.md](robot-arsenal-spec.md). They replace existing hallway robots. These four die only to a deathblow (§4.3; superseded by v0.7.5). XP/scrap remains **1,129 / 842**. Estimated run times increase slightly (§11).
+- **Coordinator calls, v0.7.4, each **DECIDED (coordinator), open to change if REX MODE objects**:** printer P1 gives **+10 max mana**; printer P3 resets **posture to 0 per visit** and gives **+5% posture damage from signature moves** (§10.6); from level 7, a Reversed Tide that hits at least one enemy refunds **5 mana**, replacing the level-7 cooldown reduction (§4.4.1, §10.5); HUD colours are mana **#4F7CFF** and stamina **#FF9F1C** (§4.9). Their questions are closed in §15.
 - AI tools: **Grok Bot**.
 
 ## Changelog v0.7.3 (Jan 1, 2027)
 
-- **Stolen signature moves (Peter approved building them as real moves, 4:25 PM ET):** added [signature-moves-spec.md](signature-moves-spec.md) and [unity-brief-signature-moves.md](unity-brief-signature-moves.md). §10.2 now lists the per-move mana costs (Command Sweep 25, Wheelstep Rhythm 25, Pocket Astrolabe 25, Foldstep Draw 25, Second Step 25, Foundry Piston 35, Catchline Draw 15, Field Prism 35, Lantern Exchange 35; PROPOSED), the build status at `f716ecc`, and the slot fill order. §4.4.1 points to the assigned costs. §10.2 now records that Sector 3 granting is fixed.
+- **Stolen signature moves (REX MODE approved building them as real moves, 4:25 PM ET):** added [signature-moves-spec.md](signature-moves-spec.md) and [unity-brief-signature-moves.md](unity-brief-signature-moves.md). §10.2 now lists the per-move mana costs (Command Sweep 25, Wheelstep Rhythm 25, Pocket Astrolabe 25, Foldstep Draw 25, Second Step 25, Foundry Piston 35, Catchline Draw 15, Field Prism 35, Lantern Exchange 35; PROPOSED), the build status at `f716ecc`, and the slot fill order. §4.4.1 points to the assigned costs. §10.2 now records that Sector 3 granting is fixed.
 - **Unity integration (§13.1):** row 11 adds the signature-move routing fix. The current status adds two OPEN rows: five signature abilities fall through to the quick draw (`Player/KatanaCombatController.cs:544`) and all signatures fire from V / D-pad Right; Field Prism is an instant burst. The Miyako reward row now says the Lantern Exchange heal cap resets only on death retry.
-- **Coordinator calls, 4:36 PM ET, each DECIDED (coordinator), open to change if Peter objects:** (1) S2 gets a temporary wall-run and wall-jump trial inside the S2 jump-quest map only, never saved, from a salvaged gear shard picked up at the quest entrance that burns out at the exit (§5.1); (2) the final approach is hallway → rest → Cradle; (3) S1's skybridge moves after the city; (4) keep the current lengths (§11); (5) the ground dodge stays free (§4.9); (6) Reversed Tide's cooldown drops to **2.0 s**, so mana is the main gate, and the level-7 cooldown reduction is removed, with a replacement grant, a 5 mana refund when a Reversed Tide hits at least one enemy: **DECIDED (coordinator), open to change if Peter objects** (v0.7.4; §4.4.1, §10.5); (7) printers refill HP too, along with mana and stamina, which makes printer tier perks P1 and P3 redundant; replacement perks P1 +10 max mana and P3 posture reset per visit plus +5% posture damage from signature moves are **DECIDED (coordinator), open to change if Peter objects** (v0.7.4; [home-base-spec.md](home-base-spec.md) §4.2), with costs unchanged (§10.6). The coordinator's Unity build order is resources first, then the sector structure with Sector 4 deferred, then the signature moves (§13.1).
+- **Coordinator calls, 4:36 PM ET, each DECIDED (coordinator), open to change if REX MODE objects:** (1) S2 gets a temporary wall-run and wall-jump trial inside the S2 jump-quest map only, never saved, from a salvaged gear shard picked up at the quest entrance that burns out at the exit (§5.1); (2) the final approach is hallway → rest → Cradle; (3) S1's skybridge moves after the city; (4) keep the current lengths (§11); (5) the ground dodge stays free (§4.9); (6) Reversed Tide's cooldown drops to **2.0 s**, so mana is the main gate, and the level-7 cooldown reduction is removed, with a replacement grant, a 5 mana refund when a Reversed Tide hits at least one enemy: **DECIDED (coordinator), open to change if REX MODE objects** (v0.7.4; §4.4.1, §10.5); (7) printers refill HP too, along with mana and stamina, which makes printer tier perks P1 and P3 redundant; replacement perks P1 +10 max mana and P3 posture reset per visit plus +5% posture damage from signature moves are **DECIDED (coordinator), open to change if REX MODE objects** (v0.7.4; [home-base-spec.md](home-base-spec.md) §4.2), with costs unchanged (§10.6). The coordinator's Unity build order is resources first, then the sector structure with Sector 4 deferred, then the signature moves (§13.1).
 - AI tools: **Grok Bot**.
 
 ## Changelog v0.7.2 (Jan 1, 2027)
 
-- **Sector structure — DECIDED by Peter, 4:19 PM ET:** every sector runs **hallway map → rest checkpoint → hallway map → jump-quest map → printer + boss**, "rinse and repeat, with liberties on size of hallway maps and jump quest maps". Robots fight only in the hallways. S1's skybridge gaps become S1's jump quest (jump and dash only), S3's spiral stays S3's jump quest, S2 gets a new wall-run and wall-jump jump quest, and S4 follows the same pattern. The final approach becomes hallway → rest → Cradle (§2, §5, §8.5, §11). Full layout: [sector-structure-spec.md](sector-structure-spec.md).
-- **Resources — DECIDED by Peter, 4:24 PM ET:** rest stops "replenish mana, stamina, health"; "special moves should cost some mana, and stamina is used for the 'parkour' moves". Adds a **mana** bar for Reversed Tide and stolen signature moves, and a **stamina** bar for double jump, air dash, wall run, wall jump, cliff dive and self-catch (§3, §4.4.1, §4.9, §5, §10.1). Full spec: [resources-spec.md](resources-spec.md).
+- **Sector structure — DECIDED by REX MODE, 4:19 PM ET:** every sector runs **hallway map → rest checkpoint → hallway map → jump-quest map → printer + boss**, "rinse and repeat, with liberties on size of hallway maps and jump quest maps". Robots fight only in the hallways. S1's skybridge gaps become S1's jump quest (jump and dash only), S3's spiral stays S3's jump quest, S2 gets a new wall-run and wall-jump jump quest, and S4 follows the same pattern. The final approach becomes hallway → rest → Cradle (§2, §5, §8.5, §11). Full layout: [sector-structure-spec.md](sector-structure-spec.md).
+- **Resources — DECIDED by REX MODE, 4:24 PM ET:** rest stops "replenish mana, stamina, health"; "special moves should cost some mana, and stamina is used for the 'parkour' moves". Adds a **mana** bar for Reversed Tide and stolen signature moves, and a **stamina** bar for double jump, air dash, wall run, wall jump, cliff dive and self-catch (§3, §4.4.1, §4.9, §5, §10.1). Full spec: [resources-spec.md](resources-spec.md).
 - **Rest checkpoints** get the same instant base link and one-button return as the post-boss printers (§10.1).
-- **PROPOSED tuning:** sector sizes, squad placement, rest-stop minutes, the S2 wall-run **trial** (recommended, flagged for Peter), mana and stamina numbers, the free ground dodge and the soft-lock guard. HUD colours mana **#4F7CFF** and stamina **#FF9F1C**: **DECIDED (coordinator), open to change if Peter objects** (v0.7.4).
+- **PROPOSED tuning:** sector sizes, squad placement, rest-stop minutes, the S2 wall-run **trial** (recommended, flagged for REX MODE), mana and stamina numbers, the free ground dodge and the soft-lock guard. HUD colours mana **#4F7CFF** and stamina **#FF9F1C**: **DECIDED (coordinator), open to change if REX MODE objects** (v0.7.4).
 - **Pacing (§11):** rest stops and new jump quests add about **+1.85 / +3.15 min** skilled / first-timer when Miyako is fought and **+1.20 / +2.10** when she is picked. MVP estimates: **37.6 / 60.7** fought, **31.3 / 51.0** picked. XP unchanged at **1,129 / 842**.
-- **Signature moves:** Peter approved building the 8 stolen signature moves as real moves (4:25 PM). Per-move mana costs live in the separate signature-moves-spec.md; this GDD gives cost bands only.
+- **Signature moves:** REX MODE approved building the 8 stolen signature moves as real moves (4:25 PM). Per-move mana costs live in the separate signature-moves-spec.md; this GDD gives cost bands only.
 - AI tools: **Grok Bot**.
 
 ## Changelog v0.7.1 (Jan 1, 2027)
 
-- **Home base — decided by Peter, 3:55 PM ET ("go with your default"):** each collected scrap gives 1 XP and also fills a spendable **scrap wallet**; spending never removes XP. Every post-boss printer has an instant link to the home base, plus a one-button return to where the player left. Each defeated girl adds one base expansion and a trophy of her stolen gear (gear only). The 3D printer and the resin caster each get 3–4 visual tiers, tied to scrap upgrades (§2.1, §10.1, §10.3, §10.6).
-- **Flag — change to the 11:37 AM decision:** Peter decided at 11:37 AM: "scrap counts as XP, and the printer doesn't charge." The 3:55 PM decision supersedes "the printer doesn't charge" **for the new printer and caster tiers only**. Free refinement charges and free ability switching stay free (§10.1, §10.2, §10.5).
+- **Home base — decided by REX MODE, 3:55 PM ET ("go with your default"):** each collected scrap gives 1 XP and also fills a spendable **scrap wallet**; spending never removes XP. Every post-boss printer has an instant link to the home base, plus a one-button return to where the player left. Each defeated girl adds one base expansion and a trophy of her stolen gear (gear only). The 3D printer and the resin caster each get 3–4 visual tiers, tied to scrap upgrades (§2.1, §10.1, §10.3, §10.6).
+- **Flag — change to the 11:37 AM decision:** REX MODE decided at 11:37 AM: "scrap counts as XP, and the printer doesn't charge." The 3:55 PM decision supersedes "the printer doesn't charge" **for the new printer and caster tiers only**. Free refinement charges and free ability switching stay free (§10.1, §10.2, §10.5).
 - **PROPOSED tuning:** wallet rules, travel timings, base layout, growth states, UI, minutes and scope cuts. See [home-base-spec.md](home-base-spec.md).
 - **Unity integration (§13.1):** marked the 1,139 XP bug fixed in `686cd99` and recorded the printer's remaining retired upgrades as open.
-- **Coordinator calls — DECIDED (coordinator), open to change if Peter objects:** accepted the tier costs and perks; the final-approach printer links to the base; the resin caster is a separate machine used only in the base; no refunds on tier purchases; no extra picked-Miyako squads are needed (§10.6, §11). Camera calls recorded in §5.2.
+- **Coordinator calls — DECIDED (coordinator), open to change if REX MODE objects:** accepted the tier costs and perks; the final-approach printer links to the base; the resin caster is a separate machine used only in the base; no refunds on tier purchases; no extra picked-Miyako squads are needed (§10.6, §11). Camera calls recorded in §5.2.
 - AI tools: **Grok Bot**.
 
 ## Changelog v0.7.0 (Jan 1, 2027)
 
-- **Gameplay camera and Synthwave world style (Jan 1, 2027):** added the proposed close third-person camera, combat framing, punctuation and comfort settings (§5.2, [camera-spec.md](design/camera-spec.md)); recorded Peter's choice of Synthwave as the world style and its readability rules (§14).
+- **Gameplay camera and Synthwave world style (Jan 1, 2027):** added the proposed close third-person camera, combat framing, punctuation and comfort settings (§5.2, [camera-spec.md](design/camera-spec.md)); recorded REX MODE's choice of Synthwave as the world style and its readability rules (§14).
 
-- **Robot squad arsenal (PROPOSED tuning):** following Peter's requests at 3:32 PM and 3:34 PM ET, R-1, R-2 and R-3 receive energy blades, plasma pistols, plasma rifles, chakrams and techno-sorcery, and R-1 gains a Heavy Striker with an oversized chainsaw greatsword (§9.1–9.2). Full spec: [robot-arsenal-spec.md](robot-arsenal-spec.md).
+- **Robot squad arsenal (PROPOSED tuning):** following REX MODE's requests at 3:32 PM and 3:34 PM ET, R-1, R-2 and R-3 receive energy blades, plasma pistols, plasma rifles, chakrams and techno-sorcery, and R-1 gains a Heavy Striker with an oversized chainsaw greatsword (§9.1–9.2). Full spec: [robot-arsenal-spec.md](robot-arsenal-spec.md).
 - **Progression and pacing:** XP/scrap is unchanged at **1,129** when Miyako is fought and **842** when she is picked; level 10 is still reached before the Heptarch. Estimated run time increases by about 0.3–0.9 min (§11).
 - This is a minor version bump because it adds seven robot loadouts, new attack types and new squad token rules.
 - AI tools: **Grok Bot**.
 
 ## Changelog v0.6.9 (Jan 1, 2027)
 
-- **Miyako — decided by Peter, relayed by coordinator, 1:37 PM ET:** Miyako (G9) is **added** and **pickable**. The intro becomes **pick 1 of 9**, with Miyako as the ninth portrait. Picking her skips Sector 4, with no replacement, and lights plinth 5 with **Kaede, Mireille, Rhea, Noa and Vela**. Her heal's curse damage **can kill**, with no 1 HP floor. HP stays **3 × 340** and posture **120 / 150 / 160** (§6.2, §6.5, §7.2).
-- **Placement — Peter's decision follows the recommendation:** Sector 3 post-boss printer → **Sector 4 Lantern Ward** → drop shaft to the Bottom. This replaces the earlier placement between Sector 2 and the Crown Spire (§7.2, §8.5, §11).
+- **Miyako — decided by REX MODE, relayed by coordinator, 1:37 PM ET:** Miyako (G9) is **added** and **pickable**. The intro becomes **pick 1 of 9**, with Miyako as the ninth portrait. Picking her skips Sector 4, with no replacement, and lights plinth 5 with **Kaede, Mireille, Rhea, Noa and Vela**. Her heal's curse damage **can kill**, with no 1 HP floor. HP stays **3 × 340** and posture **120 / 150 / 160** (§6.2, §6.5, §7.2).
+- **Placement — REX MODE's decision follows the recommendation:** Sector 3 post-boss printer → **Sector 4 Lantern Ward** → drop shaft to the Bottom. This replaces the earlier placement between Sector 2 and the Crown Spire (§7.2, §8.5, §11).
 - **Curse-death fairness cue (PROPOSED):** curse chartreuse **#B6FF3B** stack pips and count, a projected-damage overlay on the HP bar with a lethal warning at least **1.0 s** before the heal resolves, heal interrupt, perfect-parry strip, ward-lantern cleanse and a curse death-screen tip (§6.5).
 - **Story, comms and banter:** updated the opening, kidnapping, comm and ending lines for the ninth pick, and added Miyako's boss banter (§6.2, §6.3, §6.6).
 - **Progression and pacing:** with Sector 4 the main path ends at **1,129 XP/scrap**; a Miyako pick ends at **842**. Level 9 arrives at the second Sector 4 squad and level 10 at the third. Static run estimates: **32.9 min skilled / 52.6 min first-timer** when she is fought, **27.5 / 44.3** when she is picked (§10.5, §11). These estimates were superseded by the in-place update below.
@@ -82,7 +82,7 @@
 - **Unity:** rechecked known issues against the latest `claude-mode` tip, **`4774a77`**, and marked each fixed or open (§13.1). Corrected stale values in [player-controller-tuning.md](player-controller-tuning.md).
 - **Audio and animation:** recorded the shutdown, Rhea overdrive, Mireille echo and Noa fan-burst audio decisions. Stingers now route to `SFX/Stingers`; the Music bus contains only `Music_Sector` and `Music_Boss` (§4.3, §4.5, §6.6, §8.1, §13). Linked the 271-clip animation list (§14).
 - **Ending capture option (PROPOSED):** added **"Hide ending subtitles"** for trailer capture, toggled by F9 and the pause menu, default off (§3, §7.4, §11.2).
-- **Trailer — decided by Peter:** the trailer ends on the mask reveal, with the optional line "The masquerade ends." (§7.4, §11.2).
+- **Trailer — decided by REX MODE:** the trailer ends on the mask reveal, with the optional line "The masquerade ends." (§7.4, §11.2).
 - AI tools: **Grok Bot**.
 
 ## Changelog v0.6.7 (Jan 1, 2027)
@@ -109,8 +109,8 @@
 
 ## Changelog v0.6.4 (Jan 1, 2027)
 
-- **MVP decisions (Peter, Jan 1):** accepted removal of the extra MVP squads now that Sector 2 ships, and slot 2 boss health of **2 × 280 HP in MVP / 2 × 360 HP in Target**. Updated the GDD and related specs and closed these items in §15.
-- **Schedule (Peter, Jan 1):** full scope, no cuts. Keep **21 person-days** and parallelize across bots and cloud agents. The previous 18-day cuts are now only an ordered late fallback (§7.3, `schedule-check.md`).
+- **MVP decisions (REX MODE, Jan 1):** accepted removal of the extra MVP squads now that Sector 2 ships, and slot 2 boss health of **2 × 280 HP in MVP / 2 × 360 HP in Target**. Updated the GDD and related specs and closed these items in §15.
+- **Schedule (REX MODE, Jan 1):** full scope, no cuts. Keep **21 person-days** and parallelize across bots and cloud agents. The previous 18-day cuts are now only an ordered late fallback (§7.3, `schedule-check.md`).
 - **Parallel work:** added `parallel-work-breakdown.md` with complete-run milestones, owner queues, substitute fallbacks and missing specs (§7.2, §12).
 - Reconciled against `claude-mode` at `f3ef876`: the committed v0.6.3 GDD and design specs matched the working copies.
 
@@ -123,8 +123,8 @@
 
 ## Changelog v0.6.2 (Jan 1, 2027)
 
-- **Scrap is XP — decided by Peter:** adopted Option 1. Every collected scrap unit gives 1 XP; printer refinements are free. Retired the separate-currency option and printer purchases (§2.1, §10).
-- **MVP Sector 2 — decided by Peter:** MVP now includes a shortened Foundry, Iris in slot 2 and the acrobatics pack. Removed the MVP Sector 3 acrobatics bypass. Added `sector2-greybox-spec.md` (§5.1, §6.2, §7, §8.2, §12, §13.1).
+- **Scrap is XP — decided by REX MODE:** adopted Option 1. Every collected scrap unit gives 1 XP; printer refinements are free. Retired the separate-currency option and printer purchases (§2.1, §10).
+- **MVP Sector 2 — decided by REX MODE:** MVP now includes a shortened Foundry, Iris in slot 2 and the acrobatics pack. Removed the MVP Sector 3 acrobatics bypass. Added `sector2-greybox-spec.md` (§5.1, §6.2, §7, §8.2, §12, §13.1).
 - **Run length corrected:** 20–33 minutes is QA's current run estimate (about 20.5 min skilled, about 33 min first clear), not a target. Kept the 30+ minute floor and 45–60 minute target; updated pacing estimates (§10.5, §11, §15).
 - **Boss documentation:** labelled `boss-sector2-rhea.md` as the slot 2 substitute spec and added a dedicated Iris boss spec as the next document (§15).
 
@@ -133,22 +133,22 @@
 - **Starter moveset:** defined the minimal protagonist kit for an immediate playtest build: single jump, three light attacks, one heavy, Reversed Tide quick draw and dodge dash, with existing parry/guard unchanged (§4.7).
 - **Fixed boss progression:** fixed slots replace random lineups. Default **Lian → Iris → Astra → Heptarch Engine**. Iris moves to Sector 2; Astra retains the Titan phase (§7, §8).
 - **Stolen abilities and traversal:** boss gear now grafts onto the hero and grants abilities. Slot 1 grants double jump; slot 2 grants Iris's acrobatics pack (§5.1, §10.2).
-- **Level progression (PROPOSED):** levels 1–10 unlock stats and moves. Recommended single currency: scrap is XP, pending Peter's decision (§10.5).
-- **Game feel and hooks (PROPOSED):** added combat feedback, collection and unlock presentation adapted from Peter's two reference threads (§4.8).
+- **Level progression (PROPOSED):** levels 1–10 unlock stats and moves. Recommended single currency: scrap is XP, pending REX MODE's decision (§10.5).
+- **Game feel and hooks (PROPOSED):** added combat feedback, collection and unlock presentation adapted from REX MODE's two reference threads (§4.8).
 - **Character creation:** decided: colour only. The hero keeps one ambiguous, faceless design and the existing six hair colours (§2.1).
 - Unity changes are in §13.1; conflicts and decisions are in §15.
 
 ## Changelog v0.6.0 (Jan 1, 2027)
 
-- **Astral left hand (Peter's protagonist change):** replaces the hero's mechanical salvage gauntlet with a glowing, translucent cyan astral left hand with constellation lines, ending at a tech cuff on the wrist. Scrap intake VFX are now constellation threads; the event, radius and pull time are unchanged. The clipping flag is closed because the hand is about the same size as his right hand (§2.1, §5, §6.1, §10).
+- **Astral left hand (REX MODE's protagonist change):** replaces the hero's mechanical salvage gauntlet with a glowing, translucent cyan astral left hand with constellation lines, ending at a tech cuff on the wrist. Scrap intake VFX are now constellation threads; the event, radius and pull time are unchanged. The clipping flag is closed because the hand is about the same size as his right hand (§2.1, §5, §6.1, §10).
 - **Boss gear-tear and stripped state (PROPOSED timings):** after each sector boss's final deathblow, the astral hand removes her signature armor and tech to unlock the printer blueprint. She remains fully clothed in an original full-coverage plug suit (§2.2, §2.3). Unity changes are listed in §13.1.
 - **Outfit guidance changed:** the earlier requirement that all characters wear fully clothed combat outfits now allows personality-based, Twitch-streamable outfits. Midriff, shoulders, shorts and tasteful cleavage are allowed; nudity and sheer or see-through clothing are not, and all characters remain clearly adult (§0, §14). The gear-stripped state still uses the full-coverage plug suit.
 
 ## Changelog v0.5.9 (Jan 1, 2027)
 
-- **Tempo flag closed:** Sector 1 and the Lian (Boss #1) fight stay at **180 BPM**, with the existing **5.33 s** first intro, **2.67 s** retry and **2.67 s** transition. The v0.5.8 line that put MVP Sector 1 and Sector 3 both at 150 BPM is corrected: Sector 3 (Astra) stays at 150 BPM, with the Titan phases in half time (75 BPM feel). Music production is on hold while Peter and Elf decide who owns it, so every tempo in these docs is a timing target, not a final track (§8.1, §8.3).
+- **Tempo flag closed:** Sector 1 and the Lian (Boss #1) fight stay at **180 BPM**, with the existing **5.33 s** first intro, **2.67 s** retry and **2.67 s** transition. The v0.5.8 line that put MVP Sector 1 and Sector 3 both at 150 BPM is corrected: Sector 3 (Astra) stays at 150 BPM, with the Titan phases in half time (75 BPM feel). Music production is on hold while REX MODE and Elf decide who owns it, so every tempo in these docs is a timing target, not a final track (§8.1, §8.3).
 - **Rhea jazz timing:** Rhea's attacks are no longer tied to the beat. The 160 BPM swing groove stays only as PROPOSED ambience. Added swung and syncopated timing, delayed and rushed swings, and a stop-time hold before her big super-armor punch, with new events `OnBossStopTimeStart` and `OnBossStopTimeRelease`. Her intro, retry and transition become fixed seconds (6.00 / 3.00 / 3.00 s). Super armor rules are unchanged (§8.2, `boss-sector2-rhea.md` §13).
-- **Protagonist (Peter's spec):** faceless self-insert with a 6-swatch hair-colour picker, katana at the left hip and an original salvage gauntlet on the left arm. Scrap intake pulls scrap from defeated enemies; "tech parts" is a cosmetic term, not a second currency. Conflicts and recommended resolutions are listed in §2.1.
+- **Protagonist (REX MODE's spec):** faceless self-insert with a 6-swatch hair-colour picker, katana at the left hip and an original salvage gauntlet on the left arm. Scrap intake pulls scrap from defeated enemies; "tech parts" is a cosmetic term, not a second currency. Conflicts and recommended resolutions are listed in §2.1.
 
 ## Changelog v0.5.8 (Jan 1, 2027)
 
@@ -158,8 +158,8 @@
 - **Energy rings:** traversal hazards on tiers 1 and 3 only, never in the Titan arena (§8.6).
 - **Titan Core absorb:** `OnTitanCoreAbsorbed` fires at **1.72 s** into the 6.40 s P1→P2 growth transition. P2→P3 has no second absorb (§8.3).
 - **Spectacle assist window:** normal prompt 0.60 s, then a 0.15 s ramp (0.75 s tail). With assist the prompt lasts 0.90 s = 0.60 s slow-mo + 0.15 s ramp + 0.15 s real-time grace (§8.3).
-- **Tempo (Audio):** Astra stays at 150 BPM, with the Titan phases in half time (75 BPM feel). In MVP, Sector 1 and Sector 3 are both at 150 BPM. This conflicts with Boss #1's 180 BPM timings, which stay unchanged until Audio and Peter decide (§8.1, §8.3). **Superseded in v0.5.9:** Sector 1 and Boss #1 stay at 180 BPM.
-- **Locked fighting styles (Peter's roster list):** each girl now has her own kit inside her sector slot (§6.1, §6.4). Rhea gains super armor (§8.2). Noa keeps the Sector 2 slot with a twin-revolver gun-kata kit. Kaede, Lian and Mireille get separate Duelist kits; Kaede has no spectral blades. Iris and Vela get separate Conductor kits and keep the Titan phase. Miyako (G9) is an optional stretch ninth boss, out of MVP (§6.5). Added a per-girl audio hook list (§6.6). Fixed vs random draw and the full personality mapping stay open.
+- **Tempo (Audio):** Astra stays at 150 BPM, with the Titan phases in half time (75 BPM feel). In MVP, Sector 1 and Sector 3 are both at 150 BPM. This conflicts with Boss #1's 180 BPM timings, which stay unchanged until Audio and REX MODE decide (§8.1, §8.3). **Superseded in v0.5.9:** Sector 1 and Boss #1 stay at 180 BPM.
+- **Locked fighting styles (REX MODE's roster list):** each girl now has her own kit inside her sector slot (§6.1, §6.4). Rhea gains super armor (§8.2). Noa keeps the Sector 2 slot with a twin-revolver gun-kata kit. Kaede, Lian and Mireille get separate Duelist kits; Kaede has no spectral blades. Iris and Vela get separate Conductor kits and keep the Titan phase. Miyako (G9) is an optional stretch ninth boss, out of MVP (§6.5). Added a per-girl audio hook list (§6.6). Fixed vs random draw and the full personality mapping stay open.
 - **Lounge and home base:** adopted the hatch mechanism, shaft depth, boss step-back beats, home-base lift, cache size and home-base materials from World's v0.5.7 blockouts; removed the proposed marks from the drone exit, hero exit, lift and cache (§6.2.1, §10.1, §10.3).
 
 ## Changelog v0.5.7 (Jan 1, 2027)
@@ -177,7 +177,7 @@
 - **Brawler lock-on:** `lockOnReleaseDistance` is 30 m, so lock-on never drops inside the 28 m arena (§8).
 - **Giant stomp (proposed):** a red Phase 2–3 Titan move, added in the Astra spec. It's listed here so §8.3 and the spec agree.
 - **Telegraph colours:** both new specs cite the existing scheme (white `#FFFFFF` parryable, red `#E0402F` unparryable; §8, §9.1). Only their per-attack assignments are new.
-- **Open decision, fixed vs random bosses (Peter and Elf):** on the Jan 1 call Peter floated assigning the girls to fixed roles. §7.2's seeded random draw stays in force until he and Elf decide. The Rhea and Astra specs are written as fixed sector bosses, and each has a section on what changes if fixed assignment is adopted.
+- **Open decision, fixed vs random bosses (REX MODE and Elf):** on the Jan 1 call REX MODE floated assigning the girls to fixed roles. §7.2's seeded random draw stays in force until he and Elf decide. The Rhea and Astra specs are written as fixed sector bosses, and each has a section on what changes if fixed assignment is adopted.
 
 ## Changelog v0.5.5 (Jan 1, 2027)
 
@@ -232,7 +232,7 @@
 | Topic | Decision in this draft |
 |---|---|
 | Core loop | Traverse a shattered megastructure → fight robot squads → collect scrap to level up → boss duel → steal and refit her gear → refine stolen abilities at a 3D printer → next sector. |
-| Boss count | **3 sector bosses + 1 shared final boss** per run in both MVP and Target. MVP uses a shortened Sector 2. Stretch adds a 4th sector slot: **Sector 4, the Lantern Ward**, with Miyako (G9), decided by Peter (v0.6.9). It is built after Target. |
+| Boss count | **3 sector bosses + 1 shared final boss** per run in both MVP and Target. MVP uses a shortened Sector 2. Stretch adds a 4th sector slot: **Sector 4, the Lantern Ward**, with Miyako (G9), decided by REX MODE (v0.6.9). It is built after Target. |
 | 8-girl problem | **Modular boss framework with fixed slots.** Default Lian → Iris → Astra; the next girl in the picked girl's slot replaces her (§7). Estimated boss and main-cast cost before v0.6.1 additions: 25 person-days (MVP 18, previously). The shared final boss is the rivals' war engine, the Heptarch Engine. |
 | Giant-punch spectacle | **Owned by the Sector 3 slot (Crown Spire).** Whoever guards Sector 3 draws power from the spire's Titan Core, grows and throws the slow-mo giant punch. It happens for every pick, and the final boss repeats it. The core sits in her right gauntlet/bracer. |
 | Campaign direction | **Continuous descent:** Pairing Lounge → T0 tutorial lane → home-base printer room → Skybridge Causeway → Foundry Stacks (shortened in MVP) → inverted Crown Spire → the Bottom (Cradle Chamber). See §6.2. |
@@ -240,7 +240,7 @@
 | Boss death | **Deathblow only.** A boss reaching 0 HP is forced into a posture break with a deathblow prompt that does not expire. |
 | Powerhouse boss | Rebuilt as an original **industrial forge-brawler** archetype. No resemblance to any real person or existing character, and no borrowed quotes. |
 | Pacing | **~54.5 min** first-run target (range 45–60). Fast, skilled run ≈ 35 min, still above the 30-min floor. |
-| Progression | Levels 1–10 plus stolen abilities and slot-based traversal packs (§10.5). Scrap is XP (Peter, 11:37 AM) and also fills a spendable wallet for the home-base printer and resin caster tiers (Peter, 3:55 PM; §10.6). No "pick 1 of 3" level-ups. |
+| Progression | Levels 1–10 plus stolen abilities and slot-based traversal packs (§10.5). Scrap is XP (REX MODE, 11:37 AM) and also fills a spendable wallet for the home-base printer and resin caster tiers (REX MODE, 3:55 PM; §10.6). No "pick 1 of 3" level-ups. |
 | Content | Personality-based, Twitch-streamable outfits (§14), stylized non-gory violence (sparks, parts, shutdown), stream-safe. |
 
 ---
@@ -280,12 +280,12 @@ NEXT SECTOR ... → FINAL BOSS → RESCUE → MASK-SLIP ENDING
 - Combat: read telegraphs, parry instead of dodging when safe, reduce fodder robots to 0 HP, and use deathblows to kill bosses.
 - Progression: gain levels from collected scrap and refine stolen abilities before the next boss.
 
-**Session structure:** linear sectors connected by traversal lanes. **v0.7.2 — DECIDED (Peter, 4:19 PM):** each sector runs **hallway map → rest checkpoint → hallway map → jump-quest map → printer + boss**; robots fight only in the hallways. Each sector ends at a boss gate with a printer checkpoint just before it. Death respawns at the last checkpoint (printer, rest checkpoint, jump-quest start or sector start) with scrap kept; deaths during a boss fight respawn at the boss gate checkpoint (§4.3).
+**Session structure:** linear sectors connected by traversal lanes. **v0.7.2 — DECIDED (REX MODE, 4:19 PM):** each sector runs **hallway map → rest checkpoint → hallway map → jump-quest map → printer + boss**; robots fight only in the hallways. Each sector ends at a boss gate with a printer checkpoint just before it. Death respawns at the last checkpoint (printer, rest checkpoint, jump-quest start or sector start) with scrap kept; deaths during a boss fight respawn at the boss gate checkpoint (§4.3).
 
 
 ### 2.1 Protagonist, astral left hand and scrap intake (v0.6.0)
 
-Source: Peter's protagonist spec. The v0.5.9 placeholder sheets at `concept-art/placeholders/2027-01-01/turnarounds/protagonist/` on `claude-mode` remain the references for his face, build and hair colours only. His left hand now follows the v0.6.0 description below; the v2 art shows the astral hand. All new UI and values below are **PROPOSED**.
+Source: REX MODE's protagonist spec. The v0.5.9 placeholder sheets at `concept-art/placeholders/2027-01-01/turnarounds/protagonist/` on `claude-mode` remain the references for his face, build and hair colours only. His left hand now follows the v0.6.0 description below; the v2 art shows the astral hand. All new UI and values below are **PROPOSED**.
 
 **Look**
 - Faceless self-insert: eyes hidden by his bangs, generic medium-short hair, average build. Clearly adult. Livestream-safe.
@@ -324,12 +324,12 @@ Source: Peter's protagonist spec. The v0.5.9 placeholder sheets at `concept-art/
 
 | # | Conflict | Recommendation |
 |---|---|---|
-| 1 | "He brings them back to base" vs printers at in-sector checkpoints (K1 printer rooms with K2 exit corridors, and post-boss printers) | **Keep the in-sector printers.** The home base is where he learns the printer after T0. Later printers are forward outposts of the same network. Every printer refines stolen abilities. **Decided (Peter, 3:55 PM):** every post-boss printer offers an instant link back to the home base, plus a one-button return to the spot the player left. No return trips on foot: the campaign is a continuous descent and the §11 pacing has no room for them (§10.6) |
+| 1 | "He brings them back to base" vs printers at in-sector checkpoints (K1 printer rooms with K2 exit corridors, and post-boss printers) | **Keep the in-sector printers.** The home base is where he learns the printer after T0. Later printers are forward outposts of the same network. Every printer refines stolen abilities. **Decided (REX MODE, 3:55 PM):** every post-boss printer offers an instant link back to the home base, plus a one-button return to the spot the player left. No return trips on foot: the campaign is a continuous descent and the §11 pacing has no room for them (§10.6) |
 | 2 | Boss-gear drops vs astral-hand intake | Boss gear is separate from scrap. After the final deathblow, the astral hand takes the boss's signature gear in §2.2 and the hero refits it onto his own equipment, gaining her ability (§10.2). It is not converted into XP or scrap. A boss's reward fires once and stays granted across deaths and loads |
 | 3 | "Tech parts" as a possible second currency | **No second currency.** Scrap is XP. "Tech parts" is a cosmetic term for scrap fragments. Boss gear is stored as refitted equipment (§10.5) |
-| 4 | The earlier quick hero setup also offered an **optional name** (§6.2 beat 1) | Removed in v0.5.9 because hair colour is the only customization. Peter can restore the name field if he considers it separate from appearance |
+| 4 | The earlier quick hero setup also offered an **optional name** (§6.2 beat 1) | Removed in v0.5.9 because hair colour is the only customization. REX MODE can restore the name field if he considers it separate from appearance |
 | 5 | Earlier "hair-color toggle (3–4 colors)" and hair-color polish listed under Stretch (§12) | **PROPOSED:** ship the basic 6-swatch picker and basic scrap-intake VFX in MVP; keep extra polish as stretch |
-| 6 | Wrist cuff vs v2 protagonist art | Peter's text puts the tech cuff **on the wrist**, which is the game spec. The v2 protagonist sheet places the cuff below the elbow and extends the astral effect over the forearm. Recommend moving the cuff to the wrist in the model |
+| 6 | Wrist cuff vs v2 protagonist art | REX MODE's text puts the tech cuff **on the wrist**, which is the game spec. The v2 protagonist sheet places the cuff below the elbow and extends the astral effect over the forearm. Recommend moving the cuff to the wrist in the model |
 
 ---
 
@@ -428,7 +428,7 @@ The same rule applies in §4.1, §4.5 and §10.5.
 
 Rebinding in settings (target tier).
 
-**Resources (v0.7.2, DECIDED by Peter, 4:24 PM; costs PROPOSED):** no new buttons. **Mana** powers Reversed Tide (V / D-pad Right) and the stolen-ability slots (F, R, C). **Stamina** powers double jump, air dash, wall run, wall jump, cliff dive and self-catch on the existing movement buttons. Basic katana attacks, parry, guard, single jump and the ground dodge stay free. See §4.4.1 and §4.9.
+**Resources (v0.7.2, DECIDED by REX MODE, 4:24 PM; costs PROPOSED):** no new buttons. **Mana** powers Reversed Tide (V / D-pad Right) and the stolen-ability slots (F, R, C). **Stamina** powers double jump, air dash, wall run, wall jump, cliff dive and self-catch on the existing movement buttons. Basic katana attacks, parry, guard, single jump and the ground dodge stay free. See §4.4.1 and §4.9.
 
 ---
 
@@ -509,7 +509,7 @@ Both the player and every enemy have a **posture meter** that fills toward a bre
 - **Prompt and range:** normal deathblows require the player to be within 2.2 m (in Titan Phases 2–3, measured to the gauntlet core; §8.3). For a forced break, pressing Deathblow within 6.0 m dashes the hero to the boss in **0.12 s**, reading `deathblowApproachTime` from [`player-controller-tuning.md`](design/player-controller-tuning.md) §7.4, which owns player movement values; beyond that, an on-screen marker points to her. Only a fresh Deathblow press triggers it.
 - Every deathblow is stylized: a flash, a cut through armor or a core lock, sparks and a shutdown. No gore.
 
-**Robots — DECIDED (Peter, 4:48 PM ET, and the coordinator):** **every fodder robot dies immediately at 0 HP**, including R-1–R-6 Striker, Lancer, Gunner, Bulwark, Drone and Captain, all arsenal variants, R-7–R-10 Dog, Bear, Spider and Knight, and R-11 Boar and R-12 Hawk. It breaks apart into mechanical plates, grey metal chips and warm-white sparks, with no gore. Fodder robots never enter a forced break.
+**Robots — DECIDED (REX MODE, 4:48 PM ET, and the coordinator):** **every fodder robot dies immediately at 0 HP**, including R-1–R-6 Striker, Lancer, Gunner, Bulwark, Drone and Captain, all arsenal variants, R-7–R-10 Dog, Bear, Spider and Knight, and R-11 Boar and R-12 Hawk. It breaks apart into mechanical plates, grey metal chips and warm-white sparks, with no gore. Fodder robots never enter a forced break.
 
 A **bonus deathblow** is optional while a fodder robot is in its 3.0 s posture break. The cut remains at **0.40 s** and the whole deathblow at **0.90 s**; it has the existing hit-stop and camera shake plus a larger spark burst. Both kills give the same scrap. A fodder deathblow gives **+15 mana**; death at 0 HP gives no direct mana. There is no bonus scrap ([fodder-roster-spec.md](fodder-roster-spec.md) §5; [resources-spec.md](resources-spec.md) §1.3). **Only bosses are deathblow-only.**
 
@@ -525,7 +525,7 @@ A **bonus deathblow** is optional while a fodder robot is in its 3.0 s posture b
 Mana replaces Focus as the resource for special moves. Full spec: [resources-spec.md](resources-spec.md) §1.
 
 - **Max mana:** **100** at level 1, **+5 per level**, **145** at level 10.
-- **Costs:** Reversed Tide **15**, with a **2.0 s** cooldown at every level (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM; was 4.0 s, 3.0 s from level 7). Mana is the main gate. The level-7 reduction is removed; replacement (**DECIDED (coordinator), open to change if Peter objects**): a Reversed Tide that hits at least one enemy refunds **5 mana**. Signature moves use bands: **light 15**, **medium 25**, **heavy 35**; per-move costs live in [signature-moves-spec.md](signature-moves-spec.md) §4: Command Sweep 25, Wheelstep Rhythm 25, Pocket Astrolabe 25, Foldstep Draw 25, Second Step 25, Foundry Piston 35, Catchline Draw 15, Field Prism 35, Lantern Exchange 35 (PROPOSED). Level-up moves cost no mana.
+- **Costs:** Reversed Tide **15**, with a **2.0 s** cooldown at every level (**DECIDED (coordinator), open to change if REX MODE objects**, 4:36 PM; was 4.0 s, 3.0 s from level 7). Mana is the main gate. The level-7 reduction is removed; replacement (**DECIDED (coordinator), open to change if REX MODE objects**): a Reversed Tide that hits at least one enemy refunds **5 mana**. Signature moves use bands: **light 15**, **medium 25**, **heavy 35**; per-move costs live in [signature-moves-spec.md](signature-moves-spec.md) §4: Command Sweep 25, Wheelstep Rhythm 25, Pocket Astrolabe 25, Foldstep Draw 25, Second Step 25, Foundry Piston 35, Catchline Draw 15, Field Prism 35, Lantern Exchange 35 (PROPOSED). Level-up moves cost no mana.
 - **Gains:** **+6** per perfect parry, **+15** per deathblow (fodder robot or boss segment). A fodder robot killed at 0 HP gives no direct mana. Full at rest checkpoints, printers, respawn and Retry.
 - Not enough mana: the move does not start and no cooldown starts.
 - Focus stays in saves for compatibility but is hidden and not spent.
@@ -695,7 +695,7 @@ Status below refers to **Unity commit 4f55c04**. New or changed values are **PRO
 
 - **Light string:** existing 0.20 s input buffer; the next light starts 0.05 s into recovery. Light range 2.2 m, heavy range 2.5 m. Forward steps stop at walls, ledges and 1.0 m before an enemy. The light and heavy timings and damage match `CombatTuning.cs`; add the fixed forward steps to `KatanaCombatController.cs`.
 - **Heavy:** one hit, fired on press with no charge at levels 1–3. It breaks Bulwark frontal shields. A second heavy hit is not needed for this build. From level 4, Heavy fires on release: **Anvil Rise** after holding 0.60 s, otherwise the normal heavy (§3, §10.5). Holding never auto-repeats.
-- **Quick draw — Reversed Tide:** on the ground, one press sheathes the katana (0.20 s), returns it in one fast horizontal cut across a **3.0 m long, 1.5 m wide** area in front of the hero, and recovers. The 20 damage and 22 posture apply once to each enemy in that area, up to 3. **Cooldown 2.0 s from the press** (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM; was 4.0 s), plus **15 mana** (§4.4.1). No Focus cost and no charge. The hero gets **no i-frames**. A Bulwark's frontal shield **blocks** it. Ordinary enemies do not parry it; **Mireille's existing counter stance still counters it**, as it counters other attacks. It does not show a white or red enemy telegraph. An incoming hit during startup interrupts it; the cooldown still runs. Starts only from idle, running or attack recovery. Stop at walls and ledges.
+- **Quick draw — Reversed Tide:** on the ground, one press sheathes the katana (0.20 s), returns it in one fast horizontal cut across a **3.0 m long, 1.5 m wide** area in front of the hero, and recovers. The 20 damage and 22 posture apply once to each enemy in that area, up to 3. **Cooldown 2.0 s from the press** (**DECIDED (coordinator), open to change if REX MODE objects**, 4:36 PM; was 4.0 s), plus **15 mana** (§4.4.1). No Focus cost and no charge. The hero gets **no i-frames**. A Bulwark's frontal shield **blocks** it. Ordinary enemies do not parry it; **Mireille's existing counter stance still counters it**, as it counters other attacks. It does not show a white or red enemy telegraph. An incoming hit during startup interrupts it; the cooldown still runs. Starts only from idle, running or attack recovery. Stop at walls and ledges.
 - **Dodge dash:** keep 5.0 m, 0.18 s, and the **0.45 s cooldown measured from dash start**, shared by ground and air. Change only the i-frames to **0.00–0.20 s (PROPOSED)**. Previously, and in Unity at 4f55c04, they were **0.05–0.22 s**: 0.17 s total, including **0.04 s after** movement ended. The new window starts immediately, lasts 0.20 s and ends 0.02 s after movement ends. It avoids red and white attacks. Cancelling the dash or hitting a wall does not extend it. The **0.12 s deathblow approach dash** is part of the existing invulnerable deathblow (§4.3); it does not use or reset the dodge cooldown.
 - **Difference from Kaede's Foldstep Draw:** Reversed Tide is a forward draw-cut with no teleport, a fixed 1.5 m step, 3.0 m hit area and 2.0 s cooldown (v0.7.3). Foldstep Draw **blinks up to 5 m behind a targeted enemy**, then makes a stronger cut for 28 damage / 30 posture on a 7.0 s cooldown. Kaede's blink gets behind Bulwark shields and targets up to 5 m away.
 - **Dodge and Kaede:** the dodge moves in a straight line, stops at enemies and walls, and deals no damage. It does not reposition behind a target. Kaede's ability remains useful for closing distance and reaching an enemy's back. Neither the dodge nor the starter quick draw is a traversal teleport.
@@ -716,7 +716,7 @@ The first four items are the **minimum first friends playtest: introduce the sta
 
 ### 4.8 Game feel and hooks (v0.6.1, PROPOSED)
 
-Source: **`mapping.md`**, the card-by-card review of Peter's three reference threads. **D** = design-thread card; **F** = game-feel card. This section includes the Designer-owned USE items and related implementation items. New values are **PROPOSED**. Preserve white and red for enemy telegraphs, magenta for the chosen girl, purple for interactions and gold for scrap caches.
+Source: **`mapping.md`**, the card-by-card review of REX MODE's three reference threads. **D** = design-thread card; **F** = game-feel card. This section includes the Designer-owned USE items and related implementation items. New values are **PROPOSED**. Preserve white and red for enemy telegraphs, magenta for the chosen girl, purple for interactions and gold for scrap caches.
 
 **Fixed progression:** levels advance **sequentially from 1 to 10** with the fixed unlocks in §10.5. There is **no pick-one-of-three** and no upgrade choice during combat (D5).
 
@@ -794,9 +794,9 @@ Full spec: [resources-spec.md](resources-spec.md) §2–3.
 | Single jump, ground dodge, ledge grab, rails, lifts | **0** |
 | Regeneration | Grounded, after **0.25 s**, **50 per second**; none in the air or on a wall |
 
-- **Dodge:** the ground dodge stays **free** (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM), because it answers red attacks and already has i-frames and a 0.45 s cooldown. Only the air dash, the parkour use of the same button, costs stamina.
+- **Dodge:** the ground dodge stays **free** (**DECIDED (coordinator), open to change if REX MODE objects**, 4:36 PM), because it answers red attacks and already has i-frames and a 0.45 s cooldown. Only the air dash, the parkour use of the same button, costs stamina.
 - **Soft-lock guard:** jump-quest starts, landing pads (after 0.25 s standing), fall recovery and respawn refill stamina to full; a move required by the current gap is never refused for low stamina. Each required chain between pads costs at most **60**.
-- **HUD:** colours mana **#4F7CFF** and stamina **#FF9F1C** (**DECIDED (coordinator), open to change if Peter objects**); labelled placement under posture in the top-left panel remains **PROPOSED**.
+- **HUD:** colours mana **#4F7CFF** and stamina **#FF9F1C** (**DECIDED (coordinator), open to change if REX MODE objects**); labelled placement under posture in the top-left panel remains **PROPOSED**.
 
 ---
 
@@ -829,7 +829,7 @@ Camera: third-person orbit, 4.5 m behind, collision pull-in, lock-on for combat.
 
 - **External pull input (PROPOSED):** the player controller accepts one **external horizontal velocity** vector, used by Vela's gravity well (§6.4). Add it after normal movement integration, then resolve collisions and clamp to the arena. Ignore it during the 0.18 s dodge or air dash; apply it in the air without changing vertical physics; during a wall run apply only its component along the wall. Within 1.0 m of the arena perimeter, Vela's well applies no pull. Clear the input when the well ends and on break, stagger, misfire, deathblow, player death or reset. It does not change facing, lock inputs, consume dashes or reset jumps.
 
-**Traversal lanes:** each sector is a linear corridor (2–3 min) with 1–2 optional side caches. **v0.7.2 (DECIDED, Peter, 4:19 PM):** each sector is split into hallway A → rest checkpoint → hallway B → jump-quest map → printer + boss ([sector-structure-spec.md](sector-structure-spec.md)). Each later sector teaches the traversal power stolen from the previous boss (§5.1).
+**Traversal lanes:** each sector is a linear corridor (2–3 min) with 1–2 optional side caches. **v0.7.2 (DECIDED, REX MODE, 4:19 PM):** each sector is split into hallway A → rest checkpoint → hallway B → jump-quest map → printer + boss ([sector-structure-spec.md](sector-structure-spec.md)). Each later sector teaches the traversal power stolen from the previous boss (§5.1).
 
 ### 5.1 Traversal unlocks and gating (v0.6.1)
 
@@ -842,7 +842,7 @@ Traversal powers come only from boss steals and are **permanently available in p
 | **Wall jump** | Whoever fills **slot 2** | `OnAbilityAcquired(WallJump, girlId, 2)` | Jump during a wall run: **2.2 m** high, **6 m/s** away from the wall. Without along-wall input, launch angle is **62.6° above horizontal**. With along-wall input, also **8.0 m/s** tangent. Up to 3 wall runs per airtime |
 | **Cliff dive and self-catch** | Whoever fills **slot 2** | `OnAbilityAcquired(CliffDiveSelfCatch, girlId, 2)` | **PROPOSED:** dive from an edge when solid ground is at least **6 m** below. Walking off a marked dive cliff starts the dive after coyote time; elsewhere, press **Left Ctrl / L3** while airborne. After a **0.10 s** tuck, descend at **10 m/s** and move forward at up to **4 m/s**. Press **Jump** from **0.10 s after the dive starts until 0.2 m above the ground** to self-catch |
 
-- **Sector 2 jump-quest trial** (DECIDED (coordinator), open to change if Peter objects, 4:36 PM): the S2 jump quest comes before the slot 2 boss, so wall run is not yet unlocked. The hero picks up a **salvaged gear shard** at the jump-quest entrance, which allows wall run and wall jump **only inside the S2 jump-quest map**; the shard burns out at the exit. The trial ends at the exit gate before the pre-boss printer, never grants cliff dive, and is never saved as an unlock. The permanent acrobatics pack still comes from slot 2. Fallback: the S2 jump quest requires double jump only.
+- **Sector 2 jump-quest trial** (DECIDED (coordinator), open to change if REX MODE objects, 4:36 PM): the S2 jump quest comes before the slot 2 boss, so wall run is not yet unlocked. The hero picks up a **salvaged gear shard** at the jump-quest entrance, which allows wall run and wall jump **only inside the S2 jump-quest map**; the shard burns out at the exit. The trial ends at the exit gate before the pre-boss printer, never grants cliff dive, and is never saved as an unlock. The permanent acrobatics pack still comes from slot 2. Fallback: the S2 jump quest requires double jump only.
 - **Double-jump flavours:** Lian's command-seal step, Kaede's quick turning step, or Mireille's ballet-like second leap. Same physics for all three. Slot 1 also fires `OnAbilityAcquired` for her signature ability.
 - **Flags:** `DoubleJumpUnlocked` and `AcrobaticsUnlocked` default to false. Set them only at the 1.30 s acquisition point in §2.2, once. The acrobatics flag covers wall run, wall jump, cliff dive and self-catch.
 - **Coyote time and buffer:** keep **0.12 s** coyote time and **0.12 s** jump buffer. A press during coyote time after walking off a normal ledge is the ground jump. After that, a fresh press uses double jump if unlocked. Before double jump unlocks, an early air press is buffered only if landing occurs within 0.12 s.
@@ -866,7 +866,7 @@ Calculate reach without Twin Thrusters. Kaede's blink requires a target and cann
 
 ### 5.2 Gameplay camera (v0.7.0, PROPOSED tuning)
 
-Full spec: [camera-spec.md](design/camera-spec.md). **DECIDED (coordinator), open to change if Peter objects:** exploration keeps 3.3 m back with the right shoulder; Camera motion intensity defaults to 100%; Skybridge lock-on release stays 25 m; the mask reveal uses the fixed E4 face-and-shoulders shot from 13.00 to 18.00 s, not a slow push-in; the Titan grows from 8 m to 15 m, with giant-camera distances of 7.0 m (max 10 m) and 10.0 m (max 14 m). Extend the existing `ThirdPersonCameraRig` and the Cinemachine camera already in the project. The proposed values below supersede the earlier camera framing values once implemented; lock-on release distances stay unchanged.
+Full spec: [camera-spec.md](design/camera-spec.md). **DECIDED (coordinator), open to change if REX MODE objects:** exploration keeps 3.3 m back with the right shoulder; Camera motion intensity defaults to 100%; Skybridge lock-on release stays 25 m; the mask reveal uses the fixed E4 face-and-shoulders shot from 13.00 to 18.00 s, not a slow push-in; the Titan grows from 8 m to 15 m, with giant-camera distances of 7.0 m (max 10 m) and 10.0 m (max 14 m). Extend the existing `ThirdPersonCameraRig` and the Cinemachine camera already in the project. The proposed values below supersede the earlier camera framing values once implemented; lock-on release distances stay unchanged.
 
 - **Exploration:** 3.3 m behind the hero, pivot 1.35 m, vertical FOV 60°, right shoulder offset 0.45 m. Idle pulls in to 2.8 m; sprint pulls out to 4.1 m, and parkour pulls out further. Gentle corridor auto-framing yields immediately to player input.
 - **Combat:** 3.8–4.6 m and 62° for one or two enemies, with soft lock-on framing the hero and target. Pull back to 5.0 m and 70° for three or more enemies, and up to 6.2 m and 78° for an off-screen ranged attacker or other visibility needs. White `#FFFFFF` and red `#E0402F` telegraphs must remain visible; keep off-screen edge cues.
@@ -880,10 +880,10 @@ Full spec: [camera-spec.md](design/camera-spec.md). **DECIDED (coordinator), ope
 
 ### 6.1 Cast
 
-- **Hero (v0.6.0, Peter's protagonist spec):** adult, **faceless self-insert**: eyes hidden by his bangs, generic medium-short hair, average build. **Hair colour is the only customization**: a hair-colour picker with **6 swatches** (§2.1). Light self-insert, no full character creator. He wears a **katana at his left hip** and a glowing cyan **astral left hand**, translucent with constellation lines and ending at a tech cuff on the wrist.
+- **Hero (v0.6.0, REX MODE's protagonist spec):** adult, **faceless self-insert**: eyes hidden by his bangs, generic medium-short hair, average build. **Hair colour is the only customization**: a hair-colour picker with **6 swatches** (§2.1). Light self-insert, no full character creator. He wears a **katana at his left hip** and a glowing cyan **astral left hand**, translucent with constellation lines and ending at a tech cuff on the wrist.
 
 - **The protagonist is fully silent:** he has no voice and no dialogue or inner-thought text. He acts through posture, head turns, steps and his astral left hand. Neutral objective text such as "Find {chosen}." is UI, not his speech.
-- **Eight women (all clearly adult, original designs):** every girl can be the chosen girl or a boss. Each belongs to one sector slot (§7). **v0.5.8:** Peter's roster list locks each girl's fighting style (§6.4). Girls in the same slot share sector stats, arena, rewards and the deathblow rules, but no longer have to share one moveset. Inspiration references stay internal; no names, moves or looks copied.
+- **Eight women (all clearly adult, original designs):** every girl can be the chosen girl or a boss. Each belongs to one sector slot (§7). **v0.5.8:** REX MODE's roster list locks each girl's fighting style (§6.4). Girls in the same slot share sector stats, arena, rewards and the deathblow rules, but no longer have to share one moveset. Inspiration references stay internal; no names, moves or looks copied.
 - **Open decision:** the full personality mapping is still unconfirmed. Personality words below that came with the style list are working notes only.
 
 | # | Working name | Character archetype | Fighting style (locked, v0.5.8) | Signature weapon | Palette and look |
@@ -898,7 +898,7 @@ Full spec: [camera-spec.md](design/camera-spec.md). **DECIDED (coordinator), ope
 | G8 | **Mireille** | Ballet fencer; charming, teasing streak | Duelist slot (Sector 1): dance merged with fencing; pirouettes into rapier thrusts, rapier echoes, en garde riposte | Slender rapier | Plum and rose; wavy hair, tailored armored jacket |
 | G9 | **Miyako** (stretch Sector 4, pickable) | Staff healer; disagreeable and taunting | Ninth boss in stretch Sector 4 and ninth pick, **out of MVP** (§6.5) | Staff | **PROPOSED:** pale jade and white; long dark hair, layered healer robes over armor |
 
-Names are placeholders for Peter and Elf to replace. G5–G8 fill the remaining roster slots from the team plan, and G9 is Miyako, the stretch Sector 4 boss, who is also pickable (v0.6.9). v0.5.8: weapons no longer have to share one grip within a slot; Noa uses twin revolvers, and each girl's kit is in §6.4.
+Names are placeholders for REX MODE and Elf to replace. G5–G8 fill the remaining roster slots from the team plan, and G9 is Miyako, the stretch Sector 4 boss, who is also pickable (v0.6.9). v0.5.8: weapons no longer have to share one grip within a slot; Noa uses twin revolvers, and each girl's kit is in §6.4.
 
 ### 6.2 Beats
 
@@ -922,7 +922,7 @@ Names are placeholders for Peter and Elf to replace. G5–G8 fill the remaining 
 8. **Mask slip (ending).** Lights shift to red. Close-up: her smile changes to a calm, possessive one. She says her personal mask-slip line (§6.3). Shared fallback line: "Now nobody else gets to choose. Not them. Not you." A soft ceramic-crack sound, the motif returns distorted, cut to black. Title card, credits.
    - Stream-safe: no violence shown, no gore, no explicit content. The threat is implied by expression, lighting and words.
 
-**Story consistency check (v0.6.1):** the other seven girls kidnap the chosen girl, and the hero descends through linear corridors to find her. This works for all nine picks. In Option B, the three assigned bosses hold the sectors and the other four unpicked girls operate the Heptarch Engine This applies to both MVP and Target. In Option A, every other girl is fought before the engine. The hero steals gear only from defeated rivals, never from the chosen girl. After the **Heptarch Engine** falls, the chosen girl is freed and performs the reunion and mask-slip ending. Miyako is added and pickable (Peter, v0.6.9). When a main girl is picked, Miyako guards stretch Sector 4, the Lantern Ward, after the Sector 3 post-boss printer; she neither replaces a main-list boss nor changes the chosen girl's ending. When Miyako is picked, the eight main girls kidnap her, Sector 4 is skipped, and her reunion and mask-slip lines play at the ending.
+**Story consistency check (v0.6.1):** the other seven girls kidnap the chosen girl, and the hero descends through linear corridors to find her. This works for all nine picks. In Option B, the three assigned bosses hold the sectors and the other four unpicked girls operate the Heptarch Engine This applies to both MVP and Target. In Option A, every other girl is fought before the engine. The hero steals gear only from defeated rivals, never from the chosen girl. After the **Heptarch Engine** falls, the chosen girl is freed and performs the reunion and mask-slip ending. Miyako is added and pickable (REX MODE, v0.6.9). When a main girl is picked, Miyako guards stretch Sector 4, the Lantern Ward, after the Sector 3 post-boss printer; she neither replaces a main-list boss nor changes the chosen girl's ending. When Miyako is picked, the eight main girls kidnap her, Sector 4 is skipped, and her reunion and mask-slip lines play at the ending.
 
 #### 6.2.1 Pairing Lounge layout, cameras and cutscene timing (v0.5.7)
 
@@ -1087,7 +1087,7 @@ If a personal ending line is missing, use the shared fallback: **"You came all t
 
 ### 6.4 Locked fighting styles and per-girl kits (v0.5.8)
 
-Source: Peter's roster list, relayed Jan 1, 2027. The styles are locked. **Every timing, damage and placement number in this section is PROPOSED** unless it cites the GDD. Telegraphs keep the existing design: **white `#FFFFFF` = parryable, red `#E0402F` = dodge / unparryable** (GDD §8 top and §9.1). Personal colors never replace them.
+Source: REX MODE's roster list, relayed Jan 1, 2027. The styles are locked. **Every timing, damage and placement number in this section is PROPOSED** unless it cites the GDD. Telegraphs keep the existing design: **white `#FFFFFF` = parryable, red `#E0402F` = dodge / unparryable** (GDD §8 top and §9.1). Personal colors never replace them.
 
 **Shared slot rules:** girls in one sector slot keep that slot's HP, segments, posture, arena, lock-on, scrap, slot traversal reward and deathblow rules. Per-girl kits change moves, not slot stats. Only the Sector 3 boss, Astra or Vela, has Titan growth and giant punch. **v0.6.1: fixed boss assignment is decided** (§7.2).
 
@@ -1108,12 +1108,12 @@ Source: Peter's roster list, relayed Jan 1, 2027. The styles are locked. **Every
 
 ### 6.5 Miyako (G9), stretch Sector 4 boss and ninth pick — resolved (v0.6.9)
 
-- **Status — decided by Peter, relayed by coordinator, Jan 1, 2027, 1:37 PM ET:** Miyako is **added** and **pickable**. She is the boss of **stretch Sector 4, the Lantern Ward**, placed after the Sector 3 post-boss printer and before the drop shaft to the Bottom (§7.2, §8.5). She stays **out of MVP** and is built after Target. Full spec: [sector4-miyako-stretch-spec.md](sector4-miyako-stretch-spec.md) (APPROVED).
+- **Status — decided by REX MODE, relayed by coordinator, Jan 1, 2027, 1:37 PM ET:** Miyako is **added** and **pickable**. She is the boss of **stretch Sector 4, the Lantern Ward**, placed after the Sector 3 post-boss printer and before the drop shaft to the Bottom (§7.2, §8.5). She stays **out of MVP** and is built after Target. Full spec: [sector4-miyako-stretch-spec.md](sector4-miyako-stretch-spec.md) (APPROVED).
 - **Stats:** **3 × 340 HP**, posture **120 / 150 / 160**. Boss death: deathblow only. Reward **120 XP/scrap** and **Lantern Exchange**.
 - **Kit (PROPOSED numbers):**
   - **Red curse bolts:** unparryable projectiles, 8 HP damage. Each hit applies **1 curse stack**. Maximum **3 stacks**. Stacks last **10 s**, refreshed by each new stack.
   - **Curse effect:** while the player has at least 1 stack, each of her **completed heals** damages the player for **6 HP per stack** (up to 18). A heal she does not complete deals nothing.
-  - **Curse damage can kill** (Peter: "she's the most malicious one"). There is **no 1 HP floor**. It ignores guard. The fairness cue below makes a curse death readable.
+  - **Curse damage can kill** (REX MODE: "she's the most malicious one"). There is **no 1 HP floor**. It ignores guard. The fairness cue below makes a curse death readable.
   - **White staff strikes:** parryable. Each **perfect parry strips 1 curse stack**; normal parries and guards do not.
   - **Heal channel:** **2.5 s** (2.0 s for the Phase 3 desperate heal), with a visible heal glow that is not white or red. **Any player hit interrupts** the channel.
 - **Death-by-curse fairness cue (v0.6.9, PROPOSED):**
@@ -1154,7 +1154,7 @@ Source: Peter's roster list, relayed Jan 1, 2027. The styles are locked. **Every
 - **Phase-transition timing:** the 2.667 s (exactly 8/3 s) transition timer and `phase_transition_stinger_01` both measure from the **same point, the start of the non-final deathblow**, and both end when the next phase starts (§8.1). Do not start a second full 2.667 s timer after the deathblow lock ends.
 - **Unity at `4774a77`:** `e7719e4` routes deathblow, nameplate and phase-transition stingers through `SFX/Stingers`. The alignment of the 2.667 s transition timer is still in progress in Unity (§13.1).
 
-Music production remains on hold while Peter and Elf decide who owns it.
+Music production remains on hold while REX MODE and Elf decide who owns it.
 
 ---
 
@@ -1181,7 +1181,7 @@ Build **three fighting-style archetypes** and **eight distinct character present
 
 ### 7.2 Selection rule: fixed boss slots with replacement (v0.6.1)
 
-**Decided by Peter:** fixed boss assignments replace the former random lineup. Each girl has an assigned boss slot; if the player picks her, the next girl in line fills it. The default order is **Lian → Iris → Astra → Heptarch Engine**. Peter's latest decision places Iris in slot 2. The replacement order inside each slot is **PROPOSED**.
+**Decided by REX MODE:** fixed boss assignments replace the former random lineup. Each girl has an assigned boss slot; if the player picks her, the next girl in line fills it. The default order is **Lian → Iris → Astra → Heptarch Engine**. REX MODE's latest decision places Iris in slot 2. The replacement order inside each slot is **PROPOSED**.
 
 Resolve the lineup **once per run**, when the player confirms the chosen girl. The same pick always gives the same lineup.
 
@@ -1231,7 +1231,7 @@ Resolve the lineup **once per run**, when the player confirms the chosen girl. T
 
 **MVP:** uses Slots 1, 2 and 3, then the Heptarch Engine, with the same lineup as Target. Sector 2 is shortened; Iris, or Rhea if Iris is picked, grants the acrobatics pack (§11, §15).
 
-**Miyako (v0.6.9, decided by Peter):** she is **not** in this ordered list. She is **added** and **pickable**, and she is the boss of stretch **Sector 4, the Lantern Ward**. The route becomes **Sector 3 post-boss printer → Sector 4 Lantern Ward → drop shaft to the Bottom** (§8.5). The intro is **pick 1 of 9**.
+**Miyako (v0.6.9, decided by REX MODE):** she is **not** in this ordered list. She is **added** and **pickable**, and she is the boss of stretch **Sector 4, the Lantern Ward**. The route becomes **Sector 3 post-boss printer → Sector 4 Lantern Ward → drop shaft to the Bottom** (§8.5). The intro is **pick 1 of 9**.
 - **Main girl picked:** the eight rows stay unchanged, and Miyako is fought in Sector 4.
 - **Miyako picked:** no main-list girl is removed: the default bosses are Lian, Iris and Astra, and **Sector 4 is skipped, with no replacement**. There are **five operators** in both MVP and Target, and plinth 5 lights.
 - Resolve Sector 4 once per run with the rest of the lineup and save it. If Sector 4 or Miyako is not ready when a run starts, skip Sector 4 for that run and save the result.
@@ -1265,7 +1265,7 @@ Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes 
 
 Option A needs shortened girl fights and all eight girls fightable. Both options are planned against the internal 45–60 minute target.
 
-**Recommendation (PROPOSED):** **Option B for MVP and Target**. It reuses the current sectors, arenas and pacing. Switch to Option A only if Peter confirms that every other girl must be fought.
+**Recommendation (PROPOSED):** **Option B for MVP and Target**. It reuses the current sectors, arenas and pacing. Switch to Option A only if REX MODE confirms that every other girl must be fought.
 
 #### Unity implementation sketch
 
@@ -1310,7 +1310,7 @@ Rough estimates in person-days, to be checked after the vertical slice. They cov
 | Shared Titan growth + slow-mo giant-punch sequence | 2 | 1.5 |
 | Banter, fixed lineup resolver, debug override, validation | 2 | 1.5 |
 | Shared final boss, including data-driven operator banter and portraits | 3.5 | 2.5 |
-| **Total** | **25 person-days** | **21 person-days — full scope, no cuts (Peter, Jan 1)** |
+| **Total** | **25 person-days** | **21 person-days — full scope, no cuts (REX MODE, Jan 1)** |
 
 These are the previous estimates; stolen abilities, level-ups and the acrobatics pack need an additional estimate.
 
@@ -1318,9 +1318,9 @@ These are the previous estimates; stolen abilities, level-ups and the acrobatics
 
 Target asset count: **1 shared humanoid rig, 3 archetype Animator Controllers, 8 girl prefabs, 8 weapons, 1 giant-growth module, 1 final boss**. Iris reuses the Conductor controller as a base for her own clips. MVP builds 3 archetype controllers (Duelist, Brawler and Conductor); Iris uses her own clips on the Conductor base.
 
-**Schedule check: full scope, no cuts (Peter, Jan 1).** See [`schedule-check.md`](schedule-check.md). Keep all 21 person-days and parallelize across bots and cloud agents ([`parallel-work-breakdown.md`](parallel-work-breakdown.md)). It is acceptable if some work remains unfinished, as long as a complete run ships. The dropped 18-day plan survives only as a labelled list, **"Fallback if we fall short, in this order"**. The submission deadline is **Jan 28, 2027, 11:59 PM Central** (**Jan 29, 12:59 AM ET**).
+**Schedule check: full scope, no cuts (REX MODE, Jan 1).** See [`schedule-check.md`](schedule-check.md). Keep all 21 person-days and parallelize across bots and cloud agents ([`parallel-work-breakdown.md`](parallel-work-breakdown.md)). It is acceptable if some work remains unfinished, as long as a complete run ships. The dropped 18-day plan survives only as a labelled list, **"Fallback if we fall short, in this order"**. The submission deadline is **Jan 28, 2027, 11:59 PM Central** (**Jan 29, 12:59 AM ET**).
 
-**Vela turret fallback (PROPOSED, inactive):** only if Peter approves a late fallback, disable only Vela's **turret module** (`VelaGadgetModule.enableTurrets = false`). She keeps her own prism beams, gravity well, wrench strike, misfire openings, Titan phases and rewards, with no HP or damage compensation. Drones have a separate flag, and the hero's Field Prism ability is independent. Use Astra's kit only as an interim placeholder if Vela's core fight is missing. The planned scope remains full.
+**Vela turret fallback (PROPOSED, inactive):** only if REX MODE approves a late fallback, disable only Vela's **turret module** (`VelaGadgetModule.enableTurrets = false`). She keeps her own prism beams, gravity well, wrench strike, misfire openings, Titan phases and rewards, with no HP or damage compensation. Drones have a separate flag, and the hero's Field Prism ability is independent. Use Astra's kit only as an interim placeholder if Vela's core fight is missing. The planned scope remains full.
 
 ### 7.4 Kidnapping, final fight and ending
 
@@ -1330,7 +1330,7 @@ Target asset count: **1 shared humanoid rig, 3 archetype Animator Controllers, 8
 - **Final-boss portraits and holograms:** under Option B, operators were not boss fights in this run, so they wear their normal personality outfits (§2.3). A `FinalOperatorPanel` reads `RunLineup.operatorIds`, looks up each `GirlData`, and spawns one portrait in a horizontal UI layout and one hologram at the arena's operator markers. Tint the engine's accent lights with those girls' colors; this is cosmetic only. Highlight the current speaker's portrait while her subtitle is shown.
 - **Final-fight dialogue:** the subtitle controller receives a speaker ID from the operator rotation and displays that girl's name, portrait and line. If a personal line is missing, show the shared fallback line "She's watching, you know." with the same speaker, and log a warning in development builds.
 - **Ending:** one shared reunion and mask-slip Timeline. Bind the **chosen girl's** existing prefab, which already has a sweet expression and a possessive expression. No separate ending models are needed. Use the chosen girl's personal reunion and mask-slip lines (§6.3), with the shared lines only as fallbacks. Timeline: [`cinematic-spec.md`](cinematic-spec.md) §6.2, measured from the **start of the final deathblow**; title card at 18.5 s, then credits. Afterward, the results screen shows the **chosen girl and roster version**, never a lineup seed (§7.2). **`OnEndingFinished(chosenId, rosterVersion)`** fires once, when the results screen opens.
-- **Trailer — decided by Peter (v0.6.8):** the trailer runs through the Heptarch Engine and **ends on the mask reveal**, with the optional line **"The masquerade ends."** It includes Astra's Titan giant-punch slow-mo parry (§11.2). For trailer capture, the proposed **"Hide ending subtitles"** option hides only the chosen girl's subtitle during `TL_Ending` (below).
+- **Trailer — decided by REX MODE (v0.6.8):** the trailer runs through the Heptarch Engine and **ends on the mask reveal**, with the optional line **"The masquerade ends."** It includes Astra's Titan giant-punch slow-mo parry (§11.2). For trailer capture, the proposed **"Hide ending subtitles"** option hides only the chosen girl's subtitle during `TL_Ending` (below).
 - **Hide ending subtitles — capture option (v0.6.8, PROPOSED):** hides the **chosen girl's subtitle** during the ending cinematic (**`TL_Ending`**) for trailer capture. Toggle it with the **hidden debug key F9** or the **pause-menu setting**; keep both controls in sync. Unity has queued this work. **Default: off**, so normal play shows the subtitle. The option affects **only that subtitle**: the HUD, other captions and audio remain unchanged. Turn it off to show the subtitle again.
   - The trailer uses **13.0–15.5 s** of the ending, between **`ending_red_shift_01` at 12.0 s** and **`ending_ceramic_crack_01` at 17.0 s**. Enable the option before capturing this segment.
 
@@ -1352,7 +1352,7 @@ There are **8 lineups** in Target and **8** in MVP, one per pick.
 
 ### 7.6 Previous alternatives
 
-The former alternatives compared shared archetypes with fully unique boss kits. Peter has decided on **fixed boss slots with replacement**, so the earlier fixed-versus-random decision is closed. The remaining choice is the number of fights: Option A or Option B in §7.2.
+The former alternatives compared shared archetypes with fully unique boss kits. REX MODE has decided on **fixed boss slots with replacement**, so the earlier fixed-versus-random decision is closed. The remaining choice is the number of fights: Option A or Option B in §7.2.
 
 ---
 
@@ -1386,7 +1386,7 @@ General boss rules:
 - **Girls:** Lian (crescent glaive), Kaede (long curved blade), Mireille (**slender rapier**).
 - **Fighting style:** disciplined melee duelist; fast multi-hit strings and dashes.
 - **Health:** 2 segments × 300 HP. **Posture:** 100.
-- **Tempo (v0.5.9, flag closed):** Sector 1 and the Lian (Boss #1) fight stay at **180 BPM**, with the existing seconds: first intro **5.33 s**, retry **2.67 s**, transition **2.67 s**. Sector 3 (Astra) stays at 150 BPM, with the Titan phases in half time. **Music production is on hold** while Peter and Elf decide who owns it, so these tempos are timing targets, not final tracks.
+- **Tempo (v0.5.9, flag closed):** Sector 1 and the Lian (Boss #1) fight stay at **180 BPM**, with the existing seconds: first intro **5.33 s**, retry **2.67 s**, transition **2.67 s**. Sector 3 (Astra) stays at 150 BPM, with the Titan phases in half time. **Music production is on hold** while REX MODE and Elf decide who owns it, so these tempos are timing targets, not final tracks.
 - **Teaches:** parrying multi-hit strings; dodging charges (red glow).
 
 **Lian's moves:** the following table and Phase 2 description are **Lian's kit**. Kaede and Mireille use their own kits below.
@@ -1427,7 +1427,7 @@ General boss rules:
 - **Iris fight (v0.6.3, PROPOSED):** full spec in [`boss-sector2-iris.md`](boss-sector2-iris.md). Phase 1: white boomerang rings, partly thrown from platform perches, the grounded Cobalt Cartwheel kick string, the red thruster dive kick and the white wall-kick rebound. Phase 2: add a second boomerang and the red ring trap. Parrying a ring sends it back to Iris. Every aerial move ends in a grounded recovery, and a posture break knocks her down. She is beatable with the grounded starter kit without the level 5 air attacks. **No Titan phase.** Use the Sector 2 health and posture below.
 - **Rhea fighting style:** [`boss-sector2-rhea.md`](boss-sector2-rhea.md), her own unique kit. Rhea is the slot 2 first substitute and fights when Iris is picked, in the shared 28 m Foundry arena. Tear off her pile-driver gauntlets to gain the acrobatics pack and **Foundry Piston**. The spec's **Build readiness** section gives Unity the order for replacing her Iris stub. Original heavy powerhouse and industrial forge-brawler. She strikes with two heavy fist weapons; the glowing core, steam and shockwaves take her color, while telegraphs stay white or red. **Design guardrail:** no suits, political imagery or borrowed catchphrases; Rhea is an original woman whose silhouette is built around her fist weapons. Since **`9a3813f`**, Rhea spawns with her own `RheaBossController` when her kit asset is available.
 - **Noa fighting style:** [`boss-slot2-noa.md`](boss-slot2-noa.md). Close-range **twin-revolver gun-kata**, mostly grounded. White pistol-whips and roundhouse kicks lead into point-blank shots; perfect-parrying a white shot sends it back. Red fan-the-hammer spray and lasso yank must be dodged. She reloads for **1.5 s** after a spray or **6 shots**, giving the player an opening. Phase 2 adds paired white quick-draw shots. Target adds a wall kick, a longer close-quarters string and a sliding kick. No super armor and no Titan phase.
-- **Health:** Iris has **2 × 360 HP in Target (720 total)** and **2 × 280 HP in MVP (560 total)**. Rhea and Noa use the same slot values (**decided by Peter, Jan 1**) (§11). At `4774a77`, `Resources/Boss/Sector2.asset` stores only 280 HP per segment, so the Target value is still missing in Unity (§13.1). **Posture:** 120.
+- **Health:** Iris has **2 × 360 HP in Target (720 total)** and **2 × 280 HP in MVP (560 total)**. Rhea and Noa use the same slot values (**decided by REX MODE, Jan 1**) (§11). At `4774a77`, `Resources/Boss/Sector2.asset` stores only 280 HP per segment, so the Target value is still missing in Unity (§13.1). **Posture:** 120.
 - **Teaches:** with Iris, parrying returning projectiles and dodging dive attacks; with Rhea, guarding against or dodging heavy hits and punishing long recoveries; with Noa, parrying close-range gun-kata and shots and punishing reloads. Show wall-run markings in the arena before the player receives that power.
 
 **Rhea base moves** (Iris uses §6.4; Noa uses [`boss-slot2-noa.md`](boss-slot2-noa.md)):
@@ -1619,9 +1619,9 @@ E = engine start; + = center; 1–5 = operator plinths.
 
 ### 8.5 Stretch Sector 4 — Lantern Ward (v0.6.9)
 
-- **v0.7.2 structure (DECIDED, Peter, 4:19 PM):** Sector 4 follows the same pattern: hallway A (S4-S1) → rest checkpoint → hallway B (S4-S2, S4-S3) → jump quest → printer + Miyako. **PROPOSED jump quest, the Lantern Span:** a 12 m double-jump gap, a 20 m wall-run and wall-jump gap, and an 8 m cliff dive with self-catch, about 100 m. All are guaranteed after slot 2.
+- **v0.7.2 structure (DECIDED, REX MODE, 4:19 PM):** Sector 4 follows the same pattern: hallway A (S4-S1) → rest checkpoint → hallway B (S4-S2, S4-S3) → jump quest → printer + Miyako. **PROPOSED jump quest, the Lantern Span:** a 12 m double-jump gap, a 20 m wall-run and wall-jump gap, and an 8 m cliff dive with self-catch, about 100 m. All are guaranteed after slot 2.
 
-- **Decided by Peter (v0.6.9):** insert stretch Sector 4, the **Lantern Ward**, **after the Sector 3 post-boss printer and before the drop shaft to the Bottom**. It is Miyako's sector (§6.5) and is skipped, with no replacement, when Miyako is picked. The earlier placement before the Crown Spire was not chosen. She is not in the main ordered list and does not change the main-slot lineup or its operators. The **Heptarch Engine remains the final boss**. Miyako grants **Lantern Exchange** on defeat.
+- **Decided by REX MODE (v0.6.9):** insert stretch Sector 4, the **Lantern Ward**, **after the Sector 3 post-boss printer and before the drop shaft to the Bottom**. It is Miyako's sector (§6.5) and is skipped, with no replacement, when Miyako is picked. The earlier placement before the Crown Spire was not chosen. She is not in the main ordered list and does not change the main-slot lineup or its operators. The **Heptarch Engine remains the final boss**. Miyako grants **Lantern Exchange** on defeat.
 
 ### 8.6 Sector 2–3 environmental hazards (proposed)
 
@@ -1673,7 +1673,7 @@ Faceless combat-doll robots, clearly adult-proportioned, fully armored plating, 
 
 #### Robot arsenal (v0.7.0, PROPOSED tuning)
 
-Requested by Peter on Jan 1, 2027. Full frame data, squad placements, VFX/SFX, animation and build order: [robot-arsenal-spec.md](robot-arsenal-spec.md). All weapons and robot bodies remain placeholder art; Elf owns the final art.
+Requested by REX MODE on Jan 1, 2027. Full frame data, squad placements, VFX/SFX, animation and build order: [robot-arsenal-spec.md](robot-arsenal-spec.md). All weapons and robot bodies remain placeholder art; Elf owns the final art.
 
 | Robot | Base weapon | Variants |
 |---|---|---|
@@ -1689,9 +1689,9 @@ Requested by Peter on Jan 1, 2027. Full frame data, squad placements, VFX/SFX, a
 
 #### Fodder robots (v0.7.4, PROPOSED tuning)
 
-Peter requested four new non-human fodder robots. Full movesets, timings, counters, deathblows, camera framing, colours and animation clips: [fodder-roster-spec.md](fodder-roster-spec.md). Build order and tests: [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md). They use the existing attack tokens and white **#FFFFFF** (≥0.33 s) and red **#E0402F** (≥0.80 s) telegraphs. All four are introduced in hallway squads before the end of Sector 3. All four are in MVP (**DECIDED (coordinator), open to change if Peter objects**). The Spider stays in hallways, and the jump-quest Spider is a documented but disabled option (**DECIDED (coordinator), open to change if Peter objects**). All four die at 0 HP like other fodder robots (§4.3). Placeholder models are in `Assets/_Game/Art/Characters/Placeholders/Fodder/`; the Bear and Spider rigs need cleanup before animation. Dimmer accent colours for the Knight's visor and chest core and the Bear's and Dog's eyes go to Elf as proposals, because the current colours are too close to astral cyan #00F0FF (**DECIDED (coordinator), open to change if Peter objects**). Elf owns final art.
+REX MODE requested four new non-human fodder robots. Full movesets, timings, counters, deathblows, camera framing, colours and animation clips: [fodder-roster-spec.md](fodder-roster-spec.md). Build order and tests: [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md). They use the existing attack tokens and white **#FFFFFF** (≥0.33 s) and red **#E0402F** (≥0.80 s) telegraphs. All four are introduced in hallway squads before the end of Sector 3. All four are in MVP (**DECIDED (coordinator), open to change if REX MODE objects**). The Spider stays in hallways, and the jump-quest Spider is a documented but disabled option (**DECIDED (coordinator), open to change if REX MODE objects**). All four die at 0 HP like other fodder robots (§4.3). Placeholder models are in `Assets/_Game/Art/Characters/Placeholders/Fodder/`; the Bear and Spider rigs need cleanup before animation. Dimmer accent colours for the Knight's visor and chest core and the Bear's and Dog's eyes go to Elf as proposals, because the current colours are too close to astral cyan #00F0FF (**DECIDED (coordinator), open to change if REX MODE objects**). Elf owns final art.
 
-**v0.7.6 addendum:** R-11 Boar and R-12 Hawk add two more hallway robots in both builds ([fodder-roster-spec.md](fodder-roster-spec.md) §12). **DECIDED (Peter, 5:20 PM, via designer chat):** both are in MVP and Target, and both are introduced in `S3-S3` wave 1 and wave 2. The Hawk never dives across jump-quest gaps or off hallway edges. Its current cyan-blue **#25AEF5** is visually close to astral cyan and mana HUD blue; matte slate blue **#3F647D** is proposed to Elf. Both placeholder models are in `Assets/_Game/Art/Characters/Placeholders/Fodder/Boar` and `.../Hawk` on `claude-mode` at **`8fd54a9`**, and are not yet wired into squads.
+**v0.7.6 addendum:** R-11 Boar and R-12 Hawk add two more hallway robots in both builds ([fodder-roster-spec.md](fodder-roster-spec.md) §12). **DECIDED (REX MODE, 5:20 PM, via designer chat):** both are in MVP and Target, and both are introduced in `S3-S3` wave 1 and wave 2. The Hawk never dives across jump-quest gaps or off hallway edges. Its current cyan-blue **#25AEF5** is visually close to astral cyan and mana HUD blue; matte slate blue **#3F647D** is proposed to Elf. Both placeholder models are in `Assets/_Game/Art/Characters/Placeholders/Fodder/Boar` and `.../Hawk` on `claude-mode` at **`8fd54a9`**, and are not yet wired into squads.
 
 **Robot visor base colors (proposed)**
 
@@ -1753,7 +1753,7 @@ Refill drops: ~25% chance of HP refill (+30 HP) or Focus refill (+30) from any r
 | Sector 3 | 3 | 1× Bulwark + 2× Lancer; 1× Captain + 3× Striker; 2× Gunner + 1× Bulwark + 1× Striker (Drone replaces Striker if built; because a Drone drops 6 instead of 8, raise that clear bonus from 10 to **12**, keeping **53**; **PROPOSED**). **MVP (v0.6.2, PROPOSED):** 3× Striker + 1× Gunner; 3× Striker + 3× Gunner; 4× Striker + 1× Gunner |
 | Final approach | 2 | Mixed elite squads, 5–6 robots |
 
-**Decided by Peter, Jan 1 (v0.6.4):** remove the former extra MVP squads from Sector 1, Sector 3 and the final approach, which compensated for skipping Sector 2. MVP and Target now have the same squad counts except in Sector 2.
+**Decided by REX MODE, Jan 1 (v0.6.4):** remove the former extra MVP squads from Sector 1, Sector 3 and the final approach, which compensated for skipping Sector 2. MVP and Target now have the same squad counts except in Sector 2.
 
 Rules: at most 2 robots attack at once (attack tokens), and at most one of them is ranged; others circle. Off-screen attacks get an audio cue + indicator. The MVP and Target weapon distribution for every squad is in [robot-arsenal-spec.md](robot-arsenal-spec.md) §6; where that table differs from this summary table, it takes precedence. From v0.7.4, that table also includes the fodder substitutions in [fodder-roster-spec.md](fodder-roster-spec.md) §6.
 
@@ -1763,7 +1763,7 @@ Rules: at most 2 robots attack at once (attack tokens), and at most one of them 
 
 ### 10.1 Economy
 
-**Decided by Peter (v0.6.2): scrap is XP. 1 XP/scrap = 1 XP.** There is one saved counter, `totalXp`. Every reward below, plus squad-clear bonuses, feeds that counter through `OnScrapIntake`. The printer never charges scrap for refinements or ability switching. **Decided (Peter, 3:55 PM):** each scrap also fills a spendable wallet, which pays only for the new home-base printer and resin caster tiers (§10.6); spending never removes XP. In the tables, **XP/scrap** means this single unit.
+**Decided by REX MODE (v0.6.2): scrap is XP. 1 XP/scrap = 1 XP.** There is one saved counter, `totalXp`. Every reward below, plus squad-clear bonuses, feeds that counter through `OnScrapIntake`. The printer never charges scrap for refinements or ability switching. **Decided (REX MODE, 3:55 PM):** each scrap also fills a spendable wallet, which pays only for the new home-base printer and resin caster tiers (§10.6); spending never removes XP. In the tables, **XP/scrap** means this single unit.
 
 | Source | XP/scrap |
 |---|---:|
@@ -1795,8 +1795,8 @@ Rules: at most 2 robots attack at once (attack tokens), and at most one of them 
 - **Home-base starter cache (v0.5.8, adopted):** one gold **#F2C94C** cache at local **(−4, 0, 3)** in the home-base printer room only, with **30 XP/scrap**. Cache body **0.8 × 0.8 × 0.8 m** (World's PROPOSED size, adopted). It is collected automatically within 1 m and does not reset on death or scene load. It adds **30 XP** and does not yet cause a level-up. The home-base printer shows how stolen abilities will be refined; the player interacts once to unlock the exit. The T0 training Striker drops no XP/scrap.
 - **Sector 1:** in both builds, main-path robot drops give **78 XP/scrap**, plus **30** from squad clears = **108**. Optional detours add up to **65 XP/scrap**, and the boss gives **80 XP/scrap**.
 - Printers: the home base after T0 and before Sector 1, and one checkpoint before each boss gate (and after each boss). No other printer room has a scrap cache.
-- **Rest checkpoints (v0.7.2, DECIDED, Peter, 4:19 and 4:24 PM):** each sector's rest checkpoint links instantly to the home base with the one-button return, and replenishes mana, stamina and health. Rest stops give no XP or scrap.
-- **Home-base link — decided (Peter, 3:55 PM):** every post-boss printer links instantly to the home base, with a one-button return to the same spot. The final-approach printer also links (**DECIDED (coordinator), open to change if Peter objects**). Details in §10.6.
+- **Rest checkpoints (v0.7.2, DECIDED, REX MODE, 4:19 and 4:24 PM):** each sector's rest checkpoint links instantly to the home base with the one-button return, and replenishes mana, stamina and health. Rest stops give no XP or scrap.
+- **Home-base link — decided (REX MODE, 3:55 PM):** every post-boss printer links instantly to the home base, with a one-button return to the same spot. The final-approach printer also links (**DECIDED (coordinator), open to change if REX MODE objects**). Details in §10.6.
 
 ### 10.2 Stolen boss gear and abilities (v0.6.1)
 
@@ -1828,8 +1828,8 @@ After the **final deathblow**, the hero's astral hand takes the defeated girl's 
 - White `#FFFFFF` and red `#E0402F` remain **enemy** telegraphs only. Hero abilities use the source girl's palette mixed with cyan astral traces. **Enemies, including robots and bosses, do not parry hero abilities.** Mireille's counter stance is the exception only in her own fight: if the player hits her counter, she still counters as before.
 - Against a Bulwark, abilities not listed as breaking or bypassing its frontal shield are blocked and fire `OnPlayerAttackResolved(Blocked)`. Other hits use the existing player-hit resolution. Rhea's boss super armor still applies: full HP damage and 50% posture. Abilities follow the boss death rule and never kill a boss without a deathblow.
 - No ability stuns or interrupts a boss during a red attack, a phase transition or the giant-punch spectacle.
-- **Mana (Peter, 4:24 PM; costs PROPOSED):** each signature move costs mana from the bands in [resources-spec.md](resources-spec.md) §1.2: Command Sweep 25, Wheelstep Rhythm 25, Pocket Astrolabe 25, Foldstep Draw 25, Second Step 25, Foundry Piston 35, Catchline Draw 15, Field Prism 35, Lantern Exchange 35. Cooldowns stay. Full values and frame data: [signature-moves-spec.md](signature-moves-spec.md).
-- **Build status (Peter approved building the stolen signature moves as real moves, 4:25 PM):** at `f716ecc`, Foldstep Draw, Second Step, Command Sweep, Catchline Draw and Wheelstep Rhythm fall through to the Reversed Tide quick draw (`Player/KatanaCombatController.cs:544`), and every signature is fired from **V / D-pad Right** because F, R and C are not bound. Foundry Piston, Pocket Astrolabe and Lantern Exchange are implemented; Field Prism applies six instant hits instead of deploying a turret. Build order: [unity-brief-signature-moves.md](unity-brief-signature-moves.md).
+- **Mana (REX MODE, 4:24 PM; costs PROPOSED):** each signature move costs mana from the bands in [resources-spec.md](resources-spec.md) §1.2: Command Sweep 25, Wheelstep Rhythm 25, Pocket Astrolabe 25, Foldstep Draw 25, Second Step 25, Foundry Piston 35, Catchline Draw 15, Field Prism 35, Lantern Exchange 35. Cooldowns stay. Full values and frame data: [signature-moves-spec.md](signature-moves-spec.md).
+- **Build status (REX MODE approved building the stolen signature moves as real moves, 4:25 PM):** at `f716ecc`, Foldstep Draw, Second Step, Command Sweep, Catchline Draw and Wheelstep Rhythm fall through to the Reversed Tide quick draw (`Player/KatanaCombatController.cs:544`), and every signature is fired from **V / D-pad Right** because F, R and C are not bound. Foundry Piston, Pocket Astrolabe and Lantern Exchange are implemented; Field Prism applies six instant hits instead of deploying a turret. Build order: [unity-brief-signature-moves.md](unity-brief-signature-moves.md).
 
 **Input model (PROPOSED):**
 - **MVP: one slot.** A newly stolen ability **auto-equips**, replacing the current one. All acquired abilities remain owned, and the player can switch for free at any printer.
@@ -1901,13 +1901,13 @@ The player starts with only the starter moveset (§4.7) and grows through level-
 
 **Run-length reference:** our own internal design floor remains **30+ minutes**, and our own design target remains **45–60 minutes**. §11 estimates **54.5 minutes** for Target and **51 minutes** for MVP. Separately, **QA estimates the current run at about 20.5 minutes for a skilled player and about 33 minutes for a first clear**. That 20–33 minute range describes QA's estimate of the current run; it is not a design target. The skilled QA estimate is below our floor, and both QA estimates are below our target, so playtests should measure whether the planned content closes that gap. Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** The same encounter-based level curve applies regardless of run time.
 
-#### Currency — decided by Peter
+#### Currency — decided by REX MODE
 
 **Scrap is XP (Option 1, adopted).** Each astral-hand intake fills the XP bar, and the hero levels up automatically in the field without interrupting combat. The printer remains a checkpoint where the hero views and switches stolen gear and refines stolen abilities **for free**: each defeated sector girl boss gives one free refinement charge at her post-boss printer. Use a charge on one owned stolen ability to raise it one level, up to ability level 3. Gear grafts onto the hero immediately at the gear-tear, so the printer's first view only displays it.
 
 Rejected: Option 2, which would have kept XP and spendable scrap as separate currencies.
 
-**Updated (Peter, 3:55 PM):** scrap still gives 1 XP, and the same amount also goes into a spendable **scrap wallet**. The wallet pays only for the home-base printer and resin caster tiers (§10.6). Spending never removes XP or levels, and free refinements stay free. This supersedes the 11:37 AM rule "scrap counts as XP, and the printer doesn't charge" for those new tiers only.
+**Updated (REX MODE, 3:55 PM):** scrap still gives 1 XP, and the same amount also goes into a spendable **scrap wallet**. The wallet pays only for the home-base printer and resin caster tiers (§10.6). Spending never removes XP or levels, and free refinements stay free. This supersedes the 11:37 AM rule "scrap counts as XP, and the printer doesn't charge" for those new tiers only.
 
 #### XP sources
 
@@ -1944,7 +1944,7 @@ Levels **1–10**. Each level above 1 adds **+10 max HP** and **+5 max posture**
 | 4 | 210 | **Anvil Rise (charged heavy):** Heavy changes to firing on release; hold Right mouse / Y for **0.60 s**, then release for 35 damage / 40 posture. A release under 0.15 s, or any release before 0.60 s, gives the normal heavy, 25 / 30 |
 | 5 | 290 | **Crosswind Pair and Drop Anchor:** existing two aerial lights and aerial plunge. Requires `DoubleJumpUnlocked` as well |
 | 6 | 440 | **Backcurrent (parry → riposte):** after a perfect parry, press Light within **0.60 s** for one 0.08 s startup counter, 18 damage / 22 posture. Parry and guard windows themselves stay unchanged |
-| 7 | 550 | **Quick-draw upgrade I:** level-7 cooldown reduction removed (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM). Replacement (**DECIDED (coordinator), open to change if Peter objects**): a Reversed Tide that hits at least one enemy refunds **5 mana** |
+| 7 | 550 | **Quick-draw upgrade I:** level-7 cooldown reduction removed (**DECIDED (coordinator), open to change if REX MODE objects**, 4:36 PM). Replacement (**DECIDED (coordinator), open to change if REX MODE objects**): a Reversed Tide that hits at least one enemy refunds **5 mana** |
 | 8 | 720 | **Quick-draw upgrade II:** Reversed Tide **28 damage / 30 posture**, still no teleport |
 | 9 | 780 | **+10% basic katana damage**, beyond the HP and posture increase |
 | 10 | 840 | **+10% basic katana posture damage** |
@@ -2034,21 +2034,21 @@ With Sector 4, **level 9 arrives at the second Sector 4 squad and level 10 at th
 
 ### 10.6 Home base: growth, scrap wallet, printer and resin caster tiers
 
-Full spec: [home-base-spec.md](home-base-spec.md). Structure **decided by Peter, 3:55 PM**; coordinator calls marked as such; remaining tuning **PROPOSED**.
+Full spec: [home-base-spec.md](home-base-spec.md). Structure **decided by REX MODE, 3:55 PM**; coordinator calls marked as such; remaining tuning **PROPOSED**.
 
 - **Wallet (decided):** every XP reward, including squad-clear bonuses, caches and boss rewards (80 / 100 / 120 / 120), adds the same amount to the wallet. The wallet ends at **1,129** on the main route and **842** when Miyako is picked, without optional caches. Spending never lowers XP.
-- **Tier costs (DECIDED (coordinator), open to change if Peter objects):** printer 100 / 160 / 310; resin caster 90 / 150 / 330; all six 1,140. A player who skips optional caches can buy 5 of 6 tiers (83%) on either route, but not all six.
-- **Printers refill HP, mana and stamina** on opening the UI (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM).
-- **Printer tiers (DECIDED (coordinator), open to change if Peter objects):** P2 one bonus free refinement charge. P1 (15 HP per visit) and P3 (full HP and posture per visit) are redundant now that every printer refills HP. **Replacements (**DECIDED (coordinator), open to change if Peter objects**):** P1 **Mana cell**, +10 max mana; P3 **Posture service**, posture reset to 0 per printer visit and +5% posture damage from stolen signature moves. Costs stay 100 / 160 / 310 ([home-base-spec.md](home-base-spec.md) §4.2).
-- **Resin caster (DECIDED (coordinator), open to change if Peter objects):** a separate machine, a bench used only in the base, that pours tinted resin coats onto the hero's katana fittings. C1 Grid Cyan, +5% posture damage on basic katana attacks; C2 Sunset Amber, +10 max posture; C3 Deep Chrome, +5% posture damage from parries. No tier changes parry windows or telegraph timing. **No refunds** on printer or caster tier purchases (**DECIDED (coordinator), open to change if Peter objects**).
-- **Travel (decided):** instant link from every post-boss printer to the base and one-button return. The final-approach printer also links (**DECIDED (coordinator), open to change if Peter objects**). PROPOSED: 0.35 s fades, route checkpoint unchanged, Retry unchanged.
+- **Tier costs (DECIDED (coordinator), open to change if REX MODE objects):** printer 100 / 160 / 310; resin caster 90 / 150 / 330; all six 1,140. A player who skips optional caches can buy 5 of 6 tiers (83%) on either route, but not all six.
+- **Printers refill HP, mana and stamina** on opening the UI (**DECIDED (coordinator), open to change if REX MODE objects**, 4:36 PM).
+- **Printer tiers (DECIDED (coordinator), open to change if REX MODE objects):** P2 one bonus free refinement charge. P1 (15 HP per visit) and P3 (full HP and posture per visit) are redundant now that every printer refills HP. **Replacements (**DECIDED (coordinator), open to change if REX MODE objects**):** P1 **Mana cell**, +10 max mana; P3 **Posture service**, posture reset to 0 per printer visit and +5% posture damage from stolen signature moves. Costs stay 100 / 160 / 310 ([home-base-spec.md](home-base-spec.md) §4.2).
+- **Resin caster (DECIDED (coordinator), open to change if REX MODE objects):** a separate machine, a bench used only in the base, that pours tinted resin coats onto the hero's katana fittings. C1 Grid Cyan, +5% posture damage on basic katana attacks; C2 Sunset Amber, +10 max posture; C3 Deep Chrome, +5% posture damage from parries. No tier changes parry windows or telegraph timing. **No refunds** on printer or caster tier purchases (**DECIDED (coordinator), open to change if REX MODE objects**).
+- **Travel (decided):** instant link from every post-boss printer to the base and one-button return. The final-approach printer also links (**DECIDED (coordinator), open to change if REX MODE objects**). PROPOSED: 0.35 s fades, route checkpoint unchanged, Retry unchanged.
 - **Growth (decided):** one expansion and one gear trophy per defeated girl. PROPOSED: four slot modules (E1 gallery, E2 caster bay, E3 portrait lounge, E4 lantern annex), per-girl trophy plinths, Synthwave style with no magenta except the chosen girl's portrait ring. States: only the starting K1 room at first, then 1–4 expansions; the Miyako-picked route ends at 3.
 
 ---
 
 ## 11. Pacing: 45–60 min target
 
-**v0.7.2 sector structure (DECIDED, Peter, 4:19 PM):** each sector runs hallway A → rest checkpoint → hallway B → jump quest → printer + boss; the final approach runs hallway → rest → Cradle. Layouts: [sector-structure-spec.md](sector-structure-spec.md) §4.
+**v0.7.2 sector structure (DECIDED, REX MODE, 4:19 PM):** each sector runs hallway A → rest checkpoint → hallway B → jump quest → printer + boss; the final approach runs hallway → rest → Cradle. Layouts: [sector-structure-spec.md](sector-structure-spec.md) §4.
 
 | Route | Before v0.7.2 (skilled / first-timer) | After v0.7.2 (skilled / first-timer) |
 |---|---:|---:|
@@ -2060,7 +2060,7 @@ Full spec: [home-base-spec.md](home-base-spec.md). Structure **decided by Peter,
 - Added time when Miyako is fought: rest stops 5 × 0.15 / 0.25 = +0.75 / +1.25; S2 jump quest +0.40 / +0.70; S4 Lantern Span +0.50 / +0.80; S1 reorder +0.10 / +0.15; S3 halls +0.10 / +0.15; resources +0.00 / +0.10. Total **+1.85 / +3.15**. When Miyako is picked: 4 rest stops +0.60 / +1.00, no S4, total **+1.20 / +2.10**. PROPOSED estimates.
 - Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** All four estimates clear it. The 30+ minute floor and 45–60 minute target are our own. First-timer runs with Miyako fought sit at about 60–61 min, at the top of our target.
 - XP/scrap unchanged: **1,129** fought, **842** picked.
-- **Fodder robots (v0.7.5, PROPOSED estimates):** with the substitutions and savings from making fodder deathblows optional ([fodder-roster-spec.md](fodder-roster-spec.md) §6.5), skilled / first-timer estimates are MVP **37.4 / 60.7** min with Miyako fought and **31.2 / 51.0** with Miyako picked; Target **37.5 / 60.7** and **31.3 / 51.0**. First-timer runs with Miyako fought remain slightly above our own 45–60 target. The added run time is fine (**DECIDED (coordinator), open to change if Peter objects**).
+- **Fodder robots (v0.7.5, PROPOSED estimates):** with the substitutions and savings from making fodder deathblows optional ([fodder-roster-spec.md](fodder-roster-spec.md) §6.5), skilled / first-timer estimates are MVP **37.4 / 60.7** min with Miyako fought and **31.2 / 51.0** with Miyako picked; Target **37.5 / 60.7** and **31.3 / 51.0**. First-timer runs with Miyako fought remain slightly above our own 45–60 target. The added run time is fine (**DECIDED (coordinator), open to change if REX MODE objects**).
 - **Boar and Hawk (v0.7.6, PROPOSED estimates):** current skilled / first-timer estimates are MVP **37.5 / 60.9** min with Miyako fought and **31.3 / 51.2** with Miyako picked; Target **37.4 / 60.7** and **31.3 / 51.1** ([fodder-roster-spec.md](fodder-roster-spec.md) §12.8). First-timer runs with Miyako fought remain slightly above our own 45–60 target.
 
 **Full flow for MVP and Target:** Title → Pairing Lounge (pick 1 of 9) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway → Sector 2 Foundry Stacks (shortened in MVP) → Sector 3 Crown Spire → final approach → Heptarch Engine → ending. **With stretch Sector 4 (v0.6.9):** Sector 3 Crown Spire → Sector 3 post-boss printer → **Sector 4 Lantern Ward** → drop shaft to the Bottom → final approach. Sector 4 is skipped when Miyako is picked. Segments 1, 2 and 2a are the **intro segment, 7 min** in total (§6.2.1).
@@ -2091,7 +2091,7 @@ First-run estimates include learning, deaths and retries. **Every pick and its f
 
 Target range after playtest tuning: **48–56 min**. If early playtests run long, shorten squads and printer stops first; never cut the ending. Tune boss HP per sector, not per girl, so all eight routes stay within the same range.
 
-**Run-length reference (corrected in v0.6.2):** QA estimates the **current run** at about **20.5 minutes skilled** and about **33 minutes for a first clear**. These figures are QA's current estimate, not a target set by Peter. Our design floor remains **30+ minutes** and our target remains **45–60 minutes**. The table above is the Target pacing plan.
+**Run-length reference (corrected in v0.6.2):** QA estimates the **current run** at about **20.5 minutes skilled** and about **33 minutes for a first clear**. These figures are QA's current estimate, not a target set by REX MODE. Our design floor remains **30+ minutes** and our target remains **45–60 minutes**. The table above is the Target pacing plan.
 
 **Per-sector estimates (v0.6.2, PROPOSED):**
 
@@ -2107,7 +2107,7 @@ Target range after playtest tuning: **48–56 min**. If early playtests run long
 | **Total** | **7 + 11.5 + 12 + 13 + 2.5 + 6 + 2.5** | **54.5** | **7 + 11.5 + 8.5 + 13 + 2.5 + 6 + 2.5** | **51** |
 | **QA current run estimate** | Not broken down by sector | **≈20.5 skilled / ≈33 first clear** | Not broken down by sector | **≈20.5 skilled / ≈33 first clear** |
 
-**MVP route (3 sector bosses + final):** **54.5 − 12 + 8.5 = 51 min**. The former extra MVP squads, added to compensate for skipping Sector 2, are removed now that Sector 2 ships (**decided by Peter, Jan 1**). For the 4.0 min MVP slot 2 fight, MVP health is **2 × 280 HP**, compared with Target **2 × 360 HP**, also **decided by Peter, Jan 1**; keep both phases, all moves and posture 120, and tune after playtesting.
+**MVP route (3 sector bosses + final):** **54.5 − 12 + 8.5 = 51 min**. The former extra MVP squads, added to compensate for skipping Sector 2, are removed now that Sector 2 ships (**decided by REX MODE, Jan 1**). For the 4.0 min MVP slot 2 fight, MVP health is **2 × 280 HP**, compared with Target **2 × 360 HP**, also **decided by REX MODE, Jan 1**; keep both phases, all moves and posture 120, and tune after playtesting.
 
 Compared with QA's current estimates, the MVP first-run plan is **51 − 33 = 18 min** longer, and Target is **54.5 − 33 = 21.5 min** longer. QA's skilled estimate of **20.5 min** is **9.5 min** below our 30-minute floor. Time full playtests of the expanded build before changing content.
 
@@ -2145,7 +2145,7 @@ These fast-run estimates are design estimates for the completed planned routes, 
 | **Main girl picked: Miyako fought** | **34.1 / 54.7** | **34.2 / 54.8** |
 | **Miyako picked** (Sector 4 skipped) | **28.6 / 46.3** | **28.7 / 46.3** |
 
-**Home base (PROPOSED estimates):** base visits add about **+1.6 min skilled / +2.8 first-timer** on the main route and **+1.2 / +2.1** when Miyako is picked, giving **35.7 / 57.5** and **29.8 / 48.4**. With a visit from the final-approach printer: **36.0 / 58.0** and **30.1 / 48.9**. See [home-base-spec.md](home-base-spec.md) §5.2. The final-approach link is **DECIDED (coordinator), open to change if Peter objects**. Exact picked-route skilled estimate: 28.3 + 20/60 + 4 × 0.3 + 3 × 0.1 = **30.133 min**, so **no extra picked-Miyako squads** are un-held; both [sector4-miyako-stretch-spec.md](sector4-miyako-stretch-spec.md) §6.1 squads stay on hold.
+**Home base (PROPOSED estimates):** base visits add about **+1.6 min skilled / +2.8 first-timer** on the main route and **+1.2 / +2.1** when Miyako is picked, giving **35.7 / 57.5** and **29.8 / 48.4**. With a visit from the final-approach printer: **36.0 / 58.0** and **30.1 / 48.9**. See [home-base-spec.md](home-base-spec.md) §5.2. The final-approach link is **DECIDED (coordinator), open to change if REX MODE objects**. Exact picked-route skilled estimate: 28.3 + 20/60 + 4 × 0.3 + 3 × 0.1 = **30.133 min**, so **no extra picked-Miyako squads** are un-held; both [sector4-miyako-stretch-spec.md](sector4-miyako-stretch-spec.md) §6.1 squads stay on hold.
 
 
 ### 11.1 Path to 15 minutes (v0.5.7)
@@ -2177,7 +2177,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 - Official [rules](https://joinaigamejam.com/#/rules): "The game must offer at least 15 minutes of gameplay."
 - Older sources (the pre-kickoff team plan and cached search results) say 30 minutes. They are superseded by the current official site. Recheck before submitting.
 - **Trailer (official FAQ):** "A YouTube or Vimeo trailer can run up to 60 seconds and must include at least 30 seconds of unedited gameplay across one or more clips." Also: "Keep the entire YouTube or Vimeo trailer, including titles and credits, at 60 seconds or less."
-- **Trailer story content — decided by Peter (v0.6.8):** follow [trailer-beat-sheet.md](trailer-beat-sheet.md) through the Heptarch Engine, include Astra's Titan giant-punch slow-mo parry, and **end on the mask reveal**, with the optional line **"The masquerade ends."** This replaces the earlier trailer plan that avoided the ending. Character names in our trailer plans are placeholders.
+- **Trailer story content — decided by REX MODE (v0.6.8):** follow [trailer-beat-sheet.md](trailer-beat-sheet.md) through the Heptarch Engine, include Astra's Titan giant-punch slow-mo parry, and **end on the mask reveal**, with the optional line **"The masquerade ends."** This replaces the earlier trailer plan that avoided the ending. Character names in our trailer plans are placeholders.
 - **Trailer capture option (v0.6.8, PROPOSED):** **"Hide ending subtitles"** (§7.4), toggled by hidden debug key **F9** or the pause-menu setting, default **off**. It hides only the chosen girl's subtitle in `TL_Ending` for the trailer segment at **13.0–15.5 s**, between `ending_red_shift_01` (12.0 s) and `ending_ceramic_crack_01` (17.0 s). The HUD, other captions and audio are unchanged.
 - **Trailer FAQ coverage:** the official [FAQ](https://joinaigamejam.com/#/faq) does not define exactly what counts as "unedited" gameplay; that is **unconfirmed** (check Discord #submission-support). Whether a trailer may show the ending is also not covered by the FAQ: **unconfirmed** (check Discord #submission-support).
 - **Deadline (official site):** "Submit the finished game, trailer and cover image by 11:59 PM CT." (Jan 28); the FAQ says to submit "by January 28 at 11:59 PM Central."
@@ -2198,10 +2198,10 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 - Starter moveset (§4.7): three-hit katana light combo, one heavy, Reversed Tide quick draw; existing parry (perfect/normal), guard, posture for player and enemies, posture break, and **deathblow-only boss kills** including the forced break at 0 HP.
 - 2 robot types (Striker, Gunner) in small squads; **scrap is XP** for levels 1–10 (§10.5).
 - T0 tutorial lane and home-base printer room before Sector 1; only starter traversal before boss slot 1 (§6.2.2).
-- **Home base (decided structure, Peter 3:55 PM; MVP cut PROPOSED, about 3.6 person-days):** scrap wallet, base link and return on post-boss printers and the final-approach printer, greybox expansions with gear trophies, printer and resin caster tiers (§10.6).
+- **Home base (decided structure, REX MODE 3:55 PM; MVP cut PROPOSED, about 3.6 person-days):** scrap wallet, base link and return on post-boss printers and the final-approach printer, greybox expansions with gear trophies, printer and resin caster tiers (§10.6).
 - **3 sector slots + shared final boss:** Sector 1 (Lian → Kaede → Mireille), **shortened Sector 2** (Iris → Rhea → Noa; Noa also supports debug overrides), and Sector 3 Conductor with the Titan growth and slow-mo giant punch (Astra → Vela). Apply the fixed selection rule in §7.2.
 
-- **Vela turret fallback (PROPOSED, inactive):** only if Peter approves a late fallback, disable only Vela's **turret module** (`VelaGadgetModule.enableTurrets = false`). She keeps her own prism beams, gravity well, wrench strike, misfire openings, Titan phases and rewards, with no HP or damage compensation. Drones have a separate flag, and the hero's Field Prism ability is independent. Use Astra's kit only as an interim placeholder if Vela's core fight is missing. The planned scope remains full.
+- **Vela turret fallback (PROPOSED, inactive):** only if REX MODE approves a late fallback, disable only Vela's **turret module** (`VelaGadgetModule.enableTurrets = false`). She keeps her own prism beams, gravity well, wrench strike, misfire openings, Titan phases and rewards, with no HP or damage compensation. Drones have a separate flag, and the hero's Field Prism ability is independent. Use Astra's kit only as an interim placeholder if Vela's core fight is missing. The planned scope remains full.
 - Shortened Foundry: **230 m**, 2 Striker/Gunner encounters, required 12 m double-jump gap, wall-run preview, shared Foundry arena, and post-boss acrobatics teaching route (`sector2-greybox-spec.md`). Sector 3 uses the acrobatics gates with no MVP bypass.
 - All 8 girls selectable and present as characters for the kidnapping and ending.
 - Simplified Heptarch Engine final boss, reusing the giant-punch sequence; four operators.
@@ -2210,7 +2210,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 - **PROPOSED (v0.5.9):** faceless protagonist with the 6-swatch hair-colour picker, left-hip katana, astral left hand and basic constellation-thread scrap-intake VFX (§2.1).
 - **PROPOSED (v0.6.0):** one shared gear-tear sequence and stripped-state swap for the three MVP sector bosses, reused by every girl (§2.2, §2.3).
 - Shared reunion + mask-slip ending for all 8 girls, credits.
-- 30+ min playtime floor (**our own target**); estimated first run **51 min**. Estimated boss and main-cast build cost **21 person-days**, **full scope, no cuts (Peter, Jan 1)**, before additional estimates for traversal and abilities.
+- 30+ min playtime floor (**our own target**); estimated first run **51 min**. Estimated boss and main-cast build cost **21 person-days**, **full scope, no cuts (REX MODE, Jan 1)**, before additional estimates for traversal and abilities.
 
 ### Target (jam ship goal)
 - Everything in MVP, plus:
@@ -2224,7 +2224,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 - 45–60 min playtime (**our own target**); estimated first run **54.5 min**; estimated boss and main-cast build cost **25 person-days**.
 
 ### Stretch
-- **Sector 4, the Lantern Ward (Miyako, added and pickable; Peter, v0.6.9)**, built after Target; allow girls to use additional archetypes.
+- **Sector 4, the Lantern Ward (Miyako, added and pickable; REX MODE, v0.6.9)**, built after Target; allow girls to use additional archetypes.
 - Lian's mechanical horse as a Sector 1 entrance for Lian only (confirmed: her fight stays on foot).
 - R-5 Drone; slide; boss rush / replay mode; hair-color picker polish; difficulty assist options; unique signature move per girl.
 
@@ -2304,10 +2304,10 @@ This list is based on the `claude-mode` build as of Jan 1, 2027.
 | 20 | **Death screen and instant retry** | Save a death snapshot containing boss ID, phase, remaining health of each segment and best attempt. Build the §4.8 death screen with Retry focused. Add one-button in-place reset to **CP2** for bosses and the last checkpoint otherwise; target **≤1.5 s**, maximum **2.0 s** to control. Skip seen intros |
 | 21 | **Traversal previews and synergies** | Place gold cache markers, Sector 1 preview ledges and walls, and the gated optional caches in §4.8. Add the optional synergies through existing attack and ability controllers. Add animated button feedback and camera look-ahead |
 | 22 | **Sector 2 scene and flow** | Create `Assets/_Game/Scenes/Sector2_Foundry.unity` from `sector2-greybox-spec.md`, with the corridor, arena and post-boss teaching route. Add it to Build Settings. Connect **Sector1_Skybridge → Sector2_Foundry → Sector3_Approach** in both MVP and Target; retire the direct Sector 1 → Sector 3 MVP path and `Sector3_Placeholder` from the full MVP flow. Save at Sector 1 post-boss K1 and activate Sector 2 CP0 on arrival. The early §4.7 Sector 1-only playtest can still end after Boss #1 |
-| 23 | **Sector 2 variants and data** | Create `Assets/_Game/Resources/Boss/Sector2.asset` and a Sector 2 `SectorData` entry: **2 segments**, **360 HP per segment Target / 280 MVP (**decided by Peter, Jan 1**)**, posture **120**, `scrap` **100** XP/scrap, `lockOnReleaseDistance = 30`, `arenaDiameter = 28`, slot reward `AcrobaticsPack`. If one asset is shared, add an MVP health override rather than overwriting Target health. MVP removes the **30 m** Target-only section and S3; store encounter compositions and clear bonuses in squad data **Open at `4774a77`:** `Sector2.asset` still stores only 280 HP per segment. |
+| 23 | **Sector 2 variants and data** | Create `Assets/_Game/Resources/Boss/Sector2.asset` and a Sector 2 `SectorData` entry: **2 segments**, **360 HP per segment Target / 280 MVP (**decided by REX MODE, Jan 1**)**, posture **120**, `scrap` **100** XP/scrap, `lockOnReleaseDistance = 30`, `arenaDiameter = 28`, slot reward `AcrobaticsPack`. If one asset is shared, add an MVP health override rather than overwriting Target health. MVP removes the **30 m** Target-only section and S3; store encounter compositions and clear bonuses in squad data **Open at `4774a77`:** `Sector2.asset` still stores only 280 HP per segment. |
 | 24 | **Sector 2 bosses and acrobatics** | Set `BossSlotResolver` active slots to **1, 2, 3** in both builds. Build Iris as the default Sector 2 boss from `Girls/Iris.asset`, Rhea as substitute from `Girls/Rhea.asset`, and Noa from [`boss-slot2-noa.md`](boss-slot2-noa.md) as a separate gun-kata fight for Target or debug override, with Catchline Draw enabled whenever her kit is ready. **Fixed in code since `eb4072c`, pending a playtest:** `Sector2FoundryBootstrap.ResolveGirl()` now reads the saved lineup, so picking Rhea gives Iris. Build Rhea's unique kit using the **Build readiness** order in [`boss-sector2-rhea.md`](boss-sector2-rhea.md). Create Iris's twin hovering rings and VFX, aerial and wall-launch clips, signature outer gear and gear-tear attachments, and hero Wall run, Wall jump, Cliff dive and self-catch clips. Enable acrobatics in MVP after the slot 2 steal |
 | 25 | **Foundry arena and greybox assets** | Reuse Sector 1 greybox prefabs, Striker and Gunner prefabs, K1 printer prefab and `ambience_foundry_loop.wav`. Add Foundry corridor materials, four **8 × 6 m** wall panels, two **4 × 4 m**, **1 m** platforms with ramps, two steam vents, fall volumes and checkpoints CP0–CP4 plus traversal checkpoints. Bake NavMesh across arena platforms and ramps. Existing concept art is in `concept-art/world/2027-01-01/sector2/` |
-| 26 | **Remove old MVP routes and update intro** | Remove the MVP acrobatics bypass geometry or switching for Sector 3 S3-A and S3-C; both builds use the gated route. Disable the former extra MVP squads now that Sector 2 ships (**decided by Peter, Jan 1**). Use the same **26 s** kidnapping Timeline and **3 bosses + 4 operators** in both builds; light Heptarch plinths 1–4 and leave plinth 5 dark in both |
+| 26 | **Remove old MVP routes and update intro** | Remove the MVP acrobatics bypass geometry or switching for Sector 3 S3-A and S3-C; both builds use the gated route. Disable the former extra MVP squads now that Sector 2 ships (**decided by REX MODE, Jan 1**). Use the same **26 s** kidnapping Timeline and **3 bosses + 4 operators** in both builds; light Heptarch plinths 1–4 and leave plinth 5 dark in both |
 | 27 | **Required MVP acrobatics grant and gates (v0.6.3)** | Enable the slot 2 acrobatics pack through the Sector 2 boss gear-tear in MVP and Target. Fire `OnAbilityAcquired` for `WallRun`, `WallJump` and `CliffDiveSelfCatch`, gate the Sector 2 exit and Sector 3 routes on them, and remove any MVP bypass. Files and acceptance checks are below |
 | 28 | **Vela gravity and events (v0.6.6)** | Add the external horizontal pull input to the player controller (§5) and clear it on every exit. Add **`OnVelaGadgetDeployed(bossId, gadgetId, type, position)`**, **`OnVelaGadgetRemoved(bossId, gadgetId, reason)`**, **`OnVelaGravityChanged(bossId, state, center, radius)`**, **`OnVelaMisfireWarning(bossId, deviceId)`**, **`OnVelaMisfireStarted` / `OnVelaMisfireEnded(bossId, deviceId, interrupted)`** and **`OnVelaBanter(girlId, hookId, subtitle)`**. Reuse shared Titan events ([`boss-slot3-vela.md`](boss-slot3-vela.md) §10) |
 | 29 | **Kaede and Mireille kits (v0.6.6)** | Replace the single shared Duelist lookup with per-girl assets, states and events (§13) Kaede and Iris deathblows and parries are connected since `1f6d8de`. Follow the build-readiness order in [boss-slot1-mireille.md](boss-slot1-mireille.md) for Mireille. |
@@ -2425,7 +2425,7 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 
 - Style: stylized 3D anime, clean silhouettes, not chibi, not photoreal. Unity URP toon materials.
 
-- **World style — Synthwave (chosen by Peter, Jan 1, 2027, 3:50 PM ET):** a cyan-dominant grid that dims near combat, a sunset skybox, chrome and low bloom. This applies within the stylized anime direction; Elf still owns final art.
+- **World style — Synthwave (chosen by REX MODE, Jan 1, 2027, 3:50 PM ET):** a cyan-dominant grid that dims near combat, a sunset skybox, chrome and low bloom. This applies within the stylized anime direction; Elf still owns final art.
   - **Combat dimming and backgrounds:** dim the grid when combat starts, and bias the camera so combat floors and enemies sit against dimmer backgrounds. Do not frame bright grid lines or the sunset directly behind a telegraphing enemy.
   - **Telegraphs:** unchanged, white `#FFFFFF` for parry and red `#E0402F` for dodge. Keep bloom low so white telegraphs stay crisp.
   - **Chrome:** chrome reflections must not create white-looking highlights that could be mistaken for telegraphs.
@@ -2435,7 +2435,7 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 
 - Palette: cool cyan/steel city, magenta **`#E83BD0`** (**PROPOSED**) / crimson accents for the chosen girl (magenta is reserved for her), white-gold parry sparks, red for danger telegraphs and the ending.
 - **Reserved accent colors:** the chosen girl uses magenta **`#E83BD0`** (**PROPOSED**) for a thin rim light, a line under her subtitle name and a ring on her portrait, without tinting her whole outfit. Interaction purple `#8E5BD8` marks checkpoints, printers, boss gates and other interactables. Vela uses indigo `#2F55D4` and lime, **38°** of hue away from interaction purple; magenta remains reserved for the chosen girl. The Titan Core's accent tint and the Sector 3 boss accents follow whichever Conductor holds Sector 3 (§8.3).
-- **Home base (Peter picked Synthwave, 3:50 PM):** cyan-dominant grid, sunset skybox, chrome, low bloom. The base is not a combat floor, but it uses no magenta except the chosen girl's portrait ring `#E83BD0`. Trophies show stolen gear only, never a girl. Placeholder art; Elf owns the final look (§10.6).
+- **Home base (REX MODE picked Synthwave, 3:50 PM):** cyan-dominant grid, sunset skybox, chrome, low bloom. The base is not a combat floor, but it uses no magenta except the chosen girl's portrait ring `#E83BD0`. Trophies show stolen gear only, never a girl. Placeholder art; Elf owns the final look (§10.6).
 - The Gunner's cyan-blue visor `#25AEF5` (**201°**) and Vela's indigo `#2F55D4` (**226°**) are **26°** of hue apart. Vela's indigo is also darker and deeper. This is acceptable because the Gunner and Vela never share the spotlight.
 - **Outfits (v0.6.0):** outfits are personality-based and Twitch-streamable. Midriff, shoulders, shorts and tasteful cleavage are fine; no nudity, no sheer or see-through clothing, and all characters are clearly adult. No school settings or uniforms. This replaces the earlier rule requiring fully clothed combat outfits. Each girl's gear-stripped state is her original full-coverage plug suit (§2.3).
 - Original designs only: no real people, no recognizable characters, no lookalikes. Neither Brawler should resemble any existing character.
@@ -2456,28 +2456,28 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 
 | # | Current v0.6.0 doc | New note | Recommendation |
 |---|---|---|---|
-| 1 | Character creation offered hair colour only | Earlier v0.6.1 note considered expanding creation; Peter then chose colour only | **Closed — decided: colour only.** Keep the existing six swatches, then the pick |
+| 1 | Character creation offered hair colour only | Earlier v0.6.1 note considered expanding creation; REX MODE then chose colour only | **Closed — decided: colour only.** Keep the existing six swatches, then the pick |
 | 2 | Seeded random lineup; fixed versus random was open | Fixed boss slots, with the next girl replacing the picked girl | **Closed — decided: fixed slots.** Use the per-slot chains in §7.2 so each girl stays in a suitable arena |
 | 3 | Three sector bosses plus final, or two plus final in MVP | Option A fights every remaining girl; Option B keeps three sector slots | **Closed — decided (v0.6.2): Option B for MVP and Target**, with three sector bosses plus the Heptarch Engine in both builds. Option A remains an alternative with 7 girl bosses + Heptarch Engine |
 | 4 | Boss gear unlocks sector-owned printer blueprints | Defeating a girl steals her gear and gives her ability immediately | Refit stolen gear at acquisition. Retire Twin Thrusters, Core Plate and Titan Knuckle Servo as separate unlocks. Twin Thrusters already exists in Unity; removing it also protects double-jump gates |
 | 5 | Double jump was an optional Target move; wall run started in T0 | Start with a single jump; slot 1 grants double jump; slot 2 grants acrobatics | Use stepping platforms in T0 and Sector 1. Gate later routes as in §5.1 |
 | 6 | Rhea was the default Sector 2 boss, paired with Noa; Iris was a Sector 3 Conductor with a Titan phase | Iris is the second boss; Astra keeps Titan | Default **Lian → Iris → Astra**. Slot 2 chain **Iris → Rhea → Noa**; slot 3 **Astra → Vela**. Add perimeter walls and low platforms to the Foundry |
 | 7 | MVP skipped Sector 2 | Slot 2 grants acrobatics required in later routes | **Closed — decided (v0.6.2):** MVP includes a shortened Sector 2 with Iris and the acrobatics pack. Drop the MVP Sector 3 acrobatics bypass |
-| 8 | Every girl could be randomly selected as a boss | Fixed chains usually show only the default and the first replacement | Mireille and Noa do not appear as bosses in normal Option B runs. They remain kidnappers, operators and Option A bosses. Peter may reorder chains or add more slots if he wants every girl to appear |
+| 8 | Every girl could be randomly selected as a boss | Fixed chains usually show only the default and the first replacement | Mireille and Noa do not appear as bosses in normal Option B runs. They remain kidnappers, operators and Option A bosses. REX MODE may reorder chains or add more slots if he wants every girl to appear |
 | 9 | Dodge i-frames were 0.05–0.22 s | Define a clear starter dodge window | Use **0.00–0.20 s**; keep 5 m, 0.18 s and 0.45 s cooldown |
 | 10 | Stretch Focus move Iaido Draw; Kaede also uses a draw-slash | Add one starter quick draw | Replace the stretch Focus move with **Reversed Tide**. Keep Kaede's teleport ability distinct (§4.7) |
-| 11 | Internal floor 30+ min, target 45–60 min | **Corrected:** 20–33 min was QA's current run estimate (about 20.5 min skilled, about 33 min first clear), not a Peter target | **Closed as a design conflict.** Keep the 30+ min floor and 45–60 min target and the encounter-based level curve. New design estimates: **51 min MVP**, **54.5 min Target**. Continue measuring playtests because QA's current estimate is shorter |
-| 12 | Scrap was previously spent at the printer | Level-up progression | **Closed — decided (v0.6.2): Option 1.** Scrap is XP; printer refinements are free. Option 2, separate XP and scrap, was rejected. `OnScrapIntake` feeds XP except for `BossGear`. **Updated (Peter, 3:55 PM):** scrap also fills a spendable wallet for the new home-base printer and resin caster tiers only; refinements stay free (§10.6) |
-| 13 | Existing controller docs and some level descriptions allow aerial attacks, dash strike and wall run from the start | Starter kit must be minimal | Lock those moves behind levels or boss steals. Keep air dash as the airborne form of the starter dodge because existing early 8 m gaps require it. If Peter wants no air dash at the start, convert those early gaps to stepping platforms |
+| 11 | Internal floor 30+ min, target 45–60 min | **Corrected:** 20–33 min was QA's current run estimate (about 20.5 min skilled, about 33 min first clear), not a REX MODE target | **Closed as a design conflict.** Keep the 30+ min floor and 45–60 min target and the encounter-based level curve. New design estimates: **51 min MVP**, **54.5 min Target**. Continue measuring playtests because QA's current estimate is shorter |
+| 12 | Scrap was previously spent at the printer | Level-up progression | **Closed — decided (v0.6.2): Option 1.** Scrap is XP; printer refinements are free. Option 2, separate XP and scrap, was rejected. `OnScrapIntake` feeds XP except for `BossGear`. **Updated (REX MODE, 3:55 PM):** scrap also fills a spendable wallet for the new home-base printer and resin caster tiers only; refinements stay free (§10.6) |
+| 13 | Existing controller docs and some level descriptions allow aerial attacks, dash strike and wall run from the start | Starter kit must be minimal | Lock those moves behind levels or boss steals. Keep air dash as the airborne form of the starter dodge because existing early 8 m gaps require it. If REX MODE wants no air dash at the start, convert those early gaps to stepping platforms |
 | 14 | Earlier notes in this revision could have been read as changing the final boss | **Correction:** Heptarch Engine remains the final boss | **Closed.** The Heptarch Engine remains the final boss. **v0.6.9:** Miyako is added and pickable as the stretch Sector 4 boss (§6.5) |
 | 15 | Existing falls into voids already respawn the hero; ordinary landings had no separate fall damage | Slot 2 adds cliff dive and self-catch | Add fall damage only to new marked hard-landing floors after slot 2. Keep earlier drops and scripted shafts safe |
 | 16 | Boss retries use the existing retry intro after returning to CP2 | Death screen and instant retry from `mapping.md` | Return control at CP2 within 1.5 s, maximum 2.0 s; automatically skip an already viewed retry intro when re-entering the arena |
 | 17 | Iris has only a fight summary in GDD §6.4 and §8.2 and a short subsection in `boss-sector2-rhea.md` §1.2 | Iris is now the default slot 2 boss in MVP | **Closed (v0.6.3):** written as [`boss-sector2-iris.md`](boss-sector2-iris.md), the default slot 2 spec. `boss-sector2-rhea.md` is now **Rhea only**; Noa has [`boss-slot2-noa.md`](boss-slot2-noa.md) (v0.6.6) |
-| 18 | Earlier MVP scope excluded the second sector and was estimated at 18 person-days | MVP now needs Iris, Rhea, acrobatics and Sector 2 | **Closed — decided by Peter, Jan 1 (v0.6.4):** full scope, no cuts; keep **21 person-days** and parallelize across bots and cloud agents. MVP slot 2 health is **2 × 280 HP** (**2 × 360 HP** in Target). The extra MVP squads are removed now that Sector 2 ships |
+| 18 | Earlier MVP scope excluded the second sector and was estimated at 18 person-days | MVP now needs Iris, Rhea, acrobatics and Sector 2 | **Closed — decided by REX MODE, Jan 1 (v0.6.4):** full scope, no cuts; keep **21 person-days** and parallelize across bots and cloud agents. MVP slot 2 health is **2 × 280 HP** (**2 × 360 HP** in Target). The extra MVP squads are removed now that Sector 2 ships |
 
-### For Peter (REX MODE)
+### For REX MODE (REX MODE)
 
-**v0.7.2 open questions — closed by the coordinator at 4:36 PM, each DECIDED (coordinator), open to change if Peter objects:**
+**v0.7.2 open questions — closed by the coordinator at 4:36 PM, each DECIDED (coordinator), open to change if REX MODE objects:**
 1. Sector 2 wall run: the jump-quest trial, from a salvaged gear shard (§5.1).
 2. Final approach: hallway → rest → Cradle, with the existing final-approach printer as the rest stop.
 3. Sector 1: the skybridge gaps move after the city.
@@ -2487,29 +2487,29 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 7. Printers refill HP too, along with mana and stamina.
 
 **v0.7.6 Boar and Hawk questions — closed:**
-1. **Closed:** both R-11 Boar and R-12 Hawk are in MVP and Target. **DECIDED (Peter, 5:20 PM, via designer chat).**
-2. **Closed:** both are introduced in the two waves of `S3-S3`, in both builds. **DECIDED (Peter, 5:20 PM, via designer chat).**
+1. **Closed:** both R-11 Boar and R-12 Hawk are in MVP and Target. **DECIDED (REX MODE, 5:20 PM, via designer chat).**
+2. **Closed:** both are introduced in the two waves of `S3-S3`, in both builds. **DECIDED (REX MODE, 5:20 PM, via designer chat).**
 
 **v0.7.4 fodder questions — closed in v0.7.5:**
-1. **Closed:** every fodder robot dies at 0 HP; fodder deathblows are optional bonuses. Only bosses are deathblow-only (§4.3). **DECIDED (Peter, 4:48 PM ET, and the coordinator).**
-2. **Closed:** the Spider stays hallway-only; the jump-quest Spider remains documented but disabled. **DECIDED (coordinator), open to change if Peter objects.**
-3. **Closed:** all four new robots are in MVP. **DECIDED (coordinator), open to change if Peter objects.**
-4. **Closed:** the added run time is fine (§11). **DECIDED (coordinator), open to change if Peter objects.**
-5. **Closed as a routing question:** the dimmer accent colours go to Elf as proposals (§9.1); Elf owns the final art. **DECIDED (coordinator), open to change if Peter objects.**
+1. **Closed:** every fodder robot dies at 0 HP; fodder deathblows are optional bonuses. Only bosses are deathblow-only (§4.3). **DECIDED (REX MODE, 4:48 PM ET, and the coordinator).**
+2. **Closed:** the Spider stays hallway-only; the jump-quest Spider remains documented but disabled. **DECIDED (coordinator), open to change if REX MODE objects.**
+3. **Closed:** all four new robots are in MVP. **DECIDED (coordinator), open to change if REX MODE objects.**
+4. **Closed:** the added run time is fine (§11). **DECIDED (coordinator), open to change if REX MODE objects.**
+5. **Closed as a routing question:** the dimmer accent colours go to Elf as proposals (§9.1); Elf owns the final art. **DECIDED (coordinator), open to change if REX MODE objects.**
 
-**v0.7.3 questions — closed by the coordinator in v0.7.4, each **DECIDED (coordinator), open to change if Peter objects**:**
+**v0.7.3 questions — closed by the coordinator in v0.7.4, each **DECIDED (coordinator), open to change if REX MODE objects**:**
 1. **Closed:** level 7 replacement is a 5 mana refund when a Reversed Tide hits at least one enemy (§10.5).
 2. **Closed:** printer P1 gives +10 max mana; P3 resets posture per visit and gives +5% posture damage from signature moves (§10.6).
 3. **Closed:** HUD colours are mana **#4F7CFF** and stamina **#FF9F1C** (§4.9).
 
-0. **v0.5.8 open decisions:** fixed vs random boss assignment: **closed, fixed slots with replacement (v0.6.1)**; the full personality mapping; whether Miyako (G9) is added, and whether she is selectable: **closed, added and pickable (Peter, 1:37 PM ET, v0.6.9)** (§6.5); Boss #1 tempo: closed in v0.5.9 (Sector 1 stays at 180 BPM). Music production ownership is still open between Peter and Elf.
+0. **v0.5.8 open decisions:** fixed vs random boss assignment: **closed, fixed slots with replacement (v0.6.1)**; the full personality mapping; whether Miyako (G9) is added, and whether she is selectable: **closed, added and pickable (REX MODE, 1:37 PM ET, v0.6.9)** (§6.5); Boss #1 tempo: closed in v0.5.9 (Sector 1 stays at 180 BPM). Music production ownership is still open between REX MODE and Elf.
 1. **Boss count:** **closed (v0.6.2):** 3 sector bosses + final in both MVP and Target, with a shortened Sector 2 in MVP.
 2. **Focus meter:** optional remaining target feature; the starter Reversed Tide quick draw uses a cooldown (§4.7).
 3. **Double jump vs air dash:** **closed for v0.6.1:** air dash is part of the starter dodge; double jump unlocks after slot 1.
 4. **Pick-1-of-3 level-ups:** this draft uses automatic fixed level-ups (§10.5). Confirm.
 5. **Title and final girl names.**
 6. **Dialogue:** subtitles only, or original voices?
-7. **Home base:** **closed — DECIDED (coordinator), open to change if Peter objects.** Tier costs and perks accepted; the final-approach printer links to the base; the resin caster is a separate machine used only in the base; no refunds; no extra picked-Miyako squads ([home-base-spec.md](home-base-spec.md) §5.2, §7).
+7. **Home base:** **closed — DECIDED (coordinator), open to change if REX MODE objects.** Tier costs and perks accepted; the final-approach printer links to the base; the resin caster is a separate machine used only in the base; no refunds; no extra picked-Miyako squads ([home-base-spec.md](home-base-spec.md) §5.2, §7).
 
 ### For Elf (The Nose Knows) — boss art and spectacle direction
 
@@ -2527,7 +2527,7 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 
 | Tool | What it produced | Date |
 |---|---|---|
-| Grok Bot (Jam Game & Boss Designer) | GDD v0.1 first draft, based on the repo, Peter's pre-kickoff team plan and pre-kickoff planning notes | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.1 first draft, based on the repo, REX MODE's pre-kickoff team plan and pre-kickoff planning notes | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.7.3: stolen signature moves, and the coordinator calls of 4:36 PM (S2 gear-shard trial, final approach, S1 skybridge order, lengths, free dodge, Reversed Tide 2.0 s, printer HP refill and replacement tier perks) | Jan 1, 2027 (America/New_York) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.7.2: sector structure (hallway → rest → hallway → jump quest → printer + boss), rest checkpoints, mana and stamina | Jan 1, 2027 (America/New_York) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.2 revision: Unity URP implementation, modular boss structure drawing bosses from the seven unpicked girls, and deathblow-only boss kills | Jan 1, 2027 (America/Detroit) |
@@ -2553,7 +2553,7 @@ Add these entries to `AI_DISCLOSURE.md` when the doc is committed.
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.6 revision; Sector 2 and Sector 3 encounter specs; cinematic spec; Kaede, Vela, Mireille and Noa boss specs | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.7 revision: Rhea unique-kit refresh, Lian sweep timing fix, Heptarch operator order and level 9/10 clarification, based on a read-only check of commit 9490059 | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.6.8 revision and player-controller tuning corrections: Heavy input, level 3–6 unlocks, boss and audio updates, trailer ending and capture option, based on a read-only check of commit 4774a77 | Jan 1, 2027 (America/Detroit) |
-| Grok Bot (Jam Game & Boss Designer) | Approved revision of the Sector 4 Miyako stretch spec, curse-death fairness cue, GDD v0.6.9 revision folding in Peter's Miyako decisions, and Sector 4 handoff, based on a read-only check of commit 71f01fe | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | Approved revision of the Sector 4 Miyako stretch spec, curse-death fairness cue, GDD v0.6.9 revision folding in REX MODE's Miyako decisions, and Sector 4 handoff, based on a read-only check of commit 71f01fe | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | In-place v0.6.9 update: approved Miyako cinematics, animation clip additions, and squad-lock run-time estimates, based on a read-only check of commit ee93c44 | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | In-place v0.6.9 update: Unity integration status recheck, and proposed extra time for the picked-Miyako route, based on a read-only check of commit 6c0b4da | Jan 1, 2027 (America/Detroit) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.7.0 robot arsenal update and robot-arsenal spec, including the Heavy Striker, based on a read-only check of commit 6c0b4da | Jan 1, 2027 (America/Detroit) |

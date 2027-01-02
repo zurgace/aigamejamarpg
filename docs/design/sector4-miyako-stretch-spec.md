@@ -1,13 +1,13 @@
 # APPROVED — Stretch Sector 4 and Miyako (G9), Pickable Ninth Boss — Build Spec
 
-> **APPROVED — Peter, relayed by coordinator, Jan 1, 2027, 1:37 PM ET.**
+> **APPROVED — REX MODE, relayed by coordinator, Jan 1, 2027, 1:37 PM ET.**
 >
 > | # | Decision |
 > |---|---|
 > | 1 | Miyako is **added** and **pickable**. The intro becomes **pick 1 of 9**. |
 > | 2 | Picking Miyako **skips Sector 4** and **lights plinth 5** with **Kaede, Mireille, Rhea, Noa and Vela**. |
 > | 3 | **Placement:** Sector 3 post-boss printer → **Sector 4 Lantern Ward** → drop shaft to the Bottom. |
-> | 4 | Her heal's curse damage **can kill** the player, with no 1 HP floor. Peter: "she's the most malicious one." |
+> | 4 | Her heal's curse damage **can kill** the player, with no 1 HP floor. REX MODE: "she's the most malicious one." |
 >
 > HP and posture were not mentioned, so they stay **3 × 340** and **120 / 150 / 160**. Sector 4 stays stretch content built after Target; MVP and Target scope are unchanged until it is built. GDD §11 names the stretch Sector 4 as the preferred larger addition if playtests fall under our own 30-minute floor: "If playtests fall under 30, add the stretch Sector 4 (~8 min) rather than padding."
 >
@@ -41,13 +41,13 @@
 | Curse death-screen tip | **BUILD-READY** | New. Shown only when the curse damage from a heal killed the player (§4.10) |
 | Animation | **NEEDS ART** | `animation-clip-list.md` lists 7 Miyako clips and 1 hero ability clip, all P4 (§7.1) |
 | Audio | **BUILD-READY** | No Miyako sounds exist. Most cues can reuse existing sounds (§7.2) |
-| Music | **OPEN** | Peter and Elf still need to decide who owns music. Use fixed-second timers meanwhile |
+| Music | **OPEN** | REX MODE and Elf still need to decide who owns music. Use fixed-second timers meanwhile |
 
 ## 1. Placement in the route
 
 ### 1.1 Where Sector 4 sits
 
-**Approved (Peter, 1:37 PM ET):** Sector 3 post-boss printer → **Sector 4 Lantern Ward** → drop shaft to the Bottom.
+**Approved (REX MODE, 1:37 PM ET):** Sector 3 post-boss printer → **Sector 4 Lantern Ward** → drop shaft to the Bottom.
 
 - The player arrives with every traversal power and the level 3–6 moves.
 - Her HP fits the escalation from S3 (**3 × 320**) to the Heptarch (**3 × 360**).
@@ -116,7 +116,7 @@ Optional Phase 3 line: "You're still standing? How annoying. Hold still." Gear-t
 
 | Item | Value |
 |---|---|
-| Working name | **Miyako** (G9), a placeholder for Peter and Elf to replace |
+| Working name | **Miyako** (G9), a placeholder for REX MODE and Elf to replace |
 | Archetype and style | **Staff healer; disagreeable and taunting** (GDD §6.1). The GDD already gives her kit in §6.5, so no new style is proposed |
 | Weapon | Staff (GDD §6.1). Its head holds a small **lantern housing**, the source of **Lantern Exchange** |
 | Palette and look | **PROPOSED in GDD §6.1:** pale jade and white, long dark hair, layered healer robes over armor |
@@ -216,7 +216,7 @@ Both columns give the same **167 XP/scrap**, so the level curve in §5 is the sa
 - **PROPOSED additions:**
   - A completed heal restores **60 HP** of her current segment, never above that segment's maximum. It never restores a segment already removed by a deathblow.
   - She starts a heal only when her current segment is **below 60% HP**, at most once every **12 s**, and never during a break, stagger or transition.
-  - **Curse damage from a heal can kill** (Peter, 1:37 PM ET: "she's the most malicious one"). There is no 1 HP floor. It ignores guard. The fairness cue in §4.10 makes a curse death readable.
+  - **Curse damage from a heal can kill** (REX MODE, 1:37 PM ET: "she's the most malicious one"). There is no 1 HP floor. It ignores guard. The fairness cue in §4.10 makes a curse death readable.
   - Curse stacks show as 1–3 curse-chartreuse `#B6FF3B` pips with a count beside the player's HP bar (§4.10), with the rising tone from GDD §6.6. Stacks clear on death, retry and the end of the fight.
   - The heal's curse damage is not an attack with a telegraph. Its warnings are the jade heal glow, which lasts 2.5 s (2.0 s for M9), the stack pips and, when lethal, the §4.10 warning.
 
@@ -341,7 +341,7 @@ Other deaths in her fight keep the normal death screen.
 
 ## 5. Level curve (PROPOSED)
 
-Scrap is XP (decided by Peter). Thresholds stay as in GDD §10.5 and `RunState.LevelXp`: 60, 135, 210, 290, 440, 550, 720, 780, 840. Main path, no optional caches.
+Scrap is XP (decided by REX MODE). Thresholds stay as in GDD §10.5 and `RunState.LevelXp`: 60, 135, 210, 290, 440, 550, 720, 780, 840. Main path, no optional caches.
 
 | Run point | Added XP/scrap | Total | Level |
 |---|---:|---:|---|
@@ -549,9 +549,9 @@ These are extra days on top of the 21 person-day scope, not part of it.
 - [ ] The curse death-screen tip appears only after a curse kill.
 - [ ] Boss retries start at S4-CP2 with the same lineup.
 
-## 10. Open questions for Peter and Elf
+## 10. Open questions for REX MODE and Elf
 
-### For Peter (REX MODE) — closed
+### For REX MODE (REX MODE) — closed
 1. ~~Add Miyako, and pickable or not?~~ **Closed:** added and pickable; pick 1 of 9.
 2. ~~Placement?~~ **Closed:** Sector 3 post-boss printer → Sector 4 Lantern Ward → drop shaft to the Bottom.
 3. HP **3 × 340** and posture **120 / 150 / 160**: not mentioned, so kept.
@@ -559,7 +559,7 @@ These are extra days on top of the 21 person-day scope, not part of it.
 5. ~~Skipping Sector 4 on a Miyako pick?~~ **Closed:** picking her skips Sector 4 and lights plinth 5.
 6. ~~Can curse damage from a heal kill?~~ **Closed:** yes, no 1 HP floor.
 
-Still open for Peter: confirm the curse-death fairness cue in §4.10, including the ward-lantern cleanse.
+Still open for REX MODE: confirm the curse-death fairness cue in §4.10, including the ward-lantern cleanse.
 
 ### For Elf (The Nose Knows) — open
 1. Miyako's final look: confirm pale jade and white, long dark hair and layered healer robes, and keep the clothing matte.
@@ -569,8 +569,8 @@ Still open for Peter: confirm the curse-death fairness cue in §4.10, including 
 5. Ninth portrait and mark, and her sweet and possessive portraits.
 
 ### Conflicts and notes found
-- **Placement:** GDD v0.6.8 §7.2 and §8.5 place Sector 4 between Sector 2 and the Crown Spire. Peter chose after Sector 3; GDD v0.6.9 updates those sections.
-- **GDD §6.5** also allowed "a Sector 3 alternate only if Peter and Elf want one". Not used.
+- **Placement:** GDD v0.6.8 §7.2 and §8.5 place Sector 4 between Sector 2 and the Crown Spire. REX MODE chose after Sector 3; GDD v0.6.9 updates those sections.
+- **GDD §6.5** also allowed "a Sector 3 alternate only if REX MODE and Elf want one". Not used.
 - **Plinth 5:** the code already lights it for `pickedId == "G9"`, but G9 cannot be picked yet.
 - **Baseline — resolved:** `fifteen-minute-check.md` now includes the `e7719e4` squad changes, checked at `ee93c44`.
 - **Spec file formatting:** the proposed version had stray backslashes before backticks; they were removed in this revision.

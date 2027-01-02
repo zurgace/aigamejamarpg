@@ -8,7 +8,7 @@ Sourcing, Jan 1, 2027: FAQ quotes come from https://joinaigamejam.com/#/faq. Ite
 
 Related documents: [jam compliance checklist](docs/qa/jam-compliance-checklist.md), [Windows build checklist](docs/qa/windows-build-checklist.md), [trailer compliance checklist](trailer-compliance-checklist.md), [itch.io submission checklist](itch-submission-checklist.md), [AI disclosure audit](ai-disclosure-audit.md), and [2070 playtest session plan](playtest-session-plan-2070.md).
 
-Use actual dates and times, with the time zone. Peter's local zone is America/Detroit. If a record needs correcting, add a new dated entry that explains the correction. **Never relabel older work as new**, and never rename, move, redate, or lightly edit pre-jam work to present it as work made during the jam.
+Use actual dates and times, with the time zone. REX MODE's local zone is America/Detroit. If a record needs correcting, add a new dated entry that explains the correction. **Never relabel older work as new**, and never rename, move, redate, or lightly edit pre-jam work to present it as work made during the jam.
 
 > FAQ: "Start game-specific work on or after January 1, 2027 at 12:00 AM Central Time." FAQ: "You cannot continue or remake a pre-jam prototype, even if it was never published." FAQ: "A new repository or listing alone cannot prove when work began."
 
@@ -53,7 +53,7 @@ Add one entry for each day of work, starting **Jan 1, 2027**, through submission
 
 > Keeping a daily log in a particular location is a team procedure.
 
-If a day was missed, write a new entry with the actual writing date, say that it describes earlier work, and cite the commits or files that support it. Both team members, REX MODE (Peter) and Elf (The Nose Knows), should add their work or tell the person maintaining the log.
+If a day was missed, write a new entry with the actual writing date, say that it describes earlier work, and cite the commits or files that support it. Both team members, REX MODE (REX MODE) and Elf (The Nose Knows), should add their work or tell the person maintaining the log.
 
 > Team procedure.
 
@@ -154,7 +154,7 @@ For every generated image, 3D model, animation, or other generated asset:
 
 The following location is proposed. The team should confirm it in the first work-log entry.
 
-- **Main location:** a private folder, `jam-dev-records/`, in a storage location Peter chooses. While development runs only on cloud compute, collect files in `jam-dev-records/` and copy them to the main location regularly.
+- **Main location:** a private folder, `jam-dev-records/`, in a storage location REX MODE chooses. While development runs only on cloud compute, collect files in `jam-dev-records/` and copy them to the main location regularly.
 - **Backup:** a second copy on a different device or in a private cloud storage account. A second folder on the same disk doesn't count as a backup.
 
 ```text
@@ -201,5 +201,5 @@ Prepare a private response pack containing only what the organizers request:
 - [ ] Samples of generated art with prompts, seeds, models, dates, and raw outputs.
 - [ ] Audio licenses and other third-party licenses.
 - [ ] Selected agent transcript excerpts or PR links.
-- [ ] A review of the pack before sending, removing passwords, tokens, private team codes, and unrelated personal information. Peter approves and sends the response.
+- [ ] A review of the pack before sending, removing passwords, tokens, private team codes, and unrelated personal information. REX MODE approves and sends the response.
   - FAQ: "Leave repository links, download links and files out of chat." FAQ: "Never post sign-in codes or team codes."

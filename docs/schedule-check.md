@@ -2,7 +2,7 @@
 
 *Written and revised with Grok Bot, Jan 1, 2027. Milestone dates are **PROPOSED**.*
 
-**Decision: full scope, no cuts (Peter, Jan 1).** Keep the full **21 person-day** MVP scope and parallelize across bots and cloud agents instead of cutting. Peter accepts that not everything may be finished; every build must still contain a complete run. The v0.6.3 plan to trim to 18 days is dropped. The old cut list remains only in §3 as a late fallback. Work assignments are in [`parallel-work-breakdown.md`](parallel-work-breakdown.md).
+**Decision: full scope, no cuts (REX MODE, Jan 1).** Keep the full **21 person-day** MVP scope and parallelize across bots and cloud agents instead of cutting. REX MODE accepts that not everything may be finished; every build must still contain a complete run. The v0.6.3 plan to trim to 18 days is dropped. The old cut list remains only in §3 as a late fallback. Work assignments are in [`parallel-work-breakdown.md`](parallel-work-breakdown.md).
 
 This estimate covers bosses and the main cast only; levels, robots, the hero, Sector 2 traversal, UI, audio and the trailer still need separate estimates.
 
@@ -28,12 +28,12 @@ From GDD §7.3. No credit has been deducted for existing prototypes, because the
 - **Deadline:** the jam FAQ says submissions are due **"by January 28 at 11:59 PM Central"**. That is **Thursday, Jan 28, 2027, 11:59 PM CT**, or **Friday, Jan 29, 12:59 AM ET**.
 - **Time left:** from Jan 1 through Jan 28 inclusive is **28 calendar days**: **20 weekdays and 8 weekend days**.
 - **Internal buffer:** content freeze on **Jan 24**; **Jan 25–28** for fixes, the Windows build, trailer and submission.
-- Designer, Character Artist, 3D Modeler, World, Audio and the Unity agent work in parallel lanes. Peter (REX MODE) owns systems, GitHub and final calls; Elf (The Nose Knows) directs boss and robot-girl art and boss spectacle. Their daily available hours are not recorded.
+- Designer, Character Artist, 3D Modeler, World, Audio and the Unity agent work in parallel lanes. REX MODE (REX MODE) owns systems, GitHub and final calls; Elf (The Nose Knows) directs boss and robot-girl art and boss spectacle. Their daily available hours are not recorded.
 - The 21 person-days are total effort, not elapsed calendar time. Parallel lanes reduce elapsed time, but integration and human review remain shared bottlenecks.
 
 ## 3. Fallback if we fall short, in this order
 
-**Not active.** Use only late in production, one item at a time, after Peter approves it, and only if the full scope cannot ship. Leave Target extras unfinished first. Keep the MVP-critical path playable at every step.
+**Not active.** Use only late in production, one item at a time, after REX MODE approves it, and only if the full scope cannot ship. Leave Target extras unfinished first. Keep the MVP-critical path playable at every step.
 
 | Order | Late fallback | Estimated saving | What remains |
 |---:|---|---:|---|
@@ -45,4 +45,4 @@ From GDD §7.3. No credit has been deducted for existing prototypes, because the
 
 Never drop Sector 2, the slot 1 double jump, the slot 2 acrobatics pack, the Titan giant punch, the Heptarch Engine or the ending. Test a complete run after any fallback.
 
-Peter also decided on Jan 1 to remove the extra MVP squads now that Sector 2 ships, and to set slot 2 boss health to **2 × 280 HP in MVP** and **2 × 360 HP in Target**.
+REX MODE also decided on Jan 1 to remove the extra MVP squads now that Sector 2 ships, and to set slot 2 boss health to **2 × 280 HP in MVP** and **2 × 360 HP in Target**.

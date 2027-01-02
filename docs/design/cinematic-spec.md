@@ -1,6 +1,6 @@
 # Cinematic Spec — Opening, Kidnapping, Boss Intros and Ending
 
-> **Status:** Build spec for Unity URP, based on GDD **v0.6.4**, `boss-final-heptarch.md` §7 and §11, the sector boss specs and `parallel-work-breakdown.md`. Originally checked against `claude-mode` at `132d539`. Updated for Peter's approved Miyako decision (Jan 1, 2027, 1:37 PM ET) from GDD **v0.6.9** and the approved `sector4-miyako-stretch-spec.md`; that update was checked against `claude-mode` at `ee93c44`. This spec keeps all existing timings.
+> **Status:** Build spec for Unity URP, based on GDD **v0.6.4**, `boss-final-heptarch.md` §7 and §11, the sector boss specs and `parallel-work-breakdown.md`. Originally checked against `claude-mode` at `132d539`. Updated for REX MODE's approved Miyako decision (Jan 1, 2027, 1:37 PM ET) from GDD **v0.6.9** and the approved `sector4-miyako-stretch-spec.md`; that update was checked against `claude-mode` at `ee93c44`. This spec keeps all existing timings.
 > **Conventions:** Seconds, 60 FPS reference. Intervals include their start and exclude their end. **Every new timing, camera, line, value and event below is PROPOSED.** Existing event names are kept. Axes: +X right, +Y up, +Z forward.
 > **Music is on hold.** Music entries are placeholders only. Every scene plays completely with SFX, ambience and subtitles, and no timing depends on music.
 
@@ -254,7 +254,7 @@ The chosen girl steps onto the dais at **(0, 1, 20)**, unharmed, in her **normal
 | **E3** reunion two-shot | (−3, 1.55, 12.6) | (0, 1.45, 12.6) | 50° |
 | **E4** mask slip | **Fixed** (0.65, 1.60, 11.8) | (0, 1.58, 13.2) | 32° |
 
-E4 is offset beside the hero so his head does not block her face. Frame her face and shoulders only. In MVP and Target, E4 is one **fixed face-and-shoulders shot** from 13.00 to 18.00 s, with no push-in, pan, tilt or roll: **DECIDED (coordinator), open to change if Peter objects**. Set a fixed height offset per character to match her face. MVP uses fixed cameras: E1 for the wide and cradle shots, E3 for the reunion and E4 at (0.65, 1.60, 11.8), or portrait cards throughout.
+E4 is offset beside the hero so his head does not block her face. Frame her face and shoulders only. In MVP and Target, E4 is one **fixed face-and-shoulders shot** from 13.00 to 18.00 s, with no push-in, pan, tilt or roll: **DECIDED (coordinator), open to change if REX MODE objects**. Set a fixed height offset per character to match her face. MVP uses fixed cameras: E1 for the wide and cradle shots, E3 for the reunion and E4 at (0.65, 1.60, 11.8), or portrait cards throughout.
 
 ### 6.2 Shot list
 
@@ -305,7 +305,7 @@ If a personal line is missing, use the shared lines from GDD §6.2: **"You came 
 | After credits | **Results screen**, player-paced: chosen girl's portrait with magenta accent, her name, roster version, clear time and final level. Buttons: **Play again**, **Back to title** | `OnCreditsEnded(skipped)`; fire `OnEndingFinished(chosenId, rosterVersion)` **once**, when results open |
 | Leave results | **Play again** starts at hair setup with the previous colour preselected; the player can pick the same or another girl. **Back to title** loads `Title` | Clear the completed run |
 
-- Credit contents: game title; creator credit, left as a placeholder until Peter supplies it; team roles; asset and font licences; **AI tools used**, taken from `AI_DISCLOSURE.md`.
+- Credit contents: game title; creator credit, left as a placeholder until REX MODE supplies it; team roles; asset and font licences; **AI tools used**, taken from `AI_DISCLOSURE.md`.
 - GDD §7.2 replaces the lineup seed with fixed slots. Show the **chosen girl and roster version**, not the old "Run seed" line. A combat random seed may appear in development builds only.
 - The Target ending reaches results at 81.5 s, within the 150 s ending budget.
 - **Early milestone builds:** a temporary ending after an earlier boss uses the same lines, credits and results for the chosen girl. It does not mark the full ending as seen. Remove temporary endings from the normal run once the full route exists.
@@ -377,7 +377,7 @@ Checked at `132d539`.
 
 ## 11. Miyako — approved, pickable ninth girl
 
-**APPROVED — Peter, relayed by coordinator, Jan 1, 2027, 1:37 PM ET.** Miyako is added and pickable. The pick screen is **1 of 9**. Sector 4, the **Lantern Ward**, sits between the **Sector 3 post-boss printer** and the **drop shaft**. Picking Miyako skips Sector 4 and lights **plinth 5** in the finale. Her curse damage **can kill**. The **Heptarch Engine remains the final boss**. Sector 4 is still built as the stretch sector after Target, but the lounge shows all nine girls. If Sector 4 is not ready when a run starts, the saved run skips it and keeps the normal Sector 3 end comm and final-approach comms.
+**APPROVED — REX MODE, relayed by coordinator, Jan 1, 2027, 1:37 PM ET.** Miyako is added and pickable. The pick screen is **1 of 9**. Sector 4, the **Lantern Ward**, sits between the **Sector 3 post-boss printer** and the **drop shaft**. Picking Miyako skips Sector 4 and lights **plinth 5** in the finale. Her curse damage **can kill**. The **Heptarch Engine remains the final boss**. Sector 4 is still built as the stretch sector after Target, but the lounge shows all nine girls. If Sector 4 is not ready when a run starts, the saved run skips it and keeps the normal Sector 3 end comm and final-approach comms.
 
 Source: `sector4-miyako-stretch-spec.md` §1.2–§1.5 and §4.6–§4.7, and GDD v0.6.9 §2.2. The routing and casting decisions are approved. Individual new lines and camera choices remain PROPOSED under the convention at the top of this doc. **The hero is completely silent throughout**, including Sector 4. All dialogue below is subtitled and spoken by the women. Miyako is clearly adult; her gear-stripped state is her opaque, full-coverage plug suit.
 

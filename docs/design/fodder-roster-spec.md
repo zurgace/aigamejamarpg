@@ -1,6 +1,6 @@
 # Fodder robot roster — Dog, Bear, Spider, Knight, Boar and Hawk — PROPOSED tuning
 
-> **Status:** Peter requested four new non-human fodder robots for the hallways. **All new tuning, behaviour, squad placements, colours and animation priorities are PROPOSED** unless marked decided. **DECIDED (Peter, 4:48 PM ET, and the coordinator):** every fodder robot dies at 0 HP; its deathblow is an optional bonus. Only bosses are deathblow-only.
+> **Status:** REX MODE requested four new non-human fodder robots for the hallways. **All new tuning, behaviour, squad placements, colours and animation priorities are PROPOSED** unless marked decided. **DECIDED (REX MODE, 4:48 PM ET, and the coordinator):** every fodder robot dies at 0 HP; its deathblow is an optional bonus. Only bosses are deathblow-only.
 > **v0.7.6 addendum:** R-11 Boar and R-12 Hawk are specified in §12. Their placeholder models are on `claude-mode` at `8fd54a9` under `Assets/_Game/Art/Characters/Placeholders/Fodder/Boar` and `.../Hawk`.
 > **Baseline:** `zurgace/aigamejamarpg`, `claude-mode` at **`f716ecc`**, read only. Death-handling code was rechecked at **`86fc257`**. Code paths are relative to `Assets/_Game/Scripts/`.
 > **Assets:** all four placeholders are already present in `Assets/_Game/Art/Characters/Placeholders/Fodder/`. Each folder's README ends with "Not wired into any scene." The GLB copies contain no animation clips.
@@ -96,7 +96,7 @@ The current director counts total attackers per squad (`Enemies/SquadDirector.cs
 
 ### 3.3 Spider — wall and ceiling harasser
 
-Placement is **hallway walls and ceilings**, because Peter decided that robots fight only in the hallways ([sector-structure-spec.md](sector-structure-spec.md) §1, rule 2). See §4 for the disabled jump-quest option.
+Placement is **hallway walls and ceilings**, because REX MODE decided that robots fight only in the hallways ([sector-structure-spec.md](sector-structure-spec.md) §1, rule 2). See §4 for the disabled jump-quest option.
 
 - Spawn at an authored hallway anchor: a wall point **2.4–3.2 m** above the floor, or a ceiling point no higher than **3.6 m**. World adds two anchors per Spider deck, both visible from the entrance. If there is no valid anchor, the Spider fights entirely on the floor.
 - **Cycle:** one Filament bolt from the perch → either **Drop** or a harmless descent → stay on the floor for at least **120f (2.0 s)** and until it has completed one **Foreleg stab**, or until **240f (4.0 s)** have passed → climb back over **45f**, harmless throughout. Repeat.
@@ -141,9 +141,9 @@ Placement is **hallway walls and ceilings**, because Peter decided that robots f
 
 ## 4. Spider and jump-quest safety
 
-**DECIDED (coordinator), open to change if Peter objects:** the Spider stays **hallway-only**. No Spider, or any other new robot, spawns in jump quests, rest rooms, printer rooms or post-boss routes. This preserves Peter's hallway-only combat rule.
+**DECIDED (coordinator), open to change if REX MODE objects:** the Spider stays **hallway-only**. No Spider, or any other new robot, spawns in jump quests, rest rooms, printer rooms or post-boss routes. This preserves REX MODE's hallway-only combat rule.
 
-The following **disabled** option is kept as documentation only. **Do not build or enable it** unless Peter changes this decision.
+The following **disabled** option is kept as documentation only. **Do not build or enable it** unless REX MODE changes this decision.
 
 - Place at most **one** Spider in the whole run on an optional side branch: the **S3-D** optional cache branch in the Sector 3 spiral descent, or **S4-O1** beside L1 in Sector 4. Use only one of these two sites. It replaces no required enemy and drops **0 scrap**, so neither total changes.
 - It fights only while the player is standing inside the clearly bounded optional zone. The zone must be at least **6 m** from every required takeoff, landing pad and wall-run lane.
@@ -158,7 +158,7 @@ The following **disabled** option is kept as documentation only. **Do not build 
 
 ## 5. Breaks and deaths
 
-**DECIDED (Peter, 4:48 PM ET, and the coordinator):** every fodder robot dies at **0 HP**. This covers R-1–R-6, including Striker, Gunner, Lancer and all their arsenal variants, R-7–R-10 Dog, Bear, Spider and Knight, and R-11 Boar and R-12 Hawk (§12). A deathblow on a broken fodder robot is an **optional bonus** that kills it faster and looks flashier. Only **bosses** are deathblow-only: a boss at 0 HP still enters a forced break that never times out. Presentation details and the Bear's range below are **PROPOSED**.
+**DECIDED (REX MODE, 4:48 PM ET, and the coordinator):** every fodder robot dies at **0 HP**. This covers R-1–R-6, including Striker, Gunner, Lancer and all their arsenal variants, R-7–R-10 Dog, Bear, Spider and Knight, and R-11 Boar and R-12 Hawk (§12). A deathblow on a broken fodder robot is an **optional bonus** that kills it faster and looks flashier. Only **bosses** are deathblow-only: a boss at 0 HP still enters a forced break that never times out. Presentation details and the Bear's range below are **PROPOSED**.
 
 | State | Behaviour |
 |---|---|
@@ -207,7 +207,7 @@ Each robot dies and pays out exactly once through its existing slot ID. If norma
 
 ## 6. Placement, XP and time (PROPOSED)
 
-Keep T0 and all of Sector 1 unchanged, preserving the white, red and Lancer teaching fights. Introduce every new robot **before the end of Sector 3**, so a player who picks Miyako and skips Sector 4 still meets all four. All four new robots are **in MVP**, and in Target: **DECIDED (coordinator), open to change if Peter objects**. If one is unavailable, each slot falls back to its original robot.
+Keep T0 and all of Sector 1 unchanged, preserving the white, red and Lancer teaching fights. Introduce every new robot **before the end of Sector 3**, so a player who picks Miyako and skips Sector 4 still meets all four. All four new robots are **in MVP**, and in Target: **DECIDED (coordinator), open to change if REX MODE objects**. If one is unavailable, each slot falls back to its original robot.
 
 Each substitution keeps the existing squad ID, `slotId`, wave trigger, spawn position and wave sizes in both builds. The squad count and robot count do not change. At most one Bear, one Spider and one Knight appear in any squad.
 ### 6.1 Squad compositions
@@ -237,7 +237,7 @@ Per robot, in both builds unless noted:
 - **Bear:** Sector 2 hallway B (MVP `S2-S2`, introduction; Target `S2-S3`, introduction); Sector 4 (MVP `S4-S3`; Target `S4-S2`); final approach (MVP `FINAL_S1`).
 - **Spider:** Sector 3 (MVP `S3-S1` hallway A, introduction; Target `S3-S3` hallway B, introduction); Sector 4 (MVP `S4-S1` and `S4-S3`; Target `S4-S1`); final approach (MVP `FINAL_S2`; Target `FINAL_S1`).
 - **Knight:** Sector 3 hallway B (MVP `S3-S2`, introduction; Target `S3-S3`, introduction); Sector 4 (MVP `S4-S2`; Target `S4-S3`); final approach (Target `FINAL_S2`).
-- **Boar and Hawk (v0.7.6):** see §12.7. Both are in both builds and introduced in `S3-S3`. **DECIDED (Peter, 5:20 PM, via designer chat).**
+- **Boar and Hawk (v0.7.6):** see §12.7. Both are in both builds and introduced in `S3-S3`. **DECIDED (REX MODE, 5:20 PM, via designer chat).**
 
 ### 6.2 MVP slot mapping
 
@@ -292,7 +292,7 @@ Static estimates, not timed runs. All time values are skilled / first-timer. The
 | Target, Miyako fought | 52 | 37.9 / 61.4 | −26.5 / −39.5 s | **37.5 / 60.7** |
 | Target, Miyako picked | 40 | 31.6 / 51.5 | −20.4 / −30.4 s | **31.3 / 51.0** |
 
-**Added run time: DECIDED (coordinator), open to change if Peter objects.** The added run time of the four new robots is fine. A first-timer who fights Miyako remains slightly above our own 45–60 target; the skilled picked-Miyako run still clears our own 30-minute floor. Our own targets, not jam rules, are **30+ minutes** and **45–60 minutes**. If timed playtests run too long, restore the original robots in MVP `S4-S3` Bear slot and `FINAL_S1` Bear slot, and in Target `S4-S2` Bear slot; these are repeat appearances, so every robot is still introduced before Sector 4.
+**Added run time: DECIDED (coordinator), open to change if REX MODE objects.** The added run time of the four new robots is fine. A first-timer who fights Miyako remains slightly above our own 45–60 target; the skilled picked-Miyako run still clears our own 30-minute floor. Our own targets, not jam rules, are **30+ minutes** and **45–60 minutes**. If timed playtests run too long, restore the original robots in MVP `S4-S3` Bear slot and `FINAL_S1` Bear slot, and in Target `S4-S2` Bear slot; these are repeat appearances, so every robot is still introduced before Sector 4.
 
 Check, MVP fought: 71 × 0.5 × 1.02 = 36.2 s skilled; 71 × 0.5 × 1.52 = 54.0 s first-timer. The columns are calculated from unrounded v0.7.4 values.
 
@@ -323,7 +323,7 @@ Keep the existing 25 m squad lock-on range and the acquisition and switching rul
 
 Never use these reserved colours on enemy bodies, idle lights, weapons, projectiles, debris or other enemy VFX: astral hand **#00F0FF**, chosen magenta **#E83BD0**, printer purple **#8E5BD8**, curse chartreuse **#B6FF3B**, heal jade **#7FE0B0**, mana HUD **#4F7CFF**, stamina HUD **#FF9F1C**.
 
-**Dimmer accent colours: proposals for Elf.** **DECIDED (coordinator), open to change if Peter objects:** the dimmer colours below go to Elf as proposals; Elf decides the final art.
+**Dimmer accent colours: proposals for Elf.** **DECIDED (coordinator), open to change if REX MODE objects:** the dimmer colours below go to Elf as proposals; Elf decides the final art.
 
 **Flag: some placeholder accents are too close to astral cyan #00F0FF.** The dark graphite bodies are distinct, and the matte teal and blue plates are darker than #00F0FF, but the glowing accents are not. In the committed turnaround images, the **Knight's visor and hexagonal chest core are the closest**, followed by the **Bear's glowing eyes**. The Dog's teal eyes are less bright but share a similar hue. Sampled bright pixels reach a minimum CIE76 colour difference of about **7.7** for the Knight, **11.5** for the Bear and **19.2** for the Dog. These are samples from the 2D turnarounds, not a lighting test in Unity.
 
@@ -453,19 +453,19 @@ See [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md) for build order
 
 ## 11. Open questions
 
-### For Peter
-1. **Closed:** the Spider stays hallway-only, and the jump-quest Spider remains a documented but disabled option (§4). **DECIDED (coordinator), open to change if Peter objects.**
-2. **Closed:** every fodder robot, R-1–R-10, dies at 0 HP. A deathblow on a broken robot is an optional bonus. Only bosses are deathblow-only (§5). **DECIDED (Peter, 4:48 PM ET, and the coordinator).**
-3. **Closed:** all four new robots are in MVP. **DECIDED (coordinator), open to change if Peter objects.**
-4. **Closed:** the added run time is fine (§6.5). **DECIDED (coordinator), open to change if Peter objects.**
+### For REX MODE
+1. **Closed:** the Spider stays hallway-only, and the jump-quest Spider remains a documented but disabled option (§4). **DECIDED (coordinator), open to change if REX MODE objects.**
+2. **Closed:** every fodder robot, R-1–R-10, dies at 0 HP. A deathblow on a broken robot is an optional bonus. Only bosses are deathblow-only (§5). **DECIDED (REX MODE, 4:48 PM ET, and the coordinator).**
+3. **Closed:** all four new robots are in MVP. **DECIDED (coordinator), open to change if REX MODE objects.**
+4. **Closed:** the added run time is fine (§6.5). **DECIDED (coordinator), open to change if REX MODE objects.**
 
 ### For Elf
-1. **Proposal for Elf:** dim the Knight's visor and chest core and the Bear's and Dog's eyes to the colours in §8. **DECIDED (coordinator), open to change if Peter objects:** these go to Elf as proposals.
+1. **Proposal for Elf:** dim the Knight's visor and chest core and the Bear's and Dog's eyes to the colours in §8. **DECIDED (coordinator), open to change if REX MODE objects:** these go to Elf as proposals.
 2. Do the proposed silhouettes and mechanical break-apart pieces work with the final art?
 
 ## 12. v0.7.6 addendum — R-11 Boar and R-12 Hawk (PROPOSED)
 
-Peter asked for a couple more mobs. This addendum adds two robots to the same hallway roster, including MVP. All new stats, timings, placements and colours are **PROPOSED**. Code references in this section are from `claude-mode` **`c485b09`**.
+REX MODE asked for a couple more mobs. This addendum adds two robots to the same hallway roster, including MVP. All new stats, timings, placements and colours are **PROPOSED**. Code references in this section are from `claude-mode` **`c485b09`**.
 
 **Assets:** the models were **not yet pushed** when this addendum started at **`c485b09`**. At **`8fd54a9`**, `Assets/_Game/Art/Characters/Placeholders/Fodder/Boar` and `.../Fodder/Hawk` each contain a placeholder FBX and README. Both READMEs say the models are not wired into squads yet and describe the same rig issues noted below. This spec uses the turnarounds, the staged FBX/GLB files and the previews. The staged GLBs contain no animation clips.
 
@@ -576,9 +576,9 @@ The v0.7.5 rules in §5 apply to both robots.
 - **Optional bonus deathblow:** fresh E / RB, range **2.2 m**, hero stand distance **1.3 m** for the Boar and **1.1 m** for the Hawk. The cut remains at **0.40 s**, total **0.90 s**. It gives the same **8 XP/scrap** and **+15 mana**, once. No extra scrap.
 - Both keep the existing ~25% refill drop.
 ### 12.7 Sectors and slot swaps
-Both robots are in **both builds**, and both are **introduced in `S3-S3`**. **DECIDED (Peter, 5:20 PM, via designer chat).** In both builds, introduce the Boar in **Sector 3, `S3-S3`, wave 1**, and the Hawk in **wave 2** of the same squad. This is the only MVP squad before Sector 4 whose waves do not already introduce another threat. The player has already learned the Dog, Bear, Spider and Knight, and both new robots appear even if the player picks Miyako.
+Both robots are in **both builds**, and both are **introduced in `S3-S3`**. **DECIDED (REX MODE, 5:20 PM, via designer chat).** In both builds, introduce the Boar in **Sector 3, `S3-S3`, wave 1**, and the Hawk in **wave 2** of the same squad. This is the only MVP squad before Sector 4 whose waves do not already introduce another threat. The player has already learned the Dog, Bear, Spider and Knight, and both new robots appear even if the player picks Miyako.
 
-Target uses the same `S3-S3` introductions. **DECIDED (Peter, 5:20 PM, via designer chat).**
+Target uses the same `S3-S3` introductions. **DECIDED (REX MODE, 5:20 PM, via designer chat).**
 
 Repeats:
 - **Boar:** MVP Sector 4 (`S4-S3`) and final approach (`FINAL_S1`); Target Sector 4 (`S4-S2`) and final approach (`FINAL_S2`).
@@ -715,8 +715,8 @@ All clips are in place with no root motion. **P0–P4** follow §9. Retargeted c
 These clips are additional to §9. Procedural break-apart handles 0-HP death without another clip. Until clips exist, use procedural transforms on the whole model or on primitive fallbacks.
 
 ### 12.12 Open questions
-1. **Closed:** both robots are in both builds. **DECIDED (Peter, 5:20 PM, via designer chat).**
-2. **Closed:** both are introduced in the two waves of `S3-S3`, in both builds. **DECIDED (Peter, 5:20 PM, via designer chat).**
+1. **Closed:** both robots are in both builds. **DECIDED (REX MODE, 5:20 PM, via designer chat).**
+2. **Closed:** both are introduced in the two waves of `S3-S3`, in both builds. **DECIDED (REX MODE, 5:20 PM, via designer chat).**
 3. **Elf:** approve or adjust the proposed Hawk accent **#3F647D** and optional Boar accent **#A88D52**.
 
 ## AI tools used

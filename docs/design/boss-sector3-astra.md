@@ -32,7 +32,7 @@ Astra is the default slot 3 boss; Vela replaces her when the player picks Astra 
 | Character model and Titan gauntlet | **NEEDS ART** | Tinted capsule with a cylinder disc and cube gauntlet. Needs Astra's adult model, astrolabe and the shared right Titan gauntlet with its core |
 | Banter | **BUILD-READY** | Main lines match `Resources/Girls/Astra.asset`, and `CombatHud` shows `LastBanter`. The intro line is replaced by the sector context line when combat starts; show both as subtitles in order |
 | Audio events | **BUILD-DONE** | `PrototypeAudio` plays white and red warnings and Astra and Titan sounds from `Audio/sfx/2027-01-01-set7/`, including growth, core absorb and slow-mo. Add the missing events under Mismatches |
-| Music | **OPEN** | Peter and Elf still need to decide who owns music production. Keep the same timers without music; 150 BPM is only a timing target |
+| Music | **OPEN** | REX MODE and Elf still need to decide who owns music production. Keep the same timers without music; 150 BPM is only a timing target |
 
 ### Stub-replacement order for Unity
 
@@ -423,7 +423,7 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
 
 ### 6.3 Growth transitions and music sync
 
-**v0.5.9:** Music production is on hold while Peter and Elf decide who owns it, so tempos are timing targets, not final tracks. Sector 1 remains at 180 BPM.
+**v0.5.9:** Music production is on hold while REX MODE and Elf decide who owns it, so tempos are timing targets, not final tracks. Sector 1 remains at 180 BPM.
 
 **v0.5.8 (Audio):** Sector 3 boss music is confirmed at **150 BPM**; the Titan phases play in half time (75 BPM feel) on the same grid, so the bar values below stand. Earlier text: The pre-kickoff cue sheet uses 150 BPM for the soundtrack, and Boss #1 uses 180 BPM. **Proposed:** Sector 3 boss music (cue M09, giant-form) is **150 BPM, 4/4**, heavy downtuned metal with large drums. One beat = **2/5 s = 0.40 s (24f)**, and **one bar = 4 × 60 / 150 = 8/5 s = 1.60 s (96f)**. **3.20 s is two bars** (exactly 16/5 s) and **6.40 s is four bars** (exactly 32/5 s). Store the exact fractions. At 48 kHz, one bar is 76,800 sample frames.
 
@@ -707,7 +707,7 @@ Reused exactly from GDD §8.6 (proposed there); this spec does not change them.
 
 ## 12. Fixed boss assignment (decided, GDD v0.6.1)
 
-Peter decided on fixed boss slots with replacement. The default run is **Lian → Iris → Astra → Heptarch Engine**.
+REX MODE decided on fixed boss slots with replacement. The default run is **Lian → Iris → Astra → Heptarch Engine**.
 
 - **Astra** is the default Sector 3 boss and keeps the Titan phase. If the player picks Astra, **Vela** replaces her and receives the same Titan module.
 - **Titan Core tint:** Astra uses gold; Vela uses indigo (§1.2). Iris no longer needs a Titan tint or giant animations.

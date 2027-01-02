@@ -8,7 +8,7 @@ Revised v2, Jan 1, 2027. For the audio and trailer producer. Based on GDD v0.6.7
 
 **Lineup:** the hero has black hair and chooses **Mireille (placeholder)**. The other seven take her, and he fights **Lian (placeholder) → Iris (placeholder) → Astra (placeholder) → Heptarch Engine (placeholder)**. Use this lineup for every primary capture.
 
-**Ending decision (Peter, relayed by the coordinator):** the final story beat, B19, is the chosen girl's yandere mask reveal. It is a single 2.50 s cinematic capture from the game engine. It is **not counted** toward unedited gameplay. B01–B18 retain their content, and B07 is re-timed internally.
+**Ending decision (REX MODE, relayed by the coordinator):** the final story beat, B19, is the chosen girl's yandere mask reveal. It is a single 2.50 s cinematic capture from the game engine. It is **not counted** toward unedited gameplay. B01–B18 retain their content, and B07 is re-timed internally.
 
 **Closing order:** B18 final fight → B19 mask reveal → B20 title → B21 credits. The reveal follows directly from the final fight, and the title and credits then close the trailer on separate cards.
 
@@ -77,7 +77,7 @@ For reference, the current code starts an 8/3 s (2.667 s) `PhaseTransition` time
 
 ## 3. Music and sound
 
-Music production is **on hold** until Peter and Elf decide who handles it. Do not generate music yet. Build review cuts with existing SFX and ambience, and label music lanes as placeholders.
+Music production is **on hold** until REX MODE and Elf decide who handles it. Do not generate music yet. Build review cuts with existing SFX and ambience, and label music lanes as placeholders.
 
 | Section | Beats | Target tempo | Placeholder |
 |---|---|---:|---|

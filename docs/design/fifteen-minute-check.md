@@ -234,7 +234,7 @@ GDD §11 plans a fast MVP run of 32 min; the current skilled estimate without Se
 
 **Do first, because the run depends on them:** disable the Cradle Chamber entrance collider and test the full route from title to ending; add Iris and Kaede to the existing HUD; correct the intro card. These are roughly 0.25–0.5 h each and mainly protect completion and readability.
 
-Then rank optional time additions by estimated skilled minutes per hour. **All gains and effort figures below are my proposals for this check, not QA measurements.** They assume normal players who fight the squads. Ask Peter before changing HP values he already approved. Keep XP awards unchanged so the main path still ends at 842.
+Then rank optional time additions by estimated skilled minutes per hour. **All gains and effort figures below are my proposals for this check, not QA measurements.** They assume normal players who fight the squads. Ask REX MODE before changing HP values he already approved. Keep XP awards unchanged so the main path still ends at 842.
 
 | Rank | Fix | Skilled gain (min) | First-timer gain (min) | Effort (h) | Skilled min/h |
 |---:|---|---:|---:|---:|---:|

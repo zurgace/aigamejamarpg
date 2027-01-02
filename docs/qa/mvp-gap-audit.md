@@ -81,7 +81,7 @@ FAQ recheck at 9:43 AM EST: the web fetch of the FAQ URL returned the competitio
 ## Risks
 
 - **No runtime verification.** Previous reviews and this one are static. The first open in Unity 6000.7.1f1 and the first Windows build may still expose problems.
-- **Content volume before the deadline.** FAQ: **"Submit by January 28 at 11:59 PM Central."** GDD §7.3 estimates 18 person-days for MVP bosses and main cast alone, excluding levels, robots and the hero. If time runs short, simplify presentation before cutting story or the ending. Any cut to §12 content needs Peter and Elf's agreement.
+- **Content volume before the deadline.** FAQ: **"Submit by January 28 at 11:59 PM Central."** GDD §7.3 estimates 18 person-days for MVP bosses and main cast alone, excluding levels, robots and the hero. If time runs short, simplify presentation before cutting story or the ending. Any cut to §12 content needs REX MODE and Elf's agreement.
 - **Fixed versus random bosses is unresolved locally.** The local v0.5.6 draft says fixed roles were floated, while seeded random selection remains in force. The Rhea and Astra specs are written as fixed sector bosses.
 - **Timeline is not a listed dependency.** GDD §13 uses Timeline for kidnapping, the giant punch, deathblows and the ending. `com.unity.timeline` is absent from both `Packages/manifest.json` and `packages-lock.json`; `com.unity.modules.director` is present. Add Timeline or write simple scripted scenes.
 - **Arena-specific bootstrap.** `GreyboxArenaBootstrap` rebuilds the same arena, Lian and squad pads every time it starts. Reusing it for other levels without changes would duplicate that setup.

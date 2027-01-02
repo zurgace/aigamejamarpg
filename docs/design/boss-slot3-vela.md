@@ -31,7 +31,7 @@ Slot 3 is **Astra → Vela** (GDD §7.2). `BossSlotResolver.Slot3` is `{ "G3", "
 | Character model | **NEEDS ART** | Indigo capsule that still builds Astra's `AstrolabeDisc` cylinder. Use a primitive lantern until Vela's adult model exists |
 | Banter | **BUILD-READY** | Main lines and gear-tear reaction match `Resources/Girls/Vela.asset`, and `CombatHud` shows them. Extra lines in §10.4 are optional; subtitles are sufficient |
 | Audio events | **BUILD-READY** | Shared Titan and warning audio works, but Vela currently uses Astra's sounds. None of the six Vela event groups in §10.3 exist yet |
-| Music | **OPEN** | Peter and Elf still need to decide who owns music production. Use the same Sector 3 music as Astra, or silence |
+| Music | **OPEN** | REX MODE and Elf still need to decide who owns music production. Use the same Sector 3 music as Astra, or silence |
 
 ### Stub-replacement order for Unity
 
@@ -47,7 +47,7 @@ After every step, pick Astra, run Vela's fight from start through all three deat
 8. **Add extra banter and Vela audio.** Replace Astra's cosmetic sounds for `G7` and keep the shared warning sounds.
 9. **Swap in final presentation.** Attach Vela's model, lantern, turret rig, animations, stripped state and VFX. Remove the debug fallback only after the full run passes.
 
-If time runs short, the **only** late cut is to turn off turrets (and drones) after Peter approves it (§11). The full-scope plan still includes them. Vela keeps her beams, gravity well, lantern misfire, Titan phases and rewards, with no HP or damage increase. The hero's Field Prism flag is independent.
+If time runs short, the **only** late cut is to turn off turrets (and drones) after REX MODE approves it (§11). The full-scope plan still includes them. Vela keeps her beams, gravity well, lantern misfire, Titan phases and rewards, with no HP or damage increase. The hero's Field Prism flag is independent.
 
 ### Animation clip list — details in §9
 
@@ -525,7 +525,7 @@ General banter cooldown is **12 s**, with one subtitle at a time. Phase, defeat 
 
 ## 11. MVP vs Target and modular turrets
 
-The schedule is **full scope, no cuts**. Build toward the complete fight. The turret module is still a separate piece so development can start without it and it can be deferred late if Peter approves that fallback.
+The schedule is **full scope, no cuts**. Build toward the complete fight. The turret module is still a separate piece so development can start without it and it can be deferred late if REX MODE approves that fallback.
 
 | Piece | MVP (planned) | Target |
 |---|---|---|
@@ -544,7 +544,7 @@ The schedule is **full scope, no cuts**. Build toward the complete fight. The tu
 2. Add the turret module with greybox turrets and enable it in both MVP and Target.
 3. Add drones, forked prism, Field Prism and presentation extras.
 
-**Late fallback, only with Peter's approval:** set `enableTurrets = false` and, if needed, `enableDrones = false`. Vela keeps her own beams, gravity well, misfires, Titan phases and rewards. Do not increase her HP or damage to compensate. If turret deployment is disabled, skip that step in the opening sequence. This is a smaller fallback than the old schedule-check item, which replaced her whole MVP kit with Astra's Conductor moves; keep that full replacement only for the case where Vela's core fight is missing.
+**Late fallback, only with REX MODE's approval:** set `enableTurrets = false` and, if needed, `enableDrones = false`. Vela keeps her own beams, gravity well, misfires, Titan phases and rewards. Do not increase her HP or damage to compensate. If turret deployment is disabled, skip that step in the opening sequence. This is a smaller fallback than the old schedule-check item, which replaced her whole MVP kit with Astra's Conductor moves; keep that full replacement only for the case where Vela's core fight is missing.
 
 **Independent flags:** the enemy turret module and the hero's **Field Prism** ability have separate flags. They may share a turret mesh and bolt VFX. Disabling enemy turrets after the hero's ability is built does not remove Field Prism.
 

@@ -1,6 +1,6 @@
 # Sector 1 Skybridge — Reference Tricks Mapping (X Realism Thread)
 
-**Authority:** the coordinator reference mapping (coordinator's card-by-card mapping against GDD v0.6.0 and Peter's Jan 1 decisions).  
+**Authority:** the coordinator reference mapping (coordinator's card-by-card mapping against GDD v0.6.0 and REX MODE's Jan 1 decisions).  
 **Source thread:** `https://x.com/cryptowluha/status/2138267182588911958` ("20 tricks to make a 3D game look realistic", post `2138267182588911958`).  
 **Style & Budget Guardrail:** All **USE** items are kept in **stylized cel-shaded anime toon style** (not photoreal) for Unity URP at 60 FPS Low/Medium on an RTX 2070 with baked lighting. Fog, edge highlights, and floor crack decals stay **neutral or cool and low saturation** so nothing competes with **white/red attack telegraphs**, **magenta chosen-girl cues**, or **purple `#8E5BD8` interactables**.
 

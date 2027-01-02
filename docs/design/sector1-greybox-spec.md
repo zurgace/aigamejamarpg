@@ -300,7 +300,7 @@ Arena floors are at **Y = −10**. Arenas are centered on **X = 0**. Each trigge
 - All spawn positions are within the **25 m** lock-on range of their trigger.
 - **Persistence (proposed):** cleared squads stay cleared. If the player dies mid-fight, the uncleared squad resets; robots already killed in that squad do not drop scrap again.
 - **Two-squad variant:** disable S3's enemies and barriers, leaving its deck as open passage.
-- **MVP:** replace S3 with **2× Gunner + 1× Striker** (proposed substitution; MVP has only Strikers and Gunners). **Decided by Peter, Jan 1 (v0.6.4):** disable and omit the former extra MVP squad **S4** now that Sector 2 ships. Both builds use the same three squads and the same printer and boss-gate coordinates.
+- **MVP:** replace S3 with **2× Gunner + 1× Striker** (proposed substitution; MVP has only Strikers and Gunners). **Decided by REX MODE, Jan 1 (v0.6.4):** disable and omit the former extra MVP squad **S4** now that Sector 2 ships. Both builds use the same three squads and the same printer and boss-gate coordinates.
 
 ## 6. Scrap totals
 
@@ -364,7 +364,7 @@ The GDD economy defines scrap from robots, optional caches and bosses. Main-path
 - Using Lane 2 or Lane 3 cars during the highway crossing.
 - Using the printer before entering the boss gate.
 
-Both builds follow the same Sector 1 critical path; the former MVP-only S4 is removed (**decided by Peter, Jan 1**).
+Both builds follow the same Sector 1 critical path; the former MVP-only S4 is removed (**decided by REX MODE, Jan 1**).
 
 ## 10. Greybox colors and materials
 

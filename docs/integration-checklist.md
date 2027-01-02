@@ -72,7 +72,7 @@ Use this order when resolving a **new run** (PROPOSED, consistent with GDD §7.2
 | 6 | **Noa** | Lian → Iris → Astra | No substitute needed. A debug override to Noa is invalid because Noa was picked; use Iris. If Rhea's or Noa's kit is tested separately, Noa must be eligible and uses Iris's stub until her own kit is ready | Kaede, Mireille, Rhea, Vela |
 | 7 | **Astra** | Lian → Iris → **Vela** | Vela has no later reserve. Keep Vela and use Astra's Conductor kit with Vela's identity. Keep Titan growth and the giant-punch parry. Grant Field Prism if ready; otherwise store or use the slot 3 fallback ability according to GDD §10.2 | Kaede, Mireille, Rhea, Noa |
 | 8 | **Vela** | Lian → Iris → Astra | No substitute needed in normal play. A debug override to Vela is invalid; retain Astra | Kaede, Mireille, Rhea, Noa |
-| 9 | **Miyako (optional stretch)** | Lian → Iris → Astra | Not selectable in the current game. If Peter later makes her selectable, use the defaults and the same stub rules. Optional Sector 4 must be skippable if unfinished. With Miyako picked, the GDD's proposed final fight has five unpicked operators | Kaede, Mireille, Rhea, Noa, Vela (only if Miyako becomes pickable) |
+| 9 | **Miyako (optional stretch)** | Lian → Iris → Astra | Not selectable in the current game. If REX MODE later makes her selectable, use the defaults and the same stub rules. Optional Sector 4 must be skippable if unfinished. With Miyako picked, the GDD's proposed final fight has five unpicked operators | Kaede, Mireille, Rhea, Noa, Vela (only if Miyako becomes pickable) |
 
 Debug overrides are not part of the normal acceptance run. For any debug fallback, the spawned boss must still be an eligible girl who was not picked.
 
@@ -106,7 +106,7 @@ Main path, without optional caches. MVP Sector 2 differs only in its intermediat
 
 - [ ] Verify each `OnScrapIntake` credit: **1 scrap = 1 XP** in the single saved counter. Striker **8**, Gunner **10**, squad-clear bonus normally **10**, with the adjusted MVP bonuses in GDD §10.5.
 - [ ] Boss rewards are **80 / 100 / 120**. The gear-tear intake itself, T0 training robot, Heptarch Engine and Sector 3 transition add no separate bonus. Confirm the former **191 XP** MVP transition award is absent.
-- [ ] Optional caches add their listed amount once. The extra MVP squads remain removed, as decided by Peter.
+- [ ] Optional caches add their listed amount once. The extra MVP squads remain removed, as decided by REX MODE.
 - [ ] Death, repeated pickup, cleared-squad reload, skipped gear-tear and recovered gear-tear do not duplicate XP.
 - [ ] Printer switching and refinements are free.
 

@@ -27,7 +27,7 @@
 | Character model | **NEEDS ART** | The stub is a tinted capsule. Needs Rhea's adult character model |
 | Banter | **BUILD-READY** | All four lines and the gear-tear reaction are already in `Resources/Girls/Rhea.asset`. Show intro and phase-change subtitles; play the rest through `GearTearSequence`. Subtitles are sufficient |
 | Audio events | **BUILD-READY** | Existing events and additions are listed in §10.3. `PrototypeAudio` already plays generic telegraph, swing, contact and armored-hit sounds. Rhea-specific piston and furnace sounds can replace them later |
-| Music | **OPEN** | Peter and Elf still need to decide who owns music production. Any existing Sector 2 music, or silence, works meanwhile; 160 BPM is only an ambience target |
+| Music | **OPEN** | REX MODE and Elf still need to decide who owns music production. Any existing Sector 2 music, or silence, works meanwhile; 160 BPM is only an ambience target |
 
 ### Stub-replacement order for Unity
 
@@ -413,7 +413,7 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
 
 ### 6.3 Phase transition event
 
-**v0.5.9:** the intro, retry and phase transition use **fixed seconds** and no longer depend on 160 BPM bars. The music may keep a **160 BPM swing groove** (4/4, loose long-short swing percussion) as ambience (**PROPOSED**). This replaces the earlier industrial percussion and heavy-guitar direction. Music production is on hold while Peter and Elf decide who owns it, so 160 BPM is a timing target, not a final track.
+**v0.5.9:** the intro, retry and phase transition use **fixed seconds** and no longer depend on 160 BPM bars. The music may keep a **160 BPM swing groove** (4/4, loose long-short swing percussion) as ambience (**PROPOSED**). This replaces the earlier industrial percussion and heavy-guitar direction. Music production is on hold while REX MODE and Elf decide who owns it, so 160 BPM is a timing target, not a final track.
 
 | Sequence | Duration (**fixed seconds**, v0.5.9) | Timing |
 |---|---|---|
@@ -448,7 +448,7 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
 6. Follow [cinematic-spec.md](cinematic-spec.md) §5 for intro cameras. The first intro is skippable only after the first viewing. On **retry**, play a shortened **fixed 3.00 s (180f)** Timeline with the 3.00 s retry intro sting, without repeating the line. Show the nameplate at the start of this short version. It becomes **skippable after the first 0.5 s**. Skipping places both fighters in their final poses and starts Phase 1 music and combat immediately, once, with a direct cut to the lock-on camera.
 7. Both fighters take no damage during the intro: **6.00 s** for the first encounter and **3.00 s** for a retry. A permitted skip ends this protection when combat starts.
 8. Intro Timelines use the pause-aware fixed-seconds timer, unaffected by hit-stop. Pause the music and Timeline together.
-9. **Audio follow-up (v0.5.9):** music production is on hold while Peter and Elf decide who owns it. Later, create a loose swing track for Rhea with a 160 BPM timing target (**PROPOSED**), a **6.00 s** first-intro sting with an accent on the nameplate slam at 3.00 s and a drum fill into Phase 1 at 6.00 s, a **3.00 s** retry intro, and a **3.00 s** phase transition. If Audio chooses another tempo, fit the music to these fixed gameplay seconds.
+9. **Audio follow-up (v0.5.9):** music production is on hold while REX MODE and Elf decide who owns it. Later, create a loose swing track for Rhea with a 160 BPM timing target (**PROPOSED**), a **6.00 s** first-intro sting with an accent on the nameplate slam at 3.00 s and a drum fill into Phase 1 at 6.00 s, a **3.00 s** retry intro, and a **3.00 s** phase transition. If Audio chooses another tempo, fit the music to these fixed gameplay seconds.
 
 ### 7.2 Break and deathblow
 
@@ -501,7 +501,7 @@ Weights are relative. Filter out moves that are on cooldown, out of range, or un
 ### 7.4 Player death and retry
 
 - Respawn at the **CP2 boss gate checkpoint**, 2 m before the boss gate: Z **160** in Target, Z **130** in MVP. Keep collected XP/scrap.
-- Reset the boss completely: both segments **360 HP in Target / 280 HP in MVP (decided by Peter, Jan 1)**, posture 0, Phase 1, the same resolved slot 2 girl, no rewards. Both steam vents are disabled and dark. **Proposed:** clear all AI counters, cooldowns, held grabs, telegraphs, stop-time holds and time effects. Restore her normal fight outfit and signature gear.
+- Reset the boss completely: both segments **360 HP in Target / 280 HP in MVP (decided by REX MODE, Jan 1)**, posture 0, Phase 1, the same resolved slot 2 girl, no rewards. Both steam vents are disabled and dark. **Proposed:** clear all AI counters, cooldowns, held grabs, telegraphs, stop-time holds and time effects. Restore her normal fight outfit and signature gear.
 
 ## 8. Arena requirements (**proposed**)
 
@@ -734,7 +734,7 @@ Rhea has big HP, trades hits and has super armor: she absorbs hits and hits back
 
 ## 13. Rhea jazz timing (GDD v0.5.9)
 
-Rhea's fight should feel **loose and jazzy**. **Her attacks are not locked to the beat.** The music may keep a **160 BPM swing groove** for ambience (**PROPOSED**), but the player reads attack timing from her animation and telegraph. Music production is on hold while Peter and Elf decide who owns it, so 160 BPM is a timing target, not a final track. **All new values in this section are PROPOSED.** This section applies to Rhea only.
+Rhea's fight should feel **loose and jazzy**. **Her attacks are not locked to the beat.** The music may keep a **160 BPM swing groove** for ambience (**PROPOSED**), but the player reads attack timing from her animation and telegraph. Music production is on hold while REX MODE and Elf decide who owns it, so 160 BPM is a timing target, not a final track. **All new values in this section are PROPOSED.** This section applies to Rhea only.
 
 ### 13.1 Swing variants
 

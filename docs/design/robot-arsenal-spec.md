@@ -1,6 +1,6 @@
 # Robot squad arsenal spec — PROPOSED tuning
 
-> **Status:** Peter requested different weapons for the three robot girls on Jan 1, 2027 at 3:32 PM ET, and added a gigantic chainsaw-sword Striker at 3:34 PM ET. This spec supports GDD v0.7.0 §9.1. The weapons themselves follow Peter's request; **all new numbers, names, squad placements and behaviour details are PROPOSED** until tuned.
+> **Status:** REX MODE requested different weapons for the three robot girls on Jan 1, 2027 at 3:32 PM ET, and added a gigantic chainsaw-sword Striker at 3:34 PM ET. This spec supports GDD v0.7.0 §9.1. The weapons themselves follow REX MODE's request; **all new numbers, names, squad placements and behaviour details are PROPOSED** until tuned.
 > **Baseline:** `zurgace/aigamejamarpg`, `claude-mode` at **`6c0b4da`** (newer than `c17d05b`), read only. Code paths below are relative to `Assets/_Game/Scripts/`.
 > **Content:** all robots are clearly adult, fully armoured and livestream-safe. Hits produce sparks, armour chips and shutdowns only. Every weapon is an original placeholder design. Elf owns final robot and weapon art. Nothing comes from `zurgace/placeholder-mmo`.
 > **Naming:** "Sector 1 squad 2" means the second fight in Sector 1. The existing Sector 1 docs and Unity IDs call that fight `S2`, which is not Sector 2.
@@ -340,9 +340,9 @@ Known existing Unity issue, separate from this arsenal: the current Sector 4 rou
 
 ### Fodder roster addition (v0.7.4; deaths and run time updated in v0.7.5, PROPOSED tuning)
 
-The Dog, Bear, Spider and Knight are separate robot types, not weapon loadouts. Stats, movesets, tokens, counters, deathblows and clips are in [fodder-roster-spec.md](fodder-roster-spec.md); the Unity build is in [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md). §6 above includes their substitutions. All four are in MVP (**DECIDED (coordinator), open to change if Peter objects**). The Spider stays hallway-only and the jump-quest Spider remains documented but disabled (**DECIDED (coordinator), open to change if Peter objects**). The dimmer accent colours go to Elf as proposals (**DECIDED (coordinator), open to change if Peter objects**).
+The Dog, Bear, Spider and Knight are separate robot types, not weapon loadouts. Stats, movesets, tokens, counters, deathblows and clips are in [fodder-roster-spec.md](fodder-roster-spec.md); the Unity build is in [unity-brief-fodder-roster.md](unity-brief-fodder-roster.md). §6 above includes their substitutions. All four are in MVP (**DECIDED (coordinator), open to change if REX MODE objects**). The Spider stays hallway-only and the jump-quest Spider remains documented but disabled (**DECIDED (coordinator), open to change if REX MODE objects**). The dimmer accent colours go to Elf as proposals (**DECIDED (coordinator), open to change if REX MODE objects**).
 
-**Fodder deaths — DECIDED (Peter, 4:48 PM ET, and the coordinator):** every fodder robot, including Striker, Gunner, Lancer and all arsenal variants, dies immediately at **0 HP** and breaks apart mechanically, with no gore. A deathblow during a 3.0 s posture break is an optional bonus. Its cut remains at **0.40 s** and its total remains **0.90 s**. Both kills give the robot's normal scrap. Only the deathblow gives **+15 mana** ([resources-spec.md](resources-spec.md) §1.3); there is no extra scrap. Only bosses are deathblow-only. XP/scrap remains **1,129 / 842**.
+**Fodder deaths — DECIDED (REX MODE, 4:48 PM ET, and the coordinator):** every fodder robot, including Striker, Gunner, Lancer and all arsenal variants, dies immediately at **0 HP** and breaks apart mechanically, with no gore. A deathblow during a 3.0 s posture break is an optional bonus. Its cut remains at **0.40 s** and its total remains **0.90 s**. Both kills give the robot's normal scrap. Only the deathblow gives **+15 mana** ([resources-spec.md](resources-spec.md) §1.3); there is no extra scrap. Only bosses are deathblow-only. XP/scrap remains **1,129 / 842**.
 
 | Build and route | Hallway robots | v0.7.4, min | Time saved, skilled / first-timer | **v0.7.5, min** |
 |---|---:|---:|---:|---:|
@@ -351,13 +351,13 @@ The Dog, Bear, Spider and Knight are separate robot types, not weapon loadouts. 
 | Target, Miyako fought | 52 | 37.9 / 61.4 | −26.5 / −39.5 s | **37.5 / 60.7** |
 | Target, Miyako picked | 40 | 31.6 / 51.5 | −20.4 / −30.4 s | **31.3 / 51.0** |
 
-The time estimates above include the arsenal and sector-structure changes and subtract the estimated savings from optional fodder deathblows; see [fodder-roster-spec.md](fodder-roster-spec.md) §6.5. Added run time is fine (**DECIDED (coordinator), open to change if Peter objects**). First-time hints are in [fodder-roster-spec.md](fodder-roster-spec.md) §6.3.
+The time estimates above include the arsenal and sector-structure changes and subtract the estimated savings from optional fodder deathblows; see [fodder-roster-spec.md](fodder-roster-spec.md) §6.5. Added run time is fine (**DECIDED (coordinator), open to change if REX MODE objects**). First-time hints are in [fodder-roster-spec.md](fodder-roster-spec.md) §6.3.
 
 ### v0.7.6 addendum — Boar and Hawk (PROPOSED)
 
 R-11 Boar and R-12 Hawk are separate robot types, like the Dog, Bear, Spider and Knight, not weapon loadouts. The Boar (**BO**, 45 HP / 45 posture / 8 scrap) makes a **white** outbound pass and a **white** return pass, with a **red** Vent stamp. The Hawk (**HK**, 30 HP / 30 posture / 8 scrap) makes a **white** Talon dive and **white** Wing swipe, and a **red** Crashing stoop. Full rules: [fodder-roster-spec.md](fodder-roster-spec.md) §12.
 
-The compositions in §6 now include six swaps in MVP and six in Target. Both robots are in both builds and are introduced in **`S3-S3`**. **DECIDED (Peter, 5:20 PM, via designer chat).** Every swap keeps 8 scrap, and no clear bonus changes: XP/scrap remains **1,129 / 842**. Both die at 0 HP with no direct mana; an optional deathblow during a 3.0 s break gives **+15 mana**.
+The compositions in §6 now include six swaps in MVP and six in Target. Both robots are in both builds and are introduced in **`S3-S3`**. **DECIDED (REX MODE, 5:20 PM, via designer chat).** Every swap keeps 8 scrap, and no clear bonus changes: XP/scrap remains **1,129 / 842**. Both die at 0 HP with no direct mana; an optional deathblow during a 3.0 s break gives **+15 mana**.
 
 Static estimates, not timed runs. Start from the unrounded v0.7.5 totals and use the same rates: **6.0 s skilled / 9.6 s first-timer per 40 HP** and **2 / 5 s** of learning per new threat. Add **1 / 2 s per Hawk** for waiting until it can be hit. The Boar adds no extra time beyond its HP. Robot counts are unchanged, so the v0.7.5 optional-deathblow saving is unchanged.
 
@@ -399,13 +399,13 @@ Add an optional loadout field to `SquadSlot` (`Enemies/SquadDirector.cs:231-239`
 | Reflected shots damage robots | **Reflect into the first robot hit, not only the owner** | Current code damages only the original shooter, so a reflected shot can pass through another robot without damaging it |
 | Heavy Striker: revving lunge with a white grab-feint | **Use a pose-only feint; show red for the entire 1.00 s** | A white telegraph must remain parryable. Changing white to red would make the colours unreliable |
 | Heavy Striker: optional heavy armour | **Include armour during startup and active frames.** Hits still deal HP and posture; recovery remains interruptible | Punishes button mashing while preserving a clear punish window |
-| Chakrams and magic for the Lancer | **Target only**, matching the existing Lancer scope | MVP is defined as Strikers and Gunners. Peter can move them into MVP if he wants every weapon in that build |
+| Chakrams and magic for the Lancer | **Target only**, matching the existing Lancer scope | MVP is defined as Strikers and Gunners. REX MODE can move them into MVP if he wants every weapon in that build |
 | Target introductions, one new threat at a time | **One new threat per wave**, rather than always one per squad, in three Target squads | Target already introduces the Bulwark and Captain, and all weapons must appear before Sector 4 can be skipped |
 | Build order guess: saber, rifle, pistols, then chakram and magic | **Accept, insert the Heavy Striker after the pistols**, and fix tokens with the rifle | The rifle beam is the first new ranged attack and needs the token rule immediately |
 
 ## 12. Open questions
 
-### For Peter
+### For REX MODE
 1. Is the Sector 1 interpretation correct: keep the existing Gunner and Lancers with their old teaching moves? The strict alternative removes those robot types from Sector 1 and needs XP compensation.
 2. Should chakrams and magic stay Target-only, or should MVP also include Lancer loadouts so every player sees all of the requested weapons?
 3. Is the Heavy Striker acceptable at 60 HP and 60 posture, with full interruption immunity during windups, and no XP change?

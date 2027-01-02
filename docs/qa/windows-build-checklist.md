@@ -104,7 +104,7 @@ PY
 
 **Team target:** **60 FPS** (about 16.67 ms per frame) on both **Low** and **Medium**, on an **RTX 2070**, **Ryzen 7 2700X**, and **32 GB RAM**.
 
-Before testing, record the hardware, driver, resolution, V-Sync and frame-cap settings, and commit. Run these measurements on cloud compute during a sprint that excludes Peter's PCs; if equivalent hardware is unavailable, mark the hardware result as unverified rather than passed.
+Before testing, record the hardware, driver, resolution, V-Sync and frame-cap settings, and commit. Run these measurements on cloud compute during a sprint that excludes REX MODE's PCs; if equivalent hardware is unavailable, mark the hardware result as unverified rather than passed.
 
 - Hardware used:
 - Resolution:

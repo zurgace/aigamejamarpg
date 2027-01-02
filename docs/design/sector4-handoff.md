@@ -1,6 +1,6 @@
 # Sector 4 and Miyako (G9) — Build Handoff
 
-> **Status:** handoff for the **APPROVED** stretch Sector 4. Peter, relayed by coordinator, Jan 1, 2027, 1:37 PM ET: Miyako is **added** and **pickable** (pick 1 of 9); picking her **skips Sector 4** and **lights plinth 5** with **Kaede, Mireille, Rhea, Noa and Vela**; placement is **Sector 3 post-boss printer → Sector 4 Lantern Ward → drop shaft to the Bottom**; her heal's curse damage **can kill**, with no 1 HP floor. HP **3 × 340**, posture **120 / 150 / 160**.
+> **Status:** handoff for the **APPROVED** stretch Sector 4. REX MODE, relayed by coordinator, Jan 1, 2027, 1:37 PM ET: Miyako is **added** and **pickable** (pick 1 of 9); picking her **skips Sector 4** and **lights plinth 5** with **Kaede, Mireille, Rhea, Noa and Vela**; placement is **Sector 3 post-boss printer → Sector 4 Lantern Ward → drop shaft to the Bottom**; her heal's curse damage **can kill**, with no 1 HP floor. HP **3 × 340**, posture **120 / 150 / 160**.
 > **Sources:** [sector4-miyako-stretch-spec.md](sector4-miyako-stretch-spec.md) (APPROVED) and GDD v0.6.9. Unity checked read-only on `claude-mode` at **`71f01fe`**; Unity was not run.
 > **Placeholders:** every asset below is a **placeholder**. **Elf (The Nose Knows) owns the final art and spectacle.** Miyako is clearly adult, full-coverage and livestream-safe, an original healer archetype, with no real people or copyrighted characters. Nothing from `zurgace/placeholder-mmo`.
 > **Engine:** Unity URP. Nothing here is committed.
@@ -85,7 +85,7 @@ Music production is on hold, so music is **placeholder / TBD**.
 - `vo_miyako_defeat` — banter VO placeholder, subtitle "Fine. Go get {chosen}. Don't come crying to me when it hurts." P3
 - `vo_miyako_gear_tear` — banter VO placeholder, subtitle "Hey, that's mine! It's also medical equipment." P3
 
-**Audio: 24 entries** (2 music, placeholder / TBD; 18 SFX entries covering 21 IDs; 4 banter VO placeholders). Dialogue is subtitles only unless Peter decides on voices.
+**Audio: 24 entries** (2 music, placeholder / TBD; 18 SFX entries covering 21 IDs; 4 banter VO placeholders). Dialogue is subtitles only unless REX MODE decides on voices.
 
 ### Character Art
 
@@ -111,4 +111,4 @@ Music production is on hold, so music is **placeholder / TBD**.
 
 - The spec's own stub order (§7.4) puts pick 1 of 9 after the gear-tear. This handoff follows the requested order and builds the G9 pick and picked-skip right after the skip path.
 - `cinematic-spec.md` §11 still describes both Miyako options and marks her optional. It was not changed in this pass.
-- The curse-death fairness cue, including the ward-lantern cleanse and curse chartreuse `#B6FF3B`, is PROPOSED and still needs Peter's confirmation and Elf's colour check.
+- The curse-death fairness cue, including the ward-lantern cleanse and curse chartreuse `#B6FF3B`, is PROPOSED and still needs REX MODE's confirmation and Elf's colour check.

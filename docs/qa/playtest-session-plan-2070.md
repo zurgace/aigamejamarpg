@@ -10,11 +10,11 @@ Sourcing, Jan 1, 2027: FAQ quotes come from https://joinaigamejam.com/#/faq. Ite
 
 Related documents: [Windows build checklist](docs/qa/windows-build-checklist.md), [jam compliance checklist](docs/qa/jam-compliance-checklist.md), [first-open smoke test](docs/qa/smoke-test-first-open.md), [trailer compliance checklist](trailer-compliance-checklist.md), [itch.io submission checklist](itch-submission-checklist.md), and [development records checklist](dev-records-checklist.md).
 
-**Peter's test PC runs CachyOS (Arch Linux), not Windows.** It has an RTX 2070, a Ryzen 7 2700X, and 32 GB of RAM. Run the Windows x86_64 build extracted from the itch.io ZIP through **Steam Proton**, or through **Wine** or **umu-launcher**. Measurements under Proton or Wine are a proxy for native Windows performance. If any Windows machine is available, run a native Windows pass before the **Jan 26, 2027** internal freeze. Record which runtime and exact version each session used.
+**REX MODE's test PC runs CachyOS (Arch Linux), not Windows.** It has an RTX 2070, a Ryzen 7 2700X, and 32 GB of RAM. Run the Windows x86_64 build extracted from the itch.io ZIP through **Steam Proton**, or through **Wine** or **umu-launcher**. Measurements under Proton or Wine are a proxy for native Windows performance. If any Windows machine is available, run a native Windows pass before the **Jan 26, 2027** internal freeze. Record which runtime and exact version each session used.
 
 > Team target: complete a native Windows pass before the Jan 26, 2027 internal freeze if a Windows machine is available. Using Proton or Wine for this test is a team procedure.
 
-During a sprint that excludes Peter's PCs, prepare builds in the cloud and schedule this session for later. Until then, mark the hardware result as unverified.
+During a sprint that excludes REX MODE's PCs, prepare builds in the cloud and schedule this session for later. Until then, mark the hardware result as unverified.
 
 ## 1. Pre-session setup
 
@@ -151,7 +151,7 @@ Buffer the samples in memory and write a CSV to `Application.persistentDataPath`
 
 ### Native Windows
 
-Use **PresentMon** or **CapFrameX** on the same ZIP. Record the tool and version, the Windows version, the hardware, and the GPU driver. Use the same resolution, presets, routes, and capture length. If the Windows machine has different hardware from Peter's PC, keep those results in separate rows and don't use them to confirm the RTX 2070 target.
+Use **PresentMon** or **CapFrameX** on the same ZIP. Record the tool and version, the Windows version, the hardware, and the GPU driver. Use the same resolution, presets, routes, and capture length. If the Windows machine has different hardware from REX MODE's PC, keep those results in separate rows and don't use them to confirm the RTX 2070 target.
 
 ### Capture procedure and pass criteria
 

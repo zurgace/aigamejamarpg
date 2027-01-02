@@ -127,7 +127,7 @@ All three share the Foundry arena, Sector 2 stats and retry rules. Do not build 
 | Stat | Value |
 |---|---|
 | Health segments | **2** |
-| HP per segment | **360** in Target, 720 total. **MVP: 280 (decided by Peter, Jan 1)**, 560 total. A deathblow removes whatever remains in the current segment |
+| HP per segment | **360** in Target, 720 total. **MVP: 280 (decided by REX MODE, Jan 1)**, 560 total. A deathblow removes whatever remains in the current segment |
 | Posture max | **120** in both phases; fills toward a break |
 | Posture regen | **6/s**, after **3.0 s** without gaining posture |
 | Low-HP regen | **3/s** while current segment HP is **below 30%**: below **108 HP** in Target or **84 HP** in MVP |
@@ -351,7 +351,7 @@ Phase 1 uses boomerang rings, Cobalt Cartwheel, dive kicks, wall-kick rebounds a
 
 - From **0–0.90 s** of animation time, play the non-final deathblow. The 0.12 s hit-stop is absorbed by the remaining transition so Phase 2 starts at **3.00 s**.
 - From **0.90 s to 3.00 s**, Iris springs backward **2 m** toward the centre, catches both rings and says **"New trick! Watch closely."** Both fighters are invulnerable.
-- At **3.00 s**, fire `OnPhaseChanged`, reset posture to 0, fill segment 2 to **360 HP Target / 280 HP MVP (**decided by Peter, Jan 1**)**, clear cooldowns and start **1.0 s** armor. Vents remain disabled until this point; their first warning is **3.0 s** later.
+- At **3.00 s**, fire `OnPhaseChanged`, reset posture to 0, fill segment 2 to **360 HP Target / 280 HP MVP (**decided by REX MODE, Jan 1**)**, clear cooldowns and start **1.0 s** armor. Vents remain disabled until this point; their first warning is **3.0 s** later.
 - Timers use fixed seconds and pause with the pause menu. Music or ambience may stay at 160 BPM swing; fit audio to these timings.
 
 ## 7. Intro, deathblow and defeat
@@ -455,7 +455,7 @@ Reuse the shared adult humanoid rig and an Animator Override Controller. Counts 
 
 | Asset | Fields / use |
 |---|---|
-| `Assets/_Game/Resources/Boss/Sector2.asset` (`SectorData`) | `id = sector2`, `healthSegments = 2`, `hpPerSegment = 360`, add MVP override **280 (decided by Peter, Jan 1)**, `posturePerPhase = [120,120]`, `scrap = 100`, `lockOnReleaseDistance = 30`. Add `arenaDiameter = 28` and a slot reward for acrobatics to `SectorData`, because the current `SectorData` does not contain those fields. Add this sector to `Assets/_Game/Resources/Boss/BossRoster.asset` `activeSectors` |
+| `Assets/_Game/Resources/Boss/Sector2.asset` (`SectorData`) | `id = sector2`, `healthSegments = 2`, `hpPerSegment = 360`, add MVP override **280 (decided by REX MODE, Jan 1)**, `posturePerPhase = [120,120]`, `scrap = 100`, `lockOnReleaseDistance = 30`. Add `arenaDiameter = 28` and a slot reward for acrobatics to `SectorData`, because the current `SectorData` does not contain those fields. Add this sector to `Assets/_Game/Resources/Boss/BossRoster.asset` `activeSectors` |
 | `BossArchetypeData` | Create an Iris acrobat asset using a Conductor-derived controller; moves, two phases, `musicBpm = 160` as ambience only, fixed intro and transition timings. No Titan module |
 | `BossMoveData` / `BossHitData` | I1–I5 timings, damage, posture, telegraph and hitboxes. Add anchor type, start state, end state, tracking lock frame and projectile settings |
 | `Assets/_Game/Resources/Girls/Iris.asset` | Preserve `id = G6` and `gearId = thruster_fins`; set slot 2, signature ability Wheelstep Rhythm and the detachable thruster-and-launcher group |

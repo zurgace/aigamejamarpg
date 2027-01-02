@@ -9,5 +9,5 @@
 - Sources: GDD v0.5.6, docs/design/boss-sector3-astra.md and docs/design/sector1-greybox-spec.md on claude-mode at 4f55c04. GDD v0.5.7 at 266231b was checked only for later changes.
 - Style reference: Sector 1 blockout and the K1/K2 printer checkpoint blockout. Colours: sector1-skybridge/palette_card_v2.png and the Sector 3 material notes.
 - No licensed assets were added. Nothing from zurgace/placeholder-mmo was used.
-- Nothing ran on Peter's PCs. No commits were made.
+- Nothing ran on REX MODE's PCs. No commits were made.
 - Regenerate: python3 make_sector3_blockout.py.

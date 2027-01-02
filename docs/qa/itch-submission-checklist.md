@@ -154,7 +154,7 @@ Checked against the official joinaigamejam.com FAQ and rules on Jan 1, 2027. Rec
   - FAQ: "Provide at least 15 minutes of gameplay with a clear start and finish." FAQ: "The same 15 minutes of gameplay and clear beginning and ending apply to single-player and multiplayer games, including MMOs."
 - [ ] The trailer compliance checklist is signed off. **Team target:** the trailer was recorded from the submitted build or from a build confirmed to match it.
   - FAQ: "A YouTube or Vimeo trailer can run up to 60 seconds and must include at least 30 seconds of unedited gameplay across one or more clips."
-- [ ] Both team members, REX MODE (Peter) and Elf (The Nose Knows), have confirmed the team. The roster locks on first submission.
+- [ ] Both team members, REX MODE (REX MODE) and Elf (The Nose Knows), have confirmed the team. The roster locks on first submission.
   - FAQ: "When entries open, one representative creates a private code for each teammate in My entry. Each teammate signs in with Discord and personally confirms age and the terms before submission." FAQ: "Only the representative submits and, for itch.io entries, links the publishing account. The roster locks on first submission."
 - [ ] The team representative links the itch.io publishing account in **My entry** on **joinaigamejam.com**.
   - FAQ: "Only the representative submits and, for itch.io entries, links the publishing account. The roster locks on first submission."

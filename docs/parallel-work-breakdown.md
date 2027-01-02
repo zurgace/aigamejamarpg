@@ -2,7 +2,7 @@
 
 *Written with Grok Bot, Jan 1, 2027 (America/Detroit). Schedule dates are **PROPOSED**.*
 
-**Plan: full scope, no cuts (Peter, Jan 1).** Keep the **21 person-day** boss and main-cast scope and work in parallel across bots and cloud agents. Not everything has to be finished, but every integrated build must allow a complete run from a beginning to an ending.
+**Plan: full scope, no cuts (REX MODE, Jan 1).** Keep the **21 person-day** boss and main-cast scope and work in parallel across bots and cloud agents. Not everything has to be finished, but every integrated build must allow a complete run from a beginning to an ending.
 
 ## Current progress — refreshed Jan 1, 2027 against `claude-mode` `45da707`
 
@@ -23,10 +23,10 @@
 | **Character Artist** | 2D concepts, turnarounds and portraits |
 | **3D Modeler** | Jam 3D Character Modeler: meshes, rigs and animation |
 | **World** | Jam World & Level Artist: greyboxes, environments and skyboxes |
-| **Audio** | Jam Audio & Trailer Producer: SFX, ambience and trailer. Music is on hold until Peter and Elf decide who owns it |
+| **Audio** | Jam Audio & Trailer Producer: SFX, ambience and trailer. Music is on hold until REX MODE and Elf decide who owns it |
 | **Unity agent** | Claude Code/Grok Build cloud agents: implementation |
 | **Elf** | Boss and robot-girl art and boss spectacle direction; approves character and spectacle art |
-| **Peter** | REX MODE: systems, GitHub and final calls |
+| **REX MODE** | REX MODE: systems, GitHub and final calls |
 
 All characters are clearly adult and livestream-safe, and are original archetypes.
 
@@ -83,8 +83,8 @@ flowchart LR
   U --> M3[M3: art and audio pass]
   SUB --> M4[M4: Target extras]
   M3 --> M4
-  M4 --> P[Peter: release decision and submission]
-  MU[Peter and Elf: music owner] --> MUSIC[Music]
+  M4 --> P[REX MODE: release decision and submission]
+  MU[REX MODE and Elf: music owner] --> MUSIC[Music]
   MUSIC --> P
 ```
 
@@ -138,7 +138,7 @@ Hero and Lian concept work are removed from the active queue; support Lian's cle
 4. Lian gear-tear and shared gear-refit SFX, plus any gaps found while mapping existing sounds.
 5. Substitute boss SFX: Kaede, Vela, then Mireille and Noa; reuse existing Brawler sounds for Rhea.
 6. Mix pass and trailer from captured gameplay. Start collecting trailer footage after M2.
-7. **Music: on hold.** Prepare cue timings only. Produce music after Peter and Elf decide ownership.
+7. **Music: on hold.** Prepare cue timings only. Produce music after REX MODE and Elf decide ownership.
 
 #### Unity agent
 
@@ -163,9 +163,9 @@ Hero and Lian concept work are removed from the active queue; support Lian's cle
 2. Review Iris and answer the art questions in `boss-sector2-iris.md` §12. **Depends on:** Iris concept.
 3. Review Striker and Gunner concepts, then direct Astra's Titan growth, slow-motion giant punch and the Heptarch Engine.
 4. Review substitute concepts and models as each arrives.
-5. Review the ending and final art pass. If Peter and Elf decide Elf owns music, take over music production.
+5. Review the ending and final art pass. If REX MODE and Elf decide Elf owns music, take over music production.
 
-#### Peter
+#### REX MODE
 
 1. Review QA of the current build, including the playtest of the fixed Rhea-pick lineup (Iris must fight), and approve M1. **Depends on:** Unity agent's full-run test.
 2. Review system changes: lineup, double jump and acrobatics, and scrap-as-XP progression. **Depends on:** integrated builds.
@@ -175,13 +175,13 @@ Hero and Lian concept work are removed from the active queue; support Lian's cle
 
 ### What runs at the same time
 
-| Period | Designer | Character Artist | 3D Modeler | World | Audio | Unity agent | Elf and Peter |
+| Period | Designer | Character Artist | 3D Modeler | World | Audio | Unity agent | Elf and REX MODE |
 |---|---|---|---|---|---|---|---|
-| **Jan 1–2 → M1** | Integration checklist, cinematics and all substitute fight docs on Jan 1; encounters | Iris, robots, basic portraits | Finish Lian cleanup; start Iris | Fix QA issues in Sectors 1 and 2; install skyboxes | Iris and remaining traversal SFX | Full-run test, lineup fix, final route and substitute fallbacks | Elf reviews Lian; Peter approves M1 |
-| **Jan 3–8 → M2** | Abilities and printer UI spec; playtest fixes | Astra Titan and Heptarch; substitute concepts | Iris, robots; start Astra | Sector 3 environment and skybox | Heptarch SFX and remaining gear SFX | Full default bosses, Titan punch, abilities; swap in Lian | Elf reviews Iris and directs Titan; Peter and Elf settle music by Jan 8; Peter approves M2 |
-| **Jan 9–17 → substitutes and M3** | Target extras spec; balance notes | Remaining portraits, ending art | Astra, Heptarch, substitute models | Lounge, printer rooms and final environments | Substitute SFX; mix | Substitute fights, cinematics, art and audio swaps | Elf approves batches; Peter approves M3 |
-| **Jan 18–24 → M4** | Target playtest fixes | Target robots, cover image | Finish remaining cast; Target robots | Full Sector 2 and grind rails | Target SFX, trailer; music only if assigned | Target extras, playtests, performance fixes, freeze build | Elf reviews final art; Peter approves freeze |
-| **Jan 25–28** | Fix only blocking design issues | Cover image fixes if needed | Fix only blocking asset issues | Fix only blocking level issues | Final mix and trailer | Fixes and Windows release builds | Elf reviews trailer; Peter submits |
+| **Jan 1–2 → M1** | Integration checklist, cinematics and all substitute fight docs on Jan 1; encounters | Iris, robots, basic portraits | Finish Lian cleanup; start Iris | Fix QA issues in Sectors 1 and 2; install skyboxes | Iris and remaining traversal SFX | Full-run test, lineup fix, final route and substitute fallbacks | Elf reviews Lian; REX MODE approves M1 |
+| **Jan 3–8 → M2** | Abilities and printer UI spec; playtest fixes | Astra Titan and Heptarch; substitute concepts | Iris, robots; start Astra | Sector 3 environment and skybox | Heptarch SFX and remaining gear SFX | Full default bosses, Titan punch, abilities; swap in Lian | Elf reviews Iris and directs Titan; REX MODE and Elf settle music by Jan 8; REX MODE approves M2 |
+| **Jan 9–17 → substitutes and M3** | Target extras spec; balance notes | Remaining portraits, ending art | Astra, Heptarch, substitute models | Lounge, printer rooms and final environments | Substitute SFX; mix | Substitute fights, cinematics, art and audio swaps | Elf approves batches; REX MODE approves M3 |
+| **Jan 18–24 → M4** | Target playtest fixes | Target robots, cover image | Finish remaining cast; Target robots | Full Sector 2 and grind rails | Target SFX, trailer; music only if assigned | Target extras, playtests, performance fixes, freeze build | Elf reviews final art; REX MODE approves freeze |
+| **Jan 25–28** | Fix only blocking design issues | Cover image fixes if needed | Fix only blocking asset issues | Fix only blocking level issues | Final mix and trailer | Fixes and Windows release builds | Elf reviews trailer; REX MODE submits |
 
 ## c) Substitutes
 
@@ -209,7 +209,7 @@ The full matrix is in [`integration-checklist.md`](integration-checklist.md) §3
 
 ## d) Handoff artifacts
 
-| Piece | Designer → all | Character Artist → 3D Modeler | 3D Modeler → Unity agent | Unity agent → Peter |
+| Piece | Designer → all | Character Artist → 3D Modeler | 3D Modeler → Unity agent | Unity agent → REX MODE |
 |---|---|---|---|---|
 | Boss or cast member | Fight or story spec: moves, timings, telegraphs, phases, gear-tear parts | Approved concept and front/side/back turnaround, weapon, detachable gear, plug suit and portrait; Elf approves | FBX or GLB on the shared adult rig, materials, animation clips, sockets for weapons and `SignatureGear` | Unity prefab with boss data, collider, animator override, detachable gear and a retained placeholder fallback |
 | Robot | Enemy and encounter spec | Robot concept and telegraph placement | Mesh, rig and attack clips | Enemy prefab using existing `EnemyData` and `SquadTrigger` |
@@ -241,13 +241,13 @@ The cinematic spec and the Kaede, Vela, Mireille and Noa documents are done and 
 
 | Risk | Mitigation |
 |---|---|
-| **3D Modeler throughput.** Eight girls, robots and a final boss still need meshes, rigs and animation; the hero is done | Finish Lian's shared-rig setup first. Model in critical-path order. Reuse locomotion and reactions. Keep placeholder rigs playable and swap final models one at a time. If the queue stalls, Peter can assign parallel cloud work to separate characters using the same rig standard |
-| **Music owner is undecided** between Peter and Elf | Keep music on hold. Ask for a decision by Jan 8. Ship with SFX, ambience and subtitles if still undecided. No gameplay timing depends on music |
-| **Unity cloud agents editing the same files** | Give each agent separate scenes or data files. One agent or Peter owns `GameFlow`, `RunState`, `LineupRoller` and Build Settings. Integrate small changes daily |
+| **3D Modeler throughput.** Eight girls, robots and a final boss still need meshes, rigs and animation; the hero is done | Finish Lian's shared-rig setup first. Model in critical-path order. Reuse locomotion and reactions. Keep placeholder rigs playable and swap final models one at a time. If the queue stalls, REX MODE can assign parallel cloud work to separate characters using the same rig standard |
+| **Music owner is undecided** between REX MODE and Elf | Keep music on hold. Ask for a decision by Jan 8. Ship with SFX, ambience and subtitles if still undecided. No gameplay timing depends on music |
+| **Unity cloud agents editing the same files** | Give each agent separate scenes or data files. One agent or REX MODE owns `GameFlow`, `RunState`, `LineupRoller` and Build Settings. Integrate small changes daily |
 | **Art approval waiting on Elf** | Send review batches, continue with placeholder art, and let the next independent task start while waiting |
 | **Sector 2 is playable but QA is pending; substitutes use stubs** | Run `integration-checklist.md` before approving M1. Playtest the Rhea pick: the spawn bug is **fixed in code since `eb4072c`, pending a playtest**; picking Rhea must give Iris. Keep current stubs playable until unique kits replace them |
-| **Breaking the complete run during integration** | Run an end-to-end smoke test after every integration. Peter reverts or holds a change that prevents reaching the ending |
+| **Breaking the complete run during integration** | Run an end-to-end smoke test after every integration. REX MODE reverts or holds a change that prevents reaching the ending |
 | **Titan and Heptarch spectacle taking longer than expected** | Build one shared giant-punch sequence for Astra and the Heptarch Engine, first with placeholders |
 | **Run length shorter than 30 minutes** | Measure a first-time playtest at M2 and again at M3. Add the existing encounters or traversal back only through design decisions; the removed extra MVP squads stay removed |
 | **Windows build or submission problems** | Use the existing Windows build pipeline from M1 onward and keep Jan 25–28 free of new content |
-| **Late fallback becoming the default plan** | Keep full scope. Only Peter activates a fallback, in the order in `schedule-check.md` |
+| **Late fallback becoming the default plan** | Keep full scope. Only REX MODE activates a fallback, in the order in `schedule-check.md` |

@@ -1,6 +1,6 @@
 # World style directions: comparison set (2027-01-01)
 
-Decision material for Peter. **Nothing is committed.** Concept mock-ups only, not in-engine captures.
+Decision material for REX MODE. **Nothing is committed.** Concept mock-ups only, not in-engine captures.
 
 Four directions × the same three shots = 12 images, 16:9 (1280×720). Each shot starts from one fixed Blender greybox render, used as the reference image for every direction, so the camera and layout match across the row.
 

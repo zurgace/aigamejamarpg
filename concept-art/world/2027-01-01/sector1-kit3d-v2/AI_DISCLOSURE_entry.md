@@ -13,6 +13,6 @@
   - Sector 1 concept palette & skybox refs (`palette_card_v2.png`, `skybox_sector1_skybridge_v2.jpg`)
   - Coordinator reference mapping (`(local)`) summarizing public gamedev tip threads (`@cryptowluha`, `@gognaa`, `@boilerplatedev`); original implementations written from scratch with no copied assets or prompts.
 
-- **v2 note:** v2 was generated procedurally on the shared Linux box only, from the v1 scripts. No generative 3D tools, no external assets, no work on Peter's PCs, nothing committed.
+- **v2 note:** v2 was generated procedurally on the shared Linux box only, from the v1 scripts. No generative 3D tools, no external assets, no work on REX MODE's PCs, nothing committed.
 
 - **Pad trim polish (2027-01-01):** An AI assistant (Grok Bot, Jam World & Level Artist) wrote the Blender script changes, verification and preview render for adding existing kit trim to the ramp pad and checkpoint pad. Blender 5.3.1 and Python 3 + Pillow ran on the agent Linux box only. No generative image or 3D tools and no external assets were used.

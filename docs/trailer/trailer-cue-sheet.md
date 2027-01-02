@@ -1,14 +1,14 @@
 # Trailer cue sheet
 
-Written and revised Jan 1, 2027 (Eastern), against GDD v0.5 on `zurgace/aigamejamarpg`, branch `claude-mode`, and the Boss #1 spec. GDD v0.5 wins conflicts about the game itself; the official jam rules govern trailer limits, and Peter's later decisions govern the trailer's presentation. Companion files: `trailer-shot-plan.md` and `build-requirements.md` in this folder.
+Written and revised Jan 1, 2027 (Eastern), against GDD v0.5 on `zurgace/aigamejamarpg`, branch `claude-mode`, and the Boss #1 spec. GDD v0.5 wins conflicts about the game itself; the official jam rules govern trailer limits, and REX MODE's later decisions govern the trailer's presentation. Companion files: `trailer-shot-plan.md` and `build-requirements.md` in this folder.
 
 **Trailer rules:** verified Jan 1, 2027 against the official FAQ at [joinaigamejam.com](https://joinaigamejam.com/). The entire trailer, including titles and credits, must be **60 seconds or less** and include **at least 30 seconds of unedited gameplay** across one or more clips. Splitting is now allowed, but this plan keeps one continuous take.
 
-**Placeholder title and names:** Peter deferred the final game title and character names. **[TITLE]**, **Astra** (the rescued woman) and **Lian** (the Sector 1 Duelist) are placeholders. The character artist may rename Astra and Lian; other character names mentioned here are also working names from GDD v0.5.
+**Placeholder title and names:** REX MODE deferred the final game title and character names. **[TITLE]**, **Astra** (the rescued woman) and **Lian** (the Sector 1 Duelist) are placeholders. The character artist may rename Astra and Lian; other character names mentioned here are also working names from GDD v0.5.
 
-**Music production:** on hold while Peter and Elf decide who handles it. Generate nothing. Sector 1 exploration and combat and the Lian/Duelist fight all use 180 BPM, per Peter's decision. Sector 2 (Rhea, 160 BPM) and Sector 3 (Titan, 150 BPM half-time) are proposed but undecided.
+**Music production:** on hold while REX MODE and Elf decide who handles it. Generate nothing. Sector 1 exploration and combat and the Lian/Duelist fight all use 180 BPM, per REX MODE's decision. Sector 2 (Rhea, 160 BPM) and Sector 3 (Titan, 150 BPM half-time) are proposed but undecided.
 
-**Version B — alternative pending Peter:** use two unedited clips, about 25.7 s of Sector 1 beginning with the Striker fight and about 6 s of the Titan punch, for about 31.7 s of unedited gameplay. The continuous take remains the current plan.
+**Version B — alternative pending REX MODE:** use two unedited clips, about 25.7 s of Sector 1 beginning with the Striker fight and about 6 s of the Titan punch, for about 31.7 s of unedited gameplay. The continuous take remains the current plan.
 
 **Length:** 0:54.200 (54.200 s, 3252 frames at 60 fps), including the final title. **Unedited take:** 0:06.400–0:36.933 = 30.533 s (1,832 frames).
 
@@ -125,22 +125,22 @@ The fallback shares the optional shot's outer boundaries but has its own interna
 
 Neither existing set contains a capture-drone clamp, a ceramic mask crack, red-telegraph or projectile sounds, printer whir, giant-punch rumble, or ambience. Use existing sounds sparingly or choose licensed CC0 clips from the sources already checked in `audio-cue-sheet.md` (Kenney, CC0 OpenGameArt packs, Freesound CC0). Optional wall-run substitute: `wall_run_loop.wav`. Rails are mainly a Sector 2 feature in the GDD pacing, and the basic route does not need them.
 
-## Suno prompts — on hold, pending Peter's confirmation of the plan and commercial rights
+## Suno prompts — on hold, pending REX MODE's confirmation of the plan and commercial rights
 
-Do not run any of these until Peter confirms both. No music or audio has been generated for this plan. Use instrumental mode, style tags only, and no names of artists or other real people.
+Do not run any of these until REX MODE confirms both. No music or audio has been generated for this plan. Use instrumental mode, style tags only, and no names of artists or other real people.
 
 | Needed cue | Prompt |
 | --- | --- |
-| Sector 1 Base — pending Peter's confirmation | `atmospheric synthwave, ambient electronic, warm analog pads, clean chorused electric guitar, soft arpeggiator, G major and E minor, 180 BPM, spacious, instrumental, no vocals` |
-| Sector 1 Traversal — pending Peter's confirmation | `cyber synth rock, electronic drums, metallic hi-hats, bright arpeggiated synth, driving, energetic, E minor, 180 BPM, instrumental, no vocals` |
-| Sector 1 Combat rhythm — pending Peter's confirmation | `melodic heavy metal, tight drums, punchy midrange electric bass, driving rhythm, E minor, 180 BPM, no sub bass, instrumental, no vocals` |
-| Sector 1 Combat guitars — pending Peter's confirmation | `melodic heavy metal, double-tracked distorted electric guitars, palm-muted riffs, soaring lead guitar, E minor, 180 BPM, instrumental, no vocals` |
-| Duelist first-encounter intro, 4 bars — pending Peter's confirmation | `epic symphonic heavy metal boss entrance, held clean guitar, rising strings and drums, explosive unison guitar chord at midpoint, powerful, ominous, E minor, 180 BPM, instrumental, no vocals` |
-| Duelist retry intro, 2 bars — pending Peter's confirmation | `symphonic heavy metal intro, clean electric guitar, unison distorted guitar chords, orchestral strings, drum fill, tense, E minor, 180 BPM, instrumental, no vocals` |
-| Duelist phase 1 — pending Peter's confirmation | `precision melodic heavy metal, neoclassical metal, tight galloping riffs, harmonized twin lead guitars, staccato strings, E minor, 180 BPM, instrumental, no vocals` |
-| Duelist phase 2 — pending Peter's confirmation | `symphonic thrash metal, tremolo picking, double kick drums, fast violin ostinato, dissonant half-time breakdown, intense, E harmonic minor, 180 BPM, instrumental, no vocals` |
-| Posture-break and deathblow stings — pending Peter's confirmation | `short cinematic metal sting, rising staccato strings, sharp distorted guitar chord, suspended tension, E minor, 180 BPM, instrumental, no vocals`; `very short heavy metal hit, choked distorted guitars, tight snare, punchy, E minor, 180 BPM, instrumental, no vocals` |
-| Sweet and foreshadowing music box — pending Peter's confirmation | `gentle music box, solo celesta, quiet, delicate, slightly uneasy, intimate, slow, instrumental, no vocals` |
-| Mask-slip twist — pending Peter's confirmation | `dissonant industrial heavy metal, detuned guitars, bitcrushed music box, eerie high strings, sudden impact, E harmonic minor, 180 BPM, instrumental, no vocals` |
+| Sector 1 Base — pending REX MODE's confirmation | `atmospheric synthwave, ambient electronic, warm analog pads, clean chorused electric guitar, soft arpeggiator, G major and E minor, 180 BPM, spacious, instrumental, no vocals` |
+| Sector 1 Traversal — pending REX MODE's confirmation | `cyber synth rock, electronic drums, metallic hi-hats, bright arpeggiated synth, driving, energetic, E minor, 180 BPM, instrumental, no vocals` |
+| Sector 1 Combat rhythm — pending REX MODE's confirmation | `melodic heavy metal, tight drums, punchy midrange electric bass, driving rhythm, E minor, 180 BPM, no sub bass, instrumental, no vocals` |
+| Sector 1 Combat guitars — pending REX MODE's confirmation | `melodic heavy metal, double-tracked distorted electric guitars, palm-muted riffs, soaring lead guitar, E minor, 180 BPM, instrumental, no vocals` |
+| Duelist first-encounter intro, 4 bars — pending REX MODE's confirmation | `epic symphonic heavy metal boss entrance, held clean guitar, rising strings and drums, explosive unison guitar chord at midpoint, powerful, ominous, E minor, 180 BPM, instrumental, no vocals` |
+| Duelist retry intro, 2 bars — pending REX MODE's confirmation | `symphonic heavy metal intro, clean electric guitar, unison distorted guitar chords, orchestral strings, drum fill, tense, E minor, 180 BPM, instrumental, no vocals` |
+| Duelist phase 1 — pending REX MODE's confirmation | `precision melodic heavy metal, neoclassical metal, tight galloping riffs, harmonized twin lead guitars, staccato strings, E minor, 180 BPM, instrumental, no vocals` |
+| Duelist phase 2 — pending REX MODE's confirmation | `symphonic thrash metal, tremolo picking, double kick drums, fast violin ostinato, dissonant half-time breakdown, intense, E harmonic minor, 180 BPM, instrumental, no vocals` |
+| Posture-break and deathblow stings — pending REX MODE's confirmation | `short cinematic metal sting, rising staccato strings, sharp distorted guitar chord, suspended tension, E minor, 180 BPM, instrumental, no vocals`; `very short heavy metal hit, choked distorted guitars, tight snare, punchy, E minor, 180 BPM, instrumental, no vocals` |
+| Sweet and foreshadowing music box — pending REX MODE's confirmation | `gentle music box, solo celesta, quiet, delicate, slightly uneasy, intimate, slow, instrumental, no vocals` |
+| Mask-slip twist — pending REX MODE's confirmation | `dissonant industrial heavy metal, detuned guitars, bitcrushed music box, eerie high strings, sudden impact, E harmonic minor, 180 BPM, instrumental, no vocals` |
 
 Where possible, derive several stems from one generated mix, as the music direction describes. Write the exact leitmotif B4–E5–G5–F♯5–E5 into the edit afterward.

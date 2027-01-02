@@ -11,7 +11,7 @@
 - Existing key-locations/01, key-locations/04 and Sector 1 printer concept images were viewed only as references; none were embedded.
 - Colours follow sector1-skybridge/palette_card_v2.png, with additional neutral drawing colours and magenta for the chosen girl (GDD §14). No red is used.
 - Sources: GDD v0.5.5 and Sector 1 greybox spec on claude-mode at acdcc37, matching docs/GDD.md and docs/design/sector1-greybox-spec.md.
-- No licensed assets were added. Nothing ran on Peter's PCs. No commits were made.
+- No licensed assets were added. Nothing ran on REX MODE's PCs. No commits were made.
 - Regenerate: python3 make_blockouts.py.
 
 ## GDD v0.5.7 update — 2027-01-01
@@ -24,4 +24,4 @@
 - Previous v0.5.5 outputs remain in git history.
 - No AI imagery was generated. No image generator was called. No licensed assets were added.
 - The printer-location check now uses the GDD section and keywords instead of one exact sentence.
-- Nothing ran on Peter's PCs. No commits were made.
+- Nothing ran on REX MODE's PCs. No commits were made.

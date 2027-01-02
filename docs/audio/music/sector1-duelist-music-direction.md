@@ -1,8 +1,8 @@
 # Sector 1 and Duelist music direction
 
-Updated Jan 1, 2027 for `claude-mode`: `docs/GDD.md` v0.5, with Peter's later decision to use 180 BPM for Sector 1 and the Lian/Duelist fight. **Lian** (Sector 1 Duelist) remains a placeholder name.
+Updated Jan 1, 2027 for `claude-mode`: `docs/GDD.md` v0.5, with REX MODE's later decision to use 180 BPM for Sector 1 and the Lian/Duelist fight. **Lian** (Sector 1 Duelist) remains a placeholder name.
 
-**Music production is on hold** while Peter and Elf decide who handles it. Generate no music until they decide. All Suno prompts below also remain pending Peter's confirmation of the plan and commercial rights.
+**Music production is on hold** while REX MODE and Elf decide who handles it. Generate no music until they decide. All Suno prompts below also remain pending REX MODE's confirmation of the plan and commercial rights.
 
 All cues are instrumental and in 4/4. Trigger thresholds and fade times are proposed defaults for tuning.
 
@@ -72,20 +72,20 @@ The shorter posture-break sting (0.5 s) and deathblow sting (0.9 s) remain immed
 - **Low end and ducking:** hit SFX use sub-bass around 45–65 Hz. High-pass every Sector 1 and Duelist stem, including stings, with a steep filter at **85 Hz** when rendering, so Base also leaves room during combat. Use a tight mid-focused kick, write bass lines mostly at A2 (110 Hz) and above, and use no synth sub. On each confirmed hit, duck Music by 3–4 dB (5–6 dB for heavy and boss hits), 5–10 ms attack, hold 150 ms, release over 120–150 ms. Restart the timer on repeated hits without stacking; misses do not duck. Apply ducking as a separate gain so pause and posture filtering still work.
 - **Suno consistency (on hold):** style prompts cannot specify exact notes. Generate the main theme first, then one full mix per section, and split each into synchronized stems (or rebuild mismatched stems). Re-perform or edit the leitmotif where Suno changes it. Keep within a paid plan, reject unexpected vocals or recognizable melodies, and log every used generation in `AI_DISCLOSURE.md`.
 
-## Draft Suno style prompts — pending Peter's confirmation of the plan and commercial rights
-**Music production is on hold** while Peter and Elf decide who handles it. Every prompt below is **pending Peter's confirmation** of the plan and commercial rights. Do not generate any music until he confirms both. Each prompt is a style field; durations and exact accents are set in the edit. Use instrumental mode and exclude vocals.
+## Draft Suno style prompts — pending REX MODE's confirmation of the plan and commercial rights
+**Music production is on hold** while REX MODE and Elf decide who handles it. Every prompt below is **pending REX MODE's confirmation** of the plan and commercial rights. Do not generate any music until he confirms both. Each prompt is a style field; durations and exact accents are set in the edit. Use instrumental mode and exclude vocals.
 
 No music has been generated from this list.
 
-- **Sector 1 Base** — pending Peter's confirmation: `atmospheric synthwave, ambient electronic, warm analog pads, clean chorused electric guitar, soft arpeggiator, G major and E minor, 180 BPM, spacious, instrumental, no vocals`
-- **Sector 1 Traversal** — pending Peter's confirmation: `cyber synth rock, electronic drums, metallic hi-hats, bright arpeggiated synth, driving, energetic, E minor, 180 BPM, instrumental, no vocals`
-- **Sector 1 Combat rhythm** — pending Peter's confirmation: `melodic heavy metal, tight drums, punchy midrange electric bass, driving rhythm, E minor, 180 BPM, no sub bass, instrumental, no vocals`
-- **Sector 1 Combat guitars** — pending Peter's confirmation: `melodic heavy metal, double-tracked distorted electric guitars, palm-muted riffs, soaring lead guitar, E minor, 180 BPM, instrumental, no vocals`
-- **Duelist first-encounter intro (4 bars)** — pending Peter's confirmation: `epic symphonic heavy metal boss entrance, held clean guitar, rising strings and drums, explosive unison guitar chord at midpoint, powerful, ominous, E minor, 180 BPM, instrumental, no vocals`
-- **Duelist retry intro (existing 2-bar sting)** — pending Peter's confirmation: `symphonic heavy metal intro, clean electric guitar, unison distorted guitar chords, orchestral strings, drum fill, tense, E minor, 180 BPM, instrumental, no vocals`
-- **Duelist phase 1** — pending Peter's confirmation: `precision melodic heavy metal, neoclassical metal, tight galloping riffs, harmonized twin lead guitars, staccato strings, E minor, 180 BPM, instrumental, no vocals`
-- **Duelist phase 2** — pending Peter's confirmation: `symphonic thrash metal, tremolo picking, double kick drums, fast violin ostinato, dissonant half-time breakdown, intense, E harmonic minor, 180 BPM, instrumental, no vocals`
-- **Posture-break sting** — pending Peter's confirmation: `short cinematic metal sting, rising staccato strings, sharp distorted guitar chord, suspended tension, E minor, 180 BPM, instrumental, no vocals`
-- **Deathblow sting** — pending Peter's confirmation: `very short heavy metal hit, choked distorted guitars, tight snare, punchy, E minor, 180 BPM, instrumental, no vocals`
-- **Victory resolve** — pending Peter's confirmation: `triumphant symphonic heavy metal ending, harmonized lead guitars, uplifting orchestral strings, final resolved chord, E major, 180 BPM, instrumental, no vocals`
-- **Foreshadowing music box** — pending Peter's confirmation: `gentle music box, solo celesta, quiet, delicate, slightly uneasy, intimate, slow, instrumental, no vocals`
+- **Sector 1 Base** — pending REX MODE's confirmation: `atmospheric synthwave, ambient electronic, warm analog pads, clean chorused electric guitar, soft arpeggiator, G major and E minor, 180 BPM, spacious, instrumental, no vocals`
+- **Sector 1 Traversal** — pending REX MODE's confirmation: `cyber synth rock, electronic drums, metallic hi-hats, bright arpeggiated synth, driving, energetic, E minor, 180 BPM, instrumental, no vocals`
+- **Sector 1 Combat rhythm** — pending REX MODE's confirmation: `melodic heavy metal, tight drums, punchy midrange electric bass, driving rhythm, E minor, 180 BPM, no sub bass, instrumental, no vocals`
+- **Sector 1 Combat guitars** — pending REX MODE's confirmation: `melodic heavy metal, double-tracked distorted electric guitars, palm-muted riffs, soaring lead guitar, E minor, 180 BPM, instrumental, no vocals`
+- **Duelist first-encounter intro (4 bars)** — pending REX MODE's confirmation: `epic symphonic heavy metal boss entrance, held clean guitar, rising strings and drums, explosive unison guitar chord at midpoint, powerful, ominous, E minor, 180 BPM, instrumental, no vocals`
+- **Duelist retry intro (existing 2-bar sting)** — pending REX MODE's confirmation: `symphonic heavy metal intro, clean electric guitar, unison distorted guitar chords, orchestral strings, drum fill, tense, E minor, 180 BPM, instrumental, no vocals`
+- **Duelist phase 1** — pending REX MODE's confirmation: `precision melodic heavy metal, neoclassical metal, tight galloping riffs, harmonized twin lead guitars, staccato strings, E minor, 180 BPM, instrumental, no vocals`
+- **Duelist phase 2** — pending REX MODE's confirmation: `symphonic thrash metal, tremolo picking, double kick drums, fast violin ostinato, dissonant half-time breakdown, intense, E harmonic minor, 180 BPM, instrumental, no vocals`
+- **Posture-break sting** — pending REX MODE's confirmation: `short cinematic metal sting, rising staccato strings, sharp distorted guitar chord, suspended tension, E minor, 180 BPM, instrumental, no vocals`
+- **Deathblow sting** — pending REX MODE's confirmation: `very short heavy metal hit, choked distorted guitars, tight snare, punchy, E minor, 180 BPM, instrumental, no vocals`
+- **Victory resolve** — pending REX MODE's confirmation: `triumphant symphonic heavy metal ending, harmonized lead guitars, uplifting orchestral strings, final resolved chord, E major, 180 BPM, instrumental, no vocals`
+- **Foreshadowing music box** — pending REX MODE's confirmation: `gentle music box, solo celesta, quiet, delicate, slightly uneasy, intimate, slow, instrumental, no vocals`

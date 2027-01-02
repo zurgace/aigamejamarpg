@@ -3,7 +3,7 @@
 > **Engine:** Unity URP. **Sources:** GDD v0.6.6, [sector3-greybox-spec.md](sector3-greybox-spec.md) and [sector1-encounters-spec.md](sector1-encounters-spec.md). Layout, compositions, XP/scrap and gates follow the greybox. New waves, AI assignments, added combat geometry and timings are **PROPOSED**.
 > **Content:** all robots are clearly adult-proportioned, fully armored and original. Defeats are stylized sparks and shutdowns. Livestream-safe; no copyrighted characters; nothing from zurgace/placeholder-mmo.
 
-**Summary:** both builds have **3** fights and give **162 XP/scrap**, taking the player from **445** to **607**. S1 follows the **S3-A cliff dive**, S2 follows the **S3-B double jump**, and S3 follows the **S3-C wall run and wall jump**. **S4 remains open passage in both builds**, with no enemies, barriers or rewards (**decided by Peter, Jan 1**).
+**Summary:** both builds have **3** fights and give **162 XP/scrap**, taking the player from **445** to **607**. S1 follows the **S3-A cliff dive**, S2 follows the **S3-B double jump**, and S3 follows the **S3-C wall run and wall jump**. **S4 remains open passage in both builds**, with no enemies, barriers or rewards (**decided by REX MODE, Jan 1**).
 
 ## 1. Archetypes
 

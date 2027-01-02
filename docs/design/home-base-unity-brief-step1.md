@@ -7,8 +7,8 @@
 > **Not in this step:** paid tier purchases (spec §1.5, §4), base rooms, trophies and portraits. The caster will be a separate machine used only in the base. Tier purchases will have no refunds.
 
 ## Status legend
-- **DECIDED (Peter, 3:55 PM):** scrap gives 1 XP and also fills a wallet; spending never removes XP; every post-boss printer links to the base, with a one-button return.
-- **DECIDED (coordinator), open to change if Peter objects:** the final-approach printer also links to the base.
+- **DECIDED (REX MODE, 3:55 PM):** scrap gives 1 XP and also fills a wallet; spending never removes XP; every post-boss printer links to the base, with a one-button return.
+- **DECIDED (coordinator), open to change if REX MODE objects:** the final-approach printer also links to the base.
 - Implementation details below are the recommended way to build it. All visuals are placeholders; Elf owns final art.
 
 ---

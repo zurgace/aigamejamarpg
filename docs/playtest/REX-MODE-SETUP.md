@@ -1,4 +1,4 @@
-# Peter: make a Windows playtest build from your phone
+# REX MODE: make a Windows playtest build from your phone
 
 Do this on github.com. Do not paste passwords into chat.
 

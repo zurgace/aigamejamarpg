@@ -249,7 +249,7 @@ Remaining boss problems:
 
 ### Smoke test on the branch
 
-`docs/qa/smoke-test-first-open.md` on `claude-mode` is **not clear enough for Peter to follow alone on CachyOS**. It still names commit `1a23b88`. It still says the lock file is missing Splines, the volume profile has missing scripts, releasing Parry ends the window, holding Parry freezes the attack, the dummy can be killed by normal hits, Boss #1 is not in the scene, and wall-run uses all layers. It says to install Unity Hub only as "In Unity Hub", with no Arch install. It says "Windows Build Support" and does not say Mono, and it does not tell Peter to check the scripting backend.
+`docs/qa/smoke-test-first-open.md` on `claude-mode` is **not clear enough for REX MODE to follow alone on CachyOS**. It still names commit `1a23b88`. It still says the lock file is missing Splines, the volume profile has missing scripts, releasing Parry ends the window, holding Parry freezes the attack, the dummy can be killed by normal hits, Boss #1 is not in the scene, and wall-run uses all layers. It says to install Unity Hub only as "In Unity Hub", with no Arch install. It says "Windows Build Support" and does not say Mono, and it does not tell REX MODE to check the scripting backend.
 
 Corrected draft: `docs/qa/smoke-test-first-open.md`.
 
@@ -314,7 +314,7 @@ Static, read-only review of `3dc1dc86a14ff7ea993350052f5b969b7fb046e2`. Play Mod
 
 ### Verdict
 
-**READY for Peter's first open and Play Mode smoke test on CachyOS.** No static blocker remains for opening the project or running the first Play Mode session. This is not a release verdict. The boss-only test requires disabling TestDummy and Platform_B manually during Play Mode, and Peter should use the corrected local smoke test. He also needs a signed-in, licensed Unity editor.
+**READY for REX MODE's first open and Play Mode smoke test on CachyOS.** No static blocker remains for opening the project or running the first Play Mode session. This is not a release verdict. The boss-only test requires disabling TestDummy and Platform_B manually during Play Mode, and REX MODE should use the corrected local smoke test. He also needs a signed-in, licensed Unity editor.
 
 ### Fix verification
 
@@ -363,7 +363,7 @@ The committed smoke test at `3dc1dc8` is labeled for `771be23`. It still says Te
 
 Quick static, read-only review of `60d518a488d9c40a297c82bac64d2af0a87a308f`. A later fetch showed `26d091c`, which adds the nine missing infiltrator `.meta` files and one comment. Nothing was committed or pushed, and Play Mode was not run. Script paths are under `Assets/_Game/Scripts/`.
 
-**Verdict: still READY** for Peter's first open and the default Play Mode smoke test on CachyOS. The committed smoke test is **not final**.
+**Verdict: still READY** for REX MODE's first open and the default Play Mode smoke test on CachyOS. The committed smoke test is **not final**.
 
 - **Blockers:** none.
 - **Major:**
@@ -422,8 +422,8 @@ Corrected copy: `docs/qa/smoke-test-first-open.md`, also reflecting the metadata
 --- a/docs/qa/smoke-test-first-open.md
 +++ b/docs/qa/smoke-test-first-open.md
 @@ -3 +3 @@
--> Draft for Peter on CachyOS (Arch Linux). Started from the committed `docs/qa/smoke-test-first-open.md` on `claude-mode` at `c292c3d`. Updated to match the game at `c292c3d`. This draft is not committed.
-+> For Peter on CachyOS (Arch Linux). Corrected locally from the committed `docs/qa/smoke-test-first-open.md` on `claude-mode` to match the game at `26d091c`. This corrected copy is not committed.
+-> Draft for REX MODE on CachyOS (Arch Linux). Started from the committed `docs/qa/smoke-test-first-open.md` on `claude-mode` at `c292c3d`. Updated to match the game at `c292c3d`. This draft is not committed.
++> For REX MODE on CachyOS (Arch Linux). Corrected locally from the committed `docs/qa/smoke-test-first-open.md` on `claude-mode` to match the game at `26d091c`. This corrected copy is not committed.
 @@ -7 +7 @@
 -- Branch and commit: `claude-mode` @ `c292c3d` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
 +- Branch and commit: `claude-mode` @ `26d091c` or later. Write the commit you actually opened: `git rev-parse --short HEAD`
@@ -494,7 +494,7 @@ Corrected copy: `docs/qa/smoke-test-first-open.md`, also reflecting the metadata
 
 Static, read-only review of `75b409fcbf325f6de02c96e596caf1c7fd250c92` (merged PR #6). Nothing was committed or pushed. Script paths are under `Assets/_Game/Scripts/`.
 
-**Verdict: READY** for Peter's first open and Play Mode smoke test on CachyOS. **Smoke test: FINAL.** Blockers: none. Majors: none.
+**Verdict: READY** for REX MODE's first open and Play Mode smoke test on CachyOS. **Smoke test: FINAL.** Blockers: none. Majors: none.
 
 ### Re-review 5 fixes
 
@@ -528,7 +528,7 @@ The checklist matches the current scene and code, keeps Movement Test Mode off b
 
 Static, read-only review. The latest fetch still showed `acdcc37`. Nothing was committed or pushed. Script paths are under `Assets/_Game/Scripts/`.
 
-**Verdict: still READY** for Peter's first open and Play Mode smoke test on CachyOS.
+**Verdict: still READY** for REX MODE's first open and Play Mode smoke test on CachyOS.
 
 - **Blockers:** none.
 - **Majors:** none.
@@ -686,7 +686,7 @@ At `59f531b`, `Assets/` contains 291 `.meta` files with unique, valid GUIDs. No 
 
 Fetched \`claude-mode\` fresh. The tip is \`85ec5d6\` "Add G9 and Mireille placeholder turnaround sheets", which is later than \`22b72ec\`. The commits since re-review 9 are \`8a73757\` (Sector 3 Astra Titan and Crown Spire approach), \`81fe3d2\` (re-review 9 fixes), \`fbfac74\` (Pairing Lounge, T0, home printer), \`eff2a79\`, \`edb48ee\` (SFX set 7), \`5386901\` (SFX set 8), \`c4b5c00\`, \`28e82fb\` (Heptarch Engine and 18 s ending beat), \`22b72ec\` (Crown Spire rebuilt as three 16 m tiers), and \`85ec5d6\` (art only). This is a static review. Unity was not run, so nothing here was observed in Play Mode.
 
-**Verdict: NOT READY** for Peter's first open. Three blockers stop a normal run from Title to credits.
+**Verdict: NOT READY** for REX MODE's first open. Three blockers stop a normal run from Title to credits.
 
 ### Blockers
 
@@ -768,17 +768,17 @@ Assumptions: run speed 8 m/s with slower effective travel through jumps and lift
 
 Compared with the official FAQ, "Provide at least 15 minutes of gameplay with a clear start and finish.", the estimate is above 15 minutes for both a skilled run and a first clear, but only if the three blockers are fixed so the run can reach credits. It is an estimate, not proof.
 
-Compared with the developer's claim of about 28 min skilled and about 40 min on a first clear: my skilled estimate is about 7.5 min lower and my first-clear estimate about 7 min lower. The likely differences are assumptions: the developer may use the GDD pacing values (GDD §11 gives the MVP first run about 47 min and a fast MVP run about 31–32 min, including Sector 2 design values that are not built), may count more retry time, or may assume slower boss damage than the combo rate used here. The claim was not found in the repo, so its basis could not be checked. Only Peter's timed run can settle it.
+Compared with the developer's claim of about 28 min skilled and about 40 min on a first clear: my skilled estimate is about 7.5 min lower and my first-clear estimate about 7 min lower. The likely differences are assumptions: the developer may use the GDD pacing values (GDD §11 gives the MVP first run about 47 min and a fast MVP run about 31–32 min, including Sector 2 design values that are not built), may count more retry time, or may assume slower boss damage than the combo rate used here. The claim was not found in the repo, so its basis could not be checked. Only REX MODE's timed run can settle it.
 
 ### Smoke test
 
-\`docs/qa/smoke-test-first-open.md\` now starts at Title and covers the lounge, T0, home printer, Skybridge, Lian, Crown Spire, Astra, the Heptarch, the ending beat, credits, pause and quit, a stopwatch timed run, and a new section for Peter's OBS timed-run proof (build or commit, start and end stamps, death count, video file). The CachyOS steps are kept. The diff against the committed copy is \`unity-rereview10-smoke.diff\`, and it applies cleanly.
+\`docs/qa/smoke-test-first-open.md\` now starts at Title and covers the lounge, T0, home printer, Skybridge, Lian, Crown Spire, Astra, the Heptarch, the ending beat, credits, pause and quit, a stopwatch timed run, and a new section for REX MODE's OBS timed-run proof (build or commit, start and end stamps, death count, video file). The CachyOS steps are kept. The diff against the committed copy is \`unity-rereview10-smoke.diff\`, and it applies cleanly.
 
 ## Re-review 11 10:20 AM EST, 9e89e8d
 
 Fetched \`claude-mode\` fresh. The tip is \`9e89e8d\` "Rename G9 turnaround to Miyako and add style-audit v2 sheets", later than \`0084702\`. Since re-review 10: \`b031c1e\` (blockouts), \`d977838\` (GDD v0.5.8 and Sector 3 greybox spec), \`0084702\` (the claimed re-review 10 fixes and the committed smoke test), and \`9e89e8d\` (art only). Static review only; Unity was not run.
 
-**Verdict: NOT READY** for Peter's first recorded Title-to-credits run. One new blocker stops the Crown Spire descent.
+**Verdict: NOT READY** for REX MODE's first recorded Title-to-credits run. One new blocker stops the Crown Spire descent.
 
 ### Blockers from re-review 10
 
@@ -837,7 +837,7 @@ Unchanged from re-review 10: an untimed estimate of about 20.5 min skilled and a
 
 Fetched `claude-mode` fresh. The tip is `aca936f` "Keep Crown Spire fall planes below every deck before the next checkpoint". Since `9e89e8d`: `327988b` (two protagonist placeholder images and AI_DISCLOSURE.md) and `aca936f`. Static review only; Unity was not run.
 
-**Verdict: READY** for Peter's first recorded Title-to-credits run in the editor, Play Mode from `Title.unity`, with `movementTestMode` off. This is READY on a static check only. He should still stop if the Console shows red errors after import.
+**Verdict: READY** for REX MODE's first recorded Title-to-credits run in the editor, Play Mode from `Title.unity`, with `movementTestMode` off. This is READY on a static check only. He should still stop if the Console shows red errors after import.
 
 ### Crown Spire fall planes
 
@@ -1042,7 +1042,7 @@ Fetched `claude-mode` fresh. The tip is `75e108e` "Import the rigged protagonist
 - Free, section 5.2.1: "Free Outputs are public by default. For Free Outputs that you have the right to dispose of, you agree, to the extent permitted by law, to waive the relevant copyright and related rights and allow anyone, worldwide and permanently, to use, copy, modify, distribute or commercially exploit them free of charge, without further permission, payment or attribution." The same section says a later purchase does not revoke that waiver.
 - Paid, section 5.2.2: "Rights in Paid Content belong to you or the person who lawfully holds the relevant intellectual property rights", and users may distribute Paid Content "including for commercial purposes". Paid content keeps that status after cancellation.
 - Tripo's help page https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially conflicts with those terms: it answers "Yes, if you are on a paid plan." and lists free users' commercial use as "Not granted". It names the Terms of Service as authoritative. This model was generated through the Tripo connector, so confirm which terms covered that access.
-- Which tier applies to Peter's account is Peter's call.
+- Which tier applies to REX MODE's account is REX MODE's call.
 
 ### Documents
 
@@ -1054,7 +1054,7 @@ Static review only. Unity was not run. The clone was fetched; nothing was commit
 
 ### Verdict
 
-- Peter's recorded run at 99563c4: **READY**, with two major bugs to log if they appear. The route from Title to credits is not blocked if the home starter cache is collected.
+- REX MODE's recorded run at 99563c4: **READY**, with two major bugs to log if they appear. The route from Title to credits is not blocked if the home starter cache is collected.
 - Friend playtest build at 99563c4: **NOT READY**. The first friends playtest is the starter kit and Sector 1, which includes the home printer. Every print is refused (PrinterStation.cs:233, 241-243), and later scrap intakes can vanish (ScrapIntake.cs:88, 99-109).
 
 ### Move or stay
@@ -1112,7 +1112,7 @@ Static review only. Unity was not run. Nothing was committed or pushed. Tip of c
 ### Verdict
 
 - Friend playtest build at fb7053a: **READY** on static review. Both re-review 17 friend-build blockers are fixed.
-- Peter's recorded run at fb7053a: **READY**.
+- REX MODE's recorded run at fb7053a: **READY**.
 - The friend build can move off 3d67d52 to fb7053a, and the recorded run should use fb7053a. An actual Windows build and its minimal launch checklist are still needed before sending a build to friends.
 - Blockers found: none. No functional regression found.
 
@@ -1159,7 +1159,7 @@ Static review only. Unity was not run. Nothing was committed or pushed. Tip: 62a
 
 ### Verdict
 
-- Peter's recorded run at 62a3be4: **READY**.
+- REX MODE's recorded run at 62a3be4: **READY**.
 - Friend playtest build at 62a3be4: **READY** on static review. Build and launch the Windows build before sending it.
 - Blockers: none. No functional regression found.
 
@@ -1235,7 +1235,7 @@ Verdict: READY for the recorded run and the friend build at 197418c.
 
 ## Re-review 21 (197418c..45da707), Jan 1, 2027 12:55 PM ET, static only
 
-Fetched `origin/claude-mode`. The reviewed tip is `45da7071a29a5fc593f17d8704821360e1796b5f`. One commit is past it: `132d539` (12:48 PM ET) "GDD v0.6.4: full scope, parallel work breakdown, accepted S2 decisions". It changes only docs (GDD, design specs, parallel-work-breakdown, schedule-check). It records Peter's Jan 1 decisions: remove the extra MVP squads now that Sector 2 ships, and slot 2 boss health 2 × 280 HP in MVP. No code or assets changed after `45da707`.
+Fetched `origin/claude-mode`. The reviewed tip is `45da7071a29a5fc593f17d8704821360e1796b5f`. One commit is past it: `132d539` (12:48 PM ET) "GDD v0.6.4: full scope, parallel work breakdown, accepted S2 decisions". It changes only docs (GDD, design specs, parallel-work-breakdown, schedule-check). It records REX MODE's Jan 1 decisions: remove the extra MVP squads now that Sector 2 ships, and slot 2 boss health 2 × 280 HP in MVP. No code or assets changed after `45da707`.
 
 Commits in range:
 - `51aaf25` (12:04 PM ET) Show the home cache lift hint throughout the room
@@ -1243,7 +1243,7 @@ Commits in range:
 - `f3ef876` (12:42 PM ET) Add a one-click Windows playtest installer pipeline
 - `45da707` (12:47 PM ET) Wire the Sector 2 Foundry route, Iris fight, and acrobatics gates
 
-Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs. `docs/team-plan.md` was not edited.
+Unity was not run. Nothing was committed or pushed. Nothing was run on REX MODE's PCs. `docs/team-plan.md` was not edited.
 
 **Verdict: NOT READY** for the recorded Title-to-credits run at `45da707`, and **NOT READY** for the friend build at `45da707`. Two new required crossings, the Sector 2 G2 wall-run gap and the Sector 3 wall-run gate that replaced lift L3, are not shown to be crossable by the code as written, and neither has been played. Stay on `51aaf25` for the recorded run and the friend build until those two crossings are fixed or proven in Play Mode. `51aaf25` has the room-wide home hint and does not have Sector 2 or the installer pipeline.
 
@@ -1277,11 +1277,11 @@ Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's P
 - Self-catch sets vertical speed to 0 and ends the dive (`ThirdPersonPlayerController.cs:241-246`). Gravity then resumes. It is a slow-down, not a ledge grab. The exit does not require a successful catch.
 - Workflow trigger is `workflow_dispatch` only (`.github/workflows/build-windows.yml:14-15`). The friend plan asked for workflow_dispatch plus pushes to claude-mode. The comment says push runs are expensive. Acceptable for a manual friend build.
 - `permissions: contents: write` (`build-windows.yml:17-18`) is used to create a draft release.
-- The secrets check tests UNITY_EMAIL and UNITY_PASSWORD and does not echo them (`build-windows.yml:39-47`). UNITY_LICENSE is passed to the builder (`build-windows.yml:65`) and is optional per `docs/playtest/PETER-SETUP.md`.
+- The secrets check tests UNITY_EMAIL and UNITY_PASSWORD and does not echo them (`build-windows.yml:39-47`). UNITY_LICENSE is passed to the builder (`build-windows.yml:65`) and is optional per `docs/playtest/REX-MODE-SETUP.md`.
 - Checkout uses LFS (`build-windows.yml:49-52`). Library cache key includes the StandaloneWindows64 target (`build-windows.yml:54-60`).
 - `game-ci/unity-builder@v4`, `unityVersion: 6000.7.1f1`, `targetPlatform: StandaloneWindows64`, `containerRegistryImageVersion: "4"` (`build-windows.yml:62-73`). The comment says image version 3 has no 6000.7.1f1 windows-mono tag. Not verified against Docker Hub in this review.
 - The build step checks the exe and UnityCrashHandler64.exe and removes Burst debug and backup folders (`build-windows.yml:75-92`). It uploads `windows-build` from `build/StandaloneWindows64` (`build-windows.yml:94-100`).
-- The package job builds the Inno installer and a portable ZIP, and uploads both. It creates draft release `playtest-<run_number>` (`build-windows.yml:197-218`). The repo is public, so Actions artifacts can be downloaded by anyone. `PETER-SETUP.md:73` says to prefer the draft release.
+- The package job builds the Inno installer and a portable ZIP, and uploads both. It creates draft release `playtest-<run_number>` (`build-windows.yml:197-218`). The repo is public, so Actions artifacts can be downloaded by anyone. `REX-MODE-SETUP.md:73` says to prefer the draft release.
 - The workflow file is identical on `main` at `c9373dc` and on `45da707`.
 - The workflow has not been run in this review. No Windows build was produced.
 
@@ -1301,7 +1301,7 @@ Call: the itch.io upload must be one standalone ZIP. An Inno Setup installer `.e
 
 The portable ZIP contains the build folder, `PLAY - double click me.bat`, and `HOW TO PLAY.txt`. It does not contain the installer. It is still a friend build, not automatically the jam ZIP, because the jam ZIP should be the plain build folder. Whether the extra .bat and text file are allowed inside the jam ZIP is not stated. [UNCONFIRMED, ask #submission-support]. Safer to leave them out of the jam ZIP.
 
-Playtest docs: `docs/playtest/HOW-TO-PLAY-WINDOWS.md` and `docs/playtest/PETER-SETUP.md` address friends. They do not ask jam members to playtest or download. Keep testers to friends who are not jam members, as the friend plan says.
+Playtest docs: `docs/playtest/HOW-TO-PLAY-WINDOWS.md` and `docs/playtest/REX-MODE-SETUP.md` address friends. They do not ask jam members to playtest or download. Keep testers to friends who are not jam members, as the friend plan says.
 
 ### Metadata, LFS, disclosure, performance
 
@@ -1341,7 +1341,7 @@ Commits after 45da707:
 - `9674c12` (12:57 PM ET) Add the Mireille and Noa boss design docs, docs only
 - `9490059` (1:01 PM ET) Import the Tripo hero props and place them on the Sector 1 and Sector 2 kits
 
-Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs. `docs/team-plan.md` was not edited.
+Unity was not run. Nothing was committed or pushed. Nothing was run on REX MODE's PCs. `docs/team-plan.md` was not edited.
 
 **Verdict: READY** for the recorded run at `9490059`, and **READY** for the friend build at `9490059` on static review. Move off `51aaf25` to `9490059`. The two crossings that blocked re-review 21 are crossable in the simulation, with the caveats below. The friend build still has to be produced and launched. G2 needs an air dash after each wall jump, because holding the stick reattaches to the same wall.
 
@@ -1430,7 +1430,7 @@ Commits after 9490059:
 - 154d610 Fix Heptarch holograms and blade parries, and add the final approach
 - ff1656e Remove the QA sim bytecode cache
 
-Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs. docs/team-plan.md was not edited.
+Unity was not run. Nothing was committed or pushed. Nothing was run on REX MODE's PCs. docs/team-plan.md was not edited.
 
 **Verdict: NOT READY** for the recorded run at ff1656e, and **NOT READY** for the friend build at ff1656e. Do not move the recorded run to ff1656e. Two independent soft-locks stop a full run: Iris and Kaede cannot be deathblown, and the Cradle Chamber entrance is blocked by a ring-wall collider whose renderer is hidden. 9490059 is also NOT READY for the deathblow gap. Iris has been the Sector 2 boss since 45da707, and Kaede arrived in eb4072c, so 51aaf25 is not a safe full-run base either if Sector 2 is in that build. The deathblow fix has to land before any recorded full run.
 
@@ -1542,7 +1542,7 @@ Commits after ff1656e:
 - 4fd6905 Add level 3-6 katana unlocks and a level-up toast
 - fe80b3a Advance Drop Anchor recovery on the combat clock
 
-Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs. docs/team-plan.md was not edited.
+Unity was not run. Nothing was committed or pushed. Nothing was run on REX MODE's PCs. docs/team-plan.md was not edited.
 
 **Verdict: NOT READY** for the recorded run at fe80b3a, and **NOT READY** for the friend build at fe80b3a. The two rr23 soft-locks are fixed in code: the deathblow scan now covers every IDeathblowTarget, and CradleWall_12 is deactivated. A new blocker stops the Editor from compiling: Assets/_Game/Tests/Game.Tests.asmdef has an empty references list, but the tests use Game.Greybox, Game.Bosses, Game.Combat, Game.Data and Game.Player. Those scripts have no assembly definition, so they compile into Assembly-CSharp, and an assembly definition cannot reference Assembly-CSharp. The test assembly is Editor-only, but a compile error there still stops Play Mode. Do not move the recorded run or the friend build off 51aaf25 until the Editor compiles and a full run is played. The friend build itself may still compile, because player builds exclude Editor-only assemblies, but that is unverified.
 
@@ -1633,7 +1633,7 @@ Commits after fe80b3a:
 - b5ecd6c Grant and fire the Sector 3 signature abilities
 - 629bd34 Measure the Sector 1 transition and stinger from the deathblow press
 
-Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs. docs/team-plan.md was not edited.
+Unity was not run. Nothing was committed or pushed. Nothing was run on REX MODE's PCs. docs/team-plan.md was not edited.
 
 **Verdict: READY** for the recorded run at 629bd34, and **READY** for the friend build at 629bd34, on static review only. The rr24 compile blocker is fixed: no .asmdef remains, and the tests are under Assets/_Game/Editor/Tests. No new soft-lock was found. Neither build has been compiled or played here, so the first Editor open must confirm a clean Console before the recorded run. The builds can move off 51aaf25 to 629bd34 for that check.
 
@@ -1726,9 +1726,9 @@ Fetched origin/claude-mode. The tip is 45006d217248444d772da275bc961b5bc619c56d.
 
 Commits after 629bd34, in order: 2bd43cf trailer v2, db595cb F9 ending-subtitle toggle, e4515ea Q23 and Q24, 095ff02 audio set 22, 7592163 Rhea uppercut/slam/super armor, e13d2af Rhea phase 2 ram/flurry/vent, 71f01fe hero parkour clips, 86f60fb Rhea phase 2 vents and ram stops, b92adcc Rhea intro/retry/transition timing, 2f0a333 Rhea swing variants and stop-time hold, aafef40 Rhea furnace palette, ef1d1fa Heptarch tightening, d18d2eb Target Heptarch missile volley, 5f0fd76 integration checklist, ac82335 Target BuildProfile, 4e9f7db DebugForceNoa reset, 1b5d6f8 S1 pause during the deathblow lock, be2f3ce non-Development friend build, 45006d2 rr25 QA notes.
 
-Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs. docs/team-plan.md was not edited.
+Unity was not run. Nothing was committed or pushed. Nothing was run on REX MODE's PCs. docs/team-plan.md was not edited.
 
-**Verdict: READY** for the recorded run at 45006d2, and **READY** for the friend build at 45006d2, on static review only. No input lock, soft-lock or compile break was found in this range. Peter can move from 629bd34 to 45006d2 for the first Editor open and the friend build. Neither build has been compiled or played here.
+**Verdict: READY** for the recorded run at 45006d2, and **READY** for the friend build at 45006d2, on static review only. No input lock, soft-lock or compile break was found in this range. REX MODE can move from 629bd34 to 45006d2 for the first Editor open and the friend build. Neither build has been compiled or played here.
 
 ### Standing check (first), Rhea at the top
 
@@ -1845,7 +1845,7 @@ Fetched origin/claude-mode. The tip is ee93c4417df66cc2db1b7d6248f23f65684a1dbe.
 
 Commits after 45006d2, in order: 5d497d0 GDD v0.6.9 and Miyako docs, 16113e7 P0 batch 1 clips, 6a19897 P0 Editor scripts, a830ab3 rr26 follow-ups, 2832175 saved S4 flag, 6ed59e6 pick 1 of 9, b47671f Miyako skip and plinth 5, f76f65d Lantern Ward corridor, f001725 S4 squads, 9f71a8d Miyako capsule stub, cb4d40b Miyako kit, d6c4b0e temporary lethal-heal flash, f5df3a4 Miyako gear-tear, d90379c smoke and Q25 docs, 4a76935 Lantern Exchange, post-boss printer and drop shaft, 6b8961f Miyako concept PNGs, ee93c44 Lantern Ward posts and comm lines.
 
-Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs. docs/team-plan.md was not edited.
+Unity was not run. Nothing was committed or pushed. Nothing was run on REX MODE's PCs. docs/team-plan.md was not edited.
 
 **Verdict: NOT READY** for the recorded run at ee93c44, and **NOT READY** for the friend build at ee93c44. **Stay on 45006d2** until the Sector 4 main-path blockers and Miyako's parry routing are fixed.
 
@@ -2074,7 +2074,7 @@ Roslyn C# 9 build against NuGet UnityEngine.Modules 2021.3.33 with the existing 
 
 **Range:** `dfe121b..3374d76`, one commit, `3374d76c72c2900a77bcd9540a46fff655ac26c3`, committed Jan 1, 2027 at 2:32 PM ET. A fetch confirmed it is still the tip of `origin/claude-mode`. It changes two scripts, `AI_DISCLOSURE.md` and copies of the Re-review 29 docs. Line numbers are for `3374d76`; script paths are relative to `Assets/_Game/Scripts/` unless stated. Unity was not run.
 
-**Verdict: NOT READY** for moving Peter from `45006d2` to `3374d76`. Stay on `45006d2` for the recorded run and the friend build. All of the previously reported jumps are fixed, the Sector 3 fall-plane soft-lock is gone, every boss passes, and the code compiles including the tests. One narrower way to skip the required Sector 4 squads remains at the outer corners of the new barriers.
+**Verdict: NOT READY** for moving REX MODE from `45006d2` to `3374d76`. Stay on `45006d2` for the recorded run and the friend build. All of the previously reported jumps are fixed, the Sector 3 fall-plane soft-lock is gone, every boss passes, and the code compiles including the tests. One narrower way to skip the required Sector 4 squads remains at the outer corners of the new barriers.
 
 ### 1. Standing boss check — PASS
 
@@ -2101,7 +2101,7 @@ Nothing in `Bosses/`, `Player/`, `Combat/`, `Enemies/` or `Flow/` changed in thi
 - S4_S1: from the side curb at local x = 9.88, feet = 1, 1 m before the exit at z = 40, the simulated player crosses x = 10.8, beyond the barrier end at x = 10. After 1.50 s it lands on the exit lane at x = 0.49, z = 45.81. Another valid path starts on the deck floor itself, at 1.5 m before the exit.
 - S4_S2 and S4_S3: a similar path from the side curb crosses at x = 11.85, beyond the barrier end at x = 11, and lands at x = 0.29 on the exit lane after 1.64 s.
 - The follow-up search found 15 escapes on S4_S1 and 3 each on S4_S2 and S4_S3 from starting positions that do not overlap the barrier. The first S4_S1 example in the main results started inside the barrier and was discarded; the paths above do not depend on it.
-- This is a deliberate, risky maneuver over open space. It does not block normal progression, and a player following the lane will not do it by accident. It remains a blocker under the same rule used in Re-review 29: no required squad may be skipped. Neither checkpoints nor the boss gate check squad clears. If Peter accepts this as an unlikely stunt, there is no other blocking issue.
+- This is a deliberate, risky maneuver over open space. It does not block normal progression, and a player following the lane will not do it by accident. It remains a blocker under the same rule used in Re-review 29: no required squad may be skipped. Neither checkpoints nor the boss gate check squad clears. If REX MODE accepts this as an unlikely stunt, there is no other blocking issue.
 
 **Fix:** add 6 m side walls along the Sector 4 squad decks, as in Sector 3, or extend the exit spans well beyond both deck edges. Parent any temporary walls to the exit barrier so they open on clearing and Retry. Keep access to the optional cache `s4_cache_o1` at (13, −47, 46), after S4_S1. In the same follow-up search, extending each exit span by 12 m on both sides reduced these escapes to zero on all three decks. That candidate was tested only in the simulation.
 
@@ -2157,13 +2157,13 @@ Nothing in `Bosses/`, `Player/`, `Combat/`, `Enemies/` or `Flow/` changed in thi
 
 This range adds or changes no files under `Assets/`. The full audit of `3374d76` matches `dfe121b`: **2,031 files, 421.52 MiB**, including .meta files and actual LFS content. **703** LFS-attributed assets, all valid. **0 missing metas, 0 orphan metas, 0 duplicate GUIDs, 0 invalid GUIDs.** The five new or updated QA documents are outside `Assets/` and do not need Unity .meta files. The run-time estimate is unchanged and still needs a timed recording.
 
-Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs.
+Unity was not run. Nothing was committed or pushed. Nothing was run on REX MODE's PCs.
 
 ## Re-review 31 (3374d76..4816ddd), Jan 1, 2027, 2:45 PM ET, static only
 
 **Range:** `3374d76..4816ddd`, one commit, `4816dddbb4ae158925cdf156714b2ce9e249a379`, committed Jan 1, 2027 at 2:40 PM ET and confirmed as the tip of `origin/claude-mode`. The only game change is 20 added lines in `Assets/_Game/Scripts/Greybox/Sector4LanternWardBootstrap.cs`; the rest are copies of the Re-review 30 QA docs. Line numbers below are for `4816ddd`, relative to `Assets/_Game/Scripts/`.
 
-**Verdict: READY** for moving Peter from `45006d2` to `4816ddd`, on static review only. The Re-review 30 blocker is fixed, and no new blocker was found. Confirm a clean Console on the first Editor open.
+**Verdict: READY** for moving REX MODE from `45006d2` to `4816ddd`, on static review only. The Re-review 30 blocker is fixed, and no new blocker was found. Confirm a clean Console on the first Editor open.
 
 ### 1. Standing boss check — PASS
 
@@ -2205,7 +2205,7 @@ No changes to bosses, player combat, enemies or flow. `Player/KatanaCombatContro
 - No asset, package or disclosure changes. The asset audit from Re-review 30 still applies: 2,031 files, 421.52 MiB, valid LFS, no missing metas and no duplicate GUIDs.
 - Previous non-blocking notes remain, including the invisible Sector 4 barriers and the optional S3-D side access.
 
-Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs.
+Unity was not run. Nothing was committed or pushed. Nothing was run on REX MODE's PCs.
 
 ---
 
@@ -2224,7 +2224,7 @@ Re-review 31 cleared `4816ddd` as READY. **That verdict was wrong and is withdra
 
 ## Re-review 32 (written Jan 1, 2027, 4:05 PM EST)
 
-Static review only. Unity was not run. Nothing was committed or pushed. Nothing was run on Peter's PCs.
+Static review only. Unity was not run. Nothing was committed or pushed. Nothing was run on REX MODE's PCs.
 
 Scope: main `686cd99` (`91db99d..686cd99`) gates the friend alpha. claude-mode moved during the review from `e0fef87` to `f3eea4b`. Part B covers `686cd99..f3eea4b`, including the later animation, audio, idle and Glaive_Salute commits.
 
@@ -2340,7 +2340,7 @@ Asset audit `686cd99..f3eea4b`: `sim/results-rr32-assets-claude-head.txt`, failu
 
 ## Re-review 33
 
-*Jan 1, 2027, 4:17 PM EST. Static review only. Unity was not run. Nothing was committed or pushed, and nothing was run on Peter's PCs.*
+*Jan 1, 2027, 4:17 PM EST. Static review only. Unity was not run. Nothing was committed or pushed, and nothing was run on REX MODE's PCs.*
 
 Fetched the remotes. origin/main is ab4bf66. The requested claude-mode tip is 3e4b81c. After the fetch, origin/claude-mode had moved on to 795187d (5e8f530 GDD and docs, then 795187d Sector 2 and Sector 3 Synthwave atlas retrofits). Those two later commits are outside the requested 3e4b81c review and were not given a verdict.
 
@@ -2410,11 +2410,11 @@ Uptime-adjusted means damage is not continuous: skilled robot uptime 0.70 and bo
 
 The uptime-adjusted skilled estimate is 6.05 min under the designer's 30.13 min. The continuous-DPS figure is a lower bound, not a prediction. The uptime-adjusted first clear is 7.02 min over the designer's 48.9 min.
 
-A real timed playthrough by Peter is still needed as proof. This static estimate is not that proof.
+A real timed playthrough by REX MODE is still needed as proof. This static estimate is not that proof.
 
 ## Re-review 33b
 
-*Jan 1, 2027, 4:22 PM EST. Static review only. claude-mode 3e4b81c..7d90599 (5e8f530, 795187d, 7d90599). Nothing committed or pushed; nothing run on Peter's PCs.*
+*Jan 1, 2027, 4:22 PM EST. Static review only. claude-mode 3e4b81c..7d90599 (5e8f530, 795187d, 7d90599). Nothing committed or pushed; nothing run on REX MODE's PCs.*
 
 **Standing checks:** all 7 bosses still register and subscribe to parries, and deathblows still require broken and alive. The boss, combat and enemy code did not change. Spawn height: 81 slots, 0 failures, identical to rr33. `sim/results-rr33b-boss-claude.txt`, `sim/results-spawn-height-rr33b-claude.txt`.
 
@@ -2449,7 +2449,7 @@ Not a regression. FoldstepDraw, SecondStep, CommandSweep, CatchlineDraw and Whee
 
 ## Re-review 33c
 
-*Jan 1, 2027, 4:25 PM EST. Static review only. claude-mode 7d90599..4cb3f2e. Nothing committed or pushed; nothing run on Peter's PCs.*
+*Jan 1, 2027, 4:25 PM EST. Static review only. claude-mode 7d90599..4cb3f2e. Nothing committed or pushed; nothing run on REX MODE's PCs.*
 
 **Standing checks:** all 7 bosses still register and subscribe to parries; deathblows still require broken and alive. Spawn height: 81 slots, 0 failures, unchanged.
 
@@ -2480,7 +2480,7 @@ Compatibility runtime and Editor builds: 0 errors.
 
 ## Re-review 33d
 
-*Jan 1, 2027, 4:27 PM EST. Static review only. claude-mode 4cb3f2e..96dd68d. Nothing committed or pushed; nothing run on Peter's PCs.*
+*Jan 1, 2027, 4:27 PM EST. Static review only. claude-mode 4cb3f2e..96dd68d. Nothing committed or pushed; nothing run on REX MODE's PCs.*
 
 **Standing checks:** all 7 bosses still register, handle parries and allow deathblows. Spawn height: 81 slots, 0 failures, unchanged.
 

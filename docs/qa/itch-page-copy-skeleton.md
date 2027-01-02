@@ -98,7 +98,7 @@ A full run takes **about 30 minutes or more** and leads to a clear ending.
 
 ## Credits
 
-- **REX MODE (Peter):** [TODO: roles to publish]
+- **REX MODE (REX MODE):** [TODO: roles to publish]
 - **Elf (The Nose Knows):** [TODO: roles to publish]
 - **Additional credits:** [TODO: any attribution required for third-party assets, without links; otherwise remove this line]
   - *Drafting note, remove before publishing:* FAQ: "Credit third-party assets and disclose substantial reuse of earlier code or assets."

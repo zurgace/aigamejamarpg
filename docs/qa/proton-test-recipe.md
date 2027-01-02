@@ -1,6 +1,6 @@
 # Proton and Wine test recipe
 
-> **Drafted Jan 1, 2027.** Commands were checked against upstream documentation on this date. Use this recipe to launch the Unity Windows x86_64 build on Peter's CachyOS PCs. The RTX 2070 home PC is the performance target.
+> **Drafted Jan 1, 2027.** Commands were checked against upstream documentation on this date. Use this recipe to launch the Unity Windows x86_64 build on REX MODE's CachyOS PCs. The RTX 2070 home PC is the performance target.
 
 This document covers launching the game and collecting files. Follow [the 2070 playtest session plan](playtest-session-plan-2070.md) for the session script, the scenes to measure, the pass criteria, the bug report template, and the full timed run. Packaging checks are in the [Windows build checklist](windows-build-checklist.md).
 

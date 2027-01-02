@@ -1,9 +1,9 @@
 # Boss #2 — Sector 2 Foundry: Noa, Second Slot 2 Substitute — Build Spec
 
 > **Engine:** Unity URP. **Source:** local GDD v0.6.5 draft, especially §2.2, §4, §6.1, §6.3, §6.4, §6.6, §7.2, §8, §8.2, §8.6, §9.1, §10.1, §10.2 and §10.5; `boss-sector2-iris.md`; `sector2-greybox-spec.md`; `player-controller-tuning.md`. Build checked read-only against `claude-mode` at `132d539`. If this spec and the GDD disagree, the GDD wins.
-> **Values:** new timings, damage values, staging, events and other implementation details are **PROPOSED**. Slot HP is **decided by Peter, Jan 1**.
+> **Values:** new timings, damage values, staging, events and other implementation details are **PROPOSED**. Slot HP is **decided by REX MODE, Jan 1**.
 > **Scope:** complete fight for the interim fallback and for **Target**, with a reduced core kit for early MVP/debug builds. This document supersedes Noa's cosmetic override and short gun-kata subsection in `boss-sector2-rhea.md` §1.3 and §12.2. **Noa has no super armor and no Titan phase.** Boss budget: **5.5 min Target / 4.0 min MVP (PROPOSED)**, including learning and retries.
-> **XP/scrap:** 1 scrap = 1 XP, decided by Peter. Her defeat grants **100 XP/scrap**. Printer refinements are free.
+> **XP/scrap:** 1 scrap = 1 XP, decided by REX MODE. Her defeat grants **100 XP/scrap**. Printer refinements are free.
 
 ## Build readiness
 
@@ -32,7 +32,7 @@ Slot 2 is **Iris → Rhea → Noa** (GDD §7.2). At `9490059`, `Sector2FoundryBo
 | Character model | **OPEN** | The stub is a tinted capsule. Elf still needs to choose between tied-back hair and the current short bob and cowboy hat, and to change or mute the red bandana so it does not read as a red telegraph (§14) |
 | Banter | **BUILD-READY** | Main lines and gear-tear reaction match `Resources/Girls/Noa.asset`. The gear-tear lines display; intro and phase-change lines need subtitles in `CombatHud` |
 | Audio events | **BUILD-READY** | `PrototypeAudio` plays generic white and red warnings for the stub. Add Noa's events in §13.2; use existing gunner shots until revolver sounds exist |
-| Music | **OPEN** | Peter and Elf still need to decide who owns music production. Noa's timings are fixed and independent of music |
+| Music | **OPEN** | REX MODE and Elf still need to decide who owns music production. Noa's timings are fixed and independent of music |
 
 ### Stub-replacement order for Unity
 
@@ -143,7 +143,7 @@ Original design on the shared adult humanoid rig. No franchise names, logos or c
 | Stat | Value |
 |---|---|
 | Health segments | **2** |
-| HP per segment | **MVP 280** (560 total) / **Target 360** (720 total), **decided by Peter, Jan 1**. A deathblow removes whatever remains in the current segment |
+| HP per segment | **MVP 280** (560 total) / **Target 360** (720 total), **decided by REX MODE, Jan 1**. A deathblow removes whatever remains in the current segment |
 | Posture max | **120** in both phases; fills toward a break |
 | Posture regen | **6/s**, after **3.0 s** without gaining posture |
 | Low-HP regen | **3/s** while current segment HP is **below 30%**: below **84 HP** in MVP or **108 HP** in Target |

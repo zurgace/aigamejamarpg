@@ -60,7 +60,7 @@ Startup ends about frame 12 (0.35 s = frame 11.5). Active about frames 12–15 (
 
 ## Weight shift and anatomy
 
-Frames 1–8: weight drops and shifts onto the back leg as the body coils. Frames 9–11: held compression, knees bent, heels grounded. Frames 11–15: legs extend, hips drive forward and up, the torso rises; the blade travels from low behind to high in front. Watch knee direction over the toes in the deep crouch; this is a joint where extra edge loops help (Peter's deformation tip).
+Frames 1–8: weight drops and shifts onto the back leg as the body coils. Frames 9–11: held compression, knees bent, heels grounded. Frames 11–15: legs extend, hips drive forward and up, the torso rises; the blade travels from low behind to high in front. Watch knee direction over the toes in the deep crouch; this is a joint where extra edge loops help (REX MODE's deformation tip).
 
 ## Foot-saddle and hand-crescent arcs
 

@@ -267,7 +267,7 @@ Aim for about **5 testers per build**. With fewer than 5, treat results as provi
 | Q8 | Any crash, softlock, lost save, missing required ability, or loss of character control | P0. Reproduce and fix before sending another build. Unity agent |
 | Q8 | >30% report any bug, or 2 testers report the same nonblocking bug | Prioritize that bug for the next build. Unity agent |
 | Q9 | 2 or more testers name the same worst moment | Add it to the next-build fix list. Preserve recurring best moments and recheck them after changes. Designer |
-| Q10 | >30% answer "Probably not" or "No", or fewer than 50% answer "Yes, definitely" or "Probably" | Review all red flags and fix the top ones before the next friend playtest. Designer + Peter |
+| Q10 | >30% answer "Probably not" or "No", or fewer than 50% answer "Yes, definitely" or "Probably" | Review all red flags and fix the top ones before the next friend playtest. Designer + REX MODE |
 
 **Priority order:** P0, blocks progress or loses data: fix before any further distribution. P1, a red flag above: fix or make a deliberate decision before the next build. P2, isolated or cosmetic issue: log and review after P0 and P1. Give each P0 and P1 issue one owner, the affected build and the matching check in `integration-checklist.md`, and rerun that check before the next playtest. Ask testers before reposting their recordings.
 

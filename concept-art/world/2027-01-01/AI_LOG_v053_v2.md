@@ -3,7 +3,7 @@
 Owner: Jam World & Level Artist. Date: 2027-01-01. Nothing committed to the repo. Original images and historical AI logs are unchanged.
 
 ## Tools and sources
-- Cloud image generation (GenerateImage), run from the box. Nothing was run on Peter's PCs.
+- Cloud image generation (GenerateImage), run from the box. Nothing was run on REX MODE's PCs.
 - The tool does not report its model name, seed, steps, CFG or sampler.
 - All generated outputs: 1280×720 JPEG, 16:9. No image was mechanically flipped.
 - Python/Pillow and NumPy made the contact sheet and skybox strip and checked image colours; contact-sheet labels use DejaVu fonts.

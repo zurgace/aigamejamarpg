@@ -411,7 +411,7 @@ The first columns count each clip under one owner, so they add up to the overall
 - **Whole list:** 278 clips. About **214** need new authoring and **58** can be adapted (37 derived from other clips, 21 from the existing mockup); **6** are already in Unity.
 - **Default path, P0–P2:** 181 clips: **138** new, **38** adapted, **5** already in Unity. The integrated Unity idle is counted under P4 with the lounge clips, but it is available now as a temporary hero idle.
 - If Mixamo or another animation library is used, about **35** of the new clips could start from library motion, mainly locomotion, basic jumps, unarmed hits and simple gestures. Cleanup and hand placement are still required.
-- **33** of the new clips are marked placeholder OK and can be deferred. Peter chose full scope with no cuts, so they remain in the list.
+- **33** of the new clips are marked placeholder OK and can be deferred. REX MODE chose full scope with no cuts, so they remain in the list.
 
 ## Existing assets checked
 
@@ -489,7 +489,7 @@ The moves below have no named clip in a source animation section. This document 
 | Conductor reuse | Astra §9 says Vela reuses everything; the later Vela fight doc gives Vela her own attacks | Titan module remains shared; Vela's Phase 1 follows her own doc |
 | Noa | Her earlier §12.1 animation list and her newer Build readiness list specify different clips for several attacks | Noa uses the shared break clips for knockdown and getting up; N7 shots reuse her other shot clips |
 | Cinematics | MVP uses text cards, portraits and position lerps; character animation is Target | All dedicated story clips are P4. Rival steps reuse shared walks and backsteps |
-| Miyako and Lian's horse entrance | Lian's horse entrance has no detailed animation timing | P4 clips. Peter approved Miyako on Jan 1, 2027 as the pickable ninth girl and the Sector 4 boss; her clips follow §7.1 of her approved spec. The horse entrance remains stretch |
+| Miyako and Lian's horse entrance | Lian's horse entrance has no detailed animation timing | P4 clips. REX MODE approved Miyako on Jan 1, 2027 as the pickable ninth girl and the Sector 4 boss; her clips follow §7.1 of her approved spec. The horse entrance remains stretch |
 | Squad robots, turrets and drones | Outside the hero-and-boss scope of this list | Not counted; schedule with the modeler's robot queue |
 
 **Parkour overlap:** the five clips from `71f01fe` are counted as separate rows because their Unity names differ from the seven earlier P1 traversal entries. The earlier entries remain for the separate left-side clips and the original planned lengths. This makes the inventory **278** entries. If the five Unity clips were instead folded into the five corresponding right-side, cliff-dive and self-catch entries, the inventory would contain **273** entries. Resolve this overlap before the modeler authors duplicate parkour clips.

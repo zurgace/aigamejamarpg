@@ -29,10 +29,10 @@ Unselected seeds, contact sheets, dropped-archetype prompt files, world-concept 
 
 # 2027-01-01: Character style tests
 
-**PLACEHOLDERS.** These are quick placeholder style-test concepts for the Asmongold AI Game Jam 2027 entry. They are not final designs. Peter's partner owns the final boss designs.
+**PLACEHOLDERS.** These are quick placeholder style-test concepts for the Asmongold AI Game Jam 2027 entry. They are not final designs. REX MODE's partner owns the final boss designs.
 
-Scope after Peter's cut: two placeholder characters only.
-1. **Hero (placeholder):** a young adult male swordsman. Peter did not specify the hero's gender, so making the hero male is an assumption.
+Scope after REX MODE's cut: two placeholder characters only.
+1. **Hero (placeholder):** a young adult male swordsman. REX MODE did not specify the hero's gender, so making the hero male is an assumption.
 2. **Glaive warrior boss archetype (placeholder):** an adult woman in futuristic armour inspired by ancient Chinese armour.
 
 The brawler and energy-archer boss archetypes were dropped before any image of them was generated. Their prompt files were never run and are kept outside the repository. The prompt text is recorded below.
@@ -259,7 +259,7 @@ No images for this work were generated with the local stable-diffusion.cpp setup
 
 | File | Tool | What it produced | Date | Terms |
 |---|---|---|---|---|
-| `docs/GDD.md` | Grok Bot (Jam Game & Boss Designer) | GDD v0.1 first draft, based on the repo, Peter's pre-kickoff team plan and pre-kickoff planning notes | Jan 1, 2027 (America/Detroit) | [xAI Terms of Service](https://x.ai/legal/terms-of-service). Commercial use needs check. |
+| `docs/GDD.md` | Grok Bot (Jam Game & Boss Designer) | GDD v0.1 first draft, based on the repo, REX MODE's pre-kickoff team plan and pre-kickoff planning notes | Jan 1, 2027 (America/Detroit) | [xAI Terms of Service](https://x.ai/legal/terms-of-service). Commercial use needs check. |
 | `docs/GDD.md` | Grok Bot (Jam Game & Boss Designer) | GDD v0.2 revision: Unity URP implementation, modular boss structure drawing bosses from the seven unpicked girls, and deathblow-only boss kills | Jan 1, 2027 (America/Detroit) | [xAI Terms of Service](https://x.ai/legal/terms-of-service). Commercial use needs check. |
 | `docs/GDD.md` | Grok Bot (Jam Game & Boss Designer) | GDD v0.3 revision: seeded random boss selection, seed display and debug override, data-driven final-boss banter and portraits, and updated QA plan | Jan 1, 2027 (America/Detroit) | [xAI Terms of Service](https://x.ai/legal/terms-of-service). Commercial use needs check. |
 | `docs/overview.md` | Grok Bot (Jam Game & Boss Designer and the coordinator) | Game overview for the current design (GDD v0.3). The file's own note says "Written with Grok Bot, Jan 1, 2027." | Jan 1, 2027 | [xAI Terms of Service](https://x.ai/legal/terms-of-service). Commercial use needs check. |
@@ -306,7 +306,7 @@ For AI_DISCLOSURE.md. Asmongold AI Game Jam 2027 entry. Prompts were written fre
 
 ## Generation tool
 
-- **Cloud image tool**: the built-in GenerateImage tool (Grok Bot media generation). All images were generated in the cloud. Nothing was run on Peter's PCs.
+- **Cloud image tool**: the built-in GenerateImage tool (Grok Bot media generation). All images were generated in the cloud. Nothing was run on REX MODE's PCs.
 - Settings exposed by the tool: `aspect_ratio: "16:9"`, `reference_image_paths`, output filename. The tool does not expose or return the model name/version, seed, steps, CFG or sampler. Output: 1280x720 JPEG.
 - Style references: placeholder hero pick `concept-art/placeholders/2027-01-01/picks/hero_pick_seed1102.png` and placeholder glaive boss pick `concept-art/placeholders/2027-01-01/picks/boss-glaive_pick_seed2201.png` (style only). The two vehicle redraws also used the original pick image as the first reference.
 - Date: 2027-01-01, about 08:26-08:27 AM Eastern (07:26-07:27 AM Central).
@@ -476,7 +476,7 @@ An original feminine agile infiltrator android in matte black with gold trim, sl
 Owner: Jam World & Level Artist. Date: 2027-01-01 (America/Detroit). Nothing committed to the repo.
 
 ## Tool
-- Cloud image generation (GenerateImage), run from the box. Nothing was run on Peter's PCs.
+- Cloud image generation (GenerateImage), run from the box. Nothing was run on REX MODE's PCs.
 - The tool does not report its model name, seed, steps, CFG or sampler, so none are logged.
 - Output: 1280×720 JPEG, aspect ratio 16:9 for every image.
 - Style references on every call (art style only):
@@ -760,7 +760,7 @@ An original slender curvy infiltrator android in matte black with gold trim. Kee
 
 - **Combat android**: `attempts/combat-android_r3_b.jpg`, copied to `concept-art/placeholders/2027-01-01/robot-girls/combat-android_r3_pick.jpg`. Noticeably thicker thighs and fuller hips; shoulders, chest and waist remain very close to round 2.
 - **Assault robot**: `attempts/assault-robot_r3_a.jpg`, copied to `concept-art/placeholders/2027-01-01/robot-girls/assault-robot_r3_pick.jpg`. Noticeably thicker thighs and fuller hips; shoulders, chest and waist remain very close to round 2.
-- **Infiltrator**: the infiltrator's final is **round 2 v2**, approved by Peter. It was copied unchanged from `round2/attempts/infiltrator_r2_v2.jpg` to `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_final_r2v2.jpg`, and the original was kept. Its prompt and references are in the round-2 section of `AI_DISCLOSURE.md`, under `attempts/infiltrator_r2_v2.jpg`.
+- **Infiltrator**: the infiltrator's final is **round 2 v2**, approved by REX MODE. It was copied unchanged from `round2/attempts/infiltrator_r2_v2.jpg` to `concept-art/placeholders/2027-01-01/robot-girls/infiltrator_final_r2v2.jpg`, and the original was kept. Its prompt and references are in the round-2 section of `AI_DISCLOSURE.md`, under `attempts/infiltrator_r2_v2.jpg`.
 
 Contact sheet: `robot-girls_round3_contact_sheet.png`. No extra generations were needed.
 
@@ -843,7 +843,7 @@ Owner: Jam World & Level Artist. Date: 2027-01-01 (America/Detroit).
 The Sector 1 checkpoint alcove pick (02) was held back pending a redo for the greybox boss gate. It is not in `concept-art/world/2027-01-01/key-locations/`.
 
 ## Tool
-- Cloud image generation (GenerateImage), run from the box. Nothing was run on Peter's PCs.
+- Cloud image generation (GenerateImage), run from the box. Nothing was run on REX MODE's PCs.
 - The tool does not report its model name, seed, steps, CFG or sampler, so none are logged.
 - Output sizes: 16:9 = 1280×720, 4:3 = 1152×864, 3:4 = 864×1152, all JPEG.
 - Style references:
@@ -1225,7 +1225,7 @@ Assembly: each chosen view was cropped, its background shifted to light grey (23
 
 ## Correction passes
 
-Peter asked for further corrections up to the cap of seven passes per character. Eight additional cloud GenerateImage passes were run. Nothing was committed.
+REX MODE asked for further corrections up to the cap of seven passes per character. Eight additional cloud GenerateImage passes were run. Nothing was committed.
 
 - Infiltrator pass 6 produced a single heel on each foot, but the shoes looked nearly flat and were not used. Infiltrator pass 7 produced one heel per front foot. The complete pass 7 front figure replaced the previous front figure because compositing only its lower legs left visible seams on the calves. It was scaled to the same height, and both heels were lengthened toward the toe baseline. The other three views are pixel-identical to the previous final.
 - Combat pass 6 restored the thicker thighs and fuller hips in all four views. Combat pass 7 front still mostly hid the heels and was not used. The combat final uses one three-quarter boot from pass 6, and a mirrored copy, for its front feet.
@@ -1501,7 +1501,7 @@ Status: local files only. Nothing committed. The committed originals in this fol
 | Cloud image generation tool (GenerateImage; model name, seed, steps and sampler are not exposed) | Cloud | boss_gate_sector1_v2, printer_checkpoint_room_v2, kit sheets C1-C4 raw images |
 | Python 3 + Pillow, DejaVu fonts | Box | Labels, palette card, contact sheet (make_overlays_v2.py, make_contact_v2.py) |
 
-Nothing ran on Peter's PCs. No assets from zurgace/placeholder-mmo were used. No licensed third-party assets were used.
+Nothing ran on REX MODE's PCs. No assets from zurgace/placeholder-mmo were used. No licensed third-party assets were used.
 
 Style references passed to the generator: hero_pick_seed1102.png and boss-glaive_pick_seed2201.png (style only), plus boss_gate_sector1.jpg (gate design), 05_printer_hub.jpg (printer gantry) and vehicle-originals/02_traversal_lane_pov_original_vehicles.jpg (original egg pod), all earlier outputs of this project.
 
@@ -1721,7 +1721,7 @@ Match the flat cel-shaded anime style of the second reference: clean thin dark o
 
 - Grok Bot built-in cloud image generation (GenerateImage, Grok Imagine): all generated artwork.
 - Python with Pillow and NumPy: cropping, background normalization, mirroring, scaling, compositing, drawing the Gunner's final VFX panel, and adding labels. Script: `assemble_finals.py`. ImageMagick: inspecting images.
-- No jobs were run on Peter's PCs. Nothing was committed to git. No third-party licensed assets were added.
+- No jobs were run on REX MODE's PCs. Nothing was committed to git. No third-party licensed assets were added.
 
 Spec source: zurgace/aigamejamarpg, branch `claude-mode`, commit 816b3d9, `docs/design/sector1-encounters-spec.md`.
 
@@ -2232,7 +2232,7 @@ Logs: `concept-art/world/2027-01-01/AI_LOG_v053_v2.md` and `concept-art/world/20
 
 # AI disclosure entry: boss-girl placeholder turnarounds, first pair (Rhea, Astra), 2027-01-01
 
-Placeholder turnarounds for Rhea (G2, Brawler, Sector 2) and Astra (G3, Conductor, Sector 3). Elf owns the final looks. Nothing was committed to GitHub. No files from zurgace/placeholder-mmo were used. No jobs ran on Peter's PCs.
+Placeholder turnarounds for Rhea (G2, Brawler, Sector 2) and Astra (G3, Conductor, Sector 3). Elf owns the final looks. Nothing was committed to GitHub. No files from zurgace/placeholder-mmo were used. No jobs ran on REX MODE's PCs.
 
 ## Tools
 
@@ -2348,7 +2348,7 @@ Clean thin dark outlines, crisp two-tone cel shading, no gradients. No text, no 
 
 # Boss-girl placeholder turnaround: Kaede, 2027-01-01
 
-Placeholder turnaround for Kaede. Elf owns the final looks. No files from zurgace/placeholder-mmo were used. No jobs ran on Peter's PCs.
+Placeholder turnaround for Kaede. Elf owns the final looks. No files from zurgace/placeholder-mmo were used. No jobs ran on REX MODE's PCs.
 
 ## Tools
 
@@ -2429,7 +2429,7 @@ Placeholder turnaround updates for Noa (gunner), Rhea v3 with pigtails, Astra v3
 - `concept-art/placeholders/2027-01-01/turnarounds/astra_turnaround.png` (Astra v3)
 - `concept-art/placeholders/2027-01-01/turnarounds/kaede_turnaround.png` (Kaede v2)
 
-Noa is a new sheet at `concept-art/placeholders/2027-01-01/turnarounds/noa_turnaround.png`. The earlier brawler Noa was never committed and is mentioned only as discarded attempts. Elf owns the final looks. No files from zurgace/placeholder-mmo were used. No jobs ran on Peter's PCs.
+Noa is a new sheet at `concept-art/placeholders/2027-01-01/turnarounds/noa_turnaround.png`. The earlier brawler Noa was never committed and is mentioned only as discarded attempts. Elf owns the final looks. No files from zurgace/placeholder-mmo were used. No jobs ran on REX MODE's PCs.
 
 ### Pair 2 and glam reworks: Noa, Rhea v2, Astra v2 (2027-01-01)
 
@@ -2510,7 +2510,7 @@ Clean thin dark outlines, crisp two-tone cel shading with one darker tone per co
 
 Cloud generation only, with Grok Bot's GenerateImage tool. No local Anima or Klein run, and nothing from zurgace/placeholder-mmo. Assembly and baseline alignment used Pillow cut-outs, the same method as attempts/compose2.py. Assembly is not a generation pass.
 
-Peter approved extra passes at 9:46 AM Central: Rhea, Astra and Kaede each received 3 extra passes, raising those caps from 7 to 10. Noa's cap stayed 7.
+REX MODE approved extra passes at 9:46 AM Central: Rhea, Astra and Kaede each received 3 extra passes, raising those caps from 7 to 10. Noa's cap stayed 7.
 
 Later direction in this stage: Noa is a tomboy gunner with a cowboy-inspired frontier look, forest green and ivory, and her high ponytail is replaced by a stylish feminine short cut. Rhea v3 keeps the ponytail change away from the earlier short spiky hair, and is delivered as two hairstyle options that differ only in the hair. The pigtails version was picked for this commit. The ponytail option was not committed. Astra v3 fixes the side-view arm and makes the expression icy and aloof. Kaede v2 replaces the long white coat with a Japanese-inspired silhouette so she no longer reads like Astra.
 
@@ -2660,7 +2660,7 @@ Modest and fully covered. Clean flat cel-shaded anime style, clean thin dark out
 
 Cloud generation only, with Grok Bot's GenerateImage tool. No local Anima or Klein run, and nothing from zurgace/placeholder-mmo. Nothing was committed to GitHub. Previously accepted sheets were left unchanged.
 
-Peter's glam direction was applied from the first pass: knockout-attractive glamorous adult women in their mid-twenties, clear hourglass, narrower shoulders, wider hips, form-fitting outfits, fully covered and stream-safe, attractive through silhouette rather than skin. Iris is an outgoing Japanese gyaru. Vela is a hot nerd with round glasses.
+REX MODE's glam direction was applied from the first pass: knockout-attractive glamorous adult women in their mid-twenties, clear hourglass, narrower shoulders, wider hips, form-fitting outfits, fully covered and stream-safe, attractive through silhouette rather than skin. Iris is an outgoing Japanese gyaru. Vela is a hot nerd with round glasses.
 
 ### Passes
 
@@ -3037,7 +3037,7 @@ The updated lounge and printer plans were drawn by a Python script (`make_blocko
 
 Cloud generation only, with Grok Bot's GenerateImage tool. No local Anima or Klein run, and nothing from zurgace/placeholder-mmo. Nothing was committed to GitHub. Previously accepted sheets were left in place; new picks use new filenames.
 
-Peter locked each boss's fighting style. The nine final sheets were checked against style, weapon and personality. Rhea, Astra, Kaede, Lian and Iris already matched and got no new generation. Miyako (formerly G9), Mireille, Noa and Vela did not read their locked style and got fix passes within the remaining budgets.
+REX MODE locked each boss's fighting style. The nine final sheets were checked against style, weapon and personality. Rhea, Astra, Kaede, Lian and Iris already matched and got no new generation. Miyako (formerly G9), Mireille, Noa and Vela did not read their locked style and got fix passes within the remaining budgets.
 
 A pass is one GenerateImage call for that character. Pillow background normalization, baseline shift and corner cleanup are not generation passes.
 
@@ -3091,7 +3091,7 @@ Assembly, not a generation pass: each chosen jpg was saved as PNG, the light gre
 
 - Date: 2027-01-01 (America/Detroit, ET).
 - Grok Bot built-in cloud image generation, GenerateImage. All generations were 16:9, returned as 1280x720 JPEG files. The tool does not expose a seed.
-- No local image models and none of Peter's PCs were used.
+- No local image models and none of REX MODE's PCs were used.
 - Pillow on the agent box was used for cropping, masking, rough placement guides, canvas extension and PNG conversion. These edits are not counted as generation passes.
 - No files from zurgace/placeholder-mmo were used. No third-party licensed assets were added.
 - Nothing was committed or sent by this task.
@@ -3111,7 +3111,7 @@ Assembly, not a generation pass: each chosen jpg was saved as PNG, the light gre
 
 ## Design changes added during the task
 
-Peter added the following after the first two turnaround passes and the first hair-colour pass. These changes were applied from turnaround pass 3 onward:
+REX MODE added the following after the first two turnaround passes and the first hair-colour pass. These changes were applied from turnaround pass 3 onward:
 
 - A plain, practical sheathed katana at the protagonist's left hip, worn at a diagonal like Kaede's.
 - A mechanical salvage gauntlet on his left hand and forearm only: muted gunmetal segmented armour with a cyan-white hexagonal grille intake in the palm. His right hand remains an ordinary glove.
@@ -3138,7 +3138,7 @@ Prompts and reference lists are saved in prompts/.
 
 ## Personality outfit pass, seven boss girls, 2027-01-01
 
-New round after Peter allowed some skin (midriff, bare shoulders, shorts, tasteful cleavage) on clearly adult characters. Hard limits kept: no nudity, nothing explicit, no sheer fabric. Every generation was a cloud GenerateImage call (16:9, 1280x720 JPEG) using the current final sheet as the reference. Nothing ran on Peter's PCs. No files from zurgace/placeholder-mmo were used. Nothing was committed. Cap: 5 passes per girl.
+New round after REX MODE allowed some skin (midriff, bare shoulders, shorts, tasteful cleavage) on clearly adult characters. Hard limits kept: no nudity, nothing explicit, no sheer fabric. Every generation was a cloud GenerateImage call (16:9, 1280x720 JPEG) using the current final sheet as the reference. Nothing ran on REX MODE's PCs. No files from zurgace/placeholder-mmo were used. Nothing was committed. Cap: 5 passes per girl.
 
 ### What was generated
 
@@ -3173,7 +3173,7 @@ Assembly, not a generation pass: each chosen jpg was saved as PNG, the backgroun
 
 - Date: 2027-01-01 (America/Detroit, ET).
 - Grok Bot built-in cloud image generation, GenerateImage. Five passes, all 16:9, returned as 1280x720 JPEG files. No seed was exposed.
-- No local image models and none of Peter's PCs were used.
+- No local image models and none of REX MODE's PCs were used.
 - Pillow on the agent box was used for inspection crops, a rough back-attachment guide, canvas extension, compositing the close-up inset and PNG conversion. These edits are not counted as generation passes.
 - No files from zurgace/placeholder-mmo were used. No third-party licensed assets were added.
 - Nothing was committed or sent by this task.
@@ -3210,7 +3210,7 @@ Total for this revision: 5 of 5 passes.
 
 ## AI disclosure entry: boss-girl plug-suit underlayer turnarounds, 2027-01-01
 
-Plug-suit underlayer turnarounds for the nine boss girls (Rhea, Astra, Kaede, Noa, Iris, Vela, Mireille, Miyako, Lian). The suit is the full-body pilot-style layer shown after the protagonist's astral hand tears off a girl's gear. Peter referenced the Evangelion plug suit as the idea; every suit here is an original design, with no head clips, no Evangelion chest or wrist shapes and no Evangelion colour blocking. Elf owns the final boss designs, so these are placeholders. Nothing was committed to GitHub. No files from zurgace/placeholder-mmo were used. No jobs ran on Peter's PCs.
+Plug-suit underlayer turnarounds for the nine boss girls (Rhea, Astra, Kaede, Noa, Iris, Vela, Mireille, Miyako, Lian). The suit is the full-body pilot-style layer shown after the protagonist's astral hand tears off a girl's gear. REX MODE referenced the Evangelion plug suit as the idea; every suit here is an original design, with no head clips, no Evangelion chest or wrist shapes and no Evangelion colour blocking. Elf owns the final boss designs, so these are placeholders. Nothing was committed to GitHub. No files from zurgace/placeholder-mmo were used. No jobs ran on REX MODE's PCs.
 
 ## Tools
 
@@ -3281,7 +3281,7 @@ The prompt text for every pass is in prompts/: <name>_p1.txt for all nine, rhea_
 
 - Date: 2027-01-01 (America/Detroit, ET).
 - Grok Bot built-in cloud image generation, GenerateImage. Four additional passes, all 16:9, returned as 1280x720 JPEG files. No seed was exposed.
-- No local image models and none of Peter's PCs were used.
+- No local image models and none of REX MODE's PCs were used.
 - Pillow on the agent box was used for inspection crops, rough placement guides, canvas extension, moving the three-quarter figure to increase spacing, reusing the approved close-up inset and PNG conversion. These edits are not counted as generation passes.
 - No files from zurgace/placeholder-mmo were used. No third-party licensed assets were added.
 - Nothing was committed or sent by this task.
@@ -3323,7 +3323,7 @@ Placeholder faceless protagonist for the Asmongold AI Game Jam 2027 entry (Unity
   - tripo_retarget_model: preset:biped:standing_relax (idle test)
   - tripo_export_model: GLB and FBX
 - Blender 4.3.2 and Python/Pillow on the agent box: splitting the sheet, separating the katana, moving the cuff, repainting the forearm, assigning the astral material, scaling, rendering previews. gltf-transform (Node) only to inspect GLBs.
-- No Meshy generation. Nothing ran on Peter's PCs. Nothing committed or sent.
+- No Meshy generation. Nothing ran on REX MODE's PCs. Nothing committed or sent.
 
 ## Source
 - Generated from protagonist_turnaround_v2.png (repo copy on claude-mode matches the local copy, sha256 16f468b1...).
@@ -3391,7 +3391,7 @@ Placeholder faceless protagonist for the Asmongold AI Game Jam 2027 entry (Unity
   - Sector 1 concept palette & skybox refs (`palette_card_v2.png`, `skybox_sector1_skybridge_v2.jpg`)
   - Coordinator reference mapping (the coordinator reference mapping) summarizing public gamedev tip threads (`@cryptowluha`, `@gognaa`, `@boilerplatedev`); original implementations written from scratch with no copied assets or prompts.
 
-- **v2 note:** v2 was generated procedurally on the shared Linux box only, from the v1 scripts. No generative 3D tools, no external assets, no work on Peter's PCs. The Unity drop-in keeps the existing `.meta` GUIDs and URP material remaps.
+- **v2 note:** v2 was generated procedurally on the shared Linux box only, from the v1 scripts. No generative 3D tools, no external assets, no work on REX MODE's PCs. The Unity drop-in keeps the existing `.meta` GUIDs and URP material remaps.
 
 - **Pad trim polish (2027-01-01):** An AI assistant (Grok Bot, Jam World & Level Artist) wrote the Blender script changes, verification and preview render for adding existing kit trim to the ramp pad and checkpoint pad. Blender 5.3.1 and Python 3 + Pillow ran on the agent Linux box only. No generative image or 3D tools and no external assets were used.
 
@@ -3421,7 +3421,7 @@ Placeholder faceless protagonist for the Asmongold AI Game Jam 2027 entry (Unity
 
 | Date | Asset(s) | Tool | Plan / licence | Model / version | Inputs | Output use |
 |---|---|---|---|---|---|---|
-| 2027-01-01 | `hp_printer_core` | Tripo AI (Tripo Studio via the `user-tripo` connector), text-to-3D | Peter Youn's paid Tripo plan (rights in generated content belong to him) | HD `v3.1-20260211`, face_limit 5000, texture off | Text prompt (below) | Raw mesh, cleaned in Blender |
+| 2027-01-01 | `hp_printer_core` | Tripo AI (Tripo Studio via the `user-tripo` connector), text-to-3D | REX MODE's paid Tripo plan (rights in generated content belong to him) | HD `v3.1-20260211`, face_limit 5000, texture off | Text prompt (below) | Raw mesh, cleaned in Blender |
 | 2027-01-01 | `hp_boss_gate_seal` | Tripo AI, text-to-3D | paid plan | HD `v3.1-20260211`, face_limit 5000, texture off | Text prompt (below) | same |
 | 2027-01-01 | `hp_s2_foundry_crucible_gantry` | Tripo AI, text-to-3D | paid plan | HD `v3.1-20260211`, face_limit 5000, texture off | Text prompt (below) | same |
 | 2027-01-01 | `hp_s2_foundry_stack_chunk` | Tripo AI, text-to-3D | paid plan | HD `v3.1-20260211`, face_limit 5000, texture off | Text prompt (below) | same |
@@ -3532,7 +3532,7 @@ Unity paths: `Assets/_Game/Environment/HeroProps/` and `concept-art/world/2027-0
 
 ## Added 2027-01-01: SFX set 23 for Miyako and Sector 4
 
-21 original procedural placeholder sounds in Assets/_Game/Audio/sfx/2027-01-01-set23/: Miyako staff, curse bolt, curse stack, heal, lethal-curse warning, curse death and ward lantern sounds, plus the Lantern Ward ambience loop. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. The two music entries and four banter voice entries in the handoff were not generated. Source: docs/design/sector4-handoff.md and docs/design/sector4-miyako-stretch-spec.md on claude-mode; generated from 6466d10 and rechecked against e0fef87 (GDD v0.7.0). Imported unwired; curse events wait on Peter's sign-off.
+21 original procedural placeholder sounds in Assets/_Game/Audio/sfx/2027-01-01-set23/: Miyako staff, curse bolt, curse stack, heal, lethal-curse warning, curse death and ward lantern sounds, plus the Lantern Ward ambience loop. No third-party samples or recordings, no real or synthesized voices, and no Suno or other AI music tools were used. The two music entries and four banter voice entries in the handoff were not generated. Source: docs/design/sector4-handoff.md and docs/design/sector4-miyako-stretch-spec.md on claude-mode; generated from 6466d10 and rechecked against e0fef87 (GDD v0.7.0). Imported unwired; curse events wait on REX MODE's sign-off.
 
 | Tool | Version / model | What it produced | Date | License / terms link |
 | --- | --- | --- | --- | --- |
@@ -3550,7 +3550,7 @@ Placeholder hero parkour clips for the Asmongold AI Game Jam 2027 entry. Committ
 ## Tools and date
 - Date: 2027-01-01 (America/Detroit, ET).
 - Ajian Motion BVH data, commit f2fcfedcf6abe4a17a82ee0635134a606dac328e, MIT License. Sources: move/naturalRun.bvh (wall run), jump/Spring.bvh (wall jump), jump/DownHigh.bvh (cliff dive), jump/ShortLeft.bvh (self-catch). The Ajian generator was not used. The Ajian demo character was not downloaded.
-- Blender 4.3.2 on the agent box: retarget onto protagonist_rigged.fbx, pose edits, IK, root cleanup, FBX export, previews, and motion-path plots. No heavy jobs ran on Peter's PCs.
+- Blender 4.3.2 on the agent box: retarget onto protagonist_rigged.fbx, pose edits, IK, root cleanup, FBX export, previews, and motion-path plots. No heavy jobs ran on REX MODE's PCs.
 - Cloud image-generation tool: used earlier on 2027-01-01 for the hero key-pose approval images, with the protagonist preview renders as references. Those images are not part of this staged clip set. The tool did not report credit usage.
 - No Tripo or Meshy credits were used for these animation clips.
 
@@ -3572,7 +3572,7 @@ Ten placeholder hero clips in Assets/_Game/Characters/Protagonist/Animations/: h
 
 # AI disclosure entry: Miyako Sector 4 placeholder, 2027-01-01
 
-**PLACEHOLDER.** Elf owns the final art. These images are placeholder concept art for Miyako, the optional Sector 4 boss (Unity URP). The committed placeholder files are listed at the end of this entry. No files from zurgace/placeholder-mmo were used. No jobs ran on Peter's PCs. No Tripo or Meshy tools were called.
+**PLACEHOLDER.** Elf owns the final art. These images are placeholder concept art for Miyako, the optional Sector 4 boss (Unity URP). The committed placeholder files are listed at the end of this entry. No files from zurgace/placeholder-mmo were used. No jobs ran on REX MODE's PCs. No Tripo or Meshy tools were called.
 
 ## Tools
 
@@ -3616,7 +3616,7 @@ prompts/turnaround_p1.txt, prompts/turnaround_p2.txt, prompts/3dref_p1.txt.
 - Local processing: Python with Pillow, JPEG-to-PNG conversion and inspection crops only.
 - Total for this folder: 4 cloud GenerateImage passes (3 turnaround, 1 3D reference). No Tripo or Meshy tools were called. The committed placeholder files are listed at the end of this entry.
 
-Committed placeholder files: concept-art/placeholders/2027-01-01/turnarounds/miyako/miyako_s4_turnaround.png and miyako_s4_3dref.png. Peter's pick. Elf owns the final art.
+Committed placeholder files: concept-art/placeholders/2027-01-01/turnarounds/miyako/miyako_s4_turnaround.png and miyako_s4_3dref.png. REX MODE's pick. Elf owns the final art.
 
 # AI Disclosure Entry — Sector 3 Crown Spire Modular 3D Kit
 
@@ -3648,7 +3648,7 @@ Placeholder 3D pair for Lian (Sector 1 Boss #1). Elf (TheNoseKnows) owns the fin
 - Tripo (cloud, via the Tripo MCP connector): multiview-to-model, remesh, rig (Unity-style humanoid), retarget idle, export.
 - Blender 4.3.2 and Python/Pillow on the agent box: glaive separation and shaft bridge, plug-suit arm alignment, weight transfer onto the shared rig, Hair_Tint slots, joint subdivision, scale to 1.75 m, idle test, FBX/GLB export, previews.
 - gltf-transform was used earlier to decode Tripo GLBs that use EXT_meshopt_compression, which Blender 4.3 cannot import.
-- No Meshy generation. Nothing ran on Peter's PCs. Committed placeholder models and textures. Previews were not committed.
+- No Meshy generation. Nothing ran on REX MODE's PCs. Committed placeholder models and textures. Previews were not committed.
 
 ## Source
 - Outfit and plug-suit turnaround crops (local crops) (outfit_front/left/back/three_quarter.png, plug_front/left/back/three_quarter.png), from lian_outfit_v1.png and lian_plugsuit.png.
@@ -3713,7 +3713,7 @@ Placeholder 3D pair for Iris (Asmongold AI Game Jam 2027 entry, Unity 6000.7.1f1
   - `tripo_export_model`: GLB, 2K textures
 - Blender 4.3.2 and Python/Pillow on the agent box: cropping turnaround sheets, separating `Boomerang_L` and `Boomerang_R` (hand-ready on `Left_Hand` / `Right_Hand`), aligning `Iris_PlugSuit` and transferring skin weights onto the shared rig, creating `Hair_Tint` slots (concept sky-blue hair baked in by default, plus extra neutral greyscale tint bases), cutting real circumferential joint edge loops with `bmesh.ops.bisect_plane`, scaling to 1.75 m, limiting skin weights to 4 influences per vertex, FBX/GLB export, and rendering previews.
 - `@gltf-transform/cli` (Node) to decode `EXT_meshopt_compression` from Tripo GLBs for Blender 4.3 import.
-- No Meshy generation. Nothing ran on Peter's PCs. Committed placeholder models and textures. Previews were not committed.
+- No Meshy generation. Nothing ran on REX MODE's PCs. Committed placeholder models and textures. Previews were not committed.
 
 ## Sources
 - Repo `zurgace/aigamejamarpg`, branch `claude-mode`:
@@ -3758,11 +3758,11 @@ All jobs ran on 2027-01-01 (9 jobs total, matching Lian's budget).
 
 Placeholder 3D model of Miyako, Sector 4 boss, for the Asmongold AI Game Jam 2027 entry (Unity 6000.7.1f1 URP). **Placeholder.** Elf (The Nose Knows) owns the final art. Committed in `607e8f9`. Elf owns the final art.
 
-Built from the covered-dress pick Peter chose ("Covered dress (original)"). Peter approved spending Tripo credits at 1:55 PM ET: "Yes, use Tripo" (image-to-3D, texture, rig).
+Built from the covered-dress pick REX MODE chose ("Covered dress (original)"). REX MODE approved spending Tripo credits at 1:55 PM ET: "Yes, use Tripo" (image-to-3D, texture, rig).
 
 ## Tools and date
 - Date: 2027-01-01 (America/Detroit, ET).
-- Tripo (cloud, via the Tripo MCP connector), on Peter's paid Tripo plan, so rights in the generated content belong to him:
+- Tripo (cloud, via the Tripo MCP connector), on REX MODE's paid Tripo plan, so rights in the generated content belong to him:
   - Image uploads: front reference, left crop, back crop, staff crop.
   - tripo_multiview_to_model: HD v3.5-20261108, front + left + back, texture on, PBR on, texture quality standard, face_limit 20000. One generation.
   - tripo_image_to_model: staff prop, textured, PBR, standard, face_limit 3000. One generation.
@@ -3770,7 +3770,7 @@ Built from the covered-dress pick Peter chose ("Covered dress (original)"). Pete
   - tripo_export_model: source GLBs, rigged GLB, rigged FBX (embedded textures, Blender preset).
 - Blender 4.3.2 and Python/Pillow on the agent box: view crops and staff cleanup from the turnaround, chartreuse recolour of the curse sigils, scaling to 1.70 m, splitting the lantern housing into its own object, FBX/GLB export, checks and preview renders.
 - No GenerateImage call. The staff reference was cropped from the turnaround.
-- No Meshy. Nothing ran on Peter's PCs. Nothing from zurgace/placeholder-mmo. Committed placeholder FBX and textures. GLB and preview PNGs were not committed.
+- No Meshy. Nothing ran on REX MODE's PCs. Nothing from zurgace/placeholder-mmo. Committed placeholder FBX and textures. GLB and preview PNGs were not committed.
 
 ## Source
 - Front 3D reference, staff omitted: miyako_s4_3dref.png (covered dress).
@@ -3805,7 +3805,7 @@ Custom hero combat clips for the Asmongold AI Game Jam 2027 entry: hero_light_1,
 ## Tools and date
 - Date: 2027-01-01 (America/Detroit, ET).
 - Motion source: project-made mock-up rig HeroRobot.fbx, commit 80ed908 (actions Attack_Light1, Attack_Light2, Attack_Light3, Attack_Heavy). No third-party motion data.
-- Blender 4.3.2 on the agent box: retarget to protagonist_rigged.fbx, retiming, hand keying of hero_quickdraw and hero_deathblow, drawn-katana weapon bones and blade, FBX export, validation, face-check renders, motion-path plots, and the hero_parry v2 key-pose sheet. No heavy jobs ran on Peter's PCs.
+- Blender 4.3.2 on the agent box: retarget to protagonist_rigged.fbx, retiming, hand keying of hero_quickdraw and hero_deathblow, drawn-katana weapon bones and blade, FBX export, validation, face-check renders, motion-path plots, and the hero_parry v2 key-pose sheet. No heavy jobs ran on REX MODE's PCs.
 - Cloud image-generation tool: not used for batch 3 or the parry v2 sheet.
 - Tripo/Meshy credits used: 0.
 
@@ -3894,7 +3894,7 @@ Heptarch Engine final boss placeholder concept. Generated by the Jam Game & Boss
 - Grok Bot built-in cloud image generation (GenerateImage, Grok Imagine): all generated artwork, 17 passes total. The tool does not expose seeds.
 - Python with Pillow and NumPy: copied attempts, made inspection crops and colour masks, converted the chosen passes to PNG, and normalized the plain background of each final to light grey (239,239,239). No drawing, compositing or recolouring of the artwork itself.
 - Reference images: earlier placeholder concepts for this project (robot turnarounds, earlier robot weapon sheets, visor state sheets). No third-party art assets were added.
-- No jobs were run on Peter's PCs. No Tripo or Meshy. Nothing was committed to git. Nothing from zurgace/placeholder-mmo was used.
+- No jobs were run on REX MODE's PCs. No Tripo or Meshy. Nothing was committed to git. Nothing from zurgace/placeholder-mmo was used.
 
 ## Passes and finals
 
@@ -3921,11 +3921,11 @@ All finals are 1280×720 PNG, 16:9, plain light grey background, no text labels.
 
 Placeholder 3D model of Miyako, Sector 4 boss, for the Asmongold AI Game Jam 2027 entry (Unity 6000.7.1f1 URP). **Placeholder.** Elf (The Nose Knows) owns the final art. Not committed to the repo.
 
-Built from the covered-dress pick Peter chose ("Covered dress (original)"). Peter approved spending Tripo credits at 1:55 PM ET: "Yes, use Tripo" (image-to-3D, texture, rig).
+Built from the covered-dress pick REX MODE chose ("Covered dress (original)"). REX MODE approved spending Tripo credits at 1:55 PM ET: "Yes, use Tripo" (image-to-3D, texture, rig).
 
 ## Tools and date
 - Date: 2027-01-01 (America/Detroit, ET).
-- Tripo (cloud, via the Tripo MCP connector), on Peter's paid Tripo plan, so rights in the generated content belong to him:
+- Tripo (cloud, via the Tripo MCP connector), on REX MODE's paid Tripo plan, so rights in the generated content belong to him:
   - Image uploads: front reference, left crop, back crop, staff crop.
   - tripo_multiview_to_model: HD v3.5-20261108, front + left + back, texture on, PBR on, texture quality standard, face_limit 20000. One generation.
   - tripo_image_to_model: staff prop, textured, PBR, standard, face_limit 3000. One generation.
@@ -3933,7 +3933,7 @@ Built from the covered-dress pick Peter chose ("Covered dress (original)"). Pete
   - tripo_export_model: source GLBs, rigged GLB, rigged FBX (embedded textures, Blender preset).
 - Blender 4.3.2 and Python/Pillow on the agent box: view crops and staff cleanup from the turnaround, chartreuse recolour of the curse sigils, scaling to 1.70 m, splitting the lantern housing into its own object, FBX/GLB export, checks and preview renders.
 - No GenerateImage call. The staff reference was cropped from the turnaround.
-- No Meshy. Nothing ran on Peter's PCs. Nothing from zurgace/placeholder-mmo. Nothing committed or sent.
+- No Meshy. Nothing ran on REX MODE's PCs. Nothing from zurgace/placeholder-mmo. Nothing committed or sent.
 
 ## Source
 - Front 3D reference, staff omitted: miyako_s4_3dref.png (covered dress).
@@ -3975,8 +3975,8 @@ All assets remain placeholders. Elf (The Nose Knows) owns the final art.
 ### Plug-suit inputs — local only
 - Python/Pillow: front, left and back crops from `miyako_plugsuit.png`, squared to 1024×1024 and cleaned of background remnants. No image generation.
 
-### Plug-suit model — Tripo, Peter's paid plan
-Peter approved this at 3:34 PM ET on 2027-01-01.
+### Plug-suit model — Tripo, REX MODE's paid plan
+REX MODE approved this at 3:34 PM ET on 2027-01-01.
 | Operation | Details | Credits reported by connector |
 |---|---|---|
 | Image uploads | 3 images: front, left, back | Not reported; upload tool states it does not charge credits |
@@ -3987,14 +3987,14 @@ Peter approved this at 3:34 PM ET on 2027-01-01.
 - Published reference prices previously noted: HD Model H3.5 30 credits and rigging 20 credits, about 50 credits for the v2 generation and rig. This is an estimate, not a verified charge. No remesh or retexture operation was run.
 - Local Blender/Python: scaled to 1.70 m, feet at z = 0; welded seam vertices; warmed the ivory and strengthened the pink lines and gold emblem; recoloured the dark curse branches around the emblem to chartreuse #B6FF3B while keeping the halo gold and the central crystal pink; ensured an opaque material; exported FBX and GLB; rendered previews.
 - `miyako_plugsuit_placeholder`: 19,874 triangles, 67-bone Unity humanoid rig. Bone names and hierarchy exactly match the outfit rig. The plug suit keeps its own Tripo joint positions and weights. Not yet opened in Unity.
-- No GenerateImage or Meshy used for v2. Nothing ran on Peter's PCs. Nothing committed or sent.
+- No GenerateImage or Meshy used for v2. Nothing ran on REX MODE's PCs. Nothing committed or sent.
 
 # AI_DISCLOSURE entry: world style directions (2027-01-01)
 
 - **Date:** 2027-01-01
-- **Purpose:** concept comparison of four world style directions for Peter to choose from. Not committed.
+- **Purpose:** concept comparison of four world style directions for REX MODE to choose from. Not committed.
 - **Tool:** GenerateImage (cloud image generation). The model name was not shown in the tool output.
-- **Other tools:** headless Blender 5.3 on the cloud box for the greybox references, and Python/Pillow for the grids, crops and readability metrics. Nothing ran on Peter's PCs. No Tripo or Meshy credits were used.
+- **Other tools:** headless Blender 5.3 on the cloud box for the greybox references, and Python/Pillow for the grids, crops and readability metrics. Nothing ran on REX MODE's PCs. No Tripo or Meshy credits were used.
 - **Scripts written by an AI assistant:** `source/greybox_common.py`, `source/render_greybox_shots.py`, `source/make_grids.py`, `work/readability_metrics.py`.
 - **Reference renders (Blender greybox, 16:9):** `greybox_refs/greybox_A_s1_hallway.png` (S1 kit v2), `greybox_refs/greybox_B_s2_foundry_arena.png` (S2 Foundry kit), `greybox_refs/greybox_C_cradle.png` (Cradle Chamber greybox built from GDD v0.5.1 §8.4). Each GenerateImage call used the matching greybox as a reference image. The cyberpunk fix passes also used the previous cyberpunk pass as a reference.
 - **Licensed assets:** none. No assets from zurgace/placeholder-mmo were used.
@@ -4091,7 +4091,7 @@ Revision 2027-01-01: removed robot_plasma_reflect_01 (all default plasma reflect
 
 **Placeholder art.** These are placeholder concept turnarounds for four new non-human fodder robot enemies (dog, bear, spider, knight). Elf owns the final robot art; these sheets are not final designs.
 
-Peter's request: "let's build some more non-human robots now, to add as additional fodder to fight. im thinking: dog bear spider knight (male)".
+REX MODE's request: "let's build some more non-human robots now, to add as additional fodder to fight. im thinking: dog bear spider knight (male)".
 
 | Robot | Role | Glow / visor colour | Chosen source | Final |
 |---|---|---|---|---|
@@ -4107,7 +4107,7 @@ All finals are 1280×720 PNG, plain light grey background, no text. Views: front
 - Grok Bot built-in cloud image generation (GenerateImage, Grok Imagine): all generated artwork. The tool does not expose seeds.
 - Python with Pillow and NumPy: copied attempts, made inspection crops, converted chosen passes to PNG, normalized plain backgrounds toward light grey (239,239,239), and built the dog scale composite described below. No redrawing of the generated designs.
 - Reference images: earlier placeholder robot-girl turnarounds and visor sheets from this project. The spider pass 4 was generated without the earlier spider references, because those kept pulling the design toward six legs. No third-party art assets were added.
-- No jobs were run on Peter's PCs. No Tripo or Meshy was used for these sheets. Nothing was committed to git. Nothing from zurgace/placeholder-mmo was used.
+- No jobs were run on REX MODE's PCs. No Tripo or Meshy was used for these sheets. Nothing was committed to git. Nothing from zurgace/placeholder-mmo was used.
 
 ## Passes
 
@@ -4133,15 +4133,15 @@ Dog scale fix: generation would not shrink the dog relative to the human silhoue
 
 Status: PLACEHOLDERS. Elf owns final robot art. These are not final game assets.
 Date: Jan 1, 2027 (America/Detroit).
-Project: Peter Youn, Asmongold AI Game Jam 2027, repo zurgace/aigamejamarpg.
+Project: REX MODE, Asmongold AI Game Jam 2027, repo zurgace/aigamejamarpg.
 Source sheets: (local) (disclosed separately in that folder's AI_DISCLOSURE_entry.md).
 
 ## Tools
 
-- Tripo, via the user-tripo connector, on Peter's paid Tripo plan. Rights in Tripo-generated content belong to Peter.
+- Tripo, via the user-tripo connector, on REX MODE's paid Tripo plan. Rights in Tripo-generated content belong to REX MODE.
 - Blender 4.3.2 on the shared box: inspection, uniform scaling, FBX/GLB re-export, and preview renders. No geometry was remodelled.
 - Python / Pillow: source-view crops and the knight front-crop repair described below.
-- No jobs were run on Peter's PCs. Nothing from zurgace/placeholder-mmo was used. Nothing was committed to git.
+- No jobs were run on REX MODE's PCs. Nothing from zurgace/placeholder-mmo was used. Nothing was committed to git.
 
 ## Tripo operations
 
@@ -4302,7 +4302,7 @@ Previews in (local)
 
 **Placeholder art.** Two more non-human fodder robot enemies. Elf owns the final robot art; these sheets are not final designs.
 
-Peter's request, relayed for this pair: add a couple more mobs, same pipeline as the dog, bear, spider and knight.
+REX MODE's request, relayed for this pair: add a couple more mobs, same pipeline as the dog, bear, spider and knight.
 
 | Robot | Role | Glow / visor colour | Chosen source | Final |
 |---|---|---|---|---|
@@ -4316,7 +4316,7 @@ Both finals are 1280×720 PNG, plain light grey background (239,239,239), no tex
 - Grok Bot built-in cloud image generation (GenerateImage): all boar and hawk sheet generations. Seeds are not exposed.
 - Python with Pillow and NumPy: saved attempts, measured figure gaps and scale, converted the chosen boar pass to PNG, normalized the plain background toward (239,239,239), and built the hawk scale composite. No redrawing of the generated designs.
 - References: earlier placeholder robot-girl turnarounds, visor and arsenal sheets, and the previous dog and bear fodder sheets. No third-party art assets were added.
-- No jobs were run on Peter's PCs. Nothing from zurgace/placeholder-mmo was used. Nothing was committed to git.
+- No jobs were run on REX MODE's PCs. Nothing from zurgace/placeholder-mmo was used. Nothing was committed to git.
 
 ### Passes
 
@@ -4341,10 +4341,10 @@ Source sheets: `(local)` (boar_turnaround.png and hawk_turnaround.png).
 
 ### Tools
 
-- Tripo, via the user-tripo connector, on Peter's paid Tripo plan. Rights in Tripo-generated content belong to Peter. Peter approved Tripo credits for fodder robots.
+- Tripo, via the user-tripo connector, on REX MODE's paid Tripo plan. Rights in Tripo-generated content belong to REX MODE. REX MODE approved Tripo credits for fodder robots.
 - Blender 4.3.2 on the shared box: inspection, uniform scaling, FBX/GLB re-export, and preview renders. No geometry was remodelled.
 - Python / Pillow: cleaned front, side and back crops, padded to 768×768 on light grey.
-- No jobs were run on Peter's PCs. Nothing from zurgace/placeholder-mmo was used. Nothing was committed to git.
+- No jobs were run on REX MODE's PCs. Nothing from zurgace/placeholder-mmo was used. Nothing was committed to git.
 
 ### Tripo operations
 
@@ -4435,7 +4435,7 @@ Previews in `(local)`:
 
 ## Tools Used
 
-1. **Tripo Studio** (Peter Youn's paid plan, connected via `user-tripo` MCP — rights in Tripo-generated content belong to Peter Youn)
+1. **Tripo Studio** (REX MODE's paid plan, connected via `user-tripo` MCP — rights in Tripo-generated content belong to REX MODE)
    - **Date:** Jan 1, 2027 (America/New_York)
    - **Operations (strictly 1 multiview + 1 rig per new robot):**
      - **R-1 Striker:**
@@ -4446,7 +4446,7 @@ Previews in `(local)`:
        - `tripo_multiview_to_model` (HD `v3.0-20250812`, 3 views from `assault_turnaround.png`, `texture=true`, `pbr=true`, `delight=true`, `face_limit=20000`): task `01a2d34e-ee34-7d08-bde7-f44e1341cd94` → model `01a2d34f-c5b2-78a5-bbd7-7f3b0ee026a0`
        - `tripo_rig_model` (`topology=biped`, `spec=unity`): task `01a2d34f-d4ad-77dd-a125-bd41e04d1b5b` → model `01a2d350-1494-7378-8271-87206dfd8ed2`
        - `tripo_export_model` (GLB + FBX, 0 credits): exports `gunner_tripo_rigged`
-   - **Credits:** 2× HD v3.0 multiview-to-model (with texture/PBR/delight) + 2× biped auto-rig on Peter Youn's paid Tripo Studio plan (exact account-deducted credit count is not exposed by the `user-tripo` MCP API; check Tripo Studio billing history if an exact ledger integer is required).
+   - **Credits:** 2× HD v3.0 multiview-to-model (with texture/PBR/delight) + 2× biped auto-rig on REX MODE's paid Tripo Studio plan (exact account-deducted credit count is not exposed by the `user-tripo` MCP API; check Tripo Studio billing history if an exact ledger integer is required).
 
 2. **Custom colour-check script** (`color_metrics.py`, written on the box; no third-party code)
    - **Date:** Jan 1, 2027 (America/New_York)
@@ -4456,7 +4456,7 @@ Previews in `(local)`:
 3. **Blender 4.3.2** (GPL) + Python 3 (NumPy, Pillow)
    - **Date:** Jan 1, 2027 (America/New_York)
    - **Usage:** Baking 2K Ambient Occlusion, Pointiness/Curvature, and R-3 Gunner chevron visor UV masks; procedural worn-chrome PBR map synthesis (`BaseMap`, `MetallicSmoothness`, `Normal`, `Emission`); scale/orientation normalization; FBX/GLB export; Cycles CPU before/after studio renders.
-   - **Credits:** 0 (local box compute only; Peter's PCs were not used).
+   - **Credits:** 0 (local box compute only; REX MODE's PCs were not used).
 
 ## Tools NOT Used
 - Dream Loop (code), Material Maker, Blenderwright, Blender Agent Skills, PartCrafter, Image 2 Sculpt, and Blender Cinematic Loops were **not** used.

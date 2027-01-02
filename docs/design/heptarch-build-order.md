@@ -1,7 +1,7 @@
 # Heptarch Engine — Build Order for the Current Lineup
 
 > **Based on:** GDD v0.6.6, [`boss-final-heptarch.md`](boss-final-heptarch.md), [`cinematic-spec.md`](cinematic-spec.md), [`integration-checklist.md`](integration-checklist.md) and [`parallel-work-breakdown.md`](parallel-work-breakdown.md). Code checked read-only on `claude-mode` at **`9490059`** (9490059717760608ab585cbd343eb3884936ee9a), Jan 1, 2027. Findings come from reading the code and assets; Unity was not run for this document.
-> **Final boss:** the Heptarch Engine is the final boss for every pick, as in GDD v0.6.0 §8.4 and the current §8.4. Miyako remains an optional stretch boss in Sector 4. **Scope:** full scope, no cuts (Peter, Jan 1). MVP and Target below follow the existing tiers; Target extras are built last, not dropped.
+> **Final boss:** the Heptarch Engine is the final boss for every pick, as in GDD v0.6.0 §8.4 and the current §8.4. Miyako remains an optional stretch boss in Sector 4. **Scope:** full scope, no cuts (REX MODE, Jan 1). MVP and Target below follow the existing tiers; Target extras are built last, not dropped.
 > **References:** **IC** = `integration-checklist.md`, so **IC §1 #13** is row 13 of its default run. **HS** = `boss-final-heptarch.md`. New tuning values are **PROPOSED**.
 
 ## 1. Current state in code

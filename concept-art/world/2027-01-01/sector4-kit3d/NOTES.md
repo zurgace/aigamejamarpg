@@ -15,6 +15,6 @@
 
 ## 3. PROPOSED Items (Not Fixed by Spec)
 - **`S4-O1` optional cache offset & elevation (PROPOSED):** Placed at `X = +13 m, Y = -47 m, Z = 46 m` (9.0 m horizontal gap from `S4-C1` lane edge at `X = +2 m`, `+1.0 m` step-up). Verified in `gap_check.json`: single jump fails (4.35 m), jump + double jump + air dash clears cleanly (13.11 m analytic / 14.55 m numeric).
-- **`s4_ward_lantern` placement & colour (PROPOSED):** Placed symmetrically at `(±10, -50, 182)` inside the 36 m arena, clear of Hero Start `(0, -50, 172)` and Miyako Start `(0, -50, 182)`. Curse chartreuse `#B6FF3B` awaits Peter's confirmation and Elf's colour check per `sector4-handoff.md`.
+- **`s4_ward_lantern` placement & colour (PROPOSED):** Placed symmetrically at `(±10, -50, 182)` inside the 36 m arena, clear of Hero Start `(0, -50, 172)` and Miyako Start `(0, -50, 182)`. Curse chartreuse `#B6FF3B` awaits REX MODE's confirmation and Elf's colour check per `sector4-handoff.md`.
 - **Corridor framing & backdrops (PROPOSED):** `s4_corridor_arch_4x6`, `s4_corridor_wall_4x6`, `s4_lantern_sconce_1x2`, `s4_squad_corner_lantern_2x5`, `s4_arena_colonnade_arc_60deg` (12.4 m clear ceiling ≥ 12 m spec floor), `s4_bg_ward_pagoda_tower`, and `s4_bg_support_pylon`.
 - **`s4_sector3_link` length (PROPOSED):** 6×8 m level bridge on the 2 m grid at `Y = -48`.

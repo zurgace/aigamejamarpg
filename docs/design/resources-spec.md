@@ -1,10 +1,10 @@
 # Resources spec: mana for special moves, stamina for parkour
 
-> **Status:** the resource rules are **DECIDED by Peter, Jan 1, 2027, 4:24 PM ET**: rest stops "replenish mana, stamina, health"; "special moves should cost some mana, and stamina is used for the 'parkour' moves". HUD colours are **DECIDED (coordinator), open to change if Peter objects**. Other numbers and refill gains are **PROPOSED** unless marked otherwise.
-> **Coordinator calls, 4:36 PM ET, each DECIDED (coordinator), open to change if Peter objects:** the ground dodge stays free; Reversed Tide's cooldown drops to **2.0 s** so mana is the main gate, and the level-7 cooldown reduction is removed; printers refill **HP** too, along with mana and stamina.
+> **Status:** the resource rules are **DECIDED by REX MODE, Jan 1, 2027, 4:24 PM ET**: rest stops "replenish mana, stamina, health"; "special moves should cost some mana, and stamina is used for the 'parkour' moves". HUD colours are **DECIDED (coordinator), open to change if REX MODE objects**. Other numbers and refill gains are **PROPOSED** unless marked otherwise.
+> **Coordinator calls, 4:36 PM ET, each DECIDED (coordinator), open to change if REX MODE objects:** the ground dodge stays free; Reversed Tide's cooldown drops to **2.0 s** so mana is the main gate, and the level-7 cooldown reduction is removed; printers refill **HP** too, along with mana and stamina.
 > **Written by:** Jam Game & Boss Designer (Grok Bot), Jan 1, 2027, America/New_York.
 > **Checked against:** GDD v0.7.1 (§3, §4.2, §4.4, §4.7, §5, §5.1, §10.2, §10.5, §10.6), `player-controller-tuning.md` §10.3, `levelup-unlocks-lv3-6.md`, `home-base-spec.md` §4, `camera-spec.md`, `sector4-miyako-stretch-spec.md` §4, and `claude-mode` at **`58a5f9b`** (read-only).
-> **Signature moves:** Peter approved building the stolen signature moves as real moves (4:25 PM). This spec defines the mana system and **cost bands**; the per-move costs are assigned in `signature-moves-spec.md` §4 and repeated in §1.2 below so both stay in sync.
+> **Signature moves:** REX MODE approved building the stolen signature moves as real moves (4:25 PM). This spec defines the mana system and **cost bands**; the per-move costs are assigned in `signature-moves-spec.md` §4 and repeated in §1.2 below so both stay in sync.
 > **Companion:** [sector-structure-spec.md](sector-structure-spec.md). Build brief: [unity-brief-resources.md](unity-brief-resources.md).
 
 ## 0. Summary
@@ -31,7 +31,7 @@
 
 | Move | Cost | Cooldown |
 |---|---:|---|
-| **Reversed Tide** quick draw (V / D-pad Right) | **15** | **2.0 s** at every level (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM; was 4.0 s, 3.0 s from level 7) |
+| **Reversed Tide** quick draw (V / D-pad Right) | **15** | **2.0 s** at every level (**DECIDED (coordinator), open to change if REX MODE objects**, 4:36 PM; was 4.0 s, 3.0 s from level 7) |
 | Signature move, **light** band | **15** | Its own cooldown, unchanged |
 | Signature move, **medium** band | **25** | Its own cooldown, unchanged |
 | Signature move, **heavy** band | **35** | Its own cooldown, unchanged |
@@ -50,8 +50,8 @@
 | Catchline Draw (`CatchlineDraw`) | Noa | Light | 15 |
 | Field Prism (`FieldPrism`) | Vela | Heavy | 35 |
 | Lantern Exchange (`LanternExchange`) | Miyako | Heavy | 35 |
-- **Why Reversed Tide keeps a short cooldown (**DECIDED (coordinator), open to change if Peter objects**: 2.0 s, 4:36 PM):** mana is the main gate on how often specials can be chained across a fight, and the short cooldown only stops back-to-back presses inside one combo. A full level-1 bar gives at most 6 quick draws (90 mana) before refills, and never faster than one per 2 s. Removing the cooldown entirely would let a player dump the bar in a few seconds.
-- **Level 7 (removing the reduction and its replacement: DECIDED (coordinator), open to change if Peter objects):** the level-7 reduction to 3.0 s is removed, so the cooldown is 2.0 s at every level. Replacement for the level-7 grant: **Quick-draw upgrade I — mana refund:** each Reversed Tide that hits at least one enemy refunds **5 mana**. Level 8 (28 / 30 damage) is unchanged.
+- **Why Reversed Tide keeps a short cooldown (**DECIDED (coordinator), open to change if REX MODE objects**: 2.0 s, 4:36 PM):** mana is the main gate on how often specials can be chained across a fight, and the short cooldown only stops back-to-back presses inside one combo. A full level-1 bar gives at most 6 quick draws (90 mana) before refills, and never faster than one per 2 s. Removing the cooldown entirely would let a player dump the bar in a few seconds.
+- **Level 7 (removing the reduction and its replacement: DECIDED (coordinator), open to change if REX MODE objects):** the level-7 reduction to 3.0 s is removed, so the cooldown is 2.0 s at every level. Replacement for the level-7 grant: **Quick-draw upgrade I — mana refund:** each Reversed Tide that hits at least one enemy refunds **5 mana**. Level 8 (28 / 30 damage) is unchanged.
 - **Not enough mana:** the move does not start, no cooldown starts, and the mana bar flashes once with a short dry "empty" click. Buffered presses follow the existing buffers and are dropped if mana is still short when they would execute.
 - Mana is spent when the move starts. If the move is cancelled before its active frames by a hit, stagger or the giant-punch spectacle, refund **half** the cost (PROPOSED). Lantern Exchange already cancels without cooldown if hit during startup (GDD §10.2); it also refunds all mana in that case.
 - Ability refinements (levels 2–3) raise damage only (GDD §10.2) and do not change mana cost.
@@ -74,7 +74,7 @@
 
 ### 1.4 Combat flow check
 
-A typical squad fight: 3–5 perfect parries (+18 to +30) and 3 optional deathblows (+45) give about **+63 to +75** mana, so a player who parries well can keep using specials. Every fodder robot also dies at 0 HP (**DECIDED**, Peter, 4:48 PM ET), giving the same scrap and no direct mana. With 3–5 perfect parries and only 1 deathblow, the player gains **+33 to +45**. A player who never parries relies on optional deathblows and rest stops. Mana never blocks basic attacks, parry or dodge, so an empty bar never stops the core combat loop.
+A typical squad fight: 3–5 perfect parries (+18 to +30) and 3 optional deathblows (+45) give about **+63 to +75** mana, so a player who parries well can keep using specials. Every fodder robot also dies at 0 HP (**DECIDED**, REX MODE, 4:48 PM ET), giving the same scrap and no direct mana. With 3–5 perfect parries and only 1 deathblow, the player gains **+33 to +45**. A player who never parries relies on optional deathblows and rest stops. Mana never blocks basic attacks, parry or dodge, so an empty bar never stops the core combat loop.
 
 ## 2. Stamina
 
@@ -100,12 +100,12 @@ A typical squad fight: 3–5 perfect parries (+18 to +30) and 3 optional deathbl
 - **Coyote time:** while coyote time runs, the hero counts as grounded for regeneration.
 - Regeneration uses scaled gameplay time and pauses during hit-stop and pause.
 
-### 2.3 Dodge decision: ground dodge stays free (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM)
+### 2.3 Dodge decision: ground dodge stays free (**DECIDED (coordinator), open to change if REX MODE objects**, 4:36 PM)
 
 - The dodge is the answer to **red** attacks, which must be dodged or jumped (GDD §4.2). If dodging cost stamina, a player who spent stamina on parkour, or who dodged several times in a row, could be unable to answer a red attack. That would make a fair hit feel unfair and blur the white/red reading.
 - Dodge i-frames (0.00–0.20 s) and the 0.45 s cooldown already limit dodge spam (GDD §4.7).
-- Peter said stamina is for the "parkour" moves. The ground dodge is a combat move; the **air dash** is the parkour use of the same button, so only the air dash costs stamina.
-- Fallback if Peter wants the dodge to cost something: **5 stamina, with a floor**: the dodge always works if stamina is above 0, and stamina never drops below 0. Not recommended.
+- REX MODE said stamina is for the "parkour" moves. The ground dodge is a combat move; the **air dash** is the parkour use of the same button, so only the air dash costs stamina.
+- Fallback if REX MODE wants the dodge to cost something: **5 stamina, with a floor**: the dodge always works if stamina is above 0, and stamina never drops below 0. Not recommended.
 
 ### 2.4 Not enough stamina
 
@@ -148,8 +148,8 @@ Every chain is within the 60 budget. Optional caches may cost more; a player who
 
 ## 4. Rest checkpoints and printers
 
-- **Rest checkpoint:** on entering the rest room, or on touching the rest pad, set **HP, mana and stamina to full** and posture to 0. Show "Rested" for 1.5 s. Peter: rest stops "replenish mana, stamina, health".
-- **Printers (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM):** opening any printer UI, on the route or in the base, refills **HP**, mana and stamina to full. This makes the printer tier perks P1 (+15 HP per visit) and P3 (full HP and posture per visit) redundant; replacement perks in home-base-spec.md §4.2 are P1 +10 max mana and P3 posture reset per visit plus +5% posture damage from signature moves (**DECIDED (coordinator), open to change if Peter objects**).
+- **Rest checkpoint:** on entering the rest room, or on touching the rest pad, set **HP, mana and stamina to full** and posture to 0. Show "Rested" for 1.5 s. REX MODE: rest stops "replenish mana, stamina, health".
+- **Printers (**DECIDED (coordinator), open to change if REX MODE objects**, 4:36 PM):** opening any printer UI, on the route or in the base, refills **HP**, mana and stamina to full. This makes the printer tier perks P1 (+15 HP per visit) and P3 (full HP and posture per visit) redundant; replacement perks in home-base-spec.md §4.2 are P1 +10 max mana and P3 posture reset per visit plus +5% posture damage from signature moves (**DECIDED (coordinator), open to change if REX MODE objects**).
 - **Home base:** arriving at the base refills HP, mana and stamina.
 - Rest stops give no XP or scrap.
 
@@ -160,12 +160,12 @@ Every chain is within the 60 budget. Optional caches may cost more; a player who
 | **Lantern Exchange 45 HP heal cap** (`Player/KatanaCombatController.cs:594`) | Mana pays for the cast; the heal amount and the 45 HP cap per boss encounter are unchanged. Rest-stop healing is separate and does not count toward the cap | Consistent |
 | **0.12 s input buffers** (jump buffer `Data/MovementTuning.cs:23`; parry and dash 0.12 s proposed in `player-controller-tuning.md` §10.3) | Resource checks happen when a buffered move executes, not when it is pressed. Buffers are not shortened or lengthened. Note: the dash currently uses `actionBuffer` **0.20 s** (`Data/MovementTuning.cs:31`); this spec does not change it | Consistent |
 | **Miyako's curse and heal** | Curse damage and healing ignore mana and stamina. Rest stops are outside her arena, so curse stacks (10 s) expire before any rest. Retry refills mana and stamina and clears curse as today | Consistent |
-| **Home-base printer and caster perks** | Printers now refill HP to full (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM), so P1 (+15 HP) and P3 (full HP and posture) are redundant. `home-base-spec.md` §4.2 replacements: P1 +10 max mana; P3 posture reset per visit plus +5% posture damage from signature moves (**DECIDED (coordinator), open to change if Peter objects**); tier costs stay 100 / 160 / 310 | Changed |
-| **Level 7 quick-draw cooldown** | Reduction removed (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM): 2.0 s at every level; replacement is a 5 mana refund when a Reversed Tide hits at least one enemy (**DECIDED (coordinator), open to change if Peter objects**); mana cost stays 15 | Changed |
+| **Home-base printer and caster perks** | Printers now refill HP to full (**DECIDED (coordinator), open to change if REX MODE objects**, 4:36 PM), so P1 (+15 HP) and P3 (full HP and posture) are redundant. `home-base-spec.md` §4.2 replacements: P1 +10 max mana; P3 posture reset per visit plus +5% posture damage from signature moves (**DECIDED (coordinator), open to change if REX MODE objects**); tier costs stay 100 / 160 / 310 | Changed |
+| **Level 7 quick-draw cooldown** | Reduction removed (**DECIDED (coordinator), open to change if REX MODE objects**, 4:36 PM): 2.0 s at every level; replacement is a 5 mana refund when a Reversed Tide hits at least one enemy (**DECIDED (coordinator), open to change if REX MODE objects**); mana cost stays 15 | Changed |
 | **Giant-punch spectacle parry** | Costs nothing | Consistent |
 | **Camera HUD** | §6 | Consistent |
 
-## 6. HUD placement (PROPOSED) and colours (DECIDED (coordinator), open to change if Peter objects)
+## 6. HUD placement (PROPOSED) and colours (DECIDED (coordinator), open to change if REX MODE objects)
 
 Current HUD: a top-left prototype panel (`UI/CombatHud.cs:84`) with HP at y 44 (`:92`), curse pips at y 62 (`:93`), posture at y 78 (`:94`) and the level/XP/wallet line at y 100 (`:106`).
 
@@ -181,8 +181,8 @@ Current HUD: a top-left prototype panel (`UI/CombatHud.cs:84`) with HP at y 44 (
 
 | Bar | Colour | Notes |
 |---|---|---|
-| **Mana** | **#4F7CFF** (periwinkle blue; **DECIDED (coordinator), open to change if Peter objects**) | Not white, red, astral cyan, printer purple, chartreuse or magenta |
-| **Stamina** | **#FF9F1C** (orange; **DECIDED (coordinator), open to change if Peter objects**) | Same exclusions |
+| **Mana** | **#4F7CFF** (periwinkle blue; **DECIDED (coordinator), open to change if REX MODE objects**) | Not white, red, astral cyan, printer purple, chartreuse or magenta |
+| **Stamina** | **#FF9F1C** (orange; **DECIDED (coordinator), open to change if REX MODE objects**) | Same exclusions |
 | Panel background | dark **#10141C** at 80% | Keeps both bars readable against the Synthwave cyan grid |
 
 CIE76 distance (ΔE) to reserved and nearby colours:
@@ -197,18 +197,18 @@ CIE76 distance (ΔE) to reserved and nearby colours:
 - Neither colour is used for telegraphs, and neither bar overlaps the safe frame rules in `camera-spec.md` §2.4, because the panel is a fixed HUD area.
 - The mana and stamina bar colours above are coordinator decisions. Elf owns the remaining final UI colours.
 
-## 7. Open questions for Peter
+## 7. Open questions for REX MODE
 
-Closed by the coordinator at 4:36 PM, each **DECIDED (coordinator), open to change if Peter objects**:
+Closed by the coordinator at 4:36 PM, each **DECIDED (coordinator), open to change if REX MODE objects**:
 - Ground dodge stays free (§2.3).
 - Reversed Tide cooldown is 2.0 s, and the level-7 reduction is removed (§1.2).
 - Printers refill HP too, along with mana and stamina (§4).
 
-Closed in v0.7.4, each **DECIDED (coordinator), open to change if Peter objects**:
+Closed in v0.7.4, each **DECIDED (coordinator), open to change if REX MODE objects**:
 - Mana HUD **#4F7CFF** and stamina HUD **#FF9F1C** (§6).
 - Level 7 replacement: a Reversed Tide that hits at least one enemy refunds 5 mana (§1.2).
 - Printer P1 +10 max mana; P3 posture reset per visit plus +5% posture damage from signature moves (§4).
 
-No resource questions for Peter remain open here.
+No resource questions for REX MODE remain open here.
 
 - Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: clarified mana gains for fodder deaths at 0 HP and optional deathblows for GDD v0.7.5. Add to `AI_DISCLOSURE.md` when committed.

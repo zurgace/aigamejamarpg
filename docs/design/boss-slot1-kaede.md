@@ -503,7 +503,7 @@ Reuse Lian's shared adult humanoid rig and an **Animator Override Controller**. 
 
 ### 9.1 MVP vs Target scope
 
-Peter's schedule decision is **full scope, no cuts**. MVP here means the first complete playable version; Target adds the remaining polish in parallel work. Neither tier reduces the two phases or removes the rear attack.
+REX MODE's schedule decision is **full scope, no cuts**. MVP here means the first complete playable version; Target adds the remaining polish in parallel work. Neither tier reduces the two phases or removes the rear attack.
 
 | Area | MVP | Target |
 |---|---|---|

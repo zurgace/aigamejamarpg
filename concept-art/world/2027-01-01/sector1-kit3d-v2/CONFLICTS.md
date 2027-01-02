@@ -1,9 +1,9 @@
 # Sector 1 Skybridge — Design & Spec Conflicts Check (Part C)
 
-Checked against **GDD v0.6.0** (`claude-mode` @ `3d67d52`); section 5 updated for **GDD v0.6.1** (`b386d39`), `docs/design/sector1-greybox-spec.md`, the coordinator reference mapping, and Peter's January 1, 2027 steering decisions.
+Checked against **GDD v0.6.0** (`claude-mode` @ `3d67d52`); section 5 updated for **GDD v0.6.1** (`b386d39`), `docs/design/sector1-greybox-spec.md`, the coordinator reference mapping, and REX MODE's January 1, 2027 steering decisions.
 
 ## 1. FF13 Hallway-Style Linear Runs vs. Earlier Open/Branching S1 Plans
-- **Conflict:** Earlier Sector 1 greybox notes and city-plaza drafts assumed optional branching side detours (`O1`/`O2`) and wide multi-lane traffic plazas (`C1`–`C4`). Peter's Jan 1 steering decision locks the structure to **FF13-style linear hallway runs** with discrete mob encounter pockets leading into the Printer Hub (`K1`) and Boss Gate (`K2`/`C23`).
+- **Conflict:** Earlier Sector 1 greybox notes and city-plaza drafts assumed optional branching side detours (`O1`/`O2`) and wide multi-lane traffic plazas (`C1`–`C4`). REX MODE's Jan 1 steering decision locks the structure to **FF13-style linear hallway runs** with discrete mob encounter pockets leading into the Printer Hub (`K1`) and Boss Gate (`K2`/`C23`).
 - **Resolution in Kit:** Built strictly for linear hallway assembly (`s1_a1_lane_railed_4x8`, `s1_a6_lane_short_4x4`, `s1_a2_lane_turn90`, `s1_pocket_widen_4to12` 4→12 m combat pocket, `s1_c24_k2_corridor_6x10`). Optional exploration is converted from wide branching detours into compact, ability-gated vertical/side ledges (`s1_optional_ledge_4x4` + elevated `s1_b2_wallrun_panel_8x6`).
 
 ## 2. Character-Neutral Boss Arenas & Swappable Per-Girl Dressing

@@ -1,16 +1,16 @@
 # Trailer build requirements
 
-Written Jan 1, 2027 (Eastern). Based on `claude-mode` `docs/GDD.md` v0.5 for **Unity URP**. Dates are end of day, **Central Time**; Peter is one hour ahead in Eastern Time. The schedule follows the team roadmap and moves final trailer work early enough to meet the compliance checklist's Jan 25 feature freeze.
+Written Jan 1, 2027 (Eastern). Based on `claude-mode` `docs/GDD.md` v0.5 for **Unity URP**. Dates are end of day, **Central Time**; REX MODE is one hour ahead in Eastern Time. The schedule follows the team roadmap and moves final trailer work early enough to meet the compliance checklist's Jan 25 feature freeze.
 
 Suggested owners follow the team plan: **REX MODE** for systems and **The Nose Knows / art team** for characters and environments. The trailer itself is not assigned to a specific person in the GDD.
 
 **Trailer rules:** verified Jan 1, 2027 against the official FAQ at [joinaigamejam.com](https://joinaigamejam.com/). The entire trailer, including titles and credits, must be **60 seconds or less** and include **at least 30 seconds of unedited gameplay** across one or more clips. Splitting is now allowed, but this plan keeps one continuous take.
 
-**Placeholder title and names:** Peter deferred the final game title and character names. **[TITLE]**, **Astra** (the rescued woman) and **Lian** (the Sector 1 Duelist) are placeholders. The character artist may rename Astra and Lian; other character names mentioned here are also working names from GDD v0.5. Make subtitle and nameplate text easy to replace when final names are chosen.
+**Placeholder title and names:** REX MODE deferred the final game title and character names. **[TITLE]**, **Astra** (the rescued woman) and **Lian** (the Sector 1 Duelist) are placeholders. The character artist may rename Astra and Lian; other character names mentioned here are also working names from GDD v0.5. Make subtitle and nameplate text easy to replace when final names are chosen.
 
-**Music production:** on hold while Peter and Elf decide who handles it. Generate nothing. Sector 1 exploration and combat and the Lian/Duelist fight all use 180 BPM, per Peter's decision. Sector 2 (Rhea, 160 BPM) and Sector 3 (Titan, 150 BPM half-time) are proposed but undecided.
+**Music production:** on hold while REX MODE and Elf decide who handles it. Generate nothing. Sector 1 exploration and combat and the Lian/Duelist fight all use 180 BPM, per REX MODE's decision. Sector 2 (Rhea, 160 BPM) and Sector 3 (Titan, 150 BPM half-time) are proposed but undecided.
 
-**Version B — alternative pending Peter:** use two unedited clips, about 25.7 s of Sector 1 beginning with the Striker fight and about 6 s of the Titan punch, for about 31.7 s of unedited gameplay. The continuous take remains the current plan.
+**Version B — alternative pending REX MODE:** use two unedited clips, about 25.7 s of Sector 1 beginning with the Striker fight and about 6 s of the Titan punch, for about 31.7 s of unedited gameplay. The continuous take remains the current plan.
 
 ## Milestones
 
@@ -22,14 +22,14 @@ Suggested owners follow the team plan: **REX MODE** for systems and **The Nose K
 | **Jan 10** | **Vertical slice:** polished hero, one complete Duelist, one polished Striker and Gunner, Sector 1 art along the route, readable white and red telegraphs, parry and deathblow VFX, working HUD. Both SFX sets integrated with hit ducking. | **Rough continuous take** by Jan 11, using SFX only if music is not approved. |
 | **Jan 14** | Fix issues found in the rough take. The second Duelist is no longer required for the shortened trailer. Boss intros match GDD v0.5 at 180 BPM: first encounter 4 bars (5.33 s), with the nameplate slam and music hit at 2.67 s (bar 3); retry 2 bars (2.67 s), reusing the existing 2-bar sting and skippable after 0.5 s. Capture the first encounter for the trailer. Preload boss audio at the printer. | Second rough continuous take. |
 | **Jan 18** | Pairing Lounge selection screen with Astra highlighted, kidnapping sequence and capture drone. 3D printer with Twin Thrusters. **Go/no-go for the optional Sector 3 giant-punch shot.** If ready, provide the growth transition and low side-angle slow-motion parry; otherwise provide one complete Lian Phase 2 recording for the fallback, showing the delayed third cut, the 1.5 s stagger after parry 3 and the posture break on the fourth perfect parry. Capture at 1920×1080 with both fighters centered enough for a 1.5× crop of the second excerpt. | Rough edit of the hook and montage. Lock the montage version. |
-| **Jan 21** | Final approved music integrated into the game: four synchronized 180 BPM Sector 1 stems and both 180 BPM Duelist intros (4-bar first encounter and 2-bar retry), phases, stings and transitions. Any missing story SFX supplied and logged. Music production is on hold while Peter and Elf decide who handles it; this also depends on Peter's confirmation of the plan and commercial rights. | Full rough cut with final audio where available. |
+| **Jan 21** | Final approved music integrated into the game: four synchronized 180 BPM Sector 1 stems and both 180 BPM Duelist intros (4-bar first encounter and 2-bar retry), phases, stings and transitions. Any missing story SFX supplied and logged. Music production is on hold while REX MODE and Elf decide who handles it; this also depends on REX MODE's confirmation of the plan and commercial rights. | Full rough cut with final audio where available. |
 | **Jan 23** | Shared reunion and mask-slip Timeline for the featured woman: sweet and possessive expressions, red lighting, subtitles, and the distorted ending audio. Capture the mask reveal without the full GDD twist line visible; the trailer subtitle is at most "The masquerade ends." A hidden-subtitle capture with that line added in post is acceptable, since this is outside the unedited take. Heptarch Engine shots are no longer required for this trailer. Stable performance on the RTX 2070 target. | Capture ending and remaining montage shots. |
-| **Jan 24** | Polished capture build with debug overlays off, final title supplied if Peter has decided it, and no changes planned to the Sector 1 route. | **Final continuous capture** (30.533 s, placed at 0:06.400–0:36.933, ending just after the first deathblow) on Jan 24, with Jan 25 as a retake day. |
+| **Jan 24** | Polished capture build with debug overlays off, final title supplied if REX MODE has decided it, and no changes planned to the Sector 1 route. | **Final continuous capture** (30.533 s, placed at 0:06.400–0:36.933, ending just after the first deathblow) on Jan 24, with Jan 25 as a retake day. |
 | **Jan 26** | Only bug fixes after the compliance checklist's Jan 25 feature freeze (the older team roadmap lists Jan 24–26). Report any fix that changes footage already captured. | Finish and upload the trailer to YouTube or Vimeo. Check that the export, including the final title, is 0:54.200 and no longer than 60 seconds. |
 | **Jan 27** | Updated `AI_DISCLOSURE.md` covering trailer tools, music, SFX and fonts. | Review the uploaded video, thumbnail and description. Confirm at least 30 seconds of unedited gameplay and no titles, logos or credits over it. |
 | **Jan 28, 11:59 PM Central** | Official submission deadline: **Jan 29, 12:59 AM Eastern**. The compliance checklist suggests submitting early on Jan 28. | — |
 
-If music approval slips past Jan 18, the Jan 21 integration date should move with it; keep Jan 24 as the final capture date and raise the conflict with Peter.
+If music approval slips past Jan 18, the Jan 21 integration date should move with it; keep Jan 24 as the final capture date and raise the conflict with REX MODE.
 
 ## Acceptance test for the continuous-take build
 

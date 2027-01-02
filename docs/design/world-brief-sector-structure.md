@@ -1,8 +1,8 @@
 # World brief: sector structure layouts
 
 > **For:** World artist. All pieces are placeholders; Elf owns final art.
-> **Design:** [sector-structure-spec.md](sector-structure-spec.md), GDD v0.7.3. Structure **DECIDED (Peter, 4:19 PM)**; layouts **PROPOSED**.
-> **Coordinator calls, 4:36 PM, each DECIDED (coordinator), open to change if Peter objects:** S2 trial from a salvaged gear shard at the jump-quest entrance that burns out at the exit; final approach hallway → rest → Cradle; S1 skybridge after the city; keep the current lengths.
+> **Design:** [sector-structure-spec.md](sector-structure-spec.md), GDD v0.7.3. Structure **DECIDED (REX MODE, 4:19 PM)**; layouts **PROPOSED**.
+> **Coordinator calls, 4:36 PM, each DECIDED (coordinator), open to change if REX MODE objects:** S2 trial from a salvaged gear shard at the jump-quest entrance that burns out at the exit; final approach hallway → rest → Cradle; S1 skybridge after the city; keep the current lengths.
 > **Coordinator Unity build order (4:36 PM):** resources first, then the sector structure with Sector 4 deferred, then the signature moves. Build the Sector 4 pieces of this brief last.
 > **Kits referenced:** `handoff/s1-kit3d-v2`, `handoff/s2-kit3d`, `handoff/world-s3-crown-spire/concept-art/world/2027-01-01/sector3-kit3d`, `handoff/world-s4-lantern-ward/concept-art/world/2027-01-01/sector4-kit3d`, Synthwave retrofits `handoff/world-synthwave-s1`, `-s2`, `-s3`, `-shared`.
 > **Style:** Synthwave. Keep red `#E0402F` out of the environment, purple `#8E5BD8` for interactables and checkpoints, no magenta on floors.
@@ -15,7 +15,7 @@
 
 ## 2. Sector 1 — Skybridge Causeway
 
-New order: arrival → city hallway A → rest → hallway B → skybridge jump quest → tunnels → printer + boss (skybridge after the city: **DECIDED (coordinator), open to change if Peter objects**, 4:36 PM).
+New order: arrival → city hallway A → rest → hallway B → skybridge jump quest → tunnels → printer + boss (skybridge after the city: **DECIDED (coordinator), open to change if REX MODE objects**, 4:36 PM).
 
 | Item | Action | Pieces |
 |---|---|---|
@@ -45,7 +45,7 @@ New order: arrival → city hallway A → rest → hallway B → skybridge jump 
 | Wall-run preview P1/P2 | **Keep** as scenery (optional) | `s2_preview_ledge_4x4` |
 | O1 cache | **Move** beside G1 | `s2_cache_platform_4x4` |
 
-Fallback A (W1/W2 replaced by double-jump gaps, wall-run lanes as previews) applies only if Peter objects to the trial.
+Fallback A (W1/W2 replaced by double-jump gaps, wall-run lanes as previews) applies only if REX MODE objects to the trial.
 
 ## 4. Sector 3 — Crown Spire
 
@@ -77,7 +77,7 @@ World decides whether the new halls circle the Crown Anchor or run out and back.
 ## 6. Final approach
 
 - Existing approach with FINAL_S1 and FINAL_S2 stays the hallway.
-- Final approach: hallway → rest → Cradle (**DECIDED (coordinator), open to change if Peter objects**, 4:36 PM). The final-approach printer room becomes the rest stop: add a rest pad beside the printer. No new jump quest.
+- Final approach: hallway → rest → Cradle (**DECIDED (coordinator), open to change if REX MODE objects**, 4:36 PM). The final-approach printer room becomes the rest stop: add a rest pad beside the printer. No new jump quest.
 
 ## 7. Landing pads
 

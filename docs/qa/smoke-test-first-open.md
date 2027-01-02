@@ -2,7 +2,7 @@
 
 > **QA Re-review 32 (main 686cd99, claude-mode f3eea4b), Jan 1, 2027:** NOT READY — stay on **45006d2**. The Sector 4 spawn double-height bug is fixed, but after the Sector 3 boss the exit requires x >= 36 while the arena floor ends at x = 24, and the post-boss printer at x = 32 is over the void.
 
-> **QA Re-review 31 (`4816ddd`), Jan 1, 2027:** READY on static review — Peter can move from **`45006d2`** to **`4816ddd`**. Sector 4 squad decks now have side walls, and the simulated corner escapes are blocked. Confirm a clean Console on the first Editor open.
+> **QA Re-review 31 (`4816ddd`), Jan 1, 2027:** READY on static review — REX MODE can move from **`45006d2`** to **`4816ddd`**. Sector 4 squad decks now have side walls, and the simulated corner escapes are blocked. Confirm a clean Console on the first Editor open.
 
 > **QA Re-review 30 (`3374d76`), Jan 1, 2027:** NOT READY — stay on **`45006d2`**. The Sector 3 fall planes, Sector 3 squad barriers and triggers are fixed, and the previous Sector 4 curb jump is blocked. Sector 4 squads can still be skipped by double jumping and dashing around the outer ends of their exit barriers.
 
@@ -11,7 +11,7 @@
 > **QA Re-review 28 (`34c4984`):** NOT READY — stay on **`45006d2`** for the recorded run and friend build. All 15 changed `.cs` files compile with 0 errors and all 4 Re-review 27 blockers are fixed, but `34c4984` introduces 3 new blockers: S3 `SquadSeal` 4-sided invisible walls (`Sector3ApproachBootstrap.cs:290-298`), S4 cleared squad lock barriers staying solid on Retry (`Sector4LanternWardBootstrap.cs:303-315`), and S3 lift `period` teleport (`Sector3ApproachBootstrap.cs:378-396`).
 
 
-> For Peter on CachyOS (Arch Linux). Local corrected copy matching the game at `62a3be4` or later. This copy is not committed.
+> For REX MODE on CachyOS (Arch Linux). Local corrected copy matching the game at `62a3be4` or later. This copy is not committed.
 
 - Tester:
 - Test date (actual):
@@ -26,7 +26,7 @@ The skeleton was hand-authored and has never been opened in the Editor. Play Mod
 
 ## Install on CachyOS
 
-Peter's PCs run CachyOS, which uses Arch's `pacman`. Do not use the Ubuntu `apt` commands or the RHEL `dnf` commands from Unity's Linux Hub page.
+REX MODE's PCs run CachyOS, which uses Arch's `pacman`. Do not use the Ubuntu `apt` commands or the RHEL `dnf` commands from Unity's Linux Hub page.
 
 Unity's Hub install page lists Ubuntu, and says RHEL, CentOS, and Fedora are not officially supported. It does not list Arch or CachyOS. The Hub can still be installed from the AUR package `unityhub`, or run as the official AppImage. ArchWiki names the AUR package `unityhub`.
 
@@ -358,7 +358,7 @@ Use a separate, fresh run and play normally without Editor shortcuts.
 - [ ] Record falls and deaths: ______. Record whether any squad was skipped: ______.
 - [ ] Compare the actual total with the official FAQ: "Provide at least 15 minutes of gameplay with a clear start and finish." QA's run-length figures are untimed estimates. Result: **Pass / Fail** ______.
 
-### Timed-run proof for the FAQ minimum (OBS capture by Peter)
+### Timed-run proof for the FAQ minimum (OBS capture by REX MODE)
 
 This is the real timed run. It must be a Windows or Linux player build if one exists, otherwise the Editor, and it must be played from Title to credits without shortcuts.
 
@@ -546,7 +546,7 @@ How to toggle an object:
 
 ## If the editor misbehaves on CachyOS
 
-These are ArchWiki notes, not confirmed on Peter's machines:
+These are ArchWiki notes, not confirmed on REX MODE's machines:
 
 - Crash log: `$HOME/.config/unity3d/Editor.log`.
 - If Unity crashes while loading a project, ArchWiki says users have reported that unsetting `GTK_IM_MODULE` prevents the crash.

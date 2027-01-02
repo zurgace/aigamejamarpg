@@ -42,6 +42,11 @@ namespace Game.Audio
         int _kaedeDrawIndex;
         int _kaedeSheathIndex;
         readonly AudioSource[] _katanaLayers = new AudioSource[4];
+        readonly AudioSource[] _rumbleSources = new AudioSource[2];
+        static AudioClip[] _rumbleClips;
+        int _rumbleIndex;
+        float _rumbleAt = -1f;
+        float _rumbleLevel;
         int _katanaCombo;
         float _katanaComboUntil;
         int _lastTransient = -1;
@@ -91,6 +96,9 @@ namespace Game.Audio
                 _katanaLayers[i] = CreateSource(false);
             for (int i = 0; i < _pool.Length; i++)
                 _pool[i] = CreateSource(false);
+            for (int i = 0; i < _rumbleSources.Length; i++)
+                _rumbleSources[i] = CreateSource(false);
+            EnsureRumbleClips();
             _stingerSource = CreateSource(false);
             _shutdownSource = CreateSource(false);
             _heptarchCoreLoop = CreateSource(true);
@@ -115,6 +123,8 @@ namespace Game.Audio
                     for (int i = 0; i < _pool.Length; i++)
                         _pool[i].outputAudioMixerGroup = sfx;
                     _shutdownSource.outputAudioMixerGroup = sfx;
+                    for (int i = 0; i < _rumbleSources.Length; i++)
+                        _rumbleSources[i].outputAudioMixerGroup = sfx;
                 }
             }
             if (_stingers != null)
@@ -137,6 +147,7 @@ namespace Game.Audio
             CombatEvents.OnEnemyAttackStarted += HandleEnemyAttackStarted;
             CombatEvents.OnEnemyAttackActive += HandleEnemyAttackActive;
             CombatEvents.OnPlayerAttackResolved += HandlePlayerAttack;
+            HitFeedback.OnHit += HandleHitRumble;
             CombatEvents.OnEnemyCloakChanged += HandleCloakChanged;
             DeathblowFeedback.OnDeathblowImpact += HandleDeathblowImpact;
             KatanaCombatController.DeathblowStarted += HandleDeathblowStarted;
@@ -179,6 +190,7 @@ namespace Game.Audio
             CombatEvents.OnEnemyAttackStarted -= HandleEnemyAttackStarted;
             CombatEvents.OnEnemyAttackActive -= HandleEnemyAttackActive;
             CombatEvents.OnPlayerAttackResolved -= HandlePlayerAttack;
+            HitFeedback.OnHit -= HandleHitRumble;
             CombatEvents.OnEnemyCloakChanged -= HandleCloakChanged;
             DeathblowFeedback.OnDeathblowImpact -= HandleDeathblowImpact;
             KatanaCombatController.DeathblowStarted -= HandleDeathblowStarted;
@@ -332,6 +344,44 @@ namespace Game.Audio
                     return Pick(_bank.strikerHit);
             }
             return Pick(_bank.playerDamage);
+        }
+
+        static void EnsureRumbleClips()
+        {
+            if (_rumbleClips != null && _rumbleClips[0] != null)
+                return;
+            int[] seeds = { 11, 23, 37 };
+            _rumbleClips = new AudioClip[seeds.Length];
+            for (int i = 0; i < _rumbleClips.Length; i++)
+            {
+                float[] samples = HitRumble.Generate(seeds[i]);
+                var clip = AudioClip.Create("HitRumble" + i, samples.Length, 1, HitRumble.SampleRate, false);
+                clip.SetData(samples, 0);
+                _rumbleClips[i] = clip;
+            }
+        }
+
+        /// <summary>Slight bass rumble under every confirmed hit.</summary>
+        void HandleHitRumble(HitFeedbackCue cue)
+        {
+            if (_rumbleSources[0] == null)
+                return;
+            float level = HitRumble.LevelFor(cue);
+            // One rumble for a swing that hits several targets. A stronger hit may still cut in.
+            if (_rumbleAt >= 0f && Time.unscaledTime - _rumbleAt < 0.08f && level <= _rumbleLevel)
+                return;
+            _rumbleAt = Time.unscaledTime;
+            _rumbleLevel = level;
+            EnsureRumbleClips();
+
+            // Two sources take turns, so a new rumble does not chop off the last one.
+            _rumbleIndex++;
+            var source = _rumbleSources[_rumbleIndex % _rumbleSources.Length];
+            _rumbleSources[(_rumbleIndex + 1) % _rumbleSources.Length].volume *= 0.5f;
+            source.clip = _rumbleClips[_rumbleIndex % _rumbleClips.Length];
+            source.pitch = (cue.Heavy ? 0.94f : 1f) * Random.Range(0.97f, 1.03f);
+            source.volume = level;
+            source.Play();
         }
 
         void HandlePlayerAttack(PlayerAttackResult result, GameObject target, int attackId)

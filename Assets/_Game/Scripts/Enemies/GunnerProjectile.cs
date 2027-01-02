@@ -83,7 +83,8 @@ namespace Game.Enemies
                 PostureDamage = _posture,
                 Telegraph = TelegraphKind.WhiteParryable,
                 HitPoint = transform.position,
-                HitDirection = _velocity.normalized
+                HitDirection = _velocity.normalized,
+                Remote = true
             };
 
             // Evaluate through the player so a perfect parry can reflect.

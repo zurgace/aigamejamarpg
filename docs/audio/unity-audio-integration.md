@@ -1210,3 +1210,9 @@ Intended location: `Assets/_Game/Audio/sfx/2027-01-01-arsenal/`. 34 original pro
 | `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_orb_loop_01.wav` | Each orb from launch until contact, reflection, expiry or OnEnemyAttackEnded; attached to the orb | `SFX/SFX_Enemy/SFX_Enemy_Robot` | Fixed | Pitch 1.00; vol 0.60 | 3D, 0.8 |
 | `Assets/_Game/Audio/sfx/2027-01-01-arsenal/robot_orb_reflect_01.wav` | Optional alternative, Target only. OnParryResolved(result = Perfect), orb_1 or orb_2; default is set 22 gunner_shot_reflect_01; play one or the other, never both | `SFX/SFX_Combat/SFX_Parry` | robot_orb_reflect (proposed) | Pitch 0.98-1.02; vol 0.95 | Partial 3D, 0.3 |
 <!-- arsenal:end -->
+
+## Hit rumble (Jan 2, 2027)
+
+`PrototypeAudio` plays a short bass rumble whenever `HitFeedback.OnHit` fires. The only isolated bass layer in the repo, `sfx_combat_katana_layer_sub_01.wav`, is a punchy 52 Hz thump that the layered katana hit already plays, and `robot_enemy_hit` bakes in a similar one. So `HitRumble.cs` generates three 0.55 s variants at startup: filtered noise with a soft low tone, a 25 ms swell and a slower tail. Over 90% of the energy is below 165 Hz, and the samples peak at −6 dBFS.
+
+The rumble layers under the existing hit sound on two alternating 2D sources routed to SFX. Volume is 0.40 for light hits, 0.60 for heavier hits, 0.50 or 0.65 for hits on the player and 0.25 for ranged hits on enemies. Pitch is 1.00, or 0.94 for heavier hits, ±3%. Hits within 80 ms share one rumble unless the later one is stronger. A katana hit blocked by a Knight shield or the tutorial guard now raises `OnPlayerAttackResolved` with `Blocked` and plays `enemy_block`.

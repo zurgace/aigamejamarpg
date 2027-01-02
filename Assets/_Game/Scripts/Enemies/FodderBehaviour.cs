@@ -817,6 +817,11 @@ namespace Game.Enemies
             }
         }
 
+        public void ShowPose()
+        {
+            Pose();
+        }
+
         void Pose()
         {
             if (_visual == null || _robot == null)

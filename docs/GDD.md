@@ -778,6 +778,15 @@ No synergy is required, and none bypasses the Heptarch ability cap.
 
 #### Combat and reward feedback
 
+**Built hit feedback (Jan 2, 2027).** `Assets/_Game/Scripts/Combat/HitFeedback.cs` runs one hit package whenever a target accepts damage. Where it differs from rows 1, 3 and 5 below and from the hit-stop values in §4.1, this paragraph describes the build. The timings are first-pass values and have not been tuned in play.
+
+- **Hit lag:** only the attacker holds still. `Time.timeScale` is untouched, so the rest of the fight and giant-punch slow motion keep running. Light 50 ms, Reversed Tide and signature moves 70 ms, heavy and plunge 100 ms. An enemy that hits the player holds 50 ms, or 80 ms from 14 damage up. These sit a little above the §4.1 values, which were written for a global freeze. Overlaps keep the longest time. Presses made during the hold are kept, and a dash already under way continues. Projectiles, beams, shockwaves, turrets and ranged abilities do not hold their owner.
+- **Visible hold:** until swing clips are wired, the hero's stand-in tilt sweeps with the combat timer, so the hold catches it mid-swing. Fodder shows its strike lean on the contact frame. Other code that animates an actor can follow the hold through `HitLag.DeltaTime(actor)`.
+- **Bass rumble:** a quiet, generated 0.55 s rumble plays under every hit. It is separate from the sub-bass thump already inside the hit sounds.
+- **Body flash:** mobs and the player turn flat white for 80 ms, or 100 ms on heavier hits. Bosses do not flash. Telegraph markers keep their colour. A Striker, Lancer or Gunner that is still showing a red telegraph on its body skips the flash.
+- **Player hit flash:** when the player takes a hit, one 120 ms burst of light covers the view behind the HUD. It peaks at 70% opacity near the edges (85% on heavier hits) and about a third of that in the middle. Bursts are at least 350 ms apart. The pause menu has a **Hit flash: On/Off** switch.
+- Misses, dodges, parries, guards and fully blocked hits get none of this. A blocked katana hit on a robot plays the existing enemy block sound. Deathblows keep their own 0.12 s global hit-stop. Death rules are unchanged.
+
 | # | Item | Implementation | Source |
 |---:|---|---|---|
 | 1 | **Hit-stop by hit type** | Light **40 ms**, heavy **70 ms**, Reversed Tide **60 ms**, normal parry **60 ms**, perfect parry **100 ms (existing)**, deathblow **120 ms**. Light, heavy, normal parry, perfect parry and deathblow reuse existing values; keep buffering input during the freeze. Overlapping freezes use the longest remaining time | D4, F1 |

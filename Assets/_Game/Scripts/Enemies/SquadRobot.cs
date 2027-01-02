@@ -73,6 +73,8 @@ namespace Game.Enemies
         public bool LessonInvulnerable { get; set; }
         public bool SawParry { get; private set; }
         public bool SawDodge { get; private set; }
+        /// <summary>True when the last attack met a shield or a lesson guard and did no damage.</summary>
+        public bool LastHitBlocked { get; private set; }
 
         public Transform Transform => transform;
         public bool IsAlive => State != RobotState.Shutdown;
@@ -205,6 +207,8 @@ namespace Game.Enemies
         {
             if (Data == null || State == RobotState.Shutdown || State == RobotState.Dormant)
                 return;
+            if (HitLag.IsFrozen(gameObject))
+                return;
             _fodder?.Tick();
 
             if (_cooldown > 0) _cooldown--;
@@ -268,10 +272,14 @@ namespace Game.Enemies
 
         public void ReceiveAttack(in AttackInfo attack)
         {
+            LastHitBlocked = false;
             if (!IsAlive || State == RobotState.Spawning || _deathblowLocked)
                 return;
             if (LessonInvulnerable)
+            {
+                LastHitBlocked = true;
                 return;
+            }
 
             if (State == RobotState.Cloaked || State == RobotState.Reveal)
                 RevealFromHit();
@@ -279,20 +287,21 @@ namespace Game.Enemies
             float damage = attack.Damage;
             float posture = attack.PostureDamage;
             _fodder?.FilterIncoming(ref damage, ref posture, attack);
+            LastHitBlocked = damage <= 0f && attack.Damage > 0f && posture > 0f;
             _hp = Mathf.Max(0f, _hp - damage);
             if (_hp <= 0f)
-            {
                 Shutdown();
-                return;
+            else if (State != RobotState.Broken)
+            {
+                ApplyPostureDamage(posture, attack.Attacker);
+                TryFlinch();
             }
-            float attackPosture = posture;
-
-            if (State == RobotState.Broken)
-                return;
-
-            ApplyPostureDamage(attackPosture, attack.Attacker);
-            TryFlinch();
+            // Reported after the reaction, so a telegraph that survives the hit stays readable.
+            HitFeedback.EnemyHit(attack, gameObject, damage, !BodyShowsRedTelegraph);
         }
+
+        /// <summary>Striker, Lancer and Gunner show their telegraph on the whole body.</summary>
+        bool BodyShowsRedTelegraph => _fodder == null && CurrentTelegraph == TelegraphKind.RedUnparryable;
 
         public void ReceiveReflectedShot(float damage)
         {
@@ -306,6 +315,7 @@ namespace Game.Enemies
             _hp = Mathf.Max(0f, _hp - damage);
             if (_hp <= 0f)
                 Shutdown();
+            HitFeedback.EnemyHit(reflected, gameObject, damage, !BodyShowsRedTelegraph);
         }
 
         public void ApplyPostureDamage(float amount, GameObject source)
@@ -541,6 +551,8 @@ namespace Game.Enemies
             State = RobotState.Telegraph;
             _frame = hit != null ? hit.startupFrames : 1;
             CurrentTelegraph = hit != null && hit.parryable ? TelegraphKind.WhiteParryable : TelegraphKind.RedUnparryable;
+            if (BodyShowsRedTelegraph)
+                HitFlash.Clear(gameObject);
             _fodder?.OnTelegraph(hit);
             SetBladeColor(hit != null && hit.parryable ? Color.white : RedTelegraph);
             _attackId = CombatEvents.NextAttackId();
@@ -766,6 +778,8 @@ namespace Game.Enemies
             if (target == null)
                 return;
 
+            // Show the strike pose now, in case this hit holds the body still.
+            _fodder?.ShowPose();
             target.ReceiveAttack(new AttackInfo
             {
                 Attacker = gameObject,
@@ -1081,7 +1095,8 @@ namespace Game.Enemies
                 PostureDamage = hit.postureDamage,
                 Telegraph = TelegraphKind.RedUnparryable,
                 HitPoint = _player.position,
-                HitDirection = _beamDirection
+                HitDirection = _beamDirection,
+                Remote = true
             });
         }
 

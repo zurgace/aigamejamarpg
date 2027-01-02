@@ -4505,3 +4505,11 @@ Jan 2, 2027 (America/Detroit).
 - Look notes from REX MODE: no cyan floor grid, dull blue and pink lights, some dead or broken lights, extra rust, and rustic unrepaired wear.
 - Human character files were left unchanged. Boss #1, Optimus, and hero 3D were not started.
 - Unity was not opened or played on this machine.
+
+# AI disclosure entry: combat hit feedback (2027-01-02)
+
+Jan 2, 2027 (America/New_York).
+
+- Files: `HitFeedback.cs`, `HitLag.cs`, `HitFlash.cs`, `PlayerHitScreenFlash.cs` and `PlaceholderSwing.cs` in `Assets/_Game/Scripts/Combat/`, `Assets/_Game/Scripts/Audio/HitRumble.cs`, the shader `Assets/_Game/Resources/HitFeel/HitFlash.shader`, the EditMode tests in `HitFeedbackTests.cs`, hooks in existing combat, audio and pause-menu scripts, and related notes in `docs/`.
+- Tools: Grok Build cloud agent (Grok 5) wrote the code, shader, tests and notes.
+- The hit rumble sound and the screen flash mask are generated procedurally in code at runtime. No image, audio, or model files were added.

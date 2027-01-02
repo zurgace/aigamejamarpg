@@ -130,6 +130,7 @@ Newest decisions override older ones. Times are ET. "Coordinator" means a call m
 | Jan 2, ~6:47 AM | X reference links and takeaways collected in [references/x-links.md](references/x-links.md). | REX MODE asked for one shared reference. |
 | Jan 2, ~7:35–8:17 AM | Rustic synthwave wasteland dressing (PR #12), 12 EditMode test fixes (PR #13, 37 passed / 0 failed on a licensed Unity VM) and more X links (PR #14) merged to `claude-mode`. Use the existing developed hero 3D, not the placeholder rig (PR #15 closed). | Repo history and PR notes. |
 | Jan 2, ~8:52 AM | Put everything decided in the chats into the repo so every tool and Elf share one picture. This doc is the result. | REX MODE. |
+| Jan 2, ~12:51 PM | Landed hits get attacker hit lag, a slight bass rumble and a brief white flash on mobs and the player. The player also gets a quick bright flash when hit. Misses and dodges get none of it. Replaces the proposed pale-gold flash and the no-screen-flash note in GDD §4.8. | Coordinator call for REX MODE, to give hits a chunkier feel. |
 
 **Conflicts resolved (newer wins):**
 - Godot 4 → **Unity URP**.

@@ -118,6 +118,14 @@ namespace Game.Player
             if (tuning == null)
                 return;
 
+            // A dash already under way keeps moving.
+            if (!IsDashing && Game.Combat.HitLag.IsFrozen(gameObject))
+            {
+                // Hold position and keep jump and dash presses for when the hit lag ends.
+                UpdateTimers(0f);
+                return;
+            }
+
             float dt = Time.deltaTime;
             UpdateGrounded();
             UpdateTimers(dt);

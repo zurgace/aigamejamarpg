@@ -29,6 +29,7 @@
     "mirror": false,
     "scale": 0.918898268003773,
     "mapped_bones": 22,
-    "handedness_corrected": false
+    "handedness_corrected": false,
+    "rewrite": "Rewrite: feet stride left. Starts and ends on combat idle. Katana stays sheathed."
   }
 }

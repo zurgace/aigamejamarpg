@@ -77,24 +77,12 @@ namespace Game.Enemies
                         blade.sharedMaterial = _glow;
                     _weaponParts.Add(blade);
                 }
+                if (_weapon != null && _driver.Poser.TwoHanded)
+                    _driver.HoldWeapon(BuildParts("ShardlineGrip"));
             }
             else
             {
-                _weapon = new GameObject(_kind == RobotKind.Gunner ? "LongspurProjector" : "Returnwheel").transform;
-                _weapon.SetParent(transform, false);
-                _weapon.gameObject.layer = gameObject.layer;
-                var body = Own(EnemyProps.Body(RobotWeaponLayout.BodyColor));
-                var trim = Own(EnemyProps.Body(RobotWeaponLayout.TrimColor(_kind)));
-                foreach (var part in RobotWeaponLayout.Build(_kind))
-                {
-                    bool glow = part.Finish == WeaponFinish.Glow;
-                    var material = glow ? _glow : part.Finish == WeaponFinish.Trim ? trim : body;
-                    var shape = EnemyProps.Shape(glow ? "WeaponTelegraph" : "WeaponPart", _weapon, EnemyProps.Cube, material);
-                    shape.transform.localPosition = part.Center;
-                    shape.transform.localRotation = part.Rotation;
-                    shape.transform.localScale = part.Size;
-                    _weaponParts.Add(shape.GetComponent<Renderer>());
-                }
+                _weapon = BuildParts(_kind == RobotKind.Gunner ? "LongspurProjector" : "Returnwheel");
                 _driver.HoldWeapon(_weapon);
             }
 
@@ -105,6 +93,26 @@ namespace Game.Enemies
             _marker.localScale = Vector3.one * 0.42f;
             _markerMesh = marker.GetComponent<MeshFilter>();
             marker.SetActive(false);
+        }
+
+        Transform BuildParts(string weaponName)
+        {
+            var weapon = new GameObject(weaponName).transform;
+            weapon.SetParent(transform, false);
+            weapon.gameObject.layer = gameObject.layer;
+            var body = Own(EnemyProps.Body(RobotWeaponLayout.BodyColor));
+            var trim = Own(EnemyProps.Body(RobotWeaponLayout.TrimColor(_kind)));
+            foreach (var part in RobotWeaponLayout.Build(_kind))
+            {
+                bool glow = part.Finish == WeaponFinish.Glow;
+                var material = glow ? _glow : part.Finish == WeaponFinish.Trim ? trim : body;
+                var shape = EnemyProps.Shape(glow ? "WeaponTelegraph" : "WeaponPart", weapon, EnemyProps.Cube, material);
+                shape.transform.localPosition = part.Center;
+                shape.transform.localRotation = part.Rotation;
+                shape.transform.localScale = part.Size;
+                _weaponParts.Add(shape.GetComponent<Renderer>());
+            }
+            return weapon;
         }
 
         public bool TryGetMuzzle(out Vector3 muzzle)

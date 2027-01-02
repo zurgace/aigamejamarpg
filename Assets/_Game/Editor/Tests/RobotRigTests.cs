@@ -73,8 +73,7 @@ namespace Game.Tests
                 Assert.IsFalse(new RobotRigPoser(skeleton, kind).Bound, kind.ToString());
         }
 
-        [Test]
-        public void BipedsStandUprightBetweenAttacks()
+        static RigSkeleton BipedSkeleton()
         {
             var names = new List<string> { "Hips", "Spine", "Chest", "Neck", "Head" };
             var parents = new List<int> { -1, 0, 1, 2, 3 };
@@ -96,10 +95,62 @@ namespace Game.Tests
                     new Vector3(0.11f * x, 1.1f, 0f), new Vector3(0.14f * x, 0.66f, 0.03f), new Vector3(0.17f * x, 0.2f, 0f)
                 });
             }
+            return new RigSkeleton(names.ToArray(), parents.ToArray(), rest.ToArray());
+        }
 
+        [Test]
+        public void StrikerKeepsBothHandsOnTheSword()
+        {
+            var s = BipedSkeleton();
+            var poser = new RobotRigPoser(s, RobotKind.Striker);
+            Assert.IsTrue(poser.TwoHanded);
+
+            float Play(RigInput input, int frames, int from = 0, int until = -1)
+            {
+                float swept = 0f;
+                for (int f = from; f < (until < 0 ? frames : until); f++)
+                {
+                    input.Phase = f / (float)frames;
+                    Vector3 before = poser.BladeDirection;
+                    poser.Step(input, 1f / 60f);
+                    swept += Vector3.Angle(before, poser.BladeDirection);
+                    Vector3 lower = poser.GripPoint - poser.BladeDirection * RobotWeaponLayout.SwordGripSpacing;
+                    Assert.Less(Vector3.Distance(poser.FistPoint(1), poser.GripPoint), 0.01f, input.State + " right hand");
+                    Assert.Less(Vector3.Distance(poser.FistPoint(0), lower), 0.01f, input.State + " " + input.HitId + " left hand");
+                }
+                return swept;
+            }
+
+            Play(new RigInput { State = RobotState.Chase }, 30);
+            Play(new RigInput { State = RobotState.Chase, Velocity = new Vector3(2f, 0f, 0f) }, 40);
+            Play(new RigInput { State = RobotState.Chase, Velocity = new Vector3(0f, 0f, 3.5f) }, 40);
+            foreach (var move in EnemyContentFactory.CreateStriker().moves)
+            {
+                foreach (var hit in move.hits)
+                {
+                    var input = new RigInput { State = RobotState.Telegraph, MoveId = move.id, HitId = hit.id };
+                    int held = hit.startupFrames * 3 / 4;
+                    Play(input, hit.startupFrames, 0, held);
+                    float swept = Play(input, hit.startupFrames, held);
+                    input.State = RobotState.Attack;
+                    swept += Play(input, hit.activeFrames);
+                    Assert.Greater(swept, 90f, hit.id + " should swing through a wide arc");
+                    input.State = RobotState.Recovery;
+                    Play(input, hit.recoveryFrames);
+                }
+            }
+            Play(new RigInput { State = RobotState.Recovery, Staggered = true }, 24);
+            Play(new RigInput { State = RobotState.Flinch }, 14);
+            Play(new RigInput { State = RobotState.Broken }, 60);
+            Play(new RigInput { State = RobotState.Shutdown }, 60);
+        }
+
+        [Test]
+        public void BipedsStandUprightBetweenAttacks()
+        {
             foreach (var kind in new[] { RobotKind.Striker, RobotKind.Lancer, RobotKind.Gunner, RobotKind.Knight })
             {
-                var s = new RigSkeleton(names.ToArray(), parents.ToArray(), rest.ToArray());
+                var s = BipedSkeleton();
                 var poser = new RobotRigPoser(s, kind);
                 Assert.IsTrue(poser.Bound, kind.ToString());
                 var idle = new RigInput { State = RobotState.Chase };
@@ -115,7 +166,8 @@ namespace Game.Tests
                     Assert.AreEqual(s.RestPos[foot].y, c.y, 0.01f, kind + " " + side + " foot should stay planted");
                 }
 
-                var attack = new RigInput { State = RobotState.Telegraph, MoveId = "long_thrust", HitId = "long_thrust", Phase = 1f };
+                string move = kind == RobotKind.Striker ? "low_sweep" : "long_thrust";
+                var attack = new RigInput { State = RobotState.Telegraph, MoveId = move, HitId = move, Phase = 0.8f };
                 for (int f = 0; f < 60; f++)
                     poser.Step(attack, 1f / 60f);
                 Assert.Less(s.Pos[0].y, 1.0f, kind + " should still crouch into an attack");
@@ -160,6 +212,15 @@ namespace Game.Tests
                 var block = new MaterialPropertyBlock();
                 body.GetPropertyBlock(block);
                 Assert.IsFalse(block.HasColor("_BaseColor"), kind + " body should not be tinted");
+
+                if (kind == RobotKind.Striker)
+                {
+                    var grip = _root.transform.Find("ShardlineGrip");
+                    Assert.IsNotNull(grip, "two-handed grip");
+                    Transform blade = loadout.Weapon;
+                    Vector3 along = grip.InverseTransformPoint(blade.position);
+                    Assert.Less(new Vector2(along.x, along.y).magnitude, 0.01f, "blade should line up with the grip");
+                }
 
                 Assert.AreEqual(kind == RobotKind.Gunner, loadout.TryGetMuzzle(out Vector3 muzzle));
                 if (kind == RobotKind.Gunner)

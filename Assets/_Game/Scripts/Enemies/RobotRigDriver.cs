@@ -98,8 +98,13 @@ namespace Game.Enemies
         void PlaceWeapon()
         {
             if (_weapon != null && _poser.RightHand >= 0)
-                _weapon.SetPositionAndRotation(_bones[_poser.RightHand].position, _frame.rotation * _poser.WeaponRotation);
+            {
+                Vector3 at = _poser.TwoHanded ? GripPosition() : _bones[_poser.RightHand].position;
+                _weapon.SetPositionAndRotation(at, _frame.rotation * _poser.WeaponRotation);
+            }
         }
+
+        Vector3 GripPosition() => _frame.TransformPoint(_origin + _poser.GripPoint) + Vector3.down * _fall;
 
         static void Collect(Transform t, int parent, List<Transform> list, List<int> parents)
         {
@@ -171,11 +176,11 @@ namespace Game.Enemies
                     _bones[i].rotation = frameRot * _skeleton.Delta[i] * _rest[i];
             }
 
-            if (_blade != null && _poser.RightHand >= 0)
+            if (_blade != null && _poser.TwoHanded)
             {
                 Vector3 dir = frameRot * _poser.BladeDirection;
-                Vector3 hand = _bones[_poser.RightHand].position;
-                _blade.SetPositionAndRotation(hand + dir * (_blade.lossyScale.z * 0.45f), Quaternion.LookRotation(dir, frameRot * Vector3.up));
+                float ahead = RobotWeaponLayout.SwordBladeStart + _blade.lossyScale.z * 0.5f;
+                _blade.SetPositionAndRotation(GripPosition() + dir * ahead, frameRot * _poser.WeaponRotation);
             }
             PlaceWeapon();
         }

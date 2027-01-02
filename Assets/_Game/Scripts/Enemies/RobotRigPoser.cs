@@ -70,6 +70,8 @@ namespace Game.Enemies
             _gait = seed;
             Bound = Bind();
             _s.Body = _body;
+            if (TwoHanded)
+                BindFists();
         }
 
         /// <summary>True for bones this poser rotates. Other bones follow their parents.</summary>
@@ -86,7 +88,8 @@ namespace Game.Enemies
                 if (limb.Has(bone))
                     return true;
             }
-            return _arms[0].Has(bone) || _arms[1].Has(bone);
+            return _arms[0].Has(bone) || _arms[1].Has(bone) || System.Array.IndexOf(_fingers, bone) >= 0
+                || (TwoHanded && (bone == _fists[0].Clavicle || bone == _fists[1].Clavicle));
         }
 
         Limb MakeLimb(int a, int b, int c, Vector3 fallback)
@@ -213,10 +216,17 @@ namespace Game.Enemies
                 case RobotState.Telegraph:
                     wind = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(input.Phase * 1.6f + 0.15f));
                     rate = 16f;
+                    if (TwoHanded && input.Phase > 0.9f)
+                    {
+                        // Release just before contact so the blade is crossing the target when the hit lands.
+                        strike = Mathf.Clamp01((input.Phase - 0.9f) / 0.1f) * 0.6f;
+                        wind = 1f - strike;
+                        rate = 45f;
+                    }
                     break;
                 case RobotState.Attack:
                     strike = 1f;
-                    rate = 40f;
+                    rate = TwoHanded ? 55f : 40f;
                     break;
                 case RobotState.Recovery:
                     if (!string.IsNullOrEmpty(input.MoveId) && !input.Staggered)
@@ -258,15 +268,19 @@ namespace Game.Enemies
             }
 
             float k = _primed ? 1f - Mathf.Exp(-(input.State == RobotState.Attack ? 45f : 24f) * dt) : 1f;
+            if (TwoHanded && _primed && (input.State == RobotState.Attack || (input.State == RobotState.Telegraph && input.Phase > 0.9f)))
+                k = 1f - Mathf.Exp(-70f * dt);
             for (int i = 0; i < _s.Count; i++)
             {
                 _shown[i] = _primed ? Quaternion.Slerp(_shown[i], _s.Local[i], k) : _s.Local[i];
                 _s.Local[i] = _shown[i];
             }
             _shownOffset = Vector3.Lerp(_shownOffset, _s.BodyOffset, k);
-            _primed = true;
             _s.BodyOffset = _shownOffset;
             _s.Invalidate();
+            if (TwoHanded)
+                HoldSword(k);
+            _primed = true;
             _s.Solve();
         }
 
@@ -595,13 +609,9 @@ namespace Game.Enemies
                 ru = new Vector3(0.6f, -0.8f, 0.1f); rl = new Vector3(0.35f, -0.35f, 0.9f);
                 lu = new Vector3(0.25f, -0.85f, 0.4f); ll = new Vector3(-0.3f, 0.3f, 1f);
             }
-            else
-            {
-                lu += new Vector3(0f, 0f, swing * 0.3f);
-            }
 
             Vector3 b0 = lancer ? new Vector3(0.75f, -0.3f, 0.65f) : Vector3.Lerp(new Vector3(0.1f, 0.35f, 1f), new Vector3(0.7f, -0.3f, 0.7f), _open);
-            if (upright > 0.001f && !gunner)
+            if (upright > 0.001f && (knight || lancer))
             {
                 // Relaxed arms between attacks: the free arm hangs and the weapon is carried low.
                 Vector3 iu, il, ib;
@@ -612,13 +622,9 @@ namespace Game.Enemies
                     iu = new Vector3(0.35f, -0.95f, 0.05f); il = new Vector3(0.2f, -0.8f, 0.55f); ib = new Vector3(0.25f, -0.55f, 0.8f);
                     fu = lu; fl = ll; // The shield stays raised while it blocks.
                 }
-                else if (lancer)
-                {
-                    iu = new Vector3(0.45f, -0.9f, 0.05f); il = new Vector3(0.35f, -0.65f, 0.65f); ib = new Vector3(0.75f, -0.4f, 0.55f);
-                }
                 else
                 {
-                    iu = new Vector3(0.25f, -1f, 0.05f); il = new Vector3(0.15f, -0.7f, 0.7f); ib = new Vector3(0.2f, -0.4f, 0.9f);
+                    iu = new Vector3(0.45f, -0.9f, 0.05f); il = new Vector3(0.35f, -0.65f, 0.65f); ib = new Vector3(0.75f, -0.4f, 0.55f);
                 }
                 ru = Vector3.Lerp(ru.normalized, iu.normalized, upright);
                 rl = Vector3.Lerp(rl.normalized, il.normalized, upright);
@@ -628,19 +634,13 @@ namespace Game.Enemies
             }
             Vector3 b1 = b0, b2 = b0;
             Vector3 ru1 = ru, rl1 = rl, ru2 = ru, rl2 = rl, lu1 = lu, ll1 = ll, lu2 = lu, ll2 = ll;
-            switch (_moveId)
+            switch (TwoHanded ? "" : _moveId)
             {
-                case "slash_string":
                 case "knight_cuts":
                 {
-                    bool back = _hitId == "slash_2" || _hitId == "knight_cut_2";
-                    Vector3 outU = new Vector3(0.9f, 0.2f, -0.3f), outL = new Vector3(0.5f, 0.7f, 0.3f);
-                    Vector3 inU = new Vector3(-0.5f, 0f, 0.85f), inL = new Vector3(-0.9f, -0.1f, 0.4f);
-                    if (knight)
-                    {
-                        outU = new Vector3(0.8f, 0.3f, 0.2f); outL = new Vector3(0.6f, 0.5f, 0.6f);
-                        inU = new Vector3(-0.1f, -0.2f, 1f); inL = new Vector3(-0.5f, -0.2f, 0.85f);
-                    }
+                    bool back = _hitId == "knight_cut_2";
+                    Vector3 outU = new Vector3(0.8f, 0.3f, 0.2f), outL = new Vector3(0.6f, 0.5f, 0.6f);
+                    Vector3 inU = new Vector3(-0.1f, -0.2f, 1f), inL = new Vector3(-0.5f, -0.2f, 0.85f);
                     ru1 = back ? inU : outU; rl1 = back ? inL : outL;
                     ru2 = back ? outU : inU; rl2 = back ? outL : inL;
                     Vector3 bOut = new Vector3(0.6f, 0.75f, -0.2f), bIn = new Vector3(-0.8f, -0.15f, 0.6f);
@@ -650,21 +650,10 @@ namespace Game.Enemies
                     drop += Mix(0.04f, 0.08f) * h; lunge += Mix(0.05f, 0.2f) * h;
                     break;
                 }
-                case "delayed_cut":
-                    ru1 = new Vector3(0.3f, 0.95f, 0f); rl1 = new Vector3(0f, 0.6f, -0.8f);
-                    ru2 = new Vector3(0f, -0.3f, 1f); rl2 = new Vector3(-0.1f, -0.6f, 0.8f);
-                    b1 = new Vector3(0f, 0.5f, -0.85f); b2 = new Vector3(0f, -0.45f, 0.9f);
-                    lean += Mix(-10f, 22f); drop += Mix(0.03f, 0.14f) * h; lunge += Mix(0.05f, 0.25f) * h;
-                    break;
-                case "low_sweep":
                 case "spear_sweep":
                     ru1 = new Vector3(0.8f, -0.5f, -0.4f); rl1 = new Vector3(0.8f, -0.4f, -0.3f);
                     ru2 = new Vector3(-0.3f, -0.6f, 0.8f); rl2 = new Vector3(-0.9f, -0.3f, 0.4f);
-                    b1 = new Vector3(0.8f, -0.3f, -0.5f); b2 = new Vector3(-0.8f, -0.3f, 0.5f);
-                    if (lancer)
-                    {
-                        b1 = new Vector3(0.9f, -0.15f, -0.4f); b2 = new Vector3(-0.8f, -0.15f, 0.6f);
-                    }
+                    b1 = new Vector3(0.9f, -0.15f, -0.4f); b2 = new Vector3(-0.8f, -0.15f, 0.6f);
                     twist += Mix(45f, -50f); lean += Mix(22f, 25f); drop += Mix(0.25f, 0.25f) * h;
                     break;
                 case "long_thrust":
@@ -703,6 +692,12 @@ namespace Game.Enemies
                     break;
             }
 
+            if (TwoHanded)
+            {
+                PoseSword(h, out float sDrop, out float sLean, out float sTwist, out float sPush, out float sLunge);
+                drop += sDrop; lean += sLean; twist += sTwist; push += sPush; lunge += sLunge;
+            }
+
             float slump = Mathf.Max(_down, _dead);
             drop += (0.34f * _down + 0.5f * _dead) * h;
             lean += 28f * _down + 45f * _dead - 16f * _flinch;
@@ -715,9 +710,20 @@ namespace Game.Enemies
             float sway = (0.012f + 0.006f * Mathf.Sin(_time * 0.9f)) * h * still;
             float tilt = (knight ? 0.5f : 1.5f) * still;
             _s.BodyOffset = new Vector3(sway, -drop + bob, push);
-            _s.Turn(_body, Pitch(lean * 0.3f));
-            _s.Turn(_spine, Yaw(twist * 0.5f) * Pitch(lean * 0.35f) * Roll(tilt));
-            _s.Turn(_chest, Yaw(twist * 0.5f) * Pitch(lean * 0.35f));
+            if (TwoHanded)
+            {
+                // The hips turn into the swing with the shoulders.
+                float hips = twist * 0.2f * Mathf.Clamp01(_wind + _strike);
+                _s.Turn(_body, Yaw(hips) * Pitch(lean * 0.3f));
+                _s.Turn(_spine, Yaw((twist - hips) * 0.5f) * Pitch(lean * 0.35f) * Roll(tilt));
+                _s.Turn(_chest, Yaw((twist - hips) * 0.5f) * Pitch(lean * 0.35f));
+            }
+            else
+            {
+                _s.Turn(_body, Pitch(lean * 0.3f));
+                _s.Turn(_spine, Yaw(twist * 0.5f) * Pitch(lean * 0.35f) * Roll(tilt));
+                _s.Turn(_chest, Yaw(twist * 0.5f) * Pitch(lean * 0.35f));
+            }
             _s.Turn(_neck, Yaw(-twist * 0.4f));
             _s.Turn(_head, Yaw(-twist * 0.4f) * Pitch(-lean * 0.5f * (1f - slump) + 20f * slump) * Roll(-tilt));
 
@@ -744,6 +750,11 @@ namespace Game.Enemies
                 _s.BodyOffset.y = Mathf.Lerp(_s.BodyOffset.y, stand, upright);
                 _s.Invalidate();
             }
+
+            for (int i = 0; i < 2; i++)
+                Plant(_legs[i], _feet[i]);
+            if (TwoHanded)
+                return;
 
             if (gunner)
             {
@@ -779,9 +790,6 @@ namespace Game.Enemies
                 Vector3 up = Vector3.Slerp(new Vector3(-0.6f, 0.6f, 0.6f).normalized, Vector3.up, Mathf.Max(flat, slump));
                 SetWeapon(Quaternion.LookRotation(BladeDirection, up));
             }
-
-            for (int i = 0; i < 2; i++)
-                Plant(_legs[i], _feet[i]);
         }
 
         /// <summary>Brings a foot in under the hip from the wider bind pose, with the left foot slightly ahead.</summary>
@@ -857,6 +865,253 @@ namespace Game.Enemies
             _s.Reach(right.A, right.B, right.C, hand, new Vector3(0.6f, -1f, -0.2f));
             Vector3 fore = _s.At(right.C) + BladeDirection * RobotWeaponLayout.RifleForegrip;
             _s.Reach(left.A, left.B, left.C, fore, new Vector3(-0.6f, -1f, -0.2f));
+        }
+
+        // ---------------------------------------------------------------- two-handed sword
+
+        /// <summary>Where the Striker holds its sword. Angles in degrees interpolate along the swing arc.</summary>
+        struct SwordPose
+        {
+            /// <summary>Point between the hands, from between the shoulders, in arm lengths.</summary>
+            public Vector3 Grip;
+            public float Yaw, Pitch;
+            /// <summary>0 keeps the elbows low, 1 lifts them out to the sides.</summary>
+            public float Elbows;
+
+            public SwordPose(float x, float y, float z, float yaw, float pitch, float elbows = 0f)
+            {
+                Grip = new Vector3(x, y, z);
+                Yaw = yaw;
+                Pitch = pitch;
+                Elbows = elbows;
+            }
+
+            public static SwordPose Lerp(in SwordPose a, in SwordPose b, float t)
+            {
+                return new SwordPose
+                {
+                    Grip = Vector3.Lerp(a.Grip, b.Grip, t),
+                    Yaw = Mathf.Lerp(a.Yaw, b.Yaw, t),
+                    Pitch = Mathf.Lerp(a.Pitch, b.Pitch, t),
+                    Elbows = Mathf.Lerp(a.Elbows, b.Elbows, t)
+                };
+            }
+        }
+
+        struct Fist
+        {
+            public Quaternion InverseRest;
+            /// <summary>From the wrist to the centre of the closed fist, in bind-pose axes.</summary>
+            public Vector3 Offset;
+            public float Reach;
+            public int Clavicle;
+        }
+
+        static readonly string[] FingerNames = { "Index", "Middle", "Ring", "Pinky" };
+        static readonly string[] FingerJoints = { "Proximal", "Intermediate", "Distal" };
+        static readonly float[] FingerCurl = { 65f, 80f, 45f };
+
+        readonly Fist[] _fists = new Fist[2];
+        int[] _fingers = new int[0];
+        Quaternion[] _fingerCurl = new Quaternion[0];
+        SwordPose _swordTarget, _sword;
+
+        /// <summary>True when both hands stay on the sword in every pose.</summary>
+        public bool TwoHanded => _kind == RobotKind.Striker && Bound;
+        /// <summary>Centre of the right fist on the sword grip, in root space.</summary>
+        public Vector3 GripPoint { get; private set; }
+
+        /// <summary>Centre of one fist in the current pose, in root space. Side 0 is left.</summary>
+        public Vector3 FistPoint(int side)
+        {
+            int hand = _arms[side].C;
+            return _s.At(hand) + _s.DeltaOf(hand) * _fists[side].Offset;
+        }
+
+        void BindFists()
+        {
+            var fingers = new System.Collections.Generic.List<int>();
+            var curl = new System.Collections.Generic.List<Quaternion>();
+            for (int i = 0; i < 2; i++)
+            {
+                string side = i == 0 ? "Left" : "Right";
+                var arm = _arms[i];
+                float reach = (_s.RestPos[arm.B] - _s.RestPos[arm.A]).magnitude + (_s.RestPos[arm.C] - _s.RestPos[arm.B]).magnitude;
+                Vector3 wrist = _s.RestPos[arm.C];
+                int middle = _s.Find(side + "MiddleProximal"), index = _s.Find(side + "IndexProximal"), pinky = _s.Find(side + "PinkyProximal");
+                Vector3 along = (wrist - _s.RestPos[arm.B]).normalized * (0.26f * reach);
+                Vector3 thumb = Vector3.forward;
+                if (middle >= 0 && index >= 0 && pinky >= 0)
+                {
+                    along = _s.RestPos[middle] - wrist;
+                    thumb = _s.RestPos[index] - _s.RestPos[pinky];
+                }
+                Quaternion rest = Quaternion.LookRotation(along, thumb);
+                Vector3 f = rest * Vector3.forward, t = rest * Vector3.up;
+                Vector3 palm = Vector3.Cross(f, t) * (i == 0 ? -1f : 1f);
+                _fists[i] = new Fist
+                {
+                    InverseRest = Quaternion.Inverse(rest),
+                    Offset = f * (along.magnitude * 0.8f) + palm * (along.magnitude * 0.28f),
+                    Reach = reach,
+                    Clavicle = _s.Find(side + "Shoulder")
+                };
+                Vector3 axis = Vector3.Cross(f, palm);
+                foreach (var finger in FingerNames)
+                {
+                    for (int j = 0; j < FingerJoints.Length; j++)
+                    {
+                        int bone = _s.Find(side + finger + FingerJoints[j]);
+                        if (bone < 0)
+                            break;
+                        fingers.Add(bone);
+                        curl.Add(Quaternion.AngleAxis(FingerCurl[j], axis));
+                    }
+                }
+            }
+            _fingers = fingers.ToArray();
+            _fingerCurl = curl.ToArray();
+        }
+
+        /// <summary>Picks the Striker's sword pose and the body motion that drives it.</summary>
+        void PoseSword(float h, out float drop, out float lean, out float twist, out float push, out float lunge)
+        {
+            float swing = Mathf.Sin(_gait) * _move;
+            var rest = new SwordPose(0.12f + swing * 0.03f, -0.6f, 0.62f, 22f, -26f);
+            SwordPose wind = rest, hit = rest;
+            drop = lean = twist = push = lunge = 0f;
+            switch (_moveId)
+            {
+                case "slash_string":
+                    if (_hitId == "slash_2")
+                    {
+                        // Rising backhand out of the first cut's follow-through.
+                        wind = new SwordPose(-0.22f, -0.55f, 0.62f, -65f, -12f, 0.4f);
+                        hit = new SwordPose(0.22f, -0.15f, 0.7f, 45f, 30f, 0.5f);
+                        twist = Mix(-50f, 45f); lean = Mix(10f, 10f);
+                    }
+                    else
+                    {
+                        // Falling cut from over the right shoulder.
+                        wind = new SwordPose(0.22f, 0.1f, 0.6f, 70f, 50f, 0.6f);
+                        hit = new SwordPose(-0.2f, -0.5f, 0.72f, -45f, -22f, 0.3f);
+                        twist = Mix(50f, -45f); lean = Mix(-8f, 20f);
+                    }
+                    drop = Mix(0.06f, 0.12f) * h; lunge = Mix(0.06f, 0.26f) * h; push = Mix(-0.06f, 0.12f) * h;
+                    break;
+                case "delayed_cut":
+                    wind = new SwordPose(0f, 0.8f, 0.58f, 0f, 125f, 1f);
+                    hit = new SwordPose(0f, -0.55f, 0.85f, 0f, -32f);
+                    lean = Mix(-14f, 28f);
+                    drop = Mix(0.05f, 0.18f) * h; lunge = Mix(0.08f, 0.32f) * h; push = Mix(-0.08f, 0.14f) * h;
+                    break;
+                case "low_sweep":
+                    wind = new SwordPose(0.24f, -0.55f, 0.65f, 95f, -20f, 0.5f);
+                    hit = new SwordPose(-0.22f, -0.55f, 0.75f, -90f, -20f, 0.5f);
+                    twist = Mix(65f, -70f); lean = Mix(24f, 28f);
+                    drop = Mix(0.24f, 0.26f) * h; lunge = Mix(0.08f, 0.16f) * h; push = Mix(-0.04f, 0.08f) * h;
+                    break;
+            }
+
+            float total = _wind + _strike;
+            SwordPose pose = rest;
+            if (total > 0.001f)
+                pose = SwordPose.Lerp(rest, SwordPose.Lerp(wind, hit, _strike / total), Mathf.Clamp01(total));
+            pose = SwordPose.Lerp(pose, new SwordPose(0.15f, -0.3f, 0.62f, 30f, 55f, 0.4f), _flinch);
+            float slump = Mathf.Max(_down, _dead);
+            pose = SwordPose.Lerp(pose, new SwordPose(0.2f, -0.55f, 0.75f, 45f, -15f), slump);
+            _swordTarget = pose;
+        }
+
+        /// <summary>Closes both hands on the sword. Runs after smoothing so the grip never opens.</summary>
+        void HoldSword(float k)
+        {
+            _sword = _primed ? SwordPose.Lerp(_sword, _swordTarget, k) : _swordTarget;
+            for (int i = 0; i < _fingers.Length; i++)
+                _s.Local[_fingers[i]] = _fingerCurl[i];
+            _s.Invalidate();
+
+            Quaternion chest = _s.DeltaOf(_chest >= 0 ? _chest : _body);
+            // Lift the shoulders to carry the sword overhead.
+            float lift = Mathf.Clamp01(_sword.Grip.y / 0.7f) * 25f;
+            for (int i = 0; i < 2; i++)
+            {
+                int clavicle = _fists[i].Clavicle;
+                if (clavicle < 0)
+                    continue;
+                _s.Local[clavicle] = Roll(i == 0 ? -lift : lift);
+            }
+            _s.Invalidate();
+            Vector3 left = _s.At(_arms[0].A), right = _s.At(_arms[1].A);
+            Vector3 shoulders = (left + right) * 0.5f;
+            float reach = Mathf.Min(_fists[0].Reach, _fists[1].Reach);
+
+            // The hands follow the chest. The blade keeps the chest's turn but only part of its pitch.
+            Vector3 ahead = chest * Vector3.forward;
+            ahead.y = 0f;
+            Quaternion level = ahead.sqrMagnitude > 1e-6f ? Quaternion.LookRotation(ahead, Vector3.up) : Quaternion.identity;
+            Quaternion frame = Quaternion.Slerp(level, chest, 0.3f);
+            Vector3 blade = (frame * Yaw(_sword.Yaw) * Pitch(-_sword.Pitch)) * Vector3.forward;
+
+            Vector3 centre = shoulders + chest * (_sword.Grip * reach);
+            float half = RobotWeaponLayout.SwordGripSpacing * 0.5f;
+
+            // Keep the hands in front of the torso and the face while blending between poses.
+            Vector3 local = Quaternion.Inverse(chest) * (centre - shoulders);
+            float clear = Mathf.Lerp(0.45f, 0.55f, (local.y / reach + 0.3f) / 0.6f) * reach;
+            if (local.z < clear)
+                centre += chest * new Vector3(0f, 0f, clear - local.z);
+
+            // Keep the tip out of the floor.
+            float length = half + RobotWeaponLayout.SwordBladeStart + RobotWeaponLayout.SwordLength;
+            float lowest = Mathf.Clamp((0.06f - centre.y) / length, -1f, 0.5f);
+            if (blade.y < lowest)
+            {
+                Vector3 flat = new Vector3(blade.x, 0f, blade.z);
+                flat = flat.sqrMagnitude > 1e-6f ? flat.normalized : level * Vector3.forward;
+                blade = flat * Mathf.Sqrt(1f - lowest * lowest) + Vector3.up * lowest;
+            }
+
+            Quaternion handL = FistRotation(0, left, centre, blade, chest);
+            Quaternion handR = FistRotation(1, right, centre, blade, chest);
+            Vector3 wristL = -blade * half - handL * _fists[0].Offset;
+            Vector3 wristR = blade * half - handR * _fists[1].Offset;
+            for (int i = 0; i < 12; i++)
+            {
+                centre = WithinReach(centre, left - wristL, _fists[0].Reach * 0.98f);
+                centre = WithinReach(centre, right - wristR, _fists[1].Reach * 0.98f);
+            }
+
+            Vector3 pole = Vector3.Lerp(new Vector3(0.8f, -1f, -0.1f), new Vector3(1f, -0.3f, 0.4f), _sword.Elbows);
+            _s.Reach(_arms[0].A, _arms[0].B, _arms[0].C, centre + wristL, chest * Mirror(pole, 0));
+            _s.Reach(_arms[1].A, _arms[1].B, _arms[1].C, centre + wristR, chest * pole);
+            _s.SetDelta(_arms[0].C, handL);
+            _s.SetDelta(_arms[1].C, handR);
+
+            GripPoint = centre + blade * half;
+            BladeDirection = blade;
+            // The flat of the blade faces across the swing, with its edge leading.
+            Vector3 edge = (frame * Yaw(_sword.Yaw) * Pitch(-_sword.Pitch)) * Vector3.up;
+            WeaponRotation = Quaternion.LookRotation(blade, Vector3.Cross(blade, edge));
+        }
+
+        Quaternion FistRotation(int side, Vector3 shoulder, Vector3 centre, Vector3 blade, Quaternion chest)
+        {
+            Vector3 toward = (centre - shoulder).normalized;
+            // Blend in a steady direction so the wrist cannot flip when the blade lines up with the arm.
+            Vector3 steady = chest * new Vector3(side == 0 ? 0.6f : -0.6f, -0.5f, 0.6f);
+            Vector3 fingers = toward + steady * 0.35f;
+            fingers -= blade * Vector3.Dot(fingers, blade);
+            if (fingers.sqrMagnitude < 1e-4f)
+                fingers = Vector3.Cross(blade, chest * Vector3.right);
+            return Quaternion.LookRotation(fingers, blade) * _fists[side].InverseRest;
+        }
+
+        static Vector3 WithinReach(Vector3 point, Vector3 anchor, float reach)
+        {
+            Vector3 d = point - anchor;
+            float m = d.magnitude;
+            return m > reach ? anchor + d * (reach / m) : point;
         }
     }
 }

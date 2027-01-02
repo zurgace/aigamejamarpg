@@ -6,6 +6,7 @@ Scale and silhouette placeholder for the adult male hero. This is not a finished
 - Hair mass covers the eyes; lower face stays visible
 - Sheathed katana on the left hip (`Katana_Hip`)
 - Unity Humanoid bone names, plus a looping `Idle` clip
+- Limb pieces overlap at the shoulders, elbows, wrists, hips, knees, and ankles
 - Livestream-safe, fully clothed, no facial identity
 
 `build_protagonist_placeholder.py` rebuilds the FBX in Blender. The live hero files under `Assets/_Game/Characters/Protagonist/` are unchanged.

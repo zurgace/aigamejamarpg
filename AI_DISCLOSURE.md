@@ -4504,3 +4504,4 @@ Jan 2, 2027 (America/New_York).
 - Tools: Grok Build cloud agent (Grok 4.7) wrote the Blender 5.2.6 blockout and Humanoid rig. Existing robot FBX files were inspected and previewed; they were not redesigned.
 - Human input: REX MODE asked to start rigging the robots and to rig a male protagonist placeholder for scale and silhouette. Unapproved character sheets were not treated as final.
 - No new Tripo, Meshy, or other generative 3D service was used. Unity 6000.7.1f1 was not opened, so Play Mode was not run.
+- Follow-up the same day: the placeholder limb pieces were rebuilt so they overlap at the shoulders, elbows, wrists, hips, knees, and ankles. REX MODE asked for that joint fix after the first posed preview showed gaps.

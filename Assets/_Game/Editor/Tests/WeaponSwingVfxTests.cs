@@ -48,6 +48,69 @@ namespace Game.Tests
             }
         }
 
+        static bool HasMode(SwingVfxBuffer buffer, float mode)
+        {
+            foreach (var uv in buffer.Uvs)
+                if (uv.z == mode)
+                    return true;
+            return false;
+        }
+
+        [Test]
+        public void WindOutlastsTheSwoosh()
+        {
+            var fx = new SwingVfxGeometry();
+            var player = new SwingArcPlayer(fx);
+            var style = SwingVfxStyle.Light;
+            player.Play(HeroSwingMoves.Arc(HeroSwingKind.Light1), style, 0f, 0.2f);
+            Run(fx, player, 0.15f);
+            fx.Build(Eye, true);
+            Assert.IsTrue(HasMode(fx.Glow, SwingVfxGeometry.ModeTrail));
+            Run(fx, player, 0.05f + style.trailLife + 0.05f);
+            fx.Build(Eye, true);
+            Assert.IsFalse(HasMode(fx.Glow, SwingVfxGeometry.ModeTrail));
+            Assert.IsTrue(HasMode(fx.Glow, SwingVfxGeometry.ModeWind));
+            Assert.Greater(fx.Warp.Indices.Count, 0);
+        }
+
+        [Test]
+        public void SweepCrossesItsMidpointOnTheHit()
+        {
+            Assert.AreEqual(0.5f, SwingArcPlayer.Ease(SwingArcPlayer.MidpointTime), 0.03f);
+        }
+
+        [Test]
+        public void LongWindUpStaysDarkUntilJustBeforeTheCut()
+        {
+            var fx = new SwingVfxGeometry();
+            var player = new SwingArcPlayer(fx);
+            player.Play(HeroSwingMoves.Arc(HeroSwingKind.Heavy), SwingVfxStyle.Heavy, 0.35f, 0.26f);
+            Run(fx, player, 0.1f);
+            Assert.IsFalse(fx.IsVisible);
+            Run(fx, player, 0.15f);
+            Assert.IsTrue(fx.IsVisible);
+        }
+
+        [Test]
+        public void FlatSweepKeepsHeightWhenSeenEdgeOn()
+        {
+            var fx = new SwingVfxGeometry();
+            var player = new SwingArcPlayer(fx);
+            var arc = SwingArc.Sweep(0f, -80f, 80f, 0.6f, 1.8f);
+            player.Play(arc, SwingVfxStyle.Light, 0f, 0.2f);
+            Run(fx, player, 0.15f);
+            fx.Build(new Vector3(0f, arc.center.y + 0.05f, -4f), false);
+            float lo = float.MaxValue, hi = float.MinValue;
+            for (int i = 0; i < fx.Glow.Uvs.Count; i++)
+            {
+                if (fx.Glow.Uvs[i].z != SwingVfxGeometry.ModeTrail)
+                    continue;
+                lo = Mathf.Min(lo, fx.Glow.Positions[i].y);
+                hi = Mathf.Max(hi, fx.Glow.Positions[i].y);
+            }
+            Assert.Greater(hi - lo, 0.2f);
+        }
+
         [Test]
         public void HeroSwingColoursAvoidTelegraphWhiteAndRed()
         {

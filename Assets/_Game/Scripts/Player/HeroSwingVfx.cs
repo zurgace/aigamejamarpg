@@ -15,6 +15,7 @@ namespace Game.Player
         // Katana_Hand in protagonist_rigged_hairslot.fbx: the tip is 0.72 m along the bone's -Y.
         static readonly Vector3 FallbackTip = new Vector3(0f, -0.72f, 0f);
         const float GuardFraction = 0.12f;
+        const float ArcGlowLength = 0.8f;
 
         KatanaCombatController _combat;
         WeaponSwingVfx _fx;
@@ -93,7 +94,7 @@ namespace Game.Player
                 return;
             _waited += Time.deltaTime;
             float left = _swing.HitTime - _waited;
-            float lead = HeroSwingMoves.Duration(_swing) * 0.4f;
+            float lead = SwingArcPlayer.Lead(HeroSwingMoves.Duration(_swing));
             if (BladeInHand() || left <= lead || _waited >= 0.06f)
             {
                 _waiting = false;
@@ -105,14 +106,19 @@ namespace Game.Player
         {
             SwingVfxStyle style = HeroSwingMoves.Style(_swing.Kind);
             float duration = HeroSwingMoves.Duration(_swing);
-            bool proceduralOnly = _swing.Kind == HeroSwingKind.Plunge || _swing.Kind == HeroSwingKind.PlungeLand
-                || _swing.Kind == HeroSwingKind.SecondStepEcho;
+            if (_swing.Kind == HeroSwingKind.Plunge)
+            {
+                // Streams behind the falling hero until the landing replaces it.
+                _fx.PlayHeld(HeroSwingMoves.PlungeBase, HeroSwingMoves.PlungeTip, style, 3f, transform);
+                return;
+            }
+            bool proceduralOnly = _swing.Kind == HeroSwingKind.PlungeLand || _swing.Kind == HeroSwingKind.SecondStepEcho;
             if (!proceduralOnly && BladeInHand())
             {
                 _fx.PlayTracked(style, Mathf.Max(0f, hitTime - 0.1f), Mathf.Max(duration, _swing.ActiveTime + 0.15f));
                 return;
             }
-            _fx.PlayArc(HeroSwingMoves.Arc(_swing.Kind), style, hitTime, duration, transform);
+            _fx.PlayArc(HeroSwingMoves.Arc(_swing.Kind), style, hitTime, duration, transform, ArcGlowLength);
         }
 
         bool BladeInHand()

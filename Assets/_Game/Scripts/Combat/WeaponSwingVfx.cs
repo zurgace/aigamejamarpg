@@ -49,6 +49,10 @@ namespace Game.Combat
         bool _followOwner;
         bool _tracking;
         float _trackDelay;
+        float _trackCharge;
+        Transform _heldBy;
+        Vector3 _heldBase;
+        Vector3 _heldTip;
         float _trackLeft;
         bool _trackTimed;
         bool _charging;
@@ -61,8 +65,10 @@ namespace Game.Combat
         public bool IsVisible => _fx.IsVisible;
 
         Transform Blade => blade != null ? blade : transform;
-        Vector3 BasePoint => baseAnchor != null && tipAnchor != null ? baseAnchor.position : Blade.TransformPoint(localBase);
-        Vector3 TipPoint => baseAnchor != null && tipAnchor != null ? tipAnchor.position : Blade.TransformPoint(localTip);
+        Vector3 BasePoint => _heldBy != null ? _heldBy.TransformPoint(_heldBase)
+            : baseAnchor != null && tipAnchor != null ? baseAnchor.position : Blade.TransformPoint(localBase);
+        Vector3 TipPoint => _heldBy != null ? _heldBy.TransformPoint(_heldTip)
+            : baseAnchor != null && tipAnchor != null ? tipAnchor.position : Blade.TransformPoint(localTip);
 
         /// <summary>Adds the effect to a weapon and fits the blade ends to its mesh.</summary>
         public static WeaponSwingVfx Attach(GameObject weapon, SwingVfxStyle swingStyle)
@@ -109,6 +115,26 @@ namespace Game.Combat
             _trackTimed = false;
             _charging = false;
             _followOwner = false;
+            _fx.GlowLength = 0f;
+            _fx.Begin(BasePoint, TipPoint, swingStyle);
+        }
+
+        /// <summary>
+        /// Holds a blade pose fixed to <paramref name="space"/> and leaves a trail in the world
+        /// as that space moves, for plunges and dashes. Ends after <paramref name="duration"/>.
+        /// </summary>
+        public void PlayHeld(Vector3 basePoint, Vector3 tipPoint, SwingVfxStyle swingStyle, float duration, Transform space)
+        {
+            Stop();
+            _heldBy = space != null ? space : transform;
+            _heldBase = basePoint;
+            _heldTip = tipPoint;
+            _trackStyle = swingStyle;
+            _trackLeft = duration;
+            _trackTimed = true;
+            _tracking = true;
+            _followOwner = false;
+            _fx.GlowLength = 0f;
             _fx.Begin(BasePoint, TipPoint, swingStyle);
         }
 
@@ -118,6 +144,8 @@ namespace Game.Combat
             Stop();
             _trackStyle = swingStyle;
             _trackDelay = delay;
+            _trackCharge = Mathf.Max(delay, 0.01f);
+            _fx.GlowLength = 0f;
             _trackLeft = duration;
             _trackTimed = true;
             _charging = true;
@@ -131,10 +159,11 @@ namespace Game.Combat
             _tracking = false;
             _charging = false;
             _trackTimed = false;
+            _heldBy = null;
         }
 
         /// <summary>Plays a procedural swing in <paramref name="space"/>'s frame.</summary>
-        public void PlayArc(SwingArc arc, SwingVfxStyle swingStyle, float hitTime, float duration, Transform space)
+        public void PlayArc(SwingArc arc, SwingVfxStyle swingStyle, float hitTime, float duration, Transform space, float glowLength = 0f)
         {
             EndSwing();
             if (_arc == null)
@@ -143,6 +172,7 @@ namespace Game.Combat
             FollowOwner();
             _arcOwnerPosition = _arcOwner.position;
             _followOwner = true;
+            _fx.GlowLength = glowLength;
             _arc.Play(arc, swingStyle, hitTime, duration);
         }
 
@@ -209,7 +239,7 @@ namespace Game.Combat
                 _trackDelay -= dt;
                 if (_trackDelay > 0f)
                 {
-                    _fx.Charge(BasePoint, TipPoint, _trackStyle);
+                    _fx.Charge(BasePoint, TipPoint, _trackStyle, 1f - _trackDelay / _trackCharge);
                     return;
                 }
                 _charging = false;

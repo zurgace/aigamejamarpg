@@ -1,10 +1,10 @@
 // Glow, lasers, swoosh trail and wind strands for WeaponSwingVfx.
-// uv.z selects the shape: 0 trail, 1 laser, 2 glow, 3 wind.
+// uv.z selects the shape: 0 trail, 1 laser, 2 glow, 3 wind, 4 dashed laser.
 Shader "Game/VFX/WeaponSwingGlow"
 {
     Properties
     {
-        _Intensity ("Intensity", Range(0, 4)) = 1.3
+        _Intensity ("Intensity", Range(0, 4)) = 1.4
     }
     SubShader
     {
@@ -46,8 +46,11 @@ Shader "Game/VFX/WeaponSwingGlow"
             Varyings Vert(Attributes input)
             {
                 Varyings output;
-                output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
+                float3 positionWS = TransformObjectToWorld(input.positionOS.xyz);
+                output.positionCS = TransformWorldToHClip(positionWS);
                 output.color = input.color;
+                // Fade out close to the camera so a swing never fills the screen.
+                output.color.a *= saturate((distance(positionWS, _WorldSpaceCameraPos) - 0.6) / 1.2);
                 output.uv = input.uv;
                 output.extra = input.extra;
                 return output;
@@ -67,10 +70,14 @@ Shader "Game/VFX/WeaponSwingGlow"
                 return lerp(lerp(Hash(n), Hash(n + 1.0), f.x), lerp(Hash(n + 57.0), Hash(n + 58.0), f.x), f.y);
             }
 
-            // Keeps the hue saturated so a bright core never reads as a white telegraph.
-            float3 Hot(float3 c, float amount)
+            // Brightens without washing out the hue, so nothing reads as a white telegraph.
+            float3 Capped(float3 c)
             {
-                return c * (1.0 + amount * 0.9) + amount * 0.06;
+                float peak = max(c.r, max(c.g, c.b));
+                float low = min(c.r, min(c.g, c.b));
+                c -= max(low - peak * 0.3, 0.0);
+                peak = max(c.r, max(c.g, c.b));
+                return c * (peak > 1.0 ? (1.0 + (peak - 1.0) * 0.35) / peak : 1.0);
             }
 
             half4 Frag(Varyings input) : SV_Target
@@ -90,51 +97,67 @@ Shader "Game/VFX/WeaponSwingGlow"
 
                 if (mode < 0.5)
                 {
-                    across = saturate(across);
-                    float life = 1.0 - saturate(along);
-                    float streak = Noise(float2(dist * 1.6 + seed * 31.0, across * 14.0));
-                    float fine = Noise(float2(dist * 4.0 + seed * 11.0, across * 40.0));
-                    float body = (0.15 + 0.85 * across * sqrt(across)) * (0.35 + 0.9 * streak);
-                    float edge = smoothstep(0.78, 0.93, across) * (1.0 - smoothstep(0.95, 1.0, across));
-                    float erode = smoothstep(along - 0.35, along - 0.05, streak * 0.6 + fine * 0.4 + 0.15);
-                    // Faint scan bands give the swoosh a digital texture.
-                    float scan = 0.82 + 0.18 * step(0.5, frac(across * 18.0));
-                    float fade = smoothstep(0.0, 0.7, life);
-                    float shape = (body * 0.85 * scan + edge * 1.1) * erode * fade * smoothstep(0.0, 0.25, across) * alpha;
-                    float3 c = lerp(secondary, tint, saturate(across * 1.1 * (0.4 + life)));
-                    rgb = Hot(c, edge * life) * shape;
-                    cover = saturate(shape * 0.6);
+                    // Swoosh: hard bright outer edge, translucent streaked body.
+                    float y = saturate(across);
+                    float age = saturate(along);
+                    float life = 1.0 - age;
+                    float streak = Noise(float2(dist * 0.9 + seed * 31.0, y * 9.0));
+                    float fine = Noise(float2(dist * 2.5 + seed * 11.0, y * 28.0));
+                    float grain = streak * 0.65 + fine * 0.35;
+
+                    float body = y * y * (0.4 + 0.8 * grain);
+                    float edge = smoothstep(0.8, 0.94, y) * (1.0 - smoothstep(0.96, 1.0, y));
+                    // Dissolves from the inside out, along the streaks.
+                    float threshold = age * 1.1 - 0.35 - y * 0.3;
+                    float keep = smoothstep(threshold, threshold + 0.2, grain);
+                    float fade = smoothstep(0.0, 0.45, life) * smoothstep(0.0, 0.3, y) * alpha;
+
+                    float shape = (body * 0.75 + edge * 1.3) * keep * fade;
+                    float3 c = lerp(secondary, tint, saturate(y * 1.3 - age * 0.7));
+                    rgb = c * shape;
+                    // A little coverage under the body keeps it readable on bright scenes.
+                    cover = saturate((body * 0.5 + edge * 0.5 + y * 0.18) * keep * fade);
                 }
-                else if (mode < 1.5)
+                else if (mode < 1.5 || mode > 3.5)
                 {
+                    // Laser: thin hard core inside a narrow halo.
                     float d = abs(across);
-                    float core = 1.0 - smoothstep(0.0, 0.35, d);
-                    float halo = (1.0 - d) * (1.0 - d);
-                    float pulse = 0.8 + 0.35 * smoothstep(0.6, 1.0, frac(dist * 2.5 - t * 9.0 + seed));
-                    float shape = (core * 1.2 + halo * 0.6) * pulse * alpha;
-                    rgb = Hot(tint, core) * shape;
-                    cover = saturate(core * alpha * 0.6);
+                    float core = 1.0 - smoothstep(0.12, 0.4, d);
+                    float halo = saturate(1.0 - d);
+                    halo *= halo;
+                    float gate = 1.0;
+                    if (mode > 3.5)
+                    {
+                        float cell = frac(dist * 1.6 - t * 5.0 + seed * 3.0);
+                        gate = smoothstep(0.0, 0.06, cell) * (1.0 - smoothstep(0.55, 0.62, cell));
+                    }
+                    else
+                    {
+                        gate = 0.9 + 0.25 * smoothstep(0.7, 1.0, frac(dist * 1.5 - t * 8.0 + seed));
+                    }
+                    float a = alpha * gate;
+                    rgb = tint * (core * 1.5 + halo * 0.5) * a + core * a * 0.08;
+                    cover = saturate(core * a * 0.7 + halo * a * 0.15);
                 }
                 else if (mode < 2.5)
                 {
-                    float d = abs(across);
-                    float g = saturate(1.0 - d);
-                    g = g * g;
-                    float shape = g * alpha;
-                    rgb = tint * shape * 0.7;
-                    cover = shape * 0.15;
+                    float g = saturate(1.0 - abs(across));
+                    float shape = g * g * alpha;
+                    rgb = tint * shape * 0.6;
+                    cover = shape * 0.12;
                 }
                 else
                 {
-                    float d = abs(across);
-                    float g = saturate(1.0 - d);
-                    float gust = 0.25 + 0.75 * smoothstep(0.25, 0.7, Noise(float2(dist * 1.8 - t * 6.0, seed * 50.0)));
-                    float shape = g * (0.5 + 0.5 * g) * gust * alpha;
-                    rgb = tint * shape * 0.9;
-                    cover = shape * 0.35;
+                    // Wind: soft, broken wisps with almost no colour.
+                    float g = saturate(1.0 - abs(across));
+                    g = g * g * (3.0 - 2.0 * g);
+                    float gust = smoothstep(0.3, 0.75, Noise(float2(dist * 0.8 - t * 2.5, seed * 50.0)));
+                    float shape = g * gust * alpha;
+                    rgb = tint * shape * 0.55;
+                    cover = shape * 0.25;
                 }
 
-                return half4(rgb * _Intensity, cover);
+                return half4(Capped(rgb * _Intensity), cover);
             }
             ENDHLSL
         }

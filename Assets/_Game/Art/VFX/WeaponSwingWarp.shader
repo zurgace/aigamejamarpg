@@ -4,7 +4,7 @@ Shader "Game/VFX/WeaponSwingWarp"
 {
     Properties
     {
-        _Distortion ("Distortion", Range(0, 0.1)) = 0.045
+        _Distortion ("Distortion", Range(0, 0.1)) = 0.05
     }
     SubShader
     {
@@ -45,8 +45,10 @@ Shader "Game/VFX/WeaponSwingWarp"
             Varyings Vert(Attributes input)
             {
                 Varyings output;
-                output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
+                float3 positionWS = TransformObjectToWorld(input.positionOS.xyz);
+                output.positionCS = TransformWorldToHClip(positionWS);
                 output.uv = input.uv;
+                output.uv.z *= saturate((distance(positionWS, _WorldSpaceCameraPos) - 0.8) / 1.5);
                 float3 flowVS = mul((float3x3)UNITY_MATRIX_V, input.extra.xyz);
                 output.flow = float3(flowVS.xy, input.extra.w);
                 return output;
@@ -54,32 +56,33 @@ Shader "Game/VFX/WeaponSwingWarp"
 
             half4 Frag(Varyings input) : SV_Target
             {
-                float along = input.uv.x;
-                float across = input.uv.y;
-                float strength = min(input.uv.z, 1.3);
+                float age = saturate(input.uv.x);
+                float across = saturate(input.uv.y);
+                float strength = min(input.uv.z, 1.6);
                 float seed = input.uv.w * 40.0;
                 float dist = input.flow.z;
                 float t = _Time.y;
 
-                float mask = sin(saturate(across) * 3.14159);
+                float mask = sin(across * 3.14159);
                 mask *= mask;
 
-                // Ripples travel back along the swing and bend across it.
-                float w1 = sin(dist * 9.0 - t * 28.0 + across * 7.0 + seed);
-                float w2 = sin(dist * 17.0 - t * 41.0 - across * 13.0 + seed * 1.7);
-                float w3 = sin(across * 22.0 + dist * 3.0 + t * 12.0);
-                float2 flow = input.flow.xy / max(length(input.flow.xy), 0.2);
-                float2 perp = float2(-flow.y, flow.x);
-                float2 offset = (flow * (0.6 + 0.5 * w1) + perp * (0.7 * w2 + 0.4 * w3)) * (_Distortion * strength * mask);
+                // A pressure wave rolls outward across the sheet as the air settles.
+                float wave = sin((across * 2.5 - age * 3.0) * 6.2832 + dist * 1.5 + seed);
+                float shear = sin(dist * 6.0 - t * 16.0 + across * 5.0 + seed);
+                float2 push = input.flow.xy / max(length(input.flow.xy), 0.35);
+                float2 perp = float2(-push.y, push.x);
+                float2 offset = (push * (0.8 + 0.6 * wave) + perp * (0.45 * shear)) * (_Distortion * strength * mask);
                 offset.x *= _ScreenParams.y / _ScreenParams.x;
 
+                // Pull the background along behind the blade.
                 float2 uv = GetNormalizedScreenSpaceUV(input.positionCS);
-                float3 scene = SampleSceneColor(uv + offset);
-                // Faint bright and dark bands keep the bent air readable on flat backgrounds.
-                float band = smoothstep(0.55, 1.0, w1 * 0.7 + w3 * 0.3) * mask * strength * (1.0 - along);
-                scene = scene * (1.0 + 0.15 * w2 * mask * strength) + float3(0.025, 0.04, 0.055) * band;
+                float3 scene = SampleSceneColor(uv - offset);
 
-                return half4(scene, saturate(mask * strength * 2.5));
+                // Faint light and shade on the wave keep it readable against flat surfaces.
+                float crest = wave * mask * strength * (1.0 - age);
+                scene = scene * (1.0 + 0.22 * crest) + float3(0.016, 0.022, 0.03) * saturate(crest);
+
+                return half4(scene, saturate(mask * strength * 3.0));
             }
             ENDHLSL
         }

@@ -4513,5 +4513,6 @@ Jan 2, 2027 (America/New_York).
 - Assets: `Assets/_Game/Art/VFX/`, `Assets/_Game/Resources/VFX/`, `Assets/_Game/Scripts/Combat/WeaponSwingVfx.cs`, `SwingVfxGeometry.cs`, `SwingArcPlayer.cs`, `HeroSwingMoves.cs`, `Assets/_Game/Scripts/Player/HeroSwingVfx.cs`, the swing hooks in `KatanaCombatController.cs`, and `Assets/_Game/Editor/Tests/WeaponSwingVfxTests.cs`.
 - Tool: Grok Build cloud agent (Grok 5) wrote the Unity code, shaders, materials and EditMode tests.
 - Direction from REX MODE: swung weapons glow with lasers, with visible wind warping and swoosh trails.
+- REX MODE left the look of each layer open. The agent chose the shapes, timing and layering.
 - The effect is generated procedurally in code. No images, audio or 3D models were added to the repo.
 - Unity was not opened or played on this machine.

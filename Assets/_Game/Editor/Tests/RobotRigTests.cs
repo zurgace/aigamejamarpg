@@ -74,6 +74,58 @@ namespace Game.Tests
         }
 
         [Test]
+        public void BipedsStandUprightBetweenAttacks()
+        {
+            var names = new List<string> { "Hips", "Spine", "Chest", "Neck", "Head" };
+            var parents = new List<int> { -1, 0, 1, 2, 3 };
+            var rest = new List<Vector3>
+            {
+                new Vector3(0f, 1.15f, 0f), new Vector3(0f, 1.25f, 0f), new Vector3(0f, 1.4f, 0f),
+                new Vector3(0f, 1.6f, 0f), new Vector3(0f, 1.7f, 0f)
+            };
+            for (int i = 0; i < 2; i++)
+            {
+                string side = i == 0 ? "Left" : "Right";
+                float x = i == 0 ? -1f : 1f;
+                int n = names.Count;
+                names.AddRange(new[] { side + "UpperArm", side + "LowerArm", side + "Hand", side + "UpperLeg", side + "LowerLeg", side + "Foot" });
+                parents.AddRange(new[] { 2, n, n + 1, 0, n + 3, n + 4 });
+                rest.AddRange(new[]
+                {
+                    new Vector3(0.16f * x, 1.52f, 0f), new Vector3(0.29f * x, 1.32f, 0f), new Vector3(0.42f * x, 1.12f, 0f),
+                    new Vector3(0.11f * x, 1.1f, 0f), new Vector3(0.14f * x, 0.66f, 0.03f), new Vector3(0.17f * x, 0.2f, 0f)
+                });
+            }
+
+            foreach (var kind in new[] { RobotKind.Striker, RobotKind.Lancer, RobotKind.Gunner, RobotKind.Knight })
+            {
+                var s = new RigSkeleton(names.ToArray(), parents.ToArray(), rest.ToArray());
+                var poser = new RobotRigPoser(s, kind);
+                Assert.IsTrue(poser.Bound, kind.ToString());
+                var idle = new RigInput { State = RobotState.Chase };
+                for (int f = 0; f < 60; f++)
+                    poser.Step(idle, 1f / 60f);
+
+                Assert.AreEqual(1.15f, s.Pos[0].y, 0.03f, kind + " hips should stay at standing height");
+                foreach (var side in new[] { "Left", "Right" })
+                {
+                    int foot = s.Find(side + "Foot");
+                    Vector3 a = s.Pos[foot - 2], b = s.Pos[foot - 1], c = s.Pos[foot];
+                    Assert.Less(Vector3.Angle(b - a, c - b), 15f, kind + " " + side + " knee should be nearly straight");
+                    Assert.AreEqual(s.RestPos[foot].y, c.y, 0.01f, kind + " " + side + " foot should stay planted");
+                }
+
+                var attack = new RigInput { State = RobotState.Telegraph, MoveId = "long_thrust", HitId = "long_thrust", Phase = 1f };
+                for (int f = 0; f < 60; f++)
+                    poser.Step(attack, 1f / 60f);
+                Assert.Less(s.Pos[0].y, 1.0f, kind + " should still crouch into an attack");
+                for (int f = 0; f < 90; f++)
+                    poser.Step(idle, 1f / 60f);
+                Assert.AreEqual(1.15f, s.Pos[0].y, 0.03f, kind + " should stand back up after an attack");
+            }
+        }
+
+        [Test]
         public void EveryFodderModelHasItsOwnMaterial()
         {
             foreach (var kind in FodderModels.Kinds)

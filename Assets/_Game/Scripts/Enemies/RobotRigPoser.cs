@@ -44,6 +44,7 @@ namespace Game.Enemies
         readonly int[] _fangs = { -1, -1 };
         Limb[] _legs = new Limb[0];
         readonly Limb[] _arms = { new Limb { A = -1, B = -1, C = -1 }, new Limb { A = -1, B = -1, C = -1 } };
+        readonly Vector3[] _feet = new Vector3[2];
         float _size;
 
         float _dt, _time, _gait, _move, _wind, _strike, _down, _dead, _flinch, _air, _open;
@@ -277,7 +278,7 @@ namespace Game.Enemies
                 case RobotKind.Dog: return 1.6f;
                 case RobotKind.Boar: return 1.3f;
                 case RobotKind.Bear: return 1.5f;
-                default: return 1.8f;
+                default: return 1.5f;
             }
         }
 
@@ -563,8 +564,14 @@ namespace Game.Enemies
             float breathe = Mathf.Sin(_time * 2.4f);
             float swing = Mathf.Sin(_gait) * _move;
 
+            // Between attacks a biped stands and walks upright. The lowered stance is kept for
+            // attacks, recoil, an open guard and collapse.
+            float ready = Mathf.Max(Mathf.Clamp01((_wind + _strike) * 1.5f), Mathf.Max(_down, _dead));
+            ready = Mathf.Max(ready, Mathf.Max(_open, _flinch * 0.6f));
+            float upright = 1f - ready;
+
             float drop = (knight ? 0.06f : 0.07f) * h + 0.03f * h * _move;
-            float lean = 6f + 8f * _move * Mathf.Max(0f, _dir.z) + breathe;
+            float lean = Mathf.Lerp(6f, 1.5f, upright) + Mathf.Lerp(8f, 5f, upright) * _move * Mathf.Max(0f, _dir.z) + breathe;
             float twist = swing * 8f, push = 0f, lunge = 0.08f * h;
 
             // Guard pose, written for the right arm.
@@ -573,7 +580,7 @@ namespace Game.Enemies
             bool lancer = _kind == RobotKind.Lancer;
             if (gunner)
             {
-                twist += 20f;
+                twist += Mathf.Lerp(20f, 12f, upright);
             }
             else if (knight)
             {
@@ -593,7 +600,33 @@ namespace Game.Enemies
                 lu += new Vector3(0f, 0f, swing * 0.3f);
             }
 
-            Vector3 b0 = lancer ? new Vector3(0.75f, -0.3f, 0.65f) : Vector3.Lerp(new Vector3(0.1f, 0.35f, 1f), new Vector3(0.7f, -0.3f, 0.7f), _open), b1 = b0, b2 = b0;
+            Vector3 b0 = lancer ? new Vector3(0.75f, -0.3f, 0.65f) : Vector3.Lerp(new Vector3(0.1f, 0.35f, 1f), new Vector3(0.7f, -0.3f, 0.7f), _open);
+            if (upright > 0.001f && !gunner)
+            {
+                // Relaxed arms between attacks: the free arm hangs and the weapon is carried low.
+                Vector3 iu, il, ib;
+                float armSwing = swing * 0.25f * Mathf.Abs(_dir.z);
+                Vector3 fu = new Vector3(0.26f, -1f, armSwing), fl = new Vector3(0.12f, -1f, 0.2f + armSwing);
+                if (knight)
+                {
+                    iu = new Vector3(0.35f, -0.95f, 0.05f); il = new Vector3(0.2f, -0.8f, 0.55f); ib = new Vector3(0.25f, -0.55f, 0.8f);
+                    fu = lu; fl = ll; // The shield stays raised while it blocks.
+                }
+                else if (lancer)
+                {
+                    iu = new Vector3(0.45f, -0.9f, 0.05f); il = new Vector3(0.35f, -0.65f, 0.65f); ib = new Vector3(0.75f, -0.4f, 0.55f);
+                }
+                else
+                {
+                    iu = new Vector3(0.25f, -1f, 0.05f); il = new Vector3(0.15f, -0.7f, 0.7f); ib = new Vector3(0.2f, -0.4f, 0.9f);
+                }
+                ru = Vector3.Lerp(ru.normalized, iu.normalized, upright);
+                rl = Vector3.Lerp(rl.normalized, il.normalized, upright);
+                lu = Vector3.Lerp(lu.normalized, fu.normalized, upright);
+                ll = Vector3.Lerp(ll.normalized, fl.normalized, upright);
+                b0 = Vector3.Lerp(b0.normalized, ib.normalized, upright);
+            }
+            Vector3 b1 = b0, b2 = b0;
             Vector3 ru1 = ru, rl1 = rl, ru2 = ru, rl2 = rl, lu1 = lu, ll1 = ll, lu2 = lu, ll2 = ll;
             switch (_moveId)
             {
@@ -677,16 +710,44 @@ namespace Game.Enemies
             twist *= 1f - slump;
 
             float bob = Mathf.Cos(_gait * 2f) * 0.02f * h * _move;
-            _s.BodyOffset = new Vector3(0f, -drop + bob, push);
+            // Casual idle: weight rests a little toward the right leg and shifts slowly.
+            float still = upright * (1f - _move);
+            float sway = (0.012f + 0.006f * Mathf.Sin(_time * 0.9f)) * h * still;
+            float tilt = (knight ? 0.5f : 1.5f) * still;
+            _s.BodyOffset = new Vector3(sway, -drop + bob, push);
             _s.Turn(_body, Pitch(lean * 0.3f));
-            _s.Turn(_spine, Yaw(twist * 0.5f) * Pitch(lean * 0.35f));
+            _s.Turn(_spine, Yaw(twist * 0.5f) * Pitch(lean * 0.35f) * Roll(tilt));
             _s.Turn(_chest, Yaw(twist * 0.5f) * Pitch(lean * 0.35f));
             _s.Turn(_neck, Yaw(-twist * 0.4f));
-            _s.Turn(_head, Yaw(-twist * 0.4f) * Pitch(-lean * 0.5f * (1f - slump) + 20f * slump));
+            _s.Turn(_head, Yaw(-twist * 0.4f) * Pitch(-lean * 0.5f * (1f - slump) + 20f * slump) * Roll(-tilt));
+
+            float sideways = Mathf.Abs(_dir.x) * _move;
+            for (int i = 0; i < 2; i++)
+            {
+                float phase = i == 0 ? 0f : Mathf.PI;
+                Vector3 offset = StepOffset(phase, 0.32f * h, 0.16f * h);
+                offset.z += (i == 0 ? lunge : -lunge) * (1f - _move) * (1f - slump);
+                // Kneel: left foot forward, right knee toward the floor.
+                offset.z += (i == 0 ? 0.25f : -0.4f) * h * _down + (i == 0 ? 0.1f : -0.3f) * h * _dead;
+                if (upright > 0.001f)
+                {
+                    // Shorter side steps from a slightly wider base keep the feet from crossing.
+                    Vector3 step = StepOffset(phase, 0.24f * h, 0.1f * h);
+                    step.x = step.x * 0.5f + (i == 0 ? -0.08f : 0.08f) * h * sideways;
+                    offset = Vector3.Lerp(offset, step + IdleFoot(i, knight ? 0.5f : 0.65f), upright);
+                }
+                _feet[i] = offset;
+            }
+            if (upright > 0.001f)
+            {
+                float stand = StandHeight(Mathf.Lerp(0.9985f, 0.995f, _move));
+                _s.BodyOffset.y = Mathf.Lerp(_s.BodyOffset.y, stand, upright);
+                _s.Invalidate();
+            }
 
             if (gunner)
             {
-                HoldRifle(slump);
+                HoldRifle(slump, upright);
             }
             else
             {
@@ -720,13 +781,31 @@ namespace Game.Enemies
             }
 
             for (int i = 0; i < 2; i++)
+                Plant(_legs[i], _feet[i]);
+        }
+
+        /// <summary>Brings a foot in under the hip from the wider bind pose, with the left foot slightly ahead.</summary>
+        Vector3 IdleFoot(int i, float narrow)
+        {
+            float outward = i == 0 ? -1f : 1f;
+            float spread = Mathf.Max(0f, (_s.RestPos[_legs[i].C].x - _s.RestPos[_legs[i].A].x) * outward);
+            float ahead = (i == 0 ? 0.05f : -0.01f) * _size * (1f - _move);
+            return new Vector3(-outward * spread * narrow, 0f, ahead);
+        }
+
+        /// <summary>Body height offset at which the more extended leg reaches this share of its length.</summary>
+        float StandHeight(float extension)
+        {
+            float height = float.MaxValue;
+            for (int i = 0; i < 2; i++)
             {
-                Vector3 offset = StepOffset(i == 0 ? 0f : Mathf.PI, 0.32f * h, 0.16f * h);
-                offset.z += (i == 0 ? lunge : -lunge) * (1f - _move) * (1f - slump);
-                // Kneel: left foot forward, right knee toward the floor.
-                offset.z += (i == 0 ? 0.25f : -0.4f) * h * _down + (i == 0 ? 0.1f : -0.3f) * h * _dead;
-                Plant(_legs[i], offset);
+                var leg = _legs[i];
+                float length = ((_s.RestPos[leg.B] - _s.RestPos[leg.A]).magnitude + (_s.RestPos[leg.C] - _s.RestPos[leg.B]).magnitude) * extension;
+                Vector3 d = _s.At(leg.A) - (_s.RestPos[leg.C] + _feet[i]);
+                float flat = d.x * d.x + d.z * d.z;
+                height = Mathf.Min(height, _s.BodyOffset.y + Mathf.Sqrt(Mathf.Max(0f, length * length - flat)) - d.y);
             }
+            return height;
         }
 
         void SetWeapon(Quaternion target)
@@ -743,7 +822,7 @@ namespace Game.Enemies
         }
 
         /// <summary>Places the rifle in front of the chest and reaches both hands onto it.</summary>
-        void HoldRifle(float slump)
+        void HoldRifle(float slump, float upright)
         {
             // Grip offsets from the point between the shoulders, in arm lengths.
             var right = _arms[1];
@@ -751,8 +830,8 @@ namespace Game.Enemies
             float reach = (_s.RestPos[right.B] - _s.RestPos[right.A]).magnitude + (_s.RestPos[right.C] - _s.RestPos[right.B]).magnitude;
             Vector3 shoulders = (_s.At(right.A) + _s.At(left.A)) * 0.5f;
 
-            Vector3 grip = new Vector3(0.18f, -0.55f, 0.36f);
-            Vector3 aim = new Vector3(-0.75f, -0.3f, 1f);
+            Vector3 grip = Vector3.Lerp(new Vector3(0.18f, -0.55f, 0.36f), new Vector3(0.14f, -0.62f, 0.34f), upright);
+            Vector3 aim = Vector3.Lerp(new Vector3(-0.75f, -0.3f, 1f), new Vector3(-1f, -0.42f, 0.75f), upright);
             switch (_moveId)
             {
                 case "aimed_shot":

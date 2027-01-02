@@ -4513,6 +4513,7 @@ Jan 2, 2027 (America/New_York).
 - Assets: the six `*_fodder_placeholder.fbx` files in `Assets/_Game/Art/Characters/Placeholders/Fodder/`, plus `RigSkeleton.cs`, `RobotRigPoser.cs`, `RobotRigDriver.cs` and `RobotRigTests.cs`.
 - Tools: Grok Build cloud agent (Grok 5) wrote the Blender scripts that cleaned up the rigs and the Unity code and tests. Blender 5.2.6 ran the rig scripts.
 - The existing AI-generated meshes and textures were reused. Only skeletons, skin weights, facing and scale changed.
+- The same agent later revised the idle poses in `RobotRigPoser.cs` and added a matching test.
 - No new images, audio or models were generated. Unity was not opened on this machine.
 
 # AI disclosure entry: enemy weapons, telegraphs and fodder behaviour fixes (2027-01-02)

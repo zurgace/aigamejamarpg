@@ -46,6 +46,7 @@
       "Katana_Hip",
       "Katana_Hand"
     ],
-    "katana_visibility": "KatanaDraw/KatanaSheathe events drive KatanaVisibility.cs on the hero. Use the rebased FBX of this clip with protagonist_rigged_hairslot_katana."
+    "katana_visibility": "KatanaDraw/KatanaSheathe events drive KatanaVisibility.cs on the hero. Use the rebased FBX of this clip with protagonist_rigged_hairslot_katana.",
+    "rewrite": "Rewrite: start matches Light 2 end."
   }
 }

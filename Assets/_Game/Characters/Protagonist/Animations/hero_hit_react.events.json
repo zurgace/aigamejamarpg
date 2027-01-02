@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "clip": "hero_hit_react",
+  "fbx": "hero_hit_react.fbx",
+  "fps": 30,
+  "startFrame": 1,
+  "endFrame": 14,
+  "duration": 0.433333,
+  "events": [],
+  "metadata": {
+    "source": "keyed on protagonist_rigged_hairslot.fbx from the combat idle pose",
+    "root": "inplace",
+    "mirror": false,
+    "note": "Hero light hit reaction. Frame 1 is already the impact pose. Feet stay planted. No hit-stop, spark, or hit sound is authored in the clip. A miss or a dodge does not play this clip."
+  }
+}

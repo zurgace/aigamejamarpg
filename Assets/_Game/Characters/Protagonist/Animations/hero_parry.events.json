@@ -37,6 +37,7 @@
       "Katana_Hand"
     ],
     "note": "Starts sheathed in combat idle; draws on frame 2; 45 degree block across the body on frame 4; recoil frame 5; recovery frame 7. Cyan left hand stays held back at the left hip.",
-    "katana_visibility": "KatanaDraw/KatanaSheathe events drive KatanaVisibility.cs on the hero. Use the rebased FBX of this clip with protagonist_rigged_hairslot_katana."
+    "katana_visibility": "KatanaDraw/KatanaSheathe events drive KatanaVisibility.cs on the hero. Use the rebased FBX of this clip with protagonist_rigged_hairslot_katana.",
+    "rewrite": "Rewrite: feet stay planted. Astral left hand stays at the hip."
   }
 }

@@ -187,8 +187,8 @@ Both are listed in the "Tools NOT Used" section of [`AI_DISCLOSURE.md`](../../AI
 - **Link:** https://x.com/tetumemo/status/2139179894441677114
 - **Shared:** 2027-01-02
 - **What it shows:** A Japanese share of Neko Animation, an open-source 3D animation app made for AI. Original post: https://x.com/softpoo/status/2137408848491344170
-- **Repo:** https://github.com/neko-legends/neko-animation
-- **Takeaways:** Pin the feet, then move the body, so a block or strike does not slide. Set key poses and fill the frames between. Pose fingers one by one. Match a pose from a picture. Export FBX, GLB, or VRM. The included ninja, sword, and 7 animations are claimed MIT. Verify the license on the repo before any use. Do not install it yet.
+- **Repo:** https://github.com/neko-legends/neko-animation redirects to https://github.com/neko-legends/neko-animator
+- **Takeaways:** Pin the feet, then move the body, so a block or strike does not slide. Set key poses and fill the frames between. Pose fingers one by one. Match a pose from a picture. Export FBX, GLB, or VRM. The app and demo assets are MIT. `public/body/person.bin` is Apache 2.0 and needs its notice. Do not install it yet.
 - **Status:** Recorded for REX MODE. Not installed.
 
 ## @RealMarvelX web game tools
@@ -211,7 +211,8 @@ Both are listed in the "Tools NOT Used" section of [`AI_DISCLOSURE.md`](../../AI
 - https://github.com/achimala/dream-loop — MIT render-to-reference comparison tool from the @Bondy_888 post. The code was not run.
 - https://github.com/RodZill4/material-maker — MIT procedural texture tool from the @Bondy_888 post. It was not used.
 - https://github.com/EL4CTEO/rust-blender-mcp — Apache-2.0 Blender MCP server. Needs Blender 4.2 or newer. Not installed yet.
-- https://github.com/neko-legends/neko-animation — open-source 3D animation app made for AI. Verify the license before any use. Not installed yet.
+- https://github.com/neko-legends/neko-animation — redirects to https://github.com/neko-legends/neko-animator. App and demo assets are MIT. `public/body/person.bin` is Apache 2.0 and needs its notice. Not installed yet.
+- https://github.com/neko-legends/neko-animator — current Neko Animator repo. App and demo assets are MIT. `public/body/person.bin` is Apache 2.0 and needs its notice. Not installed yet.
 
 ## Web and Three.js game tools
 
@@ -275,7 +276,8 @@ These 20 repositories come from the @RealMarvelX post. They are web or Three.js 
 - https://github.com/achimala/dream-loop — MIT render-to-reference comparison tool. The code was not run.
 - https://github.com/RodZill4/material-maker — MIT procedural texture tool. It was not used.
 - https://github.com/EL4CTEO/rust-blender-mcp — Apache-2.0 Blender MCP server. Needs Blender 4.2 or newer. Not installed yet.
-- https://github.com/neko-legends/neko-animation — open-source 3D animation app made for AI. Verify the license before any use. Not installed yet.
+- https://github.com/neko-legends/neko-animation — redirects to https://github.com/neko-legends/neko-animator. App and demo assets are MIT. `public/body/person.bin` is Apache 2.0 and needs its notice. Not installed yet.
+- https://github.com/neko-legends/neko-animator — current Neko Animator repo. App and demo assets are MIT. `public/body/person.bin` is Apache 2.0 and needs its notice. Not installed yet.
 - https://github.com/pmndrs/postprocessing — web / Three.js tool, not a Unity tool: bloom, blur, and other post effects.
 - https://github.com/patriciogonzalezvivo/lygia — web / Three.js tool, not a Unity tool: reusable shaders for water, lighting, and materials.
 - https://github.com/open-era/OpenVFX — web / Three.js tool, not a Unity tool: ready-made explosions, portals, lightning, and magic effects.

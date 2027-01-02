@@ -4475,6 +4475,6 @@ Jan 1, 2027 (America/New_York): retopologized deforming zones of the existing Li
 - No images, audio or 3D models were generated.
 
 
-## AI disclosure — Lian outfit repair and look options
+## AI disclosure — robot, environment, and look options
 
-Jan 1, 2027 (America/Detroit): deleted the 414-vertex extra-arm island from the existing Lian_Outfit mesh in Lian_Outfit.fbx, Lian_Outfit_idle.fbx, and Lian_Both.fbx. Packed existing Lian, Iris, and Miyako roughness and metallic maps into Unity metallic-smoothness maps. Added a Floor, Balanced, and Heavy look option. No new character body was built. Blender 5.2.6 was used for the mesh repair. No new AI generation service was used.
+Jan 1, 2027 (America/Detroit): added Floor, Balanced, and Heavy look options, a night panoramic sky, contact-shadow and volumetric-ray passes, and bevels on three Skybridge kit pieces. Human character files were left unchanged. Blender 5.2.6 was used for the kit bevels. No new AI generation service was used.

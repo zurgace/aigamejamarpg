@@ -1,3 +1,5 @@
+> **SUPERSEDED — v0.7.7, Jan 1, 2027.** **DECIDED (REX MODE, relayed by coordinator 8:35 PM):** Miyako is no longer a boss. She is the hero's bodyguard and healer, the champion of his own House (`docs/lore.md:64-68`, `:112-116`). **PROPOSED:** Sector 4, the Lantern Ward, is cut from the route, and the pick is 1 of 8. This document is kept as history only; do not build from it. Current design: GDD v0.7.7 §6.5 and §8.5, and `unity-brief-miyako-companion.md` for retiring the Sector 4 and Miyako boss code.
+
 # APPROVED — Stretch Sector 4 and Miyako (G9), Pickable Ninth Boss — Build Spec
 
 > **APPROVED — REX MODE, relayed by coordinator, Jan 1, 2027, 1:37 PM ET.**

@@ -1,5 +1,13 @@
 # 15-Minute Gameplay Floor Check — Default Route
 
+> **v0.7.7 — Miyako companion (Jan 1, 2027).** **DECIDED (REX MODE, relayed by coordinator 8:35 PM):** Miyako is no longer a boss. She is the hero's bodyguard and healer, the champion of his own House (`docs/lore.md:64-68`, `:112-116`; `docs/boss-art-answers.md:35-40`). GDD v0.7.7.
+>
+> - **Route:** the route without Sector 4 is now the only route. The intro is **pick 1 of 8**.
+> - **Current estimates (skilled / first-timer, min):** MVP **31.3 / 51.2**, Target **31.3 / 51.1**, plus about +0.1 / +0.3 if players read Miyako's rest lines. Static estimates, not timed runs.
+> - Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** Both builds clear it by about 16 min (skilled) and 36 min (first-timer), with a clear start (title and pick) and finish (ending).
+> - The **30+ minute** floor and **45–60 minute** target are our own, not jam rules. Skilled runs clear 30 by about 1.3 min. If a timed run falls under 30, the fallback is the on-hold pair of existing-robot squads at the start of the final approach (+2.0 / +3.2, no XP).
+> **Where this doc disagrees with the v0.7.7 block below, the block wins.** Older lines that mention Miyako as a boss, the picked-Miyako route, Sector 4 or "pick 1 of 9" are kept as history.
+
 *Written with Grok Bot, Jan 1, 2027. Log Grok Bot in AI_DISCLOSURE.md.*
 
 **Squad and run-time update:** squad configurations and placements were rechecked read-only on `claude-mode` at **`ee93c44`**. The totals now include the squad locks and eight additional robots from **`e7719e4`** (§3). Other observations in this document remain from the original check unless stated otherwise.

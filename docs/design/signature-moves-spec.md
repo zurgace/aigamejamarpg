@@ -1,5 +1,12 @@
 # Stolen signature moves — spec
 
+> **v0.7.7 — Miyako companion (Jan 1, 2027).** **DECIDED (REX MODE, relayed by coordinator 8:35 PM):** Miyako is no longer a boss. She is the hero's bodyguard and healer, the champion of his own House (`docs/lore.md:64-68`, `:112-116`; `docs/boss-art-answers.md:35-40`). GDD v0.7.7.
+>
+> - **Lantern Exchange (`LanternExchange`) is retired.** §3.9, its row in the move table, its cost and refund rows, its clip and its two open questions (mark colour; storage) are history. Do not fix its bugs (findings 5 and 10–13); remove or disable the move instead. See `unity-brief-miyako-companion.md`.
+> - **Slots:** a run grants at most three abilities, from Sector 1, Sector 2 and Sector 3, in acquisition order. Slots stay **1 (MVP) / 3 (Target)**; storage is only needed if a later addition brings a fourth ability. The "4 (Miyako fought, stretch)" row is history.
+> - **Miyako's healing** now happens only through the rest-stop refill, where she stands as the checkpoint healer (PROPOSED).
+> **Where this doc disagrees with the v0.7.7 block below, the block wins.** Older lines that mention Miyako as a boss, the picked-Miyako route, Sector 4 or "pick 1 of 9" are kept as history.
+
 > **Status:** PROPOSED tuning for review by REX MODE (REX MODE) and the coordinator. The build itself is **DECIDED by REX MODE, 4:25 PM ET, Jan 1, 2027**: "yes" to building the stolen signature moves as real moves.
 > **Written by:** Jam Game & Boss Designer (Grok Bot), Jan 1, 2027, about 4:30 PM ET.
 > **Code checked:** `claude-mode` at **`96dd68d`** (Jan 1, 4:25 PM ET) and re-checked at **`58a5f9b`** (4:28 PM ET) and **`f716ecc`** (4:33 PM ET); the ability routing, grants and input bindings are identical in all three, read from read-only exports. Paths below are under `Assets/_Game/Scripts/` unless noted.

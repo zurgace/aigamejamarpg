@@ -1,5 +1,13 @@
 # Fodder robot roster — Dog, Bear, Spider, Knight, Boar and Hawk — PROPOSED tuning
 
+> **v0.7.7 — Miyako companion (Jan 1, 2027).** **DECIDED (REX MODE, relayed by coordinator 8:35 PM):** Miyako is no longer a boss. She is the hero's bodyguard and healer, the champion of his own House (`docs/lore.md:64-68`, `:112-116`; `docs/boss-art-answers.md:35-40`). GDD v0.7.7.
+>
+> - **S4 slots retired:** the Sector 4 squads S4-S1, S4-S2 and S4-S3 are off the route with Sector 4 (PROPOSED cut). Their v0.7.4 substitutions (Dog, Spider, Knight, Bear) and v0.7.6 substitutions (Boar, Hawk) no longer appear anywhere. Every new robot is still introduced by the end of Sector 3, and each still repeats in the final approach, so no robot loses its introduction.
+> - **Optional Spider side branch:** only the **S3-D** cache branch remains; S4-O1 is cut.
+> - **Totals:** **842** XP/scrap on every route in both builds. Level 10 (840) still arrives at final-approach squad 2.
+> - **Run time (skilled / first-timer, min):** MVP **31.3 / 51.2**, Target **31.3 / 51.1**, the old picked-route figures.
+> **Where this doc disagrees with the v0.7.7 block below, the block wins.** Older lines that mention Miyako as a boss, the picked-Miyako route, Sector 4 or "pick 1 of 9" are kept as history.
+
 > **Status:** REX MODE requested four new non-human fodder robots for the hallways. **All new tuning, behaviour, squad placements, colours and animation priorities are PROPOSED** unless marked decided. **DECIDED (REX MODE, 4:48 PM ET, and the coordinator):** every fodder robot dies at 0 HP; its deathblow is an optional bonus. Only bosses are deathblow-only.
 > **v0.7.6 addendum:** R-11 Boar and R-12 Hawk are specified in §12. Their placeholder models are on `claude-mode` at `8fd54a9` under `Assets/_Game/Art/Characters/Placeholders/Fodder/Boar` and `.../Hawk`.
 > **Baseline:** `zurgace/aigamejamarpg`, `claude-mode` at **`f716ecc`**, read only. Death-handling code was rechecked at **`86fc257`**. Code paths are relative to `Assets/_Game/Scripts/`.

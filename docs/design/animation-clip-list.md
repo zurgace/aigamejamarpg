@@ -1,5 +1,18 @@
 # Combined animation clip list — hero and bosses
 
+> **v0.7.7 — Miyako companion (Jan 1, 2027).** **DECIDED (REX MODE, relayed by coordinator 8:35 PM):** Miyako is no longer a boss. She is the hero's bodyguard and healer, the champion of his own House (`docs/lore.md:64-68`, `:112-116`; `docs/boss-art-answers.md:35-40`). GDD v0.7.7.
+>
+> | Clip | v0.7.7 action |
+> |---|---|
+> | `miyako_curse_bolt`, `miyako_staff_strike`, `miyako_lantern_burst`, `miyako_intro` | **Retired** with her boss fight |
+> | `miyako_sweet`, `miyako_reunion` | **Retired**; she is not a bride |
+> | `hero_ability_lantern_exchange` | **Retired** with Lantern Exchange |
+> | `miyako_heal` | **Repurposed** as her rest-stop healing gesture (PROPOSED) |
+> | `miyako_rest_idle` | **New, optional, PROPOSED:** idle with staff planted, for rest rooms and the infirmary; can reuse a shared girl idle |
+>
+> Miyako's clip count drops from 7 + 1 hero ability to 1 repurposed + 1 optional. The count table row for Miyako is history.
+> **Where this doc disagrees with the v0.7.7 block below, the block wins.** Older lines that mention Miyako as a boss, the picked-Miyako route, Sector 4 or "pick 1 of 9" are kept as history.
+
 For the 3D character modeler. Based on GDD v0.6.7, the boss fight docs, the player-controller tuning, the cinematic spec and `parallel-work-breakdown.md`. Existing assets were checked read-only on `claude-mode` at **`ff1656e`**. The hero parkour clips and Miyako entries were added after checking **`ee93c44`**. Deliver tiers from P0 to P4, and work down each tier in the order listed.
 
 ## How to read the list

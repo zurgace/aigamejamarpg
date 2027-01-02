@@ -1,5 +1,15 @@
 # Sector structure spec: hallway → rest → hallway → jump quest → printer + boss
 
+> **v0.7.7 — Miyako companion (Jan 1, 2027).** **DECIDED (REX MODE, relayed by coordinator 8:35 PM):** Miyako is no longer a boss. She is the hero's bodyguard and healer, the champion of his own House (`docs/lore.md:64-68`, `:112-116`; `docs/boss-art-answers.md:35-40`). GDD v0.7.7.
+>
+> - **Route (PROPOSED):** Title → Pairing Lounge (**pick 1 of 8**) → kidnapping → T0 → home base → Sector 1 → Sector 2 → Sector 3 → Sector 3 post-boss printer → drop shaft → final approach (hallway → rest → Cradle). **Sector 4 is cut** from the route, as the lore asks (`docs/lore.md:114`). §4.4 (Sector 4 — Lantern Ward) is superseded, including the Lantern Span jump quest and the S4-RC rest room.
+> - **Rest rooms:** four rest stops remain: S1-RC, S2-RC, S3-RC and FINAL-RC. **PROPOSED:** Miyako stands in each one as a stationary healer. The rest refill already heals the hero; she adds a gesture and one line, with no follow AI and no combat presence.
+> - **Checkpoints (§3, item 6):** drop S4-CP2 from the boss-retry list.
+> - **On-hold picked-Miyako squads (§4.5):** retired. The on-hold pair of existing-robot squads at the start of the final approach stays the fallback if a timed skilled run falls under our own 30+ minute floor.
+> - **XP/scrap:** **842** on every route in both builds (was 1,129 when Miyako was fought).
+> - **Run time (skilled / first-timer, min):** MVP **31.3 / 51.2**, Target **31.3 / 51.1**, plus about +0.1 / +0.3 if players stop to read her rest lines. Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** The 30+ minute floor and 45–60 minute target are our own.
+> **Where this doc disagrees with the v0.7.7 block below, the block wins.** Older lines that mention Miyako as a boss, the picked-Miyako route, Sector 4 or "pick 1 of 9" are kept as history.
+
 > **Status:** the structure is **DECIDED by REX MODE, Jan 1, 2027, 4:19 PM ET**: every sector runs **hallway map → rest checkpoint → hallway map → jump-quest map → printer + boss**, "rinse and repeat, with liberties on size of hallway maps and jump quest maps". Robots fight only in the hallways. Every size, placement and minute is **PROPOSED** for REX MODE's review.
 > **Coordinator calls, 4:36 PM ET, each DECIDED (coordinator), open to change if REX MODE objects:** (1) S2 gets a temporary wall-run and wall-jump trial inside the S2 jump-quest map only, never saved, from a salvaged gear shard picked up at the quest entrance that burns out at the exit; (2) the final approach is hallway → rest → Cradle; (3) S1's skybridge moves after the city; (4) keep the current lengths.
 > **Written by:** Jam Game & Boss Designer (Grok Bot), Jan 1, 2027, America/New_York.

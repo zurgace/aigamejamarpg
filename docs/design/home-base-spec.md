@@ -1,5 +1,15 @@
 # Hero home base spec: growth, scrap wallet, printer and resin caster tiers
 
+> **v0.7.7 — Miyako companion (Jan 1, 2027).** **DECIDED (REX MODE, relayed by coordinator 8:35 PM):** Miyako is no longer a boss. She is the hero's bodyguard and healer, the champion of his own House (`docs/lore.md:64-68`, `:112-116`; `docs/boss-art-answers.md:35-40`). GDD v0.7.7.
+>
+> - **One route:** Sector 4 is cut, so the wallet ends at **842** in MVP and Target (was 1,129 on the main route). With optional caches: **937**; with the Sector 3 pickups too: **1,032**. Tier costs stay printer 100 / 160 / 310 and resin caster 90 / 150 / 330 (1,140 total). Without caches the wallet buys **5 of 6** tiers, and even with all caches it buys five, not six.
+> - **Boss rewards** are 80 / 100 / 120 for slots 1–3. Miyako's 120 reward is retired.
+> - **Growth (PROPOSED):** at most **3** defeated girls (slots 1–3). E1 gallery, E2 caster bay and E3 portrait lounge open as before. **E4, the lantern annex, becomes Miyako's infirmary**, open from the first home-base visit (including the visit after T0), with no trophy and no reveal tied to a defeat. Miyako stands there when the hero visits. The base ends at E1–E3 plus the infirmary on every route.
+> - **Portrait wall:** 8 portraits, one per bride. Miyako is not a bride and gets no portrait frame; she can appear as a figure in the infirmary.
+> - **Travel:** `sector4_postboss` is no longer reachable; remove its base-link entry.
+> - **Run time added by base visits:** the old picked-route figure applies to every route, about +1.2 skilled / +2.1 first-timer.
+> **Where this doc disagrees with the v0.7.7 block below, the block wins.** Older lines that mention Miyako as a boss, the picked-Miyako route, Sector 4 or "pick 1 of 9" are kept as history.
+
 > **Status:** mixed. The structure REX MODE approved at **3:55 PM ET on Jan 1, 2027** ("go with your default", relayed by the coordinator) is marked **DECIDED**. Six follow-up calls are marked **DECIDED (coordinator), open to change if REX MODE objects** (see §0). Remaining tuning (minutes, scope cuts, layout numbers, colours beyond the existing rules) is **PROPOSED** for REX MODE's review.
 > **Written by:** Jam Game & Boss Designer (Grok Bot), Jan 1, 2027, America/Detroit.
 > **Checked against:** `(local)` v0.7.0, `levelup-unlocks-lv3-6.md`, the sector encounter and greybox specs, `sector4-miyako-stretch-spec.md`, `robot-arsenal-spec.md`, `fifteen-minute-check.md`, and `zurgace/aigamejamarpg` `claude-mode` at **`71fb5d9`** (read-only).

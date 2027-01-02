@@ -1,6 +1,12 @@
 # Trailer Beat Sheet — [TITLE]
 
-Revised v2, Jan 1, 2027. For the audio and trailer producer. Based on GDD v0.6.7, `cinematic-spec.md`, the boss specs and the audio docs. This replaces the older trailer plans in the audio folder.
+> **v0.7.7 — Miyako companion (Jan 1, 2027).** **DECIDED (REX MODE, relayed by coordinator 8:35 PM):** Miyako is no longer a boss. She is the hero's bodyguard and healer, the champion of his own House (`docs/lore.md:64-68`, `:112-116`; `docs/boss-art-answers.md:35-40`). GDD v0.7.7.
+>
+> - **No beat changes.** B02 already shows "Eight portrait options", Miyako appears in no beat, and the trailer still ends on B19, the chosen girl's mask reveal. Length stays **59.50 s** with **36.00 s** unedited gameplay.
+> - The handle "REX MODE" in this file is replaced by "REX MODE".
+> **Where this doc disagrees with the v0.7.7 block below, the block wins.** Older lines that mention Miyako as a boss, the picked-Miyako route, Sector 4 or "pick 1 of 9" are kept as history.
+
+Revised v2, Jan 1, 2027. For the audio and trailer producer. Based on GDD v0.6.7, `cinematic-spec.md`, the boss specs and `/workspace/jam-audio/`. This replaces the older trailer plans in the audio folder.
 
 **Length: 59.50 s (3,570 frames at 60 fps), including title and credits. Unedited gameplay: 36.00 s across 10 clips.** This is 6 s more than the required gameplay and 0.5 s less than the maximum length.
 

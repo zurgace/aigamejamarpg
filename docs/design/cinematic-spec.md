@@ -1,5 +1,16 @@
 # Cinematic Spec — Opening, Kidnapping, Boss Intros and Ending
 
+> **v0.7.7 — Miyako companion (Jan 1, 2027).** **DECIDED (REX MODE, relayed by coordinator 8:35 PM):** Miyako is no longer a boss. She is the hero's bodyguard and healer, the champion of his own House (`docs/lore.md:64-68`, `:112-116`; `docs/boss-art-answers.md:35-40`). GDD v0.7.7.
+>
+> - **Pick:** **pick 1 of 8**. Eight portrait frames P1–P8 on the circle; P9 (G9 Miyako) is removed, and the ninth portrait button is removed. **PROPOSED:** Miyako stands at the lounge edge, off the circle, as the hero's bodyguard, with no portrait and no selection.
+> - **Kidnapping:** always seven rivals. The eight-rival picked-Miyako variant, the "The other eight surround {chosen}." card and Operator5 are retired. **PROPOSED:** Miyako does not intervene, because the treaty bars the hero's bodyguards from fighting (`docs/lore.md:52`).
+> - **Sweet scene and ending:** Miyako has no sweet scene and no reunion. Her lines in §2 and the ending table are retired. The ending stays the chosen bride's reunion and mask slip; whether Miyako appears is REX MODE's call (GDD §6.5, options A–C).
+> - **Boss intro:** Miyako's Sector 4 intro and gear-tear are retired. The Heptarch intro always lights **four** operator plinths; plinth 5 stays dark; the picked-G9 intro line is retired.
+> - **New, PROPOSED:** rest-stop beats. When the hero rests at S1-RC, S2-RC, S3-RC or FINAL-RC, Miyako plays `miyako_heal` (repurposed) and says her line (GDD §6.5). No camera lock, no input lock; the line shows as a subtitle.
+> - **Art list:** nine sweet and nine possessive portraits become eight and eight. No Miyako portrait is needed.
+> - **Acceptance:** for all eight picks, hair colour persists, only the chosen girl has the magenta accent, and exactly seven unpicked girls appear as rivals.
+> **Where this doc disagrees with the v0.7.7 block below, the block wins.** Older lines that mention Miyako as a boss, the picked-Miyako route, Sector 4 or "pick 1 of 9" are kept as history.
+
 > **Status:** Build spec for Unity URP, based on GDD **v0.6.4**, `boss-final-heptarch.md` §7 and §11, the sector boss specs and `parallel-work-breakdown.md`. Originally checked against `claude-mode` at `132d539`. Updated for REX MODE's approved Miyako decision (Jan 1, 2027, 1:37 PM ET) from GDD **v0.6.9** and the approved `sector4-miyako-stretch-spec.md`; that update was checked against `claude-mode` at `ee93c44`. This spec keeps all existing timings.
 > **Conventions:** Seconds, 60 FPS reference. Intervals include their start and exclude their end. **Every new timing, camera, line, value and event below is PROPOSED.** Existing event names are kept. Axes: +X right, +Y up, +Z forward.
 > **Music is on hold.** Music entries are placeholders only. Every scene plays completely with SFX, ambience and subtitles, and no timing depends on music.

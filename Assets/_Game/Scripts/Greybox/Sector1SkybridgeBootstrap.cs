@@ -30,6 +30,9 @@ namespace Game.Greybox
             // New order: arrival, hallway A, rest, hallway B, jump quest, printer.
             Deck("Arrival", 0f, 16f, 12f, 0f);
             StructureKit.Place("Assets/_Game/Environment/Sector1/Skybridge/Meshes/s1_arrival_deck_12x12.fbx", new Vector3(0f, 0f, 6f));
+            // Off-lane kit pieces. They stay outside the 4 m lane so the route stays clear.
+            StructureKit.Place("Assets/_Game/Environment/Sector1/Skybridge/Meshes/s1_b4_barrier_low_4x1.fbx", new Vector3(-8.5f, -10f, 48f), 90f, false);
+            StructureKit.Place("Assets/_Game/Environment/Sector1/Skybridge/Meshes/s1_railing_4m.fbx", new Vector3(8.5f, -10f, 56f), 0f, false);
             Ramp("ToCity", 16f, 28f, 12f, 0f, -10f);
             Deck("C1", 28f, 74f, 24f, -10f);
             Deck("S1", 74f, 92f, 18f, -10f);
@@ -232,13 +235,15 @@ namespace Game.Greybox
 
         static void EnsureLight()
         {
-            if (FindAnyObjectByType<Light>() != null)
-                return;
-            var go = new GameObject("Directional Light");
-            var light = go.AddComponent<Light>();
-            light.type = LightType.Directional;
-            light.intensity = 1.3f;
-            go.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+            if (FindAnyObjectByType<Light>() == null)
+            {
+                var go = new GameObject("Directional Light");
+                var light = go.AddComponent<Light>();
+                light.type = LightType.Directional;
+                light.intensity = 1.3f;
+                go.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+            }
+            Game.Flow.GraphicsLook.Apply();
         }
 
         static void Deck(string name, float z0, float z1, float width, float topY, float x = 0f)

@@ -61,14 +61,16 @@ namespace Game.Greybox
 
         void EnsureLighting()
         {
-            if (FindAnyObjectByType<Light>() != null)
-                return;
-            var lightGo = new GameObject("Directional Light");
-            var light = lightGo.AddComponent<Light>();
-            light.type = LightType.Directional;
-            light.intensity = 1.4f;
-            light.shadows = LightShadows.Soft;
-            lightGo.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+            if (FindAnyObjectByType<Light>() == null)
+            {
+                var lightGo = new GameObject("Directional Light");
+                var light = lightGo.AddComponent<Light>();
+                light.type = LightType.Directional;
+                light.intensity = 1.4f;
+                light.shadows = LightShadows.Soft;
+                lightGo.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+            }
+            Game.Flow.GraphicsLook.Apply();
         }
 
         void EnsureArenaGeometry()

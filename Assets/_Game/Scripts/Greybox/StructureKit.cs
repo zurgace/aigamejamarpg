@@ -13,6 +13,7 @@ namespace Game.Greybox
         public static readonly string[] PieceNames =
         {
             "s1_arrival_deck_12x12", "s1_tunnel_lift_24m", "s1_landing_deck_stamina_6x8", "s1_stepping_pad_4x4",
+            "s1_b4_barrier_low_4x1", "s1_railing_4m",
             "s2_trial_pylon_2x4", "s2_w1_wall_14x10", "s2_w1_landing_deck_6x8", "s2_trial_exit_gate_6x6",
             "s3_hall_widen_4to18", "s3_hall_turn90_6x6", "s3_jq_entry_arch_6x6", "s3_landing_deck_stamina_6x8",
             "shared_rest_room_12x12", "shared_rest_pad_2x2", "shared_rest_baselink_console_2x2",

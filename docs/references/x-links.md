@@ -102,6 +102,54 @@ Both are listed in the "Tools NOT Used" section of [`AI_DISCLOSURE.md`](../../AI
 - **Takeaways:** Use it as a hand and finger deformation check when reviewing weapon grips and raised-arm poses.
 - **Status:** Recorded for REX MODE. Not yet applied.
 
+## @tetumemo combat motion
+
+- **Link:** https://x.com/tetumemo/status/2139289349376323754
+- **Shared:** 2027-01-02
+- **What it shows:** Combat motion from a rendered first frame, then pose transfer onto the rig.
+- **Takeaways:** Combat motion from a rendered first frame, then pose transfer onto the rig. Source writeup: https://x.com/EsotericCofe/status/2139148565868126613
+- **Status:** Recorded for REX MODE. Not yet applied.
+
+## @EsotericCofe source writeup
+
+- **Link:** https://x.com/EsotericCofe/status/2139148565868126613
+- **Shared:** 2027-01-02
+- **What it shows:** The source writeup behind the @tetumemo combat-motion post.
+- **Takeaways:** Read this as the source writeup behind the tetumemo post.
+- **Status:** Recorded for REX MODE. Not yet applied.
+
+## @dycwjb5992363 Ajian Motion 6.5.1
+
+- **Link:** https://x.com/dycwjb5992363/status/2139324417801072804
+- **Shared:** 2027-01-02
+- **What it shows:** Ajian Motion 6.5.1, 500 human motion clips.
+- **Takeaways:** Ajian Motion 6.5.1, 500 human motion clips. Keep the MIT notice. Do not use the non-commercial demo character.
+- **Status:** Recorded for REX MODE. Not yet applied.
+
+## @lidamidorin modeling turntables
+
+- **Link:** https://x.com/lidamidorin/status/2139256825778446778
+- **Shared:** 2027-01-02
+- **What it shows:** Modeling reference turntables.
+- **Takeaways:** Modeling reference turntables. Skip any swimsuit reference for this jam.
+- **Status:** Recorded for REX MODE. Not yet applied.
+
+## @gznnk_ shoulder weights
+
+- **Link:** https://x.com/gznnk_/status/2139266349931315213
+- **Shared:** 2027-01-02
+- **What it shows:** Shoulder weights solved from a raised-arm pose so the arm does not collapse.
+- **Takeaways:** Shoulder weights solved from a raised-arm pose so the arm does not collapse.
+- **Status:** Recorded for REX MODE. Not yet applied.
+
+## @watasida_yoo follow-through clip
+
+- **Link:** https://x.com/watasida_yoo/status/2139190403027095700
+- **Shared:** 2027-01-02
+- **What it shows:** A fixed-camera reference clip for hops, jog, and a turn, to check cloth and hair follow-through.
+- **Takeaways:** Fixed-camera reference clip for hops, jog, and a turn, to check cloth and hair follow-through.
+- **Status:** Recorded for REX MODE. Not yet applied.
+
 ## @RealMarvelX web game tools
 
 - **Link:** https://x.com/realmarvelx/status/2138997778479001999
@@ -162,6 +210,12 @@ These 20 repositories come from the @RealMarvelX post. They are web or Three.js 
 - https://x.com/Bondy_888/status/2138836359389552730 — open-source Blender tools for mechanical characters and worn surfaces.
 - https://x.com/KASGAMESTUDIO/status/2138970241103474911 — technique reference for deriving a game rig from an anatomical rig.
 - https://x.com/realmarvelx/status/2138997778479001999 — lists 20 GitHub repos for building a 2D or 3D web game with an AI coding agent.
+- https://x.com/tetumemo/status/2139289349376323754 — combat motion from a rendered first frame, then pose transfer onto the rig.
+- https://x.com/EsotericCofe/status/2139148565868126613 — source writeup behind the tetumemo combat-motion post.
+- https://x.com/dycwjb5992363/status/2139324417801072804 — Ajian Motion 6.5.1, 500 human motion clips.
+- https://x.com/lidamidorin/status/2139256825778446778 — modeling reference turntables. Skip any swimsuit reference for this jam.
+- https://x.com/gznnk_/status/2139266349931315213 — shoulder weights solved from a raised-arm pose so the arm does not collapse.
+- https://x.com/watasida_yoo/status/2139190403027095700 — fixed-camera reference clip for hops, jog, and a turn, to check cloth and hair follow-through.
 - https://github.com/zurgace/aigamejamarpg — public game repository for this jam.
 - https://github.com/zurgace/aigamejamarpg/releases — Windows playtest builds, when a release is published.
 - https://github.com/zurgace/aigamejamarpg/pull/5 — recorded pull request from `claude-mode` toward `main`.

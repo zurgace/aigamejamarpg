@@ -158,6 +158,14 @@ Both are listed in the "Tools NOT Used" section of [`AI_DISCLOSURE.md`](../../AI
 - **Takeaways:** Post about a Rust Blender MCP server for agent control of modelling, materials, UVs, animation, rendering, and export. The repository is https://github.com/EL4CTEO/rust-blender-mcp. Not installed yet.
 - **Status:** Recorded for REX MODE. Not installed.
 
+## @Kong_Hank visual cheat sheets
+
+- **Link:** https://x.com/Kong_Hank/status/2139218124473823558
+- **Shared:** 2027-01-02
+- **What it shows:** Visual Cheat Sheets Vol. 6, 10 stylized fire, magic, and spell VFX tricks, with before and after animated.
+- **Takeaways:** Use it as a VFX timing and shader reference for fire, magic, and spell effects. Keep the effects readable in the stylized look. Do not copy the sheep art.
+- **Status:** Recorded for REX MODE. Not yet applied.
+
 ## @RealMarvelX web game tools
 
 - **Link:** https://x.com/realmarvelx/status/2138997778479001999
@@ -226,6 +234,7 @@ These 20 repositories come from the @RealMarvelX post. They are web or Three.js 
 - https://x.com/gznnk_/status/2139266349931315213 — shoulder weights solved from a raised-arm pose so the arm does not collapse.
 - https://x.com/watasida_yoo/status/2139190403027095700 — fixed-camera reference clip for hops, jog, and a turn, to check cloth and hair follow-through.
 - https://x.com/howtoprompt__/status/2138941956910956679 — post about a Rust Blender MCP server for agent control of modelling, materials, UVs, animation, rendering, and export.
+- https://x.com/Kong_Hank/status/2139218124473823558 — Visual Cheat Sheets Vol. 6, 10 stylized fire, magic, and spell VFX tricks, with before and after animated.
 - https://github.com/zurgace/aigamejamarpg — public game repository for this jam.
 - https://github.com/zurgace/aigamejamarpg/releases — Windows playtest builds, when a release is published.
 - https://github.com/zurgace/aigamejamarpg/pull/5 — recorded pull request from `claude-mode` toward `main`.

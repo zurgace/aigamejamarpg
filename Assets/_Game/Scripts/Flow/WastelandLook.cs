@@ -212,13 +212,16 @@ namespace Game.Flow
                 float z = -20f + i * 18f;
                 float h = 22f + (i % 6) * 6f;
                 float w = 7f + (i % 3) * 2f;
-                var tower = MakeBox(root, "WastelandTower_" + i, new Vector3(x, h * 0.5f - 8f, z), new Vector3(w, h, w * 0.85f), _ruinMat, Ruin);
+                var tower = MakeBox(root, "WastelandTower_" + i, new Vector3(x, 2.2f - 8f, z), new Vector3(w * 1.15f, 4.4f, w), _ruinMat, Ruin);
                 tower.transform.rotation = Quaternion.Euler((i % 4) * 1.5f, i * 17f, (i % 3) * 1.2f);
-                MakeLocalBox(tower.transform, "Wear", new Vector3(0.35f, 0.2f, 0.52f), new Vector3(0.18f, 0.08f, 0.04f), _rustMat, Rust);
+                MakeLocalBox(tower.transform, "Shaft", new Vector3(0f, 0.85f, 0f), new Vector3(0.78f, h / 4.4f * 0.62f, 0.78f), _ruinMat, Ruin);
+                MakeLocalBox(tower.transform, "Setback", new Vector3(-0.04f, 0.85f + h / 4.4f * 0.38f, 0.02f), new Vector3(0.58f, h / 4.4f * 0.22f, 0.56f), _ruinMat, Ruin);
+                MakeLocalBox(tower.transform, "Crown", new Vector3(0.06f, 0.85f + h / 4.4f * 0.52f, -0.03f), new Vector3(0.38f, 0.08f, 0.36f), _deadMat, Dead).transform.localRotation = Quaternion.Euler(8f, 12f, 6f);
+                MakeLocalBox(tower.transform, "Collapse", new Vector3(0.42f, 0.35f, 0.28f), new Vector3(0.28f, 0.22f, 0.26f), _deadMat, Dead).transform.localRotation = Quaternion.Euler(16f, 18f, 20f);
+                MakeLocalBox(tower.transform, "Wear", new Vector3(0.4f, 0.2f, 0.52f), new Vector3(0.08f, 0.18f, 0.04f), _rustMat, Rust);
                 bool live = i % 3 != 0;
-                MakeLocalBox(tower.transform, live ? "LightLive" : "LightDead", new Vector3(0f, 0.15f, 0.52f), new Vector3(0.55f, 0.01f, 0.02f), live ? (i % 2 == 0 ? _cyanMat : _pinkMat) : _deadMat, live ? (i % 2 == 0 ? DullCyan : DullPink) : Dead);
-                if (i % 4 == 0)
-                    MakeLocalBox(tower.transform, "BrokenCap", new Vector3(0.18f, 0.48f, 0.08f), new Vector3(0.45f, 0.06f, 0.4f), _ruinMat, Ruin).transform.localRotation = Quaternion.Euler(18f, 22f, 10f);
+                MakeLocalBox(tower.transform, live ? "LightLive" : "LightDead", new Vector3(0f, 0.55f, 0.52f), new Vector3(0.4f, 0.015f, 0.02f), live ? (i % 2 == 0 ? _cyanMat : _pinkMat) : _deadMat, live ? (i % 2 == 0 ? DullCyan : DullPink) : Dead);
+                MakeLocalBox(tower.transform, "LightDeadGap", new Vector3(0.28f, 0.55f, 0.52f), new Vector3(0.16f, 0.015f, 0.02f), _deadMat, Dead);
             }
         }
 

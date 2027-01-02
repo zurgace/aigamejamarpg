@@ -18,7 +18,7 @@ namespace Game.Greybox
         Transform _hatchLeafA;
         Transform _hatchLeafB;
         Transform _katana;
-        readonly Transform[] _rivals = new Transform[8];
+        readonly Transform[] _rivals = new Transform[7];
         float _time;
         bool _playing;
         bool _sweet;

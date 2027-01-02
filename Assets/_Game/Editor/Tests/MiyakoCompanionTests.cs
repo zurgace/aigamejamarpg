@@ -81,6 +81,28 @@ namespace Game.Tests
             };
             _run.RestoreHomeBaseState(snap);
             Assert.AreEqual("CommandSweep", _run.SignatureAbility);
+            var slots = (string[])typeof(RunState).GetField("_equippedSlots", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(_run);
+            slots[1] = "LanternExchange";
+            slots[2] = "LanternExchange";
+            _run.RestoreHomeBaseState(snap);
+            Assert.IsNull(_run.EquippedAbilityAt(1));
+            Assert.IsNull(_run.EquippedAbilityAt(2));
+        }
+
+        [Test]
+        public void RetiredSector4CheckpointsRemapToTheFinalStartOrHomeBase()
+        {
+            _run.RestoreCheckpoint("S4_CP2", "Sector4_LanternWard", new Vector3(0f, -49.1f, 158f));
+            Assert.AreEqual("K1", _run.CheckpointId);
+            Assert.AreEqual(GameFlow.HomeBaseScene, _run.CheckpointScene);
+
+            _run.MarkSectorDefeated("sector3");
+            _run.RestoreCheckpoint("S4_CP0", "Sector4_LanternWard", new Vector3(0f, -47.1f, 4f));
+            Assert.AreEqual("FINAL_START", _run.CheckpointId);
+            Assert.AreEqual(GameFlow.FinalScene, _run.CheckpointScene);
+            Assert.AreEqual(new Vector3(0f, 0.9f, -120.5f), _run.CheckpointPosition);
+            Assert.AreEqual(GameFlow.FinalScene, RunState.RemapRetiredScene("Sector4_LanternWard"));
+            Assert.AreEqual(GameFlow.FinalScene, GameFlow.RemapForLoad("Sector4_LanternWard"));
         }
 
         [Test]

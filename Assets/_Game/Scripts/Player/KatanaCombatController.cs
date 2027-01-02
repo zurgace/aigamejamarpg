@@ -63,11 +63,9 @@ namespace Game.Player
         float _pistonCooldown;
         float _lanternCooldown;
         float _lanternStartup;
-        float _lanternHpAtStart;
         float _lanternHealed;
         ICombatTarget _lanternMark;
         float _lanternMarkLeft;
-        float _lanternTick;
         float _pistonTimer;
         int _pistonPhase;
         bool _pistonHit;

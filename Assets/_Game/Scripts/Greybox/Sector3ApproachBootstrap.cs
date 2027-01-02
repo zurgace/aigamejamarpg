@@ -156,14 +156,14 @@ namespace Game.Greybox
             Put("s3_lane_4x6", 194f);
             CheckpointPad(194f);
             Checkpoint("C2", At(194f, 3f) + Vector3.up * 0.9f, At(194f, 3f) + Vector3.up);
-            PlaceCentre("s3_cache_platform_4x4", At(194f, 3f, -27f, 7f), Heading(194f));
+            PlaceCache("s3_e", 30, At(194f, 3f, -27f, 7f), Heading(194f));
 
             Put("s3_lane_4x4", 200f);
             Lift("L3", 204f, -40f);
             Put("s3_lane_4x6", 208f);
             PlaceRing(214f, "S3_R2");
             float outward = Outward(214f);
-            PlaceCentre("s3_cache_platform_4x4", At(214f, 12f, null, outward * 12f), Heading(214f));
+            PlaceCache("s3_o4", 35, At(214f, 12f, null, outward * 12f), Heading(214f));
             Put("s3_lane_4x4", 226f);
             Put("s3_s3c_takeoff_ramp_4x8", 230f);
             BuildS3C();
@@ -227,7 +227,7 @@ namespace Game.Greybox
             Dive("S3_D_DiveEdge", dive + Forward(Heading(264f)) * 2f + Vector3.up * 0.2f);
             Vector3 cache = dive + Forward(Heading(264f)) * 4f;
             cache.y = -46f;
-            PlaceCentre("s3_cache_platform_4x4", cache, Heading(264f));
+            PlaceCache("s3_d", 30, cache, Heading(264f));
             Hard("S3_D_HardLanding", cache);
         }
 
@@ -235,7 +235,7 @@ namespace Game.Greybox
         {
             NoLedge(PlaceEntry("s3_s3f_wall_16m", At(294f, 5.6f, null, 2f), Heading(294f) + 90f, true, true));
             NoLedge(PlaceEntry("s3_s3f_wall_16m", At(294f, 0.4f, null, 18f), Heading(294f) - 90f, true, true));
-            PlaceCentre("s3_cache_platform_4x4", At(294f, 3f, null, 20f), Heading(294f));
+            PlaceCache("s3_f", 30, At(294f, 3f, null, 20f), Heading(294f));
         }
 
         void PlaceRing(float route, string id)
@@ -384,6 +384,19 @@ namespace Game.Greybox
         GameObject PlaceEntry(string piece, Vector3 entry, float yaw, bool collide = true, bool wallRun = false)
         {
             return Place(piece, entry, yaw, collide, wallRun);
+        }
+
+        void PlaceCache(string cacheId, int amount, Vector3 centre, float yaw)
+        {
+            var platform = PlaceCentre("s3_cache_platform_4x4", centre, yaw);
+            var cache = GreyboxPlay.Box(cacheId, centre + Vector3.up * 0.6f, Vector3.one, new Color(0.95f, 0.79f, 0.30f));
+            cache.GetComponent<Collider>().isTrigger = true;
+            var pickup = cache.AddComponent<ScrapPickup>();
+            pickup.cacheId = cacheId;
+            pickup.amount = amount;
+            pickup.collectRadius = 1.2f;
+            if (platform != null)
+                cache.transform.SetParent(platform.transform, true);
         }
 
         GameObject PlaceCentre(string piece, Vector3 centre, float yaw, bool collide = true, bool lift = false)

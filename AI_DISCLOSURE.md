@@ -4486,3 +4486,12 @@ Jan 1, 2027 (America/Detroit): added Floor, Balanced, and Heavy look options, a 
 - Human input: Elf (The Nose Knows) reviewed Claude Code's suggestions in chat and approved writing them up. Elf then chose to keep nine Houses and make Miyako the bodyguard instead of a boss.
 - AI use: Claude Code compared the lore with the GDD, reviewed the placeholder art, suggested the changes and wrote the text, including how Miyako fits the treaty, death screen lines, robot explanations and House crests.
 - No images, audio or 3D models were generated.
+
+# AI disclosure entry: Miyako companion and Sector 4 cut (2027-01-02)
+
+Jan 2, 2027 (America/Detroit).
+
+- Commits: PR #10 (`073ce5c`, `064da1a`), GDD v0.7.8 docs (`e125adb`), and the Sector 4 deletion plus final-approach patrols (`95f2908`).
+- Tools: Grok Build cloud agent (Grok 4.7) wrote the Unity code, tests, and the `MiyakoModels` Resources catalog. Grok Bot wrote the designer docs in `docs/GDD.md`, `docs/design/`, and `docs/trailer/trailer-beat-sheet.md`.
+- AI use in the catalog and tests: the catalog YAML and the EditMode tests `MiyakoCompanionTests` and `FinalPatrolTests` were written by the Grok Build cloud agent. The catalog only references the existing Miyako outfit and staff models.
+- No new images, audio, or models were generated.

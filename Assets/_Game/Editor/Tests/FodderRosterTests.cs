@@ -77,8 +77,8 @@ namespace Game.Tests
             Assert.AreEqual(937, RouteTotal(false, true, true));
             Assert.AreEqual(842, RouteTotal(true, true, false));
             Assert.AreEqual(937, RouteTotal(true, true, true));
-            Assert.AreEqual(1032, RouteTotal(false, true, true) + 95);
-            Assert.AreEqual(1032, RouteTotal(true, true, true) + 95);
+            Assert.AreEqual(1032, RouteTotal(false, true, true) + 30 + 35 + 30);
+            Assert.AreEqual(1062, RouteTotal(true, true, true) + 30 + 35 + 30 + 30);
             Assert.AreEqual(RouteTotal(false, false, false), RouteTotal(true, false, false));
             AssertSwapKeepsDrops(false);
             AssertSwapKeepsDrops(true);

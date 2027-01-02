@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Game.Greybox
 {
     /// <summary>
-    /// Places home-base growth modules. Each room stays hidden until its girl is defeated.
+    /// Places home-base growth modules. E1, E2 and E3 stay hidden until their sector is cleared. The infirmary is open from the first visit.
     /// </summary>
     public static class HomeBaseGrowth
     {
@@ -45,12 +45,9 @@ namespace Game.Greybox
                 StructureKit.Place(Root + "hb_trophy_plinth_1x1.fbx", new Vector3(11.55f, 0.16f, 12f), -90f);
             if (e2)
                 StructureKit.Place(Root + "hb_trophy_plinth_1x1.fbx", new Vector3(-11.55f, 0f, 10.5f), 90f);
-            if (e4)
-                StructureKit.Place(Root + "hb_trophy_plinth_1x1.fbx", new Vector3(-11.55f, 0.16f, 26f), 90f);
 
             PlacePanel("E1_Panel", new Vector3(7f, 0f, 12f), e1);
-            PlacePanel("E2_Panel", new Vector3(-7f, 0f, 12f), e2);
-            PlacePanel("E4_Panel", new Vector3(-7f, 0f, 26f), e4);
+            PlacePanel("E2_Panel", new Vector3(-13.2f, 0f, 12f), e2);
 
             int printerTier = run != null ? run.PrinterTier : 0;
             int casterTier = run != null ? run.CasterTier : 0;

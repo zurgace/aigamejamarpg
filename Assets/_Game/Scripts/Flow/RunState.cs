@@ -379,11 +379,50 @@ namespace Game.Flow
 
         public bool HasCheckpoint(string scene) => _sceneCheckpoints.ContainsKey(scene);
 
+        public static string RemapRetiredScene(string scene)
+        {
+            if (scene != "Sector4_LanternWard")
+                return scene;
+            var run = Instance;
+            if (run != null && run.SectorDefeated("sector3"))
+                return GameFlow.FinalScene;
+            return GameFlow.HomeBaseScene;
+        }
+
+        void RemapRetiredCheckpoint(ref string id, ref string scene, ref Vector3 position)
+        {
+            bool retired = scene == "Sector4_LanternWard" || (!string.IsNullOrEmpty(id) && id.StartsWith("S4_"));
+            if (!retired)
+                return;
+            if (SectorDefeated("sector3"))
+            {
+                id = "FINAL_START";
+                scene = GameFlow.FinalScene;
+                position = new Vector3(0f, 0.9f, -120.5f);
+            }
+            else
+            {
+                id = "K1";
+                scene = GameFlow.HomeBaseScene;
+                position = new Vector3(0f, 0.9f, 4f);
+            }
+        }
+
         public void UseCheckpointForScene(string scene)
         {
+            scene = RemapRetiredScene(scene);
             CheckpointScene = scene;
-            if (_sceneCheckpoints.TryGetValue(scene, out var position))
-                CheckpointPosition = position;
+            if (_sceneCheckpointIds.TryGetValue(scene, out var remappedId) && remappedId != null && remappedId.StartsWith("S4_"))
+            {
+                string retiredId = remappedId;
+                string checkpointScene = scene;
+                Vector3 retiredPosition = _sceneCheckpoints.TryGetValue(scene, out var stored) ? stored : CheckpointPosition;
+                RemapRetiredCheckpoint(ref retiredId, ref checkpointScene, ref retiredPosition);
+                RestoreCheckpoint(retiredId, checkpointScene, retiredPosition);
+                return;
+            }
+            if (_sceneCheckpoints.TryGetValue(scene, out var checkpointPosition))
+                CheckpointPosition = checkpointPosition;
             else if (scene == GameFlow.BossScene)
                 CheckpointPosition = new Vector3(0f, 0.9f, -6f);
             else if (scene == GameFlow.Sector1Scene)
@@ -560,6 +599,7 @@ namespace Game.Flow
 
         public void RestoreCheckpoint(string id, string scene, Vector3 position)
         {
+            RemapRetiredCheckpoint(ref id, ref scene, ref position);
             CheckpointId = id;
             CheckpointScene = scene;
             CheckpointPosition = position;
@@ -629,6 +669,9 @@ namespace Game.Flow
             snap.levels = new int[_ownedAbilities.Count];
             for (int i = 0; i < _ownedAbilities.Count; i++)
                 snap.levels[i] = AbilityLevel(_ownedAbilities[i]);
+            snap.finalPatrolHealed = FinalPatrolHealed;
+            snap.clearedSquads = new string[_clearedSquads.Count];
+            _clearedSquads.CopyTo(snap.clearedSquads);
             return snap;
         }
 
@@ -661,6 +704,18 @@ namespace Game.Flow
             }
             if (string.IsNullOrEmpty(SignatureAbility) && _ownedAbilities.Count > 0)
                 SignatureAbility = _ownedAbilities[_ownedAbilities.Count - 1];
+            for (int i = 1; i < _equippedSlots.Length; i++)
+            {
+                if (_equippedSlots[i] == "LanternExchange")
+                    _equippedSlots[i] = null;
+            }
+            if (snap.finalPatrolHealed)
+                FinalPatrolHealed = true;
+            if (snap.clearedSquads != null)
+            {
+                for (int i = 0; i < snap.clearedSquads.Length; i++)
+                    MarkSquadCleared(snap.clearedSquads[i]);
+            }
             WalletChanged?.Invoke();
         }
 
@@ -799,5 +854,7 @@ namespace Game.Flow
         public string signature;
         public string[] abilities;
         public int[] levels;
+        public bool finalPatrolHealed;
+        public string[] clearedSquads;
     }
 }

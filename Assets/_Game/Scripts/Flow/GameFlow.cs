@@ -24,7 +24,12 @@ namespace Game.Flow
             PrinterStation.FinishOrClearPending();
             PrinterStation.ResetStatics();
             Time.timeScale = 1f;
-            SceneManager.LoadScene(sceneName);
+            SceneManager.LoadScene(RemapForLoad(sceneName));
+        }
+
+        public static string RemapForLoad(string sceneName)
+        {
+            return RunState.RemapRetiredScene(sceneName);
         }
 
         public static void QuitGame()

@@ -1,0 +1,6 @@
+---
+description: Project context and agent rules
+alwaysApply: true
+---
+
+Follow AGENTS.md at the repo root, and read docs/PROJECT_CONTEXT.md first.

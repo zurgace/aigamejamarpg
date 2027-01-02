@@ -1,10 +1,23 @@
 # Hero home base spec: growth, scrap wallet, printer and resin caster tiers
 
+> **v0.7.8 — REX MODE's decisions (Jan 2, 2027).** **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**:
+>
+> 1. Sector 4 is **cut entirely**: Lantern Ward, Lantern Span, its three squads and the fight. The cut is final.
+> 2. Miyako is a **stationary healer at the rest stops and the infirmary, with voiced lines**.
+> 3. Her kit is **retired with no replacement**.
+> 4. **Ending A:** Miyako stays out, and the bride's mask slip is unchanged.
+> 5. **Add the two held final-approach squads now.** `FINAL_P1` and `FINAL_P2` are in every run and every build: 18 robots, about **+2.0 min skilled / +3.2 min first-timer**, **no XP and no scrap**. Total stays **842**.
+> 6. The Pairing Lounge is the **engagement setting**; picking a girl means picking the House the hero marries into (`docs/lore.md:117`).
+>
+> **Run time (skilled / first-timer, min):** MVP **33.3 / 54.4**, Target **33.3 / 54.3**. Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** The 30+ minute floor and 45–60 minute target are our own, not jam rules.
+>
+> **This v0.7.8 block overrides any older line in this document, including the v0.7.7 block.** GDD v0.7.8 is the main reference.
+
 > **v0.7.7 — Miyako companion (Jan 1, 2027).** **DECIDED (REX MODE, relayed by coordinator 8:35 PM):** Miyako is no longer a boss. She is the hero's bodyguard and healer, the champion of his own House (`docs/lore.md:64-68`, `:112-116`; `docs/boss-art-answers.md:35-40`). GDD v0.7.7.
 >
-> - **One route:** Sector 4 is cut, so the wallet ends at **842** in MVP and Target (was 1,129 on the main route). With optional caches: **937**; with the Sector 3 pickups too: **1,032**. Tier costs stay printer 100 / 160 / 310 and resin caster 90 / 150 / 330 (1,140 total). Without caches the wallet buys **5 of 6** tiers, and even with all caches it buys five, not six.
+> - **One route:** the v0.7.8 final-approach squads drop no scrap. Sector 4 is cut, so the wallet ends at **842** in MVP and Target (was 1,129 on the main route). With optional caches: **937**; with the Sector 3 pickups too: **1,032**. Tier costs stay printer 100 / 160 / 310 and resin caster 90 / 150 / 330 (1,140 total). Without caches the wallet buys **5 of 6** tiers, and even with all caches it buys five, not six.
 > - **Boss rewards** are 80 / 100 / 120 for slots 1–3. Miyako's 120 reward is retired.
-> - **Growth (PROPOSED):** at most **3** defeated girls (slots 1–3). E1 gallery, E2 caster bay and E3 portrait lounge open as before. **E4, the lantern annex, becomes Miyako's infirmary**, open from the first home-base visit (including the visit after T0), with no trophy and no reveal tied to a defeat. Miyako stands there when the hero visits. The base ends at E1–E3 plus the infirmary on every route.
+> - **Growth (v0.7.8; Miyako's infirmary is decided):** at most **3** defeated girls (slots 1–3). E1 gallery, E2 caster bay and E3 portrait lounge open as before. **E4, the lantern annex, becomes Miyako's infirmary**, open from the first home-base visit (including the visit after T0), with no trophy and no reveal tied to a defeat. Miyako stands there when the hero visits. The base ends at E1–E3 plus the infirmary on every route.
 > - **Portrait wall:** 8 portraits, one per bride. Miyako is not a bride and gets no portrait frame; she can appear as a figure in the infirmary.
 > - **Travel:** `sector4_postboss` is no longer reachable; remove its base-link entry.
 > - **Run time added by base visits:** the old picked-route figure applies to every route, about +1.2 skilled / +2.1 first-timer.
@@ -335,7 +348,7 @@ Assumed visits: one base round trip after each defeated girl, plus one from the 
 - Every route stays far above the 15-minute FAQ floor.
 - The picked route clears our own 30-minute floor with the final-approach visit: **30.133 min**. Without that visit it is **29.833 min**.
 
-**Coordinator decision — DECIDED (coordinator), open to change if REX MODE objects:** no extra squad is un-held. Both Option A squads (9 + 9 robots), and Options B and C, stay on hold.
+**Coordinator decision — DECIDED (coordinator), open to change if REX MODE objects:** no extra squad is un-held. Both Option A squads (9 + 9 robots), and Options B and C, were held. **Overridden in v0.7.8 — DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator):** both Option A squads are added now for every pick as `FINAL_P1` and `FINAL_P2` (GDD §9.3). Options B and C are dropped.
 
 | Picked-Miyako route, skilled | Calculation | Minutes |
 |---|---|---:|
@@ -352,7 +365,7 @@ Assumed visits: one base round trip after each defeated girl, plus one from the 
 
 First-timer: 45.6 + 39.2 / 60 = 46.253; plus 4 × 0.5 base visits and 3 × 0.2 for rooms = **48.853**, or **48.9** from the rounded 46.3. With no extra squads the picked route still ends at **842 XP**.
 
-Base visits are optional, so the 0.133 min (8 s) margin depends on the player making all four visits. If a timed playtest is under 30.0 min, the first fallback is the **first** Option A squad only (9 robots, no XP or wallet scrap). These are static estimates, not timed runs.
+Base visits are optional, so the 0.133 min (8 s) margin depends on the player making all four visits. **v0.7.8:** both Option A squads are now built into every run, with no XP or wallet scrap; this paragraph is otherwise history. These are static estimates, not timed runs.
 - First-timer estimates stay inside 45–60 on both routes.
 
 ### 5.3 Unity build order (cheapest first, PROPOSED)

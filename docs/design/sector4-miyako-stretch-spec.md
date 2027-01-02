@@ -1,4 +1,4 @@
-> **SUPERSEDED — v0.7.7, Jan 1, 2027.** **DECIDED (REX MODE, relayed by coordinator 8:35 PM):** Miyako is no longer a boss. She is the hero's bodyguard and healer, the champion of his own House (`docs/lore.md:64-68`, `:112-116`). **PROPOSED:** Sector 4, the Lantern Ward, is cut from the route, and the pick is 1 of 8. This document is kept as history only; do not build from it. Current design: GDD v0.7.7 §6.5 and §8.5, and `unity-brief-miyako-companion.md` for retiring the Sector 4 and Miyako boss code.
+> **SUPERSEDED — v0.7.7, Jan 1, 2027.** **DECIDED (REX MODE, relayed by coordinator 8:35 PM):** Miyako is no longer a boss. She is the hero's bodyguard and healer, the champion of his own House (`docs/lore.md:64-68`, `:112-116`). **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**: Sector 4 is **cut entirely**, and the cut is final; the pick is 1 of 8. This document is kept as history only; do not build from it. Current design: GDD v0.7.7 §6.5 and §8.5, and `unity-brief-miyako-companion.md` for retiring the Sector 4 and Miyako boss code.
 
 # APPROVED — Stretch Sector 4 and Miyako (G9), Pickable Ninth Boss — Build Spec
 
@@ -395,6 +395,9 @@ Baseline from `fifteen-minute-check.md` §3: **28.3 min skilled** and **45.6 min
 - Whether menus, cutscenes and retries count toward the 15 minutes is **unconfirmed (check Discord #submission-support)**.
 
 ### 6.1 Extra time for the picked-Miyako route only (PROPOSED — do not build)
+
+> **v0.7.8 — DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator):** the two Option A squads are now **required in every run**, as `FINAL_P1` and `FINAL_P2`. Current composition, placement and triggers: GDD §9.3. The Miyako-only condition and her ward-patrol lines below are not used. Options B and C remain unused.
+
 
 **Status: PROPOSED, Jan 1, 2027.** Nothing here is approved or built. The picked-Miyako route is **28.3 min skilled / 45.6 min first-timer**, 1.7 min under **our own** 30+ minute skilled floor. Each option below is built only when `RunState.ChosenId == "G9"`; the other eight picks, which take 33.7 / 53.9 min, are unchanged. Times and costs are design estimates at `6c0b4da`. Robots use the existing rate of **6.0 s skilled / 9.6 s first-timer** per robot (`fifteen-minute-check.md` §3).
 

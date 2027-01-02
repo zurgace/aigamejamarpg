@@ -1,10 +1,23 @@
 # Stolen signature moves — spec
 
+> **v0.7.8 — REX MODE's decisions (Jan 2, 2027).** **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**:
+>
+> 1. Sector 4 is **cut entirely**: Lantern Ward, Lantern Span, its three squads and the fight. The cut is final.
+> 2. Miyako is a **stationary healer at the rest stops and the infirmary, with voiced lines**.
+> 3. Her kit is **retired with no replacement**.
+> 4. **Ending A:** Miyako stays out, and the bride's mask slip is unchanged.
+> 5. **Add the two held final-approach squads now.** `FINAL_P1` and `FINAL_P2` are in every run and every build: 18 robots, about **+2.0 min skilled / +3.2 min first-timer**, **no XP and no scrap**. Total stays **842**.
+> 6. The Pairing Lounge is the **engagement setting**; picking a girl means picking the House the hero marries into (`docs/lore.md:117`).
+>
+> **Run time (skilled / first-timer, min):** MVP **33.3 / 54.4**, Target **33.3 / 54.3**. Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** The 30+ minute floor and 45–60 minute target are our own, not jam rules.
+>
+> **This v0.7.8 block overrides any older line in this document, including the v0.7.7 block.** GDD v0.7.8 is the main reference.
+
 > **v0.7.7 — Miyako companion (Jan 1, 2027).** **DECIDED (REX MODE, relayed by coordinator 8:35 PM):** Miyako is no longer a boss. She is the hero's bodyguard and healer, the champion of his own House (`docs/lore.md:64-68`, `:112-116`; `docs/boss-art-answers.md:35-40`). GDD v0.7.7.
 >
-> - **Lantern Exchange (`LanternExchange`) is retired.** §3.9, its row in the move table, its cost and refund rows, its clip and its two open questions (mark colour; storage) are history. Do not fix its bugs (findings 5 and 10–13); remove or disable the move instead. See `unity-brief-miyako-companion.md`.
+> - **Lantern Exchange (`LanternExchange`) is retired with no replacement (v0.7.8).** §3.9, its row in the move table, its cost and refund rows, its clip and its two open questions (mark colour; storage) are history. Do not fix its bugs (findings 5 and 10–13); remove or disable the move instead. See `unity-brief-miyako-companion.md`.
 > - **Slots:** a run grants at most three abilities, from Sector 1, Sector 2 and Sector 3, in acquisition order. Slots stay **1 (MVP) / 3 (Target)**; storage is only needed if a later addition brings a fourth ability. The "4 (Miyako fought, stretch)" row is history.
-> - **Miyako's healing** now happens only through the rest-stop refill, where she stands as the checkpoint healer (PROPOSED).
+> - **Miyako's healing** now happens only through the rest-stop refill, where she stands as the checkpoint healer and speaks voiced lines (v0.7.8).
 > **Where this doc disagrees with the v0.7.7 block below, the block wins.** Older lines that mention Miyako as a boss, the picked-Miyako route, Sector 4 or "pick 1 of 9" are kept as history.
 
 > **Status:** PROPOSED tuning for review by REX MODE (REX MODE) and the coordinator. The build itself is **DECIDED by REX MODE, 4:25 PM ET, Jan 1, 2027**: "yes" to building the stolen signature moves as real moves.

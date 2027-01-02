@@ -1,11 +1,24 @@
 # 15-Minute Gameplay Floor Check — Default Route
 
+> **v0.7.8 — REX MODE's decisions (Jan 2, 2027).** **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**:
+>
+> 1. Sector 4 is **cut entirely**: Lantern Ward, Lantern Span, its three squads and the fight. The cut is final.
+> 2. Miyako is a **stationary healer at the rest stops and the infirmary, with voiced lines**.
+> 3. Her kit is **retired with no replacement**.
+> 4. **Ending A:** Miyako stays out, and the bride's mask slip is unchanged.
+> 5. **Add the two held final-approach squads now.** `FINAL_P1` and `FINAL_P2` are in every run and every build: 18 robots, about **+2.0 min skilled / +3.2 min first-timer**, **no XP and no scrap**. Total stays **842**.
+> 6. The Pairing Lounge is the **engagement setting**; picking a girl means picking the House the hero marries into (`docs/lore.md:117`).
+>
+> **Run time (skilled / first-timer, min):** MVP **33.3 / 54.4**, Target **33.3 / 54.3**. Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** The 30+ minute floor and 45–60 minute target are our own, not jam rules.
+>
+> **This v0.7.8 block overrides any older line in this document, including the v0.7.7 block.** GDD v0.7.8 is the main reference.
+
 > **v0.7.7 — Miyako companion (Jan 1, 2027).** **DECIDED (REX MODE, relayed by coordinator 8:35 PM):** Miyako is no longer a boss. She is the hero's bodyguard and healer, the champion of his own House (`docs/lore.md:64-68`, `:112-116`; `docs/boss-art-answers.md:35-40`). GDD v0.7.7.
 >
 > - **Route:** the route without Sector 4 is now the only route. The intro is **pick 1 of 8**.
-> - **Current estimates (skilled / first-timer, min):** MVP **31.3 / 51.2**, Target **31.3 / 51.1**, plus about +0.1 / +0.3 if players read Miyako's rest lines. Static estimates, not timed runs.
-> - Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** Both builds clear it by about 16 min (skilled) and 36 min (first-timer), with a clear start (title and pick) and finish (ending).
-> - The **30+ minute** floor and **45–60 minute** target are our own, not jam rules. Skilled runs clear 30 by about 1.3 min. If a timed run falls under 30, the fallback is the on-hold pair of existing-robot squads at the start of the final approach (+2.0 / +3.2, no XP).
+> - **Current estimates (skilled / first-timer, min), v0.7.8:** MVP **33.3 / 54.4**, Target **33.3 / 54.3**, including `FINAL_P1` and `FINAL_P2`, plus about +0.1 / +0.3 if players stop for Miyako's voiced rest lines. Static estimates, not timed runs.
+> - Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** Both builds clear it by about 18 min (skilled) and 39 min (first-timer), with a clear start (title and pick) and finish (ending).
+> - The **30+ minute** floor and **45–60 minute** target are our own, not jam rules. Skilled runs clear 30 by about 3.3 min. The two final-approach squads are part of every run.
 > **Where this doc disagrees with the v0.7.7 block below, the block wins.** Older lines that mention Miyako as a boss, the picked-Miyako route, Sector 4 or "pick 1 of 9" are kept as history.
 
 *Written with Grok Bot, Jan 1, 2027. Log Grok Bot in AI_DISCLOSURE.md.*
@@ -33,7 +46,7 @@ Official sources:
 | Miyako picked: skilled, no deaths | **28.3 min** | **+13.3 min** | 1.7 min short | 16.7 min below 45 |
 | Miyako picked: first-timer | **45.6 min** | **+30.6 min** | Clears by 15.6 min | Inside the target |
 
-**PROPOSED, not built:** for the picked-Miyako route only, two existing-robot squads at the start of the final approach (18 robots, no XP, 0.5 person-days) would add **2.0 min skilled / 3.2 min first-timer**, for **30.3 / 48.8 min**, still ending at 842 XP and level 10; see [sector4-miyako-stretch-spec.md](sector4-miyako-stretch-spec.md) §6.1. The estimates in this check do not include it.
+**Adopted in v0.7.8 — DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator):** two squads at the start of the final approach, `FINAL_P1` and `FINAL_P2` (18 robots, no XP or scrap), for **every pick** in MVP and Target. They add **2.0 min skilled / 3.2 min first-timer**, for MVP **33.3 / 54.4** and Target **33.3 / 54.3**, still ending at 842 XP/scrap and level 10 (GDD §9.3). Earlier baseline tables in this check do not include them; add the time once when comparing.
 
 - On the shorter Miyako-picked route, the skilled estimate can be **47%** shorter before it reaches 15 minutes. The first-timer estimate can be **67%** shorter.
 - Even QA's earlier published figures alone, **25.5 min skilled and 41.5 min first clear**, clear 15 minutes by 10.5 and 26.5 minutes. QA's older pre-Sector 2 figures, **20.5 and 33**, also clear it, by 5.5 and 18 minutes.
@@ -260,7 +273,7 @@ Lower time priorities that improve the run:
 - Add the third boss to the kidnapping and correct the lineup card by reading the saved lineup.
 - Implement the missing level-up moves in sequence, starting with Light 4 and dash strike. This improves variety more than length.
 
-Fixes 2 and 3 remain. Together they would add roughly **2.0 min skilled and 3.1 min first-timer**, for about **30.3 and 48.7 min** on the Miyako-picked route, if their effects are treated as additive. Fix 1 is already included and must not be added again. Combining extra robots with higher health increases the effect further, so apply one change at a time and measure. GDD §11 says that if playtests fall under our internal 30 minutes, the preferred larger addition is the stretch Sector 4 (about 8 min) rather than padding.
+Fixes 2 and 3 remain. Together they would add roughly **2.0 min skilled and 3.1 min first-timer**, for about **30.3 and 48.7 min** on the Miyako-picked route, if their effects are treated as additive. Fix 1 is already included and must not be added again. Combining extra robots with higher health increases the effect further, so apply one change at a time and measure. **v0.7.8:** Sector 4 is cut permanently. The two final-approach squads above are now part of every run, so this older paragraph of fixes must not be added on top of them again.
 
 ## 7. How to confirm
 

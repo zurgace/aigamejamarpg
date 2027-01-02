@@ -1,5 +1,18 @@
 # Combined animation clip list — hero and bosses
 
+> **v0.7.8 — REX MODE's decisions (Jan 2, 2027).** **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**:
+>
+> 1. Sector 4 is **cut entirely**: Lantern Ward, Lantern Span, its three squads and the fight. The cut is final.
+> 2. Miyako is a **stationary healer at the rest stops and the infirmary, with voiced lines**.
+> 3. Her kit is **retired with no replacement**.
+> 4. **Ending A:** Miyako stays out, and the bride's mask slip is unchanged.
+> 5. **Add the two held final-approach squads now.** `FINAL_P1` and `FINAL_P2` are in every run and every build: 18 robots, about **+2.0 min skilled / +3.2 min first-timer**, **no XP and no scrap**. Total stays **842**.
+> 6. The Pairing Lounge is the **engagement setting**; picking a girl means picking the House the hero marries into (`docs/lore.md:117`).
+>
+> **Run time (skilled / first-timer, min):** MVP **33.3 / 54.4**, Target **33.3 / 54.3**. Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** The 30+ minute floor and 45–60 minute target are our own, not jam rules.
+>
+> **This v0.7.8 block overrides any older line in this document, including the v0.7.7 block.** GDD v0.7.8 is the main reference.
+
 > **v0.7.7 — Miyako companion (Jan 1, 2027).** **DECIDED (REX MODE, relayed by coordinator 8:35 PM):** Miyako is no longer a boss. She is the hero's bodyguard and healer, the champion of his own House (`docs/lore.md:64-68`, `:112-116`; `docs/boss-art-answers.md:35-40`). GDD v0.7.7.
 >
 > | Clip | v0.7.7 action |
@@ -7,7 +20,7 @@
 > | `miyako_curse_bolt`, `miyako_staff_strike`, `miyako_lantern_burst`, `miyako_intro` | **Retired** with her boss fight |
 > | `miyako_sweet`, `miyako_reunion` | **Retired**; she is not a bride |
 > | `hero_ability_lantern_exchange` | **Retired** with Lantern Exchange |
-> | `miyako_heal` | **Repurposed** as her rest-stop healing gesture (PROPOSED) |
+> | `miyako_heal` | **Repurposed** as her rest-stop healing gesture; plays with her voiced lines (v0.7.8) |
 > | `miyako_rest_idle` | **New, optional, PROPOSED:** idle with staff planted, for rest rooms and the infirmary; can reuse a shared girl idle |
 >
 > Miyako's clip count drops from 7 + 1 hero ability to 1 repurposed + 1 optional. The count table row for Miyako is history.

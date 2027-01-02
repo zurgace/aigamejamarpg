@@ -1,8 +1,21 @@
 # Fodder robot roster — Dog, Bear, Spider, Knight, Boar and Hawk — PROPOSED tuning
 
+> **v0.7.8 — REX MODE's decisions (Jan 2, 2027).** **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**:
+>
+> 1. Sector 4 is **cut entirely**: Lantern Ward, Lantern Span, its three squads and the fight. The cut is final.
+> 2. Miyako is a **stationary healer at the rest stops and the infirmary, with voiced lines**.
+> 3. Her kit is **retired with no replacement**.
+> 4. **Ending A:** Miyako stays out, and the bride's mask slip is unchanged.
+> 5. **Add the two held final-approach squads now.** `FINAL_P1` and `FINAL_P2` are in every run and every build: 18 robots, about **+2.0 min skilled / +3.2 min first-timer**, **no XP and no scrap**. Total stays **842**.
+> 6. The Pairing Lounge is the **engagement setting**; picking a girl means picking the House the hero marries into (`docs/lore.md:117`).
+>
+> **Run time (skilled / first-timer, min):** MVP **33.3 / 54.4**, Target **33.3 / 54.3**. Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** The 30+ minute floor and 45–60 minute target are our own, not jam rules.
+>
+> **This v0.7.8 block overrides any older line in this document, including the v0.7.7 block.** GDD v0.7.8 is the main reference.
+
 > **v0.7.7 — Miyako companion (Jan 1, 2027).** **DECIDED (REX MODE, relayed by coordinator 8:35 PM):** Miyako is no longer a boss. She is the hero's bodyguard and healer, the champion of his own House (`docs/lore.md:64-68`, `:112-116`; `docs/boss-art-answers.md:35-40`). GDD v0.7.7.
 >
-> - **S4 slots retired:** the Sector 4 squads S4-S1, S4-S2 and S4-S3 are off the route with Sector 4 (PROPOSED cut). Their v0.7.4 substitutions (Dog, Spider, Knight, Bear) and v0.7.6 substitutions (Boar, Hawk) no longer appear anywhere. Every new robot is still introduced by the end of Sector 3, and each still repeats in the final approach, so no robot loses its introduction.
+> - **S4 slots retired:** the Sector 4 squads S4-S1, S4-S2 and S4-S3 are off the route with Sector 4 (permanent cut, v0.7.8). Their v0.7.4 substitutions (Dog, Spider, Knight, Bear) and v0.7.6 substitutions (Boar, Hawk) are removed with them. Every new robot is still introduced by the end of Sector 3, and each still repeats in the final approach, so no robot loses its introduction.
 > - **Optional Spider side branch:** only the **S3-D** cache branch remains; S4-O1 is cut.
 > - **Totals:** **842** XP/scrap on every route in both builds. Level 10 (840) still arrives at final-approach squad 2.
 > - **Run time (skilled / first-timer, min):** MVP **31.3 / 51.2**, Target **31.3 / 51.1**, the old picked-route figures.
@@ -727,8 +740,73 @@ These clips are additional to §9. Procedural break-apart handles 0-HP death wit
 2. **Closed:** both are introduced in the two waves of `S3-S3`, in both builds. **DECIDED (REX MODE, 5:20 PM, via designer chat).**
 3. **Elf:** approve or adjust the proposed Hawk accent **#3F647D** and optional Boar accent **#A88D52**.
 
+## 13. v0.7.8 — final-approach patrol squads
+
+**DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator):** add these two squads now, in **MVP and Target**, for every pick. They are required, not a fallback. Slot mapping and placement are **PROPOSED** tuning.
+
+| Squad ID | Wave 1 — starts 0.8 s after the player enters the arena trigger | Wave 2 — starts when every wave-1 robot is defeated | Total |
+|---|---|---|---:|
+| **`FINAL_P1`** | 1 Dog + 3 Strikers + 1 Gunner (5) | 1 Spider + 1 Knight + 1 Dog + 1 Gunner (4) | 9 robots, 325 HP |
+| **`FINAL_P2`** | 1 Bear + 1 Dog + 2 Strikers + 1 Gunner (5) | 1 Boar + 1 Hawk + 1 Dog + 1 Striker (4) | 9 robots, 345 HP |
+
+- **Composition limits:** at most one Bear, one Spider, one Knight, one Boar and one Hawk per squad. Together the two squads use all six new fodder types. Every one of them has already been introduced by the end of Sector 3, so no new introduction is needed.
+- **Tokens:** both waves use `maxAttackers` 2 and a 30-frame gap, with one attack pool per squad across both waves. At most **2** attackers at once; at most **1** ranged attacker and at most **1** red attack, both scene-wide. A Spider Filament bolt takes a normal token and the ranged token. Each red attack takes a normal token and the red slot. No robot uses two red moves in a row. At most one token holder may be outside the camera view.
+- **Travelling attacks:** only one at a time among Boar Pass, Hawk Talon dive and Crashing stoop, Dog Pounce and Low rush, and Bear Shoulder charge. The Boar holds its token across both passes. The Hawk must be visible before it receives a token.
+- **Cleanup:** clearing a squad, player death and reset release all tokens and clear hostile effects. The two squads never run at the same time.
+- **Death:** every robot dies at 0 HP. A posture-broken robot still offers the optional bonus deathblow.
+
+**Slots.** Build the base robots, then apply these substitutions in `FodderRoster` for both builds. If a new robot is disabled, its slot uses the base robot; rewards remain zero either way.
+
+| Squad | Wave | Slot ID | Base robot | Robot spawned (both builds) | Offset from spawn origin (x, z) |
+|---|---:|---|---|---|---|
+| `FINAL_P1` | 1 | `FINAL_P1_Striker_A` | Striker | Dog | (-4, 2) |
+| `FINAL_P1` | 1 | `FINAL_P1_Striker_B` | Striker | Striker | (0, 2) |
+| `FINAL_P1` | 1 | `FINAL_P1_Striker_C` | Striker | Striker | (4, 2) |
+| `FINAL_P1` | 1 | `FINAL_P1_Striker_D` | Striker | Striker | (-2, 5) |
+| `FINAL_P1` | 1 | `FINAL_P1_Gunner_A` | Gunner | Gunner | (6, 8) |
+| `FINAL_P1` | 2 | `FINAL_P1_Gunner_B` | Gunner | Spider | (-6, 6) |
+| `FINAL_P1` | 2 | `FINAL_P1_Striker_E` | Striker | Knight | (0, 4) |
+| `FINAL_P1` | 2 | `FINAL_P1_Striker_F` | Striker | Dog | (4, 5) |
+| `FINAL_P1` | 2 | `FINAL_P1_Gunner_C` | Gunner | Gunner | (6, 8) |
+| `FINAL_P2` | 1 | `FINAL_P2_Striker_A` | Striker | Bear | (0, 2) |
+| `FINAL_P2` | 1 | `FINAL_P2_Striker_B` | Striker | Dog | (-4, 2) |
+| `FINAL_P2` | 1 | `FINAL_P2_Striker_C` | Striker | Striker | (4, 2) |
+| `FINAL_P2` | 1 | `FINAL_P2_Striker_D` | Striker | Striker | (-2, 5) |
+| `FINAL_P2` | 1 | `FINAL_P2_Gunner_A` | Gunner | Gunner | (6, 8) |
+| `FINAL_P2` | 2 | `FINAL_P2_Striker_E` | Striker | Boar | (0, 6) |
+| `FINAL_P2` | 2 | `FINAL_P2_Striker_F` | Striker | Hawk | (-4, 4) |
+| `FINAL_P2` | 2 | `FINAL_P2_Striker_G` | Striker | Dog | (4, 3) |
+| `FINAL_P2` | 2 | `FINAL_P2_Striker_H` | Striker | Striker | (2, 8) |
+
+**Placement and triggers**
+
+- **Deck:** extend the approach backward in `Cradle_Chamber`, for every pick and both builds. Add a flat deck **22 × 44 m**, X −11 to 11 and **Z −124 to −80**, floor top Y = 0; it joins the existing approach floor at Z −80 (`Greybox/CradleChamberBootstrap.cs:124`). Close the back at Z −124 and close the two shoulder gaps where the 22 m deck meets the existing 16 m corridor. Side walls are 8 m tall. There are no open edges and no traversal requirement.
+- **Start:** the player now starts at **(0, 0.9, −120.5)**, checkpoint **`FINAL_START`**.
+
+| Squad | Arena (entry → exit barrier) | Arena trigger centre (size 22 × 12 × 3 m) | Spawn origin |
+|---|---|---|---|
+| `FINAL_P1` | Z −117 → −101 (16 m) | (0, 4, −113.5) | (0, 0, −111) |
+| `FINAL_P2` | Z −97 → −81 (16 m) | (0, 4, −93.5) | (0, 0, −91) |
+
+- **Spider anchors:** two wall anchors in the `FINAL_P1` arena, at X −10.8 and +10.8, Y 2.8, Z −106 and −103 respectively, visible from its entrance.
+- **Triggers:** each squad's exit barrier is closed before the fight starts, so the squad cannot be skipped. Entering the full-width arena trigger closes the entry barrier and starts wave 1 after 0.8 s. Wave 2 uses `OnWaveCleared`. Clearing wave 2 opens both barriers and records the squad as cleared. `FINAL_P2` also requires `FINAL_P1` to be cleared before it can latch.
+- **Between the squads:** checkpoint **`FINAL_P_MID`** at Z −99.5, with the player respawning at (0, 0.9, −99.5). Use 22 m-wide checkpoint triggers on this deck.
+- **After `FINAL_P2`:** restore **30 HP** once, capped at max HP, with no XP. Then the player walks onto the existing approach at Z −80 and continues through `FINAL_S1` → `FINAL_S2` → FINAL-RC (Miyako) → Cradle. The existing checkpoint `FINAL_APPROACH` at Z −74 stays as it is.
+- **Retry:** death restarts only an uncleared squad, from `FINAL_START` or `FINAL_P_MID`. A cleared squad stays cleared and is not respawned.
+- **Story:** no new cutscene. The old Miyako lines about her ward patrols are retired. The squads are patrols of the seven rival Houses.
+
+**Rewards**
+
+- **No XP and no scrap.** Neither squad drops scrap, and neither gives a clear bonus, on a normal 0-HP kill or on a bonus deathblow. Use `SquadDirector.SuppressScrap`, because the game credits scrap and XP together (`Flow/RunState.cs:402-408`).
+- **Total unchanged: 842 XP/scrap** on every route in MVP and Target. The player enters the final approach with 727, stays at 727 after both new squads, reaches level 9 at `FINAL_S1` (781) and level 10 at `FINAL_S2` (842).
+- **Hypothetical:** if these squads paid normal scrap, they would add **172** (78 + 74 from robots, plus two clear bonuses of 10), for **1,014**. This is not used.
+- **Wallet and tiers unchanged:** 842 without optional caches, 937 with optional caches, 1,032 with the Sector 3 pickups too. Printer tiers cost 100 / 160 / 310 and resin caster tiers 90 / 150 / 330, 1,140 for all six. The player can still buy **5 of 6**, not all six.
+- **Other combat drops:** perfect parries (+6 mana), bonus deathblows (+15 mana) and the existing ~25% refill drop stay as for other fodder. None of these is XP or scrap.
+
 ## AI tools used
 
 - Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: fodder roster design, balance calculations and documentation. Add to `AI_DISCLOSURE.md` when these documents are committed. The placeholder models are already disclosed in the repository's `AI_DISCLOSURE.md` at `f716ecc`.
 - Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: updated fodder deaths to 0 HP, optional deathblows, coordinator decisions and run-time estimates for GDD v0.7.5. Add to `AI_DISCLOSURE.md` when committed.
 - Grok Bot (Jam Game & Boss Designer), Jan 1, 2027: v0.7.6 Boar and Hawk roster addendum. Add to `AI_DISCLOSURE.md` when committed.
+
+- Grok Bot (Jam Game & Boss Designer): v0.7.8 final-approach patrol squads, Jan 2, 2027.

@@ -1,12 +1,25 @@
 # Cinematic Spec — Opening, Kidnapping, Boss Intros and Ending
 
+> **v0.7.8 — REX MODE's decisions (Jan 2, 2027).** **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**:
+>
+> 1. Sector 4 is **cut entirely**: Lantern Ward, Lantern Span, its three squads and the fight. The cut is final.
+> 2. Miyako is a **stationary healer at the rest stops and the infirmary, with voiced lines**.
+> 3. Her kit is **retired with no replacement**.
+> 4. **Ending A:** Miyako stays out, and the bride's mask slip is unchanged.
+> 5. **Add the two held final-approach squads now.** `FINAL_P1` and `FINAL_P2` are in every run and every build: 18 robots, about **+2.0 min skilled / +3.2 min first-timer**, **no XP and no scrap**. Total stays **842**.
+> 6. The Pairing Lounge is the **engagement setting**; picking a girl means picking the House the hero marries into (`docs/lore.md:117`).
+>
+> **Run time (skilled / first-timer, min):** MVP **33.3 / 54.4**, Target **33.3 / 54.3**. Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** The 30+ minute floor and 45–60 minute target are our own, not jam rules.
+>
+> **This v0.7.8 block overrides any older line in this document, including the v0.7.7 block.** GDD v0.7.8 is the main reference.
+
 > **v0.7.7 — Miyako companion (Jan 1, 2027).** **DECIDED (REX MODE, relayed by coordinator 8:35 PM):** Miyako is no longer a boss. She is the hero's bodyguard and healer, the champion of his own House (`docs/lore.md:64-68`, `:112-116`; `docs/boss-art-answers.md:35-40`). GDD v0.7.7.
 >
 > - **Pick:** **pick 1 of 8**. Eight portrait frames P1–P8 on the circle; P9 (G9 Miyako) is removed, and the ninth portrait button is removed. **PROPOSED:** Miyako stands at the lounge edge, off the circle, as the hero's bodyguard, with no portrait and no selection.
 > - **Kidnapping:** always seven rivals. The eight-rival picked-Miyako variant, the "The other eight surround {chosen}." card and Operator5 are retired. **PROPOSED:** Miyako does not intervene, because the treaty bars the hero's bodyguards from fighting (`docs/lore.md:52`).
-> - **Sweet scene and ending:** Miyako has no sweet scene and no reunion. Her lines in §2 and the ending table are retired. The ending stays the chosen bride's reunion and mask slip; whether Miyako appears is REX MODE's call (GDD §6.5, options A–C).
+> - **Sweet scene and ending:** Miyako has no sweet scene and no reunion. Her lines in §2 and the ending table are retired. Ending A is final (v0.7.8): Miyako stays out, and the chosen bride's reunion and mask slip are unchanged.
 > - **Boss intro:** Miyako's Sector 4 intro and gear-tear are retired. The Heptarch intro always lights **four** operator plinths; plinth 5 stays dark; the picked-G9 intro line is retired.
-> - **New, PROPOSED:** rest-stop beats. When the hero rests at S1-RC, S2-RC, S3-RC or FINAL-RC, Miyako plays `miyako_heal` (repurposed) and says her line (GDD §6.5). No camera lock, no input lock; the line shows as a subtitle.
+> - **Rest-stop beats (v0.7.8):** When the hero rests at S1-RC, S2-RC, S3-RC or FINAL-RC, Miyako plays `miyako_heal` (repurposed) and says her voiced line (GDD §6.5). No camera lock, no input lock; the line shows as a subtitle.
 > - **Art list:** nine sweet and nine possessive portraits become eight and eight. No Miyako portrait is needed.
 > - **Acceptance:** for all eight picks, hair colour persists, only the chosen girl has the magenta accent, and exactly seven unpicked girls appear as rivals.
 > **Where this doc disagrees with the v0.7.7 block below, the block wins.** Older lines that mention Miyako as a boss, the picked-Miyako route, Sector 4 or "pick 1 of 9" are kept as history.
@@ -70,18 +83,33 @@ Use GDD §6.2.1. The lounge is a cutscene set; the player does not walk here.
 
 ### 2.3 Arrival — 4.0 s
 
+**Engagement framing — DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator):** the Pairing Lounge is where the hero becomes engaged. Picking a girl means picking the House he marries into (`docs/lore.md:117`). The wording below is **PROPOSED**. Keep the location name "Pairing Lounge" and all timings. All characters are clearly adults; the engagement is shown as a formal alliance.
+
+| Moment | v0.7.8 text |
+|---|---|
+| Arrival location card, 1.0–2.5 s | **"Pairing Lounge"**, with **"The top of the tower. Tomorrow is the wedding."** beneath |
+| Pick screen heading | **"Pick 1 of 8"** |
+| Pick prompt | **"Choose the House you will marry into."** |
+| Detail panel, in addition to name, style and one-line intro | **"House {name}"** |
+| Confirm button | **"Become engaged to {name}"** |
+| Sweet scene, small card 0.5–4.5 s, upper left, clear of the subtitle | **"Engaged to {name} of House {name}"** |
+| Kidnapping text card, 0.3–2.8 s (MVP text-card version and greybox flow) | **"The seven rival Houses surround your bride, {chosen}."** |
+| Kidnapping operator line, 15.0–19.8 s | **"We'll take {chosen} to the cradle. Fight alone; the treaty says so."** |
+| Kidnapping final caption, 24.2–26.0 s, MVP and Target | **"Treaty: cross their lands and defeat their champions to win her back."** |
+| T0 objective | **"Find your bride, {chosen}."** |
+
 | Time | Camera | Blocking and UI | Audio and events |
 |---|---|---|---|
-| 0.0–1.0 | C1, fade from black | Hero at H. Nine portrait frames visible | `OnCinematicStarted("arrival")`; `amb_lounge_air_loop`. Music: `MUS_LOUNGE` (placeholder) |
-| 1.0–2.5 | C1 | Location card, upper left: **"Pairing Lounge"**, with **"The top of the tower."** beneath. Hero lifts his head toward the display | `lounge_display_on_01` **new**: soft display chime |
+| 0.0–1.0 | C1, fade from black | Hero at H. Eight portrait frames visible | `OnCinematicStarted("arrival")`; `amb_lounge_air_loop`. Music: `MUS_LOUNGE` (placeholder) |
+| 1.0–2.5 | C1 | Location card, upper left: **"Pairing Lounge"**, with **"The top of the tower. Tomorrow is the wedding."** beneath. Hero lifts his head toward the display | `lounge_display_on_01` **new**: soft display chime |
 | 2.5–4.0 | C1 | Location card fades out; hero stays at H | — |
 | 4.0 | C1 | Enable the pick overlay | `OnCinematicEnded("arrival", false)`; `OnLoungePickOpened` |
 
 Target: C1 may begin 0.6 m behind its listed position and settle onto it by 3.0 s. MVP: hold C1 fixed, or show a still portrait collage with the same location card.
 
-### 2.4 Pick 1 of 9 — player-paced
+### 2.4 Pick 1 of 8 — player-paced
 
-**MVP layout:** nine portrait buttons along the bottom, in one row of nine or two rows of five and four. The ninth button is **Miyako**. Each shows her portrait and name. A detail panel on the right shows a larger portrait, name, fighting style and one-line intro. Do not preview the resulting boss lineup.
+**MVP layout:** eight portrait buttons along the bottom, in one row of eight or two rows of four. Miyako has no button. Each shows her portrait and name. A detail panel on the right shows a larger portrait, name, **"House {name}"**, fighting style and one-line intro. Do not preview the resulting boss lineup.
 
 **Target:** the same overlay. The focused 3D portrait frame brightens, and a girl with a finished model may appear as a portrait projection inside her frame.
 
@@ -89,34 +117,34 @@ Keep the existing two-step confirmation from `FlowScene`, because confirming loc
 
 1. **Focus:** arrows, WASD, D-pad, left stick or mouse hover moves focus. Start on Lian. Focus wraps. Show the one-line intro immediately and scale the focused button to 1.05 over 0.10 s. Fire existing `OnSelectionHover(girlId)` once per change and play `select_hover_01`–`09`, mapped to G1–G9. `select_hover_09` is **new**; until it exists, Miyako uses `select_hover_01`. The focus cue is purple `#8E5BD8`.
 2. **Select:** Confirm (Enter, Space, gamepad A / Cross) or a click marks a provisional selection with a purple border and a check mark. The player can still select another girl.
-3. **Confirm:** the confirm button is disabled until a girl is selected and reads **"Choose {name}"**.
+3. **Confirm:** the confirm button is disabled until a girl is selected and reads **"Become engaged to {name}"**.
 4. **On confirmation:** resolve the fixed slots **once**, including the interim substitute fallback if needed (GDD §7.2), save `RunLineup`, and fire existing `OnGirlSelected(girlId)`. Play `select_confirm_01` and disable the overlay. Further input cannot reroll the lineup.
 5. **Magenta accent:** over the first 0.5 s of the sweet scene, apply magenta **`#E83BD0`** (proposed hex; GDD §14 reserves magenta for the chosen girl but gives no hex). Use a thin rim light on her, a magenta line under her subtitle name and a magenta ring on her portrait. Do not tint her whole outfit or edit shared base materials. Only the confirmed girl receives it. Reset it when a new run starts.
 
-Prompt: **"Choose one of nine."** This replaces the current text saying rivals are drawn from the seed.
+Prompt: **"Choose the House you will marry into."** This replaces the current text saying rivals are drawn from the seed.
 
 | Girl | Style label | One-line intro (UI) | Sweet scene line | Sweet gesture (Target) |
 |---|---|---|---|---|
-| G1 Lian | Duelist | A proud commander who measures everyone by their character. | "I accept. Stand with me, and we'll see this through together." | Formal nod, hand over her chest |
-| G2 Rhea | Brawler | A loud, warm forge fighter who treats strangers like future friends. | "Ha! Good choice. I'll fix whatever you break." | Big grin and an open-handed wave |
-| G3 Astra | Conductor | A calm star-navigator who always knows which way is home. | "Of everyone in this room, I'm glad it's you." | Small smile; her astrolabe disc settles |
-| G4 Noa | Brawler | A blunt, friendly gunfighter who's always up for a fair contest. | "All right, partner. Let's see where this goes." | Friendly two-finger salute |
-| G5 Kaede | Duelist | A polite, precise swordswoman who listens before she speaks. | "Thank you. I'd like to stay by your side." | Small polite bow |
-| G6 Iris | Sky acrobat | A sky acrobat who thinks standing still wastes a perfectly good floor. | "You picked me! I'll show you the best view in the tower." | Quick bounce in place and a wave |
-| G7 Vela | Conductor | An inventor with a gadget for everything, and a few things nobody asked about. | "Oh, wonderful! There's so much I want to show you." | Pushes up her glasses and smiles |
-| G8 Mireille | Duelist | A charming fencer who turns an ordinary hello into a ceremony. | "What a lovely choice. Shall we share the first dance?" | Small ballet step and a curtsy |
+| G1 Lian | Duelist | A proud commander who measures everyone by their character. | "I accept. Tomorrow, you marry into my House. Stand with me." | Formal nod, hand over her chest |
+| G2 Rhea | Brawler | A loud, warm forge fighter who treats strangers like future friends. | "Ha! Engaged to me, then. My House will fix whatever you break." | Big grin and an open-handed wave |
+| G3 Astra | Conductor | A calm star-navigator who always knows which way is home. | "Of all the alliances here, I'm glad you chose my House." | Small smile; her astrolabe disc settles |
+| G4 Noa | Brawler | A blunt, friendly gunfighter who's always up for a fair contest. | "All right, fiancé. Let's see how our Houses get along." | Friendly two-finger salute |
+| G5 Kaede | Duelist | A polite, precise swordswoman who listens before she speaks. | "Thank you. My House welcomes you, and I will stand beside you." | Small polite bow |
+| G6 Iris | Sky acrobat | A sky acrobat who thinks standing still wastes a perfectly good floor. | "My House! Our wedding view will be the best in the tower." | Quick bounce in place and a wave |
+| G7 Vela | Conductor | An inventor with a gadget for everything, and a few things nobody asked about. | "Oh, wonderful! My House has so much to show its newest member." | Pushes up her glasses and smiles |
+| G8 Mireille | Duelist | A charming fencer who turns an ordinary hello into a ceremony. | "A lovely union. Save me the first dance tomorrow." | Small ballet step and a curtsy |
 | G9 Miyako | Staff healer | A capable healer who complains while she patches you up. | "You picked me? ...Well. Stay close, then." | Looks away, then nods reluctantly |
 
 These lines follow the working personalities in GDD §6.1, which are still unconfirmed.
 
-### 2.5 Sweet scene — 5.0 s
+### 2.5 Engagement scene (formerly sweet scene) — 5.0 s
 
 | Time | Camera | Blocking and UI | Audio and events |
 |---|---|---|---|
 | 0.0–0.5 | C1 | For C1 only, fade out **P5** and the hero, which block the centre line. Chosen girl appears at **(0, 0, 0)**, facing −Z, in her normal outfit. Apply her magenta accent | `OnCinematicStarted("sweet")`; `OnChosenAccentChanged(girlId, true)`; `lounge_chosen_appear_01` **new** |
-| 0.5–1.0 | C1 | She smiles toward the hero | `OnCinematicExpression(girlId, sweet)` |
+| 0.5–1.0 | C1 | She smiles toward the hero. Upper-left card from 0.5 to 4.5 s: **"Engaged to {name} of House {name}"** | `OnCinematicExpression(girlId, sweet)` |
 | 1.0–4.5 | C1 | She performs her gesture and speaks | Her sweet line; `OnCinematicSubtitle(girlId, lineKey)` |
-| 4.5–5.0 | C1 | Hold her smile. The other eight portraits dim slightly | — |
+| 4.5–5.0 | C1 | Hold her smile. The other seven portraits dim slightly | — |
 | 5.0 | Hard cut to C2 | Restore hero visibility and start the kidnapping | `OnCinematicEnded("sweet", false)` |
 
 MVP: her portrait at the centre mark in C1, or a full-screen card with her portrait, magenta border and the same line. Target: C1 may also show a non-interactive portrait inset at the right edge so her smile reads at C1's distance; remove it at 5.0 s.
@@ -145,18 +173,18 @@ Chosen girl G stays at **(0, 0, 0)**, facing −Z, with her magenta accent. She 
 
 | Time | Camera | Blocking | Dialogue and cards | Audio |
 |---|---|---|---|---|
-| **0.0–3.0** | C2 | Portrait display fades out during 0.0–1.0 s. Target: seven rivals appear at radius 4.6 m on their radial lines and close in to 3.6 m by 2.0 s. MVP: all seven are at 3.6 m on the cut. G looks from one rival to another; hero at H straightens | MVP text-card version only: **"The other seven surround {chosen}."** from 0.3 to 2.8 s | Stop `MUS_LOUNGE`; start `MUS_KIDNAPPING` (placeholders). `lounge_rival_appear_01` **new** at 0.0; footsteps 0.2–2.0 |
+| **0.0–3.0** | C2 | Portrait display fades out during 0.0–1.0 s. Target: seven rivals appear at radius 4.6 m on their radial lines and close in to 3.6 m by 2.0 s. MVP: all seven are at 3.6 m on the cut. G looks from one rival to another; hero at H straightens | MVP text-card version only: **"The seven rival Houses surround your bride, {chosen}."** from 0.3 to 2.8 s | Stop `MUS_LOUNGE`; start `MUS_KIDNAPPING` (placeholders). `lounge_rival_appear_01` **new** at 0.0; footsteps 0.2–2.0 |
 | **3.0–7.0** | C2 | R1 steps inward from 3.0 to 3.6 s, to radius 2.25 m, and **stays there** | **3.2–6.8 s:** R1 kidnapping line. Card **3.4–6.6 s**: **"Sector 1 — Skybridge Causeway"** and her name | Her quiet signature cue (GDD §6.6) at 3.0; `lounge_sector_card_01` **new** at 3.4 |
 | **7.0–11.0** | C2 | R2 steps inward from 7.0 to 7.6 s and stays | **7.2–10.8 s:** R2 kidnapping line. Card **7.4–10.6 s**: **"Sector 2 — Foundry Stacks"** and her name | Same pattern |
 | **11.0–15.0** | C2 | R3 steps inward from 11.0 to 11.6 s and stays. All three bosses are at 2.25 m | **11.2–14.8 s:** R3 kidnapping line. Card **11.4–14.6 s**: **"Sector 3 — Crown Spire"** and her name | Same pattern |
-| **15.0–16.0** | C2 | **All three bosses step back together**, 1.35 m, from 2.25 m to 3.6 m. R4 raises a hand toward the ceiling. Drone begins descending from the docking ring at Y = 6 m. Operators stay at 3.6 m | **15.0–19.8 s:** R4: **"We'll take {chosen} down to the cradle. The rest of you, hold your sectors."** | `capture_drone_hover_loop` starts at 15.0 |
+| **15.0–16.0** | C2 | **All three bosses step back together**, 1.35 m, from 2.25 m to 3.6 m. R4 raises a hand toward the ceiling. Drone begins descending from the docking ring at Y = 6 m. Operators stay at 3.6 m | **15.0–19.8 s:** R4: **"We'll take {chosen} to the cradle. Fight alone; the treaty says so."** | `capture_drone_hover_loop` starts at 15.0 |
 | **16.0–20.0** | C2 | Bosses are at 3.6 m at **16.0 s**. Drone descends and narrows to radius **1.2 m**, enclosing G in a light field covering Y = 0–2.2 m, fully closed at **20.0 s**. G raises her hands to chest height. Hero takes half a step forward to (0, 0, −7.6) | Same operator line | `capture_drone_tractor_01` at 17.5 |
 | **20.0–20.6** | C2 | The 4 m hatch opens. Its two leaves each slide 2 m along ±Z. Disable the floor collider as opening starts | Clear operator subtitle | `lounge_hatch_open_01` **new** |
 | **20.6–22.4** | C2 | At **20.6 s** the hatch is fully open. Drone carries G straight down, reaching **(0, −4, 0)** at **22.4 s**. Both fade into the dark near the end of the descent. G looks toward the hero. Hero reaches out with his astral left hand; a few constellation threads stretch toward her and dissolve before reaching her | **20.6–22.4 s:** G's short abduction line | `capture_drone_flyoff_01` at 20.6 |
 | **22.4–23.0** | C2 | Hide G and the drone. Hatch closes over 0.6 s and is **fully closed at 23.0 s**. Restore the floor collider | Clear subtitle | `lounge_hatch_close_01` **new** |
 | **23.0–24.2** | C3 | Katana, still in its scabbard, slips from the +X wall rack at (11.875, 1.5, 0) and lands at **(10, 0, 0)** by 23.6 s | None | `lounge_rack_release_01` **new** at 23.0; `lounge_katana_drop_01` **new** at 23.6 |
-| **24.2–26.0** | Target: **C4**. MVP: hold **C3** | Target: hero lowers his left hand, turns toward the +X wall and closes that hand into a fist. MVP: hold on the katana on the floor | MVP caption: **"He has to find {chosen}."** Target: none | Lower ambience by about 6 dB at 24.2. No hero voice |
-| **26.0** | **Smash cut**, picture and sound | Cut directly to T0. Hero stands at **(0, 0, 2)**, facing +Z, katana equipped. The pickup happened between shots. He never passes through the hatch | UI objective in T0: **"Find {chosen}."** for 3.0 s | Hard-stop lounge audio; start T0 ambience. Music: `MUS_T0` (placeholder) |
+| **24.2–26.0** | Target: **C4**. MVP: hold **C3** | Target: hero lowers his left hand, turns toward the +X wall and closes that hand into a fist. MVP: hold on the katana on the floor | MVP and Target caption: **"Treaty: cross their lands and defeat their champions to win her back."** | Lower ambience by about 6 dB at 24.2. No hero voice |
+| **26.0** | **Smash cut**, picture and sound | Cut directly to T0. Hero stands at **(0, 0, 2)**, facing +Z, katana equipped. The pickup happened between shots. He never passes through the hatch | UI objective in T0: **"Find your bride, {chosen}."** for 3.0 s | Hard-stop lounge audio; start T0 ambience. Music: `MUS_T0` (placeholder) |
 
 - The hatch never opens while any boss is inside radius 3.6 m. If a long frame crosses several beats, place every boss at 3.6 m before opening it.
 - Do not use `capture_impact_01`; the drone does not strike her.
@@ -250,6 +278,8 @@ Normal completion and skipping call the same function, which runs once: stop lou
 - **Defeat continuity:** after a sector boss's final deathblow, including Miyako's (§11.4), play the existing 2.5 s gear-tear beat unchanged (GDD §2.2), framed on the hero's astral hand and her armor or weapon gear. She remains fully clothed in her plug suit. The **Heptarch Engine has no gear-tear** and goes directly to §6.
 
 ## 6. Ending
+
+**Ending A — final — DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator):** Miyako stays out of the ending. Do not place her in the Cradle Chamber during the ending, and play none of her lines there. The chosen bride's reunion and mask slip, including every personal line, shot and timing below, are unchanged.
 
 ### 6.1 Staging
 
@@ -376,6 +406,10 @@ Checked at `132d539`.
 
 ## 10. Acceptance checks
 
+- [ ] The arrival, pick screen and engagement scene use the v0.7.8 engagement text in §2.3, and each of the eight brides says her v0.7.8 engagement line.
+- [ ] For every pick, Miyako is absent from the ending, and the bride's mask slip is unchanged.
+- [ ] Miyako's rest-stop and infirmary lines play as voiced lines with subtitles, without locking input.
+
 - [ ] For all nine picks: hair colour persists, only the chosen girl has the magenta accent, and only unpicked main girls appear as rivals: seven rivals when a main girl is picked, eight when Miyako is picked.
 - [ ] Picking a main girl plays the Sector 4 intro, banter and Miyako's gear-tear. Picking Miyako skips Sector 4, lights plinths 1–5 in the finale and plays her reunion and mask-slip ending.
 - [ ] Picking Lian, Iris and Astra shows the saved replacement boss and its sector card.
@@ -386,7 +420,7 @@ Checked at `132d539`.
 - [ ] First and repeat views follow §7; pause works; no duplicate scene loads or events.
 - [ ] Everything works with music disabled.
 
-## 11. Miyako — approved, pickable ninth girl
+## 11. Miyako — history only (superseded; she is the hero's bodyguard and healer)
 
 **APPROVED — REX MODE, relayed by coordinator, Jan 1, 2027, 1:37 PM ET.** Miyako is added and pickable. The pick screen is **1 of 9**. Sector 4, the **Lantern Ward**, sits between the **Sector 3 post-boss printer** and the **drop shaft**. Picking Miyako skips Sector 4 and lights **plinth 5** in the finale. Her curse damage **can kill**. The **Heptarch Engine remains the final boss**. Sector 4 is still built as the stretch sector after Target, but the lounge shows all nine girls. If Sector 4 is not ready when a run starts, the saved run skips it and keeps the normal Sector 3 end comm and final-approach comms.
 

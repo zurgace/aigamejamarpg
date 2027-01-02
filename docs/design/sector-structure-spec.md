@@ -1,13 +1,26 @@
 # Sector structure spec: hallway → rest → hallway → jump quest → printer + boss
 
+> **v0.7.8 — REX MODE's decisions (Jan 2, 2027).** **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**:
+>
+> 1. Sector 4 is **cut entirely**: Lantern Ward, Lantern Span, its three squads and the fight. The cut is final.
+> 2. Miyako is a **stationary healer at the rest stops and the infirmary, with voiced lines**.
+> 3. Her kit is **retired with no replacement**.
+> 4. **Ending A:** Miyako stays out, and the bride's mask slip is unchanged.
+> 5. **Add the two held final-approach squads now.** `FINAL_P1` and `FINAL_P2` are in every run and every build: 18 robots, about **+2.0 min skilled / +3.2 min first-timer**, **no XP and no scrap**. Total stays **842**.
+> 6. The Pairing Lounge is the **engagement setting**; picking a girl means picking the House the hero marries into (`docs/lore.md:117`).
+>
+> **Run time (skilled / first-timer, min):** MVP **33.3 / 54.4**, Target **33.3 / 54.3**. Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** The 30+ minute floor and 45–60 minute target are our own, not jam rules.
+>
+> **This v0.7.8 block overrides any older line in this document, including the v0.7.7 block.** GDD v0.7.8 is the main reference.
+
 > **v0.7.7 — Miyako companion (Jan 1, 2027).** **DECIDED (REX MODE, relayed by coordinator 8:35 PM):** Miyako is no longer a boss. She is the hero's bodyguard and healer, the champion of his own House (`docs/lore.md:64-68`, `:112-116`; `docs/boss-art-answers.md:35-40`). GDD v0.7.7.
 >
-> - **Route (PROPOSED):** Title → Pairing Lounge (**pick 1 of 8**) → kidnapping → T0 → home base → Sector 1 → Sector 2 → Sector 3 → Sector 3 post-boss printer → drop shaft → final approach (hallway → rest → Cradle). **Sector 4 is cut** from the route, as the lore asks (`docs/lore.md:114`). §4.4 (Sector 4 — Lantern Ward) is superseded, including the Lantern Span jump quest and the S4-RC rest room.
-> - **Rest rooms:** four rest stops remain: S1-RC, S2-RC, S3-RC and FINAL-RC. **PROPOSED:** Miyako stands in each one as a stationary healer. The rest refill already heals the hero; she adds a gesture and one line, with no follow AI and no combat presence.
+> - **Route (v0.7.8: Sector 4 cut is final):** Title → Pairing Lounge (**pick 1 of 8**) → kidnapping → T0 → home base → Sector 1 → Sector 2 → Sector 3 → Sector 3 post-boss printer → drop shaft → final approach (hallway → rest → Cradle). **Sector 4 is cut** from the route, as the lore asks (`docs/lore.md:114`). §4.4 (Sector 4 — Lantern Ward) is superseded, including the Lantern Span jump quest and the S4-RC rest room.
+> - **Rest rooms:** four rest stops remain: S1-RC, S2-RC, S3-RC and FINAL-RC. Miyako stands in each one as a stationary healer (v0.7.8). The rest refill already heals the hero; she adds a gesture and one voiced line, with no follow AI and no combat presence.
 > - **Checkpoints (§3, item 6):** drop S4-CP2 from the boss-retry list.
-> - **On-hold picked-Miyako squads (§4.5):** retired. The on-hold pair of existing-robot squads at the start of the final approach stays the fallback if a timed skilled run falls under our own 30+ minute floor.
+> - **On-hold picked-Miyako squads (§4.5):** retired. The two previously held final-approach squads are now required (§4.5, v0.7.8).
 > - **XP/scrap:** **842** on every route in both builds (was 1,129 when Miyako was fought).
-> - **Run time (skilled / first-timer, min):** MVP **31.3 / 51.2**, Target **31.3 / 51.1**, plus about +0.1 / +0.3 if players stop to read her rest lines. Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** The 30+ minute floor and 45–60 minute target are our own.
+> - **Run time in v0.7.7, history (skilled / first-timer, min):** MVP **31.3 / 51.2**, Target **31.3 / 51.1**, plus about +0.1 / +0.3 if players stop to read her rest lines. Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** The 30+ minute floor and 45–60 minute target are our own.
 > **Where this doc disagrees with the v0.7.7 block below, the block wins.** Older lines that mention Miyako as a boss, the picked-Miyako route, Sector 4 or "pick 1 of 9" are kept as history.
 
 > **Status:** the structure is **DECIDED by REX MODE, Jan 1, 2027, 4:19 PM ET**: every sector runs **hallway map → rest checkpoint → hallway map → jump-quest map → printer + boss**, "rinse and repeat, with liberties on size of hallway maps and jump quest maps". Robots fight only in the hallways. Every size, placement and minute is **PROPOSED** for REX MODE's review.
@@ -132,7 +145,7 @@ Current route (`sector3-greybox-spec.md` §4): transfer lift → Crown Anchor �
 - Optional caches O3, O4, S3-D, S3-E and S3-F stay on the spiral.
 - Required moves: unchanged from today (cliff dive, double jump, wall run, wall jump), all guaranteed after slot 2.
 
-### 4.4 Sector 4 — Lantern Ward (stretch)
+### 4.4 Sector 4 — Lantern Ward (cut permanently in v0.7.8; history only)
 
 Current route (`sector4-miyako-stretch-spec.md` §3.2): arrival → S4-S1 → S4-G1 → S4-S2 → S4-S3 → printer → Miyako → post-boss printer → 30 m drop shaft.
 
@@ -149,15 +162,16 @@ Current route (`sector4-miyako-stretch-spec.md` §3.2): arrival → S4-S1 → S4
 
 ### 4.5 Final approach
 
-Decision (**DECIDED (coordinator), open to change if REX MODE objects**, 4:36 PM): **hallway → rest → Cradle**. No jump quest, because the approach is short and the Heptarch is the finale.
+Decision (**DECIDED (coordinator), open to change if REX MODE objects**, 4:36 PM): **hallway (`FINAL_P1` → `FINAL_P2` → `FINAL_S1` → `FINAL_S2`) → rest → Cradle**. No jump quest, because the approach is short and the Heptarch is the finale.
 
 | Step | Content | Squads | Checkpoints |
 |---|---|---|---|
+| Patrol deck, start of final approach (v0.7.8) | New 22 × 44 m deck, Z −124 to −80; **`FINAL_P1`**, then **`FINAL_P2`** (GDD §9.3) | 2 squads, 18 robots, no XP or scrap | **`FINAL_START`**, **`FINAL_P_MID`** |
 | Hallway | Drop landing, **FINAL_S1**, **FINAL_S2** (`Greybox/CradleChamberBootstrap.cs:146-147`) | 2 elite squads | FINAL_APPROACH, FINAL_FA1, FINAL_FA2 |
 | Rest | **FINAL-RC**: the existing final-approach printer (`final_approach`, `:130`) becomes a rest stop: refill + its existing base link | — | — |
 | Cradle | Vestibule, Heptarch | — | FINAL_GATE |
 
-The on-hold picked-Miyako extra squads (`sector4-miyako-stretch-spec.md` §6.1) stay on hold.
+**v0.7.8 — DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator):** add the two previously held squads at the start of the final approach **now**, for every pick. See GDD §9.3 and [fodder-roster-spec.md](fodder-roster-spec.md) §13. They are no longer a fallback.
 
 ## 5. Rest checkpoints
 

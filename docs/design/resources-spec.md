@@ -1,12 +1,26 @@
 # Resources spec: mana for special moves, stamina for parkour
 
+> **v0.7.8 — REX MODE's decisions (Jan 2, 2027).** **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**:
+>
+> 1. Sector 4 is **cut entirely**: Lantern Ward, Lantern Span, its three squads and the fight. The cut is final.
+> 2. Miyako is a **stationary healer at the rest stops and the infirmary, with voiced lines**.
+> 3. Her kit is **retired with no replacement**.
+> 4. **Ending A:** Miyako stays out, and the bride's mask slip is unchanged.
+> 5. **Add the two held final-approach squads now.** `FINAL_P1` and `FINAL_P2` are in every run and every build: 18 robots, about **+2.0 min skilled / +3.2 min first-timer**, **no XP and no scrap**. Total stays **842**.
+> 6. The Pairing Lounge is the **engagement setting**; picking a girl means picking the House the hero marries into (`docs/lore.md:117`).
+>
+> **Run time (skilled / first-timer, min):** MVP **33.3 / 54.4**, Target **33.3 / 54.3**. Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** The 30+ minute floor and 45–60 minute target are our own, not jam rules.
+>
+> **This v0.7.8 block overrides any older line in this document, including the v0.7.7 block.** GDD v0.7.8 is the main reference.
+
 > **v0.7.7 — Miyako companion (Jan 1, 2027).** **DECIDED (REX MODE, relayed by coordinator 8:35 PM):** Miyako is no longer a boss. She is the hero's bodyguard and healer, the champion of his own House (`docs/lore.md:64-68`, `:112-116`; `docs/boss-art-answers.md:35-40`). GDD v0.7.7.
 >
 > - **Lantern Exchange (35 mana, 45 HP heal cap) is retired** with Miyako's fight. Its rows in the cost table and the heal-cap note are history. The mana refund rule for a cancelled cast no longer applies to it.
 > - **Miyako's curse** is retired, so the curse and mana/stamina note is history.
 > - **Stamina table, S4 rows:** the Lantern Span legs are cut with Sector 4. The S2, S3 and other jump quests are unchanged.
-> - **Rest stops:** the four rest stops (S1-RC, S2-RC, S3-RC, FINAL-RC) still refill HP, posture, mana and stamina. **PROPOSED:** Miyako stands there as a healer, but the refill rules and amounts do not change. Her presence is presentation only.
+> - **Rest stops:** the four rest stops (S1-RC, S2-RC, S3-RC, FINAL-RC) still refill HP, posture, mana and stamina. Miyako stands there as a healer and speaks voiced lines (v0.7.8), but the refill rules and amounts do not change. Her presence is presentation only.
 > - Signature slots stay **1 (MVP) / 3 (Target)**. No new ability replaces Lantern Exchange.
+> - **Final-approach squads (v0.7.8):** `FINAL_P1` and `FINAL_P2` give no XP or scrap. Perfect parries and optional bonus deathblows still give mana, and clearing `FINAL_P2` restores 30 HP once.
 > **Where this doc disagrees with the v0.7.7 block below, the block wins.** Older lines that mention Miyako as a boss, the picked-Miyako route, Sector 4 or "pick 1 of 9" are kept as history.
 
 > **Status:** the resource rules are **DECIDED by REX MODE, Jan 1, 2027, 4:24 PM ET**: rest stops "replenish mana, stamina, health"; "special moves should cost some mana, and stamina is used for the 'parkour' moves". HUD colours are **DECIDED (coordinator), open to change if REX MODE objects**. Other numbers and refill gains are **PROPOSED** unless marked otherwise.

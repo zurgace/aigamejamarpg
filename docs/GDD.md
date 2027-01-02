@@ -1,9 +1,24 @@
-# [TITLE] — Game Design Document v0.7.7 (revised draft)
+# [TITLE] — Game Design Document v0.7.8 (revised draft)
 
-> **Status:** Revised draft for review by REX MODE and Elf (The Nose Knows). Written and revised Jan 1, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
+> **Status:** Revised draft for review by REX MODE and Elf (The Nose Knows). Written and revised Jan 1–2, 2027 (America/Detroit), after the jam start. v0.5 resolves audio and animation timing conflicts, adds the Sector 1 enemy updates and proposes the Cradle Chamber arena.
 > **Engine:** Unity with the Universal Render Pipeline (URP), confirmed.
 > **Sources used:** `zurgace/aigamejamarpg` `main` (README, docs/branch-guideline.md, AI_DISCLOSURE.md, bot-channel/), REX MODE's pre-kickoff "AI Game Jam — Team & AI Alignment Plan", the pre-kickoff trailer/audio planning notes, and the public jam page (joinaigamejam.com).
 > **Conventions:** All times are in seconds unless marked frames or ms. Frames assume 60 FPS (1 frame ≈ 16.7 ms). Every number in this doc is a starting value for tuning, not a final balance. Names in `code` are suggested data keys.
+
+## Changelog v0.7.8 (Jan 2, 2027)
+
+All six answers below are **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**.
+
+1. **Sector 4 is cut entirely:** Lantern Ward, Lantern Span, its three squads and the fight. The cut is final (§8.5). **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**
+2. **Miyako** is a stationary healer at the rest stops and the infirmary, **with voiced lines** (§6.5). **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**
+3. **Her kit is retired with no replacement** (§6.5). **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**
+4. **Ending A is final:** Miyako stays out of the ending, and the bride's mask slip is unchanged (§6.2, §6.5). **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**
+5. **Two final-approach squads are added now**, in both builds: `FINAL_P1` and `FINAL_P2`, 18 robots, about +2.0 min skilled / +3.2 min first-timer. They are part of every run, not a fallback (§9.3). **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**
+6. **The Pairing Lounge is the engagement setting**, and picking a girl means picking the House the hero marries into (`docs/lore.md:117`). Treaty dialogue follows `docs/lore.md:118` (§1, §6.2). **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**
+
+- **XP/scrap:** the new squads drop no scrap and give no XP. The total stays **842**.
+- **Run time (skilled / first-timer):** MVP **33.3 / 54.4** min, Target **33.3 / 54.3** min. Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** The 30+ minute floor and 45–60 minute target are our own (§11).
+- **Docs:** updated the related design docs and `unity-brief-miyako-companion.md`. The previous version is backed up in `backup-v077/`. Elf's four Miyako art questions remain open (§15).
 
 ## Changelog v0.7.7 (Jan 1, 2027)
 
@@ -247,7 +262,7 @@
 | Topic | Decision in this draft |
 |---|---|
 | Core loop | Traverse a shattered megastructure → fight robot squads → collect scrap to level up → boss duel → steal and refit her gear → refine stolen abilities at a 3D printer → next sector. |
-| Boss count | **3 sector bosses + 1 shared final boss** per run in both MVP and Target. MVP uses a shortened Sector 2. The former stretch Sector 4, the Lantern Ward with Miyako (G9), is **cut** in v0.7.7: Miyako is now the hero's bodyguard and healer, not a boss (**DECIDED (REX MODE, relayed by coordinator 8:35 PM)**; §6.5). |
+| Boss count | **3 sector bosses + 1 shared final boss** per run in both MVP and Target. MVP uses a shortened Sector 2. The former stretch Sector 4, the Lantern Ward with Miyako (G9), is **cut for good** (v0.7.8): Miyako is now the hero's bodyguard and healer, not a boss (**DECIDED (REX MODE, relayed by coordinator 8:35 PM)**; §6.5). |
 | 8-girl problem | **Modular boss framework with fixed slots.** Default Lian → Iris → Astra; the next girl in the picked girl's slot replaces her (§7). Estimated boss and main-cast cost before v0.6.1 additions: 25 person-days (MVP 18, previously). The shared final boss is the rivals' war engine, the Heptarch Engine. |
 | Giant-punch spectacle | **Owned by the Sector 3 slot (Crown Spire).** Whoever guards Sector 3 draws power from the spire's Titan Core, grows and throws the slow-mo giant punch. It happens for every pick, and the final boss repeats it. The core sits in her right gauntlet/bracer. |
 | Campaign direction | **Continuous descent:** Pairing Lounge → T0 tutorial lane → home-base printer room → Skybridge Causeway → Foundry Stacks (shortened in MVP) → inverted Crown Spire → the Bottom (Cradle Chamber). See §6.2. |
@@ -262,7 +277,7 @@
 
 ## 1. Pitch
 
-You wake up in a matchmaking lounge at the top of a shattered future-tech megastructure and are asked to choose one of **eight super-powered adult women**. **v0.7.7 (lore, PROPOSED framing):** the lounge is the setting for the hero's engagement, and picking a girl means picking which Great House he marries into; his bodyguard Miyako, champion of his own House, stands with him and is not a choice (`docs/lore.md:118`). The moment you choose, **the other seven take her**. You take up a katana and race down through the megastructure's sectors, cutting through squads of faceless combat-doll robots, beating the rival bosses who rule each sector, and printing upgrades from their scrap and gear. At the bottom you break the rivals' shared war engine and find her. She smiles sweetly, and then her mask slips.
+On the day before your wedding, you arrive at the Pairing Lounge at the top of a shattered future-tech megastructure and choose one of **eight super-powered adult women** as your bride. **v0.7.8 — DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator):** the lounge is the setting for the hero's engagement, and picking a girl means picking which Great House he marries into; his bodyguard Miyako, champion of his own House, stands with him and is not a choice (`docs/lore.md:117`). The moment you choose, **the other seven take her**. You take up a katana and race down through the megastructure's sectors, cutting through squads of faceless combat-doll robots, beating the rival bosses who rule each sector, and printing upgrades from their scrap and gear. At the bottom you break the rivals' shared war engine and find her. She smiles sweetly, and then her mask slips.
 
 - **Genre:** Third-person action ARPG with parry-focused katana combat and fast traversal.
 - **Tone:** Stylized anime action with a sweet-then-unsettling romance twist. Livestream-safe.
@@ -924,16 +939,16 @@ Names are placeholders for REX MODE and Elf to replace. G5–G8 fill the remaini
 
 **Naming:** **K1** remains the reusable **printer-room** ID from `sector1-greybox-spec.md` §4.7 and the World blockout. The tutorial lane is **T0**, so existing K1 references keep their meaning.
 
-1. **Setup.** Title → quick hero setup (6-swatch hair-colour picker, the only customization; §2.1). The hero arrives at the "Pairing Lounge" atop the megastructure in a **4 s** arrival shot.
-2. **Pick 1 of 8 (player-paced; v0.7.7, was pick 1 of 9 in v0.6.9).** Eight portraits on a circular display, one per bride. Miyako is not a portrait; **PROPOSED:** she stands behind the hero's shoulder at the edge of the lounge as his bodyguard, in pale jade and ivory, and says nothing during the pick. Hovering shows her name, fighting style and a one-line intro. Confirming plays a **5 s** short sweet scene: she smiles and says her personal line from §6.3. The run's fixed bosses are resolved from the chosen girl and locked in at confirmation (§7.2). Skipping a main slot works as before: the next girl in that slot replaces the picked girl.
+1. **Setup.** Title → quick hero setup (6-swatch hair-colour picker, the only customization; §2.1). The hero arrives at the "Pairing Lounge" atop the megastructure in a **4 s** arrival shot. **v0.7.8 — DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator):** the Pairing Lounge is the setting for his engagement. The location card reads **"Pairing Lounge"**, with **"The top of the tower. Tomorrow is the wedding."** beneath.
+2. **Pick 1 of 8 (player-paced; v0.7.7, was pick 1 of 9 in v0.6.9).** Eight portraits on a circular display, one per bride. Miyako is not a portrait; **PROPOSED:** she stands behind the hero's shoulder at the edge of the lounge as his bodyguard, in pale jade and ivory, and says nothing during the pick. **v0.7.8 — DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator):** picking a girl means picking the House the hero marries into (`docs/lore.md:117`). The prompt reads **"Choose the House you will marry into."** Hovering shows her name, House ("House {name}"), fighting style and a one-line intro. The confirm button reads **"Become engaged to {name}"**. Confirming plays a **5 s** short engagement scene, formerly called the sweet scene: she smiles, the card **"Engaged to {name} of House {name}"** appears, and she says her personal line from §6.3. Timings are unchanged. The run's fixed bosses are resolved from the chosen girl and locked in at confirmation (§7.2). Skipping a main slot works as before: the next girl in that slot replaces the picked girl.
    - **v0.7.7:** there is no Miyako pick. Every pick removes one bride from the boss pool, and the other seven brides are the rivals.
-3. **Kidnapping (26 s in MVP and Target).** The other seven brides surround the chosen girl. **v0.7.7 (lore, DECIDED in `docs/lore.md:48-52`):** the seven rival Houses take the bride, not the hero, because his bodyguards protect him; they then offer the treaty. **PROPOSED:** Miyako stays at the hero's side through the kidnapping and does not intervene, because the treaty bars her from fighting. The **bosses assigned for this run** (three in both builds) step forward one at a time, in sector order, say their kidnapping line, and claim their sector with a shared sector-title card. The **remaining rivals** (four in both builds, or five when Miyako is picked) close the capture drone around the chosen girl and take her to the bottom. The first of them, in roster order, says the shared operator line: "We'll take {chosen} down to the cradle. The rest of you, hold your sectors." The drone carries her down through the floor hatch as she calls out her personal abduction line (§6.3). The hero's katana drops from a wall rack. In Target, optional camera **C4** shows the hero's silent reaction from 24.2 to 26.0 s. Smash cut.
+3. **Kidnapping (26 s in MVP and Target).** The other seven brides surround the chosen girl. **v0.7.7 (lore, DECIDED in `docs/lore.md:48-52`):** the seven rival Houses take the bride, not the hero, because his bodyguards protect him; they then offer the treaty. **PROPOSED:** Miyako stays at the hero's side through the kidnapping and does not intervene, because the treaty bars her from fighting. The **bosses assigned for this run** (three in both builds) step forward one at a time, in sector order, say their kidnapping line, and claim their sector with a shared sector-title card. The **remaining rivals** (four in both builds, or five when Miyako is picked) close the capture drone around the chosen girl and take her to the bottom. The first of them, in roster order, says the shared operator line: **"We'll take {chosen} to the cradle. Fight alone; the treaty says so."** (v0.7.8) The drone carries her down through the floor hatch as she calls out her personal abduction line (§6.3). The hero's katana drops from a wall rack. In Target, optional camera **C4** shows the hero's silent reaction from 24.2 to 26.0 s. Smash cut.
    - **T0 tutorial lane → home-base printer room.** The hero arrives in T0 already holding the katana, completes the tutorial (§6.2.2), then inspects the printer in the home-base printer room (§10.3) and takes its downward lift to Sector 1.
-4. **Descent.** **v0.7.7, PROPOSED:** Miyako waits at each sector's rest checkpoint and at the final-approach rest stop, heals the hero and insults him while she does it (§6.5). The hero goes steadily downward: **Pairing Lounge (top) → T0 tutorial lane → home-base printer room → Sector 1, Skybridge Causeway → Sector 2, Foundry Stacks (shortened in MVP) → Sector 3, inverted Crown Spire → the Bottom (final approach and Cradle Chamber)**. Both builds use this route. There is no Sector 4 (v0.7.7). Each sector is guarded by the rival assigned to it for this run. She speaks through sector loudspeakers and during her boss intro (**boss banter**), always naming or referring to the chosen girl. Between sectors, one operator may send a single comm line; the game picks operators by cycling through the saved operator list.
+4. **Descent.** **v0.7.8 — DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator):** Miyako waits at each sector's rest checkpoint and at the final-approach rest stop, heals the hero and insults him in voiced lines (§6.5). The hero goes steadily downward: **Pairing Lounge (top) → T0 tutorial lane → home-base printer room → Sector 1, Skybridge Causeway → Sector 2, Foundry Stacks (shortened in MVP) → Sector 3, inverted Crown Spire → the Bottom (final approach and Cradle Chamber)**. Both builds use this route. There is no Sector 4 (§8.5). The final approach now starts with squads `FINAL_P1` and `FINAL_P2` (§9.3). Each sector is guarded by the rival assigned to it for this run. She speaks through sector loudspeakers and during her boss intro (**boss banter**), always naming or referring to the chosen girl. Between sectors, one operator may send a single comm line; the game picks operators by cycling through the saved operator list.
 5. **Foreshadowing (subtle).** Between sectors, short comm messages from the kidnapped girl: sweet, but with one odd phrase each time ("I'm keeping track of how long you've been gone." / "Don't talk to them too much."). Optional: one sour note in the music-box motif.
 6. **Final confrontation.** The rivals who were not assigned as sector bosses this run, four in both builds, operate their shared war engine at the bottom. After the final deathblow, the chosen girl is freed.
 7. **Reunion.** She runs to the hero, gentle smile, and says her personal reunion line (§6.3). Shared fallback line: "You came all the way down for me."
-8. **Mask slip (ending).** Lights shift to red. Close-up: her smile changes to a calm, possessive one. She says her personal mask-slip line (§6.3). Shared fallback line: "Now nobody else gets to choose. Not them. Not you." A soft ceramic-crack sound, the motif returns distorted, cut to black. Title card, credits.
+8. **Mask slip (ending).** **Ending A is final — DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator):** Miyako does not appear or speak during the ending, and the bride's mask slip is unchanged. Lights shift to red. Close-up: her smile changes to a calm, possessive one. She says her personal mask-slip line (§6.3). Shared fallback line: "Now nobody else gets to choose. Not them. Not you." A soft ceramic-crack sound, the motif returns distorted, cut to black. Title card, credits.
    - Stream-safe: no violence shown, no gore, no explicit content. The threat is implied by expression, lighting and words.
 
 **Story consistency check (v0.6.1):** the other seven girls kidnap the chosen girl, and the hero descends through linear corridors to find her. This works for all eight picks. In Option B, the three assigned bosses hold the sectors and the other four unpicked girls operate the Heptarch Engine This applies to both MVP and Target. In Option A, every other girl is fought before the engine. The hero steals gear only from defeated rivals, never from the chosen girl. After the **Heptarch Engine** falls, the chosen girl is freed and performs the reunion and mask-slip ending. **v0.7.7:** Miyako is no longer a boss or a pick (**DECIDED (REX MODE, relayed by coordinator 8:35 PM)**). The other seven brides kidnap the chosen girl on every pick, Sector 4 is cut, and the chosen bride performs the reunion and mask-slip ending (§6.5).
@@ -1048,13 +1063,13 @@ Each girl has **four personal lines**, used whenever she is one of the assigned 
 | Vela | "Capture prototype, mark seven. Activate!" | "Does {chosen} know you're testing my equipment without a permit?" | "Fascinating. Adding that to my notes." | "{chosen} designed half these locks herself. Odd, isn't it?" |
 | Mireille | "Darling {chosen}, you're coming with us." | "For {chosen}, you climb down the whole tower? How devoted." | "Mm. You're better than you look." | "Run along. She's been counting the minutes." |
 
-**Miyako lines (v0.7.7):** her v0.6.9 boss, sweet, abduction, reunion and mask-slip lines are **retired** with her boss fight and pick. Her new checkpoint lines are in §6.5 (PROPOSED).
+**Miyako lines (v0.7.7):** her v0.6.9 boss, sweet, abduction, reunion and mask-slip lines are **retired** with her boss fight and pick. Her new checkpoint lines are voiced (§6.5).
 
 
 **Kaede optional combat banter (PROPOSED):** first perfect parry: **"Well timed."** First avoided Held Breath: **"You saw it coming. Good."** First non-final posture break: **"Then finish the exchange."** Each plays once per attempt.
 
 - **Sector context line:** at the start of the Sector 3 fight only, whichever girl guards it says: "The Titan Core answers to whoever guards this spire." No girl needs individual giant-growth lore.
-- **Between-sector operator comm:** after each sector boss, show one short comm from the next operator in the saved list, cycling in roster order: "You got past {defeated}? We're still waiting at the bottom." After the last sector boss, use: "That's the last sector. You'll find us at the bottom." The Sector 4 comm lines from v0.6.9 are **retired** with Sector 4 (v0.7.7). The chosen girl's foreshadowing message follows. Her own messages never name a rival.
+- **Between-sector operator comm:** after each sector boss, show one short comm from the next operator in the saved list, cycling in roster order: "You got past {defeated}? We're still waiting at the bottom." After the last sector boss, use: "That's the last sector. You'll find us at the bottom." **v0.7.8 (treaty dialogue, `docs/lore.md:118`; wording PROPOSED):** at the Sector 1 boss intro, the operator comm adds **"Remember the treaty: defeat our champions, and she comes back to you."** Defeat lines stay unchanged, and the bride's mask-slip line stays unchanged for ending A. The Sector 4 comm lines from v0.6.9 are **retired** with Sector 4 (v0.7.7). The chosen girl's foreshadowing message follows. Her own messages never name a rival.
 - **Final engine banter (data-driven):** build all final-fight speakers from the saved `operatorIds` list: **the four unpicked girls who were not bosses this run** under Option B, in both MVP and Target (§7.2). Never hard-code a speaker.
   - **Intro:** operator 1 says "All seven of us built this. Let's see you break it." The v0.6.9 picked-Miyako variant, "We built this together. Let's see you break it.", is retired (v0.7.7).
   - **Phase changes and mid-fight:** rotate through the operators in order. Each operator uses her own final-operator line from the table below. With four operators, use operators 2, 3 and 4 for the next three beats; cycle back to operator 1 if more banter is needed.
@@ -1071,18 +1086,18 @@ Each girl has **four personal lines**, used whenever she is one of the assigned 
 | Vela | "Careful, that arm is still under warranty." |
 | Mireille | "So close to {chosen}. And yet so far." |
 
-**Per-girl opening and ending lines (PROPOSED):** from [`cinematic-spec.md`](cinematic-spec.md). Used when that girl is chosen.
+**Per-girl opening and ending lines (PROPOSED wording; engagement scene lines updated in v0.7.8):** from [`cinematic-spec.md`](cinematic-spec.md). Used when that girl is chosen.
 
 | Chosen girl | Sweet scene | Abduction (20.6–22.4 s) | Reunion | Mask slip |
 |---|---|---|---|---|
-| Lian | "I accept. Stand with me, and we'll see this through together." | "Remember this route!" | "You came all the way down for me. Stand at ease; you've earned it." | "Excellent discipline. From now on, you answer only to me." |
-| Rhea | "Ha! Good choice. I'll fix whatever you break." | "Hey! Let me go!" | "You came all the way down for me! Knew you were tough." | "I'm welding the doors shut. I'll make us matching chairs." |
-| Astra | "Of everyone in this room, I'm glad it's you." | "Follow me down." | "You came all the way down for me. I watched for you." | "I erased every other route. Isn't that peaceful?" |
-| Noa | "All right, partner. Let's see where this goes." | "Come find me, partner!" | "You came all the way down for me. Took you long enough, partner." | "Permanent partners, remember? Sorry, no returns." |
-| Kaede | "Thank you. I'd like to stay by your side." | "Please come after me." | "You came all the way down for me. Please, rest now." | "Please stay. I've planned your schedule for next year." |
-| Iris | "You picked me! I'll show you the best view in the tower." | "I'll be downstairs!" | "You came all the way down for me! Best entrance ever!" | "I checked every window. No flying off without me!" |
-| Vela | "Oh, wonderful! There's so much I want to show you." | "This wasn't my design!" | "You came all the way down for me! Just as I calculated." | "I built you a room with no exits. Very efficient!" |
-| Mireille | "What a lovely choice. Shall we share the first dance?" | "Save me a dance!" | "You came all the way down for me. Right on time for our dance." | "The others have left. We'll keep dancing forever." |
+| Lian | "I accept. Tomorrow, you marry into my House. Stand with me." | "Remember this route!" | "You came all the way down for me. Stand at ease; you've earned it." | "Excellent discipline. From now on, you answer only to me." |
+| Rhea | "Ha! Engaged to me, then. My House will fix whatever you break." | "Hey! Let me go!" | "You came all the way down for me! Knew you were tough." | "I'm welding the doors shut. I'll make us matching chairs." |
+| Astra | "Of all the alliances here, I'm glad you chose my House." | "Follow me down." | "You came all the way down for me. I watched for you." | "I erased every other route. Isn't that peaceful?" |
+| Noa | "All right, fiancé. Let's see how our Houses get along." | "Come find me, partner!" | "You came all the way down for me. Took you long enough, partner." | "Permanent partners, remember? Sorry, no returns." |
+| Kaede | "Thank you. My House welcomes you, and I will stand beside you." | "Please come after me." | "You came all the way down for me. Please, rest now." | "Please stay. I've planned your schedule for next year." |
+| Iris | "My House! Our wedding view will be the best in the tower." | "I'll be downstairs!" | "You came all the way down for me! Best entrance ever!" | "I checked every window. No flying off without me!" |
+| Vela | "Oh, wonderful! My House has so much to show its newest member." | "This wasn't my design!" | "You came all the way down for me! Just as I calculated." | "I built you a room with no exits. Very efficient!" |
+| Mireille | "A lovely union. Save me the first dance tomorrow." | "Save me a dance!" | "You came all the way down for me. Right on time for our dance." | "The others have left. We'll keep dancing forever." |
 
 If a personal ending line is missing, use the shared fallback: **"You came all the way down for me."** or **"Now nobody else gets to choose. Not them. Not you."**
 
@@ -1121,14 +1136,14 @@ Source: REX MODE's roster list, relayed Jan 1, 2027. The styles are locked. **Ev
 ### 6.5 Miyako (G9), the hero's bodyguard and healer (v0.7.7)
 
 - **Role — DECIDED (REX MODE, relayed by coordinator 8:35 PM):** Miyako is no longer a boss and no longer pickable. She is the hero's bodyguard and healer, the champion of his own House. The lore agrees: `docs/lore.md:64-68` ("Miyako is the champion of the hero's own House: his bodyguard and healer"; "She is not a love interest or a possible bride, because she belongs to his own House") and `docs/lore.md:112-116` ("She is no longer pickable and no longer a boss. The pick screen goes from nine girls to eight, and the Engine always has four operators."). Elf's art note agrees (`docs/boss-art-answers.md:35-40`). This replaces the v0.6.9 decision (added and pickable, stretch Sector 4 boss).
-- **Retired with the boss fight:** her boss stats (3 × 340 HP, posture 120 / 150 / 160), curse bolts, curse stacks, the lethal curse heal, ward lanterns, the curse-death fairness cue, her gear-tear, the 120 XP/scrap reward and **Lantern Exchange**. The curse could kill; that rule goes with the fight. [sector4-miyako-stretch-spec.md](sector4-miyako-stretch-spec.md) and [sector4-handoff.md](sector4-handoff.md) are **SUPERSEDED**.
-- **Where she is (PROPOSED):** a **stationary checkpoint healer**, not an AI companion that follows the hero. The treaty bars her from fighting but "says nothing about medicine. She waits at the checkpoints, heals him and insults him while she does it" (`docs/lore.md:52`, `:67`).
-  - **Rest checkpoints:** she stands in S1-RC, S2-RC, S3-RC and FINAL-RC, beside the rest pad. Resting already refills HP, mana and stamina (GDD §10.1), so her healing is shown, not a new rule: she raises her staff, a soft jade **#7FE0B0** heal glow plays, and she says one line.
+- **Retired with the boss fight** (**DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**; no replacement): her boss stats (3 × 340 HP, posture 120 / 150 / 160), curse bolts, curse stacks, the lethal curse heal, ward lanterns, the curse-death fairness cue, her gear-tear, the 120 XP/scrap reward and **Lantern Exchange**. The curse could kill; that rule goes with the fight. [sector4-miyako-stretch-spec.md](sector4-miyako-stretch-spec.md) and [sector4-handoff.md](sector4-handoff.md) are **SUPERSEDED**.
+- **Where she is — DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator):** a **stationary checkpoint healer**, not an AI companion that follows the hero. The treaty bars her from fighting but "says nothing about medicine. She waits at the checkpoints, heals him and insults him while she does it" (`docs/lore.md:52`, `:67`).
+  - **Rest checkpoints:** she stands in S1-RC, S2-RC, S3-RC and FINAL-RC, beside the rest pad. Resting already refills HP, mana and stamina (GDD §10.1), so her healing is shown, not a new rule: she raises her staff, a soft jade **#7FE0B0** heal glow plays, and she says one voiced line.
   - **Home base:** the lantern annex (E4) becomes **Miyako's infirmary** and is open from the first home-base visit, including the visit after T0 (§10.6).
   - **Not in combat, jump quests or boss arenas.** She never fights, never draws enemy attacks and never needs navigation AI. This keeps AI risk low before the Jan 28 deadline.
   - **Presentation:** reuse her outfit and staff models (`docs/lore.md:115`), recoloured to pale jade and matte ivory (§14). She is clearly adult and stays in her full outfit; there is no gear-stripped state for her now.
-- **What the player gets from her (PROPOSED):** no stolen ability, because there is no fight to steal from. The player gets the checkpoint healing that already exists, plus her lines. Lantern Exchange (15 HP heal, 45 HP cap per boss encounter, 35 mana) is **retired**; the hero has no healing ability. Signature slots stay **one in MVP and three in Target**, filled by sector bosses 1–3. The curse mark is **retired**; no enemy applies curse stacks.
-- **Checkpoint lines (PROPOSED, original, subtitled; the hero stays silent).** One line per rest, in this order, then cycle. Lines play over gameplay and never lock input.
+- **What the player gets from her — DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator):** no stolen ability, because there is no fight to steal from. The player gets the checkpoint healing that already exists, plus her lines. Lantern Exchange (15 HP heal, 45 HP cap per boss encounter, 35 mana) is **retired**; the hero has no healing ability. Signature slots stay **one in MVP and three in Target**, filled by sector bosses 1–3. The curse mark is **retired**; no enemy applies curse stacks.
+- **Checkpoint lines (wording PROPOSED, original; voiced — **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**; always subtitled; the hero stays silent).** Voice clips, in table order: `vo_miyako_s1_rest`, `vo_miyako_s2_rest`, `vo_miyako_s3_rest`, `vo_miyako_final_rest`, `vo_miyako_infirmary_first`, `vo_miyako_infirmary_again` and `vo_miyako_after_death`. If a clip is missing, the subtitle still shows. Resting again or leaving the rest area stops her previous line. One line per rest, in this order, then cycle. Lines play over gameplay and never lock input.
 
 | Rest | Line |
 |---|---|
@@ -1141,12 +1156,8 @@ Source: REX MODE's roster list, relayed Jan 1, 2027. The styles are locked. **Ev
 | After a death, at the respawn rest (optional) | "You died. I noticed. Everyone noticed." |
 
 - **Pick, slots and operators:** pick 1 of 8. The slot chains are unchanged (§7.2). The Heptarch Engine always has **four** operators, and plinth 5 always stays dark.
-- **Sector 4 (PROPOSED):** cut. Sector 3's post-boss printer leads to the drop shaft and the final approach on every route (`docs/lore.md:114`). See §8.5 for the options weighed.
-- **Ending (REX MODE's call; options PROPOSED):** the ending stays the chosen bride's reunion and mask slip. Miyako is not a bride, so she is not the mask-slip in the lore as written.
-  - **Option A (recommended):** Miyako stays out of the ending. The bride's mask slip plays unchanged, and Elf's proposed `TASK COMPLETE` beat (`docs/lore.md:88`) can follow.
-  - **Option B:** after the mask slip, one cut to Miyako at the chamber door, arms folded, saying "I told you she was trouble." This adds a witness without changing who slips.
-  - **Option C:** Miyako is revealed as part of the plan, a second twist. Not recommended: it contradicts "not a love interest" only indirectly, but it splits the twist and needs new staging.
-  - Making Miyako herself the yandere is **not recommended**: the lore says she is not a love interest or possible bride (`docs/lore.md:68`), and the twist is built on the bride.
+- **Sector 4 — DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator):** cut entirely, and the cut is final. Sector 3's post-boss printer leads to the drop shaft and the final approach on every route (`docs/lore.md:114`). See §8.5 for the options weighed.
+- **Ending — DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator):** **Ending A** is final. Miyako stays out of the ending: she is not shown and has no lines in it. The chosen bride's reunion and mask slip play unchanged. Options B (Miyako reacts at the door) and C (Miyako in the plan) are dropped. Miyako is not a love interest or possible bride (`docs/lore.md:68`).
 - **Death screen (lore, PROPOSED, `docs/lore.md:54-62`):** the line depends on what beat the hero, for example "You now belong to House {boss}." This is a lore proposal, not part of the Miyako role change; listed here so it is not lost.
 
 ### 6.6 Audio hooks per girl (v0.5.8, PROPOSED)
@@ -1161,7 +1172,7 @@ Source: REX MODE's roster list, relayed Jan 1, 2027. The styles are locked. **Ev
 | Iris | Ring spin whir, boomerang return flutter, thruster burst, light taunt sting |
 | Vela | Prism chime, gravity hum, turret deploy clack, drone buzz, misfire sputter and wrench clank |
 | Mireille | Ballet shoe tap, rapier swish, echo shimmer when the echo is created, flash tick 0.20 s before impact, en garde stance chime, riposte ring |
-| Miyako (bodyguard and healer, v0.7.7) | Staff knock `miyako_staff_knock_01` and heal chime `miyako_heal_complete_01` at rest stops; the curse, lethal-warning and ward-lantern sounds are retired with the fight (§6.5) |
+| Miyako (bodyguard and healer, v0.7.7) | Voiced rest-stop and infirmary lines (`vo_miyako_*`, §6.5); staff knock `miyako_staff_knock_01` and heal chime `miyako_heal_complete_01` at rest stops; the curse, lethal-warning and ward-lantern sounds are retired with the fight (§6.5) |
 
 
 **Audio decisions (v0.6.8):**
@@ -1636,18 +1647,10 @@ Top view (sketch, not to scale):
 E = engine start; + = center; 1–5 = operator plinths.
 ```
 
-### 8.5 Former stretch Sector 4 — Lantern Ward (cut in v0.7.7, PROPOSED)
+### 8.5 Former stretch Sector 4 — Lantern Ward (cut permanently in v0.7.8)
 
-- **Status:** Sector 4 is **cut** from the route (PROPOSED, following `docs/lore.md:114`: "The stretch Sector 4 (Lantern Ward) is cut. It was never part of the MVP. Sector 3 leads straight to the final approach."). The Sector 3 post-boss printer leads to the drop shaft and the final approach on every pick. Its v0.7.2 structure (hallway A → rest → hallway B → Lantern Span jump quest → printer + Miyako) is retired.
-- **Options weighed:**
-
-| Option | Run time, skilled / first-timer | Build cost and risk | Verdict |
-|---|---|---|---|
-| **A. Cut Sector 4** (recommended) | MVP **31.3 / 51.2**, Target **31.3 / 51.1** (§11) | Saves the remaining Sector 4 work: spawn-height blocker, Miyako Retry height, curse UI. Frees time before the Jan 28 deadline | **Recommended** |
-| B. Keep it as a non-boss sector (Miyako escort, rescue or joining beat) | About **+3.5 / +5.5** without the boss, from the old +5.4 / +8.3 | Needs new squads or staging, and an escort means companion AI, which the treaty also rules out (`docs/lore.md:52`) | Not recommended |
-| C. Turn the lantern annex into Miyako's home-base room | No route time; optional base visits only | Cheap: the E4 module mesh already exists (`hb_e4_lantern_annex_6x8`) | **Adopted together with A** (§10.6) |
-
-- **Assets:** keep the Sector 4 scene, kit and Miyako models in the project but out of the route, so nothing is deleted before REX MODE confirms the cut. Lantern props can dress the infirmary.
+- **Status — DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator):** Sector 4 is **cut entirely**: the Lantern Ward, the Lantern Span jump quest, its three squads (S4-S1, S4-S2, S4-S3) and the Miyako fight. **The cut is final.** The Sector 3 post-boss exit leads to the final approach on every pick.
+- **Assets:** remove the Sector 4 scene from the build settings, and delete the Sector 4 scene, scripts, boss code, kit and tests; git history at `25d76a9` is the archive. Keep Miyako's outfit and staff models and convert her visual loader for the healer. The separate home-base lantern annex (E4) stays as Miyako's infirmary (§10.6). See `unity-brief-miyako-companion.md`.
 - The **Heptarch Engine remains the final boss**.
 
 ### 8.6 Sector 2–3 environmental hazards (proposed)
@@ -1778,13 +1781,51 @@ Refill drops: ~25% chance of HP refill (+30 HP) or Focus refill (+30) from any r
 | Sector 1 | 2–3 | 3× Striker; 2× Striker + 1× Gunner; 2× Lancer + 1× Striker |
 | Sector 2 | Target 3; MVP 2 | 2× Lancer + 1× Gunner; 1× Bulwark + 2× Striker; 2× Gunner + 2× Striker. **MVP:** 3× Striker + 2× Gunner; 4× Striker + 2× Gunner |
 | Sector 3 | 3 | 1× Bulwark + 2× Lancer; 1× Captain + 3× Striker; 2× Gunner + 1× Bulwark + 1× Striker (Drone replaces Striker if built; because a Drone drops 6 instead of 8, raise that clear bonus from 10 to **12**, keeping **53**; **PROPOSED**). **MVP (v0.6.2, PROPOSED):** 3× Striker + 1× Gunner; 3× Striker + 3× Gunner; 4× Striker + 1× Gunner |
-| Final approach | 2 | Mixed elite squads, 5–6 robots |
+| Final approach | **4** (v0.7.8) | `FINAL_P1` and `FINAL_P2`, 9 robots each, no XP or scrap (§9.3); then `FINAL_S1` and `FINAL_S2`, mixed elite squads |
 
 **Decided by REX MODE, Jan 1 (v0.6.4):** remove the former extra MVP squads from Sector 1, Sector 3 and the final approach, which compensated for skipping Sector 2. MVP and Target now have the same squad counts except in Sector 2.
 
 Rules: at most 2 robots attack at once (attack tokens), and at most one of them is ranged; others circle. Off-screen attacks get an audio cue + indicator. The MVP and Target weapon distribution for every squad is in [robot-arsenal-spec.md](robot-arsenal-spec.md) §6; where that table differs from this summary table, it takes precedence. From v0.7.4, that table also includes the fodder substitutions in [fodder-roster-spec.md](fodder-roster-spec.md) §6.
 
 ---
+
+### 9.3 Final-approach patrol squads (v0.7.8)
+
+**DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator):** add the two previously held squads now, at the start of the final approach, in **both MVP and Target** for every pick. They are a required part of every run. IDs, composition, placement and coordinates below are **PROPOSED** tuning. Slot-by-slot mapping: [fodder-roster-spec.md](fodder-roster-spec.md) §13.
+
+| Squad ID | Wave 1 — starts 0.8 s after the player enters the arena trigger | Wave 2 — starts when every wave-1 robot is defeated | Total |
+|---|---|---|---:|
+| **`FINAL_P1`** | 1 Dog + 3 Strikers + 1 Gunner (5) | 1 Spider + 1 Knight + 1 Dog + 1 Gunner (4) | 9 robots, 325 HP |
+| **`FINAL_P2`** | 1 Bear + 1 Dog + 2 Strikers + 1 Gunner (5) | 1 Boar + 1 Hawk + 1 Dog + 1 Striker (4) | 9 robots, 345 HP |
+
+- **Composition limits:** at most one Bear, one Spider, one Knight, one Boar and one Hawk per squad. Together the two squads use all six new fodder types. Every one of them has already been introduced by the end of Sector 3, so no new introduction is needed.
+- **Tokens:** both waves use `maxAttackers` 2 and a 30-frame gap, with one attack pool per squad across both waves. At most **2** attackers at once; at most **1** ranged attacker and at most **1** red attack, both scene-wide. A Spider Filament bolt takes a normal token and the ranged token. Each red attack takes a normal token and the red slot. No robot uses two red moves in a row. At most one token holder may be outside the camera view.
+- **Travelling attacks:** only one at a time among Boar Pass, Hawk Talon dive and Crashing stoop, Dog Pounce and Low rush, and Bear Shoulder charge. The Boar holds its token across both passes. The Hawk must be visible before it receives a token.
+- **Cleanup:** clearing a squad, player death and reset release all tokens and clear hostile effects. The two squads never run at the same time.
+- **Death:** every robot dies at 0 HP. A posture-broken robot still offers the optional bonus deathblow.
+
+- **Deck:** extend the approach backward in `Cradle_Chamber`, for every pick and both builds. Add a flat deck **22 × 44 m**, X −11 to 11 and **Z −124 to −80**, floor top Y = 0; it joins the existing approach floor at Z −80 (`Greybox/CradleChamberBootstrap.cs:124`). Close the back at Z −124 and close the two shoulder gaps where the 22 m deck meets the existing 16 m corridor. Side walls are 8 m tall. There are no open edges and no traversal requirement.
+- **Start:** the player now starts at **(0, 0.9, −120.5)**, checkpoint **`FINAL_START`**.
+
+| Squad | Arena (entry → exit barrier) | Arena trigger centre (size 22 × 12 × 3 m) | Spawn origin |
+|---|---|---|---|
+| `FINAL_P1` | Z −117 → −101 (16 m) | (0, 4, −113.5) | (0, 0, −111) |
+| `FINAL_P2` | Z −97 → −81 (16 m) | (0, 4, −93.5) | (0, 0, −91) |
+
+- **Spider anchors:** two wall anchors in the `FINAL_P1` arena, at X −10.8 and +10.8, Y 2.8, Z −106 and −103 respectively, visible from its entrance.
+- **Triggers:** each squad's exit barrier is closed before the fight starts, so the squad cannot be skipped. Entering the full-width arena trigger closes the entry barrier and starts wave 1 after 0.8 s. Wave 2 uses `OnWaveCleared`. Clearing wave 2 opens both barriers and records the squad as cleared. `FINAL_P2` also requires `FINAL_P1` to be cleared before it can latch.
+- **Between the squads:** checkpoint **`FINAL_P_MID`** at Z −99.5, with the player respawning at (0, 0.9, −99.5). Use 22 m-wide checkpoint triggers on this deck.
+- **After `FINAL_P2`:** restore **30 HP** once, capped at max HP, with no XP. Then the player walks onto the existing approach at Z −80 and continues through `FINAL_S1` → `FINAL_S2` → FINAL-RC (Miyako) → Cradle. The existing checkpoint `FINAL_APPROACH` at Z −74 stays as it is.
+- **Retry:** death restarts only an uncleared squad, from `FINAL_START` or `FINAL_P_MID`. A cleared squad stays cleared and is not respawned.
+- **Story:** no new cutscene. The old Miyako lines about her ward patrols are retired. The squads are patrols of the seven rival Houses.
+
+**Rewards**
+
+- **No XP and no scrap.** Neither squad drops scrap, and neither gives a clear bonus, on a normal 0-HP kill or on a bonus deathblow. Use `SquadDirector.SuppressScrap`, because the game credits scrap and XP together (`Flow/RunState.cs:402-408`).
+- **Total unchanged: 842 XP/scrap** on every route in MVP and Target. The player enters the final approach with 727, stays at 727 after both new squads, reaches level 9 at `FINAL_S1` (781) and level 10 at `FINAL_S2` (842).
+- **Hypothetical:** if these squads paid normal scrap, they would add **172** (78 + 74 from robots, plus two clear bonuses of 10), for **1,014**. This is not used.
+- **Wallet and tiers unchanged:** 842 without optional caches, 937 with optional caches, 1,032 with the Sector 3 pickups too. Printer tiers cost 100 / 160 / 310 and resin caster tiers 90 / 150 / 330, 1,140 for all six. The player can still buy **5 of 6**, not all six.
+- **Other combat drops:** perfect parries (+6 mana), bonus deathblows (+15 mana) and the existing ~25% refill drop stay as for other fodder. None of these is XP or scrap.
 
 ## 10. Upgrade loop: scrap, levels, stolen gear and 3D printer
 
@@ -2030,6 +2071,7 @@ Levels unlock only when the player collects the XP/scrap placed along the route.
 | Sector 3 S2 | 54 + 10 | 554 | **Level 7:** quick-draw upgrade I | 33.9 | 30.4 | 12.2 | 19.7 |
 | Sector 3 S3 | 43 + 10 | 607 | — | 35.3 | 31.8 | 12.8 | 20.6 |
 | **Boss slot 3** | 120 | 727 | **Steal: slot-3 girl's signature ability; Level 8:** quick-draw upgrade II | 42.5 | 39.0 | 15.7 | 25.2 |
+| Final approach new squads `FINAL_P1` and `FINAL_P2` (v0.7.8) | 0 | 727 | None | — | — | — | — |
 | Final approach squad 1 | 44 + 10 | 781 | **Level 9:** +10% basic katana damage | 44.5 | 41.0 | 16.5 | 26.5 |
 | Final approach squad 2 | 51 + 10 | 842 | **Level 10:** +10% basic katana posture damage | 45.5 | 42.0 | 16.9 | 27.2 |
 | Heptarch Engine → ending | 0 | 842 | Level 10 for the final fight | 54.5 | 51.0 | 20.5 | 33.0 |
@@ -2043,7 +2085,7 @@ MVP Sector 2 uses two squads: **S1 = 44 + 15 clear = 59**, reaching **277 XP/scr
 - Optional caches can grant a level slightly early. Sector 1's two optional caches total 65; collecting both still leaves the player below level 5 before Boss #1. Collecting all three optional caches before boss 2 reaches level 6 just before that boss; see the level 3–6 unlocks above. Air attacks always also require double jump. No traversal power unlocks from levels.
 - **MVP includes shortened Sector 2.** MVP Sector 1 gives 108 XP/scrap, Sector 2 gives 59 + 68 = 127, and Sector 3 gives 45 + 64 + 53 = 162. Each sector's squad total matches Target, as do the boss and final-approach rewards. Both builds end at **842 XP/scrap**. There is no MVP transition award.
 
-**Former stretch Sector 4 (v0.6.9; cut in v0.7.7):** with Sector 4 the run used to end at **1,129**, with level 9 at the second Sector 4 squad and level 10 at the third. With Sector 4 cut, every route follows the combined unlock timeline above and ends at **842**: level 9 at final-approach squad 1 (781) and level 10 at final-approach squad 2 (842). Levels stay 1–10. Both builds grant the acrobatics pack after slot 2.
+**Former stretch Sector 4 (v0.6.9; cut permanently in v0.7.8):** with Sector 4 the run used to end at **1,129**, with level 9 at the second Sector 4 squad and level 10 at the third. With Sector 4 cut, every route follows the combined unlock timeline above and ends at **842**: level 9 at final-approach squad 1 (781) and level 10 at final-approach squad 2 (842). Levels stay 1–10. Both builds grant the acrobatics pack after slot 2.
 - **Option A:** use the same level thresholds and scale each reward by **842 / (sum of that route's main-path rewards)**, or award fixed checkpoint XP. Prefer this simpler version: each of the 7 short girl fights gives **40 XP**, and the 7 squads before them each give a fixed **70 XP** total including robot drops (490), plus home-base 30 = **800**; add **42 XP** across the final approach = **842**. Slot rewards still come from the first and second fights.
 - At level 10, further scrap still triggers the intake VFX and grants no additional level, but it still adds to the spendable wallet (§10.6).
 
@@ -2051,13 +2093,13 @@ MVP Sector 2 uses two squads: **S1 = 44 + 15 clear = 59**, reaching **277 XP/scr
 
 Full spec: [home-base-spec.md](home-base-spec.md). Structure **decided by REX MODE, 3:55 PM**; coordinator calls marked as such; remaining tuning **PROPOSED**.
 
-- **Wallet (decided):** every XP reward, including squad-clear bonuses, caches and boss rewards (80 / 100 / 120 / 120), adds the same amount to the wallet. The wallet ends at **842** on every route (v0.7.7; it was 1,129 on the old Miyako-fought route), without optional caches. Spending never lowers XP.
+- **Wallet (decided):** every XP reward, including squad-clear bonuses, caches and boss rewards (80 / 100 / 120), adds the same amount to the wallet. The wallet ends at **842** on every route (v0.7.7; it was 1,129 on the old Miyako-fought route), without optional caches. **v0.7.8:** `FINAL_P1` and `FINAL_P2` add no wallet scrap (§9.3). Spending never lowers XP.
 - **Tier costs (DECIDED (coordinator), open to change if REX MODE objects):** printer 100 / 160 / 310; resin caster 90 / 150 / 330; all six 1,140. A player who skips optional caches can buy 5 of 6 tiers (83%), but not all six. **With optional caches (v0.7.7):** 842 + 95 = **937**; with the Sector 3 pickups too, +190 = **1,032**. Both still buy five of six, not all six (1,140) ([home-base-spec.md](home-base-spec.md) §1.4).
 - **Printers refill HP, mana and stamina** on opening the UI (**DECIDED (coordinator), open to change if REX MODE objects**, 4:36 PM).
 - **Printer tiers (DECIDED (coordinator), open to change if REX MODE objects):** P2 one bonus free refinement charge. P1 (15 HP per visit) and P3 (full HP and posture per visit) are redundant now that every printer refills HP. **Replacements (**DECIDED (coordinator), open to change if REX MODE objects**):** P1 **Mana cell**, +10 max mana; P3 **Posture service**, posture reset to 0 per printer visit and +5% posture damage from stolen signature moves. Costs stay 100 / 160 / 310 ([home-base-spec.md](home-base-spec.md) §4.2).
 - **Resin caster (DECIDED (coordinator), open to change if REX MODE objects):** a separate machine, a bench used only in the base, that pours tinted resin coats onto the hero's katana fittings. C1 Grid Cyan, +5% posture damage on basic katana attacks; C2 Sunset Amber, +10 max posture; C3 Deep Chrome, +5% posture damage from parries. No tier changes parry windows or telegraph timing. **No refunds** on printer or caster tier purchases (**DECIDED (coordinator), open to change if REX MODE objects**).
 - **Travel (decided):** instant link from every post-boss printer to the base and one-button return. The final-approach printer also links (**DECIDED (coordinator), open to change if REX MODE objects**). PROPOSED: 0.35 s fades, route checkpoint unchanged, Retry unchanged.
-- **Growth (decided):** one expansion and one gear trophy per defeated girl. PROPOSED: four slot modules (E1 gallery, E2 caster bay, E3 portrait lounge, E4 lantern annex), per-girl trophy plinths, Synthwave style with no magenta except the chosen girl's portrait ring. **v0.7.7, PROPOSED:** three boss expansions (E1–E3); E4, the lantern annex, becomes **Miyako's infirmary**, open from the first home-base visit, with no trophy. The base ends at E1–E3 plus the infirmary on every route.
+- **Growth (decided):** one expansion and one gear trophy per defeated girl. PROPOSED: four slot modules (E1 gallery, E2 caster bay, E3 portrait lounge, E4 lantern annex), per-girl trophy plinths, Synthwave style with no magenta except the chosen girl's portrait ring. **v0.7.8 — DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator):** three boss expansions (E1–E3); E4, the lantern annex, becomes **Miyako's infirmary**, open from the first home-base visit, with no trophy. The base ends at E1–E3 plus the infirmary on every route.
 
 ---
 
@@ -2078,23 +2120,20 @@ Full spec: [home-base-spec.md](home-base-spec.md). Structure **decided by REX MO
 - **Fodder robots (v0.7.5, PROPOSED estimates):** with the substitutions and savings from making fodder deathblows optional ([fodder-roster-spec.md](fodder-roster-spec.md) §6.5), skilled / first-timer estimates are MVP **37.4 / 60.7** min with Miyako fought and **31.2 / 51.0** with Miyako picked; Target **37.5 / 60.7** and **31.3 / 51.0**. First-timer runs with Miyako fought remain slightly above our own 45–60 target. The added run time is fine (**DECIDED (coordinator), open to change if REX MODE objects**).
 - **Boar and Hawk (v0.7.6, PROPOSED estimates):** current skilled / first-timer estimates are MVP **37.5 / 60.9** min with Miyako fought and **31.3 / 51.2** with Miyako picked; Target **37.4 / 60.7** and **31.3 / 51.1** ([fodder-roster-spec.md](fodder-roster-spec.md) §12.8). First-timer runs with Miyako fought remain slightly above our own 45–60 target.
 
-**v0.7.7 — Miyako companion and Sector 4 cut (PROPOSED estimates, static, not timed):** with Sector 4 cut, every pick uses the old picked-Miyako route. Miyako's rest-stop lines play over the existing rest refill and add no required time; if players stop to read them, allow about **+0.1 min skilled / +0.3 min first-timer** for four rests.
+**v0.7.8 run times — current (static estimates, not timed):** the two new squads add about **+2.0 min skilled / +3.2 min first-timer** in both builds. Each build has one route for all eight picks.
 
-| Build and route | v0.7.6 skilled / first-timer (min) | v0.7.7 skilled / first-timer (min) | With optional rest-line reading |
+| Build | v0.7.7 skilled / first-timer (min) | **v0.7.8 skilled / first-timer (min)** | v0.7.8 if players stop for Miyako's rest lines (+0.1 / +0.3) |
 |---|---:|---:|---:|
-| MVP, old Miyako-fought route | 37.5 / 60.9 | — (route removed) | — |
-| MVP, old Miyako-picked route | 31.3 / 51.2 | — | — |
-| **MVP, every pick** | — | **31.3 / 51.2** | 31.4 / 51.5 |
-| Target, old Miyako-fought route | 37.4 / 60.7 | — (route removed) | — |
-| Target, old Miyako-picked route | 31.3 / 51.1 | — | — |
-| **Target, every pick** | — | **31.3 / 51.1** | 31.4 / 51.4 |
+| **MVP, every pick** | 31.3 / 51.2 | **33.3 / 54.4** | 33.4 / 54.7 |
+| **Target, every pick** | 31.3 / 51.1 | **33.3 / 54.3** | 33.4 / 54.6 |
 
-- Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** Every route clears it: the skilled estimates are about 16 min above it and the first-timer estimates about 36 min above it.
-- **Our own targets, not jam rules:** a **30+ minute** floor and a **45–60 minute** target. Skilled runs clear the floor by about 1.3 min. First-timer runs sit inside 45–60.
-- If a timed skilled run falls under 30 min, the first fallback is the on-hold pair of existing-robot squads at the start of the final approach (**+2.0 skilled / +3.2 first-timer**, no XP; [fifteen-minute-check.md](fifteen-minute-check.md)). Never cut the ending.
+- The two squads are included in every run (§9.3). Miyako's voiced lines play over the existing rest refill and add no required time.
+- Calculation: the new squads have the same 18 robots and **670 HP** as the previously held proposal: 11 Strikers × 40 + 6 Gunners × 30 + 1 Lancer × 50 = 670. That proposal took 120 s skilled (108 s fighting + 12 s for triggers and waves) and about 192 s first-timer (172.8 s + 19 s). The Hawk adds 1 s skilled / 2 s first-timer, giving 121 / 194 s, which still rounds to **+2.0 / +3.2 min**. All new-roster robots here are repeats, so no learning time is added.
+- Official [FAQ](https://joinaigamejam.com/#/faq): **"Provide at least 15 minutes of gameplay with a clear start and finish."** Every route clears it: skilled estimates are about 18 min above it and first-timer estimates about 39 min above it.
+- **Our own targets, not jam rules:** a **30+ minute** floor and a **45–60 minute** target. Skilled runs are about 3.3 min above the floor. First-timer runs sit inside 45–60.
 - XP/scrap: **842** on every route.
 
-**Full flow for MVP and Target:** Title → Pairing Lounge (pick 1 of 8) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway → Sector 2 Foundry Stacks (shortened in MVP) → Sector 3 Crown Spire → final approach → Heptarch Engine → ending. **v0.7.7:** there is no Sector 4; the Sector 3 post-boss printer leads to the drop shaft and the final approach. Segments 1, 2 and 2a are the **intro segment, 7 min** in total (§6.2.1).
+**Full flow for MVP and Target:** Title → Pairing Lounge (pick 1 of 8) → kidnapping cutscene → T0 tutorial lane → home-base printer room → Sector 1 Skybridge Causeway → Sector 2 Foundry Stacks (shortened in MVP) → Sector 3 Crown Spire → final approach → Heptarch Engine → ending. There is no Sector 4; the Sector 3 post-boss printer leads to the drop shaft and the final approach, which starts with `FINAL_P1` and `FINAL_P2` (**v0.7.8**). Segments 1, 2 and 2a are the **intro segment, 7 min** in total (§6.2.1).
 
 First-run estimates include learning, deaths and retries. **Every pick and its fixed lineup uses the same timeline**: bosses in a given sector share health, phases and rewards, so changing the lineup does not change the expected length. Boss banter (intro, phase change, defeat) plays during combat or scripted moments and needs no extra dialogue time.
 
@@ -2154,7 +2193,7 @@ Compared with QA's current estimates, the MVP first-run plan is **51 − 33 = 18
 | Ending | **2** | **2** |
 | **Total** | **5 + 7 + 7 + 7.5 + 5.5 + 2 = 34** | **5 + 7 + 5 + 7.5 + 5.5 + 2 = 32** |
 
-These fast-run estimates are design estimates for the completed planned routes, separate from QA's current 20.5 min skilled estimate. If playtests fall under 30, use the fallback in the v0.7.7 block above (the former stretch Sector 4 is cut).
+These fast-run estimates are design estimates for the completed planned routes, separate from QA's current 20.5 min skilled estimate. The current estimates above already include the two v0.7.8 final-approach squads; do not add their time a second time. This fast-run table is the earlier planning table. Never cut the ending.
 
 **Stretch Sector 4 baseline run estimates (v0.6.9; history only, superseded by the v0.7.0 estimates below and by v0.7.7):** static estimates from `fifteen-minute-check.md`, not timed runs. Sector 4 adds about **+5.4 min skilled** and **+8.3 min first-timer**.
 
@@ -2255,7 +2294,7 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 - 45–60 min playtime (**our own target**); estimated first run **54.5 min**; estimated boss and main-cast build cost **25 person-days**.
 
 ### Stretch
-- ~~Sector 4, the Lantern Ward (Miyako)~~: **cut in v0.7.7** (§8.5). Allow girls to use additional archetypes.
+- ~~Sector 4, the Lantern Ward (Miyako)~~: **cut permanently in v0.7.8** (§8.5). Allow girls to use additional archetypes.
 - Lian's mechanical horse as a Sector 1 entrance for Lian only (confirmed: her fight stays on foot).
 - R-5 Drone; slide; boss rush / replay mode; hair-color picker polish; difficulty assist options; unique signature move per girl.
 
@@ -2300,8 +2339,8 @@ The play order remains Title → lounge → kidnapping → T0 → home-base prin
 
 ### 13.2 Sector structure and resources (v0.7.2, PROPOSED build notes)
 
-- **Coordinator Unity build order (4:36 PM):** resources first ([unity-brief-resources.md](unity-brief-resources.md)), then the sector structure with Sector 4 deferred ([unity-brief-sector-structure.md](unity-brief-sector-structure.md)), then the signature moves ([unity-brief-signature-moves.md](unity-brief-signature-moves.md)). **v0.7.7:** the Miyako companion cleanup (`unity-brief-miyako-companion.md`) can run alongside; it removes Sector 4 from the route, so the deferred Sector 4 structure work is dropped.
-- **Sector structure:** [unity-brief-sector-structure.md](unity-brief-sector-structure.md). Order: rest checkpoint prefab → Sector 2 with the wall-run trial → Sector 1 → Sector 3 → final-approach rest → ~~Sector 4 (stretch)~~ (cut, v0.7.7) → checkpoint/Retry/save pass. About **5.9 person-days**. World layout list: [world-brief-sector-structure.md](world-brief-sector-structure.md).
+- **Coordinator Unity build order (4:36 PM):** resources first ([unity-brief-resources.md](unity-brief-resources.md)), then the sector structure with Sector 4 deferred ([unity-brief-sector-structure.md](unity-brief-sector-structure.md)), then the signature moves ([unity-brief-signature-moves.md](unity-brief-signature-moves.md)). **v0.7.7:** the Miyako companion cleanup (`unity-brief-miyako-companion.md`) can run alongside; it deletes Sector 4 and adds the two final-approach squads (v0.7.8), so the deferred Sector 4 structure work is dropped.
+- **Sector structure:** [unity-brief-sector-structure.md](unity-brief-sector-structure.md). Order: rest checkpoint prefab → Sector 2 with the wall-run trial → Sector 1 → Sector 3 → final-approach rest → ~~Sector 4 (stretch)~~ (cut permanently, v0.7.8) → checkpoint/Retry/save pass. About **5.9 person-days**. World layout list: [world-brief-sector-structure.md](world-brief-sector-structure.md).
 - **Resources:** [unity-brief-resources.md](unity-brief-resources.md). Order: stamina bar + soft-lock guard → mana bar + Reversed Tide cost → signature move mana costs → gains and refills → level growth, save and HUD polish. About **2.4 person-days**. New Player/PlayerResources.cs.
 - **HUD:** mana bar **#4F7CFF** and stamina bar **#FF9F1C** under posture in the top-left panel, with labels and icons, on a dark panel.
 - **Current placements at 58a5f9b:** Sector 1 squads Greybox/Sector1SkybridgeBootstrap.cs:117-119; Sector 2 squads Greybox/Sector2FoundryBootstrap.cs:313-314; Sector 3 squads on the spiral Greybox/Sector3ApproachBootstrap.cs:280-282; Sector 4 squads Greybox/Sector4LanternWardBootstrap.cs:349-351; final approach Greybox/CradleChamberBootstrap.cs:130,146-147. Base links Flow/HomeBaseTravel.cs:31-38.
@@ -2568,13 +2607,13 @@ Checked read-only at commit **`18f59f5`** (Unity agent's run #28): the starter k
 6. **Dialogue:** subtitles only, or original voices?
 7. **Home base:** **closed — DECIDED (coordinator), open to change if REX MODE objects.** Tier costs and perks accepted; the final-approach printer links to the base; the resin caster is a separate machine used only in the base; no refunds; no extra picked-Miyako squads ([home-base-spec.md](home-base-spec.md) §5.2, §7).
 
-**v0.7.7 Miyako companion questions — open:**
-1. **Sector 4:** confirm the cut (recommended), or keep it as a non-boss sector (§8.5)?
-2. **Her role:** confirm the stationary checkpoint healer at the four rest stops and the infirmary, rather than a following companion (§6.5).
-3. **Kit:** confirm that Lantern Exchange, the curse mark and her 120 XP/scrap reward are retired, with no replacement ability.
-4. **Ending:** choose option A (bride's mask slip unchanged, recommended), B (Miyako reacts at the door) or C (Miyako in the plan) (§6.5).
-5. **Run time:** skilled runs are about 31.3 min, 1.3 min above our own 30+ floor. Accept, or keep the final-approach squad fallback ready (§11)?
-6. **Lore framing:** adopt the engagement framing for the lounge and the treaty lines (`docs/lore.md:118-119`)?
+**Miyako companion questions — all six closed — DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator):**
+1. **Sector 4:** **closed.** **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**: Cut entirely: Lantern Ward, Lantern Span, its three squads and the fight (§8.5).
+2. **Her role:** **closed.** **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**: Stationary healer at the rest stops and the infirmary, with voiced lines (§6.5).
+3. **Kit:** **closed.** **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**: Retired, with no replacement (§6.5).
+4. **Ending:** **closed.** **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**: Ending A: Miyako stays out, and the bride's mask slip is unchanged (§6.5).
+5. **Run time:** **closed.** **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**: Add the two held final-approach squads now, `FINAL_P1` and `FINAL_P2` (§9.3).
+6. **Lore framing:** **closed.** **DECIDED (REX MODE, Jan 2 5:27 AM, relayed by coordinator)**: Adopt the engagement framing for the lounge and the treaty dialogue (§6.2).
 
 ### For Elf (The Nose Knows) — boss art and spectacle direction
 
@@ -2633,4 +2672,4 @@ Add these entries to `AI_DISCLOSURE.md` when the doc is committed.
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.7.4 fodder robot roster, Unity brief and coordinator decision updates, based on a read-only check of commit f716ecc | Jan 1, 2027 (America/New_York) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.7.5 fodder deaths at 0 HP, optional deathblows, coordinator decisions and revised run times, based on a read-only check of commit 86fc257 | Jan 1, 2027 (America/New_York) |
 | Grok Bot (Jam Game & Boss Designer) | GDD v0.7.6 Boar and Hawk fodder addendum, based on staged art and a read-only check of commit c485b09 | Jan 1, 2027 (America/New_York) |
-| Grok Bot (Jam Game & Boss Designer) | GDD v0.7.7 Miyako companion reconciliation, updates to the sector, resources, signature, home-base, fodder, cinematic, trailer, clip-list and 15-minute docs, and the Unity brief, based on a read-only check of `main` at 3c48325 and `docs/lore.md` | Jan 1, 2027 (America/Detroit) |
+| Grok Bot (Jam Game & Boss Designer) | GDD v0.7.7 Miyako companion reconciliation, updates to the sector, resources, signature, home-base, fodder, cinematic, trailer, clip-list and 15-minute docs, and the Unity brief, based on a read-only check of `main` at 3c48325 and `docs/lore.md`; GDD v0.7.8 recording REX MODE's Miyako decisions, the two new final-approach squads and the engagement framing, with updates to the related docs and the Unity brief, based on a read-only check of `main` at 25d76a9 | Jan 1–2, 2027 (America/Detroit) |

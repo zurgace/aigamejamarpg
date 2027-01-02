@@ -4495,3 +4495,12 @@ Jan 2, 2027 (America/Detroit).
 - Tools: Grok Build cloud agent (Grok 4.7) wrote the Unity code, tests, and the `MiyakoModels` Resources catalog. Grok Bot wrote the designer docs in `docs/GDD.md`, `docs/design/`, and `docs/trailer/trailer-beat-sheet.md`.
 - AI use in the catalog and tests: the catalog YAML and the EditMode tests `MiyakoCompanionTests` and `FinalPatrolTests` were written by the Grok Build cloud agent. The catalog only references the existing Miyako outfit and staff models.
 - No new images, audio, or models were generated.
+
+# AI disclosure entry: rig placeholders (2027-01-02)
+
+Jan 2, 2027 (America/New_York).
+
+- Assets: `Assets/_Game/Art/Characters/Placeholders/Protagonist/protagonist_placeholder_rigged.fbx` and the rebuild script beside it.
+- Tools: Grok Build cloud agent (Grok 4.7) wrote the Blender 5.2.6 blockout and Humanoid rig. Existing robot FBX files were inspected and previewed; they were not redesigned.
+- Human input: REX MODE asked to start rigging the robots and to rig a male protagonist placeholder for scale and silhouette. Unapproved character sheets were not treated as final.
+- No new Tripo, Meshy, or other generative 3D service was used. Unity 6000.7.1f1 was not opened, so Play Mode was not run.

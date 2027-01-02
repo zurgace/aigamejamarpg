@@ -63,6 +63,8 @@ namespace Game.Enemies
 
         public static int ClearBonus(string squadId, int current)
         {
+            if (squadId == "FINAL_P1" || squadId == "FINAL_P2")
+                return 0;
             if (BuildProfile.Target && squadId == "S2_S1" && DogEnabled && !DisabledSlots.Contains("S2_S1_Lancer_B"))
                 return current == 10 ? 12 : current;
             return current;
@@ -96,7 +98,6 @@ namespace Game.Enemies
             string scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
             return scene == GameFlow.Sector3Scene
                 || scene == GameFlow.Sector3ArenaScene
-                || scene == GameFlow.Sector4Scene
                 || scene == GameFlow.FinalScene;
         }
 
@@ -108,6 +109,15 @@ namespace Game.Enemies
             {
                 slot.originalKind = slot.kind;
                 slot.originalRecorded = true;
+            }
+
+            RobotKind patrol = FinalPatrol(slot.slotId, slot.originalKind);
+            if (patrol != slot.originalKind)
+            {
+                if (FodderContent.IsFodder(patrol) && (!Enabled(patrol) || DisabledSlots.Contains(slot.slotId)))
+                    patrol = slot.originalKind;
+                slot.kind = patrol;
+                return;
             }
 
             RobotKind v075 = BuildProfile.Target
@@ -125,6 +135,23 @@ namespace Game.Enemies
             slot.kind = next;
         }
 
+        static RobotKind FinalPatrol(string slotId, RobotKind original)
+        {
+            return slotId switch
+            {
+                "FINAL_P1_Striker_A" => RobotKind.Dog,
+                "FINAL_P1_Gunner_B" => RobotKind.Spider,
+                "FINAL_P1_Striker_E" => RobotKind.Knight,
+                "FINAL_P1_Striker_F" => RobotKind.Dog,
+                "FINAL_P2_Striker_A" => RobotKind.Bear,
+                "FINAL_P2_Striker_B" => RobotKind.Dog,
+                "FINAL_P2_Striker_E" => RobotKind.Boar,
+                "FINAL_P2_Striker_F" => RobotKind.Hawk,
+                "FINAL_P2_Striker_G" => RobotKind.Dog,
+                _ => original
+            };
+        }
+
         static RobotKind MvpV075(string slotId, RobotKind original)
         {
             return slotId switch
@@ -135,11 +162,6 @@ namespace Game.Enemies
                 "S3_S2_Striker_B" => RobotKind.Knight,
                 "S3_S3_Striker_B" => RobotKind.Dog,
                 "S3_S3_Striker_E" => RobotKind.Knight,
-                "S4_S1_Striker_B" => RobotKind.Dog,
-                "S4_S1_Gunner_B" => RobotKind.Spider,
-                "S4_S2_Striker_C" => RobotKind.Knight,
-                "S4_S3_Striker_B" => RobotKind.Bear,
-                "S4_S3_Gunner_B" => RobotKind.Spider,
                 "FINAL_S1_Striker_C" => RobotKind.Bear,
                 "FINAL_S2_Gunner_A" => RobotKind.Spider,
                 "FINAL_S2_Striker_C" => RobotKind.Dog,
@@ -158,10 +180,6 @@ namespace Game.Enemies
                 "S3_S2_Striker_C" => RobotKind.Dog,
                 "S3_S3_Striker_B" => RobotKind.Dog,
                 "S3_S3_Striker_E" => RobotKind.Knight,
-                "S4_S1_Lancer_A" => RobotKind.Spider,
-                "S4_S2_Lancer_A" => RobotKind.Bear,
-                "S4_S2_Striker_B" => RobotKind.Bear,
-                "S4_S3_Striker_B" => RobotKind.Knight,
                 "FINAL_S1_Lancer_A" => RobotKind.Spider,
                 "FINAL_S1_Striker_C" => RobotKind.Dog,
                 "FINAL_S1_Gunner_A" => RobotKind.Spider,
@@ -176,8 +194,6 @@ namespace Game.Enemies
             {
                 "S3_S3_Striker_A" => RobotKind.Boar,
                 "S3_S3_Striker_D" => RobotKind.Hawk,
-                "S4_S1_Striker_C" => RobotKind.Hawk,
-                "S4_S3_Striker_E" => RobotKind.Boar,
                 "FINAL_S1_Striker_D" => RobotKind.Boar,
                 "FINAL_S2_Striker_A" => RobotKind.Hawk,
                 _ => current
@@ -192,8 +208,6 @@ namespace Game.Enemies
             {
                 "S3_S3_Striker_A" => RobotKind.Boar,
                 "S3_S3_Striker_D" => RobotKind.Hawk,
-                "S4_S2_Striker_A" => RobotKind.Boar,
-                "S4_S3_Striker_B" => RobotKind.Hawk,
                 "FINAL_S1_Striker_B" => RobotKind.Hawk,
                 "FINAL_S2_Striker_A" => RobotKind.Boar,
                 _ => current

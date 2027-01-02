@@ -32,9 +32,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Scenes/Sector3_Arena.unity
     guid: 8003b7ffeff3490ca6062f7dfc3f4a13
-  - enabled: 0
-    path: Assets/_Game/Scenes/Sector4_LanternWard.unity
-    guid: 4c8e1a7b9d2f4063a5c0e8b1d7f39426
   - enabled: 1
     path: Assets/_Game/Scenes/Cradle_Chamber.unity
     guid: 215d2d729e124a9594033c86e8b01cfd

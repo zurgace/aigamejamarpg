@@ -633,6 +633,11 @@ namespace Game.Player
             Game.Player.PlayerResources.ClearTraversalFlags();
             Game.Enemies.SquadTrigger.ResetActiveSquads();
             Respawned?.Invoke();
+            foreach (var healer in FindObjectsByType<Game.Greybox.MiyakoHealer>())
+            {
+                if (healer != null && Vector3.Distance(healer.transform.position, transform.position) < 8f)
+                    healer.SpeakAfterDeath();
+            }
             _vitals?.ResetVitals();
             GetComponent<Game.Player.PlayerResources>()?.RefillAll();
             _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Respawn, true);

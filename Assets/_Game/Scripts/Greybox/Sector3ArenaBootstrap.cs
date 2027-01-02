@@ -53,9 +53,8 @@ namespace Game.Greybox
                 return;
             if (player.transform.position.x < 36f)
                 return;
-            string next = Sector4Route.AfterSector3();
-            run.SetCheckpoint(next == GameFlow.Sector4Scene ? "S4_CP0" : "Final_Start", next, next == GameFlow.Sector4Scene ? new Vector3(0f, -47.1f, 4f) : new Vector3(0f, 0.9f, -76f));
-            GameFlow.Load(next);
+            run.SetCheckpoint("FINAL_START", GameFlow.FinalScene, new Vector3(0f, 0.9f, -120.5f));
+            GameFlow.Load(GameFlow.FinalScene);
         }
 
         void BuildArenaKit()

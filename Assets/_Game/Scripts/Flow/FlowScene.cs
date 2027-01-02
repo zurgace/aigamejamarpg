@@ -232,7 +232,7 @@ namespace Game.Flow
         {
             var run = RunState.Ensure();
             GUI.Box(new Rect(40, 30, Screen.width - 80, Screen.height - 60), "Pick 1 of 8");
-            GUI.Label(new Rect(60, 60, Screen.width - 120, 24), "Choose the girl for this run. The three bosses follow the fixed slot order.");
+            GUI.Label(new Rect(60, 60, Screen.width - 120, 24), "Choose the House you will marry into.");
 
             var girls = run.PickableGirls();
             System.Array.Sort(girls, (a, b) => a.order.CompareTo(b.order));
@@ -262,7 +262,7 @@ namespace Game.Flow
                 SetHover(hovered);
 
             if (_hover != null)
-                GUI.Label(new Rect(470, 110, 420, 60), _hover.displayName + "\n" + _hover.style);
+                GUI.Label(new Rect(470, 110, 420, 72), _hover.displayName + "\nHouse " + _hover.displayName + "\n" + _hover.style);
             if (_picked != null)
                 GUI.Label(new Rect(470, 180, 420, 40), "Selected: " + _picked.displayName);
 
@@ -270,7 +270,8 @@ namespace Game.Flow
             var confirmColor = GUI.color;
             if (_focus == girls.Length)
                 GUI.color = new Color(0.75f, 0.9f, 1f);
-            if (GUI.Button(new Rect(470, 240, 200, 40), "Confirm"))
+            string confirmLabel = _picked != null ? "Become engaged to " + _picked.displayName : "Become engaged";
+            if (GUI.Button(new Rect(470, 240, 280, 40), confirmLabel))
                 ConfirmPick();
             GUI.color = confirmColor;
             GUI.enabled = true;
@@ -284,14 +285,15 @@ namespace Game.Flow
             string sector2 = run.BossNameForSector("sector2");
             string sector3 = run.BossNameForSector("sector3");
             string body =
-                "The other eight surround " + chosen + ".\n" +
+                "The seven rival Houses surround your bride, " + chosen + ".\n" +
                 "Sector 1 fight: " + sector1 + "\n" +
                 "Sector 2 fight: " + sector2 + "\n" +
                 "Sector 3 fight: " + sector3 + "\n" +
                 KidnappingLine(run, sector1) + "\n" +
                 KidnappingLine(run, sector2) + "\n" +
                 KidnappingLine(run, sector3) + "\n" +
-                Banter.Format("We'll take {chosen} down to the cradle. The rest of you, hold your sectors.") + "\n" +
+                Banter.Format("We'll take {chosen} to the cradle. Fight alone; the treaty says so.") + "\n" +
+                "Treaty: cross their lands and defeat their champions to win her back.\n" +
                 "Run seed: " + (run.Lineup != null ? run.Lineup.seed : "");
             DrawCard("Kidnapping", body, "Continue", ContinueFromKidnapping);
         }
@@ -314,12 +316,12 @@ namespace Game.Flow
 
         static string KidnappingLine(RunState run, string bossName)
         {
-            var girls = run.Girls();
+            var girls = run.PickableGirls();
             if (girls != null)
             {
                 foreach (var girl in girls)
                 {
-                    if (girl != null && girl.id != "G9" && girl.displayName == bossName && !string.IsNullOrEmpty(girl.kidnapping))
+                    if (girl != null && girl.displayName == bossName && !string.IsNullOrEmpty(girl.kidnapping))
                         return girl.displayName + ": " + Banter.Format(girl.kidnapping);
                 }
             }

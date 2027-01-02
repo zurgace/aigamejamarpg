@@ -77,6 +77,8 @@ namespace Game.Tests
             Assert.AreEqual(937, RouteTotal(false, true, true));
             Assert.AreEqual(842, RouteTotal(true, true, false));
             Assert.AreEqual(937, RouteTotal(true, true, true));
+            Assert.AreEqual(1032, RouteTotal(false, true, true) + 95);
+            Assert.AreEqual(1032, RouteTotal(true, true, true) + 95);
             Assert.AreEqual(RouteTotal(false, false, false), RouteTotal(true, false, false));
             AssertSwapKeepsDrops(false);
             AssertSwapKeepsDrops(true);
@@ -125,6 +127,8 @@ namespace Game.Tests
             total += SquadScrap("S3_S2", SquadTrigger.BuildS3MvpS2("S3_S2", UnityEngine.Vector3.zero), 2);
             total += SquadScrap("S3_S3", SquadTrigger.BuildS3MvpS3("S3_S3", UnityEngine.Vector3.zero), 3);
             total += 120;
+            total += SquadScrap("FINAL_P1", SquadTrigger.BuildFinalPatrol1("FINAL_P1", UnityEngine.Vector3.zero), 0);
+            total += SquadScrap("FINAL_P2", SquadTrigger.BuildFinalPatrol2("FINAL_P2", UnityEngine.Vector3.zero), 0);
             total += SquadScrap("FINAL_S1", SquadTrigger.BuildFinalMvpS1("FINAL_S1", UnityEngine.Vector3.zero), 2);
             total += SquadScrap("FINAL_S2", SquadTrigger.BuildFinalMvpS2("FINAL_S2", UnityEngine.Vector3.zero), 7);
             Game.Flow.BuildProfile.SetTargetForTests(false);
@@ -134,6 +138,8 @@ namespace Game.Tests
         static int SquadScrap(string squadId, SquadWave[] waves, int bonus)
         {
             FodderRoster.Apply(squadId, waves);
+            if (SquadDirector.IsNoRewardSquad(squadId))
+                return 0;
             int scrap = FodderRoster.ClearBonus(squadId, bonus);
             foreach (var wave in waves)
             {
@@ -151,8 +157,6 @@ namespace Game.Tests
             Game.Flow.BuildProfile.SetTargetForTests(target);
             Assert.AreEqual(DropScrap("S3_S3", SquadTrigger.BuildS3MvpS3("S3_S3", UnityEngine.Vector3.zero), false),
                 DropScrap("S3_S3", SquadTrigger.BuildS3MvpS3("S3_S3", UnityEngine.Vector3.zero), true));
-            Assert.AreEqual(DropScrap("S4_S1", SquadTrigger.BuildS4MvpS1("S4_S1", UnityEngine.Vector3.zero), false),
-                DropScrap("S4_S1", SquadTrigger.BuildS4MvpS1("S4_S1", UnityEngine.Vector3.zero), true));
             Assert.AreEqual(DropScrap("FINAL_S2", SquadTrigger.BuildFinalMvpS2("FINAL_S2", UnityEngine.Vector3.zero), false),
                 DropScrap("FINAL_S2", SquadTrigger.BuildFinalMvpS2("FINAL_S2", UnityEngine.Vector3.zero), true));
             Game.Flow.BuildProfile.SetTargetForTests(false);

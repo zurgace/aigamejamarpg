@@ -37,9 +37,6 @@ namespace Game.Player
             return run != null && run.InRun ? Mathf.Max(0, run.Level - 1) : 0;
         }
         public float Focus { get; private set; }
-        public int CurseStacks { get; private set; }
-        float _curseLeft;
-
         ParryResolver _resolver;
 
         float _hp;
@@ -70,7 +67,6 @@ namespace Game.Player
             _hp = Mathf.Clamp(hp, 0f, MaxHp);
             _posture = Mathf.Max(0f, posture);
             Focus = Mathf.Max(0f, focus);
-            CurseStacks = 0;
         }
 
         public void Configure(CombatTuning combatTuning)
@@ -124,12 +120,6 @@ namespace Game.Player
 
             if (_superArmorTimer > 0f)
                 _superArmorTimer -= Time.deltaTime;
-            if (CurseStacks > 0)
-            {
-                _curseLeft -= Time.deltaTime;
-                if (_curseLeft <= 0f)
-                    CurseStacks = 0;
-            }
         }
 
         public void ResetVitals()
@@ -141,19 +131,6 @@ namespace Game.Player
             _invulnerabilityFlags = 0;
             _superArmorTimer = 0f;
             _timeSincePostureGain = 999f;
-            CurseStacks = 0;
-            _curseLeft = 0f;
-        }
-
-        public void AddCurseStack()
-        {
-            CurseStacks = 0;
-        }
-
-        public void StripCurseStack()
-        {
-            CurseStacks = 0;
-            _curseLeft = 0f;
         }
 
         public float Heal(float amount)
@@ -168,10 +145,6 @@ namespace Game.Player
         public void ResetPosture()
         {
             _posture = 0f;
-        }
-
-        public void ApplyCurseDamage(float damage)
-        {
         }
 
         public void AddFocus(float amount)

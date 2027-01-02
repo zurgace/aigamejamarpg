@@ -41,7 +41,6 @@ namespace Game.Enemies
             return scene == Game.Flow.GameFlow.Sector2Scene
                 || scene == Game.Flow.GameFlow.Sector3Scene
                 || scene == Game.Flow.GameFlow.Sector3ArenaScene
-                || scene == Game.Flow.GameFlow.Sector4Scene
                 || scene == Game.Flow.GameFlow.FinalScene;
         }
 

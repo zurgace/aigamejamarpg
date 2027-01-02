@@ -66,8 +66,6 @@ namespace Game.Player
                 Place("CameraCorridor_S1", new Vector3(0f, -8f, 324f), new Vector3(20f, 40f, 680f), Vector3.forward);
             else if (sceneName == "Sector2_Foundry")
                 Place("CameraCorridor_S2", new Vector3(0f, -2f, 115f), new Vector3(16f, 24f, 250f), Vector3.forward);
-            else if (sceneName == "Sector4_LanternWard")
-                Place("CameraCorridor_S4", new Vector3(0f, -48f, 90f), new Vector3(16f, 24f, 200f), Vector3.forward);
         }
     }
 }

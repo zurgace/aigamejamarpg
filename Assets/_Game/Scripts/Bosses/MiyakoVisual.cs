@@ -41,14 +41,6 @@ namespace Game.Bosses
             staff.name = "Miyako_Staff";
             staff.transform.localPosition = Vector3.zero;
             staff.transform.localRotation = Quaternion.identity;
-            Transform housing = Find(staff.transform, "miyako_staff_housing_detachable");
-            if (housing != null)
-                housing.SetParent(staff.transform, true);
-        }
-
-        public static Transform FindHousing(Transform boss)
-        {
-            return boss == null ? null : Find(boss, "miyako_staff_housing_detachable");
         }
 
         static Transform Find(Transform root, string name)

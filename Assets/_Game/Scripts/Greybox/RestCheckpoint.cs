@@ -74,6 +74,8 @@ namespace Game.Greybox
                     _player = motor.transform;
             }
             bool near = _player != null && Vector3.Distance(_player.position, transform.position) <= 2.2f;
+            if (!near)
+                MiyakoHealer.StopNearby(transform.position);
             if (!_open && near && InteractPressed())
                 _open = true;
             else if (_open && (!near || ClosePressed()))

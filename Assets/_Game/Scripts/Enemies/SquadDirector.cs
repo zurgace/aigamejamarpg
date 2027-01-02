@@ -75,6 +75,11 @@ namespace Game.Enemies
         bool _wave2Started;
         SquadWave[] _waves;
 
+        public static bool IsNoRewardSquad(string squadId)
+        {
+            return squadId == "FINAL_P1" || squadId == "FINAL_P2";
+        }
+
         public void Begin(string squadId, int fightIndex, Transform player, SquadWave[] waves)
         {
             SquadId = squadId;
@@ -88,6 +93,11 @@ namespace Game.Enemies
                 : fightIndex == 2
                     ? "Red attack: dash sideways or jump. Cannot parry."
                     : "Mixed squad: parry white, dodge red.";
+            if (IsNoRewardSquad(squadId))
+            {
+                SuppressScrap = true;
+                ClearBonusXp = 0;
+            }
             StartWave(0);
         }
 
@@ -194,6 +204,12 @@ namespace Game.Enemies
                     run.TryCreditSquadClear(SquadId, ClearBonusXp);
                 else
                     run.MarkSquadCleared(SquadId);
+                if (SquadId == "FINAL_P2" && !run.FinalPatrolHealed)
+                {
+                    var vitals = _player != null ? _player.GetComponent<Game.Player.PlayerVitals>() : null;
+                    vitals?.Heal(30f);
+                    run.MarkFinalPatrolHealed();
+                }
                 Hint = $"{SquadId} cleared. Scrap {Game.Flow.RunState.Ensure().Scrap}.";
             }
         }

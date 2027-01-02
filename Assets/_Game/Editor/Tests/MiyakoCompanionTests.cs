@@ -39,11 +39,12 @@ namespace Game.Tests
         [Test]
         public void Sector3AlwaysLeadsToTheFinalScene()
         {
-            Assert.AreEqual(GameFlow.FinalScene, Sector4Route.AfterSector3());
+            string build = System.IO.File.ReadAllText("ProjectSettings/EditorBuildSettings.asset");
+            Assert.IsFalse(build.Contains("Sector4_LanternWard"));
+            Assert.IsTrue(build.Contains("Cradle_Chamber"));
             var lian = _run.FindGirl("G1");
             Assert.IsNotNull(lian);
             _run.BeginRun(lian);
-            Assert.IsFalse(_run.Sector4Enabled);
             Assert.AreEqual(4, _run.Lineup.operatorIds.Count);
             Assert.IsFalse(_run.Lineup.operatorIds.Contains("G9"));
             Assert.IsFalse(_run.Lineup.bossIds.Contains("G9"));
@@ -66,12 +67,9 @@ namespace Game.Tests
             Assert.IsNull(combat.HandlerFor("LanternExchange"));
             Object.DestroyImmediate(combatHost);
 
-            var vitalsHost = new GameObject("MiyakoCurse");
-            var vitals = vitalsHost.AddComponent<PlayerVitals>();
-            vitals.AddCurseStack();
-            vitals.ApplyCurseDamage(12f);
-            Assert.AreEqual(0, vitals.CurseStacks);
-            Object.DestroyImmediate(vitalsHost);
+            Assert.IsNull(typeof(PlayerVitals).GetProperty("CurseStacks"));
+            Assert.IsNull(typeof(PlayerVitals).GetMethod("AddCurseStack"));
+            Assert.IsNull(typeof(PlayerVitals).GetMethod("ApplyCurseDamage"));
 
             _run.GrantSignature("LanternExchange");
             Assert.AreNotEqual("LanternExchange", _run.SignatureAbility);

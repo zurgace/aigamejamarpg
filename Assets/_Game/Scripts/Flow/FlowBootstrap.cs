@@ -100,15 +100,6 @@ namespace Game.Flow
                 return;
             }
 
-            if (name == GameFlow.Sector4Scene)
-            {
-                if (FindAnyObjectByType<Game.Greybox.Sector4LanternWardBootstrap>() == null)
-                    new GameObject("Sector4LanternWardBootstrap").AddComponent<Game.Greybox.Sector4LanternWardBootstrap>();
-                if (FindAnyObjectByType<Sector4Flow>() == null)
-                    new GameObject("Sector4Flow").AddComponent<Sector4Flow>();
-                return;
-            }
-
             if (name == GameFlow.FinalScene)
             {
                 if (FindAnyObjectByType<Game.Greybox.CradleChamberBootstrap>() == null)

@@ -46,7 +46,7 @@ namespace Game.Greybox
         public void SpeakRest()
         {
             string line = LineFor(_restId);
-            Game.UI.CombatHud.ShowPrompt("Miyako: " + line);
+            Speak(line, ClipFor(_restId));
             PlayHeal();
             ShowHeal();
         }
@@ -57,9 +57,52 @@ namespace Game.Greybox
                 ? "Back again. Sit."
                 : "Your House sends its champion to carry bandages. Wonderful.";
             _infirmaryVisited = true;
-            Game.UI.CombatHud.ShowPrompt("Miyako: " + line);
+            Speak(line, line.StartsWith("Back again") ? "vo_miyako_infirmary_again" : "vo_miyako_infirmary_first");
             PlayHeal();
             ShowHeal();
+        }
+
+        public void SpeakAfterDeath()
+        {
+            Speak("You died. I noticed. Everyone noticed.", "vo_miyako_after_death");
+        }
+
+        public static void StopNearby(Vector3 position)
+        {
+            foreach (var healer in FindObjectsByType<MiyakoHealer>())
+            {
+                if (healer != null && Vector3.Distance(healer.transform.position, position) > 8f)
+                    healer.StopLine();
+            }
+        }
+
+        void Speak(string line, string clipName)
+        {
+            StopLine();
+            Game.UI.CombatHud.ShowPrompt("Miyako: " + line);
+            var clip = Resources.Load<AudioClip>("Audio/" + clipName);
+            if (clip == null)
+                return;
+            var source = GetComponent<AudioSource>();
+            if (source == null)
+                source = gameObject.AddComponent<AudioSource>();
+            source.clip = clip;
+            source.Play();
+        }
+
+        void StopLine()
+        {
+            var source = GetComponent<AudioSource>();
+            if (source != null && source.isPlaying)
+                source.Stop();
+        }
+
+        static string ClipFor(string restId)
+        {
+            if (restId == "S1-RC") return "vo_miyako_s1_rest";
+            if (restId == "S2-RC") return "vo_miyako_s2_rest";
+            if (restId == "S3-RC") return "vo_miyako_s3_rest";
+            return "vo_miyako_final_rest";
         }
 
         public static string LineFor(string restId)

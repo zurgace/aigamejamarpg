@@ -68,9 +68,8 @@ namespace Game.Flow
         public bool RiposteUnlocked => InRun && Level >= 6;
         public static event System.Action<int> OnLevelUp;
         public bool Sector1Blueprint { get; private set; }
-        public bool Sector4Enabled { get; private set; }
-        public bool MiyakoDefeated { get; private set; }
         public bool ConductorDefeated { get; private set; }
+        public bool FinalPatrolHealed { get; private set; }
         public bool Sector1BossDefeated { get; private set; }
         public bool Sector2BossDefeated { get; private set; }
         public int RefinementCharges { get; private set; }
@@ -186,7 +185,6 @@ namespace Game.Flow
 
             uint seed = LineupRoller.NewSeed();
             Lineup = LineupRoller.Roll(_roster, chosen.id, seed);
-            Sector4Enabled = false;
             ChosenId = chosen.id;
             ChosenName = chosen.displayName;
             InRun = true;
@@ -205,7 +203,7 @@ namespace Game.Flow
             ReinforcedPlating = 0;
             TwinThrusters = 0;
             Sector1Blueprint = true;
-            MiyakoDefeated = false;
+            FinalPatrolHealed = false;
             ConductorDefeated = false;
             Sector1BossDefeated = false;
             Sector2BossDefeated = false;
@@ -246,8 +244,7 @@ namespace Game.Flow
             ReinforcedPlating = 0;
             TwinThrusters = 0;
             Sector1Blueprint = false;
-            Sector4Enabled = false;
-            MiyakoDefeated = false;
+            FinalPatrolHealed = false;
             ConductorDefeated = false;
             Sector1BossDefeated = false;
             Sector2BossDefeated = false;
@@ -322,6 +319,8 @@ namespace Game.Flow
             _sceneCheckpointIds[scene] = id;
         }
 
+        public static int CheckpointRank(string id) => Rank(id);
+
         static int Rank(string id)
         {
             switch (id)
@@ -352,16 +351,12 @@ namespace Game.Flow
                 case "S3_CP1": return 6;
                 case "S3_GATE": return 7;
                 case "S3_ARENA": return 8;
-                case "S4_CP0": return 0;
-                case "S4_C1": return 1;
-                case "S4_C2": return 2;
-                case "S4_CP1": return 3;
-                case "S4_CP2": return 4;
-                case "S4_CP3": return 5;
-                case "FINAL_APPROACH": return 0;
-                case "FINAL_FA1": return 1;
-                case "FINAL_FA2": return 2;
-                case "FINAL_GATE": return 3;
+                case "FINAL_START": return 0;
+                case "FINAL_P_MID": return 1;
+                case "FINAL_APPROACH": return 2;
+                case "FINAL_FA1": return 3;
+                case "FINAL_FA2": return 4;
+                case "FINAL_GATE": return 5;
                 case "T0": return 0;
                 case "T0_Combat": return 1;
                 case "K1": return 0;
@@ -399,10 +394,8 @@ namespace Game.Flow
                 CheckpointPosition = new Vector3(0f, 12.9f, 0f);
             else if (scene == GameFlow.Sector3ArenaScene)
                 CheckpointPosition = new Vector3(0f, 0.9f, -18f);
-            else if (scene == GameFlow.Sector4Scene)
-                CheckpointPosition = new Vector3(0f, -47.1f, 4f);
             else if (scene == GameFlow.FinalScene)
-                CheckpointPosition = new Vector3(0f, 0.9f, -76f);
+                CheckpointPosition = new Vector3(0f, 0.9f, -120.5f);
             else if (scene == GameFlow.TutorialScene)
                 CheckpointPosition = new Vector3(0f, 0.9f, 2f);
             else if (scene == GameFlow.HomeBaseScene)
@@ -708,9 +701,9 @@ namespace Game.Flow
 
         public bool GearStripped(string bossId) => !string.IsNullOrEmpty(bossId) && _gearStripped.Contains(bossId);
 
-        public void MarkMiyakoDefeated()
+        public void MarkFinalPatrolHealed()
         {
-            MiyakoDefeated = true;
+            FinalPatrolHealed = true;
         }
 
         public void MarkConductorDefeated()

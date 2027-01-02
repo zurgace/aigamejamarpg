@@ -50,7 +50,7 @@ namespace Game.Greybox
             if (Game.Flow.HomeBaseTravel.IsReturning)
                 spawn = run.ReturnPosition;
             else if (run.InRun && run.CheckpointScene != GameFlow.FinalScene)
-                run.SetCheckpoint("FINAL_APPROACH", GameFlow.FinalScene, new Vector3(0f, 0.9f, -76f));
+                run.SetCheckpoint("FINAL_START", GameFlow.FinalScene, new Vector3(0f, 0.9f, -120.5f));
             var player = GreyboxPlay.EnsurePlayer(spawn);
             _player = player.transform;
             player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(-8f);
@@ -98,7 +98,7 @@ namespace Game.Greybox
         {
             if (run != null && run.InRun && run.CheckpointScene == GameFlow.FinalScene)
                 return run.CheckpointPosition;
-            return new Vector3(0f, 0.9f, -76f);
+            return new Vector3(0f, 0.9f, -120.5f);
         }
 
         public static void ShowWalls()
@@ -121,9 +121,17 @@ namespace Game.Greybox
 
         void BuildApproach()
         {
+            GreyboxPlay.Box("StartDeck", new Vector3(0f, -0.25f, -102f), new Vector3(22f, 0.5f, 44f), new Color(0.23f, 0.24f, 0.28f));
+            GreyboxPlay.Box("StartDeckWall_L", new Vector3(-11.2f, 4f, -102f), new Vector3(0.4f, 8f, 44f), new Color(0.19f, 0.20f, 0.23f));
+            GreyboxPlay.Box("StartDeckWall_R", new Vector3(11.2f, 4f, -102f), new Vector3(0.4f, 8f, 44f), new Color(0.19f, 0.20f, 0.23f));
+            GreyboxPlay.Box("StartDeckWall_Back", new Vector3(0f, 4f, -124.2f), new Vector3(22f, 8f, 0.4f), new Color(0.19f, 0.20f, 0.23f));
+            GreyboxPlay.Box("StartDeckShoulder_L", new Vector3(-9.6f, 4f, -80f), new Vector3(2.8f, 8f, 0.4f), new Color(0.19f, 0.20f, 0.23f));
+            GreyboxPlay.Box("StartDeckShoulder_R", new Vector3(9.6f, 4f, -80f), new Vector3(2.8f, 8f, 0.4f), new Color(0.19f, 0.20f, 0.23f));
             GreyboxPlay.Box("ApproachFloor", new Vector3(0f, -0.25f, -52f), new Vector3(16f, 0.5f, 56f), new Color(0.23f, 0.24f, 0.28f));
             GreyboxPlay.Box("ApproachWall_L", new Vector3(-8.2f, 2f, -52f), new Vector3(0.4f, 4f, 56f), new Color(0.19f, 0.20f, 0.23f));
             GreyboxPlay.Box("ApproachWall_R", new Vector3(8.2f, 2f, -52f), new Vector3(0.4f, 4f, 56f), new Color(0.19f, 0.20f, 0.23f));
+            PlaceCheckpoint("FINAL_START", new Vector3(0f, 1f, -120.5f), new Vector3(0f, 0.9f, -120.5f), 22f);
+            PlaceCheckpoint("FINAL_P_MID", new Vector3(0f, 1f, -99.5f), new Vector3(0f, 0.9f, -99.5f), 22f);
             PlaceCheckpoint("FINAL_APPROACH", new Vector3(0f, 1f, -74f), new Vector3(0f, 0.9f, -76f));
             PlaceCheckpoint("FINAL_FA1", new Vector3(0f, 1f, -58f), new Vector3(0f, 0.9f, -60f));
             PlaceCheckpoint("FINAL_FA2", new Vector3(0f, 1f, -38f), new Vector3(0f, 0.9f, -40f));
@@ -144,14 +152,19 @@ namespace Game.Greybox
         void PlaceApproachSquads(Transform player)
         {
             var run = RunState.Ensure();
+            PlaceSquad("FINAL_P1", player, new Vector3(0f, 4f, -113.5f), SquadTrigger.BuildFinalPatrol1("FINAL_P1", new Vector3(0f, 0f, -111f)), run.SquadCleared("FINAL_P1"), 0, 22f, -117f, -101f);
+            var patrol2 = PlaceSquad("FINAL_P2", player, new Vector3(0f, 4f, -93.5f), SquadTrigger.BuildFinalPatrol2("FINAL_P2", new Vector3(0f, 0f, -91f)), run.SquadCleared("FINAL_P2"), 0, 22f, -97f, -81f);
+            patrol2?.RequireSquad("FINAL_P1");
+            Game.Enemies.SpiderPerchAnchor.Create("FINAL_P1_Spider_L", new Vector3(-10.8f, 2.8f, -106f), new Vector3(-8f, 0.9f, -106f), 0f);
+            Game.Enemies.SpiderPerchAnchor.Create("FINAL_P1_Spider_R", new Vector3(10.8f, 2.8f, -103f), new Vector3(8f, 0.9f, -103f), 0f);
             PlaceSquad("FINAL_S1", player, new Vector3(0f, 4f, -66f), SquadTrigger.BuildFinalMvpS1("FINAL_S1", new Vector3(0f, 0f, -64f)), run.SquadCleared("FINAL_S1"), 2, 16f, -72f, -56f);
             PlaceSquad("FINAL_S2", player, new Vector3(0f, 4f, -46f), SquadTrigger.BuildFinalMvpS2("FINAL_S2", new Vector3(0f, 0f, -44f)), run.SquadCleared("FINAL_S2"), 7, 16f, -52f, -36f);
         }
 
-        static void PlaceSquad(string id, Transform player, Vector3 trigger, SquadWave[] waves, bool cleared, int bonus, float width, float entryZ, float exitZ)
+        static SquadTrigger PlaceSquad(string id, Transform player, Vector3 trigger, SquadWave[] waves, bool cleared, int bonus, float width, float entryZ, float exitZ)
         {
             if (cleared)
-                return;
+                return null;
             var go = new GameObject("SquadTrigger_" + id);
             var squad = go.AddComponent<SquadTrigger>();
             squad.Configure(id, 1, player, trigger, new Vector3(width, 12f, 3f), waves);
@@ -159,15 +172,16 @@ namespace Game.Greybox
             var entry = GreyboxPlay.Box(id + "_EntryBarrier", new Vector3(0f, 4f, entryZ), new Vector3(width, 8f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
             var exit = GreyboxPlay.Box(id + "_ExitBarrier", new Vector3(0f, 4f, exitZ), new Vector3(width, 8f, 0.4f), new Color(0.49f, 0.50f, 0.53f));
             squad.SetBarriers(entry, exit);
+            return squad;
         }
 
-        static void PlaceCheckpoint(string id, Vector3 trigger, Vector3 respawn)
+        static void PlaceCheckpoint(string id, Vector3 trigger, Vector3 respawn, float width = 8f)
         {
             var go = new GameObject("Checkpoint_" + id);
             go.transform.position = trigger;
             var box = go.AddComponent<BoxCollider>();
             box.isTrigger = true;
-            box.size = new Vector3(8f, 3f, 2f);
+            box.size = new Vector3(width, 3f, 2f);
             var checkpoint = go.AddComponent<RunCheckpoint>();
             checkpoint.checkpointId = id;
             checkpoint.respawn = respawn;

@@ -15,6 +15,7 @@ namespace Game.Greybox
         SquadDirector _director;
         SquadRobot _striker;
         string _prompt = "Run and move the camera.";
+        float _objectiveUntil;
         bool _parried;
         bool _dodged;
 
@@ -32,6 +33,11 @@ namespace Game.Greybox
                 if (run.CheckpointScene == GameFlow.TutorialScene)
                     spawn = run.CheckpointPosition;
                 run.SetCheckpoint("T0", GameFlow.TutorialScene, spawn);
+            }
+            if (run.InRun && !string.IsNullOrEmpty(run.ChosenName))
+            {
+                _prompt = "Find your bride, " + run.ChosenName + ".";
+                _objectiveUntil = Time.unscaledTime + 3f;
             }
             var player = GreyboxPlay.EnsurePlayer(spawn);
             player.GetComponent<ThirdPersonPlayerController>()?.SetFallRespawnY(-8f);
@@ -91,6 +97,8 @@ namespace Game.Greybox
 
         void OnGUI()
         {
+            if (_objectiveUntil > 0f && Time.unscaledTime > _objectiveUntil && _prompt.StartsWith("Find your bride"))
+                _prompt = "Run and move the camera.";
             GUI.Label(new Rect(Screen.width * 0.5f - 180f, 24f, 360f, 28f), _prompt);
         }
 

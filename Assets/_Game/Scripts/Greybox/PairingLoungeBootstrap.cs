@@ -29,6 +29,7 @@ namespace Game.Greybox
             Instance = this;
             GreyboxPlay.EnsureLight();
             BuildRoom();
+            MiyakoHealer.Place(new Vector3(9.5f, 0f, -8.5f), "lounge");
             EnsureCamera();
             Frame(new Vector3(0f, 1.8f, -11.2f), new Vector3(0f, 1.3f, 0f), 43f);
             Cursor.lockState = CursorLockMode.None;
@@ -50,7 +51,7 @@ namespace Game.Greybox
             _time += Time.unscaledDeltaTime;
             if (_sweet)
             {
-                _line = ChosenName() + " smiles. \"Come back to me.\"";
+                _line = EngagementLine();
                 Frame(new Vector3(0f, 1.8f, -11.2f), new Vector3(0f, 1.3f, 0f), 43f);
                 if (_time >= 5f)
                 {
@@ -127,7 +128,7 @@ namespace Game.Greybox
             // Kidnapping shows all three saved bosses, then the drone exits through the floor hatch.
             if (_time < 3f)
             {
-                _line = "The other seven surround " + ChosenName() + ".";
+                _line = "The seven rival Houses surround your bride, " + ChosenName() + ".";
                 Frame(new Vector3(-7.5f, 4f, -6.5f), new Vector3(0f, 1f, 0f), 36f);
             }
             else if (_time < 12f)
@@ -146,7 +147,7 @@ namespace Game.Greybox
                     StepBossesBack(Mathf.InverseLerp(11f, 12f, _time));
                 else
                     StepBossesBack(1f);
-                _line = "We'll take " + ChosenName() + " down to the cradle. The rest of you, hold your sectors.";
+                _line = "We'll take " + ChosenName() + " to the cradle. Fight alone; the treaty says so.";
                 Frame(new Vector3(-7.5f, 4f, -6.5f), new Vector3(0f, 1f, 0f), 36f);
             }
             else if (_time < 19f)
@@ -171,7 +172,9 @@ namespace Game.Greybox
             {
                 if (_katana != null)
                     _katana.position = Vector3.Lerp(new Vector3(11.8f, 1.5f, 0f), new Vector3(10f, 0.2f, 0f), Mathf.InverseLerp(19f, 21f, _time));
-                _line = "The katana drops.";
+                _line = _time >= 24.2f
+                    ? "Treaty: cross their lands and defeat their champions to win her back."
+                    : "The katana drops.";
                 Frame(new Vector3(6.5f, 2f, 5f), new Vector3(11.8f, 1.2f, 0f), 29.4f);
                 if (_time >= 22f)
                     Finish();
@@ -357,6 +360,23 @@ namespace Game.Greybox
             return pad != null && pad.buttonSouth.wasPressedThisFrame;
         }
 
+        static string EngagementLine()
+        {
+            string name = ChosenName();
+            return name switch
+            {
+                "Lian" => "I accept. Tomorrow, you marry into my House. Stand with me.",
+                "Rhea" => "Ha! Engaged to me, then. My House will fix whatever you break.",
+                "Astra" => "Of all the alliances here, I'm glad you chose my House.",
+                "Noa" => "All right, fiancé. Let's see how our Houses get along.",
+                "Kaede" => "Thank you. My House welcomes you, and I will stand beside you.",
+                "Iris" => "My House! Our wedding view will be the best in the tower.",
+                "Vela" => "Oh, wonderful! My House has so much to show its newest member.",
+                "Mireille" => "A lovely union. Save me the first dance tomorrow.",
+                _ => name + " smiles. \"Come back to me.\""
+            };
+        }
+
         static string ChosenName()
         {
             var run = RunState.Instance;
@@ -365,7 +385,15 @@ namespace Game.Greybox
 
         void OnGUI()
         {
-            if (!_playing || string.IsNullOrEmpty(_line))
+            if (!_playing)
+            {
+                GUI.Label(new Rect(40, 28, 420, 24), "Pairing Lounge");
+                GUI.Label(new Rect(40, 52, 520, 24), "The top of the tower. Tomorrow is the wedding.");
+                return;
+            }
+            if (_sweet && _time >= 0.5f && _time <= 4.5f)
+                GUI.Label(new Rect(24, 24, 520, 24), "Engaged to " + ChosenName() + " of House " + ChosenName());
+            if (string.IsNullOrEmpty(_line))
                 return;
             GUI.Label(new Rect(40, Screen.height - 80, Screen.width - 80, 40), _line + "    Skip");
         }

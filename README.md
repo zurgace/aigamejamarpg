@@ -19,6 +19,7 @@ Project files for the AI game jam ARPG.
 - [QA checklists](docs/qa/) — first-open smoke test, Windows build, and jam compliance.
 - [`docs/qa/proton-test-recipe.md`](docs/qa/proton-test-recipe.md) — Proton/CachyOS recipe for launching and measuring the Windows build.
 - [`docs/trailer/`](docs/trailer/) — trailer plan (53.6 s, within the jam's 60-second cap).
+- [`docs/references/x-links.md`](docs/references/x-links.md) — X posts REX MODE shared as references, with takeaways and decisions.
 
 ## Unity project
 

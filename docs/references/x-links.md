@@ -2,6 +2,8 @@
 
 X posts REX MODE shared as references, with the takeaways for this game and the decisions made. Dates are when REX MODE shared the post (America/Detroit, ET).
 
+The [link index](#link-index) lists every X and GitHub URL this Project can use, one line each.
+
 ## @Natural_cret
 
 - **Link:** https://x.com/Natural_cret/status/2138929472229228598
@@ -63,7 +65,7 @@ X posts REX MODE shared as references, with the takeaways for this game and the 
 - **Link:** https://x.com/DailyRabbitFeed/status/2138971877619925477
 - **Shared:** 2027-01-01
 - **What it shows:** A Blender tutorial on retopologizing an athletic character's legs and pelvis into clean quad loops that follow the muscles and joints.
-- **Takeaways:** REX MODE asked whether this could give the girls a more "sexy" feel. The post itself is about mesh topology; the useful part was keeping the body's shape during motion. Hand-rebuild the hips, pelvis, glutes, thighs, knees, shoulders and chest with clean quad loops, shrinkwrap onto the existing sculpt, and add corrective shapes for deep bends. The pose notes sent at the same time asked for more confident poses while keeping the outfits unchanged, tasteful and clearly adult.
+- **Takeaways:** The post is about mesh topology. The useful part is keeping the body's shape during motion. Hand-rebuild the hips, pelvis, thighs, knees, shoulders and chest with clean quad loops, shrinkwrap onto the existing sculpt, and add corrective shapes for deep bends.
 - **Status:** REX MODE approved the retopology, and the 3D modeler applied it to Lian and Iris in commit `94afe08`: [`Assets/_Game/Characters/Lian/Models/`](../../Assets/_Game/Characters/Lian/Models/) and [`Assets/_Game/Characters/Iris/Models/`](../../Assets/_Game/Characters/Iris/Models/). Six corrective shapes are driven by [`Assets/_Game/Scripts/Characters/CorrectiveShapeDriver.cs`](../../Assets/_Game/Scripts/Characters/CorrectiveShapeDriver.cs). When delivered, the retopology had been checked in Blender but not yet in Unity.
 
 ## @Bondy_888
@@ -91,3 +93,166 @@ X posts REX MODE shared as references, with the takeaways for this game and the 
 - [Material Maker](https://github.com/RodZill4/material-maker) (MIT), from the @Bondy_888 post: procedural textures for subtle worn chrome with edge scuffs on the placeholder robots, keeping the Synthwave look. It was not used; the robot materials were made with Blender procedurals instead. Any future use is limited to self-made graphs or community materials with a confirmed license.
 
 Both are listed in the "Tools NOT Used" section of [`AI_DISCLOSURE.md`](../../AI_DISCLOSURE.md).
+
+## @gznnk_ hands and fingers
+
+- **Link:** https://x.com/gznnk_/status/2139326783313105206
+- **Shared:** 2027-01-02
+- **What it shows:** A before-and-after of a 3D character's hands and fingers, where hose-like finger bends were corrected.
+- **Takeaways:** Use it as a hand and finger deformation check when reviewing weapon grips and raised-arm poses.
+- **Status:** Recorded for REX MODE. Not yet applied.
+
+## @tetumemo combat motion
+
+- **Link:** https://x.com/tetumemo/status/2139289349376323754
+- **Shared:** 2027-01-02
+- **What it shows:** Combat motion from a rendered first frame, then pose transfer onto the rig.
+- **Takeaways:** Combat motion from a rendered first frame, then pose transfer onto the rig. Source writeup: https://x.com/EsotericCofe/status/2139148565868126613
+- **Status:** Recorded for REX MODE. Not yet applied.
+
+## @EsotericCofe source writeup
+
+- **Link:** https://x.com/EsotericCofe/status/2139148565868126613
+- **Shared:** 2027-01-02
+- **What it shows:** The source writeup behind the @tetumemo combat-motion post.
+- **Takeaways:** Read this as the source writeup behind the tetumemo post.
+- **Status:** Recorded for REX MODE. Not yet applied.
+
+## @dycwjb5992363 Ajian Motion 6.5.1
+
+- **Link:** https://x.com/dycwjb5992363/status/2139324417801072804
+- **Shared:** 2027-01-02
+- **What it shows:** Ajian Motion 6.5.1, 500 human motion clips.
+- **Takeaways:** Ajian Motion 6.5.1, 500 human motion clips. Keep the MIT notice. Do not use the non-commercial demo character.
+- **Status:** Recorded for REX MODE. Not yet applied.
+
+## @lidamidorin modeling turntables
+
+- **Link:** https://x.com/lidamidorin/status/2139256825778446778
+- **Shared:** 2027-01-02
+- **What it shows:** Modeling reference turntables.
+- **Takeaways:** Modeling reference turntables. Skip any swimsuit reference for this jam.
+- **Status:** Recorded for REX MODE. Not yet applied.
+
+## @gznnk_ shoulder weights
+
+- **Link:** https://x.com/gznnk_/status/2139266349931315213
+- **Shared:** 2027-01-02
+- **What it shows:** Shoulder weights solved from a raised-arm pose so the arm does not collapse.
+- **Takeaways:** Shoulder weights solved from a raised-arm pose so the arm does not collapse.
+- **Status:** Recorded for REX MODE. Not yet applied.
+
+## @watasida_yoo follow-through clip
+
+- **Link:** https://x.com/watasida_yoo/status/2139190403027095700
+- **Shared:** 2027-01-02
+- **What it shows:** A fixed-camera reference clip for hops, jog, and a turn, to check cloth and hair follow-through.
+- **Takeaways:** Fixed-camera reference clip for hops, jog, and a turn, to check cloth and hair follow-through.
+- **Status:** Recorded for REX MODE. Not yet applied.
+
+## @howtoprompt__ Rust Blender MCP
+
+- **Link:** https://x.com/howtoprompt__/status/2138941956910956679
+- **Shared:** 2027-01-02
+- **What it shows:** A post about a Rust Blender MCP server for agent control of modelling, materials, UVs, animation, rendering, and export.
+- **Takeaways:** Post about a Rust Blender MCP server for agent control of modelling, materials, UVs, animation, rendering, and export. The repository is https://github.com/EL4CTEO/rust-blender-mcp. Not installed yet.
+- **Status:** Recorded for REX MODE. Not installed.
+
+## @RealMarvelX web game tools
+
+- **Link:** https://x.com/realmarvelx/status/2138997778479001999
+- **Shared:** 2027-01-02
+- **What it shows:** A list of 20 GitHub repositories for building a 2D or 3D game with an AI coding agent.
+- **Takeaways:** These are web or Three.js game tools, not Unity tools. Keep them as optional web-stack references. Do not treat them as Unity packages for this jam.
+- **Status:** Recorded. The 20 repositories are listed under [Web and Three.js game tools](#web-and-threejs-game-tools).
+
+## Project GitHub links
+
+- https://github.com/zurgace/aigamejamarpg — public game repository for this jam.
+- https://github.com/zurgace/aigamejamarpg/releases — Windows playtest builds, when a release is published.
+- https://github.com/zurgace/aigamejamarpg/pull/5 — recorded pull request from `claude-mode` toward `main`.
+- https://github.com/zurgace/aigamejamarpg/pull/6 — recorded pull request that merged into `claude-mode`.
+- https://github.com/Ajian-Motion/ajian-motion — MIT human motion library used for parkour and locomotion retargets. Keep the MIT notice. Do not use the non-commercial demo character.
+- https://github.com/gznnk/jiscribe — MIT SVG canvas that people and AI agents can edit together, useful for diagrams and mockups.
+- https://github.com/theNoseKnows — GitHub profile for Elf (The Nose Knows).
+- https://github.com/achimala/dream-loop — MIT render-to-reference comparison tool from the @Bondy_888 post. The code was not run.
+- https://github.com/RodZill4/material-maker — MIT procedural texture tool from the @Bondy_888 post. It was not used.
+- https://github.com/EL4CTEO/rust-blender-mcp — Apache-2.0 Blender MCP server. Needs Blender 4.2 or newer. Not installed yet.
+
+## Web and Three.js game tools
+
+These 20 repositories come from the @RealMarvelX post. They are web or Three.js game tools, not Unity tools.
+
+- https://github.com/pmndrs/postprocessing — web / Three.js tool, not a Unity tool: bloom, blur, and other post effects.
+- https://github.com/patriciogonzalezvivo/lygia — web / Three.js tool, not a Unity tool: reusable shaders for water, lighting, and materials.
+- https://github.com/open-era/OpenVFX — web / Three.js tool, not a Unity tool: ready-made explosions, portals, lightning, and magic effects.
+- https://github.com/PavelDoGreat/WebGL-Fluid-Simulation — web / Three.js tool, not a Unity tool: moving smoke and liquid effects.
+- https://github.com/mxgmn/WaveFunctionCollapse — web / Three.js tool, not a Unity tool: generate maps and tile worlds from examples.
+- https://github.com/dgreenheck/ez-tree — web / Three.js tool, not a Unity tool: generate trees and export them as 3D models.
+- https://github.com/ZyFou/ProceduralTerrains — web / Three.js tool, not a Unity tool: mountains, landscapes, and planets.
+- https://github.com/sparkjsdev/spark — web / Three.js tool, not a Unity tool: render 3D Gaussian splat scenes in Three.js.
+- https://github.com/mrdoob/three.js — web / Three.js tool, not a Unity tool: browser 3D engine.
+- https://github.com/BabylonJS/Babylon.js — web / Three.js tool, not a Unity tool: browser 3D game and rendering engine.
+- https://github.com/playcanvas/engine — web / Three.js tool, not a Unity tool: web game engine that runs across devices.
+- https://github.com/KilledByAPixel/LittleJS — web / Three.js tool, not a Unity tool: lightweight HTML5 game engine.
+- https://github.com/phoboslab/q1k3 — web / Three.js tool, not a Unity tool: tiny browser FPS source to study.
+- https://github.com/dimforge/rapier/tree/master/typescript — web / Three.js tool, not a Unity tool: Rapier physics for TypeScript and the web.
+- https://github.com/yomotsu/camera-controls — web / Three.js tool, not a Unity tool: smooth camera movement and transitions.
+- https://github.com/KilledByAPixel/ZzFX — web / Three.js tool, not a Unity tool: generate short game sound effects.
+- https://github.com/juliangarnier/anime — web / Three.js tool, not a Unity tool: animate health bars, menus, and UI.
+- https://github.com/yoannmoinet/nipplejs — web / Three.js tool, not a Unity tool: virtual joysticks for mobile web controls.
+- https://github.com/dmotz/trystero — web / Three.js tool, not a Unity tool: peer-to-peer multiplayer without a custom game server.
+- https://github.com/richardtallent/vite-plugin-singlefile — web / Three.js tool, not a Unity tool: bundle a web game into one HTML file.
+
+## Link index
+
+- https://x.com/Natural_cret/status/2138929472229228598 — foot and hand arc reference for runs, wall runs, and cartwheels.
+- https://x.com/gznnk_/status/2138981030761758960 — add mesh around joints so knees and other bends stay clean.
+- https://x.com/gznnk_/status/2139326783313105206 — before-and-after fix for 3D character hands and fingers that bent like a hose.
+- https://x.com/bei351009016/status/2138996988003635224 — share of an open-source human motion pack and text-to-motion tool.
+- https://x.com/dycwjb5992363/status/2138961160070390031 — original post for the 200 open-source 3D human motions.
+- https://x.com/maxt3chno/status/2138612949530956207 — research and pose approval before AI 3D animation.
+- https://x.com/cryptowluha/status/2138267182588911958 — 20 tricks for making a 3D game look more realistic.
+- https://x.com/gognaa/status/2137959034422776174 — 20 game design tricks for hooks and replay.
+- https://x.com/boilerplatedev/status/2138417351036985623 — 12 game feel tricks for jump, dash, hits, and camera.
+- https://x.com/DailyRabbitFeed/status/2138971877619925477 — Blender retopology reference for clean quad loops on legs and pelvis.
+- https://x.com/Bondy_888/status/2138836359389552730 — open-source Blender tools for mechanical characters and worn surfaces.
+- https://x.com/KASGAMESTUDIO/status/2138970241103474911 — technique reference for deriving a game rig from an anatomical rig.
+- https://x.com/realmarvelx/status/2138997778479001999 — lists 20 GitHub repos for building a 2D or 3D web game with an AI coding agent.
+- https://x.com/tetumemo/status/2139289349376323754 — combat motion from a rendered first frame, then pose transfer onto the rig.
+- https://x.com/EsotericCofe/status/2139148565868126613 — source writeup behind the tetumemo combat-motion post.
+- https://x.com/dycwjb5992363/status/2139324417801072804 — Ajian Motion 6.5.1, 500 human motion clips.
+- https://x.com/lidamidorin/status/2139256825778446778 — modeling reference turntables. Skip any swimsuit reference for this jam.
+- https://x.com/gznnk_/status/2139266349931315213 — shoulder weights solved from a raised-arm pose so the arm does not collapse.
+- https://x.com/watasida_yoo/status/2139190403027095700 — fixed-camera reference clip for hops, jog, and a turn, to check cloth and hair follow-through.
+- https://x.com/howtoprompt__/status/2138941956910956679 — post about a Rust Blender MCP server for agent control of modelling, materials, UVs, animation, rendering, and export.
+- https://github.com/zurgace/aigamejamarpg — public game repository for this jam.
+- https://github.com/zurgace/aigamejamarpg/releases — Windows playtest builds, when a release is published.
+- https://github.com/zurgace/aigamejamarpg/pull/5 — recorded pull request from `claude-mode` toward `main`.
+- https://github.com/zurgace/aigamejamarpg/pull/6 — recorded pull request that merged into `claude-mode`.
+- https://github.com/Ajian-Motion/ajian-motion — MIT human motion library for parkour and locomotion retargets.
+- https://github.com/gznnk/jiscribe — MIT SVG canvas for diagrams and mockups that people and agents can edit together.
+- https://github.com/theNoseKnows — GitHub profile for Elf (The Nose Knows).
+- https://github.com/achimala/dream-loop — MIT render-to-reference comparison tool. The code was not run.
+- https://github.com/RodZill4/material-maker — MIT procedural texture tool. It was not used.
+- https://github.com/EL4CTEO/rust-blender-mcp — Apache-2.0 Blender MCP server. Needs Blender 4.2 or newer. Not installed yet.
+- https://github.com/pmndrs/postprocessing — web / Three.js tool, not a Unity tool: bloom, blur, and other post effects.
+- https://github.com/patriciogonzalezvivo/lygia — web / Three.js tool, not a Unity tool: reusable shaders for water, lighting, and materials.
+- https://github.com/open-era/OpenVFX — web / Three.js tool, not a Unity tool: ready-made explosions, portals, lightning, and magic effects.
+- https://github.com/PavelDoGreat/WebGL-Fluid-Simulation — web / Three.js tool, not a Unity tool: moving smoke and liquid effects.
+- https://github.com/mxgmn/WaveFunctionCollapse — web / Three.js tool, not a Unity tool: generate maps and tile worlds from examples.
+- https://github.com/dgreenheck/ez-tree — web / Three.js tool, not a Unity tool: generate trees and export them as 3D models.
+- https://github.com/ZyFou/ProceduralTerrains — web / Three.js tool, not a Unity tool: mountains, landscapes, and planets.
+- https://github.com/sparkjsdev/spark — web / Three.js tool, not a Unity tool: render 3D Gaussian splat scenes in Three.js.
+- https://github.com/mrdoob/three.js — web / Three.js tool, not a Unity tool: browser 3D engine.
+- https://github.com/BabylonJS/Babylon.js — web / Three.js tool, not a Unity tool: browser 3D game and rendering engine.
+- https://github.com/playcanvas/engine — web / Three.js tool, not a Unity tool: web game engine that runs across devices.
+- https://github.com/KilledByAPixel/LittleJS — web / Three.js tool, not a Unity tool: lightweight HTML5 game engine.
+- https://github.com/phoboslab/q1k3 — web / Three.js tool, not a Unity tool: tiny browser FPS source to study.
+- https://github.com/dimforge/rapier/tree/master/typescript — web / Three.js tool, not a Unity tool: Rapier physics for TypeScript and the web.
+- https://github.com/yomotsu/camera-controls — web / Three.js tool, not a Unity tool: smooth camera movement and transitions.
+- https://github.com/KilledByAPixel/ZzFX — web / Three.js tool, not a Unity tool: generate short game sound effects.
+- https://github.com/juliangarnier/anime — web / Three.js tool, not a Unity tool: animate health bars, menus, and UI.
+- https://github.com/yoannmoinet/nipplejs — web / Three.js tool, not a Unity tool: virtual joysticks for mobile web controls.
+- https://github.com/dmotz/trystero — web / Three.js tool, not a Unity tool: peer-to-peer multiplayer without a custom game server.
+- https://github.com/richardtallent/vite-plugin-singlefile — web / Three.js tool, not a Unity tool: bundle a web game into one HTML file.

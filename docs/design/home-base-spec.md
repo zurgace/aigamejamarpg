@@ -110,10 +110,10 @@ Sources: GDD §10.1 and §10.5; `sector4-miyako-stretch-spec.md` §3.4 and §5. 
 |---|---:|---|
 | Sector 1 O1, O2 | 30 + 35 | Yes (`Sector1SkybridgeBootstrap.cs:83-84`) |
 | Sector 2 O1 | 30 | Yes (`Sector2FoundryBootstrap.cs:169-173`) |
-| Sector 3 O3, O4 (and S3-F) | 30 + 35 (+30) | **No pickups.** Only cache platforms are placed (`Sector3ApproachBootstrap.cs:158-237`) |
+| Sector 3 S3-E, O4, S3-D, and S3-F | 30 + 35 + 30 (+30) | Yes. S3-E, O4 and S3-D pay in both builds. S3-F is Target only (`Sector3ApproachBootstrap.cs:159`, `:166`, `:230`, `:238`) |
 | Sector 4 S4-O1 | 30 | Yes, since `686cd99` |
 
-Collectible optional income today: **125** on the main route, **95** on the Miyako-picked route. If the Sector 3 pickups are added, **220** and **190**.
+Collectible optional income with the Sector 3 pickups: **1,032** in MVP and **1,062** in Target, counting from the 842 route. S3-F is Target only.
 
 ### 1.5 Tier costs (DECIDED (coordinator), open to change if REX MODE objects)
 

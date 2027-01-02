@@ -81,10 +81,11 @@ namespace Game.Flow
                 _hdri = Resources.Load<Texture>("Look/NightHdri");
             if (_sky == null)
             {
-                var shader = Shader.Find("Skybox/Panoramic");
-                if (shader != null && _hdri != null)
+                var skyAsset = Resources.Load<Material>("Look/NightSky");
+                if (skyAsset != null)
+                    _sky = new Material(skyAsset);
+                if (_sky != null && _hdri != null)
                 {
-                    _sky = new Material(shader);
                     _sky.SetTexture("_MainTex", _hdri);
                     _sky.SetFloat("_Mapping", 1f);
                     _sky.SetFloat("_ImageType", 0f);
@@ -205,15 +206,15 @@ namespace Game.Flow
         {
             if (_contact == null)
             {
-                var shader = Shader.Find("Hidden/Game/ContactShadows");
-                if (shader != null)
-                    _contact = new Material(shader);
+                var contactAsset = Resources.Load<Material>("Look/ContactShadows");
+                if (contactAsset != null)
+                    _contact = new Material(contactAsset);
             }
             if (_rays == null)
             {
-                var shader = Shader.Find("Hidden/Game/VolumetricRays");
-                if (shader != null)
-                    _rays = new Material(shader);
+                var rayAsset = Resources.Load<Material>("Look/VolumetricRays");
+                if (rayAsset != null)
+                    _rays = new Material(rayAsset);
             }
         }
 

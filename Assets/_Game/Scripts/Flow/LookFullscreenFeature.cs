@@ -67,6 +67,7 @@ namespace Game.Flow
                     passData.source = resources.activeColorTexture;
                     passData.material = _material;
                     builder.UseTexture(passData.source);
+                    builder.UseTexture(resources.cameraDepthTexture);
                     builder.SetRenderAttachment(destination, 0);
                     builder.SetRenderFunc(static (PassData data, RasterGraphContext context) =>
                     {

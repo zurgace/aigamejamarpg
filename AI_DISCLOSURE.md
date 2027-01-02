@@ -4491,7 +4491,7 @@ Jan 1, 2027 (America/Detroit): added Floor, Balanced, and Heavy look options, a 
 
 Jan 2, 2027 (America/Detroit).
 
-- Commits: PR #10 (`073ce5c`, `064da1a`), GDD v0.7.8 docs (`e125adb`), and the Sector 4 deletion plus final-approach patrols (`95f2908`).
+- Commits: PR #10 (`073ce5c`, `064da1a`), GDD v0.7.8 docs (`e125adb`), the Sector 4 deletion plus final-approach patrols (`95f2908`), the infirmary and checkpoint fixes (`8a83849`), the GDD v0.7.9 wallet note (`52df32f`), and the look-shader build fix in this commit.
 - Tools: Grok Build cloud agent (Grok 4.7) wrote the Unity code, tests, and the `MiyakoModels` Resources catalog. Grok Bot wrote the designer docs in `docs/GDD.md`, `docs/design/`, and `docs/trailer/trailer-beat-sheet.md`.
 - AI use in the catalog and tests: the catalog YAML and the EditMode tests `MiyakoCompanionTests` and `FinalPatrolTests` were written by the Grok Build cloud agent. The catalog only references the existing Miyako outfit and staff models.
 - No new images, audio, or models were generated.

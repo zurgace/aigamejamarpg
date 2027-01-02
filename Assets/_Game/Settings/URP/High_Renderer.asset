@@ -109,7 +109,7 @@ MonoBehaviour:
   m_Name: ContactShadowFeature
   m_EditorClassIdentifier: 
   m_Active: 1
-  material: {fileID: 0}
+  material: {fileID: 2100000, guid: 5068bdefed5840e9be8454be9ff39063, type: 2}
   passEvent: 550
 --- !u!114 &910000000000000004
 MonoBehaviour:
@@ -124,7 +124,7 @@ MonoBehaviour:
   m_Name: VolumetricRayFeature
   m_EditorClassIdentifier: 
   m_Active: 1
-  material: {fileID: 0}
+  material: {fileID: 2100000, guid: f0fec3c5c7f54b44ae70b39dad3de94b, type: 2}
   passEvent: 550
 --- !u!114 &910000000000000005
 MonoBehaviour:

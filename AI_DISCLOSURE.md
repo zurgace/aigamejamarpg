@@ -4505,3 +4505,13 @@ Jan 2, 2027 (America/Detroit).
 - Look notes from REX MODE: no cyan floor grid, dull blue and pink lights, some dead or broken lights, extra rust, and rustic unrepaired wear.
 - Human character files were left unchanged. Boss #1, Optimus, and hero 3D were not started.
 - Unity was not opened or played on this machine.
+
+# AI disclosure entry: hero look cleanup (2027-01-02)
+
+Jan 2, 2027 (America/Detroit).
+
+- Assets: `Assets/_Game/Characters/Protagonist/protagonist_rigged_hairslot.fbx` and the five textures in `Assets/_Game/Characters/Protagonist/textures/`.
+- Tools: Grok Build cloud agent (Grok 5) wrote Python scripts that edited the existing Tripo hero model and its textures. Blender 5.2.6 exported the FBX and rendered the previews. Earlier attempts on the same pull request were replaced.
+- What changed: the outfit was recoloured to one dark charcoal tone, the hair and skin material boundary was redrawn, pointed bang clumps were added, stray marks on the head were cleaned, and the left wrist cuff was rebuilt. The body proportions and the 69-bone rig are unchanged.
+- Human input: REX MODE chose the one-tone dark charcoal outfit, the pointed bangs over the eyes, and keeping the existing build.
+- No new Tripo, Meshy or image generation was used. Unity was not opened on this machine.

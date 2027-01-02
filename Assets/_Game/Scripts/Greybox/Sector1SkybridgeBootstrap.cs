@@ -253,7 +253,7 @@ namespace Game.Greybox
 
         static void Moving(string name, float x, float z, float width, float length, float topY, Vector3 axis, float amplitude, float period, float phase, bool shuttle, float hold, float travel)
         {
-            var go = Box(name, new Vector3(x, topY - 0.25f, z), new Vector3(width, 0.5f, length), new Color(0.16f, 0.47f, 0.82f));
+            var go = Box(name, new Vector3(x, topY - 0.25f, z), new Vector3(width, 0.5f, length), new Color(0.34f, 0.30f, 0.26f));
             var mover = go.AddComponent<MovingDeck>();
             mover.axis = axis;
             mover.amplitude = amplitude;

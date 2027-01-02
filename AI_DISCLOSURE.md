@@ -4495,3 +4495,13 @@ Jan 2, 2027 (America/Detroit).
 - Tools: Grok Build cloud agent (Grok 4.7) wrote the Unity code, tests, and the `MiyakoModels` Resources catalog. Grok Bot wrote the designer docs in `docs/GDD.md`, `docs/design/`, and `docs/trailer/trailer-beat-sheet.md`.
 - AI use in the catalog and tests: the catalog YAML and the EditMode tests `MiyakoCompanionTests` and `FinalPatrolTests` were written by the Grok Build cloud agent. The catalog only references the existing Miyako outfit and staff models.
 - No new images, audio, or models were generated.
+
+# AI disclosure entry: synthwave wasteland look (2027-01-02)
+
+Jan 2, 2027 (America/Detroit).
+
+- Assets: `Assets/_Game/Environment/Shared/Wasteland/`, `Assets/_Game/Resources/Wasteland/`, and `Assets/_Game/Scripts/Flow/WastelandLook.cs`.
+- Tools: Grok Build cloud agent (Grok 4.7) wrote the Unity dressing code. Blender 5.2.6 built the wasteland kit meshes. Concrete albedo and normal maps were generated procedurally in code.
+- Look notes from REX MODE: no cyan floor grid, dull blue and pink lights, some dead or broken lights, extra rust, and rustic unrepaired wear.
+- Human character files were left unchanged. Boss #1, Optimus, and hero 3D were not started.
+- Unity was not opened or played on this machine.

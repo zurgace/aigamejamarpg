@@ -61,6 +61,7 @@ namespace Game.Flow
             ApplyVolume();
             ApplyFeatures();
             ApplyCamera();
+            WastelandLook.RefreshAtmosphere();
             DynamicGI.UpdateEnvironment();
         }
 
@@ -110,7 +111,7 @@ namespace Game.Flow
             // Atmospheric perspective only. Volumetric rays are a separate pass.
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogColor = new Color(0.18f, 0.24f, 0.34f);
+            RenderSettings.fogColor = new Color(0.12f, 0.11f, 0.12f);
             RenderSettings.fogDensity = Current == Level.Floor ? 0.0035f : Current == Level.Balanced ? 0.006f : 0.0085f;
         }
 

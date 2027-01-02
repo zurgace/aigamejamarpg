@@ -47,7 +47,6 @@ namespace Game.Flow
         public float ReturnHp { get; private set; }
         public float ReturnPosture { get; private set; }
         public float ReturnFocus { get; private set; }
-        public int ReturnCurse { get; private set; }
         public float ReturnQuickDrawCooldown { get; private set; }
         public float ReturnPistonCooldown { get; private set; }
         public float ReturnLanternCooldown { get; private set; }
@@ -180,7 +179,7 @@ namespace Game.Flow
 
         public void BeginRun(GirlData chosen)
         {
-            if (chosen == null)
+            if (chosen == null || chosen.id == "G9")
                 return;
             if (_roster == null)
                 _roster = Resources.Load<BossRoster>("Boss/BossRoster");
@@ -473,7 +472,7 @@ namespace Game.Flow
 
         public void StoreSignature(string abilityId)
         {
-            if (string.IsNullOrEmpty(abilityId) || _ownedAbilities.Contains(abilityId))
+            if (string.IsNullOrEmpty(abilityId) || abilityId == "LanternExchange" || _ownedAbilities.Contains(abilityId))
                 return;
             _ownedAbilities.Add(abilityId);
             _abilityLevels[abilityId] = 1;
@@ -481,6 +480,8 @@ namespace Game.Flow
 
         public void GrantSignature(string abilityId)
         {
+            if (abilityId == "LanternExchange")
+                return;
             SignatureAbility = abilityId;
             if (string.IsNullOrEmpty(abilityId) || _ownedAbilities.Contains(abilityId))
                 return;
@@ -575,7 +576,7 @@ namespace Game.Flow
             _sceneCheckpointIds[scene] = id;
         }
 
-        public void SaveReturnAnchor(string scene, string printerId, Vector3 position, Quaternion rotation, float cameraYaw, string checkpointId, string checkpointScene, Vector3 checkpointPosition, Vector3 spawnPosition, float hp, float posture, float focus, int curse, float quickDraw, float piston, float lantern)
+        public void SaveReturnAnchor(string scene, string printerId, Vector3 position, Quaternion rotation, float cameraYaw, string checkpointId, string checkpointScene, Vector3 checkpointPosition, Vector3 spawnPosition, float hp, float posture, float focus, float quickDraw, float piston, float lantern)
         {
             HasReturnAnchor = true;
             ReturnScene = scene;
@@ -590,7 +591,6 @@ namespace Game.Flow
             ReturnHp = hp;
             ReturnPosture = posture;
             ReturnFocus = focus;
-            ReturnCurse = curse;
             ReturnQuickDrawCooldown = quickDraw;
             ReturnPistonCooldown = piston;
             ReturnLanternCooldown = lantern;

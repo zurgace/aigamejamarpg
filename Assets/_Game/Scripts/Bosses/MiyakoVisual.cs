@@ -14,8 +14,9 @@ namespace Game.Bosses
         {
             if (!UseModel || boss == null)
                 return;
-            var outfit = Resources.Load<GameObject>("Miyako/Miyako_Outfit");
-            var staffPrefab = Resources.Load<GameObject>("Miyako/Miyako_Staff");
+            var catalog = Resources.Load<Game.Data.MiyakoModelCatalog>("MiyakoModels");
+            var outfit = catalog != null ? catalog.outfit : null;
+            var staffPrefab = catalog != null ? catalog.staff : null;
             if (outfit == null || staffPrefab == null)
                 return;
             var instance = Instantiate(outfit, boss.transform);

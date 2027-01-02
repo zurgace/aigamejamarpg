@@ -48,6 +48,7 @@ namespace Game.Greybox
             string line = LineFor(_restId);
             Game.UI.CombatHud.ShowPrompt("Miyako: " + line);
             PlayHeal();
+            ShowHeal();
         }
 
         public void SpeakInfirmary()
@@ -58,9 +59,10 @@ namespace Game.Greybox
             _infirmaryVisited = true;
             Game.UI.CombatHud.ShowPrompt("Miyako: " + line);
             PlayHeal();
+            ShowHeal();
         }
 
-        static string LineFor(string restId)
+        public static string LineFor(string restId)
         {
             if (restId == "s1_rest" || restId == "S1-RC")
                 return "Already bleeding? Sit down. And stop looking at me like that.";
@@ -84,6 +86,25 @@ namespace Game.Greybox
             if (source == null)
                 source = gameObject.AddComponent<AudioSource>();
             source.PlayOneShot(clip, 0.8f);
+        }
+
+        void ShowHeal()
+        {
+            var staff = transform.Find("MiyakoStaff");
+            if (staff != null)
+                staff.localRotation = Quaternion.Euler(0f, 0f, -25f);
+            var glow = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            glow.name = "MiyakoHealGlow";
+            glow.transform.SetParent(transform, false);
+            glow.transform.localPosition = new Vector3(0f, 1.6f, 0.4f);
+            glow.transform.localScale = Vector3.one * 0.45f;
+            var renderer = glow.GetComponent<Renderer>();
+            if (renderer != null)
+                renderer.material.color = new Color(0.498f, 0.878f, 0.690f);
+            var collider = glow.GetComponent<Collider>();
+            if (collider != null)
+                Destroy(collider);
+            Destroy(glow, 1.2f);
         }
 
         void OnTriggerEnter(Collider other)

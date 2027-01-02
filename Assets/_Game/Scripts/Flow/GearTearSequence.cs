@@ -235,12 +235,6 @@ namespace Game.Flow
                 _gear = existing;
                 return;
             }
-            var housing = Game.Bosses.MiyakoVisual.FindHousing(_boss);
-            if (housing != null)
-            {
-                _gear = housing;
-                return;
-            }
             var gear = GameObject.CreatePrimitive(PrimitiveType.Cube);
             gear.name = "SignatureGear";
             gear.transform.SetParent(_boss, false);

@@ -30,6 +30,8 @@ namespace Game.Greybox
             GreyboxPlay.Box("E4_Hall", new Vector3(-10f, -0.25f, 19f), new Vector3(6f, 0.5f, 14f), new Color(0.12f, 0.14f, 0.18f));
             GreyboxPlay.Box("E4_Door", new Vector3(-8.4f, -0.25f, 12f), new Vector3(3.2f, 0.5f, 4f), new Color(0.12f, 0.14f, 0.18f));
             MiyakoHealer.Place(new Vector3(-10f, 0f, 26f), "infirmary");
+            GreyboxPlay.Box("InfirmaryCot", new Vector3(-11.2f, 0.35f, 27.4f), new Vector3(1.8f, 0.4f, 0.8f), new Color(0.847f, 0.839f, 0.800f));
+            GreyboxPlay.Box("InfirmaryLamp", new Vector3(-8.6f, 1.4f, 27.6f), new Vector3(0.25f, 0.25f, 0.25f), new Color(0.498f, 0.878f, 0.690f));
             var infirmary = GameObject.Find("MiyakoHealer_infirmary");
             if (infirmary != null)
             {

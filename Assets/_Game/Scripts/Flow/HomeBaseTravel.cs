@@ -33,7 +33,6 @@ namespace Game.Flow
             "sector2_preboss",
             "sector2_postboss",
             "sector3_postboss",
-            "sector4_postboss",
             "final_approach",
             "s1_rest",
             "s2_rest",
@@ -125,7 +124,6 @@ namespace Game.Flow
                 vitals.Hp,
                 vitals.Posture,
                 vitals.Focus,
-                vitals.CurseStacks,
                 combat != null ? combat.QuickDrawCooldown : 0f,
                 combat != null ? combat.PistonCooldown : 0f,
                 combat != null ? combat.LanternCooldown : 0f);
@@ -235,7 +233,7 @@ namespace Game.Flow
                 motor.SetCheckpoint(run.ReturnSpawnPosition);
             }
             if (vitals != null && run.HasReturnAnchor)
-                vitals.RestoreTravelState(run.ReturnHp, run.ReturnPosture, run.ReturnFocus, run.ReturnCurse);
+                vitals.RestoreTravelState(run.ReturnHp, run.ReturnPosture, run.ReturnFocus);
             if (_goingHome)
             {
                 vitals?.Heal(vitals.MaxHp);
@@ -296,7 +294,7 @@ namespace Game.Flow
                 run.RestoreCheckpoint(run.ReturnCheckpointId, run.ReturnCheckpointScene, run.ReturnCheckpointPosition);
                 motor.SetCheckpoint(run.ReturnSpawnPosition);
                 var vitals = motor.GetComponent<PlayerVitals>();
-                vitals?.RestoreTravelState(run.ReturnHp, run.ReturnPosture, run.ReturnFocus, run.ReturnCurse);
+                vitals?.RestoreTravelState(run.ReturnHp, run.ReturnPosture, run.ReturnFocus);
                 motor.GetComponent<KatanaCombatController>()?.RestoreCooldowns(run.ReturnQuickDrawCooldown, run.ReturnPistonCooldown, run.ReturnLanternCooldown);
             }
             run.ClearReturnAnchor();

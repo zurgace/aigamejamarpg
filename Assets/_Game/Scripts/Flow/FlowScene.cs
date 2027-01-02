@@ -152,7 +152,7 @@ namespace Game.Flow
 
         void ConfirmPick()
         {
-            if (_picked == null || _kidnapping)
+            if (_picked == null || _picked.id == "G9" || _kidnapping)
                 return;
             RunState.Ensure().BeginRun(_picked);
             _kidnapping = true;
@@ -319,7 +319,7 @@ namespace Game.Flow
             {
                 foreach (var girl in girls)
                 {
-                    if (girl != null && girl.displayName == bossName && !string.IsNullOrEmpty(girl.kidnapping))
+                    if (girl != null && girl.id != "G9" && girl.displayName == bossName && !string.IsNullOrEmpty(girl.kidnapping))
                         return girl.displayName + ": " + Banter.Format(girl.kidnapping);
                 }
             }

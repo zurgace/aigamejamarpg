@@ -65,7 +65,7 @@ namespace Game.Player
                 _invulnerabilityFlags &= ~(int)source;
         }
 
-        public void RestoreTravelState(float hp, float posture, float focus, int curse)
+        public void RestoreTravelState(float hp, float posture, float focus)
         {
             _hp = Mathf.Clamp(hp, 0f, MaxHp);
             _posture = Mathf.Max(0f, posture);
@@ -152,11 +152,8 @@ namespace Game.Player
 
         public void StripCurseStack()
         {
-            if (CurseStacks <= 0)
-                return;
-            CurseStacks--;
-            if (CurseStacks == 0)
-                _curseLeft = 0f;
+            CurseStacks = 0;
+            _curseLeft = 0f;
         }
 
         public float Heal(float amount)

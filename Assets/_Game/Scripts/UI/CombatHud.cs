@@ -202,28 +202,6 @@ namespace Game.UI
                 GUI.Label(new Rect(Screen.width * 0.5f - 120, 108, 240, 28), "JADE  —  INTERRUPT");
         }
 
-        static Game.Bosses.MiyakoBossController FindMiyako()
-        {
-            var bosses = CombatRegistry.BossHuds;
-            for (int i = 0; i < bosses.Count; i++)
-            {
-                if (bosses[i] is Game.Bosses.MiyakoBossController miyako && CombatRegistry.IsLive(miyako))
-                    return miyako;
-            }
-            return null;
-        }
-
-        static void DrawCursePips(float x, float y, int stacks)
-        {
-            Color old = GUI.color;
-            for (int i = 0; i < 3; i++)
-            {
-                GUI.color = i < stacks ? new Color(0.714f, 1f, 0.231f) : new Color(0.22f, 0.24f, 0.22f);
-                GUI.DrawTexture(new Rect(x + i * 18f, y, 14f, 12f), Texture2D.whiteTexture);
-            }
-            GUI.color = old;
-        }
-
         static void DrawBar(float x, float y, float w, float h, float fill, Color color, string label)
         {
             GUI.Box(new Rect(x, y, w, h), GUIContent.none);

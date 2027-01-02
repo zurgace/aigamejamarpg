@@ -22,6 +22,10 @@ namespace Game.Player
         public bool CurrentIsHeavy => _currentIsHeavy;
         public static event System.Action<IDeathblowTarget> DeathblowStarted;
         public static event System.Action AttackWhiffed;
+        /// <summary>Raised when a katana swing starts. Visual listeners only.</summary>
+        public event System.Action<HeroSwing> SwingStarted;
+        /// <summary>Raised when swings are interrupted. True means clear every effect now.</summary>
+        public event System.Action<bool> SwingCancelled;
 
         enum AttackPhase { Idle, Charging, Startup, Active, Recovery }
         enum HeroMove { Light1, Light2, Light3, Light4, Heavy, ChargedHeavy, AirLight1, AirLight2, Plunge, Riposte }
@@ -92,6 +96,16 @@ namespace Game.Player
             _vitals = GetComponent<PlayerVitals>();
             _motor = GetComponent<ThirdPersonPlayerController>();
             _lanternHealed = 0f;
+        }
+
+        void Start()
+        {
+            HeroSwingVfx.Attach(this);
+        }
+
+        void RaiseSwing(HeroSwingKind kind, float hitTime, float activeTime)
+        {
+            SwingStarted?.Invoke(new HeroSwing { Kind = kind, HitTime = hitTime, ActiveTime = activeTime });
         }
 
         void SheatheKatanaVisibility()
@@ -476,6 +490,12 @@ namespace Game.Player
                 StepForward(step);
             LastCombatEvent = move.ToString();
             PoseVisual(move);
+            if (SwingStarted != null)
+            {
+                GetCurrentTimings(out float startup, out float active, out _, out _, out _, out _);
+                // HeroSwingKind lists these moves in the same order as HeroMove.
+                RaiseSwing((HeroSwingKind)(int)move, move == HeroMove.Plunge ? 0f : startup, active);
+            }
         }
 
         void StartAttack(bool heavy, int comboIndex)
@@ -845,6 +865,7 @@ namespace Game.Player
             _quickDrawTimer = 0f;
             _quickDrawHit = false;
             LastCombatEvent = "Reversed Tide";
+            RaiseSwing(HeroSwingKind.QuickDraw, 0.20f, 0.10f);
         }
 
         void TryQuickDrawHit()
@@ -1144,6 +1165,7 @@ namespace Game.Player
             CurrentDeathblowTarget?.BeginDeathblowLock(gameObject);
             DeathblowStarted?.Invoke(CurrentDeathblowTarget);
             LastCombatEvent = "Deathblow";
+            RaiseSwing(HeroSwingKind.Deathblow, tuning.deathblowImpactTime, 0.12f);
 
             _deathblowApproachFrom = transform.position;
             _deathblowApproachTo = transform.position;
@@ -1216,6 +1238,8 @@ namespace Game.Player
 
         void CancelAttack()
         {
+            if (_phase == AttackPhase.Startup || _phase == AttackPhase.Active)
+                SwingCancelled?.Invoke(false);
             _phase = AttackPhase.Idle;
             _phaseTimer = 0f;
             _comboIndex = 0;
@@ -1254,6 +1278,7 @@ namespace Game.Player
             if (!_plungeLanded && _phase != AttackPhase.Idle)
             {
                 _plungeLanded = true;
+                RaiseSwing(HeroSwingKind.PlungeLand, 0f, 0.12f);
                 StrikePlunge(true);
                 _phase = AttackPhase.Recovery;
                 _phaseTimer = 0f;
@@ -1388,6 +1413,7 @@ namespace Game.Player
         public void ResetForRetry()
         {
             CancelCombat();
+            SwingCancelled?.Invoke(true);
             IsGuarding = false;
             if (_vitals != null)
                 _vitals.IsGuarding = false;
@@ -1498,6 +1524,7 @@ namespace Game.Player
             _sweepPhase = 1;
             _sweepTimer = 0f;
             LastCombatEvent = "Command Sweep";
+            RaiseSwing(HeroSwingKind.CommandSweep, 0.20f, 0.12f);
             return true;
         }
 
@@ -1538,6 +1565,7 @@ namespace Game.Player
             _vitals?.SetInvulnerable(PlayerVitals.InvulnerabilitySource.Dash, true);
             _foldTimer = 0.15f;
             LastCombatEvent = "Foldstep Draw";
+            RaiseSwing(HeroSwingKind.FoldstepDraw, 0f, 0.08f);
             HitOne(target, 28f, 30f);
             _abilityHitLanded = true;
             return true;
@@ -1555,6 +1583,7 @@ namespace Game.Player
             _secondEcho = false;
             _secondTarget = NearestVisible(3f);
             LastCombatEvent = "Second Step";
+            RaiseSwing(HeroSwingKind.SecondStep, 0.15f, 0.10f);
             return true;
         }
 
@@ -1623,6 +1652,7 @@ namespace Game.Player
                     {
                         HitOne(_secondTarget, 15f, 15f);
                         _secondEcho = true;
+                        RaiseSwing(HeroSwingKind.SecondStepEcho, 0.40f, 0.10f);
                         _secondTimer = -0.40f;
                     }
                 }

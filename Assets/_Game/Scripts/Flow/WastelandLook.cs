@@ -149,7 +149,15 @@ namespace Game.Flow
                 renderer.sharedMaterial = floor ? _concreteMat : _ruinMat;
                 renderer.material.color = floor ? Concrete : Ruin;
                 if (floor && renderer.material.HasProperty("_BaseMap") && _concreteMat.HasProperty("_BaseMap"))
+                {
                     renderer.material.SetTexture("_BaseMap", _concreteMat.GetTexture("_BaseMap"));
+                    renderer.material.SetTextureScale("_BaseMap", new Vector2(4f, 4f));
+                }
+                if (floor && renderer.material.HasProperty("_BumpMap") && _concreteMat.HasProperty("_BumpMap"))
+                {
+                    renderer.material.SetTexture("_BumpMap", _concreteMat.GetTexture("_BumpMap"));
+                    renderer.material.EnableKeyword("_NORMALMAP");
+                }
             }
         }
 
@@ -314,17 +322,21 @@ namespace Game.Flow
             _ruinMat = MakeMat(shader, Ruin, null, 0f);
             _rustMat = MakeMat(shader, Rust, null, 0f);
             _deadMat = MakeMat(shader, Dead, null, 0f);
-            _cyanMat = MakeMat(shader, DullCyan, DullCyan, 0.55f);
-            _pinkMat = MakeMat(shader, DullPink, DullPink, 0.45f);
-            _sunMat = MakeMat(shader, new Color(0.72f, 0.32f, 0.38f), new Color(0.72f, 0.32f, 0.38f), 1.4f);
+            _cyanMat = MakeMat(shader, DullCyan, DullCyan, 0.28f);
+            _pinkMat = MakeMat(shader, DullPink, DullPink, 0.24f);
+            _sunMat = MakeMat(shader, new Color(0.72f, 0.32f, 0.38f), new Color(0.72f, 0.32f, 0.38f), 0.9f);
 
             var albedo = Resources.Load<Texture>("Wasteland/T_Wasteland_Concrete_Albedo");
             var normal = Resources.Load<Texture>("Wasteland/T_Wasteland_Concrete_Normal");
             if (albedo != null && _concreteMat.HasProperty("_BaseMap"))
+            {
                 _concreteMat.SetTexture("_BaseMap", albedo);
+                _concreteMat.SetTextureScale("_BaseMap", new Vector2(4f, 4f));
+            }
             if (normal != null && _concreteMat.HasProperty("_BumpMap"))
             {
                 _concreteMat.SetTexture("_BumpMap", normal);
+                _concreteMat.SetTextureScale("_BumpMap", new Vector2(4f, 4f));
                 _concreteMat.EnableKeyword("_NORMALMAP");
             }
         }

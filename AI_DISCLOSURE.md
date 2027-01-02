@@ -4505,3 +4505,12 @@ Jan 2, 2027 (America/Detroit).
 - Look notes from REX MODE: no cyan floor grid, dull blue and pink lights, some dead or broken lights, extra rust, and rustic unrepaired wear.
 - Human character files were left unchanged. Boss #1, Optimus, and hero 3D were not started.
 - Unity was not opened or played on this machine.
+
+# AI disclosure entry: world, look, and rigging check (2027-01-02)
+
+Jan 2, 2027 (America/Detroit).
+
+- Assets: `Assets/_Game/Scripts/Flow/GraphicsLook.cs`, `Assets/_Game/Scripts/Flow/WastelandLook.cs`, and `Assets/_Game/Scripts/Enemies/FodderBehaviour.cs`.
+- Tools: Grok Build cloud agent wrote the look and telegraph readability changes. Blender 5.2.6 checked `protagonist_rigged_hairslot.fbx` and rendered stand-in previews. No Unity play session ran on this machine.
+- The hero FBX and PR #17 textures were not changed. A shoulder and hip weight trial did not fix the failed overhead and hip-flex checks, so that trial was discarded.
+- No new images, audio, or models were generated for the game. Concrete colour and rust were left as the current placeholder.

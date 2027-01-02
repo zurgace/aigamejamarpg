@@ -21,7 +21,8 @@ namespace Game.Flow
         static readonly Color Dead = new Color(0.08f, 0.08f, 0.09f);
         static readonly Color DullCyan = new Color(0.16f, 0.38f, 0.42f);
         static readonly Color DullPink = new Color(0.38f, 0.16f, 0.28f);
-        static readonly Color Fog = new Color(0.12f, 0.11f, 0.12f);
+        // Sky-tinted distance fog. Kept lighter than the old near-black fade so telegraphs stay readable.
+        public static readonly Color DistanceFog = new Color(0.26f, 0.30f, 0.36f);
 
         static WastelandLook _instance;
         static Material _concreteMat;
@@ -53,7 +54,7 @@ namespace Game.Flow
         {
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogColor = Fog;
+            RenderSettings.fogColor = DistanceFog;
         }
 
         void OnEnable()
@@ -151,11 +152,14 @@ namespace Game.Flow
                 if (floor && renderer.material.HasProperty("_BaseMap") && _concreteMat.HasProperty("_BaseMap"))
                 {
                     renderer.material.SetTexture("_BaseMap", _concreteMat.GetTexture("_BaseMap"));
-                    renderer.material.SetTextureScale("_BaseMap", new Vector2(4f, 4f));
+                    renderer.material.SetTextureScale("_BaseMap", FloorScale(bounds.center));
+                    renderer.material.SetTextureOffset("_BaseMap", FloorOffset(bounds.center));
                 }
                 if (floor && renderer.material.HasProperty("_BumpMap") && _concreteMat.HasProperty("_BumpMap"))
                 {
                     renderer.material.SetTexture("_BumpMap", _concreteMat.GetTexture("_BumpMap"));
+                    renderer.material.SetTextureScale("_BumpMap", FloorScale(bounds.center));
+                    renderer.material.SetTextureOffset("_BumpMap", FloorOffset(bounds.center));
                     renderer.material.EnableKeyword("_NORMALMAP");
                 }
             }
@@ -191,6 +195,18 @@ namespace Game.Flow
             if (mat.HasProperty("_Color"))
                 return mat.GetColor("_Color");
             return mat.color;
+        }
+
+        static Vector2 FloorScale(Vector3 center)
+        {
+            // Break the 4x tile without changing the concrete colour or adding rust.
+            float scale = 3.5f + Mathf.Abs(Mathf.Sin(center.x * 0.17f + center.z * 0.11f)) * 1.2f;
+            return new Vector2(scale, scale * 0.94f);
+        }
+
+        static Vector2 FloorOffset(Vector3 center)
+        {
+            return new Vector2(Mathf.Repeat(center.x * 0.07f, 1f), Mathf.Repeat(center.z * 0.05f, 1f));
         }
 
         static bool IsReserved(Color color)

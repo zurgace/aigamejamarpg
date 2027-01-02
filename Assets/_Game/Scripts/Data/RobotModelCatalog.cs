@@ -11,6 +11,9 @@ namespace Game.Data
         public Material strikerMaterial;
         public Material lancerMaterial;
         public Material gunnerMaterial;
+        public Material propMaterial;
+        public Material glowMaterial;
+        public Material cloakMaterial;
 
         public GameObject Find(RobotKind kind)
         {

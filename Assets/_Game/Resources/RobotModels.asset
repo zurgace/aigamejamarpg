@@ -18,3 +18,6 @@ MonoBehaviour:
   strikerMaterial: {fileID: 2100000, guid: a29e0cc999f34aa7a7b54c1e24fe9e39, type: 2}
   lancerMaterial: {fileID: 2100000, guid: bc886b216ce846e390866fc72f5cccb9, type: 2}
   gunnerMaterial: {fileID: 2100000, guid: 4ac27800d64b4df3967e04aa89182ad9, type: 2}
+  propMaterial: {fileID: 2100000, guid: f025c6a11faf4bbc1d549685984126b7, type: 2}
+  glowMaterial: {fileID: 2100000, guid: afca4231e2dca6737f31bce9f390c925, type: 2}
+  cloakMaterial: {fileID: 2100000, guid: e3bff171e37ed6f65ddb1a6e9e1f4f85, type: 2}

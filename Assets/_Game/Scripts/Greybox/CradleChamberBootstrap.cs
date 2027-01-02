@@ -157,6 +157,10 @@ namespace Game.Greybox
             patrol2?.RequireSquad("FINAL_P1");
             Game.Enemies.SpiderPerchAnchor.Create("FINAL_P1_Spider_L", new Vector3(-10.8f, 2.8f, -106f), new Vector3(-8f, 0.9f, -106f), 0f);
             Game.Enemies.SpiderPerchAnchor.Create("FINAL_P1_Spider_R", new Vector3(10.8f, 2.8f, -103f), new Vector3(8f, 0.9f, -103f), 0f);
+            Game.Enemies.SpiderPerchAnchor.Create("FINAL_S1_Spider_L", new Vector3(-7.8f, 2.8f, -60f), new Vector3(-5f, 0f, -60f), 0f);
+            Game.Enemies.SpiderPerchAnchor.Create("FINAL_S1_Spider_R", new Vector3(7.8f, 2.8f, -59f), new Vector3(5f, 0f, -59f), 0f);
+            Game.Enemies.SpiderPerchAnchor.Create("FINAL_S2_Spider_L", new Vector3(-7.8f, 2.8f, -42f), new Vector3(-5f, 0f, -42f), 0f);
+            Game.Enemies.SpiderPerchAnchor.Create("FINAL_S2_Spider_R", new Vector3(7.8f, 2.8f, -41f), new Vector3(5f, 0f, -41f), 0f);
             PlaceSquad("FINAL_S1", player, new Vector3(0f, 4f, -66f), SquadTrigger.BuildFinalMvpS1("FINAL_S1", new Vector3(0f, 0f, -64f)), run.SquadCleared("FINAL_S1"), 2, 16f, -72f, -56f);
             PlaceSquad("FINAL_S2", player, new Vector3(0f, 4f, -46f), SquadTrigger.BuildFinalMvpS2("FINAL_S2", new Vector3(0f, 0f, -44f)), run.SquadCleared("FINAL_S2"), 7, 16f, -52f, -36f);
         }

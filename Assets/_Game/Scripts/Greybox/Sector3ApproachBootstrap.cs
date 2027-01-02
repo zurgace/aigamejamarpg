@@ -279,6 +279,9 @@ namespace Game.Greybox
         {
             var run = RunState.Ensure();
             PlaceSquad("S3_S1", 1, player, new Vector3(40f, 0f, 20f), SquadTrigger.BuildS3MvpS1("S3_S1", new Vector3(40f, 0f, 20f)), run.SquadCleared("S3_S1"), 18f, 0f, 3);
+            // This deck has no side walls, so the Spider perches on the closed exit barrier.
+            Game.Enemies.SpiderPerchAnchor.Create("S3_S1_Spider_L", new Vector3(37f, 2.8f, 28.6f), new Vector3(37f, 0f, 25.8f), 0f);
+            Game.Enemies.SpiderPerchAnchor.Create("S3_S1_Spider_R", new Vector3(43f, 2.8f, 28.6f), new Vector3(43f, 0f, 25.8f), 0f);
             PlaceSquad("S3_S2", 2, player, new Vector3(40f, 0f, 120f), SquadTrigger.BuildS3MvpS2("S3_S2", new Vector3(40f, 0f, 120f)), run.SquadCleared("S3_S2"), 20f, 0f, 2);
             PlaceSquad("S3_S3", 2, player, new Vector3(40f, 0f, 150f), SquadTrigger.BuildS3MvpS3("S3_S3", new Vector3(40f, 0f, 150f)), run.SquadCleared("S3_S3"), 22f, 0f, 3);
         }

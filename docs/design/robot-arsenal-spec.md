@@ -19,6 +19,8 @@ Each robot spawns with one fixed loadout and never swaps weapons mid-fight. Vari
 | **R-2 Lancer — base** `r2_lancer` | **Returnwheel**, chakram | Flat 0.7 m ring with three rounded lobes and one open gap, carried on the hip. Idle colour: dim gold #E8C35A | New thrown chakram with outbound and return; existing close Lancer moves performed with the ring; cloak unchanged | 50 HP, 50 posture, 10 scrap; 4.8 m/s |
 | **R-2 Lancer — techno-sorcery** `r2_sorcerer` | **Tessera Loom**, projector gauntlet | Hexagonal bracer on the left forearm that projects original geometric circuit diagrams. Idle colour: translucent gold #E8C35A with scan lines | Red floor glyph, white slow homing orbs, white close swipe; cloak unchanged | 50 HP, 50 posture, 10 scrap; prefers **5–8 m** |
 
+**Newer decision (Jan 2):** REX MODE requires the Striker to hold and swing its sword with both hands at all times, so the base Striker uses a flat two-handed grip. See the decisions log in [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md).
+
 The energy blade has no cylindrical hilt, no crossguard and no constant low musical hum. Its swing is a dry electronic zip over a short mechanical click. Do not use Star Wars names, shapes or sounds.
 
 R-6 Captain also gets the Shardline Edge as a visual reskin only, since it uses the Striker moveset. R-4 Bulwark, R-5 Drone and Captain gameplay are otherwise unchanged.

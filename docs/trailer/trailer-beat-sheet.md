@@ -19,7 +19,7 @@
 > - The former personal name in this file is replaced throughout by "REX MODE".
 > **Where this doc disagrees with the v0.7.7 block below, the block wins.** Older lines that mention Miyako as a boss, the picked-Miyako route, Sector 4 or "pick 1 of 9" are kept as history.
 
-Revised v2, Jan 1, 2027. For the audio and trailer producer. Based on GDD v0.6.7, `cinematic-spec.md`, the boss specs and `/workspace/jam-audio/`. This replaces the older trailer plans in the audio folder.
+Revised v2, Jan 1, 2027. For the audio and trailer producer. Based on GDD v0.6.7, `cinematic-spec.md`, the boss specs and the audio working folder (local). This replaces the older trailer plans in the audio folder.
 
 **Length: 59.50 s (3,570 frames at 60 fps), including title and credits. Unedited gameplay: 36.00 s across 10 clips.** This is 6 s more than the required gameplay and 0.5 s less than the maximum length.
 

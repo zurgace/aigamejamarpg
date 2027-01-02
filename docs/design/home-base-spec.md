@@ -15,7 +15,7 @@
 
 > **v0.7.7 — Miyako companion (Jan 1, 2027).** **DECIDED (REX MODE, relayed by coordinator 8:35 PM):** Miyako is no longer a boss. She is the hero's bodyguard and healer, the champion of his own House (`docs/lore.md:64-68`, `:112-116`; `docs/boss-art-answers.md:35-40`). GDD v0.7.7.
 >
-> - **One route:** the v0.7.8 final-approach squads drop no scrap. Sector 4 is cut, so the wallet ends at **842** in MVP and Target (was 1,129 on the main route). With optional caches: **937**; with the Sector 3 pickups too: **1,032**. Tier costs stay printer 100 / 160 / 310 and resin caster 90 / 150 / 330 (1,140 total). Without caches the wallet buys **5 of 6** tiers, and even with all caches it buys five, not six.
+> - **One route:** the v0.7.8 final-approach squads drop no scrap. Sector 4 is cut, so the wallet ends at **842** in MVP and Target (was 1,129 on the main route). With optional caches: **937**; with the Sector 3 pickups too: **1,032** in MVP and **1,062** in Target, because S3-F (30) is Target-only (v0.7.9). Tier costs stay printer 100 / 160 / 310 and resin caster 90 / 150 / 330 (1,140 total). Without caches the wallet buys **5 of 6** tiers, and even with all caches it buys five, not six.
 > - **Boss rewards** are 80 / 100 / 120 for slots 1–3. Miyako's 120 reward is retired.
 > - **Growth (v0.7.8; Miyako's infirmary is decided):** at most **3** defeated girls (slots 1–3). E1 gallery, E2 caster bay and E3 portrait lounge open as before. **E4, the lantern annex, becomes Miyako's infirmary**, open from the first home-base visit (including the visit after T0), with no trophy and no reveal tied to a defeat. Miyako stands there when the hero visits. The base ends at E1–E3 plus the infirmary on every route.
 > - **Portrait wall:** 8 portraits, one per bride. Miyako is not a bride and gets no portrait frame; she can appear as a figure in the infirmary.
@@ -138,7 +138,7 @@ Each machine has its base look (tier 0) and **3 purchasable tiers**, so 4 visual
 
 Both land inside the 70–85% target, and neither can buy everything without optional caches.
 
-**With optional caches:** main route 1,129 + 125 = 1,254, all six. Miyako picked 842 + 95 = 937, still five; with the Sector 3 pickups too, 1,032, still five.
+**With optional caches:** main route 1,129 + 125 = 1,254, all six. Miyako picked 842 + 95 = 937, still five; with the Sector 3 pickups too, 1,032 in MVP or 1,062 in Target, still five (v0.7.9).
 
 **Progress through the run (typical buyer, alternating machines):**
 
